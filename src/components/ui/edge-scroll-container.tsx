@@ -48,7 +48,7 @@ const snapClasses = cn(
 
 export interface EdgeScrollContainerProps
   extends React.HTMLAttributes<HTMLDivElement> {
-  /** Override base edge spacing (default: 1rem via className). Use className for responsive values. */
+  /** Override edge spacing at every width (default: 1rem, 2rem at md+). Use className for responsive values. */
   spacing?: string
   /** Override vertical padding for scrollbar/shadow overflow (default: 1.5rem via className) */
   overflowYPad?: string
@@ -75,21 +75,26 @@ const EdgeScrollContainer = React.forwardRef<
     },
     ref
   ) => {
-    // Build dynamic CSS var classes for non-default values
-    // Defaults are set via className so responsive overrides work
+    // Defaults are classes so className can override them with responsive prefixes
     const varClasses = cn(
-      // Defaults (can be overridden by className with responsive prefixes)
       "[--edge-spacing:1rem] md:[--edge-spacing:2rem]",
       "[--edge-overflow-y-pad:1.5rem]",
-      "[--edge-mask-size:2rem]",
-      // Custom values override defaults (non-responsive)
-      spacing && `[--edge-spacing:${spacing}]`,
-      overflowYPad && `[--edge-overflow-y-pad:${overflowYPad}]`,
-      maskSize && `[--edge-mask-size:${maskSize}]`
+      "[--edge-mask-size:2rem]"
     )
 
+    // Inline, because Tailwind can't generate classes from runtime values
+    const varStyles = {
+      ...(spacing && { "--edge-spacing": spacing }),
+      ...(overflowYPad && { "--edge-overflow-y-pad": overflowYPad }),
+      ...(maskSize && { "--edge-mask-size": maskSize }),
+      ...style,
+    } as React.CSSProperties
+
     return (
-      <div className={cn(wrapperClasses, varClasses, className)} style={style}>
+      <div
+        className={cn(wrapperClasses, varClasses, className)}
+        style={varStyles}
+      >
         <div
           ref={ref}
           className={cn(containerClasses, snap && snapClasses)}
