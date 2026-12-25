@@ -30,6 +30,23 @@ const lastDayOfMonth = (month: string) => {
 export const normalizeTitle = (title: string) =>
   title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "")
 
+// \p{M} keeps the vowel signs of scripts such as Devanagari and Arabic
+const normalizeSearchText = (text: string) =>
+  text
+    .normalize("NFC")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
+    .trim()
+
+/** Whether the query appears in the given event fields, in any script. */
+export const matchesEventSearch = (
+  fields: (string | null | undefined)[],
+  query: string
+) => {
+  const search = normalizeSearchText(query)
+  return !!search && normalizeSearchText(fields.join(" ")).includes(search)
+}
+
 const isSameTitle = (a: string, b: string) => {
   const title = normalizeTitle(a)
   return !!title && title === normalizeTitle(b)

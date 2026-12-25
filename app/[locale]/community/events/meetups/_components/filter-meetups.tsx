@@ -8,9 +8,10 @@ import type { EventItem } from "@/lib/types"
 import { Grid } from "@/components/ui/grid"
 import Input from "@/components/ui/input"
 
+import { matchesEventSearch } from "@/lib/utils/events"
+
 import EventCard from "../../_components/event-card"
 import NoResultsAlert from "../../_components/no-results-alert"
-import { sanitize } from "../../utils"
 
 type FilterMeetupsProps = { events: EventItem[] }
 
@@ -20,12 +21,11 @@ export default function FilterMeetups({ events }: FilterMeetupsProps) {
   const [filter, setFilter] = useState<string>("")
 
   const filterEvents = (query: string): EventItem[] => {
-    if (!query) return events
+    if (!query.trim()) return events
 
-    return events.filter((e) => {
-      const searchable = [e.title, e.location, e.continent].join(" ")
-      return sanitize(searchable).includes(sanitize(query))
-    })
+    return events.filter((e) =>
+      matchesEventSearch([e.title, e.location, e.continent], query)
+    )
   }
 
   const handleSearch = (event: React.ChangeEvent<HTMLInputElement>): void => {

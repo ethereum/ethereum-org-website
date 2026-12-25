@@ -98,7 +98,7 @@ const TopApps = ({ appsData }: TopAppsProps) => {
                 <LinkOverlay
                   href={`/apps/categories/${slugify(category)}`}
                   className="text-body no-underline"
-                  matomoEvent={{
+                  customEventOptions={{
                     eventCategory: "apps",
                     eventAction: "categories",
                     eventName: `topapps_category_name_${category}`,

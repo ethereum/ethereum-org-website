@@ -366,7 +366,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
               <div className="size-44 shrink-0">
                 <Image
                   src={organizerImage}
-                  alt="Planning an event"
+                  alt=""
                   sizes="11rem"
                   className="object-contain"
                 />

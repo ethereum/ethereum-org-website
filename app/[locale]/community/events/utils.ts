@@ -11,6 +11,3 @@ export const TAG_STATUS_MAPPING: Record<EventType, TagProps["status"]> = {
   group: "primary",
   other: "normal",
 }
-
-export const sanitize = (s: string) =>
-  s.toLowerCase().replace(/\W+/g, " ").replace(/\s+/g, " ")

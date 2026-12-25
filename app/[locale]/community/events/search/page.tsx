@@ -10,14 +10,13 @@ import Input from "@/components/ui/input"
 import { Section } from "@/components/ui/section"
 
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
-import { mapEventTranslations } from "@/lib/utils/events"
+import { mapEventTranslations, matchesEventSearch } from "@/lib/utils/events"
 import { getMetadata } from "@/lib/utils/metadata"
 
 import EventCard from "../_components/event-card"
 import NoResultsAlert from "../_components/no-results-alert"
 import OrganizerCTA from "../_components/organizer-cta"
 import { getMeetupGroups } from "../meetup-groups"
-import { sanitize } from "../utils"
 
 import PageJsonLD from "./page-jsonld"
 
@@ -54,15 +53,10 @@ const Page = async (props: {
 
     return events.filter((e) => {
       const isOnline = e.isOnline ? t("page-events-tag-online") : ""
-      const searchable = [
-        e.title,
-        e.location,
-        e.continent,
-        isOnline,
-        ...e.tags,
-      ].join(" ")
-
-      return sanitize(searchable).includes(sanitize(q))
+      return matchesEventSearch(
+        [e.title, e.location, e.continent, isOnline, ...e.tags],
+        q
+      )
     })
   })()
 
