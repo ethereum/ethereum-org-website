@@ -54,12 +54,11 @@ export const WordList = ({ words, wordsSelected }: WordListProps) => {
       if (index < WORDS_REQUIRED) return 0
       return index * DELAY_MULTIPLIER_MS + EXTRA_DELAY_MS
     }
-    const numToMsString = (x: number): string => `${x}ms`
     return (
       <WordDisplay
         key={word + index}
         variant={variant}
-        className={`[--display-delay:${numToMsString(getDelayFromIndex(index))}] delay-(--display-delay)`}
+        style={{ transitionDelay: `${getDelayFromIndex(index)}ms` }}
       >
         {showLabel && (
           <>
