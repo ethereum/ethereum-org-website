@@ -1,4 +1,4 @@
-import { expect, Page, test } from "@playwright/test"
+import { expect, test } from "@playwright/test"
 
 import { testData } from "./fixtures/testData"
 import { HomePage } from "./pages/HomePage"
@@ -9,12 +9,7 @@ test.describe("Global", () => {
       const homePage = new HomePage(page)
       await homePage.goto()
 
-      // Try invalid search queries
       await homePage.search(testData.search.invalidQuery)
-
-      // Should not crash or show errors, has to show the no results message
-      await page.waitForTimeout(1000) // Allow search to process
-
       await homePage.verifyNoResults()
     })
 
@@ -39,12 +34,6 @@ test.describe("Global", () => {
     })
   })
 
-  test.describe("Accessibility", () => {
-    test("skip link - keyboard navigation", async () => {
-      // TODO: Add skip link tests.
-    })
-  })
-
   test.describe("Internationalization", () => {
     let homePage: HomePage
 
@@ -53,16 +42,12 @@ test.describe("Global", () => {
       await homePage.goto()
     })
 
-    async function switchToChinese(page: Page, homePage: HomePage) {
-      await homePage.switchToLanguage("zh", /^简体中文 Chinese/i)
-      await expect(page).toHaveURL(/\/zh(\/|$)/)
-      await expect(page.locator("html")).toHaveAttribute("lang", "zh")
-    }
-
     test("switches to Chinese", async ({ page }) => {
       await expect(page).toHaveURL("/")
       await homePage.openLanguagePicker()
-      await switchToChinese(page, homePage)
+      await homePage.switchToLanguage("zh", /^简体中文 Chinese/i)
+      await expect(page).toHaveURL(/\/zh(\/|$)/)
+      await expect(page.locator("html")).toHaveAttribute("lang", "zh")
     })
   })
 
@@ -73,12 +58,6 @@ test.describe("Global", () => {
       homePage = new HomePage(page)
     })
 
-    async function switchToArabic(page: Page, homePage: HomePage) {
-      await homePage.switchToLanguage("ar", /^العربية Arabic/i)
-      await homePage.assertUrlMatches(/\/ar(\/|$)/)
-      await expect(page.locator("html")).toHaveAttribute("lang", "ar")
-    }
-
     test("nav flips logo and search button when switching to RTL via language picker", async ({
       page,
     }) => {
@@ -87,9 +66,9 @@ test.describe("Global", () => {
       await homePage.assertUrlMatches("/")
 
       await homePage.openLanguagePicker()
-      await switchToArabic(page, homePage)
-
+      await homePage.switchToLanguage("ar", /^العربية Arabic/i)
       await homePage.assertUrlMatches(/\/ar(\/|$)/)
+      await expect(page.locator("html")).toHaveAttribute("lang", "ar")
 
       const logo = page.getByTestId("nav-logo")
       const searchBtn = await homePage.getSearchButton()

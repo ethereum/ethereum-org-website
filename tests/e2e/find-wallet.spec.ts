@@ -29,7 +29,6 @@ test.describe("Find Wallet Page", () => {
   })
 
   test("loads successfully", async () => {
-    await findWalletPage.waitForPageReady()
     await findWalletPage.verifyPageLoaded()
   })
 

@@ -7,12 +7,13 @@
  * into either.
  */
 
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
+import { readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import ts from "typescript"
 import { expect, test } from "@playwright/test"
 
-const REPO_ROOT = path.resolve(__dirname, "../../..")
+import { REPO_ROOT, resolveImport } from "./widget-key-usage"
+
 const DATA_DIR = path.join(REPO_ROOT, "src/data/courses")
 // Types only, so nothing of it reaches a bundle
 const DATA_TYPES = path.join(DATA_DIR, "types.ts")
@@ -31,21 +32,6 @@ const sourceFiles = (dir: string): string[] =>
       ? [full]
       : []
   })
-
-const resolveImport = (from: string, spec: string) => {
-  const base = spec.startsWith("@/")
-    ? path.join(REPO_ROOT, "src", spec.slice(2))
-    : spec.startsWith(".")
-      ? path.resolve(path.dirname(from), spec)
-      : null
-  if (!base) return undefined
-  return [".ts", ".tsx", "/index.ts", "/index.tsx", ""]
-    .map((ext) => base + ext)
-    .find(
-      (file) =>
-        /\.tsx?$/.test(file) && existsSync(file) && statSync(file).isFile()
-    )
-}
 
 /** Local modules `file` loads at runtime: type-only imports are erased */
 const valueImports = (file: string): string[] => {

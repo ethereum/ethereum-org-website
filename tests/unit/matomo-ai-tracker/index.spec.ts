@@ -28,7 +28,9 @@ const setNetlifyEnv = (values: Record<string, string | undefined>) => {
   }
 }
 
-const createContext = (next: () => Promise<Response>) => {
+const createContext = (
+  next = () => Promise.resolve(new Response("origin", { status: 200 }))
+) => {
   const tracked: Promise<unknown>[] = []
   const context: NetlifyEdgeContext = {
     next,
@@ -38,6 +40,14 @@ const createContext = (next: () => Promise<Response>) => {
   }
   return { context, tracked }
 }
+
+const visit = (context: NetlifyEdgeContext, userAgent = "AgentX") =>
+  handler(
+    new Request("https://example.com/path", {
+      headers: { "user-agent": userAgent },
+    }),
+    context
+  )
 
 test.describe("Edge function handler", () => {
   let consoleSpies: ConsoleSpies
@@ -56,24 +66,10 @@ test.describe("Edge function handler", () => {
 
   test("proxies origin and schedules async tracking", async () => {
     setNetlifyEnv(env)
-    fetchStub = stubGlobalFetch(() =>
-      Promise.resolve(new Response(null, { status: 204 }))
-    )
-    const { context, tracked } = createContext(() =>
-      Promise.resolve(
-        new Response("origin", {
-          status: 200,
-          headers: { "content-length": "6" },
-        })
-      )
-    )
+    fetchStub = stubGlobalFetch()
+    const { context, tracked } = createContext()
 
-    const response = await handler(
-      new Request("https://example.com/path", {
-        headers: { "user-agent": "AgentX" },
-      }),
-      context
-    )
+    const response = await visit(context)
 
     expect(response.status).toBe(200)
     expect(tracked).toHaveLength(1)
@@ -87,21 +83,12 @@ test.describe("Edge function handler", () => {
 
   test("rethrows when origin fails (platform bypass) but still tracks", async () => {
     setNetlifyEnv(env)
-    fetchStub = stubGlobalFetch(() =>
-      Promise.resolve(new Response(null, { status: 204 }))
-    )
+    fetchStub = stubGlobalFetch()
     const { context, tracked } = createContext(() =>
       Promise.reject(new Error("boom"))
     )
 
-    await expect(
-      handler(
-        new Request("https://example.com/path", {
-          headers: { "user-agent": "AgentX" },
-        }),
-        context
-      )
-    ).rejects.toThrow("boom")
+    await expect(visit(context)).rejects.toThrow("boom")
 
     expect(tracked).toHaveLength(1)
     await tracked[0]
@@ -115,19 +102,10 @@ test.describe("Edge function handler", () => {
 
   test("skips tracking when user agent not allowed", async () => {
     setNetlifyEnv({ ...env, USER_AGENT_ALLOWLIST_REGEX: "AllowedUA" })
-    fetchStub = stubGlobalFetch(() =>
-      Promise.resolve(new Response(null, { status: 204 }))
-    )
-    const { context, tracked } = createContext(() =>
-      Promise.resolve(new Response("origin", { status: 200 }))
-    )
+    fetchStub = stubGlobalFetch()
+    const { context, tracked } = createContext()
 
-    const response = await handler(
-      new Request("https://example.com/path", {
-        headers: { "user-agent": "OtherUA" },
-      }),
-      context
-    )
+    const response = await visit(context, "OtherUA")
 
     expect(response.status).toBe(200)
     expect(tracked).toHaveLength(1)
@@ -138,16 +116,9 @@ test.describe("Edge function handler", () => {
   test("logs warning when tracking fails", async () => {
     setNetlifyEnv(env)
     fetchStub = stubGlobalFetch(() => Promise.reject(new Error("track fail")))
-    const { context, tracked } = createContext(() =>
-      Promise.resolve(new Response("origin", { status: 200 }))
-    )
+    const { context, tracked } = createContext()
 
-    const response = await handler(
-      new Request("https://example.com/path", {
-        headers: { "user-agent": "AgentX" },
-      }),
-      context
-    )
+    const response = await visit(context)
 
     expect(response.status).toBe(200)
     expect(tracked).toHaveLength(1)
@@ -164,19 +135,10 @@ test.describe("Edge function handler", () => {
   ]) {
     test(`passes through silently when kill switch is ${disabledEnv.MATOMO_AI_TRACKER_ENABLED ?? "unset"}`, async () => {
       setNetlifyEnv(disabledEnv)
-      fetchStub = stubGlobalFetch(() =>
-        Promise.resolve(new Response(null, { status: 204 }))
-      )
-      const { context, tracked } = createContext(() =>
-        Promise.resolve(new Response("origin", { status: 200 }))
-      )
+      fetchStub = stubGlobalFetch()
+      const { context, tracked } = createContext()
 
-      const response = await handler(
-        new Request("https://example.com/path", {
-          headers: { "user-agent": "AgentX" },
-        }),
-        context
-      )
+      const response = await visit(context)
 
       expect(response.status).toBe(200)
       expect(tracked).toHaveLength(0)
@@ -188,12 +150,8 @@ test.describe("Edge function handler", () => {
 
   test("returns origin response when config is invalid and skips tracking", async () => {
     setNetlifyEnv({ MATOMO_AI_TRACKER_ENABLED: "true", MATOMO_SITE_ID: "7" })
-    fetchStub = stubGlobalFetch(() =>
-      Promise.resolve(new Response(null, { status: 204 }))
-    )
-    const { context, tracked } = createContext(() =>
-      Promise.resolve(new Response("origin", { status: 200 }))
-    )
+    fetchStub = stubGlobalFetch()
+    const { context, tracked } = createContext()
 
     const response = await handler(
       new Request("https://example.com/path"),

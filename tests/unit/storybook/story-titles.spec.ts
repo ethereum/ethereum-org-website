@@ -4,7 +4,7 @@
 // competing schemes. Titles are read from the AST, not a regex, because
 // Prettier wraps long title values onto their own line.
 
-import { readdirSync, readFileSync, statSync } from "node:fs"
+import { readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import ts from "typescript"
 import { expect, test } from "@playwright/test"
@@ -25,7 +25,6 @@ const TAXONOMY = [
 ] as const
 
 const SEARCH_ROOTS = ["src", "app"]
-const SKIP_DIRS = new Set(["node_modules", ".next", "storybook-static"])
 
 /** `Section / Group / Name` -- " / "-separated, no bare slashes in a segment. */
 const TITLE_FORMAT = /^[^/]+(?: \/ [^/]+)+$/
@@ -33,19 +32,10 @@ const TITLE_FORMAT = /^[^/]+(?: \/ [^/]+)+$/
 /** `app-card.stories.tsx` -- kebab-case, matching the repo's file convention. */
 const FILENAME_FORMAT = /^[a-z0-9]+(-[a-z0-9]+)*\.stories\.tsx?$/
 
-const findStoryFiles = (dir: string): string[] => {
-  const out: string[] = []
-  for (const entry of readdirSync(path.join(REPO_ROOT, dir))) {
-    if (SKIP_DIRS.has(entry)) continue
-    const rel = path.join(dir, entry)
-    if (statSync(path.join(REPO_ROOT, rel)).isDirectory()) {
-      out.push(...findStoryFiles(rel))
-    } else if (/\.stories\.tsx?$/.test(entry)) {
-      out.push(rel)
-    }
-  }
-  return out
-}
+const findStoryFiles = (dir: string): string[] =>
+  readdirSync(path.join(REPO_ROOT, dir), { recursive: true, encoding: "utf8" })
+    .filter((file) => /\.stories\.tsx?$/.test(file))
+    .map((file) => path.join(dir, file))
 
 /** Strips `satisfies Meta<...>`, `as const`, and parens off an initializer. */
 const unwrap = (node: ts.Expression): ts.Expression => {
@@ -87,7 +77,7 @@ const findMetaObject = (
   return null
 }
 
-const readMetaTitle = (relPath: string): string | null => {
+const parseStory = (relPath: string) => {
   const source = ts.createSourceFile(
     relPath,
     readFileSync(path.join(REPO_ROOT, relPath), "utf8"),
@@ -95,7 +85,11 @@ const readMetaTitle = (relPath: string): string | null => {
     /* setParentNodes */ false,
     ts.ScriptKind.TSX
   )
-  const meta = findMetaObject(source)
+  return { source, meta: findMetaObject(source) }
+}
+
+const readMetaTitle = (relPath: string): string | null => {
+  const { meta } = parseStory(relPath)
   if (!meta) return null
 
   for (const prop of meta.properties) {
@@ -128,14 +122,7 @@ const sectionFor = (relPath: string): string | null =>
 const metaSpreadsLangViewportModesAcrossMultipleStories = (
   relPath: string
 ): boolean => {
-  const source = ts.createSourceFile(
-    relPath,
-    readFileSync(path.join(REPO_ROOT, relPath), "utf8"),
-    ts.ScriptTarget.Latest,
-    /* setParentNodes */ false,
-    ts.ScriptKind.TSX
-  )
-  const meta = findMetaObject(source)
+  const { source, meta } = parseStory(relPath)
   if (!meta) return false
 
   let found = false

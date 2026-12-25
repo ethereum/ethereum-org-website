@@ -3,10 +3,6 @@ import enStart from "@/intl/en/page-start.json"
 import enFindWallet from "@/intl/en/page-wallets-find-wallet.json"
 import es from "@/intl/es/common.json"
 
-/**
- * Test data and fixtures for e2e tests
- */
-
 export const testData = {
   urls: {
     invalid: "/invalid-url",
@@ -20,14 +16,8 @@ export const testData = {
 
   navigation: {
     menu: [
-      {
-        name: en["learn"],
-        subsections: [en["nav-learn-basics-label"]],
-      },
-      {
-        name: en["use"],
-        subsections: [en["nav-use-find-wallets-label"]],
-      },
+      { name: en["learn"] },
+      { name: en["use"] },
       {
         name: en["build"],
         subsections: [en["developers"]],

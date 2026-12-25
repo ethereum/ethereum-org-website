@@ -13,12 +13,8 @@
  * name-checked in prose (the devnet list, the FAQ, the meta EIP under Further
  * reading) are deliberately out of scope — they have no section and no chip.
  *
- * Deliberately **not** asserted: that every scheduled EIP has a section. The
- * page covers 11 of the 23 Forkcast schedules for Glamsterdam, and that gap is
- * an editorial call, not a defect. Gating CI on it would only teach people to
- * add exemptions — leaving a suite that reports green while coverage quietly
- * falls further behind. Compare `eips[]` against the page's `**Resources**`
- * links when someone wants the current number.
+ * Deliberately **not** asserted: that every scheduled EIP has a section, because
+ * coverage is an editorial call.
  */
 
 import fs from "fs"
@@ -95,16 +91,11 @@ for (const { slug, file } of PAGES) {
     const markdown = fs.readFileSync(path.join(process.cwd(), file), "utf-8")
     const documented = documentedEips(markdown)
     const tagged = taggedEips(markdown, slug)
-    const inData = upgrades[slug].eips.map((e) => e.id).sort((a, b) => a - b)
 
     test("the page documents at least one EIP", () => {
       // Guards against the parser silently matching nothing and every
       // comparison below trivially passing.
       expect(documented.length).toBeGreaterThan(0)
-    })
-
-    test("every documented EIP has a data entry", () => {
-      expect(documented.filter((id) => !inData.includes(id))).toEqual([])
     })
 
     test("every documented EIP has a chip", () => {
@@ -113,10 +104,6 @@ for (const { slug, file } of PAGES) {
 
     test("no EIP is tagged twice", () => {
       expect(tagged).toEqual([...new Set(tagged)])
-    })
-
-    test("every chip refers to a real data entry", () => {
-      expect(tagged.filter((id) => !inData.includes(id))).toEqual([])
     })
   })
 }

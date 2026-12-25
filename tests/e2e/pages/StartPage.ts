@@ -1,36 +1,20 @@
-import { expect, Page } from "@playwright/test"
+import { expect } from "@playwright/test"
 
 import { testData } from "../fixtures/testData"
 
 import { BasePage } from "./BasePage"
 
-/**
- * Page Object Model for the Start page
- */
 export class StartPage extends BasePage {
   private readonly url = "/en/start"
 
-  constructor(page: Page) {
-    super(page)
-  }
-
-  /**
-   * Navigate to the start page
-   */
   async goto() {
     await this.navigateTo(this.url)
   }
 
-  /**
-   * Verify the start page has loaded successfully
-   */
   async verifyPageLoaded() {
     await this.assertTitleContains(testData.content.headings.startPage)
   }
 
-  /**
-   * Open the wallet connection modal from the "Connect" step.
-   */
   async openWalletConnectionModal() {
     // RainbowKit hands out a noop openConnectModal until wagmi finishes reconnecting
     const dialog = this.page.getByRole("dialog")

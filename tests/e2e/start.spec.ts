@@ -1,14 +1,8 @@
 import { expect, test } from "@playwright/test"
 
-import { StartPage } from "./pages"
+import { StartPage } from "./pages/StartPage"
 
 test.describe("Start Page", () => {
-  test("loads successfully", async ({ page }) => {
-    const startPage = new StartPage(page)
-    await startPage.goto()
-    await startPage.verifyPageLoaded()
-  })
-
   test("wallet modal opens with wallet options", async ({ page }) => {
     const startPage = new StartPage(page)
     await startPage.goto()

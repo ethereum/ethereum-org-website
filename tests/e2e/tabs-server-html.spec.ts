@@ -1,4 +1,4 @@
-import { expect, request, test } from "@playwright/test"
+import { expect, test } from "@playwright/test"
 
 // Regression coverage for #18978: `TabsContent` rendered inactive panels as
 // empty shells, so crawlers and non-JS clients received only the default panel.
@@ -56,9 +56,8 @@ const tabPanels = (html: string) => {
 
 test.describe("Tab panels in server HTML", () => {
   for (const path of TAB_PAGES) {
-    test(`${path} ships every tab panel's content`, async ({ baseURL }) => {
-      const apiRequest = await request.newContext()
-      const response = await apiRequest.get(baseURL + path)
+    test(`${path} ships every tab panel's content`, async ({ request }) => {
+      const response = await request.get(path)
       expect(response.status()).toBe(200)
 
       const html = stripScripts(await response.text())
@@ -76,8 +75,6 @@ test.describe("Tab panels in server HTML", () => {
 
       // Exactly one panel is active; the rest stay inactive for CSS to hide.
       expect(panels.filter(({ state }) => state === "active")).toHaveLength(1)
-
-      await apiRequest.dispose()
     })
   }
 })

@@ -12,7 +12,6 @@ test.describe("Home Page", () => {
   })
 
   test("loads successfully", async () => {
-    await homePage.waitForPageReady()
     await homePage.verifyPageLoaded()
   })
 

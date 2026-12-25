@@ -390,7 +390,9 @@ test("latest counts an edited review from its last edit", () => {
     dataLine({ ...rec({ A: "unknown" }), kind: "followup" }),
     2
   )
-  expect(latest([review, followup]).record.criteria[0].status).toBe("pass")
+  const result = latest([review, followup])
+  expect(result.record.criteria[0].status).toBe("pass")
+  expect(result.posted).toBe("2026-11-22T00:00:00Z")
 })
 
 test("isListingIssue skips quiz and glossary suggestions whatever the title", () => {
@@ -432,17 +434,6 @@ test("follow-up marks an author-only pass as claimed", () => {
 test("a blocker whose criterion was reworded is dropped", () => {
   const prev = rec({ "Open source code": "fail" })
   expect(blockers(rec({ "Source code is public": "pass" }), prev)).toEqual([])
-})
-
-test("latest dates a reply against when a check was posted, not edited", () => {
-  const review = {
-    ...bot(
-      `<!-- ethorg-review: ${JSON.stringify({ listing: rec({ A: "pass" }) })} -->`,
-      1
-    ),
-    updated_at: "2026-11-29T00:00:00Z",
-  }
-  expect(latest([review]).posted).toBe("2026-11-21T00:00:00Z")
 })
 
 test("productSites falls back to the request's own links", () => {

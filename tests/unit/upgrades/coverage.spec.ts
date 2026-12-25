@@ -11,14 +11,23 @@ import { expect, test } from "@playwright/test"
 
 import type {
   UpgradeData,
+  UpgradeEip,
   UpgradeStore,
 } from "../../../src/data/upgrades/types"
 import {
+  type CoverageGap,
   coverageGapFlag,
   findGaps,
   mentionedEips,
   renderReport,
 } from "../../../src/scripts/sync-upgrades/coverage"
+
+const eip = (id: number, networking = false): UpgradeEip => ({
+  id,
+  status: "scheduled",
+  networking,
+  decidedAt: null,
+})
 
 const upgrade = (over: Partial<UpgradeData>): UpgradeData => ({
   slug: "example",
@@ -26,9 +35,16 @@ const upgrade = (over: Partial<UpgradeData>): UpgradeData => ({
   status: "upcoming",
   mainnetTarget: { when: null, confirmed: false },
   milestones: [],
-  eips: [{ id: 9001, status: "scheduled", networking: false, decidedAt: null }],
+  eips: [eip(9001)],
   sourceUrl: "https://forkcast.org/upgrade/example",
   ...over,
+})
+
+const gap = (uncovered: UpgradeEip[], pageMissing = false): CoverageGap => ({
+  upgrade: upgrade({}),
+  path: "public/content/roadmap/example/index.md",
+  pageMissing,
+  uncovered,
 })
 
 const store = (...list: UpgradeData[]): UpgradeStore =>
@@ -65,10 +81,7 @@ test("an upgrade with no English page is one gap, not one per EIP", () => {
     store(
       upgrade({
         slug: "no-such-page",
-        eips: [
-          { id: 9001, status: "scheduled", networking: false, decidedAt: null },
-          { id: 9002, status: "scheduled", networking: false, decidedAt: null },
-        ],
+        eips: [eip(9001), eip(9002)],
       })
     )
   )
@@ -90,77 +103,21 @@ test("the report says so when there is nothing to write", () => {
 })
 
 test("a non-empty gap list is the signal to comment on a data-only week", () => {
-  expect(
-    coverageGapFlag([
-      {
-        upgrade: upgrade({}),
-        path: "public/content/roadmap/example/index.md",
-        pageMissing: false,
-        uncovered: [
-          {
-            id: 8246,
-            status: "scheduled",
-            networking: false,
-            decidedAt: null,
-          },
-        ],
-      },
-    ])
-  ).toBe("true")
+  expect(coverageGapFlag([gap([eip(8246)])])).toBe("true")
 })
 
 test("networking EIPs alone are printed but never trigger a comment", () => {
-  expect(
-    coverageGapFlag([
-      {
-        upgrade: upgrade({}),
-        path: "public/content/roadmap/example/index.md",
-        pageMissing: false,
-        uncovered: [
-          { id: 8070, status: "scheduled", networking: true, decidedAt: null },
-          { id: 8136, status: "scheduled", networking: true, decidedAt: null },
-        ],
-      },
-    ])
-  ).toBe("false")
+  expect(coverageGapFlag([gap([eip(8070, true), eip(8136, true)])])).toBe(
+    "false"
+  )
 })
 
 test("a page that does not exist yet is a gap whatever its EIPs are", () => {
-  expect(
-    coverageGapFlag([
-      {
-        upgrade: upgrade({}),
-        path: "public/content/roadmap/example/index.md",
-        pageMissing: true,
-        uncovered: [
-          { id: 8070, status: "scheduled", networking: true, decidedAt: null },
-        ],
-      },
-    ])
-  ).toBe("true")
+  expect(coverageGapFlag([gap([eip(8070, true)], true)])).toBe("true")
 })
 
 test("a networking EIP carries the wire-protocol caveat", () => {
-  const gap = {
-    upgrade: upgrade({}),
-    path: "public/content/roadmap/example/index.md",
-    pageMissing: false,
-    uncovered: [
-      {
-        id: 8070,
-        status: "scheduled" as const,
-        networking: true,
-        decidedAt: null,
-      },
-      {
-        id: 8246,
-        status: "scheduled" as const,
-        networking: false,
-        decidedAt: null,
-      },
-    ],
-  }
-  const report = renderReport([gap])
+  const report = renderReport([gap([eip(8070, true), eip(8246)])])
   expect(report).toMatch(/EIP-8070.*networking/)
   expect(report).not.toMatch(/EIP-8246.*networking/)
   // The explanation is a single footnote, not repeated per row.
@@ -168,18 +125,5 @@ test("a networking EIP carries the wire-protocol caveat", () => {
 })
 
 test("the wire-name footnote is omitted when no gap is a networking EIP", () => {
-  const gap = {
-    upgrade: upgrade({}),
-    path: "public/content/roadmap/example/index.md",
-    pageMissing: false,
-    uncovered: [
-      {
-        id: 8246,
-        status: "scheduled" as const,
-        networking: false,
-        decidedAt: null,
-      },
-    ],
-  }
-  expect(renderReport([gap])).not.toContain("wire name")
+  expect(renderReport([gap([eip(8246)])])).not.toContain("wire name")
 })

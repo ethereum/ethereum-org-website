@@ -4,6 +4,7 @@ import path from "path"
 import { expect, test } from "@playwright/test"
 
 import { getBreadcrumbTrail, toBreadcrumbPath } from "@/lib/utils/breadcrumbs"
+import { discoverStaticPages } from "@/lib/utils/staticPages"
 
 import { BREADCRUMB_HUBS, BREADCRUMB_PARENTS } from "@/data/breadcrumbs"
 
@@ -22,37 +23,16 @@ const LABEL_FROM_PROPS = [
 ]
 const NO_CRUMBS = ["developers/docs"]
 
-const contentPaths = () => {
-  const root = path.join(process.cwd(), "public/content")
-  const out: string[] = []
-  const walk = (dir: string) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (!entry.isDirectory() || entry.name === "translations") continue
-      const full = path.join(dir, entry.name)
-      if (fs.existsSync(path.join(full, "index.md")))
-        out.push(path.relative(root, full))
-      walk(full)
-    }
-  }
-  walk(root)
-  return out
-}
+const contentPaths = () =>
+  fs
+    .readdirSync("public/content", { recursive: true, encoding: "utf8" })
+    .filter((f) => f.endsWith("/index.md") && !f.startsWith("translations/"))
+    .map((f) => path.dirname(f))
 
-const appPaths = () => {
-  const root = path.join(process.cwd(), "app/[locale]")
-  const out: string[] = []
-  const walk = (dir: string) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (!entry.isDirectory() || /^[[_(]/.test(entry.name)) continue
-      const full = path.join(dir, entry.name)
-      if (fs.existsSync(path.join(full, "page.tsx")))
-        out.push(path.relative(root, full))
-      walk(full)
-    }
-  }
-  walk(root)
-  return out.filter((p) => !p.startsWith("ab-code"))
-}
+const appPaths = () =>
+  discoverStaticPages()
+    .map((p) => p.slice(1))
+    .filter(Boolean)
 
 test.describe("getBreadcrumbTrail", () => {
   test("drops the root crumb on and below a hub", () => {

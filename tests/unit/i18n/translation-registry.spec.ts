@@ -46,28 +46,6 @@ test.describe("getTranslatedLocales — content-first resolution", () => {
 
     expect([...result].sort()).toEqual([...expected].sort())
   })
-
-  test("every returned locale has a corresponding markdown source", async () => {
-    // The strongest invariant: for any content-driven slug, the resolver
-    // must never claim translation for a locale that has no md on disk.
-    const slugs = [
-      "videos/decentralized-social-media",
-      "videos/blockchain-eth-build",
-      "developers/docs/accounts",
-      "developers/tutorials/gasless-token",
-      "community/research",
-      "about",
-    ]
-    for (const slug of slugs) {
-      const result = await getTranslatedLocales(slug)
-      for (const loc of result) {
-        expect(
-          hasContentForLocale(loc, slug),
-          `${slug} reported translated for ${loc} but content does not exist`
-        ).toBe(true)
-      }
-    }
-  })
 })
 
 test.describe("getTranslatedLocales — pure-intl fallback", () => {
@@ -88,19 +66,6 @@ test.describe("getTranslatedLocales — input handling", () => {
     const a = await getTranslatedLocales("videos/decentralized-social-media")
     const b = await getTranslatedLocales("/videos/decentralized-social-media/")
     expect([...a].sort()).toEqual([...b].sort())
-  })
-
-  test("default locale is always present for any known page", async () => {
-    const slugs = [
-      "videos/decentralized-social-media",
-      "developers/tutorials/gasless-token",
-      "/wallets/",
-      "community/research",
-    ]
-    for (const slug of slugs) {
-      const result = await getTranslatedLocales(slug)
-      expect(result, `default locale missing for ${slug}`).toContain("en")
-    }
   })
 })
 

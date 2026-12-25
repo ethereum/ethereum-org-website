@@ -23,8 +23,9 @@ export type AddressFormat = "evm" | "starknet"
  * whatever that network's own users expect.
  *
  * `search` is a single route that resolves an address, transaction, block or name --
- * what Blockscout offers. Explorers without one give `address` and `tx` instead, and the
- * union makes it impossible to fill in half of a pair.
+ * what Blockscout offers. On the wrong chain it says so, where a direct `/address` or
+ * `/tx` route is a dead end. Explorers without one give `address` and `tx` instead, and
+ * the union makes it impossible to fill in half of a pair.
  */
 export type SearchExplorer = {
   /** Shown as the section heading, e.g. "Search this address on Blockscout" */

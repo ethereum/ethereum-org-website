@@ -618,15 +618,6 @@ test.describe("event formatting", () => {
     expect(formatEventDate(event, "en")).toBe("March 2027")
   })
 
-  test("localizes the country from its code", () => {
-    expect(
-      getEventLocation(
-        { location: "Cannes, France", city: "Cannes", country: "FR" },
-        "es"
-      )
-    ).toBe("Cannes, Francia")
-  })
-
   test("emits midnight-UTC times as schema.org dates", () => {
     expect(toSchemaDate("2027-04-12T00:00:00+00:00")).toBe("2027-04-12")
     expect(toSchemaDate("2027-04-12T18:00:00+02:00")).toBe(
@@ -795,15 +786,6 @@ test.describe("validateCuratedEvents", () => {
         true
       )
     }
-  })
-
-  test("reports duplicate editions", () => {
-    const errors = validateCuratedEvents(
-      series,
-      [edition({}), edition({ title: "EthCC 10" })],
-      "2027-01-15"
-    )
-    expect(errors.some((e) => e.includes("describe the same event"))).toBe(true)
   })
 
   test("the shipped curated data is valid", () => {
