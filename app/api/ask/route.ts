@@ -55,8 +55,7 @@ const typesenseOrigin = () => {
 const collectionFor = (locale: string) =>
   `${process.env.NEXT_PUBLIC_TYPESENSE_COLLECTION_PREFIX || "ethereumorg"}-${locale}`
 
-/** Throws when the search backend fails, so an outage is not read as "nothing matched". */
-const search = async (
+const runSearch = async (
   params: Record<string, unknown>
 ): Promise<Record<string, string>[]> => {
   const origin = typesenseOrigin()
@@ -111,6 +110,16 @@ const search = async (
   )
 }
 
+/** Null when the search failed, so an outage is not read as "nothing matched". */
+const search = (params: Record<string, unknown>) =>
+  runSearch(params).catch((error) => {
+    console.error("[ask] search failed:", error)
+    return null
+  })
+
+/** `failed` when any search behind the records did; the others' records are kept. */
+type Retrieved = { records: RetrievedRecord[]; failed: boolean }
+
 const queryParams = (locale: string) => ({
   collection: collectionFor(locale),
   query_by: [...LVLS, "content"].join(","),
@@ -137,10 +146,7 @@ const asRecord = (document: Record<string, string>): RetrievedRecord => ({
  * other ("how do I get eth?" needs the keywords, "what is a DAO?" the question), and
  * keyword hits lead because they name the topic.
  */
-const retrieve = async (
-  query: string,
-  locale: string
-): Promise<RetrievedRecord[]> => {
+const retrieve = async (query: string, locale: string): Promise<Retrieved> => {
   const base = {
     ...queryParams(locale),
     per_page: RETRIEVE,
@@ -155,7 +161,10 @@ const retrieve = async (
       ? search({ ...base, q: keywords, drop_tokens_threshold: 10 })
       : Promise.resolve([]),
   ])
-  return [...named, ...asked].map(asRecord)
+  return {
+    records: [...(named ?? []), ...(asked ?? [])].map(asRecord),
+    failed: !named || !asked,
+  }
 }
 
 /**
@@ -167,8 +176,8 @@ const groundRecords = async (
   query: string,
   trigger: string,
   locale: string
-): Promise<RetrievedRecord[]> => {
-  if (!paths.length) return []
+): Promise<Retrieved> => {
+  if (!paths.length) return { records: [], failed: false }
   const grouped = {
     filter_by: pageFilter(paths),
     group_by: "url_without_anchor",
@@ -194,12 +203,13 @@ const groundRecords = async (
   ])
   const onPage = (path: string) => (record: RetrievedRecord) =>
     record.url.split("#")[0] === path
-  return paths.flatMap((path) => {
-    const sections = matched.map(asRecord).filter(onPage(path))
+  const records = paths.flatMap((path) => {
+    const sections = (matched ?? []).map(asRecord).filter(onPage(path))
     return sections.length
       ? sections
-      : openings.map(asRecord).filter(onPage(path))
+      : (openings ?? []).map(asRecord).filter(onPage(path))
   })
+  return { records, failed: !matched || !openings }
 }
 
 /**
@@ -247,18 +257,13 @@ const leadParagraphs = async (
     sort_by: "item_priority:desc",
   })
   return new Map(
-    documents
+    (documents ?? [])
       .filter((document) => document.content)
       .map((document) => [
         sitePath(document.url).split("#")[0],
         document.content,
       ])
   )
-}
-
-const logSearchFailure = (error: unknown) => {
-  console.error("[ask] search failed:", error)
-  return null
 }
 
 const encoder = new TextEncoder()
@@ -290,23 +295,23 @@ export async function POST(request: Request) {
     )
   }
   const referral = matchReferral(question)
-  const [ground, records, sibling] = await Promise.all([
+  const [ground, found, sibling] = await Promise.all([
     groundRecords(
       referral?.ground ?? [],
       question,
       referral?.trigger ?? "",
       locale
-    ).catch(logSearchFailure),
-    retrieve(question, locale).catch(logSearchFailure),
+    ),
+    retrieve(question, locale),
     siblingExcerpts(question, referral),
   ])
-  const grouped = groupExcerpts([...(ground ?? []), ...(records ?? [])], {
+  const grouped = groupExcerpts([...ground.records, ...found.records], {
     maxPages: MAX_PAGES - sibling.length,
   })
   if (!grouped.length && !sibling.length) {
     // A local payment app or exchange: the country picker helps, "English only" does not.
     const buyQuery = matchBuyQuery(question)
-    if (!buyQuery && (!ground || !records)) {
+    if (!buyQuery && (ground.failed || found.failed)) {
       return Response.json({ error: "Search unavailable" }, { status: 502 })
     }
     const code: AskNoMatchCode = buyQuery ? "buy-route" : "no-match"
@@ -318,8 +323,8 @@ export async function POST(request: Request) {
   const leads = await leadParagraphs(
     grouped.map((excerpt) => excerpt.url.split("#")[0]),
     locale
-  ).catch(logSearchFailure)
-  const excerpts = [...sibling, ...withLeads(grouped, leads ?? new Map())]
+  )
+  const excerpts = [...sibling, ...withLeads(grouped, leads)]
 
   const citations = new Citations(excerpts.length)
 

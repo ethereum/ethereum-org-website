@@ -707,14 +707,14 @@ test.describe("POST /api/ask", () => {
     console.error = realError
   })
 
-  const found = () =>
+  const found = (path = "/staking/") =>
     Response.json({
       results: [
         {
           hits: [
             {
               document: {
-                url: "https://ethereum.org/staking/",
+                url: `https://ethereum.org${path}`,
                 content: "Staking is depositing ETH.",
                 "hierarchy.lvl0": "Staking",
               },
@@ -724,10 +724,19 @@ test.describe("POST /api/ask", () => {
       ],
     })
 
-  const ask = (search: () => Response, chunks: object[] = []) => {
-    globalThis.fetch = async (input) =>
+  const none = () => Response.json({ results: [{ hits: [] }] })
+  const down = () => new Response("Unavailable", { status: 503 })
+
+  type SearchParams = { q: string; group_by?: string }
+
+  const ask = (
+    search: (params: SearchParams) => Response,
+    chunks: object[] = [],
+    q = "how does staking work"
+  ) => {
+    globalThis.fetch = async (input, init) =>
       String(input).startsWith("https://search.test")
-        ? search()
+        ? search(JSON.parse(String(init?.body)).searches[0])
         : new Response(
             chunks
               .map(
@@ -738,7 +747,7 @@ test.describe("POST /api/ask", () => {
     return POST(
       new Request("https://ethereum.org/api/ask/", {
         method: "POST",
-        body: JSON.stringify({ q: "how does staking work" }),
+        body: JSON.stringify({ q }),
       })
     )
   }
@@ -772,21 +781,74 @@ test.describe("POST /api/ask", () => {
     }
   })
 
+  test("one failed search keeps what the other one found", async () => {
+    const question = "how does staking work"
+    const isAsked = ({ q }: SearchParams) => q === question
+    for (const fails of [
+      isAsked,
+      (params: SearchParams) => !params.group_by && !isAsked(params),
+    ]) {
+      logged = 0
+      const response = await ask(
+        (params) => (fails(params) ? down() : found()),
+        say("Staking is"),
+        question
+      )
+      expect(response.status).toBe(200)
+      expect((await read(response)).last.type).toBe("sources")
+      expect(logged).toBe(1)
+
+      const empty = await ask(
+        (params) => (fails(params) ? down() : none()),
+        [],
+        question
+      )
+      expect(empty.status).toBe(502)
+    }
+  })
+
+  test("one failed search keeps a topic page the other one found", async () => {
+    const question = "is my wallet quantum safe"
+    const path = matchReferral(question)!.ground![0]
+    const isOpening = ({ q }: SearchParams) => q === "*"
+    for (const fails of [
+      isOpening,
+      (params: SearchParams) => !isOpening(params),
+    ]) {
+      const response = await ask(
+        (params) => {
+          if (!params.group_by) return none()
+          return fails(params) ? down() : found(path)
+        },
+        say("Not yet."),
+        question
+      )
+      expect(response.status).toBe(200)
+      expect((await read(response)).text).toBe("Not yet.")
+    }
+  })
+
+  test("a payment app question gets the country picker in an outage", async () => {
+    const response = await ask(down, [], "bridge from binance")
+    expect(response.status).toBe(422)
+    expect((await response.json()).code).toBe("buy-route")
+  })
+
   test("a search that matches nothing is still a no-match", async () => {
-    const response = await ask(() => Response.json({ results: [{ hits: [] }] }))
+    const response = await ask(none)
     expect(response.status).toBe(422)
     expect((await response.json()).code).toBe("no-match")
   })
 
   test("says so when the answer ran into the length limit", async () => {
-    const whole = await read(await ask(found, say("Staking is")))
+    const whole = await read(await ask(() => found(), say("Staking is")))
     expect(whole.last.type).toBe("sources")
 
     const cut = await read(
-      await ask(found, [
-        ...say("Staking is"),
-        { delta: {}, finish_reason: "length" },
-      ])
+      await ask(
+        () => found(),
+        [...say("Staking is"), { delta: {}, finish_reason: "length" }]
+      )
     )
     expect(cut.text).toBe("Staking is")
     expect(cut.last).toEqual({ type: "error", code: "truncated" })
@@ -796,7 +858,7 @@ test.describe("POST /api/ask", () => {
     const head = `0x${"a1".repeat(20)}`
     const tail = "b2".repeat(12)
     const { text, last } = await read(
-      await ask(found, say("The hash ", head, tail, " is final."))
+      await ask(() => found(), say("The hash ", head, tail, " is final."))
     )
     expect(text).toBe(`The hash ${head}${tail} is final.`)
     expect(last.type).toBe("sources")
@@ -809,7 +871,7 @@ test.describe("POST /api/ask", () => {
       ["Send to ", address, " now."],
       ["Send to ", `${address}.`],
     ]) {
-      const { text, last } = await read(await ask(found, say(...parts)))
+      const { text, last } = await read(await ask(() => found(), say(...parts)))
       expect(text).toBe("Send to ")
       expect(last).toEqual({ type: "error", code: "address" })
     }
