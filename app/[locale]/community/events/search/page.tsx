@@ -33,12 +33,12 @@ const safeDecodeURIComponent = (str: string) => {
 
 const Page = async (props: {
   params: Promise<PageParams>
-  searchParams: Promise<{ q?: string }>
+  searchParams: Promise<{ q?: string | string[] }>
 }) => {
   const searchParams = await props.searchParams
   const params = await props.params
   const { locale } = params
-  const { q } = searchParams
+  const q = Array.isArray(searchParams.q) ? searchParams.q[0] : searchParams.q
 
   const _events = await getEvents()
 
