@@ -18,19 +18,9 @@ export interface VendingMachineDiagramProps {
  * machine checks its two rules (paid at least the price, in stock), then
  * releases the cupcake or undoes the purchase and returns the money.
  */
-const VendingMachineDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: VendingMachineDiagramProps) => (
+const VendingMachineDiagram = (props: VendingMachineDiagramProps) => (
   <DiagramMessages prefix="vending-machine">
-    <VendingMachinePlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <VendingMachinePlayer {...props} />
   </DiagramMessages>
 )
 

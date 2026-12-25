@@ -16,17 +16,9 @@ export interface PortalHistoryDiagramProps {
  * in the Portal Network's History network and checks them against the header
  * it kept.
  */
-const PortalHistoryDiagram = ({
-  initialStep,
-  fig,
-  className,
-}: PortalHistoryDiagramProps) => (
+const PortalHistoryDiagram = (props: PortalHistoryDiagramProps) => (
   <DiagramMessages prefix="portal-history">
-    <PortalHistoryPlayer
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <PortalHistoryPlayer {...props} />
   </DiagramMessages>
 )
 

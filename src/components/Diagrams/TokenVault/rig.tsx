@@ -5,9 +5,6 @@ import { cn } from "@/lib/utils/cn"
 import {
   AnatomyLabels,
   type AnatomyLabelSpot,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
   IsoCylinder,
   IsoDefs,
   isoDetail,
@@ -16,6 +13,7 @@ import {
   isoProjection,
   isoShadow,
   IsoSolid,
+  IsoSvg,
   type Point,
 } from "../anatomy"
 import { usePartState } from "../diagram-hover"
@@ -285,12 +283,7 @@ function TokenVaultRig({
   const id = useId()
   const fig = FIGURES[view.figure]
   const { width: W, height: H } = VAULT_SIZE[view.figure]
-  const { state, dimmed } = usePartState(view.litPart)
-  const part = (name: VaultPart) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
+  const { state, part } = usePartState(view.litPart)
   const runKey = `${view.figure}-${view.motion}`
   const delayOf = (link: VaultLink) =>
     view.secondFlow === link ? FLOW_MS : undefined
@@ -324,13 +317,7 @@ function TokenVaultRig({
 
   return (
     <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+      <IsoSvg width={W} height={H}>
         <IsoDefs id={fig.shadow} />
         {fig.groundShadow}
         <IsoPlate box={fig.plate} />
@@ -473,7 +460,7 @@ function TokenVaultRig({
             )}
           </>
         )}
-      </svg>
+      </IsoSvg>
 
       <AnatomyLabels
         width={W}
@@ -487,6 +474,4 @@ function TokenVaultRig({
   )
 }
 
-// Memoised: the players re-render on visibility and run state; the drawing
-// only needs to when its view, labels or hover state change.
 export default memo(TokenVaultRig)

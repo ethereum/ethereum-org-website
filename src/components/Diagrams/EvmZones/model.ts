@@ -46,7 +46,6 @@ export const EVM_ZONE_OF: Record<EvmZonesPart, EvmZone> = {
 
 export type MachineStatus = "empty" | "in-use" | "cleared"
 export type CodeStatus = "not-loaded" | "loaded" | "unchanged"
-export type StorageStatus = "no-writes" | "written"
 
 export interface EvmZonesView {
   step: number
@@ -66,9 +65,7 @@ export interface EvmZonesView {
   storing: boolean
   machine: MachineStatus
   code: CodeStatus
-  storage: StorageStatus
   litPart: EvmZonesPart | null
-  captionKey: string
 }
 
 export const getEvmZonesView = (requestedStep: number): EvmZonesView => {
@@ -91,7 +88,6 @@ export const getEvmZonesView = (requestedStep: number): EvmZonesView => {
     storing: motion === "store",
     machine: running ? "in-use" : step === 4 ? "cleared" : "empty",
     code: step === 0 ? "not-loaded" : step === 1 ? "loaded" : "unchanged",
-    storage: step >= 3 ? "written" : "no-writes",
     litPart: (
       {
         idle: null,
@@ -101,7 +97,6 @@ export const getEvmZonesView = (requestedStep: number): EvmZonesView => {
         end: "deck",
       } as const
     )[motion],
-    captionKey: `evm-zones-step-${motion}`,
   }
 }
 

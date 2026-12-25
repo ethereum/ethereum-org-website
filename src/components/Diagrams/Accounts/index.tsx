@@ -20,19 +20,9 @@ export interface AccountsDiagramProps {
  * its EVM code. Presets compare an externally owned account (empty storage,
  * no code) with a contract account.
  */
-const AccountsDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: AccountsDiagramProps) => (
+const AccountsDiagram = (props: AccountsDiagramProps) => (
   <DiagramMessages prefix="accounts">
-    <AccountsPlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <AccountsPlayer {...props} />
   </DiagramMessages>
 )
 

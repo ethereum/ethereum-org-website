@@ -18,6 +18,7 @@ import {
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 import { Button } from "@/components/ui/buttons/Button"
 
+import type { ErasureCodingDiagramProps } from "."
 import ErasureRig from "./erasure-rig"
 import {
   DEFAULT_VALUES,
@@ -35,17 +36,7 @@ import {
   VALUE_MIN,
 } from "./model"
 
-const IDLE_STEP = 0
 const STEP_BUTTON = "size-7 min-h-7 shrink-0 p-0"
-
-interface ErasureCodingPlayerProps {
-  initialPreset?: LossPresetId
-  /** Step to start on (0 = idle), for stories. */
-  initialStep?: number
-  initialValues?: number[]
-  fig?: number
-  className?: string
-}
 
 /**
  * The polynomial.png replacement: four data values, the cubic through
@@ -53,11 +44,11 @@ interface ErasureCodingPlayerProps {
  */
 export function ErasureCodingPlayer({
   initialPreset = "data",
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   initialValues = DEFAULT_VALUES,
   fig,
   className,
-}: ErasureCodingPlayerProps) {
+}: ErasureCodingDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
@@ -66,8 +57,7 @@ export function ErasureCodingPlayer({
 
   const [presetId, setPresetId] = useState<LossPresetId>(initialPreset)
   const [values, setValues] = useState(initialValues)
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, goTo, transport } = useStepPlayer({
     last: ERASURE_LAST_STEP,
     initial: initialStep,
     paused: !inView.visible,
@@ -225,14 +215,7 @@ export function ErasureCodingPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={ERASURE_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="peer-das erasure transport"
         />
       }

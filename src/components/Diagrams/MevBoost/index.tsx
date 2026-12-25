@@ -16,13 +16,9 @@ export interface MevBoostDiagramProps {
  * builders bid, MEV-Boost passes on the best header, the proposer signs it
  * blind, and the relay publishes the full block.
  */
-const MevBoostDiagram = ({
-  initialStep,
-  fig,
-  className,
-}: MevBoostDiagramProps) => (
+const MevBoostDiagram = (props: MevBoostDiagramProps) => (
   <DiagramMessages prefix="mev-boost">
-    <MevBoostPlayer initialStep={initialStep} fig={fig} className={className} />
+    <MevBoostPlayer {...props} />
   </DiagramMessages>
 )
 

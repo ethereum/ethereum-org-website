@@ -19,6 +19,7 @@ import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
 import { numberFormat } from "@/lib/utils/numbers"
 
+import type { VendingMachineDiagramProps } from "."
 import {
   getVendingMachineValues,
   getVendingMachineView,
@@ -29,19 +30,8 @@ import {
   VENDING_MACHINE_PRESET_IDS,
   VENDING_MACHINE_PRESETS,
   type VendingMachinePart,
-  type VendingMachinePresetId,
 } from "./model"
 import VendingMachineRig from "./rig"
-
-const IDLE_STEP = 0
-
-interface VendingMachinePlayerProps {
-  initialPreset?: VendingMachinePresetId
-  /** Step to start on (0 = idle, 1-4), for stories. */
-  initialStep?: number
-  fig?: number
-  className?: string
-}
 
 /**
  * The smart-contract vending machine: choose a cupcake, pay, the machine
@@ -49,10 +39,10 @@ interface VendingMachinePlayerProps {
  */
 export function VendingMachinePlayer({
   initialPreset = "enough",
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: VendingMachinePlayerProps) {
+}: VendingMachineDiagramProps) {
   const t = useTranslations("component-diagrams")
   const locale = useLocale()
   const format = useDiagramFormat()
@@ -60,8 +50,7 @@ export function VendingMachinePlayer({
   const inView = useDiagramInView<HTMLDivElement>()
 
   const [presetId, setPresetId] = useState(initialPreset)
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, goTo, transport } = useStepPlayer({
     last: VENDING_MACHINE_LAST_STEP,
     initial: initialStep,
     dwellMs: 3500,
@@ -179,14 +168,7 @@ export function VendingMachinePlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={VENDING_MACHINE_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="vending-machine transport"
         />
       }

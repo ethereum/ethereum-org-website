@@ -1,5 +1,4 @@
 import { memo, type ReactNode, useId } from "react"
-import { useTranslations } from "next-intl"
 
 import { cn } from "@/lib/utils/cn"
 
@@ -9,9 +8,6 @@ import {
   type AnatomyLabelSpot,
   anatomyStroke,
   DIAGRAM_COLOR,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
   IsoCylinder,
   IsoDefs,
   isoDetail,
@@ -20,8 +16,9 @@ import {
   isoProjection,
   isoShadow,
   IsoSolid,
-  type Point,
+  IsoSvg,
   r1,
+  RevertedTag,
 } from "../anatomy"
 import { usePartState } from "../diagram-hover"
 
@@ -46,17 +43,9 @@ import {
 
 const { width: W, height: H } = GAS_EVM_SIZE
 const PROJECTION = isoProjection(112, 78)
-const { P, path, box, cylinder, footprint } = PROJECTION
+const { P, path, box, cylinder, footprint, onFront, onTop } = PROJECTION
 const D = isoDetail(PROJECTION)
 const SHADOW = "gas-evm-shadow"
-
-const pts = (...ps: Point[]) => ps.map((p) => p.join(",")).join(" ")
-/** Quad on a front (y = const) face. */
-const onFront = (y: number, x0: number, x1: number, z0: number, z1: number) =>
-  pts(P(x0, y, z0), P(x1, y, z0), P(x1, y, z1), P(x0, y, z1))
-/** Quad on a top (z = const) face. */
-const onTop = (z: number, x0: number, x1: number, y0: number, y1: number) =>
-  pts(P(x0, y0, z), P(x1, y0, z), P(x1, y1, z), P(x0, y1, z))
 
 /* ---------- Geometry ---------- */
 
@@ -130,16 +119,8 @@ const STORAGE_DETAIL = (
 
 /* ---------- Labels: each rises from its part's top back corner ---------- */
 
-// Where the plate's front edge is, at a screen x: labels below the plate sit
-// clear of it across their whole width (the edge slopes down to the right).
-const [edgeX0, edgeY0] = P(0, PLATE_D, -8)
-const [edgeX1, edgeY1] = P(PLATE_W, PLATE_D, -8)
-const belowPlate = (x: number, halfWidth = 48) => {
-  const at = Math.min(Math.max(x + halfWidth, edgeX0), edgeX1)
-  return r1(
-    edgeY0 + ((at - edgeX0) / (edgeX1 - edgeX0)) * (edgeY1 - edgeY0) + 8
-  )
-}
+/** A y just below the plate's sloping front edge, across a label's width. */
+const belowPlate = PROJECTION.belowPlate(PLATE_W, PLATE_D)
 
 const SPOTS: AnatomyLabelSpot[] = [
   {
@@ -188,31 +169,16 @@ const SPOTS: AnatomyLabelSpot[] = [
   },
 ]
 
-const pct = (n: number, of: number) => `${r1((n / of) * 100)}%`
-
 interface GasEvmRigProps {
   view: GasEvmView
   runKey: string
   labels: Record<GasEvmPart, ReactNode>
   definitions: Record<GasEvmPart, ReactNode>
-  className?: string
 }
 
-function GasEvmRig({
-  view,
-  runKey,
-  labels,
-  definitions,
-  className,
-}: GasEvmRigProps) {
-  const t = useTranslations("component-diagrams")
+function GasEvmRig({ view, runKey, labels, definitions }: GasEvmRigProps) {
   const id = useId()
-  const { state, dimmed } = usePartState(view.litPart)
-  const part = (name: GasEvmPart) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
+  const { state, part } = usePartState(view.litPart)
 
   // Written values are a stronger blue (machine and world state), not orange:
   // orange is only ever gas.
@@ -226,14 +192,8 @@ function GasEvmRig({
         : anatomyFill("entity", "top")
 
   return (
-    <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+    <div className="relative">
+      <IsoSvg width={W} height={H}>
         <IsoDefs id={SHADOW} />
         {GROUND_SHADOW}
         <g {...part("deck")}>
@@ -343,7 +303,7 @@ function GasEvmRig({
             }}
           />
         </g>
-      </svg>
+      </IsoSvg>
 
       <AnatomyLabels
         width={W}
@@ -354,21 +314,9 @@ function GasEvmRig({
         litId={view.litPart}
       />
 
-      {view.failed && (
-        <span
-          className="absolute -translate-x-1/2 -translate-y-1/2 animate-diagram-pop rounded-base border border-diagram-revert bg-diagram-entity-fill px-2 py-0.5 text-sm font-bold whitespace-nowrap text-diagram-revert motion-reduce:animate-none rtl:translate-x-1/2"
-          style={{
-            insetInlineStart: pct(REVERTED_AT[0], W),
-            top: pct(REVERTED_AT[1], H),
-          }}
-        >
-          {t("diagram-reverted")}
-        </span>
-      )}
+      {view.failed && <RevertedTag at={REVERTED_AT} width={W} height={H} />}
     </div>
   )
 }
 
-// Memoised: the player re-renders on visibility and run state; the drawing
-// only needs to when its view, labels or hover state change.
 export default memo(GasEvmRig)

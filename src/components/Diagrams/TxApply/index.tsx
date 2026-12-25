@@ -16,13 +16,9 @@ export interface TxApplyDiagramProps {
  * example: Bob sends Alice 1 ETH, pays a 0.0042 ETH fee (0.00399 ETH burned,
  * 0.00021 ETH tip to the validator), and his nonce goes up by one.
  */
-const TxApplyDiagram = ({
-  initialStep,
-  fig,
-  className,
-}: TxApplyDiagramProps) => (
+const TxApplyDiagram = (props: TxApplyDiagramProps) => (
   <DiagramMessages prefix="tx-apply">
-    <TxApplyPlayer initialStep={initialStep} fig={fig} className={className} />
+    <TxApplyPlayer {...props} />
   </DiagramMessages>
 )
 

@@ -17,6 +17,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { BlockStateDiagramProps } from "."
 import {
   BLOCK_STATE_LAST_STEP,
   BLOCK_STATE_PARTS,
@@ -32,39 +33,18 @@ import {
 } from "./model"
 import BlockStateRig from "./rig"
 
-/** Step 0 is idle; steps 1 to BLOCK_STATE_LAST_STEP. */
-const IDLE_STEP = 0
-
-interface BlockStatePlayerProps {
-  /** Scenario to start on, for stories. */
-  initialPreset?: BlockStatePresetId
-  /** Step to start on (0 = idle, 1-4), for stories. */
-  initialStep?: number
-  /** Figure number on the page, if the page numbers its figures. */
-  fig?: number
-  className?: string
-}
-
-/**
- * The tx-block.png replacement: a block's three transactions apply to the
- * world state one at a time, in block order, each to the state the previous
- * one left, and the result is world state t+1. In the "revert" scenario the
- * second transaction's contract call reverts: its value transfer is undone,
- * but its fee is paid and the sender's nonce goes up.
- */
 export function BlockStatePlayer({
   initialPreset = BLOCK_STATE_PRESET_IDS[0],
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: BlockStatePlayerProps) {
+}: BlockStateDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
   const inView = useDiagramInView<HTMLDivElement>()
   const [presetId, setPresetId] = useState<BlockStatePresetId>(initialPreset)
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, reset, transport } = useStepPlayer({
     last: BLOCK_STATE_LAST_STEP,
     initial: initialStep,
     paused: !inView.visible,
@@ -174,14 +154,7 @@ export function BlockStatePlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={BLOCK_STATE_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="block-state transport"
         />
       }

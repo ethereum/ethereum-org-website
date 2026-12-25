@@ -16,6 +16,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { GasTxDiagramProps } from "."
 import {
   GAS_TX_IDLE_STEP,
   GAS_TX_PARTS,
@@ -26,11 +27,6 @@ import {
   getGasTxView,
 } from "./model"
 import GasTxRig from "./rig"
-
-// Each step's animation is 500-700ms (plus a 700ms delay for the tank in
-// step 3); the rest is reading time.
-const STEP_DWELL_MS = 2000
-const STEP_DWELL_REDUCED_MS = 2400
 
 const LAST_STEP = GAS_TX_STEPS.length - 1
 
@@ -59,14 +55,6 @@ const LABELS: Record<GasTxPart, { label: string; definition: string }> = {
   },
 }
 
-interface GasTxPlayerProps {
-  initialPreset?: GasTxPresetId
-  initialStep?: number
-  /** Figure number on the page, if the page numbers its figures. */
-  fig?: number
-  className?: string
-}
-
 /**
  * The gas-tx diagram as a fuel rig: presets, playback, the isometric drawing
  * with its labels, readout and caption, all from one model view.
@@ -76,18 +64,16 @@ export function GasTxPlayer({
   initialStep = GAS_TX_IDLE_STEP,
   fig,
   className,
-}: GasTxPlayerProps) {
+}: GasTxDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const inView = useDiagramInView<HTMLDivElement>()
 
   const [presetId, setPresetId] = useState<GasTxPresetId>(initialPreset)
-  const { step, isRunning, run, goTo, reset } = useStepPlayer({
+  const { step, isRunning, run, reset, transport } = useStepPlayer({
     idle: GAS_TX_IDLE_STEP,
     last: LAST_STEP,
     initial: initialStep,
-    dwellMs: STEP_DWELL_MS,
-    dwellReducedMs: STEP_DWELL_REDUCED_MS,
     paused: !inView.visible,
   })
 
@@ -115,8 +101,6 @@ export function GasTxPlayer({
     return { labels, definitions, parts }
   }, [t])
 
-  // Every caption this preset can show, so the caption area keeps the height
-  // of the longest one.
   const allCaptions = [GAS_TX_IDLE_STEP, ...GAS_TX_STEPS.keys()].map((i) => {
     const v = getGasTxView(presetId, i)
     return t(v.captionKey, valuesFor(v))
@@ -168,14 +152,7 @@ export function GasTxPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={step + 1}
-          total={GAS_TX_STEPS.length}
-          onPrevious={() => goTo(step - 1)}
-          onNext={() => goTo(step + 1)}
-          onReset={reset}
-          canGoPrevious={step > 0}
-          canGoNext={step < LAST_STEP}
-          canReset={step !== GAS_TX_IDLE_STEP}
+          {...transport}
           eventAction="gas-tx transport"
         />
       }

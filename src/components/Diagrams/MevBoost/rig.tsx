@@ -5,9 +5,6 @@ import { cn } from "@/lib/utils/cn"
 import {
   AnatomyLabels,
   type AnatomyLabelSpot,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
   IsoDefs,
   isoDetail,
   IsoPipe,
@@ -15,7 +12,7 @@ import {
   isoProjection,
   isoShadow,
   IsoSolid,
-  type Point,
+  IsoSvg,
 } from "../anatomy"
 import { usePartState } from "../diagram-hover"
 
@@ -41,7 +38,7 @@ import {
 
 const { width: W, height: H } = MEV_BOOST_SIZE
 const PROJECTION = isoProjection(185, 30)
-const { P, line, path, box, footprint } = PROJECTION
+const { P, path, box, footprint, pathLink, pointLink } = PROJECTION
 const D = isoDetail(PROJECTION)
 const SHADOW = "mev-boost-shadow"
 
@@ -87,15 +84,6 @@ interface Link {
   d: string
   back: string
 }
-const pathLink = (z: number, ...xy: [number, number][]): Link => ({
-  d: path(z, ...xy),
-  back: path(z, ...[...xy].reverse()),
-})
-const pointLink = (...ps: Point[]): Link => ({
-  d: line(...ps),
-  back: line(...[...ps].reverse()),
-})
-
 const LINKS: Record<MevBoostLink, Link> = {
   // Proposer's end face to MEV-Boost's start face.
   boost: pathLink(10, [44, 165], [62, 165], [62, 148]),
@@ -196,22 +184,10 @@ interface MevBoostRigProps {
   runKey: string
   labels: Record<MevBoostPart, ReactNode>
   definitions: Record<MevBoostPart, ReactNode>
-  className?: string
 }
 
-function MevBoostRig({
-  view,
-  runKey,
-  labels,
-  definitions,
-  className,
-}: MevBoostRigProps) {
-  const { state, dimmed } = usePartState(view.litPart)
-  const part = (name: MevBoostPart) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
+function MevBoostRig({ view, runKey, labels, definitions }: MevBoostRigProps) {
+  const { state, part } = usePartState(view.litPart)
   const pipe = (name: MevBoostLink, owner: MevBoostPart) => (
     <IsoPipe
       d={LINKS[name].d}
@@ -227,14 +203,8 @@ function MevBoostRig({
     state(name) === "hover" ? "hover" : "rest"
 
   return (
-    <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+    <div className="relative">
+      <IsoSvg width={W} height={H}>
         <IsoDefs id={SHADOW} />
         {SHADOWS}
 
@@ -340,7 +310,7 @@ function MevBoostRig({
         <g {...part("proposer")}>{pipe("boost", "proposer")}</g>
 
         <g {...part("network")}>{pipe("publish", "network")}</g>
-      </svg>
+      </IsoSvg>
 
       <AnatomyLabels
         width={W}
@@ -354,6 +324,4 @@ function MevBoostRig({
   )
 }
 
-// Memoised: the player re-renders on visibility and run state; the drawing
-// only needs to when its view, labels or hover state change.
 export default memo(MevBoostRig)

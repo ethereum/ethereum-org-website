@@ -8,9 +8,7 @@ import {
   type AnatomyLabelSpot,
   anatomyStroke,
   DIAGRAM_COLOR,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
+  ISO_POP_CLASS,
   IsoDefs,
   isoDetail,
   IsoPipe,
@@ -18,8 +16,7 @@ import {
   isoProjection,
   isoShadow,
   IsoSolid,
-  type Point,
-  r1,
+  IsoSvg,
 } from "../anatomy"
 import { usePartState } from "../diagram-hover"
 
@@ -45,14 +42,9 @@ import {
 
 const { width: W, height: H } = ATTESTATIONS_SIZE
 const PROJECTION = isoProjection(200, 60)
-const { P, path, box, footprint } = PROJECTION
+const { P, path, box, footprint, onTop } = PROJECTION
 const D = isoDetail(PROJECTION)
 const SHADOW = "attestations-shadow"
-
-const pts = (...ps: Point[]) => ps.map((p) => p.join(",")).join(" ")
-/** Quad on a top (z = const) face. */
-const onTop = (z: number, x0: number, x1: number, y0: number, y1: number) =>
-  pts(P(x0, y0, z), P(x1, y0, z), P(x1, y1, z), P(x0, y1, z))
 
 type Dims = [number, number, number, number, number, number]
 
@@ -71,11 +63,6 @@ const AGG_X = 80
 const AGG_W = 24
 const AGG_D = 18
 const AGG_H = 24
-/** Committee B's offline member (position 2): it never attests. */
-const OFFLINE: { committee: CommitteeId; index: number } = {
-  committee: "b",
-  index: COMMITTEE_BITS.b.findIndex((bit) => bit === 0),
-}
 
 const validatorDims = (id: CommitteeId, i: number): Dims => [
   VALIDATOR_X[i],
@@ -112,8 +99,6 @@ const COMMITTEES = (["a", "b"] as const).map((id) => {
   const stubs = centres
     .slice(1)
     .map((cx, k) => ({ k: k + 1, d: path(4, [cx, front], [cx, bus]) }))
-  const isOffline = (k: number) =>
-    OFFLINE.committee === id && OFFLINE.index === k
   return {
     id,
     validators: VALIDATOR_X.map((_, i) => box(...validatorDims(id, i))),
@@ -130,7 +115,7 @@ const COMMITTEES = (["a", "b"] as const).map((id) => {
     subnet: [busPath, ...stubs.map((s) => s.d)].join(" "),
     subnetFlow: [
       busPath,
-      ...stubs.filter((s) => !isOffline(s.k)).map((s) => s.d),
+      ...stubs.filter((s) => COMMITTEE_BITS[id][s.k]).map((s) => s.d),
     ].join(" "),
   }
 })
@@ -236,16 +221,8 @@ const HEAD_DETAIL = D.inset([SLOT_X[0], BLOCK_Y, BLOCK_H, BLOCK_W, BLOCK_D], 3)
 
 /* ---------- Labels: outside the plate, short leaders ---------- */
 
-// The plate's front-right edge, at the bottom of its side.
-const [edgeX0, edgeY0] = P(0, PLATE_D, -8)
-const [edgeX1, edgeY1] = P(PLATE_W, PLATE_D, -8)
-/** A y just below that edge, across a label's width. */
-const belowPlate = (x: number, halfWidth = 40) => {
-  const at = Math.min(Math.max(x + halfWidth, edgeX0), edgeX1)
-  return r1(
-    edgeY0 + ((at - edgeX0) / (edgeX1 - edgeX0)) * (edgeY1 - edgeY0) + 8
-  )
-}
+/** A y just below the plate's sloping front edge, across a label's width. */
+const belowPlate = PROJECTION.belowPlate(PLATE_W, PLATE_D)
 
 const blockSpot = (slot: number): AnatomyLabelSpot => {
   const target = P(SLOT_CENTRE[slot], BLOCK_Y + BLOCK_D, 0)
@@ -253,7 +230,7 @@ const blockSpot = (slot: number): AnatomyLabelSpot => {
     id: "block",
     tone: "neutral",
     target,
-    anchor: [target[0], belowPlate(target[0])],
+    anchor: [target[0], belowPlate(target[0], 40)],
     placement: "below",
   }
 }
@@ -316,27 +293,18 @@ interface AttestationsRigProps {
   runKey: string
   labels: Record<AttestationsPart, ReactNode>
   definitions: Record<AttestationsPart, ReactNode>
-  className?: string
 }
 
 // Signed bits are a stronger blue; orange is only ever gas.
 const SIGNED_FILL = `color-mix(in oklab, ${DIAGRAM_COLOR.entity} 65%, ${DIAGRAM_COLOR.bg})`
-const POP =
-  "animate-diagram-pop [transform-box:fill-box] [transform-origin:center] motion-reduce:animate-none"
 
 function AttestationsRig({
   view,
   runKey,
   labels,
   definitions,
-  className,
 }: AttestationsRigProps) {
-  const { state, dimmed } = usePartState(view.litPart)
-  const part = (name: AttestationsPart) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
+  const { state, part } = usePartState(view.litPart)
   const pops = (motion: AttestationsView["motion"]) => view.motion === motion
 
   const cellFill = (bit: number) =>
@@ -348,7 +316,7 @@ function AttestationsRig({
     view.attestationsShown && (
       <g
         key={pops("generate") ? `${runKey}-${members[0]}` : members[0]}
-        className={cn("pointer-events-none", pops("generate") && POP)}
+        className={cn("pointer-events-none", pops("generate") && ISO_POP_CLASS)}
       >
         {members.map((k) =>
           COMMITTEE_BITS[c.id][k] ? (
@@ -369,11 +337,8 @@ function AttestationsRig({
         {c.validators.map((v, i) => (
           <g
             key={v.top}
-            style={
-              OFFLINE.committee === c.id && OFFLINE.index === i
-                ? { opacity: 0.45 }
-                : undefined
-            }
+            // An offline member (bit 0) never attests.
+            style={COMMITTEE_BITS[c.id][i] ? undefined : { opacity: 0.45 }}
           >
             <IsoSolid box={v} hue="entity" state={state("validators")} />
           </g>
@@ -388,7 +353,7 @@ function AttestationsRig({
             key={pops("aggregate") ? runKey : "bits"}
             className={cn(
               anatomyStroke("entity", "lit"),
-              pops("aggregate") && POP
+              pops("aggregate") && ISO_POP_CLASS
             )}
           >
             {c.cells.map((cell, k) => (
@@ -416,14 +381,8 @@ function AttestationsRig({
   )
 
   return (
-    <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+    <div className="relative">
+      <IsoSvg width={W} height={H}>
         <IsoDefs id={SHADOW} />
         {GROUND_SHADOW}
         <IsoPlate box={PLATE} />
@@ -490,7 +449,7 @@ function AttestationsRig({
             state={state("block")}
           />
           {EMPTY_SLOT.map((slot, i) =>
-            view.blockSlot === i + 1 ? null : (
+            view.inclusionDelay === i + 1 ? null : (
               <polygon
                 key={slot}
                 points={slot}
@@ -500,19 +459,19 @@ function AttestationsRig({
               />
             )
           )}
-          {view.blockSlot !== null && (
+          {view.inclusionDelay !== null && (
             <g
               key={pops("include") ? runKey : "block"}
-              className={cn(pops("include") && POP)}
+              className={cn(pops("include") && ISO_POP_CLASS)}
               style={pops("include") ? { animationDelay: "500ms" } : undefined}
             >
               <IsoSolid
-                box={NEW_BLOCK[view.blockSlot - 1]}
+                box={NEW_BLOCK[view.inclusionDelay - 1]}
                 hue="neutral"
                 state={state("block")}
               />
               <g className={anatomyStroke("entity", "lit")}>
-                {BLOCK_CELLS[view.blockSlot - 1].map((row, r) =>
+                {BLOCK_CELLS[view.inclusionDelay - 1].map((row, r) =>
                   row.map((cell, k) => (
                     <polygon
                       key={cell}
@@ -527,7 +486,7 @@ function AttestationsRig({
             </g>
           )}
         </g>
-      </svg>
+      </IsoSvg>
 
       <AnatomyLabels
         width={W}
@@ -541,6 +500,4 @@ function AttestationsRig({
   )
 }
 
-// Memoised: the player re-renders on visibility and run state; the drawing
-// only needs to when its view, labels or hover state change.
 export default memo(AttestationsRig)

@@ -17,6 +17,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { VaultInterfaceDiagramProps } from "."
 import {
   getInterfaceView,
   getVaultInterfaceValues,
@@ -28,16 +29,6 @@ import {
 import TokenVaultRig from "./rig"
 import { useVaultParts } from "./use-vault-parts"
 
-const IDLE_STEP = 0
-
-interface VaultInterfacePlayerProps {
-  initialPreset?: InterfacePresetId
-  /** Step to start on (0 = idle), for stories. */
-  initialStep?: number
-  fig?: number
-  className?: string
-}
-
 /**
  * The map-of-erc-4626.png replacement: for deposit, mint, withdraw or
  * redeem, check the account's limit, preview the result, make the call and
@@ -45,10 +36,10 @@ interface VaultInterfacePlayerProps {
  */
 export function VaultInterfacePlayer({
   initialPreset = "deposit",
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: VaultInterfacePlayerProps) {
+}: VaultInterfaceDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
@@ -56,8 +47,7 @@ export function VaultInterfacePlayer({
   const { labels, definitions, parts } = useVaultParts("interface")
 
   const [presetId, setPresetId] = useState<InterfacePresetId>(initialPreset)
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, reset, transport } = useStepPlayer({
     last: INTERFACE_LAST_STEP,
     initial: initialStep,
     paused: !inView.visible,
@@ -120,14 +110,7 @@ export function VaultInterfacePlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={INTERFACE_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="token-vault-interface transport"
         />
       }

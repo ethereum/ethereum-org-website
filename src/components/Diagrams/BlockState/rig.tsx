@@ -1,5 +1,4 @@
 import { memo, type ReactNode } from "react"
-import { useTranslations } from "next-intl"
 
 import { cn } from "@/lib/utils/cn"
 
@@ -7,9 +6,6 @@ import {
   AnatomyLabels,
   type AnatomyLabelSpot,
   type AnatomyState,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
   IsoDefs,
   isoDetail,
   IsoPipe,
@@ -17,7 +13,9 @@ import {
   isoProjection,
   isoShadow,
   IsoSolid,
+  IsoSvg,
   r1,
+  RevertedTag,
 } from "../anatomy"
 import { usePartState } from "../diagram-hover"
 
@@ -195,15 +193,12 @@ const SPOTS: AnatomyLabelSpot[] = [
   spot("pipe", "gas", P(104, PIPE_Y, PIPE_Z), 70, "above"),
 ]
 
-const pct = (n: number, of: number) => `${r1((n / of) * 100)}%`
-
 interface BlockStateRigProps {
   view: BlockStateView
   /** Changes on every step, to restart one-shot animations. */
   runKey: string
   labels: Record<BlockStatePart, ReactNode>
   definitions: Record<BlockStatePart, ReactNode>
-  className?: string
 }
 
 function BlockStateRig({
@@ -211,15 +206,8 @@ function BlockStateRig({
   runKey,
   labels,
   definitions,
-  className,
 }: BlockStateRigProps) {
-  const t = useTranslations("component-diagrams")
-  const { state, dimmed } = usePartState(view.litPart)
-  const part = (name: BlockStatePart) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
+  const { state, part } = usePartState(view.litPart)
   const blockState = state("block")
   const slabState = (index: number): AnatomyState =>
     blockState === "hover" ? "hover" : view.active === index ? "lit" : "rest"
@@ -229,14 +217,8 @@ function BlockStateRig({
   const revertingNow = view.motion === "tx2-revert"
 
   return (
-    <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+    <div className="relative">
+      <IsoSvg width={W} height={H}>
         <IsoDefs id={SHADOW} />
         {GROUND_SHADOW}
 
@@ -302,7 +284,7 @@ function BlockStateRig({
           <IsoSolid box={CONTRACT} hue="entity" state={state("contract")} />
           {CONTRACT_DETAIL}
         </g>
-      </svg>
+      </IsoSvg>
 
       <AnatomyLabels
         width={W}
@@ -316,21 +298,15 @@ function BlockStateRig({
       {/* The contract call reverted: its value transfer is undone. In its
           own step the tag waits for the value to arrive first. */}
       {view.revertedTx !== null && (
-        <span
-          className="absolute -translate-x-1/2 -translate-y-1/2 animate-diagram-pop rounded-base border border-diagram-revert bg-diagram-entity-fill px-2 py-0.5 text-sm font-bold whitespace-nowrap text-diagram-revert motion-reduce:animate-none rtl:translate-x-1/2"
-          style={{
-            insetInlineStart: pct(REVERTED_AT[0], W),
-            top: pct(REVERTED_AT[1], H),
-            animationDelay: revertingNow ? "700ms" : "0ms",
-          }}
-        >
-          {t("diagram-reverted")}
-        </span>
+        <RevertedTag
+          at={REVERTED_AT}
+          width={W}
+          height={H}
+          delay={revertingNow ? 700 : 0}
+        />
       )}
     </div>
   )
 }
 
-// Memoised: the player re-renders on visibility and run state; the drawing
-// only needs to when its view, labels or hover state change.
 export default memo(BlockStateRig)

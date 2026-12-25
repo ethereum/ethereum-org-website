@@ -16,6 +16,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { TxApplyDiagramProps } from "."
 import {
   getTxApplyValues,
   getTxApplyView,
@@ -27,33 +28,21 @@ import {
 } from "./model"
 import TxApplyRig from "./rig"
 
-/** Step 0 is idle; steps 1 to TX_APPLY_LAST_STEP. */
-const IDLE_STEP = 0
-
-interface TxApplyPlayerProps {
-  /** Step to start on (0 = idle, 1-4), for stories. */
-  initialStep?: number
-  /** Figure number on the page, if the page numbers its figures. */
-  fig?: number
-  className?: string
-}
-
 /**
  * The tx.png replacement: a signed transaction moves the world state from t
  * to t+1. Value flows to the recipient, the fee splits into a burn and a tip,
  * and the sender's nonce goes up by one.
  */
 export function TxApplyPlayer({
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: TxApplyPlayerProps) {
+}: TxApplyDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
   const inView = useDiagramInView<HTMLDivElement>()
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, transport } = useStepPlayer({
     last: TX_APPLY_LAST_STEP,
     initial: initialStep,
     paused: !inView.visible,
@@ -133,14 +122,7 @@ export function TxApplyPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={TX_APPLY_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="tx-apply transport"
         />
       }

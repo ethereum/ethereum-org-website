@@ -108,7 +108,7 @@ export interface GasEvmView {
 
 export const getGasEvmView = (
   presetId: GasEvmPresetId,
-  requestedStep: number
+  stepIndex: number
 ): GasEvmView => {
   const { gasLimit } = GAS_EVM_PRESETS[presetId]
 
@@ -121,10 +121,6 @@ export const getGasEvmView = (
     else left -= ins.cost
   })
   const lastStep = failAt !== null ? failAt + 1 : PROGRAM.length
-  const stepIndex = Math.min(
-    Math.max(requestedStep, GAS_EVM_IDLE_STEP),
-    lastStep
-  )
 
   // Replay up to the requested step.
   let gasLeft = gasLimit

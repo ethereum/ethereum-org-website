@@ -17,6 +17,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { GasEvmDiagramProps } from "."
 import {
   GAS_EVM_IDLE_STEP,
   GAS_EVM_PRESET_IDS,
@@ -41,14 +42,6 @@ const PARTS: GasEvmPart[] = [
   "storage",
 ]
 
-interface GasEvmPlayerProps {
-  initialPreset?: GasEvmPresetId
-  initialStep?: number
-  /** Figure number on the page, if the page numbers its figures. */
-  fig?: number
-  className?: string
-}
-
 /**
  * The gas.png replacement: an intrinsic draw, then a short program stepping
  * through the EVM, each opcode drawing its cost from the gas supply.
@@ -58,7 +51,7 @@ export function GasEvmPlayer({
   initialStep = GAS_EVM_IDLE_STEP,
   fig,
   className,
-}: GasEvmPlayerProps) {
+}: GasEvmDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
@@ -67,7 +60,7 @@ export function GasEvmPlayer({
   const [presetId, setPresetId] = useState<GasEvmPresetId>(initialPreset)
   // The run's length depends on the preset (out of gas ends early).
   const lastStep = getGasEvmView(presetId, GAS_EVM_IDLE_STEP).lastStep
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
+  const { step, isRunning, run, reset, transport } = useStepPlayer({
     idle: GAS_EVM_IDLE_STEP,
     last: lastStep,
     initial: initialStep,
@@ -104,8 +97,6 @@ export function GasEvmPlayer({
     return { labels, definitions, parts }
   }, [t, format])
 
-  // Every caption this preset can show, so the caption area keeps the height
-  // of the longest one.
   const allCaptions = Array.from({ length: lastStep + 2 }, (_, i) => {
     const v = getGasEvmView(presetId, i - 1)
     return t(v.captionKey, valuesFor(v))
@@ -171,14 +162,7 @@ export function GasEvmPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.stepIndex + 1}
-          total={view.lastStep + 1}
-          onPrevious={() => goTo(step - 1)}
-          onNext={() => goTo(step + 1)}
-          onReset={reset}
-          canGoPrevious={view.stepIndex > 0}
-          canGoNext={!atEnd}
-          canReset={view.stepIndex !== GAS_EVM_IDLE_STEP}
+          {...transport}
           eventAction="gas-evm transport"
         />
       }

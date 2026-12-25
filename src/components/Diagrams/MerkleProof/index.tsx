@@ -18,19 +18,9 @@ export interface MerkleProofDiagramProps {
  * Merkle tree, one value's proof combined with it level by level, and the
  * computed root compared with the stored one.
  */
-const MerkleProofDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: MerkleProofDiagramProps) => (
+const MerkleProofDiagram = (props: MerkleProofDiagramProps) => (
   <DiagramMessages prefix="merkle-proof">
-    <MerkleProofPlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <MerkleProofPlayer {...props} />
   </DiagramMessages>
 )
 

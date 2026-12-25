@@ -23,19 +23,9 @@ export interface GasTxDiagramProps {
  * (drawing included) is server-rendered; its client code loads only on pages
  * that use it (see lazy-player.tsx).
  */
-const GasTxDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: GasTxDiagramProps) => (
+const GasTxDiagram = (props: GasTxDiagramProps) => (
   <DiagramMessages prefix="gas-tx">
-    <GasTxPlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <GasTxPlayer {...props} />
   </DiagramMessages>
 )
 

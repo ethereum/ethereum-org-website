@@ -15,6 +15,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { WebErasDiagramProps } from "."
 import {
   ERA_IDS,
   type EraId,
@@ -26,33 +27,22 @@ import {
 } from "./model"
 import WebErasRig from "./rig"
 
-const IDLE_STEP = 0
-
-interface WebErasPlayerProps {
-  initialPreset?: EraId
-  /** Step to start on (0 = idle), for stories. */
-  initialStep?: number
-  fig?: number
-  className?: string
-}
-
 /**
  * web1, web2 and web3 side by side: choose an era, then step through who
  * stores your data, who can lock you out and where the money goes.
  */
 export function WebErasPlayer({
   initialPreset = "web1",
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: WebErasPlayerProps) {
+}: WebErasDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const inView = useDiagramInView<HTMLDivElement>()
 
   const [era, setEra] = useState<EraId>(initialPreset)
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, reset, transport } = useStepPlayer({
     last: WEB_ERAS_LAST_STEP,
     initial: initialStep,
     dwellMs: 3200,
@@ -126,14 +116,7 @@ export function WebErasPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={WEB_ERAS_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="web-eras transport"
         />
       }

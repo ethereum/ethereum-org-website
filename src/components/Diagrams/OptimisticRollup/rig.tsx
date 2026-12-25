@@ -1,14 +1,11 @@
 import { memo, type ReactNode, useMemo } from "react"
-import { useTranslations } from "next-intl"
 
 import { cn } from "@/lib/utils/cn"
 
 import {
   AnatomyLabels,
   type AnatomyLabelSpot,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
+  ISO_POP_CLASS,
   IsoCylinder,
   IsoDefs,
   isoDetail,
@@ -17,7 +14,9 @@ import {
   isoProjection,
   isoShadow,
   IsoSolid,
+  IsoSvg,
   r1,
+  RevertedTag,
 } from "../anatomy"
 import { usePartState } from "../diagram-hover"
 
@@ -373,8 +372,6 @@ interface OptimisticRollupRigProps {
   className?: string
 }
 
-const POP =
-  "animate-diagram-pop [transform-box:fill-box] [transform-origin:center] motion-reduce:animate-none"
 const FADE =
   "transition-opacity duration-500 ease-out motion-reduce:transition-none"
 /** Deleted state root: faded, its outline dashed. */
@@ -395,13 +392,7 @@ function OptimisticRollupRig({
   dayLabel,
   className,
 }: OptimisticRollupRigProps) {
-  const t = useTranslations("component-diagrams")
-  const { state, dimmed } = usePartState(view.litPart)
-  const part = (name: string) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
+  const { state, part } = usePartState(view.litPart)
   const opt = view.kind === "optimistic" ? view : null
   const zk = view.kind === "zk" ? view : null
   const { motion, posted } = view
@@ -438,19 +429,13 @@ function OptimisticRollupRig({
 
   const popAt = (when: boolean, key: string, delay: number) => ({
     key: when ? runKey : key,
-    className: cn(when && POP),
+    className: cn(when && ISO_POP_CLASS),
     style: when ? { animationDelay: `${delay}ms` } : undefined,
   })
 
   return (
     <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+      <IsoSvg width={W} height={H}>
         <IsoDefs id={SHADOW} />
         {zk ? GROUND_SHADOW_ZK : GROUND_SHADOW}
         <g {...part("l2")}>
@@ -776,7 +761,7 @@ function OptimisticRollupRig({
             })}
           </g>
         )}
-      </svg>
+      </IsoSvg>
 
       {/* Day names under the ticks. HTML, so they read the right way round
           in RTL. */}
@@ -809,21 +794,15 @@ function OptimisticRollupRig({
       {/* The state root L1 deleted (optimistic) or never recorded (ZK), once
           the outcome arrives. */}
       {reverted && (
-        <span
-          className="absolute -translate-x-1/2 -translate-y-1/2 animate-diagram-pop rounded-base border border-diagram-revert bg-diagram-entity-fill px-2 py-0.5 text-sm font-bold whitespace-nowrap text-diagram-revert motion-reduce:animate-none rtl:translate-x-1/2"
-          style={{
-            insetInlineStart: pctX(REVERTED_AT[0]),
-            top: pctY(REVERTED_AT[1]),
-            animationDelay: `${outcomeDelay}ms`,
-          }}
-        >
-          {t("diagram-reverted")}
-        </span>
+        <RevertedTag
+          at={REVERTED_AT}
+          width={W}
+          height={H}
+          delay={outcomeDelay}
+        />
       )}
     </div>
   )
 }
 
-// Memoised: the player re-renders on visibility and run state; the drawing
-// only needs to when its view, labels or hover state change.
 export default memo(OptimisticRollupRig)

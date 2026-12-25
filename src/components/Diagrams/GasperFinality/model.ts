@@ -87,10 +87,8 @@ export type CheckpointState =
   | "finalized"
 
 export interface GasperFinalityView {
-  preset: GasperFinalityPresetId
+  /** Also the index of the epoch it plays (0 at idle: epoch n). */
   step: number
-  /** Index of the epoch this step plays (0 at idle: epoch n). */
-  epoch: number
   /** Per drawn epoch (n to n+4). */
   checkpoints: CheckpointState[]
   /** Attesting share per epoch, whole percent; null before it is played.
@@ -147,9 +145,7 @@ export const getGasperFinalityView = (
     step === 1 ? "first" : step === GASPER_FINALITY_LAST_STEP ? "last" : "next"
 
   return {
-    preset,
     step,
-    epoch: step,
     checkpoints,
     shares: EPOCH_NAMES.map((_, i) =>
       i === 0 || i > step ? null : PRESET_SHARES[preset][i - 1]

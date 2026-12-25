@@ -16,6 +16,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { RollupCostDiagramProps } from "."
 import {
   BATCH_SIZES,
   type BatchSize,
@@ -28,30 +29,20 @@ import {
 } from "./model"
 import RollupCostRig from "./rig"
 
-const IDLE_STEP = 0
 const DASH = "–"
-
-interface RollupCostPlayerProps {
-  initialPreset?: BatchSize
-  /** Step to start on (0 = idle), for stories. */
-  initialStep?: number
-  fig?: number
-  className?: string
-}
 
 export function RollupCostPlayer({
   initialPreset = 100,
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: RollupCostPlayerProps) {
+}: RollupCostDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const inView = useDiagramInView<HTMLDivElement>()
 
   const [count, setCount] = useState<BatchSize>(initialPreset)
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, transport } = useStepPlayer({
     last: ROLLUP_COST_LAST_STEP,
     initial: initialStep,
     dwellMs: 3500,
@@ -142,14 +133,7 @@ export function RollupCostPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={ROLLUP_COST_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="rollup-cost transport"
         />
       }

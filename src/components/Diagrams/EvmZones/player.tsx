@@ -15,6 +15,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { EvmZonesDiagramProps } from "."
 import {
   EVM_ZONE_OF,
   EVM_ZONES_LAST_STEP,
@@ -27,33 +28,16 @@ import {
 } from "./model"
 import EvmZonesRig from "./rig"
 
-/** Step 0 is idle; steps 1 to EVM_ZONES_LAST_STEP. */
-const IDLE_STEP = 0
-
-interface EvmZonesPlayerProps {
-  /** Step to start on (0 = idle, 1-4), for stories. */
-  initialStep?: number
-  /** Figure number on the page, if the page numbers its figures. */
-  fig?: number
-  className?: string
-}
-
-/**
- * The evm.png replacement: one call through the EVM, showing which zone
- * keeps what. Machine state fills and then clears, the code never changes,
- * and the storage write is all that survives.
- */
 export function EvmZonesPlayer({
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: EvmZonesPlayerProps) {
+}: EvmZonesDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
   const inView = useDiagramInView<HTMLDivElement>()
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, transport } = useStepPlayer({
     last: EVM_ZONES_LAST_STEP,
     initial: initialStep,
     paused: !inView.visible,
@@ -117,14 +101,7 @@ export function EvmZonesPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={EVM_ZONES_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="evm-zones transport"
         />
       }
@@ -148,13 +125,12 @@ export function EvmZonesPlayer({
             },
             {
               label: t("evm-zones-readout-storage"),
-              value:
-                view.storage === "written"
-                  ? t("evm-zones-storage-written", {
-                      count: 1,
-                      slots: format(1),
-                    })
-                  : t("evm-zones-storage-no-writes"),
+              value: view.storageWritten
+                ? t("evm-zones-storage-written", {
+                    count: 1,
+                    slots: format(1),
+                  })
+                : t("evm-zones-storage-no-writes"),
             },
           ]}
         />

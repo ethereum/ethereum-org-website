@@ -2,13 +2,7 @@ import { memo, type ReactNode } from "react"
 
 import { cn } from "@/lib/utils/cn"
 
-import {
-  AnatomyLabels,
-  type AnatomyLabelSpot,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
-} from "../anatomy"
+import { AnatomyLabels, type AnatomyLabelSpot, IsoSvg } from "../anatomy"
 import { anatomyFill, anatomyStroke } from "../anatomy/tokens"
 import { usePartState } from "../diagram-hover"
 
@@ -154,12 +148,7 @@ function SubnetsRig({
   definitions,
   className,
 }: SubnetsRigProps) {
-  const { state, dimmed } = usePartState(view.litPart)
-  const part = (name: SubnetsPart) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
+  const { state, part } = usePartState(view.litPart)
   const { linkNode } = view
   const linked = new Set(view.links)
   const rebuild = view.motion === "rebuild"
@@ -168,13 +157,7 @@ function SubnetsRig({
 
   return (
     <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+      <IsoSvg width={W} height={H}>
         {linkNode && (
           <g className="pointer-events-none">
             {view.links.map((d) => (
@@ -361,7 +344,7 @@ function SubnetsRig({
           />
         </g>
         {BRACKETS}
-      </svg>
+      </IsoSvg>
 
       <AnatomyLabels
         width={W}

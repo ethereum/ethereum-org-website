@@ -7,9 +7,8 @@ import { cn } from "@/lib/utils/cn"
 import {
   AnatomyLabels,
   type AnatomyLabelSpot,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
+  ISO_POP_CLASS,
+  IsoSvg,
 } from "../anatomy"
 import { anatomyFill, anatomyStroke, anatomyStrong } from "../anatomy/tokens"
 import { usePartState } from "../diagram-hover"
@@ -53,8 +52,6 @@ const MIN_SEGMENT = 4
 
 const ARROW = "M206,104 C244,104 248,66 278,66"
 
-const POP =
-  "origin-center animate-diagram-pop [transform-box:fill-box] motion-reduce:animate-none"
 const GROW =
   "origin-left [transform-box:fill-box] transition-transform duration-700 ease-out motion-reduce:transition-none"
 
@@ -94,13 +91,7 @@ function RollupCostRig({
   seatNote,
   className,
 }: RollupCostRigProps) {
-  const { state, dimmed } = usePartState(view.litPart)
-
-  const part = (name: RollupCostPart) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
+  const { state, part } = usePartState(view.litPart)
 
   const bar = barWidths(view)
   const barClipId = useId()
@@ -149,13 +140,7 @@ function RollupCostRig({
 
   return (
     <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+      <IsoSvg width={W} height={H}>
         <g {...part("batch")}>
           {[60, 168].map((cx) => (
             <circle
@@ -205,7 +190,7 @@ function RollupCostRig({
                       ? `${Math.round((i * 600) / view.seatsFilled)}ms`
                       : undefined,
                 }}
-                className={view.motion === "gather" ? POP : undefined}
+                className={view.motion === "gather" ? ISO_POP_CLASS : undefined}
               />
             ))}
           </g>
@@ -258,7 +243,7 @@ function RollupCostRig({
             />
           ))}
           {view.posted ? (
-            <g key={`parcel-${runKey}`} className={POP}>
+            <g key={`parcel-${runKey}`} className={ISO_POP_CLASS}>
               <rect
                 x={PARCEL_X}
                 y={PARCEL_Y}
@@ -356,7 +341,7 @@ function RollupCostRig({
             )
           )}
         />
-      </svg>
+      </IsoSvg>
 
       {seatNote && (
         <span

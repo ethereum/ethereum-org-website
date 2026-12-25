@@ -8,9 +8,8 @@ import {
   AnatomyLabels,
   type AnatomyLabelSpot,
   DIAGRAM_COLOR,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
+  ISO_POP_CLASS,
+  IsoSvg,
   r1,
 } from "../anatomy"
 import { anatomyFill, anatomyStroke, anatomyStrong } from "../anatomy/tokens"
@@ -50,10 +49,9 @@ const LEFT_LABEL_X = AXIS_X - 6
 
 const xOf = (slot: number) => SLOT_X0 + slot * SLOT_GAP
 const gasY = (ofLimit: number) => GAS_BOTTOM - ofLimit * (GAS_BOTTOM - GAS_TOP)
+const feeY = (gwei: number, feeMax: number) =>
+  FEE_BOTTOM - (gwei / feeMax) * (FEE_BOTTOM - FEE_TOP)
 const pct = (value: number, of: number) => `${(value / of) * 100}%`
-
-const POP =
-  "origin-center animate-diagram-pop [transform-box:fill-box] motion-reduce:animate-none"
 
 interface BaseFeeRigProps {
   view: BaseFeeView
@@ -64,7 +62,6 @@ interface BaseFeeRigProps {
   /** Names the block-number axis. */
   axisLabel: ReactNode
   onUnitsChange: (index: number, units: number) => void
-  className?: string
 }
 
 function BaseFeeRig({
@@ -74,36 +71,25 @@ function BaseFeeRig({
   definitions,
   axisLabel,
   onUnitsChange,
-  className,
 }: BaseFeeRigProps) {
-  const { state, dimmed } = usePartState(view.litPart)
+  const { state, part } = usePartState(view.litPart)
   const format = useDiagramFormat()
-  const feeY = (gwei: number) =>
-    FEE_BOTTOM - (gwei / view.feeMax) * (FEE_BOTTOM - FEE_TOP)
-
-  const part = (name: BaseFeePart) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
 
   const fees = Array.from({ length: view.feesShown }, (_, i) =>
     feeOf(view, i + 1)
   )
   const feePath = fees
     .map((gwei, i) => {
-      const y = r1(feeY(gwei))
+      const y = r1(feeY(gwei, view.feeMax))
       const x0 = xOf(i) - SLOT_GAP / 2
       return `${i ? "V" : `M${x0},`}${y} H${xOf(i) + SLOT_GAP / 2}`
     })
     .join(" ")
 
   const spots = useMemo<AnatomyLabelSpot[]>(() => {
-    const yOfFee = (gwei: number) =>
-      FEE_BOTTOM - (gwei / view.feeMax) * (FEE_BOTTOM - FEE_TOP)
     const newest = view.feesShown - 1
     const x = xOf(newest)
-    const dotTop = yOfFee(feeOf(view, newest + 1)) - 5
+    const dotTop = feeY(feeOf(view, newest + 1), view.feeMax) - 5
     const first = gasY(view.blocks[0].ofTarget / 2)
     const usedY = GAS_BOTTOM - 12
     return [
@@ -167,19 +153,13 @@ function BaseFeeRig({
   const feeState = state("base-fee")
 
   return (
-    <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+    <div className="relative">
+      <IsoSvg width={W} height={H}>
         <g className="pointer-events-none">
           {view.feeTicks.map((tick) => (
             <path
               key={tick}
-              d={`M${AXIS_X},${r1(feeY(tick))} H${RIGHT_X}`}
+              d={`M${AXIS_X},${r1(feeY(tick, view.feeMax))} H${RIGHT_X}`}
               className={
                 tick === 0 ? "stroke-diagram-line" : "stroke-diagram-line-faint"
               }
@@ -225,7 +205,7 @@ function BaseFeeRig({
             return (
               <g
                 key={`${i}-${block.built}-${i === newestBlock ? runKey : ""}`}
-                className={i === newestBlock ? POP : undefined}
+                className={i === newestBlock ? ISO_POP_CLASS : undefined}
               >
                 <rect
                   x={xOf(i) - BAR_HALF}
@@ -289,12 +269,12 @@ function BaseFeeRig({
               <circle
                 key={`${i}-${newest ? runKey : ""}`}
                 cx={xOf(i)}
-                cy={feeY(gwei)}
+                cy={feeY(gwei, view.feeMax)}
                 r={newest ? 4.5 : 3.5}
                 style={{ fill: DIAGRAM_COLOR.pipe }}
                 className={cn(
                   "stroke-diagram-bg [stroke-width:1.5]",
-                  newest && POP
+                  newest && ISO_POP_CLASS
                 )}
               />
             )
@@ -323,7 +303,7 @@ function BaseFeeRig({
             />
           ))}
         </g>
-      </svg>
+      </IsoSvg>
 
       <div
         aria-hidden
@@ -335,7 +315,7 @@ function BaseFeeRig({
             className="absolute -translate-x-full -translate-y-1/2 pe-1.5 rtl:translate-x-full"
             style={{
               insetInlineStart: pct(AXIS_X, W),
-              top: pct(feeY(tick), H),
+              top: pct(feeY(tick, view.feeMax), H),
             }}
           >
             {format(tick)}

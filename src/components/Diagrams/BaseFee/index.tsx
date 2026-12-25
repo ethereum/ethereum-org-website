@@ -18,19 +18,9 @@ export interface BaseFeeDiagramProps {
  * target, and the base fee each block sets for the next (at most 12.5% up or
  * down). Bars are draggable.
  */
-const BaseFeeDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: BaseFeeDiagramProps) => (
+const BaseFeeDiagram = (props: BaseFeeDiagramProps) => (
   <DiagramMessages prefix="base-fee">
-    <BaseFeePlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <BaseFeePlayer {...props} />
   </DiagramMessages>
 )
 
