@@ -10,6 +10,13 @@ import "@rainbow-me/rainbowkit/styles.css"
 
 import { rainbowkitConfig } from "@/config/rainbow-kit"
 
+// RainbowKit falls back to English for locale codes it doesn't list
+const RAINBOWKIT_LOCALES: Record<string, Locale> = {
+  "pt-br": "pt-BR",
+  "zh-tw": "zh-TW",
+  uk: "uk-UA",
+}
+
 interface WalletProvidersProps {
   children: React.ReactNode
 }
@@ -19,7 +26,7 @@ const WalletProviders = ({ children }: WalletProvidersProps) => {
   return (
     <WagmiProvider config={rainbowkitConfig}>
       <RainbowKitProvider
-        locale={locale as Locale}
+        locale={RAINBOWKIT_LOCALES[locale] ?? (locale as Locale)}
         appInfo={{
           appName: "RainbowKit Demo",
           learnMoreUrl: "/wallets",
