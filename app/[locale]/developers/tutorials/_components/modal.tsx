@@ -14,9 +14,8 @@ import { trackCustomEvent } from "@/lib/utils/matomo"
 import { useBreakpointValue } from "@/hooks/useBreakpointValue"
 
 const TutorialSubmitModal = ({
-  dir,
   children,
-}: Pick<React.HTMLAttributes<React.JSX.Element>, "dir" | "children">) => {
+}: Pick<React.HTMLAttributes<React.JSX.Element>, "children">) => {
   const [isModalOpen, setModalOpen] = useState(false)
 
   const modalSize = useBreakpointValue({ base: "xl", md: "md" } as const)
@@ -27,7 +26,6 @@ const TutorialSubmitModal = ({
         open={isModalOpen}
         onOpenChange={(open) => setModalOpen(open)}
         size={modalSize}
-        contentProps={{ dir }}
         title={
           <Translation id="page-developers-tutorials:page-tutorial-submit-btn" />
         }
