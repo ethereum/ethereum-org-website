@@ -447,9 +447,6 @@ importers:
       trigger.dev:
         specifier: 4.3.3
         version: 4.3.3(bufferutil@4.0.9)(react@19.2.4)(superstruct@1.0.4)(typescript@5.8.3)(utf-8-validate@5.0.10)
-      tsconfig-paths-webpack-plugin:
-        specifier: 4.1.0
-        version: 4.1.0
       tsx:
         specifier: ^4.20.6
         version: 4.23.12
