@@ -1,4 +1,5 @@
 import en from "@/intl/en/common.json"
+import enIndex from "@/intl/en/page-index.json"
 import enStart from "@/intl/en/page-start.json"
 import enFindWallet from "@/intl/en/page-wallets-find-wallet.json"
 import es from "@/intl/es/common.json"
@@ -37,7 +38,7 @@ export const testData = {
 
   content: {
     headings: {
-      homepage: en["site-title"],
+      homepage: enIndex["page-index-meta-title"],
       startPage: enStart["page-start-meta-title"],
       findWallet: enFindWallet["page-find-wallet-title"],
       findWalletRelated: enFindWallet["page-find-wallet-related-title"],

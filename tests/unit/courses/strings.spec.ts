@@ -17,9 +17,16 @@ import {
   stepKey,
   TRACKS,
 } from "../../../src/data/courses"
-import { ENCRYPTED_EXAM_KEY } from "../../../src/data/courses/exam-key"
+import {
+  ENCRYPTED_EXAM_KEY,
+  EXAM_QUESTIONS_HASH,
+} from "../../../src/data/courses/exam-key"
 import en from "../../../src/intl/en/page-courses.json"
-import { checkExamKey, decryptExamKey } from "../../../src/lib/courses/exam-key"
+import {
+  checkExamKey,
+  decryptExamKey,
+  examQuestionsHash,
+} from "../../../src/lib/courses/exam-key"
 
 const EXAM_KEY_FILE = ".learner-exam-key.json"
 
@@ -153,6 +160,13 @@ test.describe("course strings", () => {
           for (const id of step.correct) expect(step.options).toContain(id)
           if (!step.multi) expect(step.correct).toHaveLength(1)
         }
+  })
+
+  test("the mastery check key was updated with the questions", () => {
+    expect(
+      examQuestionsHash(COURSES),
+      "questions changed: update the key and run `pnpm courses:exam-key encrypt`"
+    ).toBe(EXAM_QUESTIONS_HASH)
   })
 
   // The key is encrypted, so this runs only where the secret (or the

@@ -763,9 +763,9 @@ test.describe("validateCuratedEvents", () => {
         endDate: "2027-06-03",
       }),
       edition({
-        series: "ethglobal-tokyo",
-        title: "ETHGlobal Tokyo 2027",
-        link: "https://ethglobal.com/events/tokyo",
+        series: "ethglobal-new-york",
+        title: "ETHGlobal New York Fall 2027",
+        link: "https://ethglobal.com/events/newyork-fall",
         startDate: "2027-09-01",
         endDate: "2027-09-03",
       }),

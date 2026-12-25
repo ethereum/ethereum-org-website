@@ -16,10 +16,7 @@ test.describe("Whitepaper Page", () => {
     // Select by href - more robust than link text which may change
     const pdfLink = page.locator(`a[href*="${PDF_FILENAME}"]`)
     await expect(pdfLink).toBeVisible()
-    await expect(pdfLink).toHaveAttribute(
-      "href",
-      expect.stringContaining(PDF_PATH)
-    )
+    await expect(pdfLink).toHaveAttribute("href", PDF_PATH)
   })
 
   test("whitepaper PDF is accessible and served as PDF", async ({

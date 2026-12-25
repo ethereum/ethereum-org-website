@@ -1415,7 +1415,7 @@ test.describe("Standalone Fixes", () => {
     })
 
     test("skips code blocks", () => {
-      const input = '```\ntitle="\uC624\uD574: "\uD14D\uC2A4\uD2B8""\\n```'
+      const input = '```\ntitle="\uC624\uD574: "\uD14D\uC2A4\uD2B8""\n```'
       const { content, fixCount } = fixInnerQuotesInJsxAttributes(input)
       expect(content).toBe(input)
       expect(fixCount).toBe(0)
@@ -3238,7 +3238,9 @@ author: Ori Pomerantz
         input,
         "ur"
       )
-      expect(content).toContain("8. **")
+      expect(content).toBe(
+        "8. **\u0622\u0646 \u0686\u06CC\u0646 \u0645\u0627\u0631\u06A9\u06CC\u0679 \u067E\u0644\u06CC\u0633\u0632**\u060C \u0634\u0646\u0627\u062E\u062A"
+      )
       expect(fixCount).toBe(1)
     })
   })
