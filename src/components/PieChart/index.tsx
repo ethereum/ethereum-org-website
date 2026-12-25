@@ -1,12 +1,4 @@
-"use client"
-
 import { TrendingUp } from "lucide-react"
-import {
-  Cell,
-  Pie,
-  PieChart as RechartsPieChart,
-  type TooltipProps,
-} from "recharts"
 
 import {
   Card,
@@ -16,11 +8,8 @@ import {
   CardParagraph,
   CardTitle,
 } from "@/components/ui/card"
-import {
-  ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-} from "@/components/ui/chart"
+
+import PieSlices from "./lazy"
 
 type PieChartDataPoint = { name: string; value: number }
 
@@ -44,13 +33,6 @@ type PieChartProps = {
   showPercentage?: boolean
   minSlicePercentage?: number
 }
-
-const defaultChartConfig = {
-  value: {
-    label: "Value",
-    color: "hsl(var(--accent-a))",
-  },
-} satisfies ChartConfig
 
 const COLORS = [
   "hsla(var(--accent-a))",
@@ -132,29 +114,6 @@ export function PieChart({
   // Calculate total for percentage display
   const total = processedData.reduce((sum, item) => sum + item.value, 0)
 
-  // Custom tooltip content
-  const customTooltipContent = ({
-    active,
-    payload,
-  }: TooltipProps<number, string>) => {
-    if (!active || !payload || !payload.length) return null
-
-    const [data] = payload
-
-    if (typeof data.value !== "number") return null
-
-    const percentage = ((data.value / total) * 100).toFixed(1)
-
-    return (
-      <div className="rounded-lg border bg-background p-2 shadow-lg">
-        <p className="font-medium">{data.name}</p>
-        <p className="text-muted-foreground text-sm">
-          {showPercentage ? `${percentage}%` : data.value}
-        </p>
-      </div>
-    )
-  }
-
   return (
     <Card
       className="w-full"
@@ -169,31 +128,17 @@ export function PieChart({
       <CardContent>
         {/* Stack the pie above the legend on mobile; centered side-by-side from `sm` up. */}
         <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-center sm:gap-10">
-          <ChartContainer
-            config={defaultChartConfig}
-            // Square, fluid pie that scales with the container instead of a
-            // fixed pixel radius (overrides ChartContainer's default aspect-video).
-            className="aspect-square w-full max-w-[280px] shrink-0"
-          >
-            <RechartsPieChart>
-              <ChartTooltip cursor={false} content={customTooltipContent} />
-              <Pie
-                data={processedData}
-                dataKey="value"
-                nameKey="name"
-                cx="50%"
-                cy="50%"
-                outerRadius="90%"
-                label={false}
-                stroke="hsla(var(--background-highlight))"
-                strokeWidth={2}
-              >
-                {processedData.map((_, i) => (
-                  <Cell key={`cell-${i}`} fill={generateColor(i)} />
-                ))}
-              </Pie>
-            </RechartsPieChart>
-          </ChartContainer>
+          {/* Square, fluid box that holds the pie's space until its chunk loads */}
+          <div className="aspect-square w-full max-w-[280px] shrink-0">
+            <PieSlices
+              slices={processedData.map((item, i) => ({
+                ...item,
+                fill: generateColor(i),
+              }))}
+              total={total}
+              showPercentage={showPercentage}
+            />
+          </div>
 
           <ul className="flex w-full max-w-[320px] flex-col gap-2.5">
             {processedData.map((item, i) => {
