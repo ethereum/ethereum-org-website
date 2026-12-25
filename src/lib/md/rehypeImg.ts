@@ -118,10 +118,7 @@ const setImagePlaceholders = async (
     const imageBytes = Uint8Array.from(buffer)
 
     // Get hash fingerprint of image data (no security implications; fast algorithm prioritized)
-    const hash = await getHashFromBuffer(imageBytes, {
-      algorithm: "SHA-1",
-      length: 8,
-    })
+    const hash = await getHashFromBuffer(imageBytes)
 
     // Look for cached placeholder data with matching hash
     const cachedPlaceholder: Placeholder | null =

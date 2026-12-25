@@ -18,18 +18,21 @@ export function seededRandom(seed: number) {
   }
 }
 
-/**
- * Fisher-Yates shuffle driven by seededRandom.
- * Same seed always produces the same order.
- */
-export function seededShuffle<T>(array: T[], seed: number): T[] {
-  const shuffled = [...array]
-  const random = seededRandom(seed)
+const shuffleWith = <T>(items: readonly T[], random: () => number): T[] => {
+  const shuffled = [...items]
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1))
     ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
   }
   return shuffled
+}
+
+/**
+ * Fisher-Yates shuffle driven by seededRandom.
+ * Same seed always produces the same order.
+ */
+export function seededShuffle<T>(array: T[], seed: number): T[] {
+  return shuffleWith(array, seededRandom(seed))
 }
 
 /** 32-bit FNV-1a hash of a string */
@@ -58,11 +61,5 @@ export function stringSeededRandom(seed: string) {
 
 /** Uniform Fisher-Yates shuffle driven by stringSeededRandom */
 export function stringSeededShuffle<T>(items: readonly T[], seed: string): T[] {
-  const shuffled = [...items]
-  const random = stringSeededRandom(seed)
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1))
-    ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
-  }
-  return shuffled
+  return shuffleWith(items, stringSeededRandom(seed))
 }

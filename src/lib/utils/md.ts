@@ -26,7 +26,7 @@ function getContentRoot() {
   return join(process.cwd(), "public/content")
 }
 
-export const getPostSlugs = async (dir: string, filterRegex?: RegExp) => {
+export const getPostSlugs = async (dir: string) => {
   const contentRoot = getContentRoot()
   const _dir = join(contentRoot, dir)
 
@@ -43,12 +43,11 @@ export const getPostSlugs = async (dir: string, filterRegex?: RegExp) => {
       // Video pages have their own dedicated route
       if (fileOrDir === "videos") continue
 
-      const nestedFiles = await getPostSlugs(join(dir, fileOrDir), filterRegex)
+      const nestedFiles = await getPostSlugs(join(dir, fileOrDir))
       files.push(...nestedFiles)
       continue
     }
 
-    if (filterRegex?.test(path)) continue
     if (extname(path) !== ".md") continue
 
     const sanitizedPath = toPosixPath(
@@ -72,12 +71,7 @@ const getContentListData = async <T>(
   locale: string,
   slugs: string[],
   contentDir: string,
-  mapEntry: (
-    frontmatter: Frontmatter,
-    content: string,
-    slug: string,
-    isTranslated: boolean
-  ) => T,
+  mapEntry: (frontmatter: Frontmatter, content: string, slug: string) => T,
   label: string
 ): Promise<T[]> => {
   const contentRoot = getContentRoot()
@@ -88,7 +82,6 @@ const getContentListData = async <T>(
   const promises = slugs.map(async (slug) => {
     try {
       let fileContents: string
-      let isTranslated = true
 
       const enPath = join(contentRoot, contentDir, slug, "index.md")
 
@@ -107,12 +100,11 @@ const getContentListData = async <T>(
           fileContents = await fsp.readFile(translatedPath, "utf-8")
         } catch {
           fileContents = await fsp.readFile(enPath, "utf-8")
-          isTranslated = false
         }
       }
 
       const { data, content } = matter(fileContents)
-      return mapEntry(data as Frontmatter, content, slug, isTranslated)
+      return mapEntry(data as Frontmatter, content, slug)
     } catch (error) {
       console.warn(`Error reading ${label} ${slug}:`, error)
       return null
@@ -130,7 +122,7 @@ export const getTutorialsData = async (
     locale,
     internalTutorialSlugs as string[],
     "developers/tutorials",
-    (frontmatter, content, slug, isTranslated) => ({
+    (frontmatter, content, slug) => ({
       href: `/developers/tutorials/${slug}`,
       title: frontmatter.title,
       description: frontmatter.description,
@@ -141,7 +133,6 @@ export const getTutorialsData = async (
       published: dateToString(frontmatter.published),
       lang: frontmatter.lang,
       isExternal: false,
-      isTranslated,
     }),
     "tutorial"
   )

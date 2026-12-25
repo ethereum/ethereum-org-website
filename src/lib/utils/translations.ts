@@ -2,8 +2,6 @@ import { Lang, Languages } from "@/lib/types"
 
 import * as url from "@/lib/utils/url"
 
-import { FAKE_LOCALE } from "@/lib/constants"
-
 import i18nConfig from "../../../i18n.config.json"
 
 // Same data as in the `config.json` but indexed by language code
@@ -79,8 +77,6 @@ export const PREFIX_PATH_NAMESPACE_MAP: Array<[string, string]> = [
   ["/ethereum-forks/", "page-history"],
   ["/resources/", "page-resources"],
   ["/stablecoins/", "page-stablecoins"],
-  // Ordering matters: /videos/ MUST be before /learn/ to prevent false positive matching
-  // (because /videos/ paths are prefixed with /learn/ in some contexts or just to avoid overly greedy matches)
   ["/videos/", "page-videos"],
   ["/stories/", "page-stories"],
   ["/learn/", "page-learn"],
@@ -145,23 +141,8 @@ const LAYOUT_NAMESPACES: Record<string, string[]> = {
   tutorial: ["page-developers-tutorials"],
 }
 
-export const isLangRightToLeft = (lang: Lang): boolean => {
-  const langConfig = i18nConfig.filter((language) => language.code === lang)
-
-  if (!langConfig.length) {
-    return false
-  }
-
-  return langConfig[0].langDir === "rtl"
-}
-
-export const filterRealLocales = (locales: string[] | undefined) => {
-  return locales?.filter((locale) => locale !== FAKE_LOCALE) || []
-}
-
-export const isLang = (lang: string) => {
-  return i18nConfig.map((language) => language.code).includes(lang)
-}
+export const isLangRightToLeft = (lang: Lang): boolean =>
+  i18nConfig.find(({ code }) => code === lang)?.langDir === "rtl"
 
 /**
  * Convert language codes to full language names using the i18n config
@@ -251,7 +232,6 @@ export const getRequiredNamespacesForPage = (
 ) => {
   const baseNamespaces = ["common"]
   const requiredNamespacesForPath = getRequiredNamespacesForPath(path)
-  // TODO remove layout case since we can't use it anymore
   const requiredNamespacesForLayout = getRequiredNamespacesForLayout(layout)
 
   return [

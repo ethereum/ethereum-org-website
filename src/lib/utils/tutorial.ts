@@ -6,20 +6,10 @@ export const filterTutorialsByLang = (
   externalTutorials: Array<IExternalTutorial>,
   locale: Lang
 ): Array<ITutorial> => {
-  const internalTutorialsMap = internalTutorials.map((tutorial) => {
-    return {
-      href: tutorial.href || "",
-      title: tutorial?.title || "",
-      description: tutorial?.description || "",
-      author: tutorial?.author || "",
-      tags: tutorial?.tags?.map((tag) => (tag || "").toLowerCase().trim()),
-      skill: tutorial?.skill as Skill,
-      timeToRead: tutorial?.timeToRead,
-      published: tutorial?.published,
-      lang: tutorial?.lang,
-      isExternal: false,
-    }
-  })
+  const internalTutorialsMap = internalTutorials.map((tutorial) => ({
+    ...tutorial,
+    tags: tutorial.tags?.map((tag) => (tag || "").toLowerCase().trim()),
+  }))
 
   const externalTutorialsMap = externalTutorials.map<ITutorial>(
     (tutorial: IExternalTutorial) => {

@@ -10,7 +10,12 @@ import { capitalize } from "@/lib/utils/string"
 import { newToCrypto } from "@/data/wallets/new-to-crypto"
 import walletsData from "@/data/wallets/wallet-data"
 
-import type { WalletFee, WalletFeeAmount, WalletLanguage } from "../types"
+import type {
+  TranslateFn,
+  WalletFee,
+  WalletFeeAmount,
+  WalletLanguage,
+} from "../types"
 
 export const getSupportedLocaleWallets = (locale: string) =>
   safeShuffle(
@@ -61,12 +66,6 @@ export const formatStringList = (strings: string[], sliceSize?: number) => {
   return sliceSize ? strings.slice(0, sliceSize).join(", ") : strings.join(", ")
 }
 
-/** Namespace-bound `t` from useTranslations("page-wallets-find-wallet") */
-type WalletFeeTFunc = (
-  key: string,
-  values?: Record<string, string | number>
-) => string
-
 /**
  * Renders structured wallet fees as one line, e.g. "Device: $149, Swap fee: variable".
  * Numbers stay canonical in wallet-data.ts; Intl handles per-locale formatting.
@@ -74,7 +73,7 @@ type WalletFeeTFunc = (
 export const formatWalletFees = (
   fees: WalletFee[],
   locale: string,
-  t: WalletFeeTFunc
+  t: TranslateFn
 ): string => {
   // Node and browser ICU disagree on which thin/narrow space they emit around
   // range dashes; normalize those to avoid hydration mismatches, but leave NBSP

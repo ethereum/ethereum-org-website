@@ -14,24 +14,13 @@ export function dateTimeFormat(
   locale: string,
   options?: Intl.DateTimeFormatOptions
 ): Intl.DateTimeFormat {
-  let numberingSystem = options?.numberingSystem
-
-  if (!numberingSystem) {
-    if (locale === "ur") {
-      numberingSystem = "arabext" // Native Urdu numerals
-    } else {
-      numberingSystem = "latn" // Western numerals for Arabic, Indic, etc.
-    }
-  }
-
-  const finalOptions: Intl.DateTimeFormatOptions = {
+  return new Intl.DateTimeFormat(safeLocale(locale), {
     // ALWAYS force Gregorian for tech/Web3 consistency
     calendar: "gregory",
     ...options,
-    ...(numberingSystem && { numberingSystem }),
-  }
-
-  return new Intl.DateTimeFormat(safeLocale(locale), finalOptions)
+    numberingSystem:
+      options?.numberingSystem || (locale === "ur" ? "arabext" : "latn"),
+  })
 }
 
 // Use for rendered output: UTC + normalized spaces make SSR and client agree.
@@ -60,11 +49,8 @@ export const isValidDate = (
 
 export const getValidDate = (
   dateValue: Date | string | number | null | undefined
-): Date | null => {
-  const dateString =
-    dateValue instanceof Date ? dateValue.toISOString() : dateValue
-  return isValidDate(dateString) ? new Date(dateValue as Date | string) : null
-}
+): Date | null =>
+  isValidDate(dateValue) ? new Date(dateValue as Date | string) : null
 
 export const formatDate = (
   date: string,
@@ -143,33 +129,12 @@ export const getLocaleYear = (
   })
 
 /**
- * Get ISO week number for a given date
- * Used as seed for deterministic weekly rotation
- *
- * @param date - The date to get the week number for
- * @returns ISO week number (1-53)
- */
-export const getWeekNumber = (date: Date): number => {
-  const d = new Date(
-    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())
-  )
-  const dayNum = d.getUTCDay() || 7
-  d.setUTCDate(d.getUTCDate() + 4 - dayNum)
-  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1))
-  return Math.ceil(((d.getTime() - yearStart.getTime()) / 86400000 + 1) / 7)
-}
-
-/**
  * Get day of year for a given date (1-365/366)
  * Used as seed for deterministic daily rotation
- *
- * @param date - The date to get the day of year for
- * @returns Day of year (1-365 or 1-366 for leap years)
  */
 export const getDayOfYear = (date: Date): number => {
   // Differences are taken in UTC so a DST shift between January and `date`
-  // cannot move the result to the neighbouring day, the same way
-  // getWeekNumber normalizes.
+  // cannot move the result to the neighbouring day.
   const start = Date.UTC(date.getFullYear(), 0, 0)
   const current = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())
   return Math.round((current - start) / 86400000)

@@ -158,19 +158,12 @@ export const getPackageLabel = (href: string) =>
   href.replace(/^https:\/\/(www\.)?npmjs\.com\/package\//, "")
 
 /** Repo hrefs, most-starred first. */
-export function getToolRepoHrefs(tool: DeveloperTool): string[] {
-  return repoEntries(tool)
-    .slice()
-    .sort((a, b) => (b.stargazers ?? -1) - (a.stargazers ?? -1))
-    .map((repo) => repo.href)
-}
+export const getToolRepoHrefs = (tool: DeveloperTool): string[] =>
+  getRankedRepos(tool).map((repo) => repo.href)
 
-/** Package hrefs (e.g. npm) for a tool. */
-export function getToolPackageHrefs(tool: DeveloperTool): string[] {
-  return (tool.packages ?? []).map((pkg) =>
-    typeof pkg === "string" ? pkg : pkg.href
-  )
-}
+/** Package hrefs (e.g. npm), most-downloaded first. */
+export const getToolPackageHrefs = (tool: DeveloperTool): string[] =>
+  getRankedPackages(tool).map((pkg) => pkg.href)
 
 /**
  * A tool's canonical external URL: its website if it has one, otherwise its
