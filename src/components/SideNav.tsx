@@ -1,26 +1,28 @@
 "use client"
 import { useEffect, useState } from "react"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft } from "lucide-react"
 import { motion } from "motion/react"
 import { useTranslations } from "next-intl"
 
 import { ChildOnlyProp } from "@/lib/types"
 import { DeveloperDocsLink } from "@/lib/interfaces"
 
+import { cn } from "@/lib/utils/cn"
+
 import docLinks from "../data/developer-docs-links.yaml"
 
 import { HStack } from "./ui/flex"
 import { BaseLink, LinkProps } from "./ui/Link"
+import { ChevronNext } from "./Chevron"
 
-export const dropdownIconContainerVariant = {
-  open: {
-    rotate: 90,
-    transition: {
-      duration: 0.4,
-    },
-  },
-  closed: { rotate: 0 },
-}
+export const ToggleChevron = ({ isOpen }: { isOpen: boolean }) => (
+  <ChevronNext
+    className={cn(
+      "size-6 shrink-0 text-body-medium transition-transform duration-400",
+      isOpen && "rotate-90 rtl:-rotate-90"
+    )}
+  />
+)
 
 const innerLinksVariants = {
   open: {
@@ -92,22 +94,19 @@ const NavLink = ({ item, path }: NavLinkProps) => {
               {t(item.id)}
             </SideNavLink>
           )}
-          {!item.href && (
-            <div
-              className="w-full cursor-pointer"
-              onClick={() => setIsOpen(!isOpen)}
-            >
-              {t(item.id)}
-            </div>
-          )}
-          <motion.div
-            className="flex cursor-pointer"
+          <button
+            type="button"
+            className={cn(
+              "flex items-center justify-between gap-2 text-start",
+              !item.href && "w-full"
+            )}
             onClick={() => setIsOpen(!isOpen)}
-            variants={dropdownIconContainerVariant}
-            animate={isOpen ? "open" : "closed"}
+            aria-expanded={isOpen}
+            aria-label={item.href ? t(item.id) : undefined}
           >
-            <ChevronRight className="h-6 w-6 text-body-medium" />
-          </motion.div>
+            {!item.href && t(item.id)}
+            <ToggleChevron isOpen={isOpen} />
+          </button>
         </LinkContainer>
         <motion.div
           className="ms-4 text-sm leading-relaxed font-normal"

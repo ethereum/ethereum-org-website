@@ -68,7 +68,7 @@ export const DocsLayout = ({
 
   return (
     <div className="flex w-full flex-col border-b">
-      <SideNavMobile path={slug} />
+      <SideNavMobile path={addSlashes(slug)} />
       {isPageIncomplete && (
         <Alert variant="banner">
           <Translation id="page-developers-docs:banner-page-incomplete" />
