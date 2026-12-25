@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Terminal-style typewriter that types each message, pauses, deletes it, and moves on. Loops through `messages` indefinitely. Always renders LTR (`dir='ltr'`) and uses a dark theme regardless of the active Storybook theme so it reads as a code prompt.",
+          "Terminal-style typewriter that types each message, pauses, deletes it, and moves on. Loops through `messages` indefinitely while on screen, pausing in place when scrolled out of view. Under reduced motion it shows one complete message with a still cursor. Always renders LTR (`dir='ltr'`) and uses a dark theme regardless of the active Storybook theme so it reads as a code prompt.",
       },
     },
   },
