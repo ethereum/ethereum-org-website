@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test"
 
 import * as dataLayer from "@/data-layer"
-import { get } from "@/data-layer/storage"
+import { get, KEYS } from "@/data-layer/storage"
 
 test.describe("Data-Layer Getters", () => {
-  for (const key of Object.values(dataLayer.KEYS)) {
+  for (const key of Object.values(KEYS)) {
     test(`${key} has mock data`, async () => {
       expect(await get(key)).not.toBeNull()
     })
