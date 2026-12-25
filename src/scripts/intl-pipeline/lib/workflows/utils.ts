@@ -24,13 +24,6 @@ export function logSection(title: string): void {
 }
 
 /**
- * Log a subsection with lighter formatting
- */
-export function logSubsection(title: string): void {
-  console.log(`\n--- ${title} ---`)
-}
-
-/**
  * Whether a run produced nothing usable and should abort loudly.
  *
  * "Nothing usable" means no translated file and no refreshed manifest, while at

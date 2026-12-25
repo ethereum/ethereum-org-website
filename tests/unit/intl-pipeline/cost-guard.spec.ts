@@ -16,7 +16,6 @@ import {
   assertRunFuse,
   callReserveUsd,
   createFileBudget,
-  estimatedCostUsd,
   FileBudgetExceededError,
   minimumFuseUsd,
   reasoningTokensFor,
@@ -282,12 +281,12 @@ test.describe("Run fuse", () => {
 
   test("estimates cost from token rates when the provider reports none", () => {
     recordUsage(1_000_000, 1_000_000)
-    expect(estimatedCostUsd()).toBeCloseTo(14, 6)
+    expect(usageTotals().costUsd).toBeCloseTo(14, 6)
   })
 
   test("prefers the provider's own cost figure when present", () => {
     recordUsage(1_000_000, 1_000_000, 0.42)
-    expect(estimatedCostUsd()).toBeCloseTo(0.42, 6)
+    expect(usageTotals().costUsd).toBeCloseTo(0.42, 6)
   })
 
   test("accumulates calls and tokens across requests", () => {
@@ -319,7 +318,7 @@ test.describe("Run fuse", () => {
     let admitted = 0
     for (let i = 0; i < 16; i++) {
       try {
-        reserveForCall(`call ${i}`)
+        reserveForCall(`call ${i}`, MAX_PROMPT_BYTES)
         admitted += 1
       } catch {
         break
@@ -330,8 +329,8 @@ test.describe("Run fuse", () => {
 
   test("settling a call releases its reservation", () => {
     resetMeter(1)
-    const settle = reserveForCall("call 1")
-    settle(0)
+    const settle = reserveForCall("call 1", MAX_PROMPT_BYTES)
+    settle()
     // With the reservation released and nothing recorded, the fuse is clear again
     expect(() => assertRunFuse("call 2")).not.toThrow()
   })
@@ -350,7 +349,7 @@ test.describe("Run fuse", () => {
       calls += 1
     }
     expect(calls).toBeLessThan(120)
-    expect(estimatedCostUsd()).toBeLessThan(11)
+    expect(usageTotals().costUsd).toBeLessThan(11)
   })
 })
 
@@ -381,7 +380,7 @@ test.describe("In-flight reservation is sized from the prompt", () => {
     reserveForCall("second", 8_192)
     // Two in flight exceed a fuse sized for one and a half
     expect(() => assertRunFuse("third")).toThrow(RunFuseExceededError)
-    first(0)
+    first()
     expect(() => assertRunFuse("third after one settled")).not.toThrow()
   })
 
@@ -392,7 +391,7 @@ test.describe("In-flight reservation is sized from the prompt", () => {
       reserveForCall(`call ${i}`, 16_803)
     )
     expect(() => assertRunFuse("17th call")).not.toThrow()
-    settles.forEach((s) => s(0))
+    settles.forEach((s) => s())
   })
 
   test("a fuse below one minimal wave is rejected up front", () => {

@@ -222,48 +222,6 @@ const TICKER_CORRECTIONS: Record<string, string> = {
 }
 
 /**
- * Known Crowdin boilerplate strings that get injected mid-content.
- * These are legitimate as standalone paragraphs in translation-program pages,
- * but are artifacts when embedded within other sentences.
- */
-const CROWDIN_BOILERPLATE = [
-  "نشكرك على مشاركتك في برنامج الترجمة ethereum.org",
-  "Thank you for your participation in the ethereum.org Translation Program",
-]
-
-/**
- * Strip Crowdin boilerplate strings when injected mid-paragraph.
- * Only strips when preceded by ". " (sentence boundary) on the same line.
- * Preserves standalone occurrences (legitimate content in translation-program pages).
- * Skips code blocks.
- */
-function stripCrowdinBoilerplate(content: string): {
-  content: string
-  fixCount: number
-} {
-  let fixCount = 0
-
-  const parts = content.split(CODE_SPLIT_RE)
-
-  for (let i = 0; i < parts.length; i++) {
-    if (i % 2 === 1) continue // Skip code blocks
-
-    for (const bp of CROWDIN_BOILERPLATE) {
-      const escaped = bp.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
-      // Match: ". boilerplate[.!] " — embedded after a sentence-ending period
-      // Use [ \t]+ to avoid crossing line boundaries (standalone lines are legitimate)
-      const re = new RegExp(`\\.[ \\t]+${escaped}[.!]?[ \\t]*`, "g")
-      parts[i] = parts[i].replace(re, () => {
-        fixCount++
-        return ". "
-      })
-    }
-  }
-
-  return { content: parts.join(""), fixCount }
-}
-
-/**
  * Known garbled transliterations of brand names from Crowdin.
  * Maps the garbled form to the canonical Latin brand name.
  *
@@ -4566,9 +4524,8 @@ function fixJunkAfterHeadingAnchors(content: string): {
 function fixNonAsciiHeadingIds(
   content: string,
   englishContent?: string
-): { content: string; fixCount: number; fixes: string[] } {
+): { content: string; fixCount: number } {
   let fixCount = 0
-  const fixes: string[] = []
 
   // Build a map of English heading IDs by position for restoration
   const englishIds: string[] = []
@@ -4581,7 +4538,6 @@ function fixNonAsciiHeadingIds(
   }
 
   let translatedIdx = 0
-  // eslint-disable-next-line no-control-regex
   content = content.replace(
     /^(#{1,6}\s+.*?)\{#([^}]+)\}/gm,
     (match, prefix, id) => {
@@ -4592,7 +4548,6 @@ function fixNonAsciiHeadingIds(
         // Prefer English source ID if available
         if (englishIds[currentIdx]) {
           fixCount++
-          fixes.push(`{#${id}} -> {#${englishIds[currentIdx]}}`)
           return `${prefix}{#${englishIds[currentIdx]}}`
         }
         // Fallback: strip non-ASCII segments and clean up
@@ -4602,7 +4557,6 @@ function fixNonAsciiHeadingIds(
           .replace(/^-|-$/g, "")
         if (asciiOnly) {
           fixCount++
-          fixes.push(`{#${id}} -> {#${asciiOnly}}`)
           return `${prefix}{#${asciiOnly}}`
         }
       }
@@ -4610,7 +4564,7 @@ function fixNonAsciiHeadingIds(
     }
   )
 
-  return { content, fixCount, fixes }
+  return { content, fixCount }
 }
 
 /**
@@ -4625,10 +4579,8 @@ function fixNonAsciiHeadingIds(
 function fixJsxMarkdownHybrids(content: string): {
   content: string
   fixCount: number
-  fixes: string[]
 } {
   let fixCount = 0
-  const fixes: string[] = []
 
   // Pattern: [<ComponentName href="](url-path)optional-tail">
   // Captures: component name, any pre-href attrs, the split URL parts
@@ -4638,14 +4590,11 @@ function fixJsxMarkdownHybrids(content: string): {
       const href = urlPart + (urlTail || "")
       const attrs = preAttrs ? preAttrs.trim() + " " : ""
       fixCount++
-      fixes.push(
-        `[<${component} href="](${urlPart})${urlTail}"> -> <${component} ${attrs}href="${href}">`
-      )
       return `<${component} ${attrs}href="${href}">`
     }
   )
 
-  return { content, fixCount, fixes }
+  return { content, fixCount }
 }
 
 /**
@@ -4887,84 +4836,6 @@ function fixInnerQuotesInJsxAttributes(content: string): {
   }
 
   return { content: parts.join(""), fixCount }
-}
-
-/**
- * Fix Crowdin variable-expansion leak inside JSX attribute values.
- *
- * Crowdin sometimes treats `$N` inside attribute values as a variable reference,
- * expanding `$1` to the attribute name itself (e.g., "description") and leaving
- * the remaining digits. This produces patterns like:
- *   description="...text... description=4 ...text..."
- * where the English source had:
- *   description="...text... $14 ...text..."
- *
- * The fix keeps the translated text and replaces only the leaked
- * `<attrName>=<digits>` with the corresponding `$NN` from the English source.
- */
-function fixLeakedAttrNamesInJsxValues(
-  translatedContent: string,
-  englishContent: string
-): { content: string; fixCount: number } {
-  let fixCount = 0
-
-  const jsxAttrNames = "title|description|label|alt|contentPreview"
-  // Match leaked attrName=digits INSIDE a quoted attribute value
-  const leakInsideValue = new RegExp(`\\b(${jsxAttrNames})=(\\d+)\\b`, "g")
-
-  const lines = translatedContent.split("\n")
-  for (let li = 0; li < lines.length; li++) {
-    const line = lines[li]
-    if (!leakInsideValue.test(line)) continue
-    leakInsideValue.lastIndex = 0
-
-    // Only operate inside quoted attribute values on JSX component lines
-    // (lines containing <Card, <ExpandableCard, etc.)
-    if (!/^\s*<[A-Z]/.test(line)) continue
-
-    // Find the matching English line by emoji (stable across translations)
-    const emojiMatch = line.match(/emoji="([^"]*)"/)
-    if (!emojiMatch) continue
-    const emoji = emojiMatch[1]
-
-    let engLine = ""
-    for (const el of englishContent.split("\n")) {
-      if (el.includes(`emoji="${emoji}"`)) {
-        engLine = el
-        break
-      }
-    }
-    if (!engLine) continue
-
-    // Replace each leaked attrName=digits with the $NN from English
-    lines[li] = line.replace(leakInsideValue, (match, _, digits) => {
-      // Verify this is inside a quoted attribute value (not a bare attribute)
-      // by checking that the attribute pattern `leakedName="...` does NOT
-      // start right before this match (which would be the real attribute)
-      const matchPos = line.indexOf(match)
-      const before = line.slice(Math.max(0, matchPos - 2), matchPos)
-      if (before.endsWith('="') || before.endsWith("='")) {
-        // This is the actual attribute assignment, not a leak inside a value
-        return match
-      }
-
-      // Find all $N+ patterns in the English line's same attribute value
-      const attrRegex = new RegExp(`(${jsxAttrNames})="([^"]*)"`, "g")
-      let engM: RegExpExecArray | null
-      while ((engM = attrRegex.exec(engLine)) !== null) {
-        const engValue = engM[2]
-        // Look for $digits in the English value
-        const dollarMatch = engValue.match(new RegExp(`\\$(\\d*${digits})\\b`))
-        if (dollarMatch) {
-          fixCount++
-          return "$" + dollarMatch[1]
-        }
-      }
-      return match
-    })
-  }
-
-  return { content: lines.join("\n"), fixCount }
 }
 
 /**
@@ -5541,10 +5412,6 @@ function processMarkdownFile(
     (n) => `Stripped ${n} LLM artifact token(s) (<bos>, <eos>, etc.)`
   )
   applyFix(
-    () => stripCrowdinBoilerplate(content),
-    (n) => `Stripped ${n} Crowdin boilerplate injection(s)`
-  )
-  applyFix(
     () => fixMissingOpeningSup(content),
     (n) => `Restored ${n} missing opening <sup> tag(s)`
   )
@@ -5665,10 +5532,6 @@ function processMarkdownFile(
   applyFix(
     () => quoteFrontmatterNonAscii(content),
     (n) => `Quoted ${n} frontmatter values with unsafe YAML chars`
-  )
-  applyFix(
-    () => fixFrontmatterLang(content, locale),
-    (n) => `Fixed ${n} frontmatter lang field to match locale "${locale}"`
   )
   applyFix(
     () => fixFrontmatterLang(content, locale),
@@ -5867,15 +5730,6 @@ function processMarkdownFile(
       )
     }
     content = tagResult.content
-
-    // Fix leaked attr names inside JSX attribute values (Crowdin $N expansion)
-    const leakedAttrResult = fixLeakedAttrNamesInJsxValues(content, englishMd)
-    if (leakedAttrResult.content !== content) {
-      issues.push(
-        `Fixed ${leakedAttrResult.fixCount} leaked attribute name(s) in JSX values`
-      )
-    }
-    content = leakedAttrResult.content
 
     // Fix translated hrefs using set comparison
     const hrefResult = fixTranslatedHrefs(content, englishMd)
@@ -6267,11 +6121,8 @@ function processJsonFile(
   let content = providedContent || fs.readFileSync(jsonPath, "utf8")
   const before = content
 
-  // Normalize BOM and smart quotes
-  content = content
-    .replace(/^\uFEFF/, "")
-    .replace(/[""]/g, '"')
-    .replace(/['']/g, "'")
+  // Strip a byte order mark
+  content = content.replace(/^\uFEFF/, "")
 
   // Extract locale from JSON path (e.g., src/intl/ar/page-about.json -> ar)
   const jsonParts = jsonPath.split(path.sep)
@@ -6383,7 +6234,6 @@ function languagesFromEnv(): string[] | undefined {
 
 export async function runSanitizer(
   filesWithContent?: Array<{ path: string; content: string }>,
-  langs?: string[],
   englishContentMap?: Map<string, string>
 ) {
   console.log("[SANITIZE] Starting post-import sanitizer")
@@ -6403,7 +6253,7 @@ export async function runSanitizer(
     )
   } else {
     // Fallback to language-based scanning (reads from disk)
-    const effectiveLangs = langs || languagesFromEnv()
+    const effectiveLangs = languagesFromEnv()
     console.log(
       "[SANITIZE] Target languages:",
       effectiveLangs ?? "ALL detected in translations/"
@@ -6499,18 +6349,12 @@ export async function runSanitizer(
     }
   }
 
-  let mdFixed = 0
-  let mdDiskWrites = 0
   const mdIssues: Array<{ file: string; issues: string[] }> = []
   const mdChanged: Array<{ path: string; content: string }> = []
 
   for (const fileInfo of mdFilesToProcess) {
-    // Read original from disk for accurate disk-write detection
-    const originalOnDisk = fs.existsSync(fileInfo.path)
-      ? fs.readFileSync(fileInfo.path, "utf8")
-      : null
     // Skip files that were deleted (e.g. removed in dev merge) and have no provided content
-    if (originalOnDisk === null && !fileInfo.content) {
+    if (!fileInfo.content && !fs.existsSync(fileInfo.path)) {
       continue
     }
     const { fixed, issues, content } = processMarkdownFile(
@@ -6519,28 +6363,18 @@ export async function runSanitizer(
       englishContentMap
     )
     if (fixed) {
-      mdFixed++
       mdChanged.push({ path: fileInfo.path, content })
-    }
-    // Track actual disk changes (content differs from what's on disk)
-    if (originalOnDisk !== null && content !== originalOnDisk) {
-      mdDiskWrites++
     }
     if (issues.length)
       mdIssues.push({ file: path.relative(ROOT, fileInfo.path), issues })
   }
 
-  let jsonFixed = 0
-  let jsonDiskWrites = 0
   const jsonIssues: Array<{ file: string; issues: string[] }> = []
   const jsonChanged: Array<{ path: string; content: string }> = []
 
   for (const fileInfo of jsonFilesToProcess) {
-    const originalOnDisk = fs.existsSync(fileInfo.path)
-      ? fs.readFileSync(fileInfo.path, "utf8")
-      : null
     // Skip files that were deleted (e.g. removed in dev merge) and have no provided content
-    if (originalOnDisk === null && !fileInfo.content) {
+    if (!fileInfo.content && !fs.existsSync(fileInfo.path)) {
       continue
     }
     // Load English counterpart for JSON placeholder comparison
@@ -6564,21 +6398,17 @@ export async function runSanitizer(
       englishJsonContent
     )
     if (fixed) {
-      jsonFixed++
       jsonChanged.push({ path: fileInfo.path, content })
-    }
-    if (originalOnDisk !== null && content !== originalOnDisk) {
-      jsonDiskWrites++
     }
     if (issues.length)
       jsonIssues.push({ file: path.relative(ROOT, fileInfo.path), issues })
   }
 
   console.log(
-    `\n[SANITIZE] Markdown: ${mdFilesToProcess.length} scanned, ${mdDiskWrites} written to disk`
+    `\n[SANITIZE] Markdown: ${mdFilesToProcess.length} scanned, ${mdChanged.length} changed`
   )
   console.log(
-    `[SANITIZE] JSON: ${jsonFilesToProcess.length} scanned, ${jsonDiskWrites} written to disk`
+    `[SANITIZE] JSON: ${jsonFilesToProcess.length} scanned, ${jsonChanged.length} changed`
   )
 
   if (mdIssues.length || jsonIssues.length) {
@@ -6599,13 +6429,7 @@ export async function runSanitizer(
     path: path.relative(ROOT, f.path),
     content: f.content,
   }))
-  return {
-    changedFiles,
-    markdown: { scanned: mdFilesToProcess.length, fixed: mdFixed },
-    json: { scanned: jsonFilesToProcess.length, fixed: jsonFixed },
-    issues: { markdown: mdIssues, json: jsonIssues },
-    orphanWarnings,
-  }
+  return { changedFiles }
 }
 
 /**
@@ -6864,7 +6688,6 @@ export const _testOnly = {
   fixJsonLowercasedAcronyms,
   stripAddedAbbreviations,
   stripAddedAbbreviationsMd,
-  stripJsonAddedAbbreviations,
   fixBrandCapitalization,
   fixMisplacedBacktickAroundJsxFragment,
   escapeMdxAngleBrackets,
@@ -6897,13 +6720,11 @@ export const _testOnly = {
   restoreDirectiveComments,
   restoreFenceCode,
   unwrapSurplusInternalLinks,
-  restoreLinkTextCode,
   // Warnings
   warnPunctuationOnlyHeadings,
   fixBackslashBeforeClosingTag,
   fixEmptyHeadingAnchors,
   fixJunkAfterHeadingAnchors,
-  fixNonAsciiHeadingIds,
   fixJsxMarkdownHybrids,
   fixBacktickWrappedLinks,
   fixMissingLinkParentheses,
@@ -6922,14 +6743,12 @@ export const _testOnly = {
   fixBrokenBracketInLinks,
   stripLlmArtifactTokens,
   fixSmartQuotesInJsxAttributes,
-  stripCrowdinBoilerplate,
   fixDuplicatedTagValues,
   fixHyphenatedInterfaceIdentifiers,
   fixKnownBrandGarbles,
   restoreStrippedAbbreviations,
   fixMergedSupDigits,
   fixCrowdinNumberedTags,
-  fixLeakedAttrNamesInJsxValues,
   fixLowercasedMdxComponents,
   fixMissingOpeningSup,
   fixSplitBoldMarkers,
@@ -6952,7 +6771,6 @@ export const _testOnly = {
   detectCrossScriptContamination,
   // Utilities
   toAsciiId,
-  extractHeaderStructure,
   escapeRegex,
   extractHrefs,
   isInternalHref,

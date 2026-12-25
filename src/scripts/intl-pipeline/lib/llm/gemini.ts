@@ -22,14 +22,8 @@ import {
   applyBlockComments,
   chunkProse,
   type CodeBlock,
-  type CodeComment,
   collectBlockComments,
-  extractCodeBlocks,
-  extractComments,
-  getCommentSyntax,
   PROSE_SIZE_THRESHOLD,
-  restoreCodeBlocks,
-  restoreComments,
 } from "./code-block-extractor"
 import { type ContentNode, normalizeContent } from "./content-normalizer"
 import { recordUsage, reserveForCall, RunFuseExceededError } from "./cost-meter"
@@ -106,8 +100,6 @@ export interface TranslateFileOptions {
   glossaryTerms: Map<string, string>
   /** Set by JSON batching when HTML tags have been extracted to placeholders */
   htmlExtracted?: boolean
-  /** Use the content normalizer for placeholder-based translation */
-  useNormalizer?: boolean
   /** Content has been normalized with HTML-PLACEHOLDER tags (set internally) */
   normalized?: boolean
   /** A rule appended to the format rules for this call only */
@@ -147,94 +139,14 @@ interface GeminiCallMetadata {
 /**
  * Translate a single file via Gemini.
  *
- * For markdown files:
- *   1. Extract fenced code blocks -> placeholders (reduces payload)
- *   2. If prose still too large, chunk by headings recursively
- *   3. Translate prose (single call or per-chunk)
- *   4. Restore code blocks
- *   5. Extract and translate code comments separately
- *   6. Restore translated comments into code blocks
- *
- * For JSON files: translate directly (no code blocks).
+ * Markdown goes through the content normalizer, JSON through batching.
  */
 export async function translateFile(
   options: TranslateFileOptions
 ): Promise<TranslateFileResult> {
-  const { filePath, fileContent, fileType, targetLanguage, glossaryTerms } =
-    options
-
-  // JSON files: batch large files, extract HTML from values
-  if (fileType === "json") {
-    return translateJsonFile(options)
-  }
-
-  // Markdown with normalizer: placeholder-based translation
-  if (options.useNormalizer) {
-    return translateNormalizedMarkdown(options)
-  }
-
-  // Markdown legacy path: extract code blocks first
-  const { prose, blocks } = extractCodeBlocks(fileContent)
-
-  if (blocks.length > 0) {
-    console.log(
-      `  [extract] ${filePath}: ${blocks.length} code blocks removed (${fileContent.length} -> ${prose.length} chars)`
-    )
-  }
-
-  // Check if prose needs chunking
-  const chunks = chunkProse(prose, PROSE_SIZE_THRESHOLD)
-  let translatedProse: string
-  let totalTokens = { input: 0, output: 0 }
-
-  if (chunks.length === 1) {
-    // Single chunk: translate normally
-    const result = await callGemini(
-      { ...options, fileContent: prose },
-      { filePath, targetLanguage }
-    )
-    translatedProse = result.translatedContent
-    totalTokens = result.tokensUsed
-  } else {
-    // Multiple chunks: translate each, reassemble
-    console.log(`  [chunk] ${filePath}: split into ${chunks.length} chunks`)
-    const translatedChunks: string[] = []
-    for (let i = 0; i < chunks.length; i++) {
-      const result = await callGemini(
-        { ...options, fileContent: chunks[i] },
-        { filePath, targetLanguage, chunkIndex: i, totalChunks: chunks.length }
-      )
-      translatedChunks.push(result.translatedContent)
-      totalTokens.input += result.tokensUsed.input
-      totalTokens.output += result.tokensUsed.output
-    }
-    translatedProse = translatedChunks.join("\n\n")
-  }
-
-  // Restore code blocks
-  let finalContent = restoreCodeBlocks(translatedProse, blocks)
-
-  // Translate code comments (best-effort, non-fatal)
-  if (blocks.length > 0) {
-    try {
-      finalContent = await translateCodeComments(
-        finalContent,
-        blocks,
-        targetLanguage,
-        glossaryTerms,
-        filePath
-      )
-    } catch (error) {
-      console.warn(
-        `  [comments] ${filePath}: comment translation failed (non-fatal): ${error instanceof Error ? error.message : String(error)}`
-      )
-    }
-  }
-
-  return {
-    translatedContent: finalContent,
-    tokensUsed: totalTokens,
-  }
+  return options.fileType === "json"
+    ? translateJsonFile(options)
+    : translateNormalizedMarkdown(options)
 }
 
 /**
@@ -242,7 +154,7 @@ export async function translateFile(
  *
  * Flow:
  *   1. Normalize: replace non-translatable content with placeholders
- *   2. Chunk if needed (same heading-based chunking as legacy path)
+ *   2. Chunk by heading if needed
  *   3. Send normalized prose to Gemini (with placeholder rules in prompt)
  *   4. Verify all placeholders survived in response
  *   5. Reconstruct: replace block placeholders with originals,
@@ -1162,90 +1074,6 @@ async function translateJsonFile(
 }
 
 /**
- * Extract comments from all code blocks, translate them in a single
- * Gemini call, and restore them into the final content.
- */
-async function translateCodeComments(
-  content: string,
-  blocks: CodeBlock[],
-  targetLanguage: string,
-  glossaryTerms: Map<string, string>,
-  filePath: string
-): Promise<string> {
-  // Extract comments from all blocks
-  const allComments: CodeComment[] = []
-  const blockData: Array<{
-    block: CodeBlock
-    strippedCode: string
-    comments: CodeComment[]
-  }> = []
-
-  for (const block of blocks) {
-    if (!block.language || !block.content.trim()) continue
-    const { strippedCode, comments } = extractComments(
-      block.content,
-      block.language
-    )
-    // Tag comments with their block index
-    const tagged = comments.map((c) => ({ ...c, blockIndex: block.index }))
-    allComments.push(...tagged)
-    blockData.push({ block, strippedCode, comments: tagged })
-  }
-
-  if (allComments.length === 0) return content
-
-  const commentPrompt = buildCommentPrompt({
-    comments: allComments.map((c) => c.text),
-    languageName: LANGUAGE_NAMES[targetLanguage] || targetLanguage,
-    glossaryTerms,
-  })
-
-  const result = await callGeminiRaw(commentPrompt, {
-    filePath,
-    targetLanguage,
-    label: "code-comments",
-  })
-  let translatedMap: Record<string, string>
-
-  try {
-    const cleaned = stripCodeBlockWrapping(result.text, "json")
-    translatedMap = JSON.parse(cleaned)
-  } catch {
-    console.warn("  [comments] Could not parse comment translation response")
-    return content
-  }
-
-  // Restore translated comments into the code blocks within content
-  for (const { block, strippedCode, comments } of blockData) {
-    if (comments.length === 0) continue
-
-    const syntax = getCommentSyntax(block.language)
-
-    // Map translated text back onto comment objects
-    const translatedComments = comments.map((c) => {
-      const key = `c${allComments.indexOf(c)}`
-      return { ...c, text: translatedMap[key] || c.text }
-    })
-
-    // Find and replace the code block in content
-    // Use strippedCode (English comments removed) instead of block.content
-    // to avoid duplicating English comments alongside translated ones
-    const fence = "```"
-    const ind = block.indent || ""
-    const originalBlock = `${fence}${block.language}\n${block.content}\n${ind}${fence}`
-    const restoredCode = restoreComments(
-      strippedCode,
-      translatedComments,
-      syntax
-    )
-    const newBlock = `${fence}${block.language}\n${restoredCode}\n${ind}${fence}`
-    content = content.replace(originalBlock, newBlock)
-  }
-
-  return content
-}
-
-/**
  * Core Gemini API call with retries and model fallback.
  * Used by both prose translation and comment translation.
  */
@@ -1528,7 +1356,7 @@ export async function callGeminiRaw(
           response.costUsd,
           reasoningTokens
         )
-        settleReservation(0)
+        settleReservation()
 
         // Inspect response for non-obvious failure modes before accessing .text
         const candidate = (
@@ -1604,7 +1432,7 @@ export async function callGeminiRaw(
           },
         }
       } catch (error) {
-        settleReservation(0)
+        settleReservation()
         const duration = ((Date.now() - startTime) / 1000).toFixed(1)
         lastError = error instanceof Error ? error : new Error(String(error))
 
@@ -1668,20 +1496,12 @@ function stripCodeBlockWrapping(
   text: string,
   fileType: "markdown" | "json"
 ): string {
-  // Match ```markdown\n...\n``` or ```json\n...\n``` or just ```\n...\n```
-  const patterns = [
+  const match = text.match(
     new RegExp(
       `^\`\`\`(?:${fileType}|md|mdx)?\\s*\\n([\\s\\S]*?)\\n\`\`\`\\s*$`
-    ),
-    /^```\s*\n([\s\S]*?)\n```\s*$/,
-  ]
-
-  for (const re of patterns) {
-    const match = text.match(re)
-    if (match) return match[1]
-  }
-
-  return text
+    )
+  )
+  return match ? match[1] : text
 }
 
 /** Test-only exports for internal helpers (not part of the public API). */

@@ -75,8 +75,6 @@ export interface IncrementalPlan {
   referenceSizes: Map<string, number>
   /** Content bytes only, no envelope -- what the model actually renders */
   translatableContentBytes: number
-  /** Rules and scaffolding bytes every call carries; glossary terms vary per batch */
-  overheadBytes: number
   translateCount: number
   budget: FileBudget
   overBudget: boolean
@@ -429,22 +427,20 @@ function planBatches(
     if (contentBudget <= MIN_CONTENT_BUDGET_BYTES) break
   }
 
-  // Overhead is what every call carries regardless of content: rules and the
-  // prompt scaffolding (each batch adds only the glossary terms it uses).
-  // Reported so a run can see why its content budget shrank.
-  const overheadBytes = Buffer.byteLength(
-    buildIncrementalPrompt({
-      filePath,
-      fileType,
-      targetLanguage: locale,
-      languageName,
-      sections: [],
-      glossaryTerms,
-    }),
-    "utf-8"
-  )
-
   if (planned.some((b) => b.overCeiling)) {
+    // Overhead is what every call carries regardless of content: rules and the
+    // prompt scaffolding (each batch adds only the glossary terms it uses).
+    const overheadBytes = Buffer.byteLength(
+      buildIncrementalPrompt({
+        filePath,
+        fileType,
+        targetLanguage: locale,
+        languageName,
+        sections: [],
+        glossaryTerms,
+      }),
+      "utf-8"
+    )
     throw new Error(
       `[cost-guard] ${filePath} (${locale}): cannot fit batches under the ` +
         `${MAX_PLANNED_PROMPT_BYTES.toLocaleString("en-US")}-byte planning ceiling. Prompt overhead is ` +
@@ -503,7 +499,6 @@ function planBatches(
     translatableBytes,
     referenceSizes,
     translatableContentBytes,
-    overheadBytes,
     translateCount: translateSections.length,
     budget,
     overBudget: projectedBytes > budget.limitBytes,

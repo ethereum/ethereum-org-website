@@ -566,7 +566,6 @@ async function sanitizeAndGate(opts: {
       }).content
       const sanitized = await runSanitizer(
         [{ path: opts.destPath, content: text }],
-        undefined,
         new Map([[opts.file.path, opts.file.content]])
       )
       const fixed =
@@ -607,7 +606,6 @@ async function sanitizeAndGate(opts: {
             fileType: "json",
             targetLanguage: opts.locale,
             glossaryTerms,
-            useNormalizer: false,
             extraRule: KEEP_NAMES_RULE,
           })
           return { content: r.translatedContent, tokens: r.tokensUsed }
@@ -656,7 +654,6 @@ async function runFullTranslation(
     fileType: file.type,
     targetLanguage: locale,
     glossaryTerms,
-    useNormalizer: file.type === "markdown",
   })
 
   log(
@@ -1571,20 +1568,11 @@ async function main() {
 
   // Create or update PR unless skipped
   if (hasOutput && !config.skipPr) {
-    const languagePairs = targetLanguages.map((code) => {
-      const entry = i18nConfig.find((l: { code: string }) => l.code === code)
-      return {
-        internalLanguageCode: code,
-        languageName: entry
-          ? (entry as { code: string; name: string }).name
-          : code,
-      }
-    })
     try {
       await createOrUpdateTranslationPR(
         targetBranch,
         committedFiles,
-        languagePairs,
+        targetLanguages,
         config.mode,
         failures,
         skipped

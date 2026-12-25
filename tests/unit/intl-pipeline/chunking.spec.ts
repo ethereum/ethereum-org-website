@@ -1,7 +1,7 @@
 /**
  * Chunking Tests -- CONCURRENCY-SPEC.md Part 2
  *
- * Validates byte-size-aware chunking for JSON, Markdown, and incremental sections.
+ * Validates byte-size-aware chunking for JSON and incremental sections.
  * MAX_CHUNK_BYTES is imported from constants.ts; assertions stay parametric so
  * the tests survive future budget adjustments.
  *
@@ -14,7 +14,6 @@ import {
   MAX_CHUNK_BYTES,
   MAX_CONTEXT_BYTES,
 } from "../../../src/scripts/intl-pipeline/constants"
-import { chunkMarkdownProse } from "../../../src/scripts/intl-pipeline/lib/llm/code-block-extractor"
 import {
   batchSections,
   sectionWireBytes,
@@ -37,18 +36,6 @@ function makeJsonWithKeys(count: number, valueSize: number): string {
     obj[`key-${String(i).padStart(3, "0")}`] = "x".repeat(valueSize)
   }
   return JSON.stringify(obj, null, 2)
-}
-
-function makeMarkdownSections(count: number, sizePerSection: number): string {
-  const sections: string[] = []
-  for (let i = 0; i < count; i++) {
-    const heading = `## Section ${i + 1} {#section-${i + 1}}`
-    const para = "Lorem ipsum dolor sit amet. ".repeat(
-      Math.ceil(sizePerSection / 28)
-    )
-    sections.push(`${heading}\n\n${para.slice(0, sizePerSection)}`)
-  }
-  return sections.join("\n\n")
 }
 
 function byteSize(s: string): number {
@@ -169,112 +156,6 @@ test.describe("JSON chunking (byte-size-aware)", () => {
     // Single key: minimum guarantee still produces 1 chunk
     const chunks = chunkJson(json)
     expect(chunks).toHaveLength(1)
-  })
-})
-
-// ===================================================================
-// PART 2B: Markdown Prose Chunking (Spec lines 96-113)
-// ===================================================================
-
-test.describe("Markdown chunking (heading + paragraph aware)", () => {
-  test("file under 64KB produces 1 chunk", () => {
-    const small = makeMarkdownSections(3, 5000)
-    expect(byteSize(small)).toBeLessThan(MAX_CHUNK_BYTES)
-    const chunks = chunkMarkdownProse(small)
-    expect(chunks).toHaveLength(1)
-  })
-
-  test("3 sections each under budget but total over produces 3 chunks", () => {
-    // Each section sized at 60% of budget so it fits in its own chunk; total
-    // (180%) exceeds budget so chunker must split at heading boundaries.
-    const sectionSize = Math.floor(MAX_CHUNK_BYTES * 0.6)
-    const large = makeMarkdownSections(3, sectionSize)
-    expect(byteSize(large)).toBeGreaterThan(MAX_CHUNK_BYTES)
-    const chunks = chunkMarkdownProse(large)
-    expect(chunks).toHaveLength(3)
-  })
-
-  test("single 100KB section splits on paragraph boundaries", () => {
-    const heading = "## Large section {#large-section}"
-    const paragraphs: string[] = []
-    for (let i = 0; i < 20; i++) {
-      paragraphs.push("Lorem ipsum. ".repeat(400))
-    }
-    const section = `${heading}\n\n${paragraphs.join("\n\n")}`
-    expect(byteSize(section)).toBeGreaterThan(MAX_CHUNK_BYTES)
-    const chunks = chunkMarkdownProse(section)
-    expect(chunks.length).toBeGreaterThan(1)
-  })
-
-  test("heading context included in each chunk of a split section", () => {
-    const heading = "## Split section {#split-section}"
-    const paragraphs: string[] = []
-    for (let i = 0; i < 20; i++) {
-      paragraphs.push(`Paragraph ${i}. ${"x".repeat(5000)}`)
-    }
-    const section = `${heading}\n\n${paragraphs.join("\n\n")}`
-    const chunks = chunkMarkdownProse(section)
-    for (const chunk of chunks) {
-      expect(chunk).toContain("{#split-section}")
-    }
-  })
-
-  test("reassembled output preserves all headings and content", () => {
-    const sections = makeMarkdownSections(5, 20_000)
-    const chunks = chunkMarkdownProse(sections)
-    expect(chunks.length).toBeGreaterThan(1)
-    const reassembled = chunks.join("\n\n")
-    for (let i = 1; i <= 5; i++) {
-      expect(reassembled).toContain(`{#section-${i}}`)
-    }
-  })
-
-  test("code fences not split mid-fence", () => {
-    const heading = "## Code section {#code-section}"
-    const codeFence = "```solidity\n" + "// line\n".repeat(3000) + "```"
-    const prose = "Some text before.\n\n" + codeFence + "\n\nSome text after."
-    const section = `${heading}\n\n${prose}`
-    const chunks = chunkMarkdownProse(section)
-    for (const chunk of chunks) {
-      const opens = (chunk.match(/```/g) || []).length
-      expect(opens % 2).toBe(0)
-    }
-  })
-
-  test("flat prose with no headings still chunks on paragraphs", () => {
-    const paragraphs: string[] = []
-    for (let i = 0; i < 20; i++) {
-      paragraphs.push("No heading here. ".repeat(300))
-    }
-    const flatProse = paragraphs.join("\n\n")
-    expect(byteSize(flatProse)).toBeGreaterThan(MAX_CHUNK_BYTES)
-    const chunks = chunkMarkdownProse(flatProse)
-    expect(chunks.length).toBeGreaterThan(1)
-  })
-
-  test("empty sections do not produce empty chunks", () => {
-    const md = [
-      "## Empty one {#empty-one}",
-      "",
-      "## Empty two {#empty-two}",
-      "",
-      "## Has content {#has-content}",
-      "",
-      "x".repeat(10_000),
-    ].join("\n")
-    const chunks = chunkMarkdownProse(md)
-    for (const chunk of chunks) {
-      expect(chunk.trim().length).toBeGreaterThan(0)
-    }
-  })
-
-  test("single paragraph exceeding 64KB still produces a chunk (minimum guarantee)", () => {
-    const heading = "## Giant para {#giant-para}"
-    const giant = "word ".repeat(20_000)
-    const section = `${heading}\n\n${giant}`
-    const chunks = chunkMarkdownProse(section)
-    expect(chunks.length).toBeGreaterThanOrEqual(1)
-    expect(chunks[0]).toContain("{#giant-para}")
   })
 })
 
