@@ -58,7 +58,11 @@ const MONTHLY: TaskDef[] = [
   ],
 ]
 
-const WEEKLY: TaskDef[] = [[KEYS.GITHUB_CONTRIBUTORS, fetchGitHubContributors]]
+const WEEKLY: TaskDef[] = [
+  // Without a cache it makes ~1,420 paced requests: 280-545s measured, plus room
+  // for one 5-minute rate-limit wait
+  [KEYS.GITHUB_CONTRIBUTORS, fetchGitHubContributors, { maxDuration: 900 }],
+]
 
 const DAILY: TaskDef[] = [
   [KEYS.APPS, fetchApps],

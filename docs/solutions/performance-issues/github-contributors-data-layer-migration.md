@@ -66,7 +66,7 @@ Migrate to data-layer infrastructure: fetch contributor data via scheduled Trigg
 ```
 Trigger.dev (weekly, Sundays midnight UTC)
     ↓
-fetchGitHubContributors() - fetches from GitHub API (~734 calls)
+fetchGitHubContributors() - fetches changed files from GitHub API
     ↓
 set(KEYS.GITHUB_CONTRIBUTORS, data) - stores in Netlify Blobs
     ↓
@@ -132,12 +132,22 @@ export const weeklyTask = schedules.task({
 })
 ```
 
+### Commit Cache (added December 2026)
+
+One recursive tree read and a full refetch every week stopped working as the repo grew: GitHub truncated the tree, so markdown pages went missing from the data, and a full run came close to the 300 s task limit. The fetcher now:
+
+- Reads each content directory and `app/` as its own git tree, all at one master commit, and throws if any of them is still truncated.
+- Stores the commits of every path under `KEYS.GITHUB_CONTRIBUTORS_CACHE` and refetches a path only when its blob SHA changes, appears or goes away. Pages never read this key.
+- Applies the bot filters and name lookup after the cache, so changing them needs no invalidation. Bump `version` in the cache schema when the stored commit fields or the co-author pattern change.
+- Fetches everything when the cache is missing, invalid, another version or over 30 days old. The age limit covers what a blob SHA can't show, such as an edit reverted between two runs. The task's `maxDuration` is set for this full run.
+- Merges a page's current and legacy paths by date, so an old path can't hide a newer edit.
+
 ## Results
 
 | Metric | Before | After | Improvement |
 |--------|--------|-------|-------------|
 | API calls per build | 26,900 | 0 | 100% reduction |
-| API calls per week | 26,900 × n builds | ~734 | 97% reduction |
+| API calls per week | 26,900 × n builds | ~734 (at the time) | 97% reduction |
 | Rate limit risk | Critical | Safe | Eliminated |
 
 ## Prevention

@@ -1,8 +1,12 @@
+import { z } from "zod"
+
 import type { FileContributor, GitHubContributorsData } from "@/lib/types"
 
 import { CONTENT_DIR, OLD_CONTENT_DIR } from "@/lib/constants"
 
-import { fetchRetry, parallelBatch } from "./fetchRetry"
+import { get, KEYS, set } from "../storage"
+
+import { fetchRetry, parallelBatch, sleep } from "./fetchRetry"
 
 const GITHUB_API_BASE =
   "https://api.github.com/repos/ethereum/ethereum-org-website"
@@ -14,13 +18,41 @@ const BATCH_SIZE = 2
 const BATCH_DELAY_MS = 200
 
 // Bounds for rate-limit recovery. We retry a bounded number of times to
-// avoid runaway loops on persistent 403/429s, and cap any single wait at
-// 5 minutes so a misreported reset time can't stall the task indefinitely.
+// avoid runaway loops on persistent 403/429s, and fail at once when GitHub
+// asks for more than 5 minutes: retrying any sooner would ignore the limit.
 const MAX_RATE_LIMIT_RETRIES = 3
 const MAX_RATE_LIMIT_WAIT_MS = 5 * 60 * 1000
 const DEFAULT_SECONDARY_WAIT_MS = 60 * 1000
 
 const APP_PAGES_PREFIX = "app/[locale]/"
+
+// The blob SHA can't show an edit that was reverted between two runs, so
+// every path is refetched once the cache is this old.
+const COMMIT_CACHE_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000
+
+// Only the commit fields we use, before bot filters and name lookup, so those
+// still apply to cached commits. Bump `version` when `slimCommit` or
+// CO_AUTHOR_PATTERN changes.
+const commitSchema = z.object({
+  author: z.object({ login: z.string(), html_url: z.string() }).nullable(),
+  commit: z.object({
+    author: z.object({ name: z.string(), date: z.string() }),
+    message: z.string(),
+  }),
+})
+
+const commitCacheSchema = z.object({
+  version: z.literal(1),
+  fullFetchAt: z.string(),
+  // `sha` is the file's blob on master, or null when it no longer exists there
+  paths: z.record(
+    z.string(),
+    z.object({ sha: z.string().nullable(), commits: z.array(commitSchema) })
+  ),
+})
+
+type GitHubCommit = z.infer<typeof commitSchema>
+type CommitCache = z.infer<typeof commitCacheSchema>
 
 const githubApiHeaders = (token: string) => ({
   Authorization: `Bearer ${token}`,
@@ -45,8 +77,7 @@ async function fetchNameLookup(): Promise<NameLookup> {
   const response = await fetchRetry(url)
 
   if (!response.ok) {
-    console.warn("Failed to fetch .all-contributorsrc:", response.status)
-    return new Map()
+    throw new Error(`Failed to fetch .all-contributorsrc: ${response.status}`)
   }
 
   const data = await response.json()
@@ -112,6 +143,8 @@ const extractLoginFromNoreplyEmail = (email: string): string | null => {
   return match ? match[1] : null
 }
 
+const CO_AUTHOR_PATTERN = /^co-authored-by:\s*(.+?)\s*<([^>]+)>/gim
+
 /**
  * Parse co-author trailers from a commit message.
  * Matches lines like: "Co-authored-by: Name <email>"
@@ -127,11 +160,9 @@ const parseCoAuthors = (
   commitDate: string,
   nameLookup: NameLookup
 ): FileContributor[] => {
-  const coAuthorPattern = /^co-authored-by:\s*(.+?)\s*<([^>]+)>/gim
   const coAuthors: FileContributor[] = []
-  let match
 
-  while ((match = coAuthorPattern.exec(message)) !== null) {
+  for (const match of message.matchAll(CO_AUTHOR_PATTERN)) {
     const name = match[1].trim()
     const email = match[2].trim()
 
@@ -230,23 +261,21 @@ function getAllHistoricalPaths(pagePath: string): string[] {
   return paths
 }
 
-const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
-
 /**
  * Parse a Retry-After header value (either delta-seconds or HTTP-date)
- * into a millisecond delay, capped to MAX_RATE_LIMIT_WAIT_MS.
+ * into a millisecond delay.
  */
 function parseRetryAfterMs(header: string | null): number | null {
   if (!header) return null
 
   const seconds = Number(header)
   if (!Number.isNaN(seconds)) {
-    return Math.min(Math.max(0, seconds * 1000), MAX_RATE_LIMIT_WAIT_MS)
+    return Math.max(0, seconds * 1000)
   }
 
   const epoch = Date.parse(header)
   if (!Number.isNaN(epoch)) {
-    return Math.min(Math.max(0, epoch - Date.now()), MAX_RATE_LIMIT_WAIT_MS)
+    return Math.max(0, epoch - Date.now())
   }
 
   return null
@@ -270,22 +299,21 @@ async function readRateLimitWait(response: Response): Promise<number | null> {
   if (response.headers.get("X-RateLimit-Remaining") === "0") {
     const reset = response.headers.get("X-RateLimit-Reset")
     if (reset) {
-      const waitMs = Math.max(0, +reset * 1000 - Date.now())
-      return Math.min(waitMs, MAX_RATE_LIMIT_WAIT_MS)
+      return Math.max(1000, +reset * 1000 - Date.now())
     }
   }
 
   const retryAfter = parseRetryAfterMs(response.headers.get("Retry-After"))
   if (retryAfter !== null) return retryAfter
 
-  // No headers but a 403/429 from an authenticated request: most likely
-  // secondary rate limit with the header omitted. GitHub's guidance is
-  // to wait at least one minute before retrying.
+  // Secondary rate limit with the header omitted: GitHub's guidance is to
+  // wait at least one minute. A 403 can also mean "no access", so it needs
+  // the message to confirm it.
   const body = await response
     .clone()
     .text()
     .catch(() => "")
-  if (/secondary rate limit|abuse/i.test(body)) {
+  if (response.status === 429 || /secondary rate limit|abuse/i.test(body)) {
     return DEFAULT_SECONDARY_WAIT_MS
   }
 
@@ -293,64 +321,97 @@ async function readRateLimitWait(response: Response): Promise<number | null> {
 }
 
 /**
- * Fetch commits for a file path from GitHub API.
- * Returns contributors in FileContributor format.
- *
- * 404 is returned as an empty array (expected for legacy historical paths
- * passed in by `getAllHistoricalPaths`). Rate-limit responses are retried
- * with backoff up to MAX_RATE_LIMIT_RETRIES. Any other non-OK status
+ * GET a repo API path as JSON. Rate-limit responses are retried with the wait
+ * GitHub asks for, up to MAX_RATE_LIMIT_RETRIES. Any other non-OK status
  * throws -- silent fallbacks here produced empty contributor lists in
  * production blob storage and surfaced as the "January 1, 1970" UI bug.
  */
-async function fetchCommitsForPath(
-  filepath: string,
+async function fetchGitHubJson(
+  path: string,
   token: string,
-  nameLookup: NameLookup,
   attempt = 0
-): Promise<FileContributor[]> {
-  const url = new URL(`${GITHUB_API_BASE}/commits`)
-  url.searchParams.set("path", filepath)
-  url.searchParams.set("sha", "master")
+): Promise<unknown> {
+  const response = await fetchRetry(
+    `${GITHUB_API_BASE}${path}`,
+    { headers: githubApiHeaders(token) },
+    // Handled below: the default backoff would retry before Retry-After
+    { "429": { strategy: "backoff", maxAttempts: 1 } }
+  )
 
-  const response = await fetchRetry(url.href, {
-    headers: githubApiHeaders(token),
-  })
-
-  if (response.ok) {
-    const commits = await response.json()
-    return Array.isArray(commits) ? transformCommits(commits, nameLookup) : []
-  }
-
-  // 404 = path doesn't exist at this point in history (expected for the
-  // legacy variants passed in by getAllHistoricalPaths).
-  if (response.status === 404) return []
+  if (response.ok) return response.json()
 
   const waitMs = await readRateLimitWait(response)
   if (waitMs !== null) {
-    if (attempt >= MAX_RATE_LIMIT_RETRIES) {
+    if (attempt >= MAX_RATE_LIMIT_RETRIES || waitMs > MAX_RATE_LIMIT_WAIT_MS) {
       throw new Error(
-        `GitHub rate limit retries exhausted for ${filepath} (status ${response.status} after ${attempt} attempts)`
+        `GitHub rate limit not cleared for ${path} (status ${response.status} after ${attempt} retries, next wait ${Math.round(waitMs / 1000)}s)`
       )
     }
     console.log(
-      `Rate limited on ${filepath} (status ${response.status}); waiting ${Math.round(waitMs / 1000)}s before retry ${attempt + 1}/${MAX_RATE_LIMIT_RETRIES}...`
+      `Rate limited on ${path} (status ${response.status}); waiting ${Math.round(waitMs / 1000)}s before retry ${attempt + 1}/${MAX_RATE_LIMIT_RETRIES}...`
     )
-    await delay(waitMs)
-    return fetchCommitsForPath(filepath, token, nameLookup, attempt + 1)
+    await sleep(waitMs)
+    return fetchGitHubJson(path, token, attempt + 1)
   }
 
-  // Anything else (auth failure, persistent 5xx after fetchRetry, etc.)
-  // must fail loudly. Silent empty returns previously masked partial
-  // failures and shipped them to production storage.
   const body = await response.text().catch(() => "")
   throw new Error(
-    `Failed to fetch commits for ${filepath}: ${response.status} ${response.statusText} -- ${body.slice(0, 300)}`
+    `Failed to fetch ${path}: ${response.status} ${response.statusText} -- ${body.slice(0, 300)}`
   )
 }
 
-interface GitHubCommit {
-  author?: { login: string; avatar_url: string; html_url: string } | null
+interface GitHubApiCommit {
+  author?: { login?: string; html_url?: string } | null
   commit: { author: { name: string; date: string }; message: string }
+}
+
+const slimCommit = ({ author, commit }: GitHubApiCommit): GitHubCommit => ({
+  author: author?.login
+    ? { login: author.login, html_url: author.html_url ?? "" }
+    : null,
+  commit: {
+    author: { name: commit.author.name, date: commit.author.date },
+    message: commit.message.match(CO_AUTHOR_PATTERN)?.join("\n") ?? "",
+  },
+})
+
+/**
+ * Fetch the latest commits for a file path, as of `commitSha`. GitHub answers
+ * `[]` for a path that never existed (expected for the legacy variants from
+ * `getAllHistoricalPaths`), but a file on master always has history.
+ */
+async function fetchCommitsForPath(
+  filepath: string,
+  commitSha: string,
+  existsOnMaster: boolean,
+  token: string
+): Promise<GitHubCommit[]> {
+  const params = new URLSearchParams({ path: filepath, sha: commitSha })
+  const commits = await fetchGitHubJson(`/commits?${params}`, token)
+
+  if (!Array.isArray(commits) || (existsOnMaster && !commits.length)) {
+    throw new Error(`GitHub returned no commit history for ${filepath}`)
+  }
+
+  return commits.map(slimCommit)
+}
+
+/** Any problem with the cache means a full fetch, never a failed run. */
+async function loadCommitCache(): Promise<CommitCache> {
+  try {
+    const cache = commitCacheSchema.parse(
+      await get(KEYS.GITHUB_CONTRIBUTORS_CACHE)
+    )
+    const ageMs = Date.now() - Date.parse(cache.fullFetchAt)
+    if (ageMs < COMMIT_CACHE_MAX_AGE_MS) return cache
+    console.log("Commit cache expired, fetching everything")
+  } catch (error) {
+    console.warn(
+      "No usable commit cache, fetching everything:",
+      String(error).slice(0, 300)
+    )
+  }
+  return { version: 1, fullFetchAt: new Date().toISOString(), paths: {} }
 }
 
 /**
@@ -358,14 +419,13 @@ interface GitHubCommit {
  * filtering out bots and parsing co-author trailers. When a commit author
  * email isn't linked to a GitHub account, the API returns `author: null`;
  * we still include those commits so the date is captured, using the git
- * commit author name as a fallback identity. Deduplicates by login,
- * keeping the first (most recent) occurrence.
+ * commit author name as a fallback identity.
  */
 function transformCommits(
   commits: GitHubCommit[],
   nameLookup: NameLookup
 ): FileContributor[] {
-  const contributors = commits.flatMap((commit) => {
+  return commits.flatMap((commit) => {
     const login = commit.author?.login ?? commit.commit.author.name
     const date = commit.commit.author.date
 
@@ -388,40 +448,22 @@ function transformCommits(
 
     return [...primary, ...coAuthors]
   })
-
-  // Remove duplicates by login (keep first = most recent)
-  const seen = new Set<string>()
-  return contributors.filter((c: FileContributor) => {
-    if (seen.has(c.login)) return false
-    seen.add(c.login)
-    return true
-  })
 }
 
 /**
- * Fetch contributors for multiple paths and merge/deduplicate results.
+ * One entry per login at its latest date, newest first: markdown pages show
+ * the first entry's date as the last update. Paths can't be merged in list
+ * order, since a legacy path may hold older commits by the same person.
  */
-async function fetchContributorsForPaths(
-  paths: string[],
-  token: string,
-  nameLookup: NameLookup
-): Promise<FileContributor[]> {
-  const results = await parallelBatch(
-    paths,
-    (path) => fetchCommitsForPath(path, token, nameLookup),
-    BATCH_SIZE,
-    BATCH_DELAY_MS
-  )
-
-  const allContributors = results.flat()
-
-  // Deduplicate by login (keep first = most recent)
+function mergeContributors(contributors: FileContributor[]): FileContributor[] {
   const seen = new Set<string>()
-  return allContributors.filter((c) => {
-    if (seen.has(c.login)) return false
-    seen.add(c.login)
-    return true
-  })
+  return contributors
+    .toSorted((a, b) => Date.parse(b.date) - Date.parse(a.date))
+    .filter((c) => {
+      if (seen.has(c.login)) return false
+      seen.add(c.login)
+      return true
+    })
 }
 
 interface GitTreeItem {
@@ -430,27 +472,76 @@ interface GitTreeItem {
   sha: string
 }
 
-/**
- * Fetch the full repo tree in ONE API call.
- * Returns both content slugs and app page paths discovered from the tree.
- */
-async function discoverPathsFromTree(token: string): Promise<{
-  contentSlugs: string[]
-  appPagePaths: string[]
-}> {
-  const url = `${GITHUB_API_BASE}/git/trees/master?recursive=1`
+/** Read one git tree, with item paths made relative to the repo root. */
+async function readTree(
+  sha: string,
+  prefix: string,
+  recursive: boolean,
+  token: string
+): Promise<GitTreeItem[]> {
+  const data = (await fetchGitHubJson(
+    `/git/trees/${sha}${recursive ? "?recursive=1" : ""}`,
+    token
+  )) as { truncated: boolean; tree: GitTreeItem[] }
 
-  const response = await fetchRetry(url, {
-    headers: githubApiHeaders(token),
-  })
-
-  if (!response.ok) {
-    throw new Error(`Failed to fetch repo tree: ${response.status}`)
+  if (data.truncated) {
+    throw new Error(`GitHub truncated the tree of ${prefix || "the repo root"}`)
   }
 
-  const data = await response.json()
-  const tree: GitTreeItem[] = data.tree
+  return data.tree.map((item) => ({ ...item, path: `${prefix}${item.path}` }))
+}
 
+/**
+ * Discover content slugs, app page paths and the blob SHA of every file in
+ * those directories. The whole repo exceeds GitHub's recursive tree limit
+ * (mostly translations), so each directory is read as its own tree.
+ */
+async function discoverPathsFromTree(
+  rootTreeSha: string,
+  token: string
+): Promise<{
+  contentSlugs: string[]
+  appPagePaths: string[]
+  blobShas: Map<string, string>
+}> {
+  const findTree = (items: GitTreeItem[], path: string) => {
+    const item = items.find((i) => i.type === "tree" && i.path === path)
+    if (!item) throw new Error(`Directory ${path} not found on master`)
+    return item
+  }
+
+  const [publicDir] = CONTENT_DIR.split("/")
+  const root = await readTree(rootTreeSha, "", false, token)
+  const publicTree = await readTree(
+    findTree(root, publicDir).sha,
+    `${publicDir}/`,
+    false,
+    token
+  )
+  const contentTree = await readTree(
+    findTree(publicTree, CONTENT_DIR).sha,
+    `${CONTENT_DIR}/`,
+    false,
+    token
+  )
+
+  const directories = [
+    findTree(root, "app"),
+    ...contentTree.filter(
+      ({ type, path }) =>
+        type === "tree" && path !== `${CONTENT_DIR}/translations`
+    ),
+  ]
+  const tree = (
+    await parallelBatch(
+      directories,
+      ({ sha, path }) => readTree(sha, `${path}/`, true, token),
+      BATCH_SIZE,
+      BATCH_DELAY_MS
+    )
+  ).flat()
+
+  const blobShas = new Map<string, string>()
   const contentSlugs: string[] = []
   const appPagePaths: string[] = []
 
@@ -459,6 +550,7 @@ async function discoverPathsFromTree(token: string): Promise<{
 
   for (const item of tree) {
     if (item.type !== "blob") continue
+    blobShas.set(item.path, item.sha)
 
     // Content files: public/content/{slug}/index.md (excluding translations)
     if (
@@ -494,17 +586,18 @@ async function discoverPathsFromTree(token: string): Promise<{
     }
   }
 
-  return { contentSlugs, appPagePaths }
+  return { contentSlugs, appPagePaths, blobShas }
 }
 
 /**
  * Fetch GitHub contributors data for all content files and app pages.
  * This runs as a scheduled task (weekly) and stores results in Netlify Blobs.
  *
- * Optimizations:
- * - Uses git/trees API to list all content files in ONE request
- * - Fetches commits in parallel batches (20 concurrent requests)
- * - Minimal delays between batches (50ms)
+ * Commit history is cached per path under its own storage key and refetched
+ * only when the file's blob SHA changes, including when it appears or goes
+ * away. Everything is read at one master commit, and the result is always
+ * built from the full set of paths, so any failure throws and leaves both
+ * stored blobs as they were.
  */
 export async function fetchGitHubContributors(): Promise<GitHubContributorsData> {
   const token = process.env.GITHUB_TOKEN_READ_ONLY
@@ -520,96 +613,93 @@ export async function fetchGitHubContributors(): Promise<GitHubContributorsData>
   const nameLookup = await fetchNameLookup()
   console.log(`Loaded ${nameLookup.size} entries from .all-contributorsrc`)
 
+  const {
+    commit: {
+      sha: commitSha,
+      commit: { tree },
+    },
+  } = (await fetchGitHubJson("/branches/master", token)) as {
+    commit: { sha: string; commit: { tree: { sha: string } } }
+  }
+
+  const { contentSlugs, appPagePaths, blobShas } = await discoverPathsFromTree(
+    tree.sha,
+    token
+  )
+  console.log(
+    `Found ${contentSlugs.length} content slugs and ${appPagePaths.length} app pages in ${Date.now() - startTime}ms`
+  )
+
+  const getContentPaths = (slug: string) => [
+    `${CONTENT_DIR}/${slug}/index.md`,
+    `${OLD_CONTENT_DIR}/${slug}/index.md`,
+  ]
+  const allPaths = [
+    ...new Set([
+      ...contentSlugs.flatMap(getContentPaths),
+      ...appPagePaths.flatMap(getAllHistoricalPaths),
+    ]),
+  ]
+
+  const previous = await loadCommitCache()
+  const paths: CommitCache["paths"] = {}
+  const changedPaths: string[] = []
+  for (const path of allPaths) {
+    const cached = previous.paths[path]
+    if (cached && cached.sha === (blobShas.get(path) ?? null)) {
+      paths[path] = cached
+    } else {
+      changedPaths.push(path)
+    }
+  }
+
+  console.log(
+    `Fetching commits for ${changedPaths.length} of ${allPaths.length} paths (parallel batches of ${BATCH_SIZE})...`
+  )
+  await parallelBatch(
+    changedPaths,
+    async (path) => {
+      const sha = blobShas.get(path) ?? null
+      const commits = await fetchCommitsForPath(
+        path,
+        commitSha,
+        sha !== null,
+        token
+      )
+      paths[path] = { sha, commits }
+    },
+    BATCH_SIZE,
+    BATCH_DELAY_MS
+  )
+
+  const getContributors = (filepaths: string[]) =>
+    mergeContributors(
+      filepaths.flatMap((path) =>
+        transformCommits(paths[path].commits, nameLookup)
+      )
+    )
+
   const result: GitHubContributorsData = {
     content: {},
     appPages: {},
     generatedAt: new Date().toISOString(),
   }
 
-  // 1. Discover all paths from repo tree (single API call)
-  console.log("Discovering paths from git/trees API...")
-  const { contentSlugs, appPagePaths } = await discoverPathsFromTree(token)
-  console.log(
-    `Found ${contentSlugs.length} content slugs and ${appPagePaths.length} app pages in ${Date.now() - startTime}ms`
-  )
-
-  // Prepare all paths to fetch (current + legacy for each slug)
-  const contentPathPairs = contentSlugs.map((slug) => ({
-    slug,
-    paths: [
-      `${CONTENT_DIR}/${slug}/index.md`,
-      `${OLD_CONTENT_DIR}/${slug}/index.md`,
-    ],
-  }))
-
-  console.log(
-    `Fetching contributors for ${contentSlugs.length} content files (parallel batches of ${BATCH_SIZE})...`
-  )
-  const contentStartTime = Date.now()
-
-  // Fetch all content file contributors in parallel batches
-  const contentResults = await parallelBatch(
-    contentPathPairs,
-    async ({ slug, paths }) => {
-      const contributors = await fetchContributorsForPaths(
-        paths,
-        token,
-        nameLookup
-      )
-      return { slug, contributors }
-    },
-    BATCH_SIZE,
-    BATCH_DELAY_MS
-  )
-
-  // Populate result
-  for (const { slug, contributors } of contentResults) {
-    if (contributors.length > 0) {
-      result.content[slug] = contributors
-    }
+  for (const slug of contentSlugs) {
+    const contributors = getContributors(getContentPaths(slug))
+    if (contributors.length > 0) result.content[slug] = contributors
+  }
+  for (const pagePath of appPagePaths) {
+    const contributors = getContributors(getAllHistoricalPaths(pagePath))
+    if (contributors.length > 0) result.appPages[pagePath] = contributors
   }
 
-  console.log(
-    `Fetched contributors for ${Object.keys(result.content).length} content files in ${Date.now() - contentStartTime}ms`
-  )
-
-  // 2. Fetch app page contributors
-  console.log(
-    `Fetching contributors for ${appPagePaths.length} app pages (parallel batches of ${BATCH_SIZE})...`
-  )
-  const appPagesStartTime = Date.now()
-
-  // Prepare all paths for each app page
-  const appPagePathPairs = appPagePaths.map((pagePath) => ({
-    pagePath,
-    paths: getAllHistoricalPaths(pagePath),
-  }))
-
-  // Fetch all app page contributors in parallel batches
-  const appPageResults = await parallelBatch(
-    appPagePathPairs,
-    async ({ pagePath, paths }) => {
-      const contributors = await fetchContributorsForPaths(
-        paths,
-        token,
-        nameLookup
-      )
-      return { pagePath, contributors }
-    },
-    BATCH_SIZE,
-    BATCH_DELAY_MS
-  )
-
-  // Populate result
-  for (const { pagePath, contributors } of appPageResults) {
-    if (contributors.length > 0) {
-      result.appPages[pagePath] = contributors
-    }
+  // The result is complete without it: the next run just fetches more
+  try {
+    await set(KEYS.GITHUB_CONTRIBUTORS_CACHE, { ...previous, paths })
+  } catch (error) {
+    console.warn("Failed to store the commit cache:", error)
   }
-
-  console.log(
-    `Fetched contributors for ${Object.keys(result.appPages).length} app pages in ${Date.now() - appPagesStartTime}ms`
-  )
 
   const totalContributors =
     Object.values(result.content).flat().length +
@@ -620,6 +710,7 @@ export async function fetchGitHubContributors(): Promise<GitHubContributorsData>
     contentFiles: Object.keys(result.content).length,
     appPages: Object.keys(result.appPages).length,
     totalContributors,
+    fetchedPaths: changedPaths.length,
     totalTimeMs: totalTime,
     generatedAt: result.generatedAt,
   })
