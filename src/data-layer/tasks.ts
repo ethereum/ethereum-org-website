@@ -58,7 +58,10 @@ const MONTHLY: TaskDef[] = [
   ],
 ]
 
-const WEEKLY: TaskDef[] = [[KEYS.GITHUB_CONTRIBUTORS, fetchGitHubContributors]]
+const WEEKLY: TaskDef[] = [
+  // Can sit out up to three 5-minute GitHub rate-limit waits
+  [KEYS.GITHUB_CONTRIBUTORS, fetchGitHubContributors, { maxDuration: 1800 }],
+]
 
 const DAILY: TaskDef[] = [
   [KEYS.APPS, fetchApps],

@@ -13,6 +13,8 @@ const GITHUB_API_BASE =
 const BATCH_SIZE = 2
 const BATCH_DELAY_MS = 200
 
+const COMMITS_PER_PAGE = 100 // GitHub's maximum
+
 // Bounds for rate-limit recovery. We retry a bounded number of times to
 // avoid runaway loops on persistent 403/429s, and cap any single wait at
 // 5 minutes so a misreported reset time can't stall the task indefinitely.
@@ -20,7 +22,7 @@ const MAX_RATE_LIMIT_RETRIES = 3
 const MAX_RATE_LIMIT_WAIT_MS = 5 * 60 * 1000
 const DEFAULT_SECONDARY_WAIT_MS = 60 * 1000
 
-const APP_PAGES_PREFIX = "app/[locale]/"
+const APP_PAGES_DIR = "app/[locale]"
 
 const githubApiHeaders = (token: string) => ({
   Authorization: `Bearer ${token}`,
@@ -45,12 +47,11 @@ async function fetchNameLookup(): Promise<NameLookup> {
   const response = await fetchRetry(url)
 
   if (!response.ok) {
-    console.warn("Failed to fetch .all-contributorsrc:", response.status)
-    return new Map()
+    throw new Error(`Failed to fetch .all-contributorsrc: ${response.status}`)
   }
 
   const data = await response.json()
-  const entries: AllContributorsEntry[] = data.contributors || []
+  const entries: AllContributorsEntry[] = data.contributors
   const lookup: NameLookup = new Map()
 
   for (const entry of entries) {
@@ -213,8 +214,8 @@ function getAllHistoricalPaths(pagePath: string): string[] {
     `src/pages/${pagePath}/index.tsx`,
     `src/pages/[locale]/${pagePath}.tsx`,
     `src/pages/[locale]/${pagePath}/index.tsx`,
-    `${APP_PAGES_PREFIX}${pagePath}/page.tsx`,
-    `${APP_PAGES_PREFIX}${pagePath}/_components/${pagePath}.tsx`,
+    `${APP_PAGES_DIR}/${pagePath}/page.tsx`,
+    `${APP_PAGES_DIR}/${pagePath}/_components/${pagePath}.tsx`,
     // A markdown page later rebuilt in React keeps its contributors
     `public/content/${pagePath}/index.md`,
   ]
@@ -224,7 +225,7 @@ function getAllHistoricalPaths(pagePath: string): string[] {
   for (let i = 0; i < segments.length; i++) {
     const variant = [...segments]
     variant[i] = `_${variant[i]}`
-    paths.push(`${APP_PAGES_PREFIX}${variant.join("/")}/page.tsx`)
+    paths.push(`${APP_PAGES_DIR}/${variant.join("/")}/page.tsx`)
   }
 
   return paths
@@ -293,7 +294,7 @@ async function readRateLimitWait(response: Response): Promise<number | null> {
 }
 
 /**
- * Fetch commits for a file path from GitHub API.
+ * Fetch all commits for a file path from GitHub API, page by page.
  * Returns contributors in FileContributor format.
  *
  * 404 is returned as an empty array (expected for legacy historical paths
@@ -306,11 +307,14 @@ async function fetchCommitsForPath(
   filepath: string,
   token: string,
   nameLookup: NameLookup,
+  page = 1,
   attempt = 0
 ): Promise<FileContributor[]> {
   const url = new URL(`${GITHUB_API_BASE}/commits`)
   url.searchParams.set("path", filepath)
   url.searchParams.set("sha", "master")
+  url.searchParams.set("per_page", String(COMMITS_PER_PAGE))
+  url.searchParams.set("page", String(page))
 
   const response = await fetchRetry(url.href, {
     headers: githubApiHeaders(token),
@@ -318,7 +322,15 @@ async function fetchCommitsForPath(
 
   if (response.ok) {
     const commits = await response.json()
-    return Array.isArray(commits) ? transformCommits(commits, nameLookup) : []
+    if (!Array.isArray(commits)) return []
+
+    const contributors = transformCommits(commits, nameLookup)
+    if (commits.length < COMMITS_PER_PAGE) return contributors
+
+    return [
+      ...contributors,
+      ...(await fetchCommitsForPath(filepath, token, nameLookup, page + 1)),
+    ]
   }
 
   // 404 = path doesn't exist at this point in history (expected for the
@@ -336,7 +348,7 @@ async function fetchCommitsForPath(
       `Rate limited on ${filepath} (status ${response.status}); waiting ${Math.round(waitMs / 1000)}s before retry ${attempt + 1}/${MAX_RATE_LIMIT_RETRIES}...`
     )
     await delay(waitMs)
-    return fetchCommitsForPath(filepath, token, nameLookup, attempt + 1)
+    return fetchCommitsForPath(filepath, token, nameLookup, page, attempt + 1)
   }
 
   // Anything else (auth failure, persistent 5xx after fetchRetry, etc.)
@@ -358,14 +370,13 @@ interface GitHubCommit {
  * filtering out bots and parsing co-author trailers. When a commit author
  * email isn't linked to a GitHub account, the API returns `author: null`;
  * we still include those commits so the date is captured, using the git
- * commit author name as a fallback identity. Deduplicates by login,
- * keeping the first (most recent) occurrence.
+ * commit author name as a fallback identity.
  */
 function transformCommits(
   commits: GitHubCommit[],
   nameLookup: NameLookup
 ): FileContributor[] {
-  const contributors = commits.flatMap((commit) => {
+  return commits.flatMap((commit) => {
     const login = commit.author?.login ?? commit.commit.author.name
     const date = commit.commit.author.date
 
@@ -388,14 +399,6 @@ function transformCommits(
 
     return [...primary, ...coAuthors]
   })
-
-  // Remove duplicates by login (keep first = most recent)
-  const seen = new Set<string>()
-  return contributors.filter((c: FileContributor) => {
-    if (seen.has(c.login)) return false
-    seen.add(c.login)
-    return true
-  })
 }
 
 /**
@@ -413,7 +416,10 @@ async function fetchContributorsForPaths(
     BATCH_DELAY_MS
   )
 
-  const allContributors = results.flat()
+  // Paths are listed oldest location first, so order by date before deduping
+  const allContributors = results
+    .flat()
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
 
   // Deduplicate by login (keep first = most recent)
   const seen = new Set<string>()
@@ -431,68 +437,62 @@ interface GitTreeItem {
 }
 
 /**
- * Fetch the full repo tree in ONE API call.
- * Returns both content slugs and app page paths discovered from the tree.
+ * List the files below a directory, as paths relative to it.
  */
-async function discoverPathsFromTree(token: string): Promise<{
-  contentSlugs: string[]
-  appPagePaths: string[]
-}> {
-  const url = `${GITHUB_API_BASE}/git/trees/master?recursive=1`
+async function fetchFilesInDir(dir: string, token: string): Promise<string[]> {
+  const url = `${GITHUB_API_BASE}/git/trees/${encodeURIComponent(`master:${dir}`)}?recursive=1`
 
   const response = await fetchRetry(url, {
     headers: githubApiHeaders(token),
   })
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch repo tree: ${response.status}`)
+    throw new Error(`Failed to fetch tree of ${dir}: ${response.status}`)
   }
 
-  const data = await response.json()
-  const tree: GitTreeItem[] = data.tree
+  const data: { tree: GitTreeItem[]; truncated: boolean } =
+    await response.json()
 
-  const contentSlugs: string[] = []
-  const appPagePaths: string[] = []
+  if (data.truncated) {
+    throw new Error(`GitHub truncated the tree of ${dir}`)
+  }
 
-  const contentPrefix = `${CONTENT_DIR}/`
-  const translationsSegment = "/translations/"
+  return data.tree
+    .filter((item) => item.type === "blob")
+    .map((item) => item.path)
+}
 
-  for (const item of tree) {
-    if (item.type !== "blob") continue
+/**
+ * Discover content slugs and app page paths. Each directory is listed on its
+ * own because GitHub truncates the tree of the full repo.
+ */
+async function discoverPathsFromTree(token: string): Promise<{
+  contentSlugs: string[]
+  appPagePaths: string[]
+}> {
+  const contentFiles = await fetchFilesInDir(CONTENT_DIR, token)
+  const appFiles = await fetchFilesInDir(APP_PAGES_DIR, token)
 
-    // Content files: public/content/{slug}/index.md (excluding translations)
-    if (
-      item.path.startsWith(contentPrefix) &&
-      item.path.endsWith("/index.md") &&
-      !item.path.includes(translationsSegment)
-    ) {
-      const relativePath = item.path.slice(contentPrefix.length)
-      const slug = relativePath.replace(/\/index\.md$/, "")
-      contentSlugs.push(slug)
-    }
+  // Content files: {slug}/index.md (excluding translations)
+  const contentSlugs = contentFiles
+    .filter(
+      (path) => path.endsWith("/index.md") && !path.startsWith("translations/")
+    )
+    .map((path) => path.replace(/\/index\.md$/, ""))
 
-    // App pages: app/[locale]/{pagePath}/page.tsx
-    // Strip the prefix and /page.tsx suffix to get the pagePath key.
-    // Next.js private folders (prefixed with _) are excluded from routing,
-    // so strip leading underscores from segments to match the route key
-    // that page components pass to getAppPageContributorInfo().
-    if (
-      item.path.startsWith(APP_PAGES_PREFIX) &&
-      item.path.endsWith("/page.tsx")
-    ) {
-      const pagePath = item.path
-        .slice(APP_PAGES_PREFIX.length)
+  // App pages: {pagePath}/page.tsx
+  // Next.js private folders (prefixed with _) are excluded from routing,
+  // so strip leading underscores from segments to match the route key
+  // that page components pass to getAppPageContributorInfo().
+  const appPagePaths = appFiles
+    .filter((path) => path.endsWith("/page.tsx"))
+    .map((path) =>
+      path
         .replace(/\/page\.tsx$/, "")
-
-      // Normalize private folder prefixes: _vision → vision
-      const normalized = pagePath
         .split("/")
         .map((seg) => (seg.startsWith("_") ? seg.slice(1) : seg))
         .join("/")
-
-      appPagePaths.push(normalized)
-    }
-  }
+    )
 
   return { contentSlugs, appPagePaths }
 }
@@ -502,7 +502,7 @@ async function discoverPathsFromTree(token: string): Promise<{
  * This runs as a scheduled task (weekly) and stores results in Netlify Blobs.
  *
  * Optimizations:
- * - Uses git/trees API to list all content files in ONE request
+ * - Uses git/trees API to list all content and app files in two requests
  * - Fetches commits in parallel batches (20 concurrent requests)
  * - Minimal delays between batches (50ms)
  */
@@ -526,7 +526,7 @@ export async function fetchGitHubContributors(): Promise<GitHubContributorsData>
     generatedAt: new Date().toISOString(),
   }
 
-  // 1. Discover all paths from repo tree (single API call)
+  // 1. Discover all paths from the content and app trees
   console.log("Discovering paths from git/trees API...")
   const { contentSlugs, appPagePaths } = await discoverPathsFromTree(token)
   console.log(
