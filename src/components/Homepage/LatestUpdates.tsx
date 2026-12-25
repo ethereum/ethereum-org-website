@@ -64,6 +64,7 @@ const LatestUpdates = async ({
               href={article.href}
               title={article.title}
               image={article.image}
+              sizes="(min-width: 1312px) 373px, (min-width: 960px) calc(100vw / 3 - 64px), (min-width: 656px) calc(50vw - 72px), calc(100vw - 96px)"
               byline={getArticleByline(article)}
               description={article.description}
               tags={article.tags}

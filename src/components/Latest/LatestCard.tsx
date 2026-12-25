@@ -13,6 +13,8 @@ import {
 } from "@/components/ui/card"
 import { Tag } from "@/components/ui/tag"
 
+import { isOptimizableImage } from "@/lib/utils/url"
+
 import fallbackThumbnail from "@/public/images/eth-glyph-thumbnail.png"
 
 type LatestCardProps = {
@@ -20,6 +22,8 @@ type LatestCardProps = {
   title: string
   /** Banner image; falls back to a generic thumbnail when missing or broken. */
   image?: string
+  /** Banner width per breakpoint; depends on the grid the card sits in. */
+  sizes: string
   /** Italic byline — author for builder posts, source name for RSS/highlights. */
   byline?: string
   description?: string
@@ -40,6 +44,7 @@ const LatestCard = ({
   href,
   title,
   image,
+  sizes,
   byline,
   description,
   tags,
@@ -55,9 +60,11 @@ const LatestCard = ({
     <CardHeader>
       <CardBanner className="aspect-video h-auto" zoom>
         <ImageWithFallback
-          unoptimized
-          src={image}
-          fallback={<Image src={fallbackThumbnail} alt="" />}
+          {...(image && isOptimizableImage(image)
+            ? { src: image, width: 640, height: 360, sizes }
+            : { src: image, unoptimized: true as const })}
+          alt=""
+          fallback={<Image src={fallbackThumbnail} alt="" sizes={sizes} />}
         />
       </CardBanner>
     </CardHeader>

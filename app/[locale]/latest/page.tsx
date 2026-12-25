@@ -102,6 +102,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                     href={highlight.href}
                     title={highlight.title}
                     image={highlight.image}
+                    sizes="(min-width: 1536px) 696px, (min-width: 768px) calc(50vw - 72px), calc(100vw - 64px)"
                     byline={getArticleByline(highlight)}
                     description={highlight.description}
                     meta={

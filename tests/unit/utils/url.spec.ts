@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test"
 
-import { normalizeUrlForJsonLd, slugify } from "@/lib/utils/url"
+import {
+  isOptimizableImage,
+  normalizeUrlForJsonLd,
+  slugify,
+} from "@/lib/utils/url"
 
 const cases: Array<
   [locale: string | undefined, path: string, expected: string]
@@ -56,5 +60,23 @@ const unicodeCases: Array<[text: string, expected: string]> = [
 for (const [text, expected] of unicodeCases) {
   test(`slugify(${JSON.stringify(text)}, { unicode: true })`, () => {
     expect(slugify(text, { unicode: true })).toBe(expected)
+  })
+}
+
+const optimizableImageCases: Array<[src: string, expected: boolean]> = [
+  ["/images/developers/blog/latest-post-header-1.png", true],
+  ["https://s3-dcl1.ethquokkaops.io/bucket/latest/thumbnails/a.jpg", true],
+  ["https://s3-dcl1.ethquokkaops.io/bucket/latest/thumbnails/a.svg", false],
+  ["/images/logo.SVG?v=2", false],
+  ["https://substack-post-media.s3.amazonaws.com/public/a.png", false],
+  ["https://s3-dcl1.ethquokkaops.io.example.com/a.png", false],
+  ["http://s3-dcl1.ethquokkaops.io/a.png", false],
+  ["//example.com/a.png", false],
+  ["not a url", false],
+]
+
+for (const [src, expected] of optimizableImageCases) {
+  test(`isOptimizableImage(${src})`, () => {
+    expect(isOptimizableImage(src)).toBe(expected)
   })
 }
