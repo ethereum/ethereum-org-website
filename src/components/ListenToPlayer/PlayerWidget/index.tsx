@@ -164,7 +164,7 @@ const PlayerWidget = ({
               </button>
             </PlayerButton>
             {showSpeedMenu && (
-              <div className="absolute bottom-full left-0 mb-2 rounded-lg border bg-background shadow-lg">
+              <div className="absolute bottom-full left-0 z-1 mb-2 rounded-lg border bg-background shadow-lg">
                 {speedOptions.map((speed) => (
                   <button
                     key={speed}
