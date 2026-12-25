@@ -150,6 +150,7 @@ const LatestArticlesGrid = ({
             href={article.href}
             title={article.title}
             image={article.image}
+            sizes="(min-width: 1536px) 448px, (min-width: 960px) calc(100vw / 3 - 64px), (min-width: 624px) calc(50vw - 56px), calc(100vw - 64px)"
             byline={getArticleByline(article)}
             description={article.description}
             tags={article.tags}

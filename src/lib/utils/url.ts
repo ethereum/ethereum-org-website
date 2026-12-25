@@ -27,6 +27,15 @@ export const isPdf = (href: string): boolean => /\.pdf(?:$|\?)/i.test(href)
 
 export const isFile = (href: string): boolean => extname(href).length > 0
 
+/**
+ * True for images that are safe to send through `next/image`: local paths and
+ * our own S3 host, where the data layer re-hosts third-party images. SVGs are
+ * out because the optimizer doesn't resize them.
+ */
+export const isOptimizableImage = (src: string): boolean =>
+  /^(?:https:\/\/s3-dcl1\.ethquokkaops\.io)?\/(?!\/)/.test(src) &&
+  !/\.svg(?:$|[?#])/i.test(src)
+
 export const sanitizeHitUrl = (url: string): string =>
   url
     .replace(/^https?:\/\/[^/]+(?=\/)/, "")
