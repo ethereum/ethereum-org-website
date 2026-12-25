@@ -67,9 +67,6 @@ const walletAttributes = (wallet: DemoWallet) => [
   ...wallet.purchases,
 ]
 
-// The find-wallet filter sidebar shape planned for PR 2: independent checkbox
-// groups combined with AND semantics by the consumer's filterFn. The consumer
-// owns the state key; the block config is presentational only.
 const walletFilterGroups: Array<{
   key: string
   label: string

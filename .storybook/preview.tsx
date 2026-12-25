@@ -87,25 +87,13 @@ const preview: Preview = {
       },
     },
     layout: "centered",
-    // Modify viewport selection to match Chakra breakpoints (or custom breakpoints)
     viewport: {
-      options: breakpointSet.reduce<{
-        [token: string]: {
-          name: string
-          styles: Record<"width" | "height", string>
-        }
-      }>((arr, [token, value]) => {
-        return {
-          ...arr,
-          [token]: {
-            name: token,
-            styles: {
-              width: value,
-              height: "800px",
-            },
-          },
-        }
-      }, {}),
+      options: Object.fromEntries(
+        breakpointSet.map(([token, width]) => [
+          token,
+          { name: token, styles: { width, height: "800px" } },
+        ])
+      ),
     },
   },
   initialGlobals: {

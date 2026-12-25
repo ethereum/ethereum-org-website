@@ -11,7 +11,7 @@ const meta = {
   parameters: {
     layout: "padded",
     // No Chromatic snapshots: the anatomy and shell stories cover the visuals.
-    chromatic: { disableSnapshot: true, modes: { lg: { viewport: "lg" } } },
+    chromatic: { disableSnapshot: true },
     docs: {
       description: {
         component:

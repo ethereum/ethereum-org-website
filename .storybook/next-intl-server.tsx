@@ -13,7 +13,7 @@
 // server component and a client component render the same strings in the same
 // language. It is a transport swap, not a fake.
 
-import { createFormatter, createTranslator } from "next-intl"
+import { createTranslator } from "next-intl"
 
 import nextIntl from "./next-intl"
 
@@ -58,16 +58,4 @@ export async function getTranslations(arg?: TranslationsArg) {
     messages: messagesFor(locale),
     getMessageFallback: nextIntl.getMessageFallback,
   })
-}
-
-export async function getFormatter(arg?: { locale?: string }) {
-  return createFormatter({ locale: arg?.locale ?? currentLocale })
-}
-
-export async function getNow() {
-  return new Date()
-}
-
-export async function getTimeZone() {
-  return "UTC"
 }

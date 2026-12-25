@@ -1,8 +1,7 @@
 import { fn } from "storybook/test"
 import type { Meta, StoryObj } from "@storybook/nextjs"
 
-import { Phone } from "@/components/Simulator/Phone"
-import { Template } from "@/components/Simulator/Template"
+import { PhoneDecorator } from "@/components/Simulator/__stories__/PhoneDecorator"
 
 import { ConnectWeb3 as Component } from "../"
 
@@ -13,17 +12,7 @@ const meta = {
   parameters: {
     layout: "fullscreen",
   },
-  decorators: [
-    (Story) => (
-      <div className="mx-auto mt-8">
-        <Template>
-          <Phone>
-            <Story />
-          </Phone>
-        </Template>
-      </div>
-    ),
-  ],
+  decorators: [PhoneDecorator],
   args: {
     nav: {
       progressStepper: fn(),

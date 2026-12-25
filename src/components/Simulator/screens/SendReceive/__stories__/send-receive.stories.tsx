@@ -1,8 +1,7 @@
 import { expect, fn, waitFor, within } from "storybook/test"
 import type { Meta, StoryObj } from "@storybook/nextjs"
 
-import { Phone } from "@/components/Simulator/Phone"
-import { Template } from "@/components/Simulator/Template"
+import { PhoneDecorator } from "@/components/Simulator/__stories__/PhoneDecorator"
 
 import { SendReceive } from ".."
 
@@ -23,17 +22,7 @@ const meta = {
     },
     ctaLabel: "",
   },
-  decorators: [
-    (Story) => (
-      <div className="mx-auto mt-8">
-        <Template>
-          <Phone>
-            <Story />
-          </Phone>
-        </Template>
-      </div>
-    ),
-  ],
+  decorators: [PhoneDecorator],
 } satisfies Meta<typeof SendReceive>
 
 export default meta

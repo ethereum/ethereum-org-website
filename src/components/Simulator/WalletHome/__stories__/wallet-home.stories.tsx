@@ -1,9 +1,8 @@
 import { fn } from "storybook/test"
 import type { Meta, StoryObj } from "@storybook/nextjs"
 
+import { PhoneDecorator } from "../../__stories__/PhoneDecorator"
 import { defaultTokenBalances } from "../../constants"
-import { Phone } from "../../Phone"
-import { Template } from "../../Template"
 import { WalletHome as Component } from ".."
 
 import NFTImage from "@/public/images/deep-panic.png"
@@ -15,17 +14,7 @@ const meta = {
   parameters: {
     layout: "fullscreen",
   },
-  decorators: [
-    (Story) => (
-      <div className="mt-8">
-        <Template>
-          <Phone>
-            <Story />
-          </Phone>
-        </Template>
-      </div>
-    ),
-  ],
+  decorators: [PhoneDecorator],
 } satisfies Meta<typeof Component>
 
 export default meta

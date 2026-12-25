@@ -96,22 +96,6 @@ function Scene({
   level: number
   lit: boolean
 }) {
-  return (
-    <DiagramHoverProvider>
-      <SceneDrawing flowing={flowing} level={level} lit={lit} />
-    </DiagramHoverProvider>
-  )
-}
-
-function SceneDrawing({
-  flowing,
-  level,
-  lit,
-}: {
-  flowing: boolean
-  level: number
-  lit: boolean
-}) {
   const id = useId()
   const hoverTargets = useHoverTargets()
   return (
@@ -183,18 +167,20 @@ const meta = {
   },
   args: { flowing: false, level: 0.6, lit: false },
   render: (args) => (
-    <div>
-      <DiagramStage
-        illustration={<Scene {...args} />}
-        panel={
-          <>
-            <p className="m-0 text-sm text-body-medium">Controls panel</p>
-            <Button size="sm">Run</Button>
-            <p className="m-0 text-sm">The step caption and readout go here.</p>
-          </>
-        }
-      />
-    </div>
+    <DiagramStage
+      illustration={
+        <DiagramHoverProvider>
+          <Scene {...args} />
+        </DiagramHoverProvider>
+      }
+      panel={
+        <>
+          <p className="m-0 text-sm text-body-medium">Controls panel</p>
+          <Button size="sm">Run</Button>
+          <p className="m-0 text-sm">The step caption and readout go here.</p>
+        </>
+      }
+    />
   ),
 } satisfies Meta<typeof Scene>
 

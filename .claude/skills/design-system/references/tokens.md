@@ -71,7 +71,6 @@ This is where you get colors for Claude-driven work. Light mode in `:root`, dark
 - `--border`
 - `--border-high-contrast`
 - `--border-low-contrast`
-- `--border-hover`
 
 **Primary:**
 - `--primary`
@@ -188,7 +187,6 @@ A single engine (`gradient-core` in `utilities.css`) holds the gradient body + l
 | `from-* to-*` | Native Tailwind stop positions (e.g. `from-25% to-75%`); omit for a full fade. |
 | `gradient-reverse` | Flip direction 180deg (tint -> to top, fade -> to left). |
 | `gradient-use-light` | Render dark mode at the lighter intensities - use when the boosted dark wash hurts text contrast. |
-| `gradient-use-dark` | Render light mode at the dark intensities. |
 | `[--grad-*]` inline | Fine-tune a stop offset or `--grad-angle` for a one-off. |
 
 Examples: `bg-background bg-tint-accent-b`, `bg-background bg-fade-primary/8 gradient-reverse`, `bg-background bg-tint-accent-c gradient-use-light`.

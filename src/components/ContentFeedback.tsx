@@ -1,6 +1,6 @@
 "use client"
 
-import { type ReactNode, useState } from "react"
+import { useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
 
 import type { Lang } from "@/lib/types"
@@ -18,15 +18,10 @@ import { useSurvey } from "@/hooks/useSurvey"
 import { usePathname } from "@/i18n/navigation"
 
 type ContentFeedbackProps = {
-  prompt?: string
   isArticle?: boolean
 }
 
-const ContentFeedback = ({
-  prompt,
-  isArticle,
-  ...props
-}: ContentFeedbackProps) => {
+const ContentFeedback = ({ isArticle }: ContentFeedbackProps) => {
   const t = useTranslations("common")
   const [feedbackSubmitted, setFeedbackSubmitted] = useState(false)
   const surveyUrl = useSurvey(feedbackSubmitted)
@@ -37,17 +32,13 @@ const ContentFeedback = ({
 
   const isTutorial = pathname?.includes("tutorials")
 
-  const getTitle = (feedbackSubmitted: boolean): ReactNode => {
-    if (!feedbackSubmitted) {
-      if (prompt) return prompt
-      if (isTutorial) return t("feedback-card-prompt-tutorial")
-      if (isArticle) return t("feedback-card-prompt-article")
-
-      return t("feedback-card-prompt-page")
-    }
-
-    return t("feedback-widget-thank-you-title")
-  }
+  const title = feedbackSubmitted
+    ? t("feedback-widget-thank-you-title")
+    : isTutorial
+      ? t("feedback-card-prompt-tutorial")
+      : isArticle
+        ? t("feedback-card-prompt-article")
+        : t("feedback-card-prompt-page")
 
   const handleSubmit = (choice: boolean): void => {
     trackCustomEvent({
@@ -70,12 +61,11 @@ const ContentFeedback = ({
   return (
     <aside
       className="mt-8 mb-4 flex w-full max-w-3xl flex-col gap-4"
-      {...props}
       aria-labelledby={headingId}
       dir={dir}
     >
       <h2 id={headingId} className="text-h3">
-        {getTitle(feedbackSubmitted)}
+        {title}
       </h2>
 
       <div

@@ -3,11 +3,6 @@ import path from "path"
 import TsconfigPathsPlugin from "tsconfig-paths-webpack-plugin"
 import type { StorybookConfig } from "@storybook/nextjs"
 
-/**
- * Storybook configuration for the ethereum.org website
- * This loads our components as stories and configures the necessary
- * webpack settings for proper rendering
- */
 const config: StorybookConfig = {
   stories: [
     "./Overview.mdx",
@@ -21,7 +16,6 @@ const config: StorybookConfig = {
   ],
 
   addons: [
-    "@storybook/addon-links",
     "@storybook/addon-themes",
     "@chromatic-com/storybook",
     "storybook-next-intl",
@@ -76,22 +70,14 @@ const config: StorybookConfig = {
     if (imageRule) {
       imageRule["exclude"] = /\.svg$/
     }
-    // Configure yaml files to be loaded with yaml-loader
     config.module.rules.push({
       test: /\.ya?ml$/,
       use: "yaml-loader",
     })
 
-    // Configure .svg files to be loaded with @svgr/webpack
     config.module.rules.push({
       test: /\.svg$/,
       use: ["@svgr/webpack"],
-    })
-
-    // .all-contributorsrc is JSON without a .json extension
-    config.module.rules.push({
-      test: /\.all-contributorsrc$/,
-      type: "json",
     })
 
     // The next/cache mock reaches next's render-result, which lazily requires node:stream.
