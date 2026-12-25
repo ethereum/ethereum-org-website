@@ -64,7 +64,9 @@ export const Mobile: Story = {
 export const HoverPart: Story = {
   args: { initialPreset: "boost", initialStep: 3 },
   play: async ({ canvasElement }) => {
-    const label = await within(canvasElement).findByText("Block C")
+    const label = await within(canvasElement).findByText("Block C", {
+      selector: "[data-part] > *",
+    })
     label.focus()
   },
 }
