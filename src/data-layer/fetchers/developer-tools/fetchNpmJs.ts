@@ -157,15 +157,10 @@ export async function fetchNpmJs<T extends ToolWithPackageUrls>(
     }
   }
 
-  const downloadsMap = new Map<string, number>()
-  if (parsedUrls.length > 0) {
-    console.log(`Fetching npm downloads for ${parsedUrls.length} packages`)
-    const packageNames = parsedUrls.map((p) => p.packageName)
-    const fetchedMap = await fetchBulkDownloads(packageNames)
-    for (const [pkg, downloads] of fetchedMap) {
-      downloadsMap.set(pkg, downloads)
-    }
-  }
+  console.log(`Fetching npm downloads for ${parsedUrls.length} packages`)
+  const downloadsMap = await fetchBulkDownloads(
+    parsedUrls.map((p) => p.packageName)
+  )
 
   // Create lookup from original href to downloads
   const hrefToDownloads = new Map<string, number>()

@@ -2,8 +2,6 @@ import type { GHIssue } from "@/lib/types"
 
 import { fetchRetry } from "./fetchRetry"
 
-export const FETCH_GFIS_TASK_ID = "fetch-gfis"
-
 const owner = "ethereum"
 const repo = "ethereum-org-website"
 const label = "good first issue"

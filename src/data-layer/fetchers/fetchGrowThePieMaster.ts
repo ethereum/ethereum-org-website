@@ -2,8 +2,6 @@ import type { GrowThePieMasterData } from "@/lib/types"
 
 import { fetchRetry } from "./fetchRetry"
 
-export const FETCH_GROW_THE_PIE_MASTER_TASK_ID = "fetch-grow-the-pie-master"
-
 interface Chain {
   url_key: string
   launch_date: string
@@ -34,20 +32,15 @@ export async function fetchGrowThePieMaster(): Promise<GrowThePieMasterData> {
 
   const data = (await response.json()) as GrowThePieMasterResponse
 
-  const launchDates = Object.values(data.chains).reduce<Record<string, string>>(
-    (acc, curr: Chain) => {
-      return {
-        ...acc,
-        [curr.url_key]: curr.launch_date,
-      }
-    },
-    {}
+  const launchDates = Object.fromEntries(
+    Object.values(data.chains).map((chain) => [
+      chain.url_key,
+      chain.launch_date,
+    ])
   )
 
-  const chainsCount = Object.keys(launchDates).length
-
   console.log("Successfully fetched GrowThePie master data", {
-    chainsCount,
+    chainsCount: Object.keys(launchDates).length,
   })
 
   return { launchDates }

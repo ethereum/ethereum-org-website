@@ -1,16 +1,14 @@
 import { fetchRetry } from "./fetchRetry"
 
-export type DefiTvlShareData =
-  | {
-      /** Ethereum L1 DeFi TVL in USD */
-      tvl: number
-      /** Ethereum L1 share of DeFi TVL across all chains, 0-1 */
-      mainnetShare: number
-      /** Ethereum L1 TVL divided by the next-largest chain's */
-      runnerUpMultiplier: number
-      timestamp: number
-    }
-  | { error: string }
+export type DefiTvlShareData = {
+  /** Ethereum L1 DeFi TVL in USD */
+  tvl: number
+  /** Ethereum L1 share of DeFi TVL across all chains, 0-1 */
+  mainnetShare: number
+  /** Ethereum L1 TVL divided by the next-largest chain's */
+  runnerUpMultiplier: number
+  timestamp: number
+}
 
 /**
  * Ethereum's DeFi TVL, its share of the global total, and its lead over the

@@ -1,5 +1,7 @@
 import type { BuilderResourcesCatalogResource } from "@/lib/types"
 
+import type { NormalizedDeveloperToolsData } from "@/lib/utils/developerToolsData"
+
 import { parallelBatch } from "@/data-layer/fetchers/fetchRetry"
 import { uploadToS3 } from "@/data-layer/s3"
 
@@ -7,10 +9,6 @@ import { fetchBuilderResources } from "./fetchBuilderResources"
 import { fetchGitHub } from "./fetchGitHub"
 import { fetchNpmJs } from "./fetchNpmJs"
 import { rankDeveloperToolsResources } from "./ranking"
-import type { DeveloperToolsDataEnvelope } from "./utils"
-
-// Re-export types for consumers
-export type { DeveloperToolsDataEnvelope } from "./utils"
 
 const IMAGE_UPLOAD_CONCURRENCY = 10
 
@@ -98,7 +96,7 @@ function trimResourceForFrontend(
   }
 }
 
-export async function fetchDeveloperTools(): Promise<DeveloperToolsDataEnvelope> {
+export async function fetchDeveloperTools(): Promise<NormalizedDeveloperToolsData> {
   const { resources, taxonomy } = await timed("catalog", fetchBuilderResources)
   const resourcesWithPackageDefaults = resources.map((resource) => ({
     ...resource,

@@ -4,8 +4,6 @@ import { LAYER2_GROWTHEPIE_IDS } from "@/data/networks/growthepieIds"
 
 import { fetchRetry } from "./fetchRetry"
 
-export const FETCH_GROW_THE_PIE_TASK_ID = "fetch-grow-the-pie"
-
 type DataItem = {
   metric_key: string
   origin_key: string
@@ -46,15 +44,12 @@ export async function fetchGrowThePie(): Promise<GrowThePieData> {
     return itemDate > new Date(latest) ? item.date : latest
   }, filteredData[0].date)
 
-  const activeAddresses = filteredData
-    .filter((item) => item.date === mostRecentDate)
-    .filter((item) => item.metric_key === ACTIVE_ADDRESSES)
-    .reduce((acc, item) => {
-      return {
-        ...acc,
-        [item.origin_key]: item.value,
-      }
-    }, {})
+  const activeAddresses = Object.fromEntries(
+    filteredData
+      .filter((item) => item.date === mostRecentDate)
+      .filter((item) => item.metric_key === ACTIVE_ADDRESSES)
+      .map((item) => [item.origin_key, item.value])
+  )
 
   const mostRecentData = filteredData.filter(
     (item) =>
@@ -89,12 +84,11 @@ export async function fetchGrowThePie(): Promise<GrowThePieData> {
   const result = {
     txCount: { value: totalTxCount, timestamp },
     txCostsMedianUsd: { value: weightedAverage, timestamp },
-    dailyTxCosts: mostRecentData
-      .filter((item) => item.metric_key === TXCOSTS_MEDIAN_USD)
-      .reduce((acc, item) => {
-        acc[item.origin_key] = item.value
-        return acc
-      }, {}),
+    dailyTxCosts: Object.fromEntries(
+      mostRecentData
+        .filter((item) => item.metric_key === TXCOSTS_MEDIAN_USD)
+        .map((item) => [item.origin_key, item.value])
+    ),
     activeAddresses: activeAddresses,
   }
 
