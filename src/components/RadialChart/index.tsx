@@ -95,6 +95,8 @@ const RadialChart = ({
             dataKey="value"
             cornerRadius={16}
             fill="hsla(var(--accent-a))"
+            // The tween restarts on every value change, so a ticking value never idles
+            isAnimationActive={false}
           />
         </RadialBarChart>
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 transform text-3xl font-black">
