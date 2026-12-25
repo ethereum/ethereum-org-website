@@ -716,7 +716,10 @@ async function Page(props: { params: Promise<PageParams> }) {
                   <h3 className="text-h2">
                     {t("page-stablecoins-top-coins")}&nbsp;
                     <Tooltip content={tooltipContent}>
-                      <Info className="inline size-4" />
+                      <Info
+                        className="inline size-4"
+                        aria-label={`${tCommon("data-provided-by")} coingecko.com`}
+                      />
                     </Tooltip>
                   </h3>
                   <p className="text-body-medium">

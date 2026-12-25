@@ -73,6 +73,8 @@ const DepositContract = () => {
       setState({ ...speechCallbackState, isSpeechActive: false })
     speech.addEventListener("start", onStartCallback)
     speech.addEventListener("end", onEndCallback)
+    // Chromium reports a cancelled utterance as an error, not an end
+    speech.addEventListener("error", onEndCallback)
 
     setState((prevState) => ({
       ...prevState,
@@ -82,6 +84,7 @@ const DepositContract = () => {
     return () => {
       speech.removeEventListener("start", onStartCallback)
       speech.removeEventListener("end", onEndCallback)
+      speech.removeEventListener("error", onEndCallback)
       window.speechSynthesis.cancel()
     }
     // Mount-only: the utterance is configured once; a locale switch remounts the page

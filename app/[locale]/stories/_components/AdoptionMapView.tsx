@@ -335,6 +335,8 @@ const AdoptionMapView = ({
   const onPointerMove = (e: PointerEvent<SVGSVGElement>) => {
     trackPointer(e)
     if (!pointers.current.has(e.pointerId)) return
+    // Released outside the map before capture, so no pointerup arrived here
+    if (!e.buttons) return onPointerEnd(e)
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
     if (
       !dragged.current &&

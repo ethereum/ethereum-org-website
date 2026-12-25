@@ -122,7 +122,10 @@ const RadialChart = ({
                   </>
                 }
               >
-                <Info className="mb-0.5 inline size-[0.875em] align-text-bottom" />
+                <Info
+                  className="mb-0.5 inline size-[0.875em] align-text-bottom"
+                  aria-label={`${t("data-provided-by")} ${sourceName}`}
+                />
               </Tooltip>
             </>
           )}

@@ -10,9 +10,8 @@ import {
   Wallet,
 } from "lucide-react"
 import { getTranslations } from "next-intl/server"
-import type { ReactNode } from "react"
 
-import type { Lang, MatomoEventOptions, ToCItem } from "@/lib/types"
+import type { Lang, ToCItem } from "@/lib/types"
 
 import PathwayCard from "@/components/cards/pathway-card"
 import PageHero from "@/components/Hero/PageHero"
@@ -37,12 +36,13 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Grid } from "@/components/ui/grid"
-import InlineLink, { LinkWithArrow } from "@/components/ui/Link"
+import { LinkWithArrow } from "@/components/ui/Link"
 import { ListItem, OrderedList, UnorderedList } from "@/components/ui/list"
 import { Section } from "@/components/ui/section"
 
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getMetadata } from "@/lib/utils/metadata"
+import { createPageTracking } from "@/lib/utils/pageTracking"
 
 import PageJsonLD from "./page-jsonld"
 
@@ -124,33 +124,7 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
   // Matomo: one category for the page, the section id as the action, and a
   // stable English name for the element. Section titles are translated -- ids
   // and slugs keep a locale from splitting its own row.
-  const track = (section: string, name: string): MatomoEventOptions => ({
-    eventCategory: "open-access",
-    eventAction: section,
-    eventName: name,
-  })
-
-  // Footnote marker for the numbered citations under Further reading. Rendered
-  // outside the strings so translators never carry the numbering.
-  const footnote = (n: number, section: string) => (
-    <sup>
-      <InlineLink
-        href="#further-reading"
-        customEventOptions={track(section, `Footnote ${n}`)}
-      >{`[${n}]`}</InlineLink>
-    </sup>
-  )
-
-  // `t.rich` link placeholder, pre-wired to Matomo.
-  const linkTo = (href: string, section: string, name: string) => {
-    const TrackedLink = (chunks: ReactNode) => (
-      <InlineLink href={href} customEventOptions={track(section, name)}>
-        {chunks}
-      </InlineLink>
-    )
-    TrackedLink.displayName = "TrackedLink"
-    return TrackedLink
-  }
+  const { track, footnote, linkTo } = createPageTracking("open-access")
 
   // Financial agency: what you can do when you don't need standing permission.
   // Icons are deliberately distinct from the censorship-resistance grid below --

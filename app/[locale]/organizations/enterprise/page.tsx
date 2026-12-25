@@ -202,7 +202,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
               )}
             />
             <ComparisonTable
-              caption={t("page-organizations-enterprise-compare-title")}
+              caption={t("page-organizations-enterprise-compare-caption")}
               columns={compareColumns.map((col) =>
                 t(`page-organizations-enterprise-compare-col-${col}`)
               )}

@@ -255,7 +255,7 @@ export const stablecoins: {
   {
     symbol: "sUSDS",
     type: "CRYPTO",
-    url: "https://sperax.io/",
+    url: "https://sky.money/",
     peg: "USD",
     id: "susds",
   },
