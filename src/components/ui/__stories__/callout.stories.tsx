@@ -8,6 +8,7 @@ import Callout, {
   CalloutButtons,
   CalloutContent,
   CalloutDescription,
+  CalloutMain,
   CalloutRoot,
   CalloutTitle,
 } from "@/components/ui/callout"
@@ -231,16 +232,18 @@ export const Primitives: Story = {
             sizes="(min-width: 768px) 400px, calc(100vw - 64px)"
           />
         </CalloutBanner>
-        <CalloutContent>
-          <CalloutTitle>Composed manually</CalloutTitle>
-          <CalloutDescription>
-            Use the primitives when you need a custom child between standard
-            parts, or to add classNames on individual slots.
-          </CalloutDescription>
+        <CalloutMain>
+          <CalloutContent>
+            <CalloutTitle>Composed manually</CalloutTitle>
+            <CalloutDescription>
+              Use the primitives when you need a custom child between standard
+              parts, or to add classNames on individual slots.
+            </CalloutDescription>
+          </CalloutContent>
           <CalloutButtons>
             <ButtonLink href="#">Continue</ButtonLink>
           </CalloutButtons>
-        </CalloutContent>
+        </CalloutMain>
       </CalloutRoot>
     </div>
   ),

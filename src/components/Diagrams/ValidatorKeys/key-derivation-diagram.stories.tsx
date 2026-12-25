@@ -54,7 +54,9 @@ export const Mobile: Story = {
 export const HoverPart: Story = {
   args: { initialStep: 3 },
   play: async ({ canvasElement }) => {
-    const label = await within(canvasElement).findByText("Withdrawal keys")
+    const label = await within(canvasElement).findByText("Withdrawal keys", {
+      selector: "[data-part] > *",
+    })
     label.focus()
   },
 }

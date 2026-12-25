@@ -121,12 +121,17 @@ export const LongContent: Story = {
           <DialogTitle>Terms of use</DialogTitle>
           <DialogDescription>
             Long-form content scrolls within the dialog when it overflows the
-            viewport. Ethereum is a decentralized, open-source blockchain
-            featuring smart-contract functionality. Ether is the native
-            cryptocurrency of the platform. Among cryptocurrencies, ether is
-            second only to bitcoin in market capitalization.
+            viewport.
           </DialogDescription>
         </DialogHeader>
+        {Array.from({ length: 12 }, (_, idx) => (
+          <p key={idx}>
+            Ethereum is a decentralized, open-source blockchain featuring
+            smart-contract functionality. Ether is the native cryptocurrency of
+            the platform. Among cryptocurrencies, ether is second only to
+            bitcoin in market capitalization.
+          </p>
+        ))}
       </DialogContent>
     </Dialog>
   ),

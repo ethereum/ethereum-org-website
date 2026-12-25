@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { Calendar, Settings, Smile, User, Wallet } from "lucide-react"
 import type { Meta, StoryObj } from "@storybook/nextjs"
 
@@ -154,18 +155,16 @@ export const WithDisabledItem: Story = {
   ),
 }
 
-export const Empty: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "`CommandEmpty` renders when the active filter excludes every item. Pre-set the input value to show the empty state without typing.",
-      },
-    },
-  },
-  render: () => (
+const EmptyDemo = () => {
+  const [query, setQuery] = useState("zzz no match")
+
+  return (
     <Command className="max-w-md rounded-lg border">
-      <CommandInput placeholder="Search..." defaultValue="zzz no match" />
+      <CommandInput
+        placeholder="Search..."
+        value={query}
+        onValueChange={setQuery}
+      />
       <CommandList>
         <CommandEmpty>No results found for that query.</CommandEmpty>
         <CommandGroup>
@@ -174,7 +173,19 @@ export const Empty: Story = {
         </CommandGroup>
       </CommandList>
     </Command>
-  ),
+  )
+}
+
+export const Empty: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`CommandEmpty` renders when the active filter excludes every item. Control `value` on `CommandInput` to show the empty state without typing.",
+      },
+    },
+  },
+  render: () => <EmptyDemo />,
 }
 
 export const InputWithKbdShortcut: Story = {
@@ -213,28 +224,37 @@ export const InputWithCustomIcon: Story = {
   ),
 }
 
-const DialogDemo = () => (
-  <CommandDialog defaultOpen>
-    <CommandInput placeholder="Type a command or search..." />
-    <CommandList>
-      <CommandEmpty>No results found.</CommandEmpty>
-      <CommandGroup heading="Suggestions">
-        <CommandItem>
-          <Calendar />
-          Calendar
-        </CommandItem>
-        <CommandItem>
-          <Smile />
-          Search emoji
-        </CommandItem>
-        <CommandItem>
-          <User />
-          Profile
-        </CommandItem>
-      </CommandGroup>
-    </CommandList>
-  </CommandDialog>
-)
+const DialogDemo = () => {
+  const [open, setOpen] = useState(true)
+
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>
+        Open command palette
+      </Button>
+      <CommandDialog open={open} onOpenChange={setOpen}>
+        <CommandInput placeholder="Type a command or search..." />
+        <CommandList>
+          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandGroup heading="Suggestions">
+            <CommandItem>
+              <Calendar />
+              Calendar
+            </CommandItem>
+            <CommandItem>
+              <Smile />
+              Search emoji
+            </CommandItem>
+            <CommandItem>
+              <User />
+              Profile
+            </CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </CommandDialog>
+    </>
+  )
+}
 
 export const AsDialog: Story = {
   parameters: {
@@ -245,10 +265,5 @@ export const AsDialog: Story = {
       },
     },
   },
-  render: () => (
-    <>
-      <Button variant="outline">Open command palette</Button>
-      <DialogDemo />
-    </>
-  ),
+  render: () => <DialogDemo />,
 }
