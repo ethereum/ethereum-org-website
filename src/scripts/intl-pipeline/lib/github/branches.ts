@@ -75,14 +75,17 @@ export const createBranchName = (suffix?: string) => {
 }
 
 /**
- * Check if a branch exists on GitHub.
+ * Check if a branch exists on GitHub. Throws when GitHub can't say.
  */
 export const branchExists = async (branchName: string): Promise<boolean> => {
   const url = `https://api.github.com/repos/${config.ghOrganization}/${config.ghRepo}/git/ref/heads/${branchName}`
   const res = await fetchWithRetry(url, {
     headers: gitHubBearerHeaders,
   })
-  return res.ok
+  if (res.ok) return true
+  if (res.status === 404) return false
+  const body = await res.text().catch(() => "")
+  throw new Error(`GitHub branchExists (${res.status}): ${body}`)
 }
 
 /**
@@ -91,14 +94,22 @@ export const branchExists = async (branchName: string): Promise<boolean> => {
  */
 export const deleteBranch = async (branchName: string): Promise<boolean> => {
   const url = `https://api.github.com/repos/${config.ghOrganization}/${config.ghRepo}/git/refs/heads/${branchName}`
-  const res = await fetchWithRetry(url, {
-    method: "DELETE",
-    headers: gitHubBearerHeaders,
-  })
-  // 204: deleted, 422: ref does not exist
-  if (res.ok || res.status === 422) return true
-  const body = await res.text().catch(() => "")
-  console.warn(`[branch] Delete ${branchName} failed (${res.status}): ${body}`)
+  try {
+    const res = await fetchWithRetry(url, {
+      method: "DELETE",
+      headers: gitHubBearerHeaders,
+    })
+    // 204: deleted, 422: ref does not exist
+    if (res.ok || res.status === 422) return true
+    const body = await res.text().catch(() => "")
+    console.warn(
+      `[branch] Delete ${branchName} failed (${res.status}): ${body}`
+    )
+  } catch (error) {
+    console.warn(
+      `[branch] Delete ${branchName} failed: ${error instanceof Error ? error.message : String(error)}`
+    )
+  }
   return false
 }
 

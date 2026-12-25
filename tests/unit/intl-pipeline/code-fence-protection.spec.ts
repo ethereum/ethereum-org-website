@@ -32,6 +32,11 @@ import {
 } from "../../../src/scripts/intl-pipeline/lib/shared-patterns"
 import { verifyMarkdown } from "../../../src/scripts/intl-pipeline/lib/verify-structure"
 
+// Side-effect import: config.ts throws on a missing GITHUB_API_TOKEN at import time.
+import "./env-shim"
+
+import { _testOnly } from "@/scripts/intl-pipeline/lib/llm/gemini"
+
 /** The real shape of the defect: an untagged `clef` console transcript. */
 const UNTAGGED = `$ clef newaccount --keystore <path>
 Enter the <password>:`
@@ -480,4 +485,89 @@ test("planner sends placeholders but checks against the spans", () => {
   expect(
     plan(JSON.stringify({ heading: "some `inline` value" }), "json")!.codeLoss
   ).toBeNull()
+})
+
+// --- code comments -----------------------------------------------------------
+
+test("a full translation puts comments only in their own fences", async () => {
+  const english = `## Libraries {#libraries}
+
+For more, see [the docs](https://docs.ethers.org/v6).
+
+\`\`\`js
+import x from "https://ethers.org" // or
+// or
+\`\`\`
+
+  ~~~js copy
+  const y = 1 // or
+  ~~~
+`
+  const usage = { input: 10, output: 5 }
+  const { translatedContent, tokensUsed } =
+    await _testOnly.translateNormalizedMarkdown(
+      {
+        filePath: "x.md",
+        fileContent: english,
+        fileType: "markdown",
+        targetLanguage: "tr",
+        glossaryTerms: new Map(),
+      },
+      async (prompt, metadata) => {
+        if (metadata?.label === "code-comments")
+          return {
+            text: '{"c0": "veya", "c1": "veya", "c2": "veya"}',
+            tokensUsed: { input: 3, output: 2 },
+          }
+        const page = normalizeContent(english).normalized
+        expect(prompt).toContain(page.trim())
+        return { text: page, tokensUsed: usage }
+      }
+    )
+  expect(translatedContent.trimEnd()).toBe(
+    english.replaceAll("// or", "// veya").trimEnd()
+  )
+  expect(tokensUsed).toEqual({ input: 13, output: 7 })
+})
+
+const applyAll = (language: string, content: string, translated: string[]) => {
+  const block = { index: 0, language, content, indent: "" }
+  applyBlockComments(
+    collectBlockComments([block]),
+    Object.fromEntries(translated.map((t, i) => [`c${i}`, t]))
+  )
+  return block.content
+}
+
+test("a comment is written after its marker, not over the same letters in code", () => {
+  expect(applyAll("js", "for (x of xs) y() // or", ["veya"])).toBe(
+    "for (x of xs) y() // veya"
+  )
+  expect(applyAll("py", "color = 1  # or", ["veya"])).toBe("color = 1  # veya")
+  expect(
+    applyAll("js", "f(or /* or */, order /* order */)", ["veya", "sıra"])
+  ).toBe("f(or /* veya */, order /* sıra */)")
+})
+
+test("a comment that changes length does not displace the ones after it", () => {
+  expect(
+    applyAll("js", "/*\n * one\n * two\n */\na() // or\nb() // and", [
+      "* uno dos",
+      "o",
+      "y",
+    ])
+  ).toBe("/*\n * uno dos\n */\na() // o\nb() // y")
+})
+
+// --- gate --------------------------------------------------------------------
+
+test("a fence the parser no longer pairs fails the gate", () => {
+  const english = "```js\na()\n```\n\n```js\nb()\n```\n"
+  const translated = "```js\nx()\n```\n\n```js\ny()\n ```\n"
+  expect(verifyMarkdown(english, translated, "x.md")).toMatchObject([
+    { check: "code-fence-count", severity: "error" },
+  ])
+  expect(verifyMarkdown("~~~js\na()\n~~~\n", "a()\n", "x.md")).toMatchObject([
+    { check: "code-fence-count" },
+  ])
 })

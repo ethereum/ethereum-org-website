@@ -65,8 +65,7 @@ function main() {
     })
       .split("\n")
       .filter(Boolean)
-  }
-  if (!files.length) files = listAll()
+  } else if (!files.length) files = listAll()
 
   const findings: Finding[] = []
   let checked = 0

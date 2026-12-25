@@ -180,6 +180,19 @@ function walkForExt(dir: string, ext: string): string[] {
   return out
 }
 
+/**
+ * The base-branch commit whose English this run reads, for the manifests. Not
+ * the live branch tip: base can move after the checkout or the merge into
+ * pending, and an edit stamped but never read is never translated.
+ */
+function englishCommit(pendingBranch: string | null): string {
+  const git = (...args: string[]) =>
+    execFileSync("git", args, { encoding: "utf-8" }).trim()
+  if (!pendingBranch) return git("rev-parse", "HEAD")
+  git("fetch", "origin", config.baseBranch)
+  return git("merge-base", pendingBranch, "FETCH_HEAD")
+}
+
 function readLocalePath(
   destPath: string,
   fileType: string,
@@ -809,7 +822,7 @@ async function runIncremental(
 
   let translator: LlmTranslator | undefined
   let tokens = { input: 0, output: 0 }
-  if (llmSectionIds.length > 0 && isLlmAvailable()) {
+  if (llmSectionIds.length > 0) {
     const geminiResult = await buildGeminiTranslator(
       englishB,
       localeContent,
@@ -977,6 +990,14 @@ async function main() {
     throw new Error("MODE=full translates every pair; unset STAMP_ONLY.")
   }
 
+  if (config.dryRun)
+    throw new Error(
+      "DRY_RUN is not supported: this run would call the model and commit. Use `pnpm intl:estimate` for a preview."
+    )
+  // Without a key, changed sections would ship in English and be stamped current
+  if (!config.stampOnly && !isLlmAvailable())
+    throw new Error(`No API key set for LLM provider "${LLM_PROVIDER}"`)
+
   // Blank TARGET_PATH means "translate everything": seed with the JSON and
   // markdown source roots, which the directory-expansion pass below resolves to
   // every source file (excluding the translation output tree and the
@@ -1095,7 +1116,7 @@ async function main() {
   const tempBranch = generateTempBranchName()
   log(`Temp branch: ${tempBranch}`)
   await createBranchFromSha(tempBranch, tempBranchSourceSha)
-  const baseBranchSha = (await getBranchObject(baseBranch)).sha
+  const baseBranchSha = englishCommit(pendingExists ? targetBranch : null)
   const committer = new SharedCommitter(tempBranch)
   await committer.init()
 
@@ -1590,9 +1611,14 @@ async function main() {
         skipped
       )
     } catch (error) {
-      console.warn(
-        `[pipeline] PR creation failed (non-fatal): ${error instanceof Error ? error.message : String(error)}`
+      // The translations are already on the pending branch, so finish the
+      // summaries, but end the run red: a rerun with no new English skips this.
+      log(
+        `PR creation or update failed: ${error instanceof Error ? error.message : String(error)}. ` +
+          `The translations are on ${targetBranch}; open or update its PR by hand.`,
+        "error"
       )
+      process.exitCode = 1
     }
   }
 
