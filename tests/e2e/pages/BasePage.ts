@@ -96,6 +96,8 @@ export class BasePage {
    * Assert page title contains expected text
    */
   async assertTitleContains(expectedText: string): Promise<void> {
+    // A removed translation key is undefined, and that regex matches any title
+    expect(expectedText, "expected page title").toBeTruthy()
     await expect(this.page).toHaveTitle(new RegExp(expectedText, "i"))
   }
 

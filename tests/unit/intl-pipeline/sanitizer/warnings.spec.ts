@@ -145,11 +145,7 @@ test.describe("Warning Functions", () => {
         "    revert with 0, 'error'",
       ].join("\n")
       const warnings = warnCatastrophicCodeFenceDrift(translated, english)
-      expect(warnings.length).toBeGreaterThan(0)
-      const hasCodeOutsideFence = warnings.some(
-        (w) => w.includes("code keyword") || w.includes("CATASTROPHIC")
-      )
-      expect(hasCodeOutsideFence).toBe(true)
+      expect(warnings.some((w) => w.includes("code keyword"))).toBe(true)
     })
 
     test("no warning when fences match correctly", () => {

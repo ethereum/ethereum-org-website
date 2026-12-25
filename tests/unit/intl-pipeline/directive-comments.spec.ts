@@ -253,6 +253,13 @@ test.describe("sanitizer backstop", () => {
       content: english,
       fixCount: 0,
     })
+    const correct = english
+      .replace("// Adds one to the count", "// गिनती में एक जोड़ता है")
+      .replace("A counter.", "एक काउंटर।")
+    expect(restoreDirectiveComments(correct, english)).toEqual({
+      content: correct,
+      fixCount: 0,
+    })
   })
 
   test("runs inside processMarkdownFile", () => {

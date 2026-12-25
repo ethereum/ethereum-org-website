@@ -9,9 +9,10 @@ type JsonLdNode = {
 
 const I18N_KEY = /^[a-z0-9]+(?:-[a-z0-9]+)+$/
 
-function expectLocalized(value: string | undefined) {
+function expectLocalized(value: string | undefined, english?: string) {
   expect(value).toEqual(expect.any(String))
   expect(value).not.toMatch(I18N_KEY)
+  if (english) expect(value).not.toBe(english)
 }
 
 async function expectNoRawKeysOnPage(page: Page) {
@@ -53,45 +54,42 @@ async function getJsonLdNode(page: Page, path: string, type: string) {
 }
 
 test.describe("Localized JSON-LD", () => {
-  for (const { locale, path } of [
-    { locale: "English", path: "/wallets/" },
-    { locale: "Spanish", path: "/es/wallets/" },
-  ]) {
-    test(`uses ${locale} wallet translations`, async ({ page }) => {
-      const webPage = await getJsonLdNode(page, path, "WebPage")
-      const article = await getJsonLdNode(page, path, "Article")
+  test("uses Spanish wallet translations", async ({ page }) => {
+    const enWebPage = await getJsonLdNode(page, "/wallets/", "WebPage")
+    const enArticle = await getJsonLdNode(page, "/wallets/", "Article")
+    expectLocalized(enWebPage.name)
+    expectLocalized(enWebPage.description)
+    expectLocalized(enArticle.headline)
+    expectLocalized(enArticle.description)
 
-      expectLocalized(webPage.name)
-      expectLocalized(webPage.description)
-      expectLocalized(article.headline)
-      expectLocalized(article.description)
-    })
-  }
+    const webPage = await getJsonLdNode(page, "/es/wallets/", "WebPage")
+    const article = await getJsonLdNode(page, "/es/wallets/", "Article")
+    expectLocalized(webPage.name, enWebPage.name)
+    expectLocalized(webPage.description, enWebPage.description)
+    expectLocalized(article.headline, enArticle.headline)
+    expectLocalized(article.description, enArticle.description)
+  })
 
-  for (const { locale, path } of [
-    { locale: "English", path: "/quizzes/" },
-    { locale: "Japanese", path: "/ja/quizzes/" },
-  ]) {
-    test(`uses ${locale} quiz translations`, async ({ page }) => {
-      const webPage = await getJsonLdNode(page, path, "WebPage")
+  test("uses Japanese quiz translations", async ({ page }) => {
+    const enWebPage = await getJsonLdNode(page, "/quizzes/", "WebPage")
+    expectLocalized(enWebPage.description)
 
-      expectLocalized(webPage.description)
-    })
-  }
+    const webPage = await getJsonLdNode(page, "/ja/quizzes/", "WebPage")
+    expectLocalized(webPage.description, enWebPage.description)
+  })
 
-  for (const { locale, path } of [
-    { locale: "English", path: "/videos/ethereum-privacy-stack-andy-guzman/" },
-    {
-      locale: "Spanish",
-      path: "/es/videos/ethereum-privacy-stack-andy-guzman/",
-    },
-  ]) {
-    test(`omits ${locale} video transcript from JSON-LD`, async ({ page }) => {
-      const video = await getJsonLdNode(page, path, "VideoObject")
+  test("uses Spanish video translations and omits the transcript", async ({
+    page,
+  }) => {
+    const path = "/videos/ethereum-privacy-stack-andy-guzman/"
+    const enVideo = await getJsonLdNode(page, path, "VideoObject")
+    expectLocalized(enVideo.name)
+    expect(enVideo).not.toHaveProperty("transcript")
+    await expect(page.locator("main")).toContainText("Andy Guzman")
 
-      expectLocalized(video.name)
-      expect(video).not.toHaveProperty("transcript")
-      await expect(page.locator("main")).toContainText("Andy Guzman")
-    })
-  }
+    const video = await getJsonLdNode(page, `/es${path}`, "VideoObject")
+    expectLocalized(video.name, enVideo.name)
+    expect(video).not.toHaveProperty("transcript")
+    await expect(page.locator("main")).toContainText("Andy Guzman")
+  })
 })

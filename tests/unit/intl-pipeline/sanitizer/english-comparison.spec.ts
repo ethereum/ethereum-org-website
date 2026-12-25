@@ -597,21 +597,17 @@ test.describe("English Comparison Fixes", () => {
 
     test("does not collapse across blank lines (\\s* crossing newlines)", () => {
       const english = [
-        "```tsx",
         "          <div>{status}</div>",
         "          <div>{error?.message}</div>",
         "        </div>",
         "      )}",
-        "```",
       ].join("\n")
       const translated = [
-        "```tsx",
         "          <div>{status}</div>",
         "          <div>{error?.message}</div>",
         " ",
         "</div>",
         "      )}",
-        "```",
       ].join("\n")
       const { content, fixCount } = collapseInlineHtmlFromEnglish(
         translated,
@@ -1385,8 +1381,8 @@ test.describe("English Comparison Fixes", () => {
     })
 
     test("does not touch standard HTML elements", () => {
-      const english = `<div class="test">content</div>`
-      const translated = `<div class="test">Inhalt</div>`
+      const english = `<div class="test">content</div>\n<Emoji text=":tada:" />`
+      const translated = `<div class="test">Inhalt</div>\n<Emoji text=":tada:" />`
       const { content, fixCount } = fixLowercasedMdxComponents(
         translated,
         english
