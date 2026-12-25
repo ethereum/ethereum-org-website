@@ -60,7 +60,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
   )
 
   return (
-    <>
+    <I18nProvider locale={locale} messages={messages}>
       <TenYearJsonLD locale={locale} contributors={contributors} />
       <MainArticle className="mx-auto flex w-full flex-col items-center">
         <TenYearHero />
@@ -313,7 +313,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                 key={`adoption-card-${index}`}
                 className={cn(
                   "w-[70%] rounded-base p-8 shadow",
-                  index % 2 === 0 && "ml-auto",
+                  index % 2 === 0 && "ms-auto",
                   index !== 0 && "-mt-10",
                   zIndexClasses[index],
                   adoptionStyles[index % 3]
@@ -362,12 +362,10 @@ const Page = async (props: { params: Promise<PageParams> }) => {
               </ButtonLink>
             </div>
           </div>
-          <I18nProvider locale={locale} messages={messages}>
-            <Stories stories={stories} />
-          </I18nProvider>
+          <Stories stories={stories} />
         </div>
       </MainArticle>
-    </>
+    </I18nProvider>
   )
 }
 
