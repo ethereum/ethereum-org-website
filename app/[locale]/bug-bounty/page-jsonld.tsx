@@ -10,7 +10,11 @@ import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
 import { KNOWN_PERSONS } from "@/lib/jsonld/persons"
 import { REFERENCE } from "@/lib/jsonld/references"
-import { personReference } from "@/lib/jsonld/utils"
+import {
+  getContributorNodes,
+  getWebPageJsonLd,
+  personReference,
+} from "@/lib/jsonld/utils"
 
 export default async function BugBountyJsonLD({
   locale,
@@ -23,34 +27,23 @@ export default async function BugBountyJsonLD({
 
   const url = normalizeUrlForJsonLd(locale, `/bug-bounty/`)
 
-  const contributorList = contributors.map((contributor) => ({
-    "@type": "Person",
-    name: contributor.login,
-    url: contributor.html_url,
-  }))
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       KNOWN_PERSONS["fredrik-svantes"],
       ...BASE_GRAPH_NODES,
-      {
-        "@type": "WebPage",
-        "@id": url,
+      getWebPageJsonLd({
         name: t("page-upgrades-bug-bounty-meta-title"),
         description: t("page-upgrades-bug-bounty-meta-description"),
         url,
         inLanguage: locale,
-        contributor: contributorList,
+        contributor: getContributorNodes(contributors),
         author: [
           personReference("fredrik-svantes"),
           REFERENCE.ETHEREUM_COMMUNITY,
         ],
-        isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
         breadcrumb: await getBreadcrumbListJsonLd(locale, "bug-bounty"),
-        publisher: REFERENCE.ETHEREUM_FOUNDATION,
-        reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
-      },
+      }),
     ],
   }
 

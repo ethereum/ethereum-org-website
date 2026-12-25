@@ -8,7 +8,7 @@ import { courseHref, COURSES, COURSES_HUB } from "@/data/courses"
 
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
-import { REFERENCE } from "@/lib/jsonld/references"
+import { getWebPageJsonLd } from "@/lib/jsonld/utils"
 
 export default async function CoursesPageJsonLD({
   locale,
@@ -23,20 +23,14 @@ export default async function CoursesPageJsonLD({
     "@context": "https://schema.org",
     "@graph": [
       ...BASE_GRAPH_NODES,
-      {
-        "@type": "WebPage",
-        "@id": url,
+      getWebPageJsonLd({
         name: t("page-courses-meta-title"),
         description: t("page-courses-meta-description"),
         url,
         inLanguage: locale,
-        author: [REFERENCE.ETHEREUM_COMMUNITY],
-        isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
         breadcrumb: await getBreadcrumbListJsonLd(locale, COURSES_HUB),
-        publisher: REFERENCE.ETHEREUM_FOUNDATION,
-        reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
         mainEntity: { "@id": `${url}#courses` },
-      },
+      }),
       // Summary page: each entry links to a course page carrying full Course markup
       {
         "@type": "ItemList",

@@ -1,5 +1,7 @@
 import * as Sentry from "@sentry/nextjs"
 
+import type { FileContributor } from "@/lib/types"
+
 import { KNOWN_ORGANIZATIONS } from "./organizations"
 import { KNOWN_PERSONS } from "./persons"
 import { REFERENCE } from "./references"
@@ -19,6 +21,32 @@ export const organizationReference = (
   key: keyof typeof KNOWN_ORGANIZATIONS
 ) => ({
   "@id": KNOWN_ORGANIZATIONS[key]["@id"],
+})
+
+/**
+ * Person nodes for a page's GitHub contributors
+ */
+export const getContributorNodes = (contributors: FileContributor[]) =>
+  contributors.map(({ login, html_url }) => ({
+    "@type": "Person",
+    name: login,
+    url: html_url,
+  }))
+
+/**
+ * The page's own @graph node, with the attribution every page shares. Any
+ * field can be overridden, e.g. `"@type": "CollectionPage"` or `author`.
+ */
+export const getWebPageJsonLd = (
+  page: { url: string; name: string } & Record<string, unknown>
+) => ({
+  "@type": "WebPage",
+  "@id": page.url,
+  author: [REFERENCE.ETHEREUM_COMMUNITY],
+  isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
+  publisher: REFERENCE.ETHEREUM_FOUNDATION,
+  reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
+  ...page,
 })
 
 /**
