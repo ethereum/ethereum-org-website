@@ -1,14 +1,11 @@
 import { getLocale, getTranslations } from "next-intl/server"
 
-import LatestCard from "@/components/Latest/LatestCard"
+import { ArticleCard } from "@/components/Latest/LatestCard"
 import { ButtonLink } from "@/components/ui/buttons/Button"
 import { Grid } from "@/components/ui/grid"
 import { Section, SectionHeader } from "@/components/ui/section"
-import { TagsInlineText } from "@/components/ui/tag"
 
-import { formatDate } from "@/lib/utils/date"
 import { getLatestArticles } from "@/lib/utils/latest"
-import { getArticleByline } from "@/lib/utils/latestByline"
 
 type LatestUpdatesProps = {
   className?: string
@@ -27,7 +24,6 @@ const LatestUpdates = async ({
 }: LatestUpdatesProps) => {
   const locale = await getLocale()
   const t = await getTranslations("page-index")
-  const tLatest = await getTranslations("page-latest")
 
   const { articles } = await getLatestArticles(locale)
 
@@ -59,35 +55,10 @@ const LatestUpdates = async ({
 
         <Grid columns={3}>
           {items.map((article) => (
-            <LatestCard
+            <ArticleCard
               key={article.href}
-              href={article.href}
-              title={article.title}
-              image={article.image}
-              byline={getArticleByline(article)}
-              description={article.description}
-              tags={article.tags}
-              meta={
-                <TagsInlineText
-                  variant="light"
-                  className="uppercase"
-                  list={[
-                    article.date
-                      ? formatDate(article.date, locale, { month: "short" })
-                      : undefined,
-                    article.timeToRead
-                      ? tLatest("page-latest-minute-read", {
-                          minutes: article.timeToRead,
-                        })
-                      : undefined,
-                  ]}
-                />
-              }
-              customEventOptions={{
-                eventCategory,
-                eventAction: "click",
-                eventName: article.title,
-              }}
+              article={article}
+              eventCategory={eventCategory}
             />
           ))}
         </Grid>

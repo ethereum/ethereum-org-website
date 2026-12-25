@@ -99,10 +99,12 @@ export const TopicLayout = async ({
                 src: frontmatter.image,
                 width: frontmatter.imageWidth ?? 760,
                 height: frontmatter.imageHeight ?? 450,
+                ...(frontmatter.blurDataURL && {
+                  blurDataURL: frontmatter.blurDataURL,
+                }),
               }
             : undefined
         }
-        blurDataURL={frontmatter.blurDataURL}
         title={frontmatter.title}
         description={heroDescription}
         buttons={frontmatter.buttons}

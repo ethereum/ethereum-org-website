@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl"
 
 import type { Lang } from "@/lib/types"
 
+import { Button } from "@/components/ui/buttons/Button"
 import { ErrorBoundary } from "@/components/ui/error-boundary"
 import { PersistentPanel } from "@/components/ui/persistent-panel"
 import { Sheet, SheetTrigger } from "@/components/ui/sheet"
@@ -129,18 +130,15 @@ const MobileMenuClient = ({ className }: MobileMenuClientProps) => {
               <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
                 <p className="text-body-medium">{t("loading-error-refresh")}</p>
                 <div className="flex gap-3">
-                  <button
-                    className="rounded-md bg-primary px-4 py-2 text-sm text-white hover:bg-primary-hover"
-                    onClick={() => window.location.reload()}
-                  >
+                  <Button onClick={() => window.location.reload()}>
                     {t("refresh")}
-                  </button>
-                  <button
-                    className="rounded-md border border-body-light px-4 py-2 text-sm text-body hover:bg-background-highlight"
+                  </Button>
+                  <Button
+                    variant="outline"
                     onClick={() => handleOpenChange(false)}
                   >
                     {t("close")}
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}

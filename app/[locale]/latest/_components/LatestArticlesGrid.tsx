@@ -1,11 +1,11 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 
 import type { LatestArticle } from "@/lib/types"
 
-import LatestCard from "@/components/Latest/LatestCard"
+import { ArticleCard } from "@/components/Latest/LatestCard"
 import { Button } from "@/components/ui/buttons/Button"
 import { Grid } from "@/components/ui/grid"
 import {
@@ -15,11 +15,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { TagsInlineText } from "@/components/ui/tag"
 import TagFilter from "@/components/ui/tag-filter"
 
-import { formatDate } from "@/lib/utils/date"
-import { getArticleByline } from "@/lib/utils/latestByline"
 import { trackCustomEvent } from "@/lib/utils/matomo"
 import { getTagCounts } from "@/lib/utils/tags"
 
@@ -40,7 +37,6 @@ const LatestArticlesGrid = ({
   disclaimer,
 }: LatestArticlesGridProps) => {
   const t = useTranslations("page-latest")
-  const locale = useLocale()
 
   // Flat, count-descending tag pool. Each article's `tags` already includes its
   // category, so high-frequency categories naturally lead the row and narrower
@@ -145,35 +141,10 @@ const LatestArticlesGrid = ({
 
       <Grid columns={3}>
         {visible.map((article) => (
-          <LatestCard
+          <ArticleCard
             key={article.href}
-            href={article.href}
-            title={article.title}
-            image={article.image}
-            byline={getArticleByline(article)}
-            description={article.description}
-            tags={article.tags}
-            meta={
-              <TagsInlineText
-                variant="light"
-                className="uppercase"
-                list={[
-                  article.date
-                    ? formatDate(article.date, locale, { month: "short" })
-                    : undefined,
-                  article.timeToRead
-                    ? t("page-latest-minute-read", {
-                        minutes: article.timeToRead,
-                      })
-                    : undefined,
-                ]}
-              />
-            }
-            customEventOptions={{
-              eventCategory: "latest-articles",
-              eventAction: "click",
-              eventName: article.title,
-            }}
+            article={article}
+            eventCategory="latest-articles"
           />
         ))}
       </Grid>

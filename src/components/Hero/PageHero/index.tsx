@@ -28,8 +28,6 @@ type HeroMediaProps =
   | {
       /** Decorative hero image. Stacks *above* the text on mobile. */
       heroImg?: CommonHeroProps["heroImg"]
-      /** Blur placeholder data URL applied to `heroImg` on prerender. */
-      blurDataURL?: CommonHeroProps["blurDataURL"]
       heroComponent?: never
     }
   | {
@@ -39,7 +37,6 @@ type HeroMediaProps =
        */
       heroComponent?: ReactNode
       heroImg?: never
-      blurDataURL?: never
     }
 
 export type PageHeroProps = Omit<
@@ -68,12 +65,9 @@ const PageHero = ({
   title,
   description,
   buttons,
-  blurDataURL,
   variant,
   className,
 }: PageHeroProps) => {
-  if (blurDataURL && heroImg) heroImg.blurDataURL = blurDataURL
-
   return (
     <div
       className={cn(
