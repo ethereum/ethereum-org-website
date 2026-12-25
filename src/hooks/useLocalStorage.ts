@@ -33,7 +33,7 @@ export function useLocalStorage<T>(
 
     try {
       const item = window.localStorage.getItem(key)
-      return item ? (parseJSON(item) as T) : initialValue
+      return (item ? parseJSON<T>(item) : undefined) ?? initialValue
     } catch (error) {
       console.warn(`Error reading localStorage key “${key}”:`, error)
       return initialValue

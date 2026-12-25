@@ -1,13 +1,7 @@
-import { useMemo, useState } from "react"
 import { useTranslations } from "next-intl"
 import * as RadioGroup from "@radix-ui/react-radio-group"
 
-import type {
-  AnswerChoice,
-  AnswerKey,
-  Question,
-  TranslationKey,
-} from "@/lib/types"
+import type { AnswerChoice, AnswerKey, Question } from "@/lib/types"
 
 import { Center, HStack, Stack } from "@/components/ui/flex"
 
@@ -19,6 +13,7 @@ type QuizRadioGroupProps = {
   questions: Question[]
   currentQuestionIndex: number
   answerStatus: AnswerStatus
+  currentQuestionAnswerChoice: AnswerChoice | null
   setCurrentQuestionAnswerChoice: (answer: AnswerChoice | null) => void
 }
 
@@ -26,15 +21,14 @@ export const QuizRadioGroup = ({
   questions,
   currentQuestionIndex,
   answerStatus,
+  currentQuestionAnswerChoice,
   setCurrentQuestionAnswerChoice,
 }: QuizRadioGroupProps) => {
   const t = useTranslations("learn-quizzes")
 
-  const [selectedAnswer, setSelectedAnswer] =
-    useState<RadioGroup.RadioGroupProps["value"]>("")
+  const selectedAnswer = currentQuestionAnswerChoice?.answerId ?? ""
 
   const handleSelection = (answerId: AnswerKey) => {
-    setSelectedAnswer(answerId)
     const isCorrect =
       answerId === questions[currentQuestionIndex].correctAnswerId
     setCurrentQuestionAnswerChoice({ answerId, isCorrect })
@@ -47,17 +41,9 @@ export const QuizRadioGroup = ({
     id: questionId,
   } = questions[currentQuestionIndex]
 
-  // Memoized values
-  const explanation = useMemo<TranslationKey>(() => {
-    if (selectedAnswer === "") return ""
-    return answers.filter(({ id }) => id === selectedAnswer)[0].explanation
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedAnswer])
-
-  const isSelectedCorrect = useMemo<boolean>(
-    () => correctAnswerId === selectedAnswer,
-    [correctAnswerId, selectedAnswer]
-  )
+  const explanation =
+    answers.find(({ id }) => id === selectedAnswer)?.explanation ?? ""
+  const isSelectedCorrect = correctAnswerId === selectedAnswer
 
   return (
     <fieldset className="w-full">

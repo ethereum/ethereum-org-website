@@ -1,4 +1,5 @@
-import { type ReactNode, useCallback } from "react"
+import { useTranslations } from "next-intl"
+import type { ReactNode } from "react"
 
 import { VStack } from "@/components/ui/flex"
 
@@ -17,11 +18,13 @@ export const QuizContent = ({
   title,
   children,
 }: QuizContentProps) => {
-  const getTitleContent = useCallback((): string => {
+  const t = useTranslations("learn-quizzes")
+
+  const getTitleContent = (): string => {
     if (!answerStatus) return title
 
-    return answerStatus === "correct" ? "Correct!" : "Incorrect"
-  }, [answerStatus, title])
+    return answerStatus === "correct" ? t("correct") : t("incorrect")
+  }
 
   const getTitleTextColor = () => {
     if (!answerStatus) return "text-primary-hover"

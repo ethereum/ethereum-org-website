@@ -269,8 +269,6 @@ export type UserStats = {
   completed: CompletedQuizzes
 }
 
-export type QuizShareStats = { score: number; total: number }
-
 /**
  * Staking
  */

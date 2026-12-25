@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test"
 
-import { normalizeUrlForJsonLd, slugify } from "@/lib/utils/url"
+import {
+  getTweetIntentUrl,
+  normalizeUrlForJsonLd,
+  slugify,
+} from "@/lib/utils/url"
 
 const cases: Array<
   [locale: string | undefined, path: string, expected: string]
@@ -58,3 +62,14 @@ for (const [text, expected] of unicodeCases) {
     expect(slugify(text, { unicode: true })).toBe(expected)
   })
 }
+
+test("getTweetIntentUrl encodes the tweet text exactly once", () => {
+  const text =
+    'I took the "NFTs & 100% more" quiz: https://ethereum.org/es/nft/#quiz'
+  const { searchParams, hash } = new URL(
+    getTweetIntentUrl(text, ["ethereum", "quiz"])
+  )
+  expect(searchParams.get("text")).toBe(text)
+  expect(searchParams.get("hashtags")).toBe("ethereum,quiz")
+  expect(hash).toBe("")
+})
