@@ -39,16 +39,3 @@ export const ResourceItem = ({
     </div>
   </Link>
 )
-
-export const ResourcesContainer = ({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) => (
-  <div
-    className={cn(
-      "overflow-hidden rounded-base border bg-background",
-      className
-    )}
-    {...props}
-  />
-)

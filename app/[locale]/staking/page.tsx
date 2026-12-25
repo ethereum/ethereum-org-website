@@ -102,12 +102,8 @@ const Page = async (props: { params: Promise<PageParams> }) => {
   const t = await getTranslations("page-staking")
 
   // Glossary tooltips mount client-side, so their namespace has to reach the
-  // client; the root layout only provides `common`. A nested provider replaces
-  // the outer messages rather than merging, so `common` has to be re-listed.
-  const clientMessages = pick(await getMessages({ locale }), [
-    "common",
-    "glossary-tooltip",
-  ])
+  // client; the root layout only provides `common`.
+  const clientMessages = pick(await getMessages({ locale }), "glossary-tooltip")
 
   const benefits = [
     {
@@ -143,7 +139,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
     pills: string[]
     paragraphs: React.ReactNode[]
     image: ImageProps["src"]
-    imageAlt: string
     href: string
     buttonLabel: string
   }[] = [
@@ -166,7 +161,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         }),
       ],
       image: soloImg,
-      imageAlt: "",
       href: "/staking/solo/",
       buttonLabel: t("page-staking-more-on-solo"),
     },
@@ -186,7 +180,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         t("page-staking-hierarchy-saas-p3"),
       ],
       image: saasImg,
-      imageAlt: "",
       href: "/staking/saas/",
       buttonLabel: t("page-staking-more-on-saas"),
     },
@@ -216,7 +209,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         t("page-staking-hierarchy-pools-p4"),
       ],
       image: poolsImg,
-      imageAlt: "",
       href: "/staking/pools/",
       buttonLabel: t("page-staking-more-on-pools"),
     },
@@ -240,12 +232,29 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         }),
       ],
       image: cexImg,
-      imageAlt: "",
       // There is no CEX page; the pools page covers custodial products in this section
       href: "/staking/pools/#opaque-pooled-products",
       buttonLabel: t("page-staking-more-on-cex"),
     },
   ]
+
+  const comparisonRows = [
+    {
+      key: "rewards",
+      areaSuffix: "rewards",
+      label: t("page-staking-section-comparison-rewards-title"),
+    },
+    {
+      key: "risks",
+      areaSuffix: "risks",
+      label: t("page-staking-section-comparison-risks-title"),
+    },
+    {
+      key: "requirements",
+      areaSuffix: "reqs",
+      label: t("page-staking-section-comparison-requirements-title"),
+    },
+  ] as const
 
   const comparisonColumns: {
     area: string
@@ -539,7 +548,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                   pills,
                   paragraphs,
                   image,
-                  imageAlt,
                   href,
                   buttonLabel,
                 }) => (
@@ -569,7 +577,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                       </div>
                       <Image
                         src={image}
-                        alt={imageAlt}
+                        alt=""
                         className="h-40 w-auto max-w-full self-center object-contain"
                       />
                     </div>
@@ -614,11 +622,9 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                   title,
                   Glyph,
                   glyphClasses,
-                  rewards,
-                  risks,
-                  requirements,
                   href,
                   buttonLabel,
+                  ...lists
                 }) => (
                   <Fragment key={area}>
                     <div
@@ -635,38 +641,19 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                       </div>
                       <h3 className="text-2xl">{title}</h3>
                     </div>
-                    <div style={{ gridArea: `${area}-rewards` }}>
-                      <h4>
-                        {t("page-staking-section-comparison-rewards-title")}
-                      </h4>
-                      <UnorderedList className="pe-4 text-sm">
-                        {rewards.map((item, idx) => (
-                          <ListItem key={idx}>{item}</ListItem>
-                        ))}
-                      </UnorderedList>
-                    </div>
-                    <div style={{ gridArea: `${area}-risks` }}>
-                      <h4>
-                        {t("page-staking-section-comparison-risks-title")}
-                      </h4>
-                      <UnorderedList className="pe-4 text-sm">
-                        {risks.map((item, idx) => (
-                          <ListItem key={idx}>{item}</ListItem>
-                        ))}
-                      </UnorderedList>
-                    </div>
-                    <div style={{ gridArea: `${area}-reqs` }}>
-                      <h4>
-                        {t(
-                          "page-staking-section-comparison-requirements-title"
-                        )}
-                      </h4>
-                      <UnorderedList className="pe-4 text-sm">
-                        {requirements.map((item, idx) => (
-                          <ListItem key={idx}>{item}</ListItem>
-                        ))}
-                      </UnorderedList>
-                    </div>
+                    {comparisonRows.map(({ key, areaSuffix, label }) => (
+                      <div
+                        key={key}
+                        style={{ gridArea: `${area}-${areaSuffix}` }}
+                      >
+                        <h4>{label}</h4>
+                        <UnorderedList className="pe-4 text-sm">
+                          {lists[key].map((item, idx) => (
+                            <ListItem key={idx}>{item}</ListItem>
+                          ))}
+                        </UnorderedList>
+                      </div>
+                    ))}
                     <div style={{ gridArea: `${area}-cta` }} className="px-2">
                       <ButtonLink href={href}>{buttonLabel}</ButtonLink>
                     </div>

@@ -3,22 +3,12 @@ import { getTranslations } from "next-intl/server"
 import type { PageParams, ToCItem } from "@/lib/types"
 import type { Lang } from "@/lib/types"
 
+import HubCard from "@/components/cards/hub-card"
 import DocLink from "@/components/DocLink"
 import { HubHero } from "@/components/Hero"
 import type { HubHeroProps } from "@/components/Hero/HubHero"
-import { Image, ImageProps } from "@/components/Image"
 import { ButtonLink } from "@/components/ui/buttons/Button"
 import Callout from "@/components/ui/callout"
-import {
-  Card,
-  CardBanner,
-  CardButtonFake,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardParagraph,
-  CardTitle,
-} from "@/components/ui/card"
 import { Grid } from "@/components/ui/grid"
 import InlineLink from "@/components/ui/Link"
 import { Section } from "@/components/ui/section"
@@ -44,39 +34,6 @@ import daoImg from "@/public/images/use-cases/dao-2.png"
 import defi from "@/public/images/use-cases/defi.png"
 import predictionMarkets from "@/public/images/use-cases/prediction-markets.png"
 import restaking from "@/public/images/use-cases/restaking.png"
-
-const UseCaseCard = ({
-  href,
-  image,
-  title,
-  description,
-  ctaLabel,
-}: {
-  href: string
-  image: ImageProps["src"]
-  title: string
-  description: string
-  ctaLabel: string
-}) => (
-  <Card href={href}>
-    <CardHeader>
-      <CardBanner background="none" fit="contain">
-        <Image
-          src={image}
-          alt=""
-          sizes="(min-width: 1280px) 340px, (min-width: 992px) 440px, (min-width: 640px) calc(50vw - 2.5rem), calc(100vw - 4rem)"
-        />
-      </CardBanner>
-    </CardHeader>
-    <CardContent>
-      <CardTitle>{title}</CardTitle>
-      <CardParagraph>{description}</CardParagraph>
-    </CardContent>
-    <CardFooter>
-      <CardButtonFake>{ctaLabel}</CardButtonFake>
-    </CardFooter>
-  </Card>
-)
 
 export default async function Page(props: { params: Promise<PageParams> }) {
   const params = await props.params
@@ -135,27 +92,26 @@ export default async function Page(props: { params: Promise<PageParams> }) {
           {t("page-intro-after-link")}
         </p>
 
-        {/* Financial tools */}
         <Section id={tocItems[0].id}>
           <h2>{tocItems[0].title}</h2>
           <p>{t("financial-tools-description")}</p>
 
           <Grid>
-            <UseCaseCard
+            <HubCard
               href="/defi/"
               image={defi}
               title={t("defi-title")}
               description={t("defi-description")}
               ctaLabel={t("defi-cta")}
             />
-            <UseCaseCard
+            <HubCard
               href="/stablecoins/"
               image={stablecoinsHero}
               title={t("stablecoins-title")}
               description={t("stablecoins-description")}
               ctaLabel={t("stablecoins-cta")}
             />
-            <UseCaseCard
+            <HubCard
               href="/payments/"
               image={ethImg}
               title={t("payments-title")}
@@ -167,21 +123,21 @@ export default async function Page(props: { params: Promise<PageParams> }) {
           <h3>{t("novel-uses-title")}</h3>
 
           <Grid>
-            <UseCaseCard
+            <HubCard
               href="/real-world-assets/"
               image={manAndDog}
               title={t("rwa-title")}
               description={t("rwa-description")}
               ctaLabel={t("rwa-cta")}
             />
-            <UseCaseCard
+            <HubCard
               href="/prediction-markets/"
               image={predictionMarkets}
               title={t("prediction-markets-title")}
               description={t("prediction-markets-description")}
               ctaLabel={t("prediction-markets-cta")}
             />
-            <UseCaseCard
+            <HubCard
               href="/organizations/enterprise/"
               image={restaking}
               title={t("institutions-title")}
@@ -195,7 +151,6 @@ export default async function Page(props: { params: Promise<PageParams> }) {
           </div>
         </Section>
 
-        {/* AI agents banner */}
         <Callout
           id="ai-agents"
           title={t("ai-agents-title")}
@@ -206,20 +161,19 @@ export default async function Page(props: { params: Promise<PageParams> }) {
           <ButtonLink href="/ai-agents/">{t("ai-agents-cta")}</ButtonLink>
         </Callout>
 
-        {/* Digital ownership and gaming */}
         <Section id={tocItems[1].id}>
           <h2>{tocItems[1].title}</h2>
           <p>{t("digital-ownership-description")}</p>
 
           <Grid>
-            <UseCaseCard
+            <HubCard
               href="/nft/"
               image={infrastructureTransparent}
               title={t("nft-title")}
               description={t("nft-description")}
               ctaLabel={t("nft-cta")}
             />
-            <UseCaseCard
+            <HubCard
               href="/gaming/"
               image={robotHelpBar}
               title={t("gaming-title")}
@@ -229,27 +183,26 @@ export default async function Page(props: { params: Promise<PageParams> }) {
           </Grid>
         </Section>
 
-        {/* Organizations and identity */}
         <Section id={tocItems[2].id}>
           <h2>{tocItems[2].title}</h2>
           <p>{t("organizations-description")}</p>
 
           <Grid>
-            <UseCaseCard
+            <HubCard
               href="/dao/"
               image={daoImg}
               title={t("dao-title")}
               description={t("dao-description")}
               ctaLabel={t("dao-cta")}
             />
-            <UseCaseCard
+            <HubCard
               href="/decentralized-identity/"
               image={ethGifCat}
               title={t("identity-title")}
               description={t("identity-description")}
               ctaLabel={t("identity-cta")}
             />
-            <UseCaseCard
+            <HubCard
               href="/social-networks/"
               image={ethereumLearn}
               title={t("social-title")}
@@ -259,20 +212,19 @@ export default async function Page(props: { params: Promise<PageParams> }) {
           </Grid>
         </Section>
 
-        {/* Science and public goods */}
         <Section id={tocItems[3].id}>
           <h2>{tocItems[3].title}</h2>
           <p>{t("science-description")}</p>
 
           <Grid>
-            <UseCaseCard
+            <HubCard
               href="/desci/"
               image={futureTransparent}
               title={t("desci-title")}
               description={t("desci-description")}
               ctaLabel={t("desci-cta")}
             />
-            <UseCaseCard
+            <HubCard
               href="/refi/"
               image={financeTransparent}
               title={t("refi-title")}
@@ -282,7 +234,6 @@ export default async function Page(props: { params: Promise<PageParams> }) {
           </Grid>
         </Section>
 
-        {/* Ready to start? */}
         <Callout
           id="ready-to-start"
           title={t("ready-to-start-title")}

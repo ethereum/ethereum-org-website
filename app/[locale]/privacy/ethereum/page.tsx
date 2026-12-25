@@ -33,7 +33,6 @@ import heroImg from "@/public/images/infrastructure_transparent.png"
 import privacyOnlineHeroImg from "@/public/images/privacy-curtains-woman-cat-computer.png"
 import privacyWhyImg from "@/public/images/three-people-cat-butterflies-petting-dog.png"
 
-// Recommended-reading external links (title href pulled from the Figma).
 const READING_LINKS: { key: string; href: string }[] = [
   {
     key: "page-privacy-ethereum-reading-1",
@@ -171,26 +170,13 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
               <h2>{t("page-privacy-ethereum-summary-title")}</h2>
             </CardTitle>
             <UnorderedList className="mb-0">
-              <ListItem>
-                {t.rich("page-privacy-ethereum-summary-item-1", {
-                  strong: Strong,
-                })}
-              </ListItem>
-              <ListItem>
-                {t.rich("page-privacy-ethereum-summary-item-2", {
-                  strong: Strong,
-                })}
-              </ListItem>
-              <ListItem>
-                {t.rich("page-privacy-ethereum-summary-item-3", {
-                  strong: Strong,
-                })}
-              </ListItem>
-              <ListItem>
-                {t.rich("page-privacy-ethereum-summary-item-4", {
-                  strong: Strong,
-                })}
-              </ListItem>
+              {[1, 2, 3, 4].map((n) => (
+                <ListItem key={n}>
+                  {t.rich(`page-privacy-ethereum-summary-item-${n}`, {
+                    strong: Strong,
+                  })}
+                </ListItem>
+              ))}
             </UnorderedList>
           </CardContent>
         </Card>
@@ -482,7 +468,6 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
               ),
             })}
           </p>
-          {/* // TODO: "How to make a guerilla L2" (Web3Privacy Now) */}
           <VideoWatch slug="how-to-make-a-guerilla-l2" />
           <p>
             {t.rich("page-privacy-ethereum-l2-description-3", {

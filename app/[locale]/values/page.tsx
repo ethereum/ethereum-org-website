@@ -43,7 +43,7 @@ type PrincipleCard = {
   title: string
   description: string
   icon: React.ReactNode
-  cta?: { label: string; href: string }
+  cta: { label: string; href: string }
 }
 
 const Page = async (props: { params: Promise<PageParams> }) => {
@@ -107,7 +107,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
     props: { srcSet: internetPortraitSrcSet },
   } = getImageProps({
     alt: "",
-    ...internetPortraitImg,
+    src: internetPortraitImg,
     sizes: portraitSizes,
   })
 
@@ -115,13 +115,9 @@ const Page = async (props: { params: Promise<PageParams> }) => {
     props: { srcSet: internetLandscapeSrcSet, ...internetImgRest },
   } = getImageProps({
     alt: "",
-    ...internetImg,
+    src: internetImg,
     sizes: landscapeSizes,
   })
-
-  // blurWidth/blurHeight aren't valid <img> attributes (avoid React DOM warnings)
-  delete (internetImgRest as Record<string, unknown>).blurWidth
-  delete (internetImgRest as Record<string, unknown>).blurHeight
 
   return (
     <>
@@ -143,11 +139,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
             <p>{t.rich("page-values-cost-inevitable", { strong: Strong })}</p>
             <Grid balanced={4}>
               {principleCards.map((card) => (
-                <Card
-                  href={card.cta?.href}
-                  hoverLift={!!card.cta}
-                  key={card.id}
-                >
+                <Card href={card.cta.href} hoverLift key={card.id}>
                   <CardHeader className="flex items-center justify-between gap-4">
                     <CardTitle>{card.title}</CardTitle>
                     <CardIconContainer>{card.icon}</CardIconContainer>
@@ -155,13 +147,11 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                   <CardContent>
                     <CardParagraph>{card.description}</CardParagraph>
                   </CardContent>
-                  {card.cta && (
-                    <CardFooter buttons="full">
-                      <CardButtonFake variant="outline">
-                        {card.cta.label}
-                      </CardButtonFake>
-                    </CardFooter>
-                  )}
+                  <CardFooter buttons="full">
+                    <CardButtonFake variant="outline">
+                      {card.cta.label}
+                    </CardButtonFake>
+                  </CardFooter>
                 </Card>
               ))}
             </Grid>

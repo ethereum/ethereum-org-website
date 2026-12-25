@@ -66,7 +66,6 @@ type RunANodeCard = {
   title: string
   preview: ReactNode
   body: string[]
-  alt: string
 }
 
 const Page = async (props: { params: Promise<PageParams> }) => {
@@ -92,7 +91,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         t("page-run-a-node-privacy-2"),
         t("page-run-a-node-privacy-3"),
       ],
-      alt: t("page-run-a-node-glyph-alt-privacy"),
     },
     {
       Svg: MegaphoneGlyphIcon,
@@ -102,7 +100,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         t("page-run-a-node-censorship-resistance-1"),
         t("page-run-a-node-censorship-resistance-2"),
       ],
-      alt: t("page-run-a-node-glyph-alt-censorship-resistance"),
     },
     {
       Svg: EarthGlyphIcon,
@@ -114,7 +111,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         t("page-run-a-node-participate-1"),
         t("page-run-a-node-participate-2"),
       ],
-      alt: t("page-run-a-node-glyph-alt-earth"),
     },
     {
       Svg: DecentralizationGlyphIcon,
@@ -124,7 +120,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         t("page-run-a-node-decentralized-1"),
         t("page-run-a-node-decentralized-2"),
       ],
-      alt: t("page-run-a-node-glyph-alt-decentralization"),
     },
     {
       Svg: VoteGlyphIcon,
@@ -134,7 +129,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         t("page-run-a-node-voice-your-choice-1"),
         t("page-run-a-node-voice-your-choice-2"),
       ],
-      alt: t("page-run-a-node-glyph-alt-vote"),
     },
     {
       Svg: SovereigntyGlyphIcon,
@@ -144,7 +138,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         t("page-run-a-node-sovereignty-1"),
         t("page-run-a-node-sovereignty-2"),
       ],
-      alt: t("page-run-a-node-glyph-alt-sovereignty"),
     },
   ]
 

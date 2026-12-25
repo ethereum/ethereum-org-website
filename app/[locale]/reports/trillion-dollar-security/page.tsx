@@ -50,6 +50,45 @@ const TdsPage = async (props: { params: Promise<PageParams> }) => {
     locale as Lang
   )
 
+  const challenges = [
+    {
+      id: "ux",
+      title: t("page-trillion-dollar-security-user-experience-title"),
+      description: t(
+        "page-trillion-dollar-security-user-experience-description"
+      ),
+    },
+    {
+      id: "smart-contracts",
+      title: t("page-trillion-dollar-security-smart-contract-title"),
+      description: t(
+        "page-trillion-dollar-security-smart-contract-description"
+      ),
+    },
+    {
+      id: "infrastructure",
+      title: t("page-trillion-dollar-security-infrastructure-title"),
+      description: t(
+        "page-trillion-dollar-security-infrastructure-description"
+      ),
+    },
+    {
+      id: "consensus",
+      title: t("page-trillion-dollar-security-consensus-title"),
+      description: t("page-trillion-dollar-security-consensus-description"),
+    },
+    {
+      id: "incident",
+      title: t("page-trillion-dollar-security-incident-title"),
+      description: t("page-trillion-dollar-security-incident-description"),
+    },
+    {
+      id: "social",
+      title: t("page-trillion-dollar-security-social-title"),
+      description: t("page-trillion-dollar-security-social-description"),
+    },
+  ]
+
   return (
     <>
       <TrillionDollarSecurityPageJsonLD
@@ -57,7 +96,6 @@ const TdsPage = async (props: { params: Promise<PageParams> }) => {
         contributors={contributors}
       />
       <MainArticle>
-        {/* Hero Section */}
         <section className="mb-32 w-full">
           <Image
             src={TdsHero}
@@ -79,7 +117,6 @@ const TdsPage = async (props: { params: Promise<PageParams> }) => {
             </h1>
 
             <div className="mt-8">
-              {/* Right: Download Card */}
               <div className="hidden w-full max-w-sm md:float-right md:ms-16 md:mb-16 md:block">
                 <ReportCard
                   cta={t("page-trillion-dollar-security-download-report")}
@@ -123,60 +160,14 @@ const TdsPage = async (props: { params: Promise<PageParams> }) => {
                 <p>{t("page-trillion-dollar-security-hero-paragraph-6")}</p>
 
                 <ol className="list-decimal font-bold text-primary">
-                  <li>
-                    <Link href="#ux" className="no-underline">
-                      {t("page-trillion-dollar-security-user-experience-title")}
-                    </Link>
-                    <p className="font-normal text-body">
-                      {t(
-                        "page-trillion-dollar-security-user-experience-description"
-                      )}
-                    </p>
-                  </li>
-                  <li>
-                    <Link href="#smart-contracts" className="no-underline">
-                      {t("page-trillion-dollar-security-smart-contract-title")}
-                    </Link>
-                    <p className="font-normal text-body">
-                      {t(
-                        "page-trillion-dollar-security-smart-contract-description"
-                      )}
-                    </p>
-                  </li>
-                  <li>
-                    <Link href="#infrastructure" className="no-underline">
-                      {t("page-trillion-dollar-security-infrastructure-title")}
-                    </Link>
-                    <p className="font-normal text-body">
-                      {t(
-                        "page-trillion-dollar-security-infrastructure-description"
-                      )}
-                    </p>
-                  </li>
-                  <li>
-                    <Link href="#consensus" className="no-underline">
-                      {t("page-trillion-dollar-security-consensus-title")}
-                    </Link>
-                    <p className="font-normal text-body">
-                      {t("page-trillion-dollar-security-consensus-description")}
-                    </p>
-                  </li>
-                  <li>
-                    <Link href="#incident" className="no-underline">
-                      {t("page-trillion-dollar-security-incident-title")}
-                    </Link>
-                    <p className="font-normal text-body">
-                      {t("page-trillion-dollar-security-incident-description")}
-                    </p>
-                  </li>
-                  <li>
-                    <Link href="#social" className="no-underline">
-                      {t("page-trillion-dollar-security-social-title")}
-                    </Link>
-                    <p className="font-normal text-body">
-                      {t("page-trillion-dollar-security-social-description")}
-                    </p>
-                  </li>
+                  {challenges.map(({ id, title, description }) => (
+                    <li key={id}>
+                      <Link href={`#${id}`} className="no-underline">
+                        {title}
+                      </Link>
+                      <p className="font-normal text-body">{description}</p>
+                    </li>
+                  ))}
                 </ol>
 
                 <p>
@@ -221,7 +212,6 @@ const TdsPage = async (props: { params: Promise<PageParams> }) => {
         <div className="px-6 md:px-8">
           {/* Main Content Sections - Each with its own sticky heading */}
           <div className="my-16 w-full space-y-32 lg:space-y-48">
-            {/* User Experience section */}
             <section id="ux" className="flex flex-col gap-8 lg:flex-row">
               <div className="top-24 flex h-fit shrink-0 flex-col items-start gap-4 self-start lg:sticky lg:flex lg:w-[400px]">
                 <h2 className="mb-4">
@@ -317,7 +307,6 @@ const TdsPage = async (props: { params: Promise<PageParams> }) => {
               </div>
             </section>
 
-            {/* Smart Contract Security section */}
             <section
               id="smart-contracts"
               className="flex flex-col gap-8 lg:flex-row"
@@ -513,7 +502,6 @@ const TdsPage = async (props: { params: Promise<PageParams> }) => {
               </div>
             </section>
 
-            {/* Infrastructure & Cloud Security section */}
             <section
               id="infrastructure"
               className="flex flex-col gap-8 lg:flex-row"
@@ -672,7 +660,6 @@ const TdsPage = async (props: { params: Promise<PageParams> }) => {
               </div>
             </section>
 
-            {/* Consensus Protocol section */}
             <section id="consensus" className="flex flex-col gap-8 lg:flex-row">
               <div className="top-24 flex h-fit shrink-0 flex-col items-start gap-4 self-start lg:sticky lg:flex lg:w-[400px]">
                 <h2 className="mb-4">
@@ -754,7 +741,6 @@ const TdsPage = async (props: { params: Promise<PageParams> }) => {
               </div>
             </section>
 
-            {/* Incident Response & Mitigation section */}
             <section id="incident" className="flex flex-col gap-8 lg:flex-row">
               <div className="top-24 flex h-fit shrink-0 flex-col items-start self-start lg:sticky lg:flex lg:w-[400px]">
                 <h2 className="mb-4">
@@ -815,7 +801,6 @@ const TdsPage = async (props: { params: Promise<PageParams> }) => {
               </div>
             </section>
 
-            {/* Social layer and governance section */}
             <section id="social" className="flex flex-col gap-8 lg:flex-row">
               <div className="top-24 flex h-fit shrink-0 flex-col items-start gap-4 self-start lg:sticky lg:flex lg:w-[400px]">
                 <h2 className="mb-4">

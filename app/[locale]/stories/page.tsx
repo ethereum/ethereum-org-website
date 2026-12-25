@@ -13,9 +13,7 @@ import { ButtonLink } from "@/components/ui/buttons/Button"
 import {
   Card,
   CardBanner,
-  CardButtonFake,
   CardContent,
-  CardFooter,
   CardHeader,
   CardParagraph,
   CardTitle,
@@ -33,6 +31,7 @@ import { getVideosByCategory } from "../videos/utils"
 
 import AdoptionMap from "./_components/AdoptionMap"
 import CommunityStories from "./_components/CommunityStories"
+import FeaturedStoriesGrid from "./_components/FeaturedStoriesGrid"
 
 import { routing } from "@/i18n/routing"
 import storiesHero from "@/public/images/heroes/stories-hero.png"
@@ -79,39 +78,10 @@ const StoriesPage = async (props: { params: Promise<{ locale: string }> }) => {
                 </p>
               </div>
 
-              <Grid columns={3} className="mx-auto max-w-screen-lg">
-                {featuredStories.map((story) => (
-                  <Card
-                    key={story.slug}
-                    href={`/stories/${story.slug}/`}
-                    variant="nested"
-                    className="border"
-                  >
-                    <CardHeader>
-                      <CardBanner className="h-40" zoom>
-                        <Image
-                          src={story.image}
-                          alt=""
-                          width={640}
-                          height={360}
-                          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                        />
-                      </CardBanner>
-                    </CardHeader>
-                    <CardContent>
-                      <CardTitle>{story.title}</CardTitle>
-                      <CardParagraph size="sm" className="line-clamp-3">
-                        {story.description}
-                      </CardParagraph>
-                    </CardContent>
-                    <CardFooter>
-                      <CardButtonFake>
-                        {t("page-stories-discover-read-full-story")}
-                      </CardButtonFake>
-                    </CardFooter>
-                  </Card>
-                ))}
-              </Grid>
+              <FeaturedStoriesGrid
+                stories={featuredStories}
+                ctaLabel={t("page-stories-discover-read-full-story")}
+              />
             </div>
           </Section>
         )}

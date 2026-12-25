@@ -158,7 +158,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
     props: { srcSet: whyPortraitSrcSet },
   } = getImageProps({
     alt: whyRoadmapAlt,
-    ...communityHeroPortraitImg,
+    src: communityHeroPortraitImg,
     sizes: portraitSizes,
   })
 
@@ -166,13 +166,9 @@ const Page = async (props: { params: Promise<PageParams> }) => {
     props: { srcSet: whyLandscapeSrcSet, ...whyImgRest },
   } = getImageProps({
     alt: whyRoadmapAlt,
-    ...communityHeroImg,
+    src: communityHeroImg,
     sizes: landscapeSizes,
   })
-
-  // blurWidth/blurHeight aren't valid <img> attributes (avoid React DOM warnings)
-  delete (whyImgRest as Record<string, unknown>).blurWidth
-  delete (whyImgRest as Record<string, unknown>).blurHeight
 
   return (
     <>

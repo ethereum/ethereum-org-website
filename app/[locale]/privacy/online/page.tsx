@@ -170,106 +170,43 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
     description: ReactNode
   }
 
-  const tools: Tip[] = [
-    {
-      id: "search",
-      icon: <Search />,
-      title: t("page-privacy-online-tools-search-title"),
-      description: t.rich("page-privacy-online-tools-search-description", {
+  const getTips = (section: string, icons: Record<string, ReactNode>): Tip[] =>
+    Object.entries(icons).map(([id, icon]) => ({
+      id,
+      icon,
+      title: t(`page-privacy-online-${section}-${id}-title`),
+      description: t.rich(`page-privacy-online-${section}-${id}-description`, {
         strong: Strong,
-      }),
-    },
-    {
-      id: "blocking",
-      icon: <EyeOff />,
-      title: t("page-privacy-online-tools-blocking-title"),
-      description: t.rich("page-privacy-online-tools-blocking-description", {
-        strong: Strong,
-      }),
-    },
-    {
-      id: "messaging",
-      icon: <MessagesSquare />,
-      title: t("page-privacy-online-tools-messaging-title"),
-      description: t.rich("page-privacy-online-tools-messaging-description", {
-        strong: Strong,
-      }),
-    },
-    {
-      id: "email",
-      icon: <Mail />,
-      title: t("page-privacy-online-tools-email-title"),
-      description: t.rich("page-privacy-online-tools-email-description", {
-        strong: Strong,
-      }),
-    },
-    {
-      id: "aliases",
-      icon: <AtSign />,
-      title: t("page-privacy-online-tools-aliases-title"),
-      description: t.rich("page-privacy-online-tools-aliases-description", {
-        strong: Strong,
-      }),
-    },
-    {
-      id: "signin",
-      icon: <Fingerprint />,
-      title: t("page-privacy-online-tools-signin-title"),
-      description: t.rich("page-privacy-online-tools-signin-description", {
-        strong: Strong,
-      }),
-    },
-  ]
-
-  const settings: Tip[] = [
-    {
-      id: "devices",
-      icon: <SlidersHorizontal />,
-      title: t("page-privacy-online-settings-devices-title"),
-      description: t("page-privacy-online-settings-devices-description"),
-    },
-    {
-      id: "gpc",
-      icon: <SignalHigh />,
-      title: t("page-privacy-online-settings-gpc-title"),
-      description: t("page-privacy-online-settings-gpc-description"),
-    },
-    {
-      id: "cookies",
-      icon: <Cookie />,
-      title: t("page-privacy-online-settings-cookies-title"),
-      description: t("page-privacy-online-settings-cookies-description"),
-    },
-  ]
-
-  // Free routes only: Consumer Reports measured paid removal services doing
-  // worse than filing by hand, so neither is named here.
-  const policies: Tip[] = [
-    {
-      id: "optout",
-      icon: <UserMinus />,
-      title: t("page-privacy-online-policies-optout-title"),
-      description: t("page-privacy-online-policies-optout-description"),
-    },
-    {
-      id: "registry",
-      icon: <WandSparkles />,
-      title: t("page-privacy-online-policies-registry-title"),
-      description: t.rich("page-privacy-online-policies-registry-description", {
         link: linkTo(
           "https://www.consumer.drop.privacy.ca.gov",
           sections.policies.id,
           "California DROP"
         ),
       }),
-    },
-    {
-      id: "manual",
-      icon: <ScrollText />,
-      title: t("page-privacy-online-policies-manual-title"),
-      description: t("page-privacy-online-policies-manual-description"),
-    },
-  ]
+    }))
+
+  const tools = getTips("tools", {
+    search: <Search />,
+    blocking: <EyeOff />,
+    messaging: <MessagesSquare />,
+    email: <Mail />,
+    aliases: <AtSign />,
+    signin: <Fingerprint />,
+  })
+
+  const settings = getTips("settings", {
+    devices: <SlidersHorizontal />,
+    gpc: <SignalHigh />,
+    cookies: <Cookie />,
+  })
+
+  // Free routes only: Consumer Reports measured paid removal services doing
+  // worse than filing by hand, so neither is named here.
+  const policies = getTips("policies", {
+    optout: <UserMinus />,
+    registry: <WandSparkles />,
+    manual: <ScrollText />,
+  })
 
   // Shared across apps -- one string per category, not per app.
   const categories = {
@@ -634,26 +571,13 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
                 <h2>{t("page-privacy-online-summary-title")}</h2>
               </CardTitle>
               <UnorderedList className="mb-0">
-                <ListItem>
-                  {t.rich("page-privacy-online-summary-item-1", {
-                    strong: Strong,
-                  })}
-                </ListItem>
-                <ListItem>
-                  {t.rich("page-privacy-online-summary-item-2", {
-                    strong: Strong,
-                  })}
-                </ListItem>
-                <ListItem>
-                  {t.rich("page-privacy-online-summary-item-3", {
-                    strong: Strong,
-                  })}
-                </ListItem>
-                <ListItem>
-                  {t.rich("page-privacy-online-summary-item-4", {
-                    strong: Strong,
-                  })}
-                </ListItem>
+                {[1, 2, 3, 4].map((n) => (
+                  <ListItem key={n}>
+                    {t.rich(`page-privacy-online-summary-item-${n}`, {
+                      strong: Strong,
+                    })}
+                  </ListItem>
+                ))}
               </UnorderedList>
             </CardContent>
           </Card>
@@ -835,18 +759,13 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
           <p>{t.rich("page-privacy-online-vpn-trust", { strong: Strong })}</p>
           <p>{t("page-privacy-online-vpn-criteria-lead")}</p>
           <UnorderedList>
-            <ListItem>
-              {t.rich("page-privacy-online-vpn-criteria-1", { strong: Strong })}
-            </ListItem>
-            <ListItem>
-              {t.rich("page-privacy-online-vpn-criteria-2", { strong: Strong })}
-            </ListItem>
-            <ListItem>
-              {t.rich("page-privacy-online-vpn-criteria-3", { strong: Strong })}
-            </ListItem>
-            <ListItem>
-              {t.rich("page-privacy-online-vpn-criteria-4", { strong: Strong })}
-            </ListItem>
+            {[1, 2, 3, 4].map((n) => (
+              <ListItem key={n}>
+                {t.rich(`page-privacy-online-vpn-criteria-${n}`, {
+                  strong: Strong,
+                })}
+              </ListItem>
+            ))}
           </UnorderedList>
 
           <h3>{t("page-privacy-online-vpn-tor-title")}</h3>

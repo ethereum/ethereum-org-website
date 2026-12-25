@@ -330,15 +330,16 @@ async function Page(props: { params: Promise<PageParams> }) {
     },
   ]
 
+  const visitLabel = (brand: string) =>
+    t("page-stablecoins-tools-visit-brand", { brand })
+
   const toolsData: ProductListContent[] = [
     {
       title: t("page-stablecoins-tools-stablecoinswtf-title"),
       description: t("page-stablecoins-tools-stablecoinswtf-description"),
       href: "https://stablecoins.wtf",
       image: stablecoinsWtfImg,
-      ctaLabel: t("page-stablecoins-tools-visit-brand", {
-        brand: t("page-stablecoins-tools-stablecoinswtf-title"),
-      }),
+      ctaLabel: visitLabel(t("page-stablecoins-tools-stablecoinswtf-title")),
     },
     {
       title: t("page-stablecoins-tools-stablepulse-title"),
@@ -346,18 +347,14 @@ async function Page(props: { params: Promise<PageParams> }) {
       href: "https://www.stablepulse.org/",
       image: stablePulseImg,
       className: "[&_img]:p-1",
-      ctaLabel: t("page-stablecoins-tools-visit-brand", {
-        brand: t("page-stablecoins-tools-stablepulse-title"),
-      }),
+      ctaLabel: visitLabel(t("page-stablecoins-tools-stablepulse-title")),
     },
     {
       title: t("page-stablecoins-tools-stablesinfo-title"),
       description: t("page-stablecoins-tools-stablesinfo-description"),
       href: "https://stables.info/",
       image: stablesInfoImg,
-      ctaLabel: t("page-stablecoins-tools-visit-brand", {
-        brand: t("page-stablecoins-tools-stablesinfo-title"),
-      }),
+      ctaLabel: visitLabel(t("page-stablecoins-tools-stablesinfo-title")),
     },
     {
       title: t("page-stablecoins-tools-dune-title"),
@@ -365,18 +362,14 @@ async function Page(props: { params: Promise<PageParams> }) {
       href: "https://dune.com/overview/stablecoin",
       image: duneImg,
       className: "dark:[&_img]:invert [&_img]:p-2",
-      ctaLabel: t("page-stablecoins-tools-visit-brand", {
-        brand: t("page-stablecoins-tools-dune-brand"),
-      }),
+      ctaLabel: visitLabel(t("page-stablecoins-tools-dune-brand")),
     },
     {
       title: t("page-stablecoins-tools-visa-title"),
       description: t("page-stablecoins-tools-visa-description"),
       href: "https://visaonchainanalytics.com/",
       image: visaImg,
-      ctaLabel: t("page-stablecoins-tools-visit-brand", {
-        brand: t("page-stablecoins-tools-visa-brand"),
-      }),
+      ctaLabel: visitLabel(t("page-stablecoins-tools-visa-brand")),
     },
     {
       title: t("page-stablecoins-tools-stablewars-title"),
@@ -384,9 +377,7 @@ async function Page(props: { params: Promise<PageParams> }) {
       href: "https://stablewars.xyz/",
       image: stablesWarsImg,
       className: "[&_img]:p-1",
-      ctaLabel: t("page-stablecoins-tools-visit-brand", {
-        brand: t("page-stablecoins-tools-stablewars-title"),
-      }),
+      ctaLabel: visitLabel(t("page-stablecoins-tools-stablewars-title")),
     },
     {
       title: t("page-stablecoins-tools-pharos-title"),
@@ -394,9 +385,7 @@ async function Page(props: { params: Promise<PageParams> }) {
       href: "https://pharos.watch/",
       image: pharosImg,
       className: "dark:[&_img]:invert",
-      ctaLabel: t("page-stablecoins-tools-visit-brand", {
-        brand: t("page-stablecoins-tools-pharos-title"),
-      }),
+      ctaLabel: visitLabel(t("page-stablecoins-tools-pharos-title")),
     },
   ]
 
@@ -440,7 +429,6 @@ async function Page(props: { params: Promise<PageParams> }) {
       <main className="space-y-space-3x pb-page">
         <I18nProvider locale={locale} messages={messages}>
           <MainArticle className="flow **:[h2]:text-h1 *:[section]:mx-auto *:[section]:w-full *:[section]:max-w-7xl *:[section]:px-page *:[section]:py-space-3x">
-            {/* Why stablecoins */}
             <Section id="why" className="md:text-center">
               <h2>{t("page-stablecoins-why-stablecoins")}</h2>
               <p className="mx-auto max-w-3xl text-lg text-body-medium">
@@ -480,7 +468,6 @@ async function Page(props: { params: Promise<PageParams> }) {
               </Card>
             </Section>
 
-            {/* How they work: types of stablecoins */}
             <Section id="how" className="md:text-center">
               <h2>{t("page-stablecoins-types-of-stablecoin")}</h2>
               <p className="mx-auto max-w-3xl text-lg text-body-medium">
@@ -514,22 +501,20 @@ async function Page(props: { params: Promise<PageParams> }) {
                         <div className="mb-6 text-body-medium">
                           {type.description}
                         </div>
-                        {type.links.length > 0 && (
-                          <div>
-                            <p className="mb-2 font-bold">
-                              {t("example-projects")}
-                            </p>
-                            <ul className="m-0 list-disc space-y-1 ps-5">
-                              {type.links.map((link) => (
-                                <li key={link.text}>
-                                  <InlineLink href={link.url}>
-                                    {link.text}
-                                  </InlineLink>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
+                        <div>
+                          <p className="mb-2 font-bold">
+                            {t("example-projects")}
+                          </p>
+                          <ul className="m-0 list-disc space-y-1 ps-5">
+                            {type.links.map((link) => (
+                              <li key={link.text}>
+                                <InlineLink href={link.url}>
+                                  {link.text}
+                                </InlineLink>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       </div>
                       <div>
                         {/* Each heading precedes its list in source order so search anchors stay visible; -me-6 bridges the gap for one continuous desktop divider */}
@@ -570,7 +555,6 @@ async function Page(props: { params: Promise<PageParams> }) {
               </Tabs>
             </Section>
 
-            {/* Getting started */}
             <Section
               id="getting-started"
               className="grid grid-cols-1 items-center gap-10 text-start lg:grid-cols-2 lg:gap-16"
@@ -731,7 +715,6 @@ async function Page(props: { params: Promise<PageParams> }) {
               </Section>
             </div>
 
-            {/* How to get stablecoins */}
             <Section id="get-stablecoins" className="md:text-center">
               <h2>{t("page-stablecoins-get-stablecoins")}</h2>
               <p className="max-w-3xl text-lg text-body-medium md:mx-auto">
@@ -837,7 +820,6 @@ async function Page(props: { params: Promise<PageParams> }) {
               </Section>
             </div>
 
-            {/* Learn more / tools */}
             <Section id="tools">
               <h2>{t("page-stablecoins-tools-title")}</h2>
               <div className="[&_img]:shadow-none">

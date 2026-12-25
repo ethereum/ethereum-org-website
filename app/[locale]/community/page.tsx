@@ -43,6 +43,7 @@ import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
 import { redditCommunities } from "@/data/community/reddit-communities"
 
 import CommunityStories from "../stories/_components/CommunityStories"
+import FeaturedStoriesGrid from "../stories/_components/FeaturedStoriesGrid"
 
 import EventCard from "./events/_components/event-card"
 import PageJsonLD from "./page-jsonld"
@@ -298,39 +299,10 @@ export default async function Page(props: { params: Promise<PageParams> }) {
                 <p className="text-body-medium">
                   {t("page-community-stories-subtitle")}
                 </p>
-                <Grid columns={3} className="mx-auto max-w-screen-lg">
-                  {featuredStories.map((story) => (
-                    <Card
-                      key={story.slug}
-                      href={`/stories/${story.slug}/`}
-                      variant="nested"
-                      className="border"
-                    >
-                      <CardHeader>
-                        <CardBanner className="h-40" zoom>
-                          <Image
-                            src={story.image}
-                            alt=""
-                            width={640}
-                            height={360}
-                            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                          />
-                        </CardBanner>
-                      </CardHeader>
-                      <CardContent>
-                        <CardTitle>{story.title}</CardTitle>
-                        <CardParagraph size="sm" className="line-clamp-3">
-                          {story.description}
-                        </CardParagraph>
-                      </CardContent>
-                      <CardFooter>
-                        <CardButtonFake>
-                          {t("page-community-stories-read-full-story")}
-                        </CardButtonFake>
-                      </CardFooter>
-                    </Card>
-                  ))}
-                </Grid>
+                <FeaturedStoriesGrid
+                  stories={featuredStories}
+                  ctaLabel={t("page-community-stories-read-full-story")}
+                />
               </div>
             </Section>
           )}

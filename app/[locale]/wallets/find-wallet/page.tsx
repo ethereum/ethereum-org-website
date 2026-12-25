@@ -10,8 +10,6 @@ import { getMetadata } from "@/lib/utils/metadata"
 import {
   getCatalogWallets,
   getLastUpdatedDisplay,
-  getWalletLanguageOptions,
-  getWalletNetworks,
 } from "@/lib/utils/walletData"
 
 import WalletsPageBody from "./_components/WalletsPageBody"
@@ -33,8 +31,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
     namespace: "page-wallet-descriptions",
   })
   const wallets = getCatalogWallets(locale, walletDescriptions)
-  const networks = getWalletNetworks(wallets)
-  const languages = getWalletLanguageOptions(wallets, locale)
 
   const lastUpdatedDisplay = getLastUpdatedDisplay(wallets, locale)
 
@@ -66,8 +62,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         <WalletsPageBody
           locale={locale}
           wallets={wallets}
-          networks={networks}
-          languages={languages}
           lastUpdatedDisplay={lastUpdatedDisplay}
         />
       </MainArticle>
