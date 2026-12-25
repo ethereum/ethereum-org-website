@@ -1,5 +1,5 @@
 "use client"
-import React, { type ReactNode, useId, useState } from "react"
+import { type ReactNode, useId, useState } from "react"
 import { useTranslations } from "next-intl"
 import type { AccordionContentProps } from "@radix-ui/react-accordion"
 
@@ -56,17 +56,10 @@ const ExpandableCard = ({
     eventCategory: `ExpandableCard${eventCategory}`,
     eventName,
   }
-  const onClick = (e: React.MouseEvent<HTMLElement>) => {
-    // Card will not collapse if clicking on a link or selecting text
-    if (
-      window.getSelection()?.toString().length === 0 &&
-      !(
-        (e.target as Element).closest(".ExternalLink") as HTMLDivElement
-      )?.className.includes("ExternalLink")
-    ) {
-      !isVisible && trackCustomEvent(matomo)
-      setIsVisible(!isVisible)
-    }
+  const onValueChange = (value: string) => {
+    const isOpen = value === "item-1"
+    if (isOpen) trackCustomEvent(matomo)
+    setIsVisible(isOpen)
   }
 
   return (
@@ -75,7 +68,8 @@ const ExpandableCard = ({
         type="single"
         collapsible
         className={className}
-        defaultValue={visible ? "item-1" : undefined}
+        value={isVisible ? "item-1" : ""}
+        onValueChange={onValueChange}
       >
         <AccordionItem
           value="item-1"
@@ -87,7 +81,6 @@ const ExpandableCard = ({
               <AccordionTrigger
                 hideIcon
                 headingId={headingId}
-                onClick={onClick}
                 aria-describedby={contentPreview ? previewId : undefined}
                 className={cn(
                   "justify-start gap-6 p-0 text-start md:p-0",

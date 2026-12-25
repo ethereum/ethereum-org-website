@@ -117,6 +117,8 @@ const Morpher = ({
   }
 
   useEffect(() => {
+    let startupDelay: NodeJS.Timeout | undefined
+
     // If reduced motion is preferred, show static text cycling with fade
     if (prefersReducedMotion) {
       morphIntervalRef.current = setInterval(() => {
@@ -132,7 +134,7 @@ const Morpher = ({
       }, 3000)
     } else {
       // Defer animation start by 2 seconds to improve initial page load
-      const startupDelay = setTimeout(() => {
+      startupDelay = setTimeout(() => {
         morphIntervalRef.current = setInterval(() => {
           // Don't start new animation if one is already running
           if (isAnimatingRef.current) return
@@ -146,13 +148,10 @@ const Morpher = ({
             (counterRef.current + 1) % wordsRef.current.length
         }, 3000)
       }, 2000)
-
-      return () => {
-        clearTimeout(startupDelay)
-      }
     }
 
     return () => {
+      clearTimeout(startupDelay)
       if (morphIntervalRef.current) {
         clearInterval(morphIntervalRef.current)
         morphIntervalRef.current = null

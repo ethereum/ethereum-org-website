@@ -1,6 +1,6 @@
 "use client"
 
-import { type ComponentProps, type ReactNode, useState } from "react"
+import { type ComponentPropsWithoutRef, type ReactNode, useState } from "react"
 
 import { Image, type ImageProps } from "@/components/Image"
 
@@ -24,9 +24,17 @@ type OptimizedProps = CommonProps & ImageProps & { unoptimized?: false }
  * and lazy loading by default.
  */
 type UnoptimizedProps = CommonProps &
-  ComponentProps<"img"> & { unoptimized: true }
+  ComponentPropsWithoutRef<"img"> & { unoptimized: true }
 
 export type ImageWithFallbackProps = OptimizedProps | UnoptimizedProps
+
+// An image that failed before hydration never fires `onError`; reloading it
+// does. `next/image` already does this for the optimized branch.
+const retryIfBroken = (img: HTMLImageElement | null) => {
+  if (!img?.complete || img.naturalWidth > 0) return
+  const { src } = img
+  img.src = src
+}
 
 /**
  * Single image-with-fallback primitive shared across card thumbnails. Wraps
@@ -50,6 +58,7 @@ export const ImageWithFallback = (props: ImageWithFallbackProps) => {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
+        ref={retryIfBroken}
         alt={alt}
         loading={loading}
         referrerPolicy="no-referrer"

@@ -15,7 +15,6 @@ import {
   readFileSync,
   writeFileSync,
 } from "node:fs"
-import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { parseArgs } from "node:util"
 import sharp from "sharp"
@@ -243,7 +242,7 @@ const cmdGenerate = async (argv: string[]) => {
 
   // Outside the repo and any session scratchpad, so every candidate survives across
   // iterations and sessions. Numbering continues past existing files; nothing is overwritten.
-  const outDir = values["out-dir"] ?? join(tmpdir(), "image-gen", values.name)
+  const outDir = values["out-dir"] ?? join("/tmp/image-gen", values.name)
   mkdirSync(outDir, { recursive: true })
   const taken = readdirSync(outDir)
     .map((f) => f.match(new RegExp(`^${values.name}-(\\d+)[.-]`))?.[1])
