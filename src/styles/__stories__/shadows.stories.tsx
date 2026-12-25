@@ -26,46 +26,36 @@ const meta = {
 
 export default meta
 
-type ShadowRowSpec = {
-  /** Utility class name (also the row label). */
-  name: string
-  /** Class(es) applied to the demo boxes. */
-  className: string
-}
-
-const tailwindDefaults: ShadowRowSpec[] = [
-  { name: "shadow-none", className: "shadow-none" },
-  { name: "shadow-2xs", className: "shadow-2xs" },
-  { name: "shadow-xs", className: "shadow-xs" },
-  { name: "shadow-sm", className: "shadow-sm" },
-  { name: "shadow-md", className: "shadow-md" },
-  { name: "shadow-lg", className: "shadow-lg" },
-  { name: "shadow-xl", className: "shadow-xl" },
-  { name: "shadow-2xl", className: "shadow-2xl" },
+const tailwindDefaults: string[] = [
+  "shadow-none",
+  "shadow-2xs",
+  "shadow-xs",
+  "shadow-sm",
+  "shadow-md",
+  "shadow-lg",
+  "shadow-xl",
+  "shadow-2xl",
 ]
 
-const customShadows: ShadowRowSpec[] = [
-  { name: "shadow-primary-xl", className: "shadow-primary-xl" },
-  {
-    name: "shadow-primary-no-blur-0.5",
-    className: "shadow-primary-no-blur-0.5",
-  },
-  { name: "shadow-primary-no-blur-1", className: "shadow-primary-no-blur-1" },
-  { name: "shadow-primary-no-blur-2", className: "shadow-primary-no-blur-2" },
+const customShadows: string[] = [
+  "shadow-primary-xl",
+  "shadow-primary-no-blur-0.5",
+  "shadow-primary-no-blur-1",
+  "shadow-primary-no-blur-2",
 ]
 
-const hoverLifts: ShadowRowSpec[] = [
-  { name: "hover-lift-xs", className: "hover-lift-xs" },
-  { name: "hover-lift-base", className: "hover-lift-base" },
-  { name: "hover-lift-sm", className: "hover-lift-sm" },
-  { name: "hover-lift-md", className: "hover-lift-md" },
+const hoverLifts: string[] = [
+  "hover-lift-xs",
+  "hover-lift-base",
+  "hover-lift-sm",
+  "hover-lift-md",
 ]
 
 /** One option: monospace label + a small and a large box on a padded surface. */
-const ShadowRow = ({ name, className }: ShadowRowSpec) => (
+const ShadowRow = ({ className }: { className: string }) => (
   <div className="flex flex-col gap-6 border-b border-body-light py-12 sm:flex-row sm:items-center">
     <code className="w-72 shrink-0 font-mono text-sm font-bold text-body">
-      {name}
+      {className}
     </code>
     <div className="flex flex-1 items-center gap-16 ps-2">
       <div
@@ -91,7 +81,7 @@ const Group = ({
 }: {
   title: string
   description: string
-  rows: ShadowRowSpec[]
+  rows: string[]
 }) => (
   <section className="flex flex-col px-10 py-12">
     <h2 className="text-2xl font-bold">{title}</h2>
@@ -99,8 +89,8 @@ const Group = ({
       {description}
     </p>
     <div className="flex flex-col">
-      {rows.map((row) => (
-        <ShadowRow key={row.name} {...row} />
+      {rows.map((className) => (
+        <ShadowRow key={className} className={className} />
       ))}
     </div>
   </section>

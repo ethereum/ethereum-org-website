@@ -56,21 +56,6 @@ export const LayoutHorizontal: Story = {
   },
 }
 
-export const LayoutComparison = {
-  render: () => (
-    <VStack className="items-stretch gap-8">
-      <div>
-        <p className="mb-2 text-sm text-body-medium">Horizontal (default)</p>
-        <AppCard {...sampleApp} href="/apps/uniswap" />
-      </div>
-      <div>
-        <p className="mb-2 text-sm text-body-medium">Vertical</p>
-        <AppCard {...sampleApp} layout="vertical" href="/apps/uniswap" />
-      </div>
-    </VStack>
-  ),
-}
-
 // Image sizes
 export const ImageSizes = {
   render: () => (
@@ -87,15 +72,6 @@ export const ImageSizes = {
   ),
 }
 
-// With/without description
-export const WithDescription: Story = {
-  args: {
-    ...sampleApp, // includes description
-    layout: "vertical",
-    href: "/apps/uniswap",
-  },
-}
-
 export const WithoutDescription: Story = {
   args: {
     name: sampleApp.name,
@@ -104,15 +80,6 @@ export const WithoutDescription: Story = {
     categoryTagStatus: sampleApp.categoryTagStatus,
     tags: sampleApp.tags,
     // No description prop = no description shown
-    layout: "vertical",
-    href: "/apps/uniswap",
-  },
-}
-
-// With/without category tag
-export const WithCategoryTag: Story = {
-  args: {
-    ...sampleApp, // includes category
     layout: "vertical",
     href: "/apps/uniswap",
   },
@@ -151,22 +118,6 @@ export const BrokenImageFallback: Story = {
     tags: ["Testing", "Fallback"],
     imageSize: "thumbnail",
     href: "/apps/broken",
-  },
-}
-
-// As link vs static
-export const AsLink: Story = {
-  args: {
-    ...sampleApp,
-    href: "/apps/uniswap",
-  },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "With `href` prop - renders as a clickable link with hover effect",
-      },
-    },
   },
 }
 
@@ -233,30 +184,6 @@ export const AppsPageStyle = {
           eventAction: "click",
           eventName: "aave",
         }}
-      />
-    </VStack>
-  ),
-}
-
-export const DeveloperAppsPageStyle = {
-  render: () => (
-    <VStack className="items-stretch gap-4">
-      <p className="text-sm text-body-medium">
-        As used on /developers/tools page (horizontal, no category, no tracking)
-      </p>
-      <AppCard
-        name="Hardhat"
-        thumbnail={uniLogo.src}
-        tags={["Testing", "Debugging", "Solidity"]}
-        imageSize="thumbnail"
-        href="?appId=hardhat"
-      />
-      <AppCard
-        name="Foundry"
-        tags={["Testing", "Fuzzing", "Solidity"]}
-        imageSize="thumbnail"
-        fallbackIcon={<AppWindowMac className="size-10" />}
-        href="?appId=foundry"
       />
     </VStack>
   ),

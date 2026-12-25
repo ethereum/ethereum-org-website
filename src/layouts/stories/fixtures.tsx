@@ -2,7 +2,15 @@
 // TOC, contributor footer, edit banner, nav rails -- so the body has to be
 // long and varied enough that the chrome has something real to sit against.
 
+import type { Decorator } from "@storybook/nextjs"
+
 import type { Lang, ToCItem } from "@/lib/types"
+
+export const PageWidthDecorator: Decorator = (Story) => (
+  <div className="mx-auto max-w-screen-2xl">
+    <Story />
+  </div>
+)
 
 export const LANG: Lang = "en"
 

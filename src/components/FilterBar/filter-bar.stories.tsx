@@ -47,53 +47,49 @@ const manyItems = [
   { value: "wallets", label: "Wallets" },
 ]
 
-export const Default = {
-  render: () => {
-    const [value, setValue] = useState<string>()
-    const filteredCount = value ? 12 : 48
+const Controlled = ({
+  items,
+  initialValue,
+  filteredCount,
+  totalCount,
+}: {
+  items: typeof sampleItems
+  initialValue?: string
+  filteredCount: number
+  totalCount: number
+}) => {
+  const [value, setValue] = useState(initialValue)
 
-    return (
-      <FilterBar
-        items={sampleItems}
-        value={value}
-        onValueChange={setValue}
-        count={filteredCount}
-        totalCount={48}
-      />
-    )
-  },
+  return (
+    <FilterBar
+      items={items}
+      value={value}
+      onValueChange={setValue}
+      count={value ? filteredCount : totalCount}
+      totalCount={totalCount}
+    />
+  )
+}
+
+export const Default = {
+  render: () => (
+    <Controlled items={sampleItems} filteredCount={12} totalCount={48} />
+  ),
 }
 
 export const WithActiveFilter = {
-  render: () => {
-    const [value, setValue] = useState<string | undefined>("defi")
-    const filteredCount = value ? 12 : 48
-
-    return (
-      <FilterBar
-        items={sampleItems}
-        value={value}
-        onValueChange={setValue}
-        count={filteredCount}
-        totalCount={48}
-      />
-    )
-  },
+  render: () => (
+    <Controlled
+      items={sampleItems}
+      initialValue="defi"
+      filteredCount={12}
+      totalCount={48}
+    />
+  ),
 }
 
 export const ManyItems = {
-  render: () => {
-    const [value, setValue] = useState<string>()
-    const filteredCount = value ? 8 : 120
-
-    return (
-      <FilterBar
-        items={manyItems}
-        value={value}
-        onValueChange={setValue}
-        count={filteredCount}
-        totalCount={120}
-      />
-    )
-  },
+  render: () => (
+    <Controlled items={manyItems} filteredCount={8} totalCount={120} />
+  ),
 }

@@ -24,11 +24,6 @@ export const Article: Story = {
   args: { isArticle: true },
 }
 
-// A caller-provided prompt overrides the contextual defaults
-export const CustomPrompt: Story = {
-  args: { prompt: "Did this guide help you get started?" },
-}
-
 // Post-submit state: thank-you message + survey CTA
 export const Submitted: Story = {
   play: async ({ canvasElement }) => {

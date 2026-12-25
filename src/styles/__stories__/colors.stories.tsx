@@ -1,4 +1,3 @@
-import { type ReactNode } from "react"
 import type { Meta, StoryObj } from "@storybook/nextjs"
 
 import { cn } from "@/lib/utils/cn"
@@ -40,15 +39,9 @@ const Chip = ({ className }: { className: string }) => (
   </figure>
 )
 
-const Group = ({
-  title,
-  description,
-  classes,
-}: {
-  title: string
-  description?: string
-  classes: string[]
-}) => (
+type GroupProps = { title: string; description?: string; classes: string[] }
+
+const Group = ({ title, description, classes }: GroupProps) => (
   <section className="space-y-3">
     <div className="space-y-0.5">
       <h3 className="text-lg font-bold text-body">{title}</h3>
@@ -64,15 +57,15 @@ const Group = ({
   </section>
 )
 
-const Stack = ({ children }: { children: ReactNode }) => (
-  <div className="space-y-10">{children}</div>
+const Groups = ({ groups }: { groups: GroupProps[] }) => (
+  <div className="space-y-10">
+    {groups.map((group) => (
+      <Group key={group.title} {...group} />
+    ))}
+  </div>
 )
 
-/* ------------------------------------------------------------------ */
-/* Raw palette scales                                                 */
-/* ------------------------------------------------------------------ */
-
-const palette: { title: string; classes: string[] }[] = [
+const palette: GroupProps[] = [
   {
     title: "Gray",
     classes: [
@@ -154,11 +147,7 @@ const palette: { title: string; classes: string[] }[] = [
   },
 ]
 
-/* ------------------------------------------------------------------ */
-/* Semantic tokens (theme-aware)                                      */
-/* ------------------------------------------------------------------ */
-
-const semantic: { title: string; description?: string; classes: string[] }[] = [
+const semantic: GroupProps[] = [
   {
     title: "Body & text",
     description: "Foreground/content colors and disabled state.",
@@ -190,12 +179,7 @@ const semantic: { title: string; description?: string; classes: string[] }[] = [
   {
     title: "Border",
     description: "Border/outline hues (shown as fills here).",
-    classes: [
-      "bg-border",
-      "bg-border-high-contrast",
-      "bg-border-low-contrast",
-      "bg-border-hover",
-    ],
+    classes: ["bg-border", "bg-border-high-contrast", "bg-border-low-contrast"],
   },
   {
     title: "Primary",
@@ -258,33 +242,12 @@ const semantic: { title: string; description?: string; classes: string[] }[] = [
   },
 ]
 
-/* ------------------------------------------------------------------ */
-/* Stories                                                            */
-/* ------------------------------------------------------------------ */
-
 /** The raw palette scales (theme-independent foundation). */
 export const Palette: Story = {
-  render: () => (
-    <Stack>
-      {palette.map(({ title, classes }) => (
-        <Group key={title} title={title} classes={classes} />
-      ))}
-    </Stack>
-  ),
+  render: () => <Groups groups={palette} />,
 }
 
 /** The theme-aware semantic tokens layered on the palette. */
 export const SemanticTokens: Story = {
-  render: () => (
-    <Stack>
-      {semantic.map(({ title, description, classes }) => (
-        <Group
-          key={title}
-          title={title}
-          description={description}
-          classes={classes}
-        />
-      ))}
-    </Stack>
-  ),
+  render: () => <Groups groups={semantic} />,
 }

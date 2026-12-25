@@ -37,7 +37,6 @@ export const ns = [
   "page-developers-tutorials",
   "table",
 ] as const
-const supportedLngs = Object.keys(baseLocales)
 
 /**
  * Taking the ns array and generating those files for each language available.
@@ -45,33 +44,19 @@ const supportedLngs = Object.keys(baseLocales)
  * webpack resolves require() at build time. Node-only APIs like fs or
  * import.meta.dirname do not work here.
  */
-const messagesByLocale = ns.reduce(
-  (acc, n) => {
-    supportedLngs.forEach((lng) => {
-      if (!acc[lng]) acc[lng] = {}
+const load = (lng: string, n: string): Record<string, string> => {
+  try {
+    return require(`../src/intl/${lng}/${n}.json`)
+  } catch {
+    return require(`../src/intl/en/${n}.json`)
+  }
+}
 
-      try {
-        acc[lng] = {
-          ...acc[lng],
-          [n]: {
-            ...acc[lng][n],
-            ...require(`../src/intl/${lng}/${n}.json`),
-          },
-        }
-      } catch {
-        acc[lng] = {
-          ...acc[lng],
-          [n]: {
-            ...acc[lng][n],
-            ...require(`../src/intl/en/${n}.json`),
-          },
-        }
-      }
-    })
-
-    return acc
-  },
-  {} as Record<string, Record<string, Record<string, string>>>
+const messagesByLocale = Object.fromEntries(
+  Object.keys(baseLocales).map((lng) => [
+    lng,
+    Object.fromEntries(ns.map((n) => [n, load(lng, n)])),
+  ])
 )
 
 const nextIntl = {

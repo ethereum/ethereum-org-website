@@ -10,7 +10,6 @@ const LANGUAGES: LocaleDisplayInfo[] = [
     sourceName: "English",
     targetName: "English",
     englishName: "English",
-    isBrowserDefault: true,
   },
   {
     localeOption: "es",
@@ -54,7 +53,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "The locale switcher in the site nav. Takes a prepared `LocaleDisplayInfo[]` -- it does no locale resolution itself, so the same component serves the desktop menu and the mobile sheet.\n\nEach entry carries both a `sourceName` (the language in the *current* UI language) and a `targetName` (the language in its own script), which is what lets a reader who can't read the current UI language still find their own. `isBrowserDefault` surfaces the browser-preferred locale near the top.\n\nThe menu renders inline rather than behind a trigger -- the nav supplies its own disclosure around it. Selecting a locale performs a hard navigation by design: a soft push to an intercepting `@modal` route would re-open the modal instead of switching locale.",
+          "The locale switcher in the site nav. Takes a prepared `LocaleDisplayInfo[]` -- it does no locale resolution itself, so the same component serves the desktop menu and the mobile sheet.\n\nEach entry carries both a `sourceName` (the language in the *current* UI language) and a `targetName` (the language in its own script), which is what lets a reader who can't read the current UI language still find their own. Browser-preferred locales sort to the top.\n\nThe menu renders inline rather than behind a trigger -- the nav supplies its own disclosure around it. Selecting a locale performs a hard navigation by design: a soft push to an intercepting `@modal` route would re-open the modal instead of switching locale.",
       },
     },
   },

@@ -18,7 +18,6 @@ const allChains = [
 
 const appLike: CatalogItem = {
   kind: "app",
-  slug: "across",
   name: "Across",
   logo: alphaLogo,
   banner: solidityBanner,
@@ -50,7 +49,6 @@ const appLike: CatalogItem = {
 
 const longTool: CatalogItem = {
   kind: "tool",
-  slug: "diamondscaffold",
   name: "Diamondscaffold: Simplifying EIP-2535 Diamond Architecture Development",
   screenshots: [],
   tags: [
@@ -79,7 +77,6 @@ const longTool: CatalogItem = {
 
 const manyChainWallet: CatalogItem = {
   kind: "wallet",
-  slug: "1inch-wallet",
   name: "1inch Wallet",
   logo: walletLogo,
   screenshots: [],

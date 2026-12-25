@@ -28,7 +28,6 @@ export type StablecoinsTableRow = {
   type: StablecoinType
   url?: string
   symbol: string
-  peg: string
 }
 
 export type StablecoinsTableProps = {

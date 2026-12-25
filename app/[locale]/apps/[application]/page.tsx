@@ -109,7 +109,6 @@ const Page = async (props: {
 
   const item: CatalogItem = {
     kind: "app",
-    slug: application,
     name: app.name,
     logo: app.image || undefined,
     banner: notice?.unlisted ? undefined : app.bannerImage || undefined,

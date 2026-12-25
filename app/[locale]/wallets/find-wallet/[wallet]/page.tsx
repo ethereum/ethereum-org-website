@@ -70,7 +70,6 @@ const Page = async (props: { params: Promise<WalletPageParams> }) => {
 
   const item: CatalogItem = {
     kind: "wallet",
-    slug: wallet.slug,
     name: wallet.name,
     logo: wallet.image,
     banner: wallet.banner,

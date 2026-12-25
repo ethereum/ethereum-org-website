@@ -5,7 +5,6 @@ import Translation from "../Translation"
 import { Center } from "../ui/flex"
 import InlineLink from "../ui/Link"
 
-// TODO: remove `index` when we delete the old tooltip
 import TooltipComponent from "./index"
 
 const TooltipContent = () => (

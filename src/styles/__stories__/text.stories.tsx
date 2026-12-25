@@ -1,4 +1,3 @@
-import * as React from "react"
 import { Meta, StoryObj } from "@storybook/nextjs"
 
 import Translation from "@/components/Translation"
@@ -40,6 +39,20 @@ const textSizes = [
 
 const SINGLE_TEXT_CHILD = <Translation id="page-index:page-index-title" />
 
+const SizeRows = ({ className, href }: { className?: string; href?: string }) =>
+  textSizes.map((size) => (
+    <Flex key={size} className="gap-6">
+      <p className={cn(size, "flex-1 text-end")}>{size.replace("text-", "")}</p>
+      {href ? (
+        <LinkComponent href={href} className={cn(size, "flex-[9]", className)}>
+          {SINGLE_TEXT_CHILD}
+        </LinkComponent>
+      ) : (
+        <p className={cn(size, "flex-[9]", className)}>{SINGLE_TEXT_CHILD}</p>
+      )}
+    </Flex>
+  ))
+
 export const Normal = {
   decorators: [
     (Story) => (
@@ -54,77 +67,22 @@ export const Normal = {
       </VStack>
     ),
   ],
-  render: () => {
-    return (
-      <>
-        {textSizes.map((size) => (
-          <Flex key={size} className="gap-6">
-            <p className={cn(size, "flex-1 text-end")}>
-              {size.replace("text-", "")}
-            </p>
-            <p className={cn(size, "flex-[9]")}>{SINGLE_TEXT_CHILD}</p>
-          </Flex>
-        ))}
-      </>
-    )
-  },
+  render: () => <SizeRows />,
 } satisfies Story
 
 export const Bold: Story = {
   decorators: Normal.decorators,
-  render: () => {
-    return (
-      <>
-        {textSizes.map((size) => (
-          <Flex key={size} className="gap-6">
-            <p className={cn(size, "flex-1 text-end")}>
-              {size.replace("text-", "")}
-            </p>
-            <p className={cn(size, "flex-[9] font-bold")}>
-              {SINGLE_TEXT_CHILD}
-            </p>
-          </Flex>
-        ))}
-      </>
-    )
-  },
+  render: () => <SizeRows className="font-bold" />,
 }
+
 export const Italic: Story = {
   decorators: Normal.decorators,
-  render: () => {
-    return (
-      <>
-        {textSizes.map((size) => (
-          <Flex key={size} className="gap-6">
-            <p className={cn(size, "flex-1 text-end")}>
-              {size.replace("text-", "")}
-            </p>
-            <p className={cn(size, "flex-[9] italic")}>{SINGLE_TEXT_CHILD}</p>
-          </Flex>
-        ))}
-      </>
-    )
-  },
+  render: () => <SizeRows className="italic" />,
 }
 
 export const Link: Story = {
   decorators: Normal.decorators,
-  render: () => {
-    return (
-      <>
-        {textSizes.map((size) => (
-          <Flex key={size} className="gap-6">
-            <p className={cn(size, "flex-1 text-end")}>
-              {size.replace("text-", "")}
-            </p>
-            <LinkComponent href="#" className={cn(size, "flex-[9]")}>
-              {SINGLE_TEXT_CHILD}
-            </LinkComponent>
-          </Flex>
-        ))}
-      </>
-    )
-  },
+  render: () => <SizeRows href="#" />,
 }
 
 export const BodyCopy: Story = {

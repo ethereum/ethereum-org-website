@@ -25,28 +25,19 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const AllCorrectQuestions: Story = {
-  play: async ({ canvasElement, step }) => {
-    // TODO: Fix this, the play function is not detecting i18n context
-    // const translatedQuizKey = t(`common.${args.quizKey}`)
-    // const translatedPassedQuiz = t("learn-quizzes.passed")
-
+const playQuiz =
+  (outcome: "correct" | "incorrect", resultText: string): Story["play"] =>
+  async ({ canvasElement, step }) => {
     const canvas = within(canvasElement)
 
     const quizWidget = canvas.getByTestId("quiz-widget")
     await expect(quizWidget).toBeInTheDocument()
 
-    // await waitFor(() =>
-    //   expect(canvas.getByTestId("answer-status-null")).toHaveTextContent(
-    //     translatedQuizKey
-    //   )
-    // )
-
     await waitFor(() =>
       expect(canvas.getByTestId("check-answer-button")).toBeDisabled()
     )
 
-    await step("Answer all questions correctly", async () => {
+    await step(`Give ${outcome} answers to all questions`, async () => {
       for (let i = 0; i < layer2Questions.length; i++) {
         const questionGroupId = canvas.getByTestId("question-group").id
         const questionAnswers = canvas.getAllByTestId("quiz-question-answer")
@@ -55,13 +46,15 @@ export const AllCorrectQuestions: Story = {
         )!
         await userEvent.click(
           questionAnswers.find(
-            (answer) => answer.id === currentQuestionBank.correctAnswerId
+            (answer) =>
+              (answer.id === currentQuestionBank.correctAnswerId) ===
+              (outcome === "correct")
           )!
         )
 
         await userEvent.click(canvas.getByTestId("check-answer-button"))
         await expect(
-          canvas.getByTestId("answer-status-correct")
+          canvas.getByTestId(`answer-status-${outcome}`)
         ).toBeInTheDocument()
 
         if (i === layer2Questions.length - 1) {
@@ -72,51 +65,15 @@ export const AllCorrectQuestions: Story = {
       }
     })
 
-    await step("Check for successful results page", async () => {
-      await expect(canvasElement).toHaveTextContent("100%")
+    await step("Check the results page", async () => {
+      await expect(canvasElement).toHaveTextContent(resultText)
     })
-  },
+  }
+
+export const AllCorrectQuestions: Story = {
+  play: playQuiz("correct", "100%"),
 }
 
 export const AllIncorrectQuestions: Story = {
-  play: async ({ canvasElement, step }) => {
-    const canvas = within(canvasElement)
-
-    const quizWidget = canvas.getByTestId("quiz-widget")
-    await expect(quizWidget).toBeInTheDocument()
-
-    await waitFor(() =>
-      expect(canvas.getByTestId("check-answer-button")).toBeDisabled()
-    )
-
-    await step("Answer some questions incorrectly", async () => {
-      for (let i = 0; i < layer2Questions.length; i++) {
-        const questionGroupId = canvas.getByTestId("question-group").id
-        const questionAnswers = canvas.getAllByTestId("quiz-question-answer")
-        const currentQuestionBank = layer2Questions.find(
-          ({ id }) => id === questionGroupId
-        )!
-        await userEvent.click(
-          questionAnswers.find(
-            (answer) => answer.id !== currentQuestionBank.correctAnswerId
-          )!
-        )
-
-        await userEvent.click(canvas.getByTestId("check-answer-button"))
-        await expect(
-          canvas.getByTestId("answer-status-incorrect")
-        ).toBeInTheDocument()
-
-        if (i === layer2Questions.length - 1) {
-          await userEvent.click(canvas.getByTestId("see-results-button"))
-        } else {
-          await userEvent.click(canvas.getByTestId("next-question-button"))
-        }
-      }
-    })
-
-    await step("Check for failed results page", async () => {
-      await expect(canvasElement).toHaveTextContent("Your results")
-    })
-  },
+  play: playQuiz("incorrect", "Your results"),
 }
