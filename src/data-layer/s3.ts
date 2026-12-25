@@ -14,6 +14,7 @@
  */
 
 import { createHash } from "crypto"
+import { BlockList, isIP } from "net"
 
 import {
   HeadObjectCommand,
@@ -59,26 +60,30 @@ function getBucket(): string {
 }
 
 // SSRF protection: block internal/private network addresses
-const BLOCKED_HOSTS = [
-  /^127\./, // IPv4 loopback
-  /^10\./, // Private Class A
-  /^192\.168\./, // Private Class C
-  /^172\.(1[6-9]|2[0-9]|3[01])\./, // Private Class B
-  /^169\.254\./, // Link-local / AWS metadata
-  /^0\./, // Current network
-  /localhost/i,
-  /\.local$/i,
-  /\.internal$/i,
-  /^\[::1\]$/, // IPv6 loopback
-  /^\[fc00:/i, // IPv6 unique local
-  /^\[fe80:/i, // IPv6 link-local
-]
+const BLOCKED_HOSTS = [/localhost/i, /\.local$/i, /\.internal$/i]
+
+// IPv4 rules also match IPv4-mapped IPv6 addresses (::ffff:a.b.c.d)
+const BLOCKED_IPS = new BlockList()
+BLOCKED_IPS.addSubnet("127.0.0.0", 8) // IPv4 loopback
+BLOCKED_IPS.addSubnet("10.0.0.0", 8) // Private Class A
+BLOCKED_IPS.addSubnet("192.168.0.0", 16) // Private Class C
+BLOCKED_IPS.addSubnet("172.16.0.0", 12) // Private Class B
+BLOCKED_IPS.addSubnet("169.254.0.0", 16) // Link-local / AWS metadata
+BLOCKED_IPS.addSubnet("0.0.0.0", 8) // Current network
+BLOCKED_IPS.addAddress("::", "ipv6") // Unspecified
+BLOCKED_IPS.addAddress("::1", "ipv6") // IPv6 loopback
+BLOCKED_IPS.addSubnet("fc00::", 7, "ipv6") // IPv6 unique local
+BLOCKED_IPS.addSubnet("fe80::", 10, "ipv6") // IPv6 link-local
 
 function isValidImageUrl(url: string): boolean {
   try {
     const parsed = new URL(url)
     if (parsed.protocol !== "https:") return false
     if (BLOCKED_HOSTS.some((p) => p.test(parsed.hostname))) return false
+    const ip = parsed.hostname.replace(/^\[|\]$/g, "")
+    const version = isIP(ip)
+    if (version && BLOCKED_IPS.check(ip, version === 6 ? "ipv6" : "ipv4"))
+      return false
     return true
   } catch {
     return false

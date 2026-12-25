@@ -3,6 +3,7 @@ import matter from "gray-matter"
 import type { VideoFrontmatter } from "@/lib/interfaces"
 
 import { uploadToS3 } from "../s3"
+import { get, KEYS } from "../storage"
 
 import { fetchRetry } from "./fetchRetry"
 
@@ -18,15 +19,6 @@ const THUMBNAIL_PREFIX = "videos/thumbnails"
 interface GitTreeItem {
   path: string
   type: "blob" | "tree"
-}
-
-/**
- * Derive an S3 key extension from a URL path. Falls back to "jpg".
- */
-function extFromUrl(url: string): string {
-  const last = url.split("?")[0].split(".").pop()?.toLowerCase()
-  const valid = ["jpg", "jpeg", "png", "webp", "gif", "avif", "svg"]
-  return last && valid.includes(last) ? last : "jpg"
 }
 
 /**
@@ -102,7 +94,8 @@ async function fetchFrontmatter(
 
 /**
  * Fetch video thumbnails from YouTube (or custom URLs) and upload to S3.
- * Keyed by video slug so each video maps to exactly one S3 object.
+ * Object names include the YouTube ID (or a hash of the custom URL), because
+ * uploadToS3 reuses an existing object without looking at its source.
  *
  * Reads video frontmatter (youtubeId, customThumbnailUrl) from GitHub via
  * the API rather than the local filesystem, so the task runs cleanly on
@@ -132,21 +125,12 @@ export async function fetchVideoThumbnails(): Promise<Record<string, string>> {
         const fm = await fetchFrontmatter(slug, token)
         if (!fm) return null
 
-        // YouTube thumbs are always jpg; custom URLs derive ext from the path.
-        const ext = fm.customThumbnailUrl
-          ? extFromUrl(fm.customThumbnailUrl)
-          : "jpg"
-        const filename = `${slug}.${ext}`
-
         let s3Url: string | null = null
 
         if (fm.customThumbnailUrl) {
-          s3Url = await uploadToS3(
-            fm.customThumbnailUrl,
-            THUMBNAIL_PREFIX,
-            filename
-          )
+          s3Url = await uploadToS3(fm.customThumbnailUrl, THUMBNAIL_PREFIX)
         } else if (fm.youtubeId) {
+          const filename = `${slug}-${fm.youtubeId}.jpg`
           // Try best quality first, fall back to guaranteed quality
           s3Url = await uploadToS3(
             youtubeThumbnailUrl(fm.youtubeId, "sd"),
@@ -190,6 +174,15 @@ export async function fetchVideoThumbnails(): Promise<Record<string, string>> {
     throw new Error(
       "Video thumbnail sync produced an empty map; refusing to overwrite cached blob"
     )
+  }
+
+  // Keep the stored thumbnail of any video that failed this time
+  const previous =
+    (await get<Record<string, string>>(KEYS.VIDEO_THUMBNAILS)) ?? {}
+  for (const slug of slugs) {
+    if (!thumbnailMap[slug] && previous[slug]) {
+      thumbnailMap[slug] = previous[slug]
+    }
   }
 
   return thumbnailMap

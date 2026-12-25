@@ -148,7 +148,7 @@ export const getBlobStats = createCachedGetter(
 export const getEthereumMarketcapData = createCachedGetter(
   dataLayer.getEthereumMarketcapData,
   ["ethereum-marketcap-data"],
-  CACHE_REVALIDATE_DAY
+  CACHE_REVALIDATE_HOUR
 )
 
 // Static: rendered inside MDX (contributing page), where ISR breaks on Netlify
@@ -173,13 +173,13 @@ export const getQuizStats = createCachedGetter(
 export const getStablecoinsData = createCachedGetter(
   dataLayer.getStablecoinsData,
   ["stablecoins-data"],
-  CACHE_REVALIDATE_DAY
+  CACHE_REVALIDATE_HOUR
 )
 
 export const getTotalEthStakedData = createCachedGetter(
   dataLayer.getTotalEthStakedData,
   ["total-eth-staked-data"],
-  CACHE_REVALIDATE_DAY
+  CACHE_REVALIDATE_HOUR
 )
 
 export const getEventsData = createCachedGetter(

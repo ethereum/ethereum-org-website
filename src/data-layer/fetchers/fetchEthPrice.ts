@@ -1,6 +1,6 @@
 import type { EthPriceData } from "@/lib/types"
 
-import { fetchRetry } from "./fetchRetry"
+import { coinGeckoHeaders, fetchRetry } from "./fetchRetry"
 
 export const FETCH_ETH_PRICE_TASK_ID = "fetch-eth-price"
 
@@ -9,12 +9,12 @@ export const FETCH_ETH_PRICE_TASK_ID = "fetch-eth-price"
  * Returns the latest USD price and 24hr percent change.
  */
 export async function fetchEthPrice(): Promise<EthPriceData> {
-  const apiKey = process.env.COINGECKO_API_KEY
-  const url = `https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd&include_24hr_change=true&x_cg_demo_api_key=${apiKey}`
+  const url =
+    "https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd&include_24hr_change=true"
 
   console.log("Starting Ethereum price data fetch")
 
-  const response = await fetchRetry(url)
+  const response = await fetchRetry(url, { headers: coinGeckoHeaders() })
 
   if (!response.ok) {
     const status = response.status
