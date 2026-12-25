@@ -79,11 +79,17 @@ const TabNav = ({
           }
 
           return onSelect ? (
-            <Button key={key} onClick={() => onSelect(key)} {...sharedProps} />
+            <Button
+              key={key}
+              onClick={() => onSelect(key)}
+              aria-pressed={isActive}
+              {...sharedProps}
+            />
           ) : (
             <ButtonLink
               key={key}
               href={sectionHref || `#${key}`}
+              aria-current={isActive ? "true" : undefined}
               {...sharedProps}
             />
           )

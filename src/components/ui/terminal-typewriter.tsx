@@ -4,6 +4,8 @@ import { useEffect, useState } from "react"
 
 import { cn } from "@/lib/utils/cn"
 
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion"
+
 const TYPING_MS = 60
 const DELETE_MS = 28
 const PAUSE_MS = 2000
@@ -23,10 +25,18 @@ export function TerminalTypewriter({
   const [msgIdx, setMsgIdx] = useState(0)
   const [text, setText] = useState("")
   const [phase, setPhase] = useState<Phase>("typing")
+  const { prefersReducedMotion } = usePrefersReducedMotion()
+
   useEffect(() => {
     if (messages.length === 0) return
 
     const msg = messages[msgIdx]
+
+    if (prefersReducedMotion) {
+      setText(msg)
+      return
+    }
+
     let id: ReturnType<typeof setTimeout>
 
     if (phase === "typing") {
@@ -49,7 +59,7 @@ export function TerminalTypewriter({
     }
 
     return () => clearTimeout(id)
-  }, [text, phase, msgIdx, messages])
+  }, [text, phase, msgIdx, messages, prefersReducedMotion])
 
   if (messages.length === 0) return null
 
@@ -74,7 +84,9 @@ export function TerminalTypewriter({
             className="text-start text-amber-100 max-sm:h-[2lh]"
           >
             {text}
-            <span className="animate-blink text-amber-100">{"█"}</span>
+            <span className="animate-blink text-amber-100 motion-reduce:animate-none">
+              {"█"}
+            </span>
           </span>
         </div>
       </div>
