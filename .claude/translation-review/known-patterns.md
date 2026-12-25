@@ -237,8 +237,7 @@ Crowdin thank-you messages injected mid-paragraph during translation.
 **Known string:** "نشكرك على مشاركتك في برنامج الترجمة ethereum.org" (Arabic)
 and "Thank you for your participation in the ethereum.org Translation Program" (English)
 
-**Fix:** `stripCrowdinBoilerplate()` strips when embedded mid-sentence (after ". ").
-Preserves standalone occurrences (legitimate in translation-program pages).
+**Fix:** none needed now; only the retired Crowdin importer injected it. Standalone occurrences are legitimate in translation-program pages.
 
 ### 15. Duplicated Tag Values (MEDIUM)
 

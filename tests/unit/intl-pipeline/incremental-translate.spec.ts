@@ -18,9 +18,6 @@ import {
   extractSections,
   PARSE_ATTEMPTS,
   parseIncrementalResponse,
-  removeMarkdownSection,
-  replaceJsonValues,
-  replaceSections,
   sectionCodeLoss,
   translateBatchWithParseRetry,
 } from "@/scripts/intl-pipeline/lib/llm/incremental-translate"
@@ -302,135 +299,6 @@ test.describe("buildIncrementalPrompt -- per-file-type BiDi rules", () => {
   })
 })
 
-test.describe("replaceSections", () => {
-  const locale = [
-    "---",
-    "title: Prueba",
-    "lang: es",
-    "---",
-    "",
-    "## Primera seccion {#first}",
-    "",
-    "Contenido de la primera seccion.",
-    "",
-    "## Segunda seccion {#second}",
-    "",
-    "Contenido de la segunda seccion.",
-    "",
-    "## Tercera seccion {#third}",
-    "",
-    "Contenido de la tercera seccion.",
-  ].join("\n")
-
-  test("replaces a single section by ID", () => {
-    const result = replaceSections(locale, {
-      second: "Nuevo contenido de la segunda seccion.",
-    })
-    expect(result).toContain("Contenido de la primera seccion.")
-    expect(result).toContain("Nuevo contenido de la segunda seccion.")
-    expect(result).toContain("Contenido de la tercera seccion.")
-    expect(result).toContain("{#second}")
-  })
-
-  test("replaces multiple sections", () => {
-    const result = replaceSections(locale, {
-      first: "Nuevo primero.",
-      third: "Nuevo tercero.",
-    })
-    expect(result).toContain("Nuevo primero.")
-    expect(result).toContain("Contenido de la segunda seccion.")
-    expect(result).toContain("Nuevo tercero.")
-  })
-
-  test("preserves heading line with {#id}", () => {
-    const result = replaceSections(locale, { first: "Replacement content." })
-    expect(result).toContain("## Primera seccion {#first}")
-    expect(result).toContain("Replacement content.")
-    expect(result).not.toContain("Contenido de la primera seccion.")
-  })
-
-  test("returns unchanged content when no translations provided", () => {
-    const result = replaceSections(locale, {})
-    expect(result).toBe(locale)
-  })
-
-  test("handles section with no matching ID gracefully", () => {
-    const result = replaceSections(locale, {
-      nonexistent: "This should not appear anywhere problematic.",
-    })
-    // The nonexistent ID is simply ignored
-    expect(result).toContain("Contenido de la primera seccion.")
-    expect(result).toContain("Contenido de la segunda seccion.")
-    expect(result).toContain("Contenido de la tercera seccion.")
-  })
-
-  test("handles nested headings (h3 under h2)", () => {
-    const nestedLocale = [
-      "## Parent {#parent}",
-      "",
-      "Parent content.",
-      "",
-      "### Child {#child}",
-      "",
-      "Child content.",
-      "",
-      "## Next {#next}",
-      "",
-      "Next content.",
-    ].join("\n")
-
-    const result = replaceSections(nestedLocale, {
-      child: "New child content.",
-    })
-    expect(result).toContain("Parent content.")
-    expect(result).toContain("New child content.")
-    expect(result).toContain("Next content.")
-    expect(result).toContain("### Child {#child}")
-  })
-
-  test("does not duplicate content when parent and child are both replaced", () => {
-    const nestedLocale = [
-      "## Parent {#parent}",
-      "",
-      "Parent content.",
-      "",
-      "### Child {#child}",
-      "",
-      "Child content.",
-      "",
-      "## Next {#next}",
-      "",
-      "Next content.",
-    ].join("\n")
-
-    const result = replaceSections(nestedLocale, {
-      parent: "New parent content.",
-      child: "New child content.",
-    })
-    // Each should appear exactly once (regression: previously duplicated)
-    const parentMatches = result.match(/New parent content\./g)
-    const childMatches = result.match(/New child content\./g)
-    expect(parentMatches).toHaveLength(1)
-    expect(childMatches).toHaveLength(1)
-    // Structure preserved
-    expect(result).toContain("## Parent {#parent}")
-    expect(result).toContain("### Child {#child}")
-    expect(result).toContain("Next content.")
-  })
-
-  test("preserves frontmatter", () => {
-    const result = replaceSections(locale, { first: "Replaced." })
-    expect(result).toContain("title: Prueba")
-    expect(result).toContain("lang: es")
-  })
-
-  test("handles last section (no following heading)", () => {
-    const result = replaceSections(locale, { third: "Final replacement." })
-    expect(result).toContain("Final replacement.")
-    expect(result).not.toContain("Contenido de la tercera seccion.")
-  })
-})
-
 test.describe("extractSections", () => {
   test("extracts direct body only, not nested subsections", () => {
     const md = [
@@ -595,71 +463,6 @@ test.describe("buildSectionList", () => {
 })
 
 // ===================================================================
-// removeMarkdownSection -- P1-10
-// ===================================================================
-
-test.describe("removeMarkdownSection", () => {
-  test("removes section by heading ID", () => {
-    const content = `## Keep me {#keep}
-
-Keep content.
-
-## Remove me {#remove}
-
-Remove content.
-
-## Also keep {#also-keep}
-
-Also keep content.`
-
-    const result = removeMarkdownSection(content, "remove")
-    expect(result).toContain("{#keep}")
-    expect(result).toContain("Keep content.")
-    expect(result).not.toContain("{#remove}")
-    expect(result).not.toContain("Remove content.")
-    expect(result).toContain("{#also-keep}")
-  })
-
-  test("removes section and its subsections", () => {
-    const content = `## Parent {#parent}
-
-Parent content.
-
-### Child {#child}
-
-Child content.
-
-## Next {#next}
-
-Next content.`
-
-    const result = removeMarkdownSection(content, "parent")
-    expect(result).not.toContain("Parent content.")
-    expect(result).not.toContain("Child content.")
-    expect(result).toContain("Next content.")
-  })
-
-  test("returns content unchanged if ID not found", () => {
-    const content = "## Section {#exists}\n\nContent."
-    expect(removeMarkdownSection(content, "nonexistent")).toBe(content)
-  })
-
-  test("removes section at end of file", () => {
-    const content = `## First {#first}
-
-First content.
-
-## Last {#last}
-
-Last content.`
-
-    const result = removeMarkdownSection(content, "last")
-    expect(result).toContain("First content.")
-    expect(result).not.toContain("Last content.")
-  })
-})
-
-// ===================================================================
 // extractJsonSections -- P1-10
 // ===================================================================
 
@@ -707,56 +510,6 @@ test.describe("extractJsonSections", () => {
   test("handles empty object", () => {
     const sections = extractJsonSections("{}")
     expect(sections).toHaveLength(0)
-  })
-})
-
-// ===================================================================
-// replaceJsonValues -- P1-10
-// ===================================================================
-
-test.describe("replaceJsonValues", () => {
-  test("replaces top-level key value", () => {
-    const json = JSON.stringify({ title: "Hello", desc: "World" }, null, 2)
-    const result = replaceJsonValues(json, { title: "Hola" })
-    const parsed = JSON.parse(result)
-    expect(parsed.title).toBe("Hola")
-    expect(parsed.desc).toBe("World")
-  })
-
-  test("replaces nested key with / path", () => {
-    const json = JSON.stringify(
-      {
-        nested: { title: "Hello", desc: "World" },
-      },
-      null,
-      2
-    )
-    const result = replaceJsonValues(json, { "nested/title": "Hola" })
-    const parsed = JSON.parse(result)
-    expect(parsed.nested.title).toBe("Hola")
-    expect(parsed.nested.desc).toBe("World")
-  })
-
-  test("replaces multiple keys at once", () => {
-    const json = JSON.stringify({ a: "1", b: "2", c: "3" }, null, 2)
-    const result = replaceJsonValues(json, { a: "uno", c: "tres" })
-    const parsed = JSON.parse(result)
-    expect(parsed.a).toBe("uno")
-    expect(parsed.b).toBe("2")
-    expect(parsed.c).toBe("tres")
-  })
-
-  test("skips invalid key path gracefully", () => {
-    const json = JSON.stringify({ title: "Hello" }, null, 2)
-    const result = replaceJsonValues(json, { "nonexistent/deep/path": "Hola" })
-    const parsed = JSON.parse(result)
-    expect(parsed.title).toBe("Hello")
-  })
-
-  test("output ends with newline", () => {
-    const json = JSON.stringify({ title: "Hello" }, null, 2)
-    const result = replaceJsonValues(json, { title: "Hola" })
-    expect(result.endsWith("\n")).toBe(true)
   })
 })
 

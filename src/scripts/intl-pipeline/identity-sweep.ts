@@ -113,11 +113,7 @@ async function main() {
     baselineEnglish?: string
   ) => {
     const sanitized = await quiet(() =>
-      runSanitizer(
-        [{ path: dest, content: output }],
-        undefined,
-        new Map([[rel, english]])
-      )
+      runSanitizer([{ path: dest, content: output }], new Map([[rel, english]]))
     )
     const fixed =
       sanitized?.changedFiles?.find((f) => f.path === dest)?.content ?? output

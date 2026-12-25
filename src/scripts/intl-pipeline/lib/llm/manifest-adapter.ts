@@ -12,11 +12,6 @@ import { execFileSync } from "child_process"
 
 import {
   type ContentTreeConfig,
-  deserialize,
-  diff,
-  type DiffEntry,
-  type DiffResult,
-  getInertValue,
   hasChanges,
   MANIFEST_VERSION,
   parseJson,
@@ -24,8 +19,6 @@ import {
   serialize,
   type TreeManifest,
   type TreeNode,
-  validate,
-  type ValidationResult,
   walk,
 } from "intl-content-tree"
 
@@ -96,38 +89,10 @@ export function buildJsonManifest(
 }
 
 /**
- * Parse English content into a tree (for use by the translation pipeline).
- */
-export function parseEnglishMarkdown(content: string): TreeNode {
-  return parseMarkdown(content, ETHEREUM_ORG_CONFIG)
-}
-
-/**
  * Parse English JSON into a tree.
  */
 export function parseEnglishJson(content: string): TreeNode {
   return parseJson(content, ETHEREUM_ORG_CONFIG, ETHEREUM_ORG_JSON_CONFIG)
-}
-
-/**
- * Detect drift between current English and a stored manifest.
- */
-export function detectDrift(
-  currentEnglishContent: string,
-  storedManifestJson: string,
-  format: "markdown" | "json"
-): DiffResult {
-  const storedManifest: TreeManifest = JSON.parse(storedManifestJson)
-  const oldTree = deserialize(storedManifest)
-  const newTree =
-    format === "markdown"
-      ? parseMarkdown(currentEnglishContent, ETHEREUM_ORG_CONFIG)
-      : parseJson(
-          currentEnglishContent,
-          ETHEREUM_ORG_CONFIG,
-          ETHEREUM_ORG_JSON_CONFIG
-        )
-  return diff(oldTree, newTree)
 }
 
 /**
@@ -261,29 +226,6 @@ function findByTree(
   return null
 }
 
-/**
- * Validate a markdown file's readiness for incremental tracking.
- */
-export function validateMarkdown(content: string): ValidationResult {
-  const tree = parseMarkdown(content, ETHEREUM_ORG_CONFIG)
-  return validate(tree)
-}
-
-/**
- * Get an inert value by path from an English content tree.
- */
-export function getEnglishInertValue(
-  content: string,
-  path: string,
-  format: "markdown" | "json"
-): string | undefined {
-  const tree =
-    format === "markdown"
-      ? parseMarkdown(content, ETHEREUM_ORG_CONFIG)
-      : parseJson(content, ETHEREUM_ORG_CONFIG, ETHEREUM_ORG_JSON_CONFIG)
-  return getInertValue(tree, path)
-}
-
 // ---------------------------------------------------------------------------
 // Per-locale translation manifest (Gemini output data)
 // ---------------------------------------------------------------------------
@@ -397,8 +339,6 @@ export function extractPlaceholderData(tree: TreeNode): {
   return { placeholderOrder: order, placeholderMap: map }
 }
 
-// Re-export types consumers need
-export type { DiffEntry, DiffResult, TreeManifest, TreeNode, ValidationResult }
 export { MANIFEST_VERSION }
 
 /**

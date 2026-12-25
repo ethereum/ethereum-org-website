@@ -707,14 +707,13 @@ function pipelineJson(
   englishA: string,
   englishB: string,
   localeA: string,
-  config: Partial<ContentTreeConfig>,
   llm?: LlmTranslator
 ): string {
   const enB = JSON.parse(englishB) as Record<string, unknown>
   const locA = JSON.parse(localeA) as Record<string, unknown>
 
-  const treeA = parseJson(englishA, config)
-  const treeB = parseJson(englishB, config)
+  const treeA = parseJson(englishA, PIPELINE_CONFIG)
+  const treeB = parseJson(englishB, PIPELINE_CONFIG)
   const dr = diff(treeA, treeB)
   const cs = extractChanges(treeA, treeB)
 
@@ -1011,12 +1010,11 @@ export function getLlmSectionIds(
   englishA: string,
   englishB: string,
   format: "markdown" | "json",
-  localeA?: string,
-  config: Partial<ContentTreeConfig> = PIPELINE_CONFIG
+  localeA?: string
 ): string[] {
   const parse = format === "markdown" ? parseMarkdown : parseJson
-  const treeA = parse(englishA, config)
-  const treeB = parse(englishB, config)
+  const treeA = parse(englishA, PIPELINE_CONFIG)
+  const treeB = parse(englishB, PIPELINE_CONFIG)
   const trees = {
     treeA,
     treeB,
@@ -1042,11 +1040,10 @@ function pipelineMarkdown(
   englishA: string,
   englishB: string,
   localeA: string,
-  config: Partial<ContentTreeConfig>,
   llm?: LlmTranslator
 ): string {
-  const treeA = parseMarkdown(englishA, config)
-  const treeB = parseMarkdown(englishB, config)
+  const treeA = parseMarkdown(englishA, PIPELINE_CONFIG)
+  const treeB = parseMarkdown(englishB, PIPELINE_CONFIG)
   const trees = {
     treeA,
     treeB,
@@ -1584,17 +1581,16 @@ export function pipeline(
   englishB: string,
   localeA: string,
   format: "markdown" | "json",
-  llm?: LlmTranslator,
-  config: Partial<ContentTreeConfig> = PIPELINE_CONFIG
+  llm?: LlmTranslator
 ): string {
   if (format === "json") {
-    return pipelineJson(englishA, englishB, localeA, config, llm)
+    return pipelineJson(englishA, englishB, localeA, llm)
   }
   return restoreUnchangedHeadings(
     englishA,
     englishB,
     localeA,
-    pipelineMarkdown(englishA, englishB, localeA, config, llm)
+    pipelineMarkdown(englishA, englishB, localeA, llm)
   )
 }
 
@@ -1913,7 +1909,6 @@ const blocksOf = (text: string): string[][] => {
 const sameShapes = (x: string[][], y: string[][]) =>
   x.length === y.length && x.every((b, i) => blockShape(b) === blockShape(y[i]))
 
-export const KEEP_MARKER_RE = /<!-- KEEP_BLOCK_(\d+) -->/g
 const keepMarker = (n: number) => `<!-- KEEP_BLOCK_${n} -->`
 
 /** A fence opener holding prose (`text`, `md`, ...); untagged fences are code */

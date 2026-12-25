@@ -151,14 +151,6 @@ export function mergeJsonBatches(batchContents: string[]): string {
   return JSON.stringify(merged, null, 2)
 }
 
-/**
- * Check whether a JSON file needs batching (byte size exceeds the chunk budget).
- */
-export function needsBatching(jsonContent: string): boolean {
-  const parsed = JSON.parse(jsonContent) as Record<string, JsonValue>
-  return chunkKeysByBytes(parsed, MAX_CHUNK_BYTES).length > 1
-}
-
 // ---------------------------------------------------------------------------
 // Byte-size-aware chunking (CONCURRENCY-SPEC.md Part 2A)
 // ---------------------------------------------------------------------------

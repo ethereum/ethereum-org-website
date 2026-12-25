@@ -16,7 +16,7 @@
 
 **Problem:** `buildSectionList` sends a section's body and passes its heading text as a prompt attribute, so headings are never translated by the incremental path. Phase 5 now supplies the heading deterministically (issue #18940), which keeps structure intact but leaves two gaps: a newly added section gets english-B's heading line until the next full pass, and a section whose English heading was relabelled (a rename with `labelHashChanged`) keeps its old translated label.
 
-**Proposed solution:** Include the heading line in TRANSLATE content and validate that the response's `{#id}` matches, instead of routing the label around the model. Touches the prompt contract, `extractSections`, and `replaceSections`, so it needs its own change.
+**Proposed solution:** Include the heading line in TRANSLATE content and validate that the response's `{#id}` matches, instead of routing the label around the model. Touches the prompt contract and `extractSections`, so it needs its own change.
 
 ---
 

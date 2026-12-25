@@ -262,7 +262,6 @@ test.describe("rebuildImage MDX safety", () => {
     expect(ar).toContain(rebuilt)
     const sanitized = await runSanitizer(
       [{ path: "public/content/translations/ar/x/index.md", content: ar }],
-      undefined,
       new Map([["public/content/x/index.md", en]])
     )
     const out =

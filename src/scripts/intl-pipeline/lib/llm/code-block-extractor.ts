@@ -7,7 +7,6 @@
  * for separate translation.
  */
 
-import { MAX_CHUNK_BYTES } from "../../constants"
 import {
   DIRECTIVE_COMMENT_RE,
   FENCED_BLOCK_RE,
@@ -40,7 +39,6 @@ export interface ExtractionResult {
 
 /** A single extracted comment from a code block */
 export interface CodeComment {
-  blockIndex: number
   line: number
   /** Last line of a multi-line comment (for collapsing placeholder lines) */
   endLine?: number
@@ -50,9 +48,6 @@ export interface CodeComment {
 
 const PLACEHOLDER_PREFIX = "<!-- CODE_BLOCK_"
 const PLACEHOLDER_SUFFIX = " -->"
-
-/** Any fence placeholder line a prose reply must keep exactly once. */
-export const CODE_BLOCK_MARKER_RE = /<!-- CODE_BLOCK_\d+ -->/g
 
 /** Code fence and kept-paragraph markers: each must come back exactly once */
 export const BLOCK_MARKER_RE = /<!-- (?:CODE|KEEP)_BLOCK_\d+ -->/g
@@ -492,7 +487,7 @@ export function applyBlockComments(
 type CommentSyntax = "js" | "python" | "shell"
 
 /** Map fence language tags to comment syntax family */
-function getCommentSyntax(language: string): CommentSyntax {
+export function getCommentSyntax(language: string): CommentSyntax {
   // Strip metadata after the language name (e.g., "sh copy", "solidity showLineNumbers")
   const lang = language.toLowerCase().split(/\s+/)[0]
 
@@ -595,7 +590,6 @@ export function extractComments(
           outputLines.push(line)
         } else {
           comments.push({
-            blockIndex: -1, // filled in by caller
             line: multiLineStart,
             endLine: i,
             type: "multi",
@@ -652,7 +646,6 @@ export function extractComments(
             // Single-line docstring
             const docContent = line.substring(j + 3, endIdx)
             comments.push({
-              blockIndex: -1,
               line: i,
               type: "multi",
               text: docContent.trim(),
@@ -691,7 +684,6 @@ export function extractComments(
         const commentText = line.substring(j + 2).trim()
         if (commentText) {
           comments.push({
-            blockIndex: -1,
             line: i,
             type: "single",
             text: commentText,
@@ -712,7 +704,6 @@ export function extractComments(
             result += line.substring(j, endIdx + 2)
           } else if (commentText) {
             comments.push({
-              blockIndex: -1,
               line: i,
               type: "multi",
               text: commentText,
@@ -736,7 +727,6 @@ export function extractComments(
         const commentText = line.substring(j + 1).trim()
         if (commentText) {
           comments.push({
-            blockIndex: -1,
             line: i,
             type: "single",
             text: commentText,
@@ -758,68 +748,6 @@ export function extractComments(
   }
 
   return { strippedCode: outputLines.join("\n"), comments }
-}
-
-/**
- * Restore translated comments into code.
- *
- * For single-line comments, appends the translated text at the original
- * line position. For multi-line comments, replaces the content.
- */
-export function restoreComments(
-  code: string,
-  comments: CodeComment[],
-  syntax: CommentSyntax
-): string {
-  if (comments.length === 0) return code
-
-  const lines = code.split("\n")
-
-  // Process in reverse line order so insertions don't shift indices
-  const sorted = [...comments].sort((a, b) => b.line - a.line)
-
-  for (const comment of sorted) {
-    if (comment.line >= lines.length) continue
-
-    const prefix = syntax === "js" ? "// " : "# "
-    const existing = lines[comment.line]
-
-    if (comment.type === "single") {
-      // Append comment to the existing line content
-      const trimmed = existing.trimEnd()
-      const indent = existing.match(/^(\s*)/)?.[1] || ""
-      if (trimmed) {
-        lines[comment.line] = `${trimmed} ${prefix}${comment.text}`
-      } else {
-        lines[comment.line] = `${indent}${prefix}${comment.text}`
-      }
-    } else {
-      // Multi-line: wrap in block comment syntax
-      const indent = existing.match(/^(\s*)/)?.[1] || ""
-      if (syntax === "js") {
-        lines[comment.line] = `${indent}/* ${comment.text} */`
-      } else {
-        lines[comment.line] = `${indent}# ${comment.text}`
-      }
-      // Collapse empty placeholder lines left by multi-line comment extraction.
-      // Preserve the endLine if it has code after the comment close (e.g., "*/ doSomething()").
-      if (comment.endLine != null && comment.endLine > comment.line) {
-        const endContent = lines[comment.endLine]?.trim() || ""
-        if (endContent) {
-          // Keep endLine (has code after */), remove only the middle lines
-          const removeCount = comment.endLine - comment.line - 1
-          if (removeCount > 0) {
-            lines.splice(comment.line + 1, removeCount)
-          }
-        } else {
-          // endLine is empty too -- remove all placeholder lines
-          lines.splice(comment.line + 1, comment.endLine - comment.line)
-        }
-      }
-    }
-  }
-
-  return lines.join("\n")
 }
 
 // ---------------------------------------------------------------------------
@@ -932,152 +860,3 @@ function splitAtHeadings(text: string, headingPrefix: string): string[] {
   const parts = text.split(re).filter((s) => s.trim())
   return parts
 }
-
-// ---------------------------------------------------------------------------
-// Byte-size-aware markdown chunking (CONCURRENCY-SPEC.md Part 2B)
-// ---------------------------------------------------------------------------
-
-/**
- * Chunk markdown prose by byte size. Uses heading boundaries first,
- * then paragraph boundaries for oversized sections. Each chunk of a
- * split section includes the heading for context.
- *
- * Guarantees:
- * - At least 1 paragraph per chunk (even if it exceeds budget)
- * - Code fences are not split mid-fence
- * - Heading context preserved in each chunk of a split section
- */
-export function chunkMarkdownProse(
-  prose: string,
-  maxBytes: number = MAX_CHUNK_BYTES
-): string[] {
-  if (Buffer.byteLength(prose, "utf-8") <= maxBytes) return [prose]
-
-  // Extract frontmatter if present
-  let frontmatter = ""
-  let body = prose
-  const fmMatch = prose.match(FRONTMATTER_RE)
-  if (fmMatch) {
-    frontmatter = fmMatch[1]
-    body = prose.slice(fmMatch[1].length)
-  }
-
-  const fmBytes = Buffer.byteLength(frontmatter, "utf-8")
-  const chunks = splitByByteSize(body, maxBytes - fmBytes, 2)
-
-  // Prepend frontmatter to the first chunk only
-  if (frontmatter && chunks.length > 0) {
-    chunks[0] = frontmatter + chunks[0]
-  }
-
-  // Filter out empty chunks
-  return chunks.filter((c) => c.trim().length > 0)
-}
-
-/**
- * Recursively split at heading boundaries, falling back to paragraphs.
- * Uses byte size instead of character count.
- */
-function splitByByteSize(
-  text: string,
-  maxBytes: number,
-  headingLevel: number
-): string[] {
-  if (Buffer.byteLength(text, "utf-8") <= maxBytes) return [text]
-
-  // Try splitting at current heading level
-  if (headingLevel <= 6) {
-    const headingPrefix = "#".repeat(headingLevel) + " "
-    const sections = splitAtHeadings(text, headingPrefix)
-
-    if (sections.length > 1) {
-      const result: string[] = []
-      for (const section of sections) {
-        if (Buffer.byteLength(section, "utf-8") <= maxBytes) {
-          result.push(section)
-        } else {
-          result.push(...splitByByteSize(section, maxBytes, headingLevel + 1))
-        }
-      }
-      return result
-    }
-
-    return splitByByteSize(text, maxBytes, headingLevel + 1)
-  }
-
-  // Exhausted heading levels -- split at paragraph boundaries
-  // Ensure code fences stay intact by treating fenced blocks as atomic units
-  const blocks = splitIntoBlocks(text)
-  if (blocks.length > 1) {
-    const result: string[] = []
-    let current = ""
-    // Extract heading from the first line if present (for context in each chunk)
-    const headingMatch = text.match(/^(#{1,6}\s+[^\n]*\{#[^}]+\}[^\n]*)\n/)
-    const headingContext = headingMatch ? headingMatch[1] : ""
-
-    for (const block of blocks) {
-      const candidateBytes = Buffer.byteLength(
-        current ? current + "\n\n" + block : block,
-        "utf-8"
-      )
-      if (candidateBytes > maxBytes && current) {
-        result.push(current)
-        // Prepend heading context to continuation chunks
-        current = headingContext ? headingContext + "\n\n" + block : block
-      } else {
-        current = current ? current + "\n\n" + block : block
-      }
-    }
-    if (current) result.push(current)
-    return result
-  }
-
-  // Last resort: return as single chunk (minimum guarantee)
-  return [text]
-}
-
-/**
- * Split text into blocks at blank lines, keeping code fences atomic.
- * A code fence (```...```) is never split across blocks.
- */
-function splitIntoBlocks(text: string): string[] {
-  const lines = text.split("\n")
-  const blocks: string[] = []
-  let current: string[] = []
-  let inFence = false
-
-  for (const line of lines) {
-    if (line.startsWith("```")) {
-      inFence = !inFence
-      current.push(line)
-      continue
-    }
-
-    if (inFence) {
-      current.push(line)
-      continue
-    }
-
-    if (line.trim() === "" && current.length > 0) {
-      // Blank line outside fence: potential split point
-      const lastNonEmpty = current[current.length - 1]?.trim()
-      if (lastNonEmpty === "") {
-        // Consecutive blank lines -- just add
-        current.push(line)
-      } else {
-        // End of block
-        blocks.push(current.join("\n"))
-        current = []
-      }
-    } else {
-      current.push(line)
-    }
-  }
-  if (current.length > 0) {
-    blocks.push(current.join("\n"))
-  }
-  return blocks
-}
-
-// Re-export getCommentSyntax for restoreComments callers
-export { getCommentSyntax }

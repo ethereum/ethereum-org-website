@@ -1,16 +1,13 @@
 /**
- * Content normalizer for the translation manifest.
+ * Content normalizer for full-file translation.
  *
  * Parses markdown section content into a tree of translatable and
  * non-translatable nodes. Non-translatable content is replaced with
- * stable, content-addressed placeholders so that changes to URLs,
- * code, whitespace, etc. do not alter the manifest hash or trigger
- * retranslation.
+ * stable, content-addressed placeholders.
  *
  * The normalized form is used for:
- *   1. Hashing -- only translatable content affects the manifest hash
- *   2. Translation -- Gemini receives normalized text with placeholders
- *   3. Verification -- inert attributes (className, href) are verified
+ *   1. Translation -- Gemini receives normalized text with placeholders
+ *   2. Verification -- inert attributes (className, href) are verified
  *      against English originals post-translation
  *
  * Placeholder format:
@@ -24,21 +21,20 @@
  * Tree structure (document is a tree, not flat text):
  *
  *   Section (interior)
- *   +-- Prose (leaf, hashed)
  *   +-- Code fence (interior)
- *   |   +-- Comment 0 (leaf, hashed -- translatable)
- *   |   +-- Comment 1 (leaf, hashed -- translatable)
- *   |   +-- Code body  (inert -- not hashed)
+ *   |   +-- Comment 0 (leaf, translatable)
+ *   |   +-- Comment 1 (leaf, translatable)
+ *   |   +-- Code body  (inert)
  *   +-- <InfoBanner> (interior)
- *   |   +-- title attr  (leaf, hashed -- translatable)
+ *   |   +-- title attr  (leaf, translatable)
  *   |   +-- className   (inert -- verified against English)
- *   |   +-- children    (leaf, hashed -- translatable)
+ *   |   +-- children    (leaf, translatable)
  *   +-- Image (wrapper; self-closing when alt is empty)
  *   |   +-- src + title (inert)
- *   |   +-- alt text    (leaf, hashed -- translatable)
+ *   |   +-- alt text    (leaf, translatable)
  *   +-- Link (wrapper)
  *       +-- href        (inert -- verified against English)
- *       +-- link text   (leaf, hashed -- translatable)
+ *       +-- link text   (leaf, translatable)
  */
 
 import { createHash } from "crypto"
@@ -65,11 +61,6 @@ function shortHash(content: string): string {
   return createHash("sha256").update(content, "utf8").digest("hex").slice(0, 6)
 }
 
-/** 12-char hex digest for trie leaf hashes (matches manifest-generator) */
-function leafHash(content: string): string {
-  return createHash("sha256").update(content, "utf8").digest("hex").slice(0, 12)
-}
-
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
@@ -78,13 +69,6 @@ function leafHash(content: string): string {
 interface BaseNode {
   /** The extracted content */
   content: string
-}
-
-/** Translatable leaf -- prose remaining after all extractions */
-interface ProseNode extends BaseNode {
-  type: "prose"
-  translatable: true
-  hash: string
 }
 
 /** Interior node wrapping a fenced code block */
@@ -99,7 +83,6 @@ interface CodeFenceNode extends BaseNode {
 interface CodeCommentNode extends BaseNode {
   type: "code-comment"
   translatable: true
-  hash: string
   meta: { language: string; line: string; commentType: string }
 }
 
@@ -123,7 +106,6 @@ interface ComponentNode extends BaseNode {
 interface ComponentAttributeNode extends BaseNode {
   type: "component-attribute"
   translatable: true
-  hash: string
   meta: { attributeName: string; componentName: string }
 }
 
@@ -147,7 +129,6 @@ interface ImageNode extends BaseNode {
 interface ImageAltNode extends BaseNode {
   type: "image-alt"
   translatable: true
-  hash: string
 }
 
 /** Interior node wrapping a markdown link */
@@ -163,7 +144,6 @@ interface LinkNode extends BaseNode {
 interface LinkTextNode extends BaseNode {
   type: "link-text"
   translatable: true
-  hash: string
 }
 
 /** Interior node wrapping an embedded HTML element (a, div, span, etc.) */
@@ -179,12 +159,10 @@ interface HtmlTagNode extends BaseNode {
 interface HtmlTagTextNode extends BaseNode {
   type: "html-tag-text"
   translatable: true
-  hash: string
 }
 
 /** Discriminated union of all content node types */
 export type ContentNode =
-  | ProseNode
   | CodeFenceNode
   | CodeCommentNode
   | CodeBodyNode
@@ -202,7 +180,7 @@ export type ContentNode =
 export interface NormalizedContent {
   /** Markdown with non-translatable parts replaced by placeholders */
   normalized: string
-  /** Content tree for trie construction */
+  /** Tree of the extracted nodes */
   tree: ContentNode[]
   /** Placeholder -> original content (for reconstruction) */
   extractions: Map<string, string>
@@ -321,7 +299,6 @@ function extractCodeFences(
             type: "code-comment",
             translatable: true,
             content: comment.text,
-            hash: leafHash(comment.text),
             meta: {
               language,
               line: String(comment.line),
@@ -397,7 +374,6 @@ function parseAttributes(
         type: "component-attribute",
         translatable: true,
         content: value,
-        hash: leafHash(value),
         meta: { attributeName: name, componentName },
       })
     } else {
@@ -559,7 +535,6 @@ function extractHtmlTags(
             type: "html-tag-text",
             translatable: true,
             content: children,
-            hash: leafHash(children),
           })
         }
 
@@ -696,7 +671,6 @@ function extractImages(
             type: "image-alt",
             translatable: true,
             content: altText,
-            hash: leafHash(altText),
           },
         ],
         meta: { path: pathAndTitle },
@@ -737,7 +711,6 @@ function extractLinks(
           type: "link-text",
           translatable: true,
           content: linkText,
-          hash: leafHash(linkText),
         },
       ]
 
@@ -774,53 +747,11 @@ function stripHeadingIds(markdown: string): string {
 }
 
 // ---------------------------------------------------------------------------
-// Pass 7: Whitespace normalization
-// ---------------------------------------------------------------------------
-
-/**
- * Normalize whitespace to eliminate spurious hash changes from
- * trailing spaces, inconsistent blank lines, etc.
- */
-function normalizeWhitespace(markdown: string): string {
-  return (
-    markdown
-      // Trim trailing whitespace per line
-      .replace(/[ \t]+$/gm, "")
-      // Collapse 3+ consecutive blank lines to 2
-      .replace(/\n{3,}/g, "\n\n")
-      // Trim leading/trailing whitespace from the whole string
-      .trim()
-  )
-}
-
-// ---------------------------------------------------------------------------
-// Prose hashing helper
-// ---------------------------------------------------------------------------
-
-/**
- * Strip all HTML-PLACEHOLDER tags from text before hashing.
- *
- * Block placeholders (CODEBLOCK, CODE, COMPONENT, alt-less IMAGE) are
- * removed entirely. Wrapper placeholders (LINK, IMAGE) have their tags
- * removed but inner text preserved.
- *
- * This ensures the prose hash depends ONLY on translatable text,
- * not on the content-addressed hashes embedded in placeholder tags.
- */
-const BLOCK_PLACEHOLDER_RE = /<HTML-PLACEHOLDER-(?:CODE|IMAGE)-[a-f0-9]+ \/>/g
-const WRAPPER_TAG_RE =
-  /<\/?HTML-PLACEHOLDER-(?:CODEBLOCK|LINK|IMAGE|HTMLTAG|COMPONENT)-[a-f0-9]+(?:\s\/)?>/g
-
-function stripPlaceholderTags(text: string): string {
-  return text.replace(BLOCK_PLACEHOLDER_RE, "").replace(WRAPPER_TAG_RE, "")
-}
-
-// ---------------------------------------------------------------------------
 // Main API
 // ---------------------------------------------------------------------------
 
 /**
- * Normalize markdown content for hashing and translation.
+ * Normalize markdown content for translation.
  *
  * Extraction order (each pass operates on the output of the previous):
  *   1. Fenced code blocks -> placeholders (comments extracted as leaves)
@@ -830,7 +761,6 @@ function stripPlaceholderTags(text: string): string {
  *   5. Images -> wrapper placeholders (alt stays, src in metadata)
  *   6. Links -> wrapper placeholders (text stays, URL in metadata)
  *   7. Heading anchor IDs -> stripped
- *   8. Whitespace -> normalized
  *
  * @param markdown - Raw markdown section content
  * @returns Normalized content with tree and extraction map
@@ -874,53 +804,5 @@ export function normalizeContent(markdown: string): NormalizedContent {
   // 7. Strip heading anchor IDs
   normalized = stripHeadingIds(normalized)
 
-  // The remaining prose is translatable.
-  // For HASHING: strip placeholder tags and normalize whitespace so
-  // that blank-line changes don't trigger retranslation.
-  // For GEMINI: return `normalized` with original whitespace intact
-  // so the translated output preserves the same paragraph structure.
-  if (normalized.trim()) {
-    const proseForHashing = normalizeWhitespace(
-      stripPlaceholderTags(normalized)
-    )
-    tree.push({
-      type: "prose",
-      translatable: true,
-      content: normalized,
-      hash: leafHash(proseForHashing),
-    })
-  }
-
   return { normalized, tree, extractions }
-}
-
-/**
- * Collect all translatable leaf hashes from a content tree.
- *
- * Returns a flat map of "{nodeType}:{index}" -> hash, suitable
- * for inclusion in the manifest trie as child nodes.
- */
-export function collectLeafHashes(tree: ContentNode[]): Record<string, string> {
-  const result: Record<string, string> = {}
-  const counters: Record<string, number> = {}
-
-  function visit(node: ContentNode): void {
-    if (node.translatable) {
-      const prefix = node.type
-      const idx = counters[prefix] ?? 0
-      counters[prefix] = idx + 1
-      result[`${prefix}:${idx}`] = node.hash
-    }
-    if ("children" in node && node.children) {
-      for (const child of node.children) {
-        visit(child)
-      }
-    }
-  }
-
-  for (const node of tree) {
-    visit(node)
-  }
-
-  return result
 }

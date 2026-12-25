@@ -33,12 +33,12 @@ import { formatGlossary, IMAGE_ALT_RULE } from "./prompt-builder"
 
 // Types for section-level translation
 /** A modified unit's previous English and existing translation, normalized as the section is */
-interface SectionReference {
+export interface SectionReference {
   english: string
   existing: string
 }
 
-interface SectionForPrompt {
+export interface SectionForPrompt {
   /** Section heading ID */
   id: string
   /** "TRANSLATE" for changed sections, "CONTEXT" for surrounding context */
@@ -66,13 +66,6 @@ interface IncrementalTranslateOptions {
   sections: SectionForPrompt[]
   /** Glossary terms for the whole file; each prompt keeps the ones it uses */
   glossaryTerms: Map<string, string>
-}
-
-interface IncrementalTranslateResult {
-  /** Map of section ID -> translated content */
-  translations: Record<string, string>
-  /** Token usage */
-  tokensUsed: { input: number; output: number }
 }
 
 // ---------------------------------------------------------------------------
@@ -549,108 +542,6 @@ export async function translateBatchWithParseRetry(
 }
 
 // ---------------------------------------------------------------------------
-// Section replacement
-// ---------------------------------------------------------------------------
-
-/**
- * Replace specific sections in a locale file with fresh translations.
- *
- * Finds each section by its heading ID and replaces the body content
- * between the heading line and the next heading of equal or higher level.
- * Preserves the heading line with its {#id} anchor.
- */
-export function replaceSections(
-  localeContent: string,
-  translations: Record<string, string>
-): string {
-  const lines = localeContent.split("\n")
-  const result: string[] = []
-
-  // Build a map of heading ID -> { lineIndex, level } for the locale file
-  const headingPattern = /^(#{1,6})\s+(.+?)(?:\s*\{#([^}]+)\})?\s*$/
-  const sectionRanges: Array<{
-    id: string
-    level: number
-    startLine: number
-    endLine: number
-  }> = []
-
-  for (let i = 0; i < lines.length; i++) {
-    const match = lines[i].match(headingPattern)
-    if (match) {
-      const level = match[1].length
-      const customId = match[3]
-      if (customId) {
-        sectionRanges.push({ id: customId, level, startLine: i, endLine: -1 })
-      }
-    }
-  }
-
-  // Calculate end lines (next heading of ANY level, or EOF).
-  // Each section only covers its own direct body, not nested subsections.
-  // This prevents duplicate content when both parent and child are replaced.
-  for (let i = 0; i < sectionRanges.length; i++) {
-    sectionRanges[i].endLine =
-      i + 1 < sectionRanges.length
-        ? sectionRanges[i + 1].startLine
-        : lines.length
-  }
-
-  // Handle _preamble replacement (content between frontmatter and first heading)
-  let lineIdx = 0
-  if (translations["_preamble"] !== undefined) {
-    const fmEnd = findFrontmatterEnd(lines)
-    const firstHeading =
-      sectionRanges.length > 0 ? sectionRanges[0].startLine : lines.length
-    // Copy frontmatter
-    for (let i = 0; i < fmEnd; i++) {
-      result.push(lines[i])
-    }
-    // Insert translated preamble
-    result.push("")
-    result.push(translations["_preamble"].trim())
-    result.push("")
-    // Skip old preamble, start processing from first heading (or EOF)
-    lineIdx = firstHeading
-  }
-
-  // Build the output, replacing heading sections that have translations
-  for (const section of sectionRanges) {
-    // Copy lines before this section (or between sections)
-    while (lineIdx < section.startLine) {
-      result.push(lines[lineIdx])
-      lineIdx++
-    }
-
-    if (translations[section.id] !== undefined) {
-      // Keep the heading line (with {#id})
-      result.push(lines[section.startLine])
-      // Insert translated content
-      const translated = translations[section.id].trim()
-      result.push("")
-      result.push(translated)
-      result.push("")
-      // Skip the old section body
-      lineIdx = section.endLine
-    } else {
-      // Keep existing content
-      while (lineIdx < section.endLine) {
-        result.push(lines[lineIdx])
-        lineIdx++
-      }
-    }
-  }
-
-  // Copy any remaining lines after the last section
-  while (lineIdx < lines.length) {
-    result.push(lines[lineIdx])
-    lineIdx++
-  }
-
-  return result.join("\n")
-}
-
-// ---------------------------------------------------------------------------
 // Section extraction
 // ---------------------------------------------------------------------------
 
@@ -734,7 +625,7 @@ export function extractSections(content: string): ExtractedSection[] {
 
   // Extract body content for each heading.
   // Each section only covers its own direct body (up to next heading of ANY
-  // level), not nested subsections. Mirrors replaceSections logic.
+  // level), not nested subsections.
   for (let i = 0; i < headings.length; i++) {
     const current = headings[i]
     const bodyStart = current.line + 1
@@ -812,53 +703,6 @@ export function buildSectionList(
 }
 
 // ---------------------------------------------------------------------------
-// Section removal
-// ---------------------------------------------------------------------------
-
-/**
- * Remove a markdown section by its heading {#id} anchor.
- * Removes the heading line and all body content up to the next heading
- * of the same or higher level (or EOF). For removal, we DO want to
- * remove nested subsections (unlike replaceSections which is leaf-only).
- */
-export function removeMarkdownSection(
-  content: string,
-  sectionId: string
-): string {
-  const lines = content.split("\n")
-  const headingPattern = /^(#{1,6})\s+(.+?)(?:\s*\{#([^}]+)\})?\s*$/
-  let startLine = -1
-  let startLevel = 0
-
-  // Find the heading with this ID
-  for (let i = 0; i < lines.length; i++) {
-    const match = lines[i].match(headingPattern)
-    if (match && match[3] === sectionId) {
-      startLine = i
-      startLevel = match[1].length
-      break
-    }
-  }
-
-  if (startLine === -1) return content
-
-  // Find the end: next heading of same or higher level (remove entire subtree)
-  let endLine = lines.length
-  for (let i = startLine + 1; i < lines.length; i++) {
-    const match = lines[i].match(headingPattern)
-    if (match && match[1].length <= startLevel) {
-      endLine = i
-      break
-    }
-  }
-
-  // Remove the section (and any trailing blank line)
-  const result = [...lines.slice(0, startLine), ...lines.slice(endLine)]
-
-  return result.join("\n")
-}
-
-// ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
 
@@ -872,7 +716,7 @@ function findFrontmatterEnd(lines: string[]): number {
 }
 
 // ---------------------------------------------------------------------------
-// JSON section extraction / replacement
+// JSON section extraction
 // ---------------------------------------------------------------------------
 
 /**
@@ -906,44 +750,6 @@ export function extractJsonSections(content: string): ExtractedSection[] {
 
   walk(obj, "")
   return sections
-}
-
-/**
- * Replace specific key values in a JSON string with fresh translations.
- * Handles nested keys using "/" separator (e.g., "test-nested/section-title").
- * Preserves formatting by operating on the parsed object and re-serializing.
- */
-export function replaceJsonValues(
-  localeContent: string,
-  translations: Record<string, string>
-): string {
-  const obj = JSON.parse(localeContent)
-
-  for (const [keyPath, translated] of Object.entries(translations)) {
-    const parts = keyPath.split("/")
-    let target = obj
-    for (let i = 0; i < parts.length - 1; i++) {
-      if (target[parts[i]] && typeof target[parts[i]] === "object") {
-        target = target[parts[i]]
-      } else {
-        target = null as unknown as Record<string, unknown>
-        break
-      }
-    }
-    if (target) {
-      target[parts[parts.length - 1]] = translated
-    }
-  }
-
-  return JSON.stringify(obj, null, 2) + "\n"
-}
-
-// Re-export types for consumers
-export type {
-  IncrementalTranslateOptions,
-  IncrementalTranslateResult,
-  SectionForPrompt,
-  SectionReference,
 }
 
 // ---------------------------------------------------------------------------

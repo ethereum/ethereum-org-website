@@ -2,47 +2,25 @@
 
 import { delay } from "../workflows/utils"
 
-export type RetryOptions = {
-  retries?: number
-  timeoutMs?: number
-  backoffMs?: number
-  retryOnStatuses?: number[]
-}
+const RETRIES = 5
+const TIMEOUT_MS = 30000
+const BACKOFF_MS = 1000
+// 403: GitHub secondary rate limits
+const RETRY_STATUSES = [403, 408, 429, 500, 502, 503, 504]
 
-export const fetchWithRetry = async (
-  url: string,
-  init?: RequestInit,
-  options?: RetryOptions
-) => {
-  const retries = options?.retries ?? 5
-  const timeoutMs = options?.timeoutMs ?? 30000
-  const backoffMs = options?.backoffMs ?? 1000
-  const retryOnStatuses = options?.retryOnStatuses ?? [
-    403, // GitHub secondary rate limits
-    408,
-    429,
-    500,
-    502,
-    503,
-    504,
-  ]
-
-  for (let attempt = 0; attempt <= retries; attempt++) {
+export const fetchWithRetry = async (url: string, init?: RequestInit) => {
+  for (let attempt = 0; attempt <= RETRIES; attempt++) {
     const controller = new AbortController()
-    const id = setTimeout(() => controller.abort(), timeoutMs)
+    const id = setTimeout(() => controller.abort(), TIMEOUT_MS)
     try {
       const res = await fetch(url, {
         ...(init || {}),
         signal: controller.signal,
       })
       clearTimeout(id)
-      if (
-        !res.ok &&
-        retryOnStatuses.includes(res.status) &&
-        attempt < retries
-      ) {
+      if (!res.ok && RETRY_STATUSES.includes(res.status) && attempt < RETRIES) {
         // Check if this is a rate limit error and use longer backoff
-        let wait = backoffMs * Math.pow(2, attempt)
+        let wait = BACKOFF_MS * Math.pow(2, attempt)
         let isRateLimit = false
 
         if (res.status === 403 || res.status === 429) {
@@ -64,7 +42,7 @@ export const fetchWithRetry = async (
         }
 
         console.warn(
-          `[${isRateLimit ? "RATE LIMIT" : "RETRY"}] ${url} -> ${res.status}. Attempt ${attempt + 1}/${retries}. Waiting ${wait}ms.`
+          `[${isRateLimit ? "RATE LIMIT" : "RETRY"}] ${url} -> ${res.status}. Attempt ${attempt + 1}/${RETRIES}. Waiting ${wait}ms.`
         )
         await delay(wait)
         continue
@@ -102,12 +80,12 @@ export const fetchWithRetry = async (
         isAbort ||
         (code !== undefined && NETWORK_CODES.has(code)) ||
         isFetchFailed
-      if (isTransient && attempt < retries) {
-        const wait = backoffMs * Math.pow(2, attempt)
+      if (isTransient && attempt < RETRIES) {
+        const wait = BACKOFF_MS * Math.pow(2, attempt)
         console.warn(
           `[RETRY] ${url} -> ${errObj?.name ?? code ?? "network error"}. Attempt ${
             attempt + 1
-          }/${retries}. Waiting ${wait}ms.`
+          }/${RETRIES}. Waiting ${wait}ms.`
         )
         await delay(wait)
         continue

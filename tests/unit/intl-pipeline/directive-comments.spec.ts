@@ -10,10 +10,10 @@ import { expect, test } from "@playwright/test"
 
 import { _testOnly } from "../../../src/scripts/intl-pipeline/intl-sanitizer"
 import {
+  applyBlockComments,
   collectBlockComments,
   extractCodeBlocks,
   extractComments,
-  restoreComments,
 } from "../../../src/scripts/intl-pipeline/lib/llm/code-block-extractor"
 import {
   type ContentNode,
@@ -66,15 +66,14 @@ test.describe("comment extraction skips directives", () => {
     expect(strippedCode.split("\n")).toHaveLength(SOLIDITY.split("\n").length)
   })
 
-  test("the legacy restore path does not duplicate a directive", () => {
-    const { strippedCode, comments } = extractComments(SOLIDITY, "solidity")
-    const restored = restoreComments(
-      strippedCode,
-      comments.map((c) => ({ ...c, text: "Erhoeht den Zaehler um eins" })),
-      "js"
-    )
-    expect(restored.match(/SPDX-License-Identifier/g)).toHaveLength(1)
-    expect(restored).toContain("// Erhoeht den Zaehler um eins")
+  test("restoring a translated comment does not duplicate a directive", () => {
+    const { blocks } = extractCodeBlocks(english)
+    applyBlockComments(collectBlockComments(blocks), {
+      c0: "Erhoeht den Zaehler um eins",
+    })
+    const [{ content }] = blocks
+    expect(content.match(/SPDX-License-Identifier/g)).toHaveLength(1)
+    expect(content).toContain("// Erhoeht den Zaehler um eins")
   })
 
   test("every listed directive is recognised", () => {

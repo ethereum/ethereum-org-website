@@ -7,10 +7,7 @@ export interface RateLimiter {
   release(): void
 }
 
-export function createRateLimiter(
-  maxConcurrent: number,
-  delayBetweenMs: number = 1000
-): RateLimiter {
+export function createRateLimiter(maxConcurrent: number): RateLimiter {
   let active = 0
   const queue: Array<() => void> = []
 
@@ -20,12 +17,8 @@ export function createRateLimiter(
         const tryRun = () => {
           if (active < maxConcurrent) {
             active++
-            // Stagger requests with minimum floor to prevent burst
-            const minDelay = Math.max(delayBetweenMs * 0.25, 100)
-            setTimeout(
-              resolve,
-              minDelay + delayBetweenMs * 0.75 * Math.random()
-            )
+            // Stagger requests to prevent a burst
+            setTimeout(resolve, 100)
           } else {
             queue.push(tryRun)
           }

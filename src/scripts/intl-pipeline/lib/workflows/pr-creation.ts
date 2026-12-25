@@ -7,7 +7,7 @@ import {
   updatePRBody,
 } from "../github/pull-requests"
 
-import type { CommittedFile, LanguagePair } from "./types"
+import type { CommittedFile } from "./types"
 import { logSection } from "./utils"
 
 /**
@@ -179,14 +179,13 @@ function getWorkflowRunUrl(): string | undefined {
 export async function createOrUpdateTranslationPR(
   branch: string,
   committedFiles: CommittedFile[],
-  languagePairs: LanguagePair[],
+  langCodes: string[],
   mode: string,
   failures: RunFailure[] = [],
   skipped: SkippedPair[] = []
 ): Promise<{ number: number; html_url: string }> {
   logSection("Pull Request")
 
-  const langCodes = languagePairs.map((p) => p.internalLanguageCode)
   const workflowRunUrl = getWorkflowRunUrl()
   const runSummary = generateRunSummary(
     langCodes,
