@@ -261,7 +261,8 @@ function TxApplyRig({
               key={feeFlowing ? runKey : "flame"}
               d={FLAME}
               className={cn(
-                "animate-diagram-pop [transform-box:fill-box] motion-reduce:animate-none",
+                feeFlowing &&
+                  "animate-diagram-pop [transform-box:fill-box] motion-reduce:animate-none",
                 anatomyStroke(
                   "gas",
                   state("burn") === "rest" ? "lit" : state("burn")
@@ -269,7 +270,7 @@ function TxApplyRig({
               )}
               style={{
                 fill: anatomyStrong("gas"),
-                animationDelay: feeFlowing ? "600ms" : "0ms",
+                animationDelay: feeFlowing ? "600ms" : undefined,
               }}
             />
           )}
