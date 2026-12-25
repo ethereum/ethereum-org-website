@@ -1,4 +1,4 @@
-import { memo, type ReactNode } from "react"
+import { memo, type ReactNode, useId } from "react"
 
 import { cn } from "@/lib/utils/cn"
 
@@ -13,7 +13,7 @@ import {
   ISO_DIM_CLASS,
   ISO_SVG_CLASS,
 } from "../anatomy"
-import { usePartState } from "../diagram-hover"
+import { useDiagramHover, usePartState } from "../diagram-hover"
 
 import {
   MERKLE_LEVELS,
@@ -311,6 +311,8 @@ function VerkleTreeRig({
   className,
 }: VerkleTreeRigProps) {
   const { state, dimmed } = usePartState(view.litPart)
+  const { setHovered } = useDiagramHover()
+  const proofId = useId()
   const verkle = view.tree === "verkle"
   const s = view.step
   const part = (name: VerkleTreePart) => ({
@@ -558,7 +560,18 @@ function VerkleTreeRig({
             ...PART_DIM(dimmed("proof")).style,
           }}
         >
-          {proofText}
+          <span
+            tabIndex={0}
+            aria-describedby={proofId}
+            onFocus={() => setHovered("proof")}
+            onBlur={() => setHovered(null)}
+            className="cursor-default rounded-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            {proofText}
+          </span>
+          <span id={proofId} className="sr-only">
+            {definitions.proof}
+          </span>
         </span>
       )}
 

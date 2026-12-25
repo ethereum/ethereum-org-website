@@ -150,7 +150,7 @@ function BaseFeeRig({
     ]
   }, [view])
 
-  const dragTo = (event: PointerEvent<SVGRectElement>, index: number) => {
+  const dragTo = (event: PointerEvent<SVGGElement>, index: number) => {
     const svg = event.currentTarget.ownerSVGElement
     if (!svg) return
     const rect = svg.getBoundingClientRect()
@@ -301,26 +301,49 @@ function BaseFeeRig({
           })}
         </g>
 
+        {/* Drag handles. They cover the plot, so each also names the part it
+            sits on, for the hover definitions. */}
         <g>
           {view.blocks.map((_, i) => (
-            <rect
+            <g
               key={i}
-              x={xOf(i) - SLOT_GAP / 2}
-              y={GAS_TOP - 8}
-              width={SLOT_GAP}
-              height={GAS_BOTTOM - GAS_TOP + 12}
-              stroke="none"
-              style={{ fill: "transparent" }}
               className="cursor-ns-resize touch-none"
               onPointerDown={(event) => {
-                event.currentTarget.setPointerCapture(event.pointerId)
+                // Captured on the pressed shape, not this group, so the drag
+                // and the click after it keep that shape's `data-part`.
+                const pressed = event.target as Element
+                pressed.setPointerCapture(event.pointerId)
                 dragTo(event, i)
               }}
               onPointerMove={(event) => {
-                if (event.currentTarget.hasPointerCapture(event.pointerId))
-                  dragTo(event, i)
+                const pressed = event.target as Element
+                if (pressed.hasPointerCapture(event.pointerId)) dragTo(event, i)
               }}
-            />
+            >
+              <rect
+                data-part="block"
+                x={xOf(i) - SLOT_GAP / 2}
+                y={GAS_TOP - 8}
+                width={SLOT_GAP}
+                height={GAS_BOTTOM - GAS_TOP + 12}
+                stroke="none"
+                style={{ fill: "transparent" }}
+              />
+              {(
+                [
+                  ["limit", GAS_TOP],
+                  ["target", GAS_TARGET_Y],
+                ] as const
+              ).map(([line, y]) => (
+                <path
+                  key={line}
+                  data-part={line}
+                  d={`M${xOf(i) - SLOT_GAP / 2},${y} h${SLOT_GAP}`}
+                  stroke="transparent"
+                  className="[stroke-width:8]"
+                />
+              ))}
+            </g>
           ))}
         </g>
       </svg>
