@@ -5,8 +5,6 @@ import { uploadManyToS3, uploadToS3 } from "@/data-layer/s3"
 
 import { fetchRetry } from "./fetchRetry"
 
-export const FETCH_APPS_TASK_ID = "fetch-apps"
-
 /**
  * Fetch apps data from Google Sheets.
  * Returns the fetched apps data organized by category.
@@ -22,20 +20,14 @@ export async function fetchApps(): Promise<Record<string, AppData[]>> {
 
   console.log("Starting apps data fetch from Google Sheets")
 
-  // First, get the spreadsheet metadata to see what sheets exist
   const metadataUrl = `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}`
 
   const metadataResponse = await fetchRetry(metadataUrl, { headers })
 
   if (!metadataResponse.ok) {
     const errorText = await metadataResponse.text()
-    console.error("Metadata fetch error", {
-      status: metadataResponse.status,
-      statusText: metadataResponse.statusText,
-      error: errorText,
-    })
     throw new Error(
-      `Metadata fetch failed: ${metadataResponse.status} ${metadataResponse.statusText}`
+      `Metadata fetch failed: ${metadataResponse.status} ${metadataResponse.statusText}: ${errorText}`
     )
   }
 
@@ -45,7 +37,6 @@ export async function fetchApps(): Promise<Record<string, AppData[]>> {
       (sheet: { properties: { title: string } }) => sheet.properties.title
     ) || []
 
-  // Filter out sheets that are not valid AppCategoryEnum values
   const appCategorySheetNames = sheetNames.filter((name: string) =>
     Object.values(AppCategoryEnum).includes(name as AppCategoryEnum)
   )
@@ -67,7 +58,6 @@ export async function fetchApps(): Promise<Record<string, AppData[]>> {
 
   const result: Record<string, AppData[]> = {}
 
-  // Fetch and process data from each sheet
   for (const sheetName of appCategorySheetNames) {
     const dataUrl = `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${sheetName}!A:Z?majorDimension=ROWS`
     const dataResponse = await fetchRetry(dataUrl, { headers })
@@ -88,21 +78,18 @@ export async function fetchApps(): Promise<Record<string, AppData[]>> {
       continue
     }
 
-    // Process data rows (skip header)
     const dataRows = rows.slice(1).filter((row: string[]) => {
-      // Filter out completely empty rows or rows without a name
       return row.length > 0 && row[0]?.trim() !== ""
     })
 
     const apps: AppData[] = dataRows
       .map((row: string[]) => {
-        // Map row data to app object
         const appData = {
           name: row[0] || "",
           url: row[1] || "",
           description: row[2] || "",
-          image: row[3] || "", // Use the SVG data directly from the Logo Image column
-          category: getCategoryFromSheetName(sheetName),
+          image: row[3] || "",
+          category: sheetName as AppCategoryEnum,
           subCategory: parseCommaSeparated(row[5] || ""),
           networks: parseCommaSeparated(row[6] || ""),
           screenshots: parseCommaSeparated(row[7] || ""),
@@ -129,7 +116,7 @@ export async function fetchApps(): Promise<Record<string, AppData[]>> {
 
         return appData as unknown as AppData
       })
-      .filter((app: AppData) => app.name && app.url) // Filter out apps without name or URL
+      .filter((app: AppData) => app.name && app.url)
       .filter((app: AppData) => app.ready === "true")
 
     result[sheetName] = await uploadAppImages(apps)
@@ -151,9 +138,6 @@ export async function fetchApps(): Promise<Record<string, AppData[]>> {
 async function uploadAppImages(apps: AppData[]): Promise<AppData[]> {
   return Promise.all(
     apps.map(async (app) => {
-      // Collapse to "" rather than passing the source value through: the sheet
-      // API is cast to AppData unchecked, so a missing image arrives as null
-      // despite the declared `string`.
       const image = app.image
         ? ((await uploadToS3(app.image, "apps/logos")) ?? "")
         : ""
@@ -171,31 +155,6 @@ async function uploadAppImages(apps: AppData[]): Promise<AppData[]> {
   )
 }
 
-// Helper function to map sheet names to AppCategoryEnum
-function getCategoryFromSheetName(sheetName: string): AppCategoryEnum {
-  switch (sheetName) {
-    case "DeFi":
-      return AppCategoryEnum.DEFI
-    case "Collectibles":
-      return AppCategoryEnum.COLLECTIBLE
-    case "Social":
-      return AppCategoryEnum.SOCIAL
-    case "Gaming":
-      return AppCategoryEnum.GAMING
-    case "Bridge":
-      return AppCategoryEnum.BRIDGE
-    case "Productivity":
-      return AppCategoryEnum.PRODUCTIVITY
-    case "Privacy":
-      return AppCategoryEnum.PRIVACY
-    case "DAO":
-      return AppCategoryEnum.GOVERNANCE_DAO
-    default:
-      return AppCategoryEnum.DEFI // Default fallback
-  }
-}
-
-// Helper function to parse comma-separated strings into arrays
 function parseCommaSeparated(value: string): string[] {
   if (!value || value.trim() === "") return []
   return value

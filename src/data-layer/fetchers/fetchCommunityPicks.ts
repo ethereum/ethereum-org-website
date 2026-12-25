@@ -2,19 +2,16 @@ import type { CommunityPick } from "@/lib/types"
 
 import { getSheetsHeaders } from "../google"
 import { uploadToS3 } from "../s3"
-import { get } from "../storage"
+import { get, KEYS } from "../storage"
 
 import { fetchRetry } from "./fetchRetry"
-
-export const FETCH_COMMUNITY_PICKS_TASK_ID = "fetch-community-picks"
 
 const AVATAR_PREFIX = "community/picks"
 
 async function withMirroredAvatars(
   picks: CommunityPick[]
 ): Promise<CommunityPick[]> {
-  const previous =
-    (await get<CommunityPick[]>(FETCH_COMMUNITY_PICKS_TASK_ID)) ?? []
+  const previous = (await get<CommunityPick[]>(KEYS.COMMUNITY_PICKS)) ?? []
   const previousAvatars = new Map(
     previous.map((pick) => [pick.twitterHandle, pick.avatarImage])
   )

@@ -54,18 +54,7 @@ function normalizeGitHubRepoUrl(url: string): string | null {
     if (parts.length < 2 || !parts[0] || !parts[1]) return null
     return `https://github.com/${parts[0]}/${parts[1]}`
   } catch {
-    const shorthand = trimmed
-      .replace(/^github:/i, "")
-      .replace(/^https?:\/\/github\.com\//i, "")
-      .replace(/^www\.github\.com\//i, "")
-      .replace(/[#?].*$/, "")
-      .replace(/\.git$/i, "")
-      .replace(/^\/+|\/+$/g, "")
-      .toLowerCase()
-
-    const parts = shorthand.split("/").filter(Boolean)
-    if (parts.length < 2) return null
-    return `https://github.com/${parts[0]}/${parts[1]}`
+    return null
   }
 }
 
@@ -226,14 +215,6 @@ function calculateOfficialScores(
   return current
 }
 
-function daysSince(dateIso: string | null | undefined): number | undefined {
-  if (!dateIso) return undefined
-  const timestamp = Date.parse(dateIso)
-  if (Number.isNaN(timestamp)) return undefined
-  const days = (Date.now() - timestamp) / (1000 * 60 * 60 * 24)
-  return Math.max(0, days)
-}
-
 function getPopularitySignal(repo: DeveloperToolsRepoLink): number {
   const stars = repo.stargazers ?? 0
   const forks = repo.forks ?? 0
@@ -251,7 +232,7 @@ function getPopularitySignal(repo: DeveloperToolsRepoLink): number {
 }
 
 function getRuleDeltas(repo: DeveloperToolsRepoLink): number {
-  const ageDays = repo.daysSincePush ?? daysSince(repo.lastUpdated)
+  const ageDays = repo.daysSincePush
   const freshnessBoost =
     ageDays !== undefined && ageDays <= RANKING_RULES.freshnessWindowDays
       ? ((RANKING_RULES.freshnessWindowDays - ageDays) /
@@ -345,11 +326,7 @@ export async function rankDeveloperToolsResources(
       const normalized = normalizeGitHubRepoUrl(href)
       if (!normalized) continue
       const repo = typeof repoEntry === "string" ? { href } : repoEntry
-      dedupedRepos.set(normalized, {
-        ...repo,
-        href,
-        daysSincePush: repo.daysSincePush ?? daysSince(repo.lastUpdated),
-      })
+      dedupedRepos.set(normalized, repo)
     }
 
     for (const [normalized, repo] of dedupedRepos) {

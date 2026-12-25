@@ -38,48 +38,37 @@ export async function fetchEvents(): Promise<EventItem[]> {
   const key = process.env.SUPABASE_EVENTS_KEY
 
   if (!key) {
-    console.error("SUPABASE_EVENTS_KEY not set")
     throw new Error("SUPABASE_EVENTS_KEY not set")
   }
 
   console.log("Starting events data fetch from Geode Labs API")
 
-  try {
-    const response = await fetchRetry(`${url}?select=*`, {
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-      },
-    })
+  const response = await fetchRetry(`${url}?select=*`, {
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+    },
+  })
 
-    if (!response.ok) {
-      console.error(
-        "Failed to fetch events:",
-        response.status,
-        response.statusText
-      )
-      throw new Error(
-        `Failed to fetch events: ${response.status} ${response.statusText}`
-      )
-    }
-
-    const data: GeodeApiEventItem[] = await response.json()
-
-    const events = data
-      .map(transformEvent)
-      .filter((event) => !isEventOver(event))
-      .sort(
-        (a, b) =>
-          new Date(a.startTime).getTime() - new Date(b.startTime).getTime()
-      )
-
-    console.log(`Successfully fetched ${events.length} upcoming events`)
-
-    return uploadEventImages(events)
-  } catch (error) {
-    console.error("Error fetching events:", error)
-    throw error
+  if (!response.ok) {
+    throw new Error(
+      `Failed to fetch events: ${response.status} ${response.statusText}`
+    )
   }
+
+  const data: GeodeApiEventItem[] = await response.json()
+
+  const events = data
+    .map(transformEvent)
+    .filter((event) => !isEventOver(event))
+    .sort(
+      (a, b) =>
+        new Date(a.startTime).getTime() - new Date(b.startTime).getTime()
+    )
+
+  console.log(`Successfully fetched ${events.length} upcoming events`)
+
+  return uploadEventImages(events)
 }
 
 async function uploadEventImages(events: EventItem[]): Promise<EventItem[]> {
