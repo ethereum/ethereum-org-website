@@ -8,9 +8,6 @@ import {
   type AnatomyLabelSpot,
   anatomyStroke,
   DIAGRAM_COLOR,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
   IsoCylinder,
   IsoDefs,
   isoDetail,
@@ -19,6 +16,7 @@ import {
   isoProjection,
   isoShadow,
   IsoSolid,
+  IsoSvg,
   type Point,
   r1,
 } from "../anatomy"
@@ -44,14 +42,9 @@ import {
 
 const { width: W, height: H } = ACCOUNTS_SIZE
 const PROJECTION = isoProjection(140, 62)
-const { P, path, box, cylinder, footprint } = PROJECTION
+const { P, path, box, cylinder, footprint, onFront } = PROJECTION
 const D = isoDetail(PROJECTION)
 const SHADOW = "accounts-shadow"
-
-const pts = (...ps: Point[]) => ps.map((p) => p.join(",")).join(" ")
-/** Quad on a start (y = const) face. */
-const onFront = (y: number, x0: number, x1: number, z0: number, z1: number) =>
-  pts(P(x0, y, z0), P(x1, y, z0), P(x1, y, z1), P(x0, y, z1))
 
 /* ---------- Geometry ---------- */
 
@@ -149,28 +142,17 @@ const PLATE_DETAIL = D.inset([0, 0, 0, PLATE_W, PLATE_D], 5)
 const ADDRESS_DETAIL = D.plate(80, 22, 50, 4, 10)
 const TANK_DETAIL = D.cylinderMarks(TANK)
 const TANK_FLANGE = D.flange(TANK_X, TANK_Y, 0, 21)
-const CODE_DETAIL = (
-  <>
-    {D.seams([CODE_X, CODE_Y, 0, CODE_W, CODE_D, CODE_H], {
-      end: [0.5],
-      ring: 0.88,
-    })}
-  </>
-)
+const CODE_DETAIL = D.seams([CODE_X, CODE_Y, 0, CODE_W, CODE_D, CODE_H], {
+  end: [0.5],
+  ring: 0.88,
+})
 // The empty code block (an EOA): its outline only, dashed.
 const CODE_OUTLINE = [CODE.start, CODE.end, CODE.top]
 
 /* ---------- Labels: outside the plate, short straight leaders ---------- */
 
-const [edgeX0, edgeY0] = P(0, PLATE_D, -8)
-const [edgeX1, edgeY1] = P(PLATE_W, PLATE_D, -8)
 /** A y just below the plate's sloping front edge, across a label's width. */
-const belowPlate = (x: number, halfWidth = 48) => {
-  const at = Math.min(Math.max(x + halfWidth, edgeX0), edgeX1)
-  return r1(
-    edgeY0 + ((at - edgeX0) / (edgeX1 - edgeX0)) * (edgeY1 - edgeY0) + 8
-  )
-}
+const belowPlate = PROJECTION.belowPlate(PLATE_W, PLATE_D)
 
 const ADDRESS_TOP = P(36, 50, 14)
 const STATE_TOP = P(STATE_X + STATE_W / 2, STATE_Y, 4 * SLAB_H)
@@ -241,36 +223,19 @@ interface AccountsRigProps {
   view: AccountsView
   labels: Record<AccountsPart, ReactNode>
   definitions: Record<AccountsPart, ReactNode>
-  className?: string
 }
 
-function AccountsRig({
-  view,
-  labels,
-  definitions,
-  className,
-}: AccountsRigProps) {
+function AccountsRig({ view, labels, definitions }: AccountsRigProps) {
   const id = useId()
-  const { state, dimmed } = usePartState(view.litPart)
-  const part = (name: AccountsPart) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
+  const { state, part } = usePartState(view.litPart)
   const stateHovered = state("state") === "hover"
   const { hasCode, storageLevel } = view.preset
   // The field being examined: a stronger blue face, like a written value.
   const examined = `color-mix(in oklab, ${DIAGRAM_COLOR.entity} 65%, ${DIAGRAM_COLOR.bg})`
 
   return (
-    <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+    <div className="relative">
+      <IsoSvg width={W} height={H}>
         <IsoDefs id={SHADOW} />
         {GROUND_SHADOW}
         <g {...part("deck")}>
@@ -366,7 +331,7 @@ function AccountsRig({
             </g>
           )}
         </g>
-      </svg>
+      </IsoSvg>
 
       <AnatomyLabels
         width={W}
@@ -380,6 +345,4 @@ function AccountsRig({
   )
 }
 
-// Memoised: the player re-renders on visibility and run state; the drawing
-// only needs to when its view, labels or hover state change.
 export default memo(AccountsRig)

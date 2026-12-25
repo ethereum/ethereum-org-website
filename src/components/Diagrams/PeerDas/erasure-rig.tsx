@@ -7,9 +7,8 @@ import { cn } from "@/lib/utils/cn"
 import {
   AnatomyLabels,
   type AnatomyLabelSpot,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
+  ISO_POP_CLASS,
+  IsoSvg,
 } from "../anatomy"
 import { anatomyFill, anatomyStroke, anatomyStrong } from "../anatomy/tokens"
 import { usePartState } from "../diagram-hover"
@@ -48,8 +47,6 @@ const yIn =
 const pct = (value: number, of: number) => `${(value / of) * 100}%`
 const r1 = (n: number) => Math.round(n * 10) / 10
 
-const POP =
-  "origin-center animate-diagram-pop [transform-box:fill-box] motion-reduce:animate-none"
 const FADE_IN =
   "animate-fade-in [animation-duration:700ms] motion-reduce:animate-none"
 
@@ -73,18 +70,12 @@ function ErasureRig({
   onValueChange,
   className,
 }: ErasureRigProps) {
-  const { state, dimmed } = usePartState(view.litPart)
+  const { state, part } = usePartState(view.litPart)
   const format = useDiagramFormat()
   const yOf = yIn(view)
   // The axis rescales as values change; a drag keeps the scale it started on.
   const dragScale = useRef(view)
   const zeroY = yOf(0)
-
-  const part = (name: ErasurePart) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
 
   const curvePath = (from: number, to: number) =>
     view.curve
@@ -163,7 +154,7 @@ function ErasureRig({
         }}
         className={cn(
           lost ? "stroke-diagram-line-faint" : anatomyStroke(hue, lit),
-          point.state === "recovered" && POP
+          point.state === "recovered" && ISO_POP_CLASS
         )}
       />
     )
@@ -181,7 +172,7 @@ function ErasureRig({
         style={{ fill: lost ? "transparent" : anatomyStrong(hue) }}
         className={cn(
           lost ? "stroke-diagram-line" : "stroke-diagram-bg [stroke-width:1.5]",
-          point.state === "recovered" && POP
+          point.state === "recovered" && ISO_POP_CLASS
         )}
       />
     )
@@ -196,13 +187,7 @@ function ErasureRig({
 
   return (
     <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+      <IsoSvg width={W} height={H}>
         <g className="pointer-events-none">
           {view.ticks.map((tick) => (
             <path
@@ -300,7 +285,7 @@ function ErasureRig({
             )
           )}
         </g>
-      </svg>
+      </IsoSvg>
 
       <div aria-hidden className="pointer-events-none absolute inset-0">
         {view.ticks.map((tick) => (

@@ -17,6 +17,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { ColumnSubnetsDiagramProps } from "."
 import {
   COLUMNS_PER_DRAWN,
   CUSTODY_REQUIREMENT,
@@ -39,16 +40,6 @@ import {
 } from "./model"
 import SubnetsRig from "./subnets-rig"
 
-const IDLE_STEP = 0
-
-interface ColumnSubnetsPlayerProps {
-  initialPreset?: NodeId
-  /** Step to start on (0 = idle), for stories. */
-  initialStep?: number
-  fig?: number
-  className?: string
-}
-
 /**
  * The subnets.png replacement: the extended blob matrix, its column subnets
  * and three nodes; choose a node to follow its custody, its sampling, then
@@ -56,10 +47,10 @@ interface ColumnSubnetsPlayerProps {
  */
 export function ColumnSubnetsPlayer({
   initialPreset = "a",
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: ColumnSubnetsPlayerProps) {
+}: ColumnSubnetsDiagramProps) {
   const t = useTranslations("component-diagrams")
   const locale = useLocale()
   const format = useDiagramFormat()
@@ -67,8 +58,7 @@ export function ColumnSubnetsPlayer({
   const inView = useDiagramInView<HTMLDivElement>()
 
   const [nodeId, setNodeId] = useState<NodeId>(initialPreset)
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, reset, transport } = useStepPlayer({
     last: SUBNETS_LAST_STEP,
     initial: initialStep,
     paused: !inView.visible,
@@ -178,14 +168,7 @@ export function ColumnSubnetsPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={SUBNETS_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="peer-das subnets transport"
         />
       }

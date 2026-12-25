@@ -7,9 +7,6 @@ import {
   type AnatomyLabelSpot,
   anatomyStroke,
   anatomyStrong,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
   IsoCylinder,
   IsoDefs,
   isoDetail,
@@ -18,6 +15,7 @@ import {
   isoProjection,
   isoShadow,
   IsoSolid,
+  IsoSvg,
   r1,
 } from "../anatomy"
 import { usePartState } from "../diagram-hover"
@@ -180,23 +178,12 @@ function TxApplyRig({
   className,
 }: TxApplyRigProps) {
   const id = useId()
-  const { state, dimmed } = usePartState(view.litPart)
-  const part = (name: TxApplyPart) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
+  const { state, part } = usePartState(view.litPart)
   const feeFlowing = view.motion === "fee"
 
   return (
     <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+      <IsoSvg width={W} height={H}>
         <IsoDefs id={SHADOW} />
         {GROUND_SHADOW}
         <g {...part("deck")}>
@@ -285,7 +272,7 @@ function TxApplyRig({
           <IsoSolid box={RECIPIENT} hue="entity" state={state("recipient")} />
           {RECIPIENT_DETAIL}
         </g>
-      </svg>
+      </IsoSvg>
 
       <AnatomyLabels
         width={W}
@@ -299,6 +286,4 @@ function TxApplyRig({
   )
 }
 
-// Memoised: the player re-renders on visibility and run state; the drawing
-// only needs to when its view, labels or hover state change.
 export default memo(TxApplyRig)

@@ -82,7 +82,6 @@ export type ExAnteReorgPart = (typeof EX_ANTE_REORG_PARTS)[number]
 export type BlockName = "A" | "B" | "C" | "D"
 
 export interface ExAnteReorgView {
-  preset: ExAnteReorgPresetId
   step: number
   motion: ExAnteReorgStep
   /** B exists but only the attacker has it. */
@@ -137,7 +136,6 @@ export const getExAnteReorgView = (
     step === 5 ? "D" : step <= 1 ? "A" : winner === "b" ? "B" : "C"
 
   return {
-    preset,
     step,
     motion,
     bWithheld: step >= 1 && step <= 2,

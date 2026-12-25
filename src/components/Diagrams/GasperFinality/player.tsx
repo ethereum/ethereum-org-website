@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { Play } from "lucide-react"
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 
 import { useDiagramInView } from "@/components/Diagrams/diagram-hover"
 import {
@@ -18,10 +18,9 @@ import {
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
 import { normalizeIntlSpaces } from "@/lib/utils/intl"
-import { numberFormat } from "@/lib/utils/numbers"
 
+import type { GasperFinalityDiagramProps } from "."
 import {
-  EARLIER_EPOCH,
   EPOCH_NAMES,
   GASPER_FINALITY_LAST_STEP,
   GASPER_FINALITY_PARTS,
@@ -31,36 +30,8 @@ import {
   type GasperFinalityView,
   getGasperFinalityValues,
   getGasperFinalityView,
-  LEAK_EPOCHS,
-  SECONDS_PER_SLOT,
-  SLOTS_PER_EPOCH,
 } from "./model"
 import GasperFinalityRig from "./rig"
-
-/** Step 0 is idle; steps 1 to GASPER_FINALITY_LAST_STEP. */
-const IDLE_STEP = 0
-
-interface GasperFinalityPlayerProps {
-  initialPreset?: GasperFinalityPresetId
-  /** Step to start on (0 = idle, 1-4), for stories. */
-  initialStep?: number
-  /** Figure number on the page, if the page numbers its figures. */
-  fig?: number
-  className?: string
-}
-
-/** Whole percent, localized (arabext digits for Urdu), spaces normalized so
- * server and client render the same. */
-function usePercentFormat() {
-  const locale = useLocale()
-  return useMemo(() => {
-    const formatter = numberFormat(locale, {
-      style: "percent",
-      maximumFractionDigits: 0,
-    })
-    return (value: number) => normalizeIntlSpaces(formatter.format(value / 100))
-  }, [locale])
-}
 
 /**
  * Casper FFG, epoch by epoch: the attesting stake per epoch against the
@@ -68,20 +39,23 @@ function usePercentFormat() {
  */
 export function GasperFinalityPlayer({
   initialPreset = "healthy",
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: GasperFinalityPlayerProps) {
+}: GasperFinalityDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
-  const percent = usePercentFormat()
+  // Spaces normalized, so server and client render the same.
+  const percent = (value: number) =>
+    normalizeIntlSpaces(
+      text.number(value / 100, { style: "percent", maximumFractionDigits: 0 })
+    )
   const inView = useDiagramInView<HTMLDivElement>()
 
   const [presetId, setPresetId] =
     useState<GasperFinalityPresetId>(initialPreset)
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, reset, transport } = useStepPlayer({
     last: GASPER_FINALITY_LAST_STEP,
     initial: initialStep,
     // Long enough for the epoch to fill and its end boundary to resolve.
@@ -94,18 +68,12 @@ export function GasperFinalityPlayer({
     [presetId, step]
   )
 
-  const shared = {
-    first: EPOCH_NAMES[0],
-    earlier: EARLIER_EPOCH,
-    slots: format(SLOTS_PER_EPOCH),
-    seconds: format(SECONDS_PER_SLOT),
-    leak: format(LEAK_EPOCHS),
-  }
+  const shared = useMemo(() => getGasperFinalityValues(text), [text])
   const valuesFor = (v: GasperFinalityView) => ({
     ...shared,
     step: format(v.step),
-    epoch: EPOCH_NAMES[v.epoch],
-    source: v.linkFormed ? EPOCH_NAMES[v.epoch - 1] : v.lastJustified,
+    epoch: EPOCH_NAMES[v.step],
+    source: v.linkFormed ? EPOCH_NAMES[v.step - 1] : v.lastJustified,
     share: v.share === null ? "" : percent(v.share),
     justified: v.lastJustified,
     finalized: v.lastFinalized,
@@ -117,13 +85,9 @@ export function GasperFinalityPlayer({
   const { labels, definitions, parts } = useMemo(() => {
     const labels = {} as Record<GasperFinalityPart, string>
     const definitions = {} as Record<GasperFinalityPart, string>
-    const values = {
-      slots: format(SLOTS_PER_EPOCH),
-      seconds: format(SECONDS_PER_SLOT),
-    }
     for (const part of GASPER_FINALITY_PARTS) {
       labels[part] = t(`gasper-finality-label-${part}`)
-      definitions[part] = t(`gasper-finality-definition-${part}`, values)
+      definitions[part] = t(`gasper-finality-definition-${part}`, shared)
     }
     const parts = Object.fromEntries(
       GASPER_FINALITY_PARTS.map((part) => [
@@ -132,10 +96,8 @@ export function GasperFinalityPlayer({
       ])
     )
     return { labels, definitions, parts }
-  }, [t, format])
+  }, [t, shared])
 
-  // Every caption this preset can show, so the caption area keeps the height
-  // of the longest one.
   const allCaptions = Array.from(
     { length: GASPER_FINALITY_LAST_STEP + 1 },
     (_, i) => captionFor(getGasperFinalityView(presetId, i))
@@ -146,10 +108,7 @@ export function GasperFinalityPlayer({
     <InteractiveDiagram
       className={className}
       caption={t("gasper-finality-caption")}
-      description={t(
-        "gasper-finality-description",
-        getGasperFinalityValues(text)
-      )}
+      description={t("gasper-finality-description", shared)}
       fig={fig}
       title={t("gasper-finality-title")}
       status={t(`gasper-finality-status-${statusKey}`, valuesFor(view))}
@@ -190,14 +149,7 @@ export function GasperFinalityPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={GASPER_FINALITY_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="gasper-finality transport"
         />
       }
@@ -210,7 +162,7 @@ export function GasperFinalityPlayer({
           rows={[
             {
               label: t("gasper-finality-readout-epoch"),
-              value: EPOCH_NAMES[view.epoch],
+              value: EPOCH_NAMES[view.step],
             },
             {
               label: t("gasper-finality-readout-share"),

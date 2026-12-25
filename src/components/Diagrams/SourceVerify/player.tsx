@@ -16,6 +16,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { SourceVerifyDiagramProps } from "."
 import {
   GET_CODE,
   getSourceVerifyValues,
@@ -28,36 +29,23 @@ import {
 } from "./model"
 import SourceVerifyRig from "./rig"
 
-/** Step 0 is idle; steps 1 to SOURCE_VERIFY_LAST_STEP. */
-const IDLE_STEP = 0
-
-interface SourceVerifyPlayerProps {
-  initialPreset?: SourceVerifyPresetId
-  /** Step to start on (0 = idle), for stories. */
-  initialStep?: number
-  /** Figure number on the page, if the page numbers its figures. */
-  fig?: number
-  className?: string
-}
-
 /**
  * The source-code-verification.png replacement: recompile, read the deployed
  * code, compare the code and then the metadata hashes.
  */
 export function SourceVerifyPlayer({
   initialPreset = "exact",
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: SourceVerifyPlayerProps) {
+}: SourceVerifyDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
   const inView = useDiagramInView<HTMLDivElement>()
 
   const [presetId, setPresetId] = useState<SourceVerifyPresetId>(initialPreset)
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, reset, transport } = useStepPlayer({
     last: SOURCE_VERIFY_LAST_STEP,
     initial: initialStep,
     paused: !inView.visible,
@@ -139,14 +127,7 @@ export function SourceVerifyPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={SOURCE_VERIFY_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="source-verify transport"
         />
       }

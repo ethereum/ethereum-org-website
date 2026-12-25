@@ -15,13 +15,9 @@ export interface EvmZonesDiagramProps {
  * parts in their three zones (volatile machine state, immutable code,
  * persistent storage), and what each keeps once a call ends.
  */
-const EvmZonesDiagram = ({
-  initialStep,
-  fig,
-  className,
-}: EvmZonesDiagramProps) => (
+const EvmZonesDiagram = (props: EvmZonesDiagramProps) => (
   <DiagramMessages prefix="evm-zones">
-    <EvmZonesPlayer initialStep={initialStep} fig={fig} className={className} />
+    <EvmZonesPlayer {...props} />
   </DiagramMessages>
 )
 

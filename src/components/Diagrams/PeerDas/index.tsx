@@ -23,21 +23,9 @@ export interface ErasureCodingDiagramProps extends FigureProps {
  * through them, its extension to eight points, then any four lost and the
  * curve rebuilt from the other four.
  */
-const ErasureCodingDiagram = ({
-  initialPreset,
-  initialStep,
-  initialValues,
-  fig,
-  className,
-}: ErasureCodingDiagramProps) => (
+const ErasureCodingDiagram = (props: ErasureCodingDiagramProps) => (
   <DiagramMessages prefix="peer-das">
-    <ErasureCodingPlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      initialValues={initialValues}
-      fig={fig}
-      className={className}
-    />
+    <ErasureCodingPlayer {...props} />
   </DiagramMessages>
 )
 
@@ -51,19 +39,9 @@ export interface ColumnSubnetsDiagramProps extends FigureProps {
  * subnet per column and three nodes; a node's custody, its sampling, then a
  * supernode rebuilding missing columns.
  */
-export const ColumnSubnetsDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: ColumnSubnetsDiagramProps) => (
+export const ColumnSubnetsDiagram = (props: ColumnSubnetsDiagramProps) => (
   <DiagramMessages prefix="peer-das">
-    <ColumnSubnetsPlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <ColumnSubnetsPlayer {...props} />
   </DiagramMessages>
 )
 

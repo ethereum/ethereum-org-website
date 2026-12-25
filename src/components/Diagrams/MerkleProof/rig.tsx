@@ -10,9 +10,7 @@ import {
   type AnatomyState,
   anatomyStroke,
   DIAGRAM_COLOR,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
+  IsoSvg,
 } from "../anatomy"
 import { usePartState } from "../diagram-hover"
 
@@ -118,11 +116,6 @@ const SPOTS = Array.from({ length: LEAVES }, (_, leaf) => spotsFor(leaf))
 
 const REVERT_FILL = `color-mix(in oklab, hsla(var(--diagram-revert, 0, 70%, 42%)) 18%, ${DIAGRAM_COLOR.bg})`
 
-const PART_DIM = (dimmed: boolean) => ({
-  className: ISO_DIM_CLASS,
-  style: { opacity: dimmed ? 0.7 : 1 },
-})
-
 type Paint = { hue: AnatomyHue; state: AnatomyState } | "revert"
 
 function Node({ r, paint }: { r: Rect; paint: Paint }) {
@@ -219,7 +212,6 @@ interface MerkleProofRigProps {
   runKey: string
   labels: Record<MerkleProofPart, ReactNode>
   definitions: Record<MerkleProofPart, ReactNode>
-  className?: string
 }
 
 function MerkleProofRig({
@@ -228,15 +220,10 @@ function MerkleProofRig({
   runKey,
   labels,
   definitions,
-  className,
 }: MerkleProofRigProps) {
-  const { state, dimmed } = usePartState(view.litPart)
+  const { state, part } = usePartState(view.litPart)
   const started = view.step >= 1
   const failed = view.result === "mismatch"
-  const part = (name: MerkleProofPart) => ({
-    "data-part": name,
-    ...PART_DIM(dimmed(name)),
-  })
 
   const isActive = (role: MerkleNodeRole, level: number) =>
     started &&
@@ -261,22 +248,18 @@ function MerkleProofRig({
         state: state("root") === "hover" ? "hover" : "rest",
       }
 
-  const byRole = (role: MerkleNodeRole) =>
+  const nodes = (role: MerkleNodeRole) =>
     NODES.flatMap((row, level) =>
-      row.flatMap((r, i) =>
-        data.roles[level][i] === role ? [{ r, level, i }] : []
+      row.map((r, i) =>
+        data.roles[level][i] === role ? (
+          <Node key={`${level}-${i}`} r={r} paint={paintOf(role, level)} />
+        ) : null
       )
     )
 
   return (
-    <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+    <div className="relative">
+      <IsoSvg width={W} height={H}>
         {EDGES.map(({ level, index, d }) => {
           const parentLevel = level + 1
           const onPath =
@@ -309,28 +292,14 @@ function MerkleProofRig({
           )}
         />
 
-        {byRole("other").map(({ r, level, i }) => (
-          <Node key={`${level}-${i}`} r={r} paint={paintOf("other", level)} />
-        ))}
-        <g {...part("proof")}>
-          {byRole("proof").map(({ r, level, i }) => (
-            <Node key={`${level}-${i}`} r={r} paint={paintOf("proof", level)} />
-          ))}
-        </g>
-        <g {...part("path")}>
-          {byRole("path").map(({ r, level, i }) => (
-            <Node key={`${level}-${i}`} r={r} paint={paintOf("path", level)} />
-          ))}
-        </g>
-        <g {...part("value")}>
-          {byRole("value").map(({ r, level, i }) => (
-            <Node key={`${level}-${i}`} r={r} paint={paintOf("value", level)} />
-          ))}
-        </g>
+        {nodes("other")}
+        <g {...part("proof")}>{nodes("proof")}</g>
+        <g {...part("path")}>{nodes("path")}</g>
+        <g {...part("value")}>{nodes("value")}</g>
         <g {...part("root")}>
           <Node r={STORED} paint={rootPaint} />
         </g>
-      </svg>
+      </IsoSvg>
 
       <div aria-hidden className="pointer-events-none absolute inset-0">
         {NODES.map((row, level) =>
@@ -382,6 +351,4 @@ function MerkleProofRig({
   )
 }
 
-// Memoised: the player re-renders on visibility and run state; the drawing
-// only needs to when its view, labels or hover state change.
 export default memo(MerkleProofRig)

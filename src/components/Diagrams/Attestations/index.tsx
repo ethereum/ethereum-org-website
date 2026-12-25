@@ -19,19 +19,9 @@ export interface AttestationsDiagramProps {
  * propagation of the aggregate and inclusion, for two committees. Scenarios
  * contrast inclusion in the next slot with a missed slot (inclusion delay 2).
  */
-const AttestationsDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: AttestationsDiagramProps) => (
+const AttestationsDiagram = (props: AttestationsDiagramProps) => (
   <DiagramMessages prefix="attestations">
-    <AttestationsPlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <AttestationsPlayer {...props} />
   </DiagramMessages>
 )
 

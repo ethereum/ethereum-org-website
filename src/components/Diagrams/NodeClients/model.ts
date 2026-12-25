@@ -106,9 +106,6 @@ export type NodeDetail = "clients" | "internals"
 /** The newest block on the consensus client's chain. */
 export type NewBlock = "none" | "pending" | "head"
 
-/** Slots drawn in the transaction pool. */
-export const POOL_SLOTS = 4
-
 /** Everything the rig reads. */
 export interface NodeRigView {
   detail: NodeDetail
@@ -116,7 +113,7 @@ export interface NodeRigView {
   flows: Partial<Record<NodeLink, LinkFlow>>
   litPart: NodePart | null
   newBlock: NewBlock
-  /** Transactions waiting in the pool (0 to POOL_SLOTS). */
+  /** Transactions waiting in the pool (0 to 4). */
   poolCount: number
   /** The newest pool entry arrived in this step. */
   poolAdded: boolean
@@ -173,8 +170,7 @@ export interface NodeClientsView extends NodeRigView {
   call: string | null
 }
 
-export const getNodeClientsView = (requestedStep: number): NodeClientsView => {
-  const step = Math.min(Math.max(requestedStep, 0), NODE_CLIENTS_LAST_STEP)
+export const getNodeClientsView = (step: number): NodeClientsView => {
   const motion = NODE_CLIENTS_STEPS[step]
   const api = motion === "idle" ? null : motion
 
@@ -242,10 +238,9 @@ const PROGRESS: Record<NodeArchitectureStep, BlockProgress | TxProgress> = {
 
 export const getNodeArchitectureView = (
   preset: NodeArchitecturePreset,
-  requestedStep: number
+  step: number
 ): NodeArchitectureView => {
   const steps: readonly NodeArchitectureStep[] = NODE_ARCHITECTURE_STEPS[preset]
-  const step = Math.min(Math.max(requestedStep, 0), steps.length - 1)
   const motion = steps[step]
   const base = {
     ...RIG_DEFAULTS,
@@ -369,8 +364,7 @@ const ACCESS: Record<
   },
 }
 
-export const getNodeAccessView = (requestedStep: number): NodeAccessView => {
-  const step = Math.min(Math.max(requestedStep, 0), NODE_ACCESS_LAST_STEP)
+export const getNodeAccessView = (step: number): NodeAccessView => {
   const motion = NODE_ACCESS_STEPS[step]
   const sent = step >= NODE_ACCESS_STEPS.indexOf("send")
   const base = {
@@ -457,8 +451,7 @@ const SETUP: Record<
   },
 }
 
-export const getClientSetupView = (requestedStep: number): ClientSetupView => {
-  const step = Math.min(Math.max(requestedStep, 0), CLIENT_SETUP_LAST_STEP)
+export const getClientSetupView = (step: number): ClientSetupView => {
   const motion = CLIENT_SETUP_STEPS[step]
   const base = {
     ...RIG_DEFAULTS,
@@ -578,10 +571,9 @@ const NETWORKS: Record<
 
 export const getNodeNetworksView = (
   preset: NodeNetworksPreset,
-  requestedStep: number
+  step: number
 ): NodeNetworksView => {
   const steps: readonly NodeNetworksStep[] = NODE_NETWORKS_STEPS[preset]
-  const step = Math.min(Math.max(requestedStep, 0), steps.length - 1)
   const motion = steps[step]
   const base = {
     ...RIG_DEFAULTS,

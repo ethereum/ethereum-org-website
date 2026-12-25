@@ -9,8 +9,8 @@ import {
 } from "./lazy-player"
 import type { NodeArchitecturePreset, NodeNetworksPreset } from "./model"
 
-export interface NodeClientsDiagramProps {
-  /** Step to start on (0 = idle, 1-3), for static stories. */
+export interface NodeStepDiagramProps {
+  /** Step to start on (0 = idle), for static stories. */
   initialStep?: number
   /** Figure number on the page, shown as "Fig. N" in the figure header. */
   fig?: number
@@ -23,29 +23,15 @@ export interface NodeClientsDiagramProps {
  * client's Beacon API, and the consensus client drives the execution client
  * over the Engine API while each gossips with its own peers.
  */
-const NodeClientsDiagram = ({
-  initialStep,
-  fig,
-  className,
-}: NodeClientsDiagramProps) => (
+const NodeClientsDiagram = (props: NodeStepDiagramProps) => (
   <DiagramMessages prefix="node-clients">
-    <NodeClientsPlayer
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <NodeClientsPlayer {...props} />
   </DiagramMessages>
 )
 
-export interface NodeArchitectureDiagramProps {
+export interface NodeArchitectureDiagramProps extends NodeStepDiagramProps {
   /** Scenario to start on, for static stories. */
   initialPreset?: NodeArchitecturePreset
-  /** Step to start on (0 = idle, then 1-4 for a block, 1-3 for a
-   * transaction), for static stories. */
-  initialStep?: number
-  /** Figure number on the page, shown as "Fig. N" in the figure header. */
-  fig?: number
-  className?: string
 }
 
 /**
@@ -55,29 +41,13 @@ export interface NodeArchitectureDiagramProps {
  * new transaction from execution gossip into the transaction pool and on to
  * other peers.
  */
-export const NodeArchitectureDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: NodeArchitectureDiagramProps) => (
+export const NodeArchitectureDiagram = (
+  props: NodeArchitectureDiagramProps
+) => (
   <DiagramMessages prefix="node-clients">
-    <NodeArchitecturePlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <NodeArchitecturePlayer {...props} />
   </DiagramMessages>
 )
-
-export interface NodeStepDiagramProps {
-  /** Step to start on (0 = idle), for static stories. */
-  initialStep?: number
-  /** Figure number on the page, shown as "Fig. N" in the figure header. */
-  fig?: number
-  className?: string
-}
 
 /**
  * Interactive replacement for `nodes.png` ("Using Ethereum through your own

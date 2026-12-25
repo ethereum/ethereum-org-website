@@ -19,6 +19,7 @@ import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
 import { numberFormat } from "@/lib/utils/numbers"
 
+import type { AccountsDiagramProps } from "."
 import {
   ACCOUNTS_LAST_STEP,
   ACCOUNTS_PARTS,
@@ -38,20 +39,8 @@ import {
 } from "./model"
 import AccountsRig from "./rig"
 
-/** Step 0 is idle; steps 1 to ACCOUNTS_LAST_STEP. */
-const IDLE_STEP = 0
-
 /** A long hex value, shortened for the readout: 0x5e97…a120. */
 const shortHex = (hex: string) => `${hex.slice(0, 6)}…${hex.slice(-4)}`
-
-interface AccountsPlayerProps {
-  initialPreset?: AccountsPresetId
-  /** Step to start on (0 = idle, 1-4), for stories. */
-  initialStep?: number
-  /** Figure number on the page, if the page numbers its figures. */
-  fig?: number
-  className?: string
-}
 
 /**
  * The accounts.png replacement: the address, then the account state's four
@@ -59,18 +48,17 @@ interface AccountsPlayerProps {
  */
 export function AccountsPlayer({
   initialPreset = "eoa",
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: AccountsPlayerProps) {
+}: AccountsDiagramProps) {
   const t = useTranslations("component-diagrams")
   const locale = useLocale()
   const format = useDiagramFormat()
   const text = useDiagramText()
   const inView = useDiagramInView<HTMLDivElement>()
   const [presetId, setPresetId] = useState<AccountsPresetId>(initialPreset)
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, reset, transport } = useStepPlayer({
     last: ACCOUNTS_LAST_STEP,
     initial: initialStep,
     paused: !inView.visible,
@@ -174,14 +162,7 @@ export function AccountsPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={ACCOUNTS_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="accounts transport"
         />
       }

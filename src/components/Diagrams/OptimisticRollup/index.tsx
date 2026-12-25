@@ -19,19 +19,9 @@ export interface OptimisticRollupDiagramProps {
  * root is final, or a challenger disputes it, bisection narrows the dispute
  * to one step, L1 re-executes it and the root is deleted.
  */
-const OptimisticRollupDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: OptimisticRollupDiagramProps) => (
+const OptimisticRollupDiagram = (props: OptimisticRollupDiagramProps) => (
   <DiagramMessages prefix="optimistic-rollup">
-    <OptimisticRollupPlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <OptimisticRollupPlayer {...props} />
   </DiagramMessages>
 )
 
@@ -50,19 +40,9 @@ export interface ZkRollupDiagramProps {
  * verifier contract checks it on L1, and the state root is recorded and
  * final at once, or the call reverts and the root is never recorded.
  */
-export const ZkRollupDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: ZkRollupDiagramProps) => (
+export const ZkRollupDiagram = (props: ZkRollupDiagramProps) => (
   <DiagramMessages prefix="zk-rollup">
-    <ZkRollupPlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <ZkRollupPlayer {...props} />
   </DiagramMessages>
 )
 

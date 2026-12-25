@@ -17,6 +17,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { ValidatorKeysDiagramProps } from "."
 import {
   CREDENTIAL_PREFIX,
   CREDENTIAL_PRESET_IDS,
@@ -30,9 +31,6 @@ import {
 import ValidatorKeysRig from "./rig"
 import { useKeyParts } from "./use-key-parts"
 
-/** Step 0 is idle; steps 1 to VALIDATOR_KEYS_LAST_STEP. */
-const IDLE_STEP = 0
-
 const PARTS = [
   "wallet",
   "contract",
@@ -43,15 +41,6 @@ const PARTS = [
   "balance",
 ] as const
 
-interface ValidatorKeysPlayerProps {
-  initialPreset?: CredentialPresetId
-  /** Step to start on (0 = idle, 1-4), for stories. */
-  initialStep?: number
-  /** Figure number on the page, if the page numbers its figures. */
-  fig?: number
-  className?: string
-}
-
 /**
  * The validator-key-schematic.png replacement: one wallet stakes 96 ETH as
  * three validators (or one, with 0x02), the beacon chain activates them,
@@ -60,18 +49,17 @@ interface ValidatorKeysPlayerProps {
  */
 export function ValidatorKeysPlayer({
   initialPreset = "bls",
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: ValidatorKeysPlayerProps) {
+}: ValidatorKeysDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
   const inView = useDiagramInView<HTMLDivElement>()
 
   const [presetId, setPresetId] = useState<CredentialPresetId>(initialPreset)
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, reset, transport } = useStepPlayer({
     last: VALIDATOR_KEYS_LAST_STEP,
     initial: initialStep,
     paused: !inView.visible,
@@ -105,8 +93,6 @@ export function ValidatorKeysPlayer({
   const captionFor = (v: ValidatorKeysView) =>
     t(`validator-keys-step-${v.key}`, valuesFor(v))
 
-  // Every caption this preset can show, so the caption area keeps the height
-  // of the longest one.
   const allCaptions = Array.from(
     { length: VALIDATOR_KEYS_LAST_STEP + 1 },
     (_, i) => captionFor(getValidatorKeysView(presetId, i))
@@ -160,14 +146,7 @@ export function ValidatorKeysPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={VALIDATOR_KEYS_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="validator-keys transport"
         />
       }

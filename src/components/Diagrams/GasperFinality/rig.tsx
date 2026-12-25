@@ -10,10 +10,9 @@ import {
   anatomyStroke,
   anatomyStrong,
   DIAGRAM_COLOR,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
+  ISO_POP_CLASS,
   IsoPipe,
+  IsoSvg,
   r1,
 } from "../anatomy"
 import { usePartState } from "../diagram-hover"
@@ -202,8 +201,6 @@ const buildSpots = ({ epoch, checkpoints, links }: SpotInput) => {
 
 const pct = (n: number, of: number) => `${r1((n / of) * 100)}%`
 
-const POP =
-  "animate-diagram-pop [transform-box:fill-box] [transform-origin:center] motion-reduce:animate-none"
 // The bar fills at an even pace, like slots passing.
 const FILL_CLASS =
   "origin-left [transform-box:fill-box] transition-transform duration-1200 ease-linear motion-reduce:transition-none"
@@ -223,7 +220,6 @@ interface GasperFinalityRigProps {
   runKey: string
   labels: Record<GasperFinalityPart, ReactNode>
   definitions: Record<GasperFinalityPart, ReactNode>
-  className?: string
 }
 
 function Block({
@@ -262,15 +258,9 @@ function GasperFinalityRig({
   runKey,
   labels,
   definitions,
-  className,
 }: GasperFinalityRigProps) {
-  const { state, dimmed } = usePartState(view.litPart)
-  const part = (name: GasperFinalityPart) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
-  const { epoch, checkpoints, links, linkFormed } = view
+  const { state, part } = usePartState(view.litPart)
+  const { step: epoch, checkpoints, links, linkFormed } = view
 
   const labelSpots = useMemo(
     () => buildSpots({ epoch, checkpoints, links }),
@@ -313,7 +303,7 @@ function GasperFinalityRig({
     if (cp === "proposed")
       return (
         <g key={`cp-${i}`} {...part("proposed")}>
-          <g key={popKey(i, "p")} className={cn(isNew(i) && POP)}>
+          <g key={popKey(i, "p")} className={cn(isNew(i) && ISO_POP_CLASS)}>
             {proposed}
           </g>
         </g>
@@ -323,13 +313,13 @@ function GasperFinalityRig({
     return (
       <g key={`cp-${i}`} {...part(cp)}>
         {justifiedNow && (
-          <g key={`${runKey}-under`} className={POP}>
+          <g key={`${runKey}-under`} className={ISO_POP_CLASS}>
             {proposed}
           </g>
         )}
         <g
           key={popKey(i, "j")}
-          className={cn(justifiedNow && POP)}
+          className={cn(justifiedNow && ISO_POP_CLASS)}
           style={delayed(justifiedNow, JUSTIFY_DELAY)}
         >
           <Block
@@ -343,7 +333,7 @@ function GasperFinalityRig({
         {cp === "finalized" && (
           <g
             key={lockNow ? `${runKey}-final` : "final"}
-            className={cn(lockNow && POP)}
+            className={cn(lockNow && ISO_POP_CLASS)}
             style={delayed(lockNow, LOCK_DELAY)}
           >
             <Block
@@ -353,14 +343,6 @@ function GasperFinalityRig({
               hue="entity"
               state={state(cp) === "rest" ? "lit" : state(cp)}
             />
-          </g>
-        )}
-        {cp === "finalized" && (
-          <g
-            key={lockNow ? `${runKey}-lock` : "lock"}
-            className={cn(lockNow && POP)}
-            style={delayed(lockNow, LOCK_DELAY)}
-          >
             <path
               d={LOCKS[i].shackle}
               className="stroke-diagram-entity"
@@ -381,7 +363,7 @@ function GasperFinalityRig({
   const blocks = (i: number) =>
     checkpoints[i] !== "upcoming" && (
       <g key={`b-${i}`} {...part("blocks")}>
-        <g key={popKey(i, "b")} className={cn(isNew(i) && POP)}>
+        <g key={popKey(i, "b")} className={cn(isNew(i) && ISO_POP_CLASS)}>
           {BLOCK_X.map((dx) => (
             <Block
               key={dx}
@@ -401,7 +383,7 @@ function GasperFinalityRig({
       <g key={`l-${j}`} {...part("link")}>
         <g
           key={popKey(j, "l")}
-          className={cn(isNew(j) && POP)}
+          className={cn(isNew(j) && ISO_POP_CLASS)}
           style={delayed(isNew(j), LINK_DELAY)}
         >
           <IsoPipe
@@ -467,7 +449,7 @@ function GasperFinalityRig({
     <g {...part("boundary")}>
       <g
         key={`${runKey}-end`}
-        className={POP}
+        className={ISO_POP_CLASS}
         style={{ animationDelay: `${BOUNDARY_DELAY}ms` }}
       >
         <path
@@ -486,14 +468,8 @@ function GasperFinalityRig({
   )
 
   return (
-    <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+    <div className="relative">
+      <IsoSvg width={W} height={H}>
         <path
           d={BOUNDARIES}
           strokeDasharray="2 4"
@@ -523,7 +499,7 @@ function GasperFinalityRig({
           />
         </g>
         {boundary}
-      </svg>
+      </IsoSvg>
 
       {/* Epoch names: notation, never translated. HTML, so they read the
           right way round in RTL. */}
@@ -554,6 +530,4 @@ function GasperFinalityRig({
   )
 }
 
-// Memoised: the drawing only re-renders when its view, labels or hover
-// state change.
 export default memo(GasperFinalityRig)
