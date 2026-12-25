@@ -30,6 +30,7 @@ import {
   APP_TAG_VARIANTS,
   getAppSecurityNotice,
   isAppDiscoverable,
+  translateSubcategory,
 } from "@/lib/utils/apps"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { formatDate, getLocaleYear, isValidDate } from "@/lib/utils/date"
@@ -64,6 +65,7 @@ const Page = async (props: {
   const t = await getTranslations("page-apps")
   const tItem = await getTranslations("component-catalog-item")
   const appDescriptions = await getTranslations("page-app-descriptions")
+  const tSubcategory = await getTranslations("app-subcategories")
 
   const allMessages = await getMessages({ locale })
   const messages = pick(allMessages, getRequiredNamespacesForPage("/apps"))
@@ -208,7 +210,9 @@ const Page = async (props: {
                     thumbnail={relatedApp.image}
                     category={relatedApp.category}
                     categoryTagStatus={APP_TAG_VARIANTS[relatedApp.category]}
-                    tags={relatedApp.subCategory}
+                    tags={relatedApp.subCategory.map((tag) =>
+                      translateSubcategory(tSubcategory, tag)
+                    )}
                     href={`/apps/${slugify(relatedApp.name)}`}
                     imageSize="large"
                     className="hover:bg-background-highlight/50"

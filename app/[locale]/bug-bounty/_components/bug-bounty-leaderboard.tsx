@@ -39,8 +39,6 @@ const BugBountyLeaderboard = async ({
           const avatarImg = hasGitHub
             ? `${GITHUB_URL}${username}.png?size=40`
             : ""
-          // Also the source of Avatar's initials
-          const avatarAlt = hasGitHub ? `${username} GitHub avatar` : name
 
           let emoji: string | null = null
           if (idx === 0) {
@@ -63,7 +61,7 @@ const BugBountyLeaderboard = async ({
                 <div className="me-4 opacity-40">{idx + 1}</div>
                 <Avatar
                   src={avatarImg}
-                  name={avatarAlt}
+                  name={name}
                   // This meets the Design System requirement, despite the leaderboard item itself being a link
                   href={hasGitHub ? `${GITHUB_URL}${username}` : "#"}
                   // `size-10` is not part of a "size" variant

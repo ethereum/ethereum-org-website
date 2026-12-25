@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server"
+
 import type { Lang } from "@/lib/types"
 
 import PageHero from "@/components/Hero/PageHero"
@@ -15,6 +17,11 @@ const Page = async (props: { params: Promise<{ locale: string }> }) => {
   const params = await props.params
   const { locale } = params
 
+  const t = await getTranslations(
+    "page-contributing-translation-program-acknowledgements"
+  )
+  const tCommon = await getTranslations("common")
+
   const { contributors } = await getAppPageContributorInfo(
     "contributing/translation-program/translatathon/leaderboard",
     locale as Lang
@@ -31,16 +38,21 @@ const Page = async (props: { params: Promise<{ locale: string }> }) => {
           slug: "/contributing/translation-program/translatathon/leaderboard",
         }}
         heroImg={heroImg}
-        title="2025 Ethereum.org Translatathon"
-        description="Final leaderboard from the 2025 Ethereum.org Translatathon."
+        title={t(
+          "page-contributing-translation-program-acknowledgements-translatathon-leaderboard-title"
+        )}
+        description={t(
+          "page-contributing-translation-program-acknowledgements-translatathon-leaderboard-description"
+        )}
       />
 
       <MainArticle className="mx-auto mb-16 w-full max-w-screen-xl px-8 pb-8 lg:pt-16">
         <div className="flex flex-col gap-4">
-          <h2 id="leaderboard">Leaderboard</h2>
+          <h2 id="leaderboard">{tCommon("leaderboard")}</h2>
           <p>
-            This page preserves the historical record of the 2025 ethereum.org
-            Translatathon leaderboard.
+            {t(
+              "page-contributing-translation-program-acknowledgements-translatathon-leaderboard-intro"
+            )}
           </p>
           <Leaderboard />
         </div>
@@ -55,6 +67,10 @@ export async function generateMetadata(props: {
   const params = await props.params
   const { locale } = params
 
+  const t = await getTranslations(
+    "page-contributing-translation-program-acknowledgements"
+  )
+
   return await getMetadata({
     locale,
     slug: [
@@ -63,8 +79,12 @@ export async function generateMetadata(props: {
       "translatathon",
       "leaderboard",
     ],
-    title: "2025 Ethereum.org Translatathon",
-    description: "2025 Ethereum.org Translatathon",
+    title: t(
+      "page-contributing-translation-program-acknowledgements-translatathon-leaderboard-title"
+    ),
+    description: t(
+      "page-contributing-translation-program-acknowledgements-translatathon-leaderboard-description"
+    ),
   })
 }
 

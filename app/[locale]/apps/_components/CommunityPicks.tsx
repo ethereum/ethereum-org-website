@@ -39,7 +39,7 @@ const CommunityPicks = ({
             <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full">
               <Image
                 src={avatar}
-                alt={`${pick.name} profile`}
+                alt=""
                 width={48}
                 height={48}
                 className="h-full w-full object-cover"

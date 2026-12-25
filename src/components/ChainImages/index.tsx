@@ -1,5 +1,5 @@
 import { memo } from "react"
-import { useLocale } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 
 import { ChainName } from "@/lib/types"
 
@@ -44,6 +44,7 @@ const ChainImages = ({
   nested,
   max = Infinity,
 }: ChainImagesProps) => {
+  const t = useTranslations("common")
   const locale = useLocale()
   const renderable = getRenderableChains(chains)
   const filteredChains = renderable.slice(0, max)
@@ -74,7 +75,7 @@ const ChainImages = ({
                   intrinsic size and fetches up to w=1920 for these ~24px icons. */}
               <Image
                 src={chainData?.logo || ""}
-                alt={`${chain} blockchain network`}
+                alt={t("network-logo-alt", { chain })}
                 width={size}
                 height={size}
                 className="block rounded-full"

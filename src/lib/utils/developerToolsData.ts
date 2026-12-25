@@ -388,8 +388,9 @@ export function localizeToolDescriptions(
 
 /**
  * Build the i18n label dictionaries (category / subcategory / tag) keyed by id,
- * derived from the taxonomy. Takes an already-scoped `page-developers-tools`
- * translator so it stays free of any data fetching.
+ * derived from the taxonomy. Category descriptions fall back to the upstream
+ * English text for categories without a key. Takes an already-scoped
+ * `page-developers-tools` translator so it stays free of any data fetching.
  */
 export function buildToolLabels(
   t: Translator,
@@ -402,6 +403,13 @@ export function buildToolLabels(
       category.id,
       t(`page-developers-tools-category-${category.id}-title`),
     ])
+  )
+
+  const categoryDescriptions = Object.fromEntries(
+    categories.map(({ id, description }) => {
+      const key = `page-developers-tools-category-${id}-description`
+      return [id, t.has(key) ? t(key) : description]
+    })
   )
 
   const subcategoryLabels = Object.fromEntries(
@@ -417,5 +425,10 @@ export function buildToolLabels(
     taxonomy.tags.map((tag) => [tag, t(`page-developers-tools-tag-${tag}`)])
   )
 
-  return { categoryLabels, subcategoryLabels, tagLabels }
+  return {
+    categoryLabels,
+    categoryDescriptions,
+    subcategoryLabels,
+    tagLabels,
+  }
 }

@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server"
+import { getLocale, getTranslations } from "next-intl/server"
 
 import type { VideoData } from "@/lib/types"
 
@@ -33,7 +33,7 @@ interface VideoWatchProps {
 const VideoWatch = async ({ slug, startTime, className }: VideoWatchProps) => {
   let data: VideoData | undefined
   try {
-    data = await getVideoData(slug)
+    data = await getVideoData(slug, await getLocale())
   } catch {
     return null
   }
@@ -58,7 +58,7 @@ const VideoWatch = async ({ slug, startTime, className }: VideoWatchProps) => {
       <CardContent spacing="sm">
         <CardTitle size="sm">{frontmatter.title}</CardTitle>
         <CardParagraph>
-          {frontmatter.description.split(/(?<=\.)\s/)[0]}
+          {frontmatter.description.split(/(?<=[.।۔])\s|(?<=。)/)[0]}
         </CardParagraph>
         {hasTranscript && (
           <LinkWithArrow href={`/videos/${slug}/`}>

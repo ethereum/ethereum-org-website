@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl"
+
 import { AppData } from "@/lib/types"
 
 import AppCard from "@/components/AppCard"
@@ -16,6 +18,7 @@ interface AppsHighlightProps {
 }
 
 const AppsHighlight = ({ apps, matomoCategory }: AppsHighlightProps) => {
+  const t = useTranslations("page-apps")
   const cards = apps.slice(0, 3).map((app, index) => (
     <LinkBox
       key={index}
@@ -33,7 +36,7 @@ const AppsHighlight = ({ apps, matomoCategory }: AppsHighlightProps) => {
         <div className="relative mb-2 aspect-[2/1] w-full">
           <Image
             src={app.bannerImage}
-            alt={`${app.name} application banner showing the main interface`}
+            alt={t("page-apps-banner-alt", { name: app.name })}
             fill
             sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 991px) calc(50vw - 24px), 492px"
             className="rounded-xl object-cover"

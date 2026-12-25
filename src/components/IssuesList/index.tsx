@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server"
+
 import type { GHIssue } from "@/lib/types"
 
 import Emoji from "@/components/Emoji"
@@ -17,6 +19,8 @@ type IssuesListProps = {
 }
 
 const IssuesList = async ({ className }: IssuesListProps) => {
+  const t = await getTranslations("common")
+
   let issues: GHIssue[] = []
   try {
     issues = (await getStaticGFIs()) ?? []
@@ -43,7 +47,9 @@ const IssuesList = async ({ className }: IssuesListProps) => {
                   size="sm"
                   href={`https://github.com/${issue.user.login}`}
                 />
-                <p className="text-sm">by {issue.user.login}</p>
+                <p className="text-sm">
+                  {t("by-author", { author: issue.user.login })}
+                </p>
               </HStack>
 
               <InlineLink
