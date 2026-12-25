@@ -14,7 +14,6 @@ export type DashboardBox = {
   title: string
   metric?: React.ReactNode
   items: Item[]
-  className?: string
 }
 
 export type DashboardSection = SectionNavDetails & {

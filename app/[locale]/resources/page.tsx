@@ -15,14 +15,13 @@ import Link from "@/components/ui/Link"
 import { Section } from "@/components/ui/section"
 import TabNav, { StickyContainer } from "@/components/ui/TabNav"
 
-import { cn } from "@/lib/utils/cn"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getMetadata } from "@/lib/utils/metadata"
 import { numberFormat } from "@/lib/utils/numbers"
 
 import { GITHUB_REPO_URL } from "@/lib/constants"
 
-import { ResourceItem, ResourcesContainer } from "./_components/ResourcesUI"
+import { ResourceItem } from "./_components/ResourcesUI"
 import PageJsonLD from "./page-jsonld"
 import { getResources } from "./utils"
 
@@ -37,13 +36,11 @@ const Page = async (props: { params: Promise<PageParams> }) => {
 
   const t = await getTranslations("page-resources")
 
-  // Fetch data using the new data-layer functions (already cached)
   const [growThePieData, blobOverallStats] = await Promise.all([
     getGrowThePieData(),
     getBlobStats(),
   ])
 
-  // Handle null cases - throw error if required data is missing
   if (!growThePieData) {
     throw new Error("Failed to fetch GrowThePie data")
   }
@@ -51,11 +48,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
     throw new Error("Failed to fetch blob stats data")
   }
 
-  const txCostsMedianUsd = growThePieData?.txCostsMedianUsd ?? {
-    error: "No data available",
-  }
-
-  // Extract blob stats directly (getBlobStats returns BlobStats, not wrapped in MetricReturnData)
   const blobStats = {
     avgBlobFee: blobOverallStats.avgBlobFee,
     totalBlobs: numberFormat(locale, {
@@ -65,7 +57,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
   }
 
   const resourceSections = await getResources({
-    txCostsMedianUsd,
+    txCostsMedianUsd: growThePieData.txCostsMedianUsd,
     ...blobStats,
   })
 
@@ -129,12 +121,9 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                     <h2 className="flex-1 text-start font-black">{label}</h2>
                   </div>
                   <Grid columns={2} size="wider" className="lg:gap-y-6">
-                    {boxes.map(({ title, metric, items, className }) => (
+                    {boxes.map(({ title, metric, items }) => (
                       <div
-                        className={cn(
-                          "overflow-hidden rounded-base border shadow-lg",
-                          className
-                        )}
+                        className="overflow-hidden rounded-base border shadow-lg"
                         key={title}
                       >
                         <div className="border-b bg-background px-6 py-4 font-bold">
@@ -142,7 +131,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                         </div>
                         <div className="h-full bg-background bg-linear-to-br from-white to-primary/10 px-2 py-6 dark:from-transparent dark:to-primary/10">
                           {metric && metric}
-                          <ResourcesContainer>
+                          <div className="overflow-hidden rounded-base border bg-background">
                             {items.map(({ className, ...item }) => (
                               <ResourceItem
                                 item={item}
@@ -150,7 +139,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                                 className={className}
                               />
                             ))}
-                          </ResourcesContainer>
+                          </div>
                         </div>
                       </div>
                     ))}

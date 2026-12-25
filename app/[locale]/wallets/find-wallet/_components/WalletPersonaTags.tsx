@@ -1,7 +1,5 @@
 "use client"
 
-import { memo } from "react"
-
 import { Tag } from "@/components/ui/tag"
 
 import { PERSONA_STYLES, type WalletPersonaId } from "@/data/wallets/personas"
@@ -34,4 +32,4 @@ const WalletPersonaTags = ({ personas, labels }: WalletPersonaTagsProps) => {
   )
 }
 
-export default memo(WalletPersonaTags)
+export default WalletPersonaTags

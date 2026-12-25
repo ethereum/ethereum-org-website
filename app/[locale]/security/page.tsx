@@ -1,4 +1,3 @@
-import type { LucideIcon } from "lucide-react"
 import {
   AppWindow,
   CircleCheck,
@@ -196,16 +195,7 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
   ].filter((metric) => !!metric)
 
   // Ordered from the reader down to the protocol: losses concentrate at the top
-  const layers: {
-    id: string
-    icon: LucideIcon
-    /** Tinted icon tile, color-coded per layer */
-    tile: string
-    title: string
-    description: string
-    href: string
-    cta: string
-  }[] = [
+  const layers = [
     {
       id: "you",
       icon: User,

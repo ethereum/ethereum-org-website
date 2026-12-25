@@ -42,18 +42,16 @@ const Page = async (props: { params: Promise<PageParams> }) => {
     locale as Lang
   )
 
-  const sortedReports = reports.sort((a, b) => {
-    const dateA = new Date(a.dateIso)
-    const dateB = new Date(b.dateIso)
-    return dateB.getTime() - dateA.getTime()
-  })
+  const sortedReports = reports.toSorted((a, b) =>
+    b.dateIso.localeCompare(a.dateIso)
+  )
 
   return (
     <>
       <PageJsonLD
         locale={locale}
         contributors={contributors}
-        reports={reports}
+        reports={sortedReports}
       />
 
       <PageHero

@@ -94,14 +94,12 @@ const ReleaseCarousel = () => {
   const [api1, setApi1] = useState<CarouselApi>()
   const [api2, setApi2] = useState<CarouselApi>()
 
-  /**
-   * Which release to open on. Ported from a hand-maintained-date heuristic onto
-   * the store, so "shipped" now means Forkcast recorded the mainnet activation
-   * rather than a date in `releases.tsx` having gone past.
-   */
-  const startIndex = useMemo(() => {
-    const shippedCount = releases.filter(({ shipped }) => shipped).length
+  // Also the "now" boundary on the timeline: releases before it read as shipped
+  // (primary), and the line into this node fades shipped -> upcoming.
+  const shippedCount = releases.filter(({ shipped }) => shipped).length
 
+  // Which release to open on.
+  const startIndex = useMemo(() => {
     // A fork whose mainnet date can no longer move is the most useful thing to
     // land on, however far off it is.
     if (releases.some(({ stage }) => stage === "scheduled")) return shippedCount
@@ -118,17 +116,9 @@ const ReleaseCarousel = () => {
     }
 
     return shippedCount < releases.length ? shippedCount : shippedCount - 1
-  }, [releases])
+  }, [releases, shippedCount])
 
   const [currentIndex, setCurrentIndex] = useState(startIndex)
-
-  // Index of the "now" boundary on the timeline: the number of shipped
-  // releases. Everything before it reads as shipped (primary); the connecting
-  // line into this node fades shipped -> upcoming.
-  const boundaryIndex = useMemo(
-    () => releases.filter(({ shipped }) => shipped).length,
-    [releases]
-  )
 
   useEffect(() => {
     if (!api1 || !api2) {
@@ -186,9 +176,9 @@ const ReleaseCarousel = () => {
                       "h-1 flex-1",
                       index === 0
                         ? "bg-transparent"
-                        : index < boundaryIndex
+                        : index < shippedCount
                           ? "bg-primary"
-                          : index === boundaryIndex
+                          : index === shippedCount
                             ? "bg-linear-to-r from-primary to-primary-low-contrast rtl:bg-linear-to-l"
                             : "bg-primary-low-contrast"
                     )}
@@ -204,7 +194,7 @@ const ReleaseCarousel = () => {
                       "h-1 flex-1",
                       index === releases.length - 1
                         ? "bg-transparent"
-                        : index < boundaryIndex
+                        : index < shippedCount
                           ? "bg-primary"
                           : "bg-primary-low-contrast"
                     )}
@@ -325,9 +315,7 @@ const ReleaseCarousel = () => {
                     {t("page-roadmap-release-main-features")}
                   </h3>
 
-                  {typeof release.content === "function"
-                    ? release.content(t)
-                    : release.content}
+                  {release.content}
 
                   <div className="flex flex-row gap-4" data-flow="cta">
                     {release.href && (

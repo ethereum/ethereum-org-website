@@ -33,7 +33,7 @@ export interface Release {
    * discoverable. That is an editorial choice, not a fact that can go stale.
    */
   releaseName: string
-  content: React.ReactNode | ((t: TranslationFunction) => React.ReactNode)
+  content: React.ReactNode
   href?: string
 }
 

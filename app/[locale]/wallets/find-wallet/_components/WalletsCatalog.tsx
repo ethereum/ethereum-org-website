@@ -11,7 +11,9 @@ import {
 } from "react"
 
 import { useCatalogModal } from "@/components/CatalogDetailModal"
-import FilterableCatalog from "@/components/FilterableCatalog"
+import FilterableCatalog, {
+  type FilterableCatalogLabels,
+} from "@/components/FilterableCatalog"
 import CatalogFiltersHeader from "@/components/FilterableCatalog/CatalogFiltersHeader"
 import type {
   CatalogFilterState,
@@ -38,6 +40,7 @@ import WalletFilters, {
   NETWORKS_KEY,
   PURCHASES_KEY,
   trackFiltersReset,
+  type WalletFiltersLabels,
 } from "./WalletFilters"
 import WalletPersonaCards, {
   type WalletPersonaCard,
@@ -53,23 +56,8 @@ const trackEmptyStateReset = () =>
 
 /** Built on the server so no i18n runtime ships to the browser. */
 export type WalletCatalogLabels = {
-  catalog: {
-    searchPlaceholder: string
-    resultsLabel: string
-    noResults: string
-    noResultsDesc: string
-    resetLabel: string
-    filtersToggle: string
-    applyLabel: string
-    closeLabel: string
-  }
-  filter: {
-    device: string
-    buySell: string
-    network: string
-    language: string
-    advanced: string
-  }
+  catalog: Required<FilterableCatalogLabels>
+  filter: WalletFiltersLabels
   header: { filters: string; reset: string }
   personaCards: { legend: string; countAvailable: string }
   modal: WalletModalLabels
@@ -374,11 +362,7 @@ export default function WalletsCatalog({
 
   // Empty-state reset clears every base filter; the persona cards follow, being derived.
   const onReset = useCallback(() => {
-    setSelection((prev) => {
-      const next = { ...prev }
-      for (const key of ALL_FILTER_KEYS) delete next[key]
-      return next
-    })
+    setSelection({})
     trackEmptyStateReset()
   }, [])
 

@@ -106,11 +106,7 @@ const CommunityStories = ({ stories }: CommunityStoriesProps) => {
       {storiesToShow < filteredStories.length && (
         <div className="flex justify-center">
           <Button
-            onClick={() =>
-              setStoriesToShow((n) =>
-                Math.min(n + STORIES_SHOWN, filteredStories.length)
-              )
-            }
+            onClick={() => setStoriesToShow((n) => n + STORIES_SHOWN)}
             className="max-sm:w-full"
             variant="outline"
             customEventOptions={{

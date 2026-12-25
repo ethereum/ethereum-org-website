@@ -34,7 +34,6 @@ type SortOrder = "newest" | "oldest" | "az"
 type Category = {
   key: string
   labelKey: string
-  tags: readonly string[]
 }
 
 interface VideoGalleryFilterProps {
@@ -57,24 +56,19 @@ const VideoGalleryFilter = ({
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = {}
     for (const category of categories) {
-      counts[category.key] = getVideosByCategory(videos, [
-        ...category.tags,
-      ]).length
+      counts[category.key] = getVideosByCategory(videos, [category.key]).length
     }
     return counts
   }, [videos, categories])
 
-  // Filter by category
-  const categoryFiltered = useMemo(() => {
-    if (!selectedCategory) return videos
+  const categoryFiltered = useMemo(
+    () =>
+      selectedCategory
+        ? getVideosByCategory(videos, [selectedCategory])
+        : videos,
+    [videos, selectedCategory]
+  )
 
-    const category = categories.find((c) => c.key === selectedCategory)
-    if (!category) return videos
-
-    return getVideosByCategory(videos, [...category.tags])
-  }, [videos, categories, selectedCategory])
-
-  // Filter by search query
   const searchFiltered = useMemo(() => {
     if (!searchQuery.trim()) return categoryFiltered
 
@@ -87,7 +81,6 @@ const VideoGalleryFilter = ({
     })
   }, [categoryFiltered, searchQuery])
 
-  // Sort
   const sortedVideos = useMemo(() => {
     const sorted = [...searchFiltered]
     switch (sortOrder) {
@@ -101,8 +94,6 @@ const VideoGalleryFilter = ({
         )
       case "az":
         return sorted.sort((a, b) => a.title.localeCompare(b.title))
-      default:
-        return sorted
     }
   }, [searchFiltered, sortOrder])
 
@@ -129,9 +120,7 @@ const VideoGalleryFilter = ({
 
   return (
     <div className="space-y-6">
-      {/* Toolbar: Category pills + Search + Sort */}
       <div className="space-y-4">
-        {/* Category filter pills */}
         <div className="flex flex-wrap gap-2">
           <TagButton
             variant={selectedCategory === null ? "solid" : "outline"}
@@ -157,9 +146,7 @@ const VideoGalleryFilter = ({
           })}
         </div>
 
-        {/* Search + Sort row */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-          {/* Search input */}
           <div className="relative w-full sm:max-w-xs">
             <Search className="pointer-events-none absolute inset-s-3 top-1/2 size-4 -translate-y-1/2 text-body-medium" />
             <Input
@@ -183,7 +170,6 @@ const VideoGalleryFilter = ({
             )}
           </div>
 
-          {/* Sort dropdown */}
           <Select
             value={sortOrder}
             onValueChange={(value) => setSortOrder(value as SortOrder)}
@@ -204,7 +190,6 @@ const VideoGalleryFilter = ({
         </div>
       </div>
 
-      {/* Active filter strip */}
       {hasActiveFilters && (
         <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
           <span className="text-xs text-body-medium">
@@ -260,7 +245,6 @@ const VideoGalleryFilter = ({
         </div>
       )}
 
-      {/* Filtered video grid */}
       {sortedVideos.length === 0 ? (
         <div className="p-12 text-center">
           <p className="text-body-medium">{t("page-videos-no-results")}</p>
