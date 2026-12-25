@@ -237,7 +237,8 @@ const SignInDialog = ({ trigger, onSignedIn }: SignInDialogProps) => {
 
   const run = async (
     action: () => Promise<{ error: unknown } | void>,
-    onFailed = () => setError(t("account-error")),
+    // Runs for a closed prompt too
+    onFailed?: () => void,
     newAccount = false
   ) => {
     setBusy(true)
@@ -248,8 +249,10 @@ const SignInDialog = ({ trigger, onSignedIn }: SignInDialogProps) => {
       // A rate limit: retrying now only fails again
       if (result?.error && (result.error as { status?: number }).status === 429)
         setError(t("account-error-busy"))
-      else if (result?.error) onFailed()
-      else await finish(newAccount)
+      else if (result?.error) {
+        if (onFailed) onFailed()
+        else if (!isCancelled(result.error)) setError(t("account-error"))
+      } else await finish(newAccount)
     } catch (caught) {
       if (!isCancelled(caught)) setError(t("account-error"))
     } finally {

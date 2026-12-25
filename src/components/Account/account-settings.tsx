@@ -95,9 +95,10 @@ const AccountSettings = ({ onLeave }: AccountSettingsProps) => {
       requestJson<WalletItem[]>("/api/auth/wallet/list"),
       requestJson<SessionItem[]>("/api/auth/sessions/list"),
     ])
-    setPasskeys(p.data ?? [])
-    setWallets(w.data ?? [])
-    setSessions(s.data ?? [])
+    // A refused request carries an error body, not a list
+    if (p.ok) setPasskeys(p.data ?? [])
+    if (w.ok) setWallets(w.data ?? [])
+    if (s.ok) setSessions(s.data ?? [])
   }, [])
 
   useEffect(() => {
@@ -123,7 +124,11 @@ const AccountSettings = ({ onLeave }: AccountSettingsProps) => {
     report(null)
     try {
       const result = await action()
-      if (result && (result.error || result.ok === false))
+      if (
+        result &&
+        (result.error || result.ok === false) &&
+        !isCancelled(result.error)
+      )
         report(t("account-error"))
       await load()
     } catch (caught) {
