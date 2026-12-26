@@ -23,6 +23,7 @@ export default async function OpenAccessPageJsonLD({
 }) {
   const t = await getTranslations("page-open-access")
   const tCommon = await getTranslations("common")
+  const tDevelopers = await getTranslations("page-developers-index")
 
   const url = normalizeUrlForJsonLd(locale, `/open-access/`)
 
@@ -67,7 +68,7 @@ export default async function OpenAccessPageJsonLD({
         about: [
           {
             "@type": "Thing",
-            name: t("page-open-access-censorship-resistance-title"),
+            name: tDevelopers("page-developers-why-grid-censorship-heading"),
             description: t(
               "page-open-access-censorship-resistance-description-1"
             ),
