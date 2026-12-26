@@ -31,7 +31,7 @@ import LessonPlayer from "./lesson-player"
 import { chunkyButton, chunkyButtonSecondary, lessonThemeStyle } from "./theme"
 
 import { courseHref, EXAM_ID, EXAM_PASS_MARK } from "@/lib/courses/constants"
-import { EXAM_ATTEMPT_TTL_MS, MIN_ANSWER_MS } from "@/lib/courses/rules"
+import { EXAM_ATTEMPT_TTL_MS } from "@/lib/courses/rules"
 
 interface Attempt {
   attemptId: string
@@ -80,7 +80,7 @@ const ExamGate = ({
   const locale = useLocale()
   const { status, ended } = useAccount()
   const [gate, setGate] = useState<Gate>({ kind: "loading" })
-  const lastAnswerAt = useRef(0)
+  const nextSaveAt = useRef(0)
 
   // Opening the page only resumes an unfinished attempt: a new one starts,
   // and counts toward the day's, from the intro's button
@@ -93,10 +93,9 @@ const ExamGate = ({
         }
       >("/api/courses/exams/start", { courseId, resumeOnly })
       const data = result.data
-      if (result.ok && data?.attemptId) {
-        lastAnswerAt.current = Date.now()
+      if (result.ok && data?.attemptId)
         setGate({ kind: "ready", attempt: data })
-      } else if (result.ok && data)
+      else if (result.ok && data)
         setGate({ kind: "intro", attemptsLeft: data.attemptsLeft })
       else if (result.status === 429 && data?.retryAt)
         setGate({ kind: "limit", retryAt: data.retryAt })
@@ -273,18 +272,17 @@ const ExamGate = ({
       ])
     ),
     submit: async (questionId, optionIds) => {
-      // The server refuses answers sooner than MIN_ANSWER_MS apart
-      const wait = MIN_ANSWER_MS + 150 - (Date.now() - lastAnswerAt.current)
+      // The last save said when the next one opens (`answerSlot`)
+      const wait = nextSaveAt.current - performance.now()
       if (wait > 0) await sleep(wait)
       for (let tries = 0; tries < 3; tries++) {
-        const result = await requestJson<{ retryAfterMs?: number } & Expired>(
-          "/api/courses/exams/answer",
-          {
-            attemptId: attempt.attemptId,
-            questionId,
-            optionIds,
-          }
-        )
+        const result = await requestJson<
+          { nextAfterMs?: number; retryAfterMs?: number } & Expired
+        >("/api/courses/exams/answer", {
+          attemptId: attempt.attemptId,
+          questionId,
+          optionIds,
+        })
         if (result.status === 425) {
           await sleep((result.data?.retryAfterMs ?? 500) + 100)
           continue
@@ -294,7 +292,7 @@ const ExamGate = ({
           return false
         }
         if (!result.ok) return false
-        lastAnswerAt.current = Date.now()
+        nextSaveAt.current = performance.now() + (result.data?.nextAfterMs ?? 0)
         return true
       }
       return false
