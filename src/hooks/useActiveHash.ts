@@ -32,14 +32,7 @@ export const useActiveHash = (
       }
     })
 
-    return () => {
-      itemIds?.forEach((id) => {
-        const element = document.getElementById(id)
-        if (element !== null) {
-          observer.unobserve(element)
-        }
-      })
-    }
+    return () => observer.disconnect()
   }, [itemIds, rootMargin])
 
   return activeHash
