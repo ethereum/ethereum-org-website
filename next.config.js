@@ -261,6 +261,9 @@ module.exports = (phase) => {
       ...experimental,
       // Restore client-side Router Cache durations to Next 14 defaults
       staleTimes: { dynamic: 30, static: 300 },
+      // The Netlify function starts Next inside its first request, so preloading
+      // every route would make that visitor wait for code they don't need.
+      preloadEntriesOnStart: false,
     },
   }
 
