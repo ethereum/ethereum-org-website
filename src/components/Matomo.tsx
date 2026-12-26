@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
-import { init, push } from "@socialgouv/matomo-next"
 
 import {
   AUTOMATION_DIMENSION_ID,
   detectAutomation,
+  init,
   isOptedOut,
+  push,
 } from "@/lib/utils/matomo"
 
 // Module-level flag to prevent double initialization in React Strict Mode
@@ -44,7 +45,7 @@ export default function Matomo() {
   }, [])
 
   /**
-   * The @socialgouv/matomo-next does not work with next 13
+   * Page views for client navigations: init only tracks the first load
    * Code from https://github.com/SocialGouv/matomo-next/issues/99
    */
   useEffect(() => {
