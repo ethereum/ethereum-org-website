@@ -108,11 +108,7 @@ const TopApps = ({ appsData }: TopAppsProps) => {
                     <div className="flex items-center gap-2">
                       <div className="rounded-lg border p-2">
                         {(() => {
-                          // Find the category data by matching the name
-                          const categoryData = Object.values(
-                            appsCategories
-                          ).find((cat) => cat.name === category)
-                          const CategoryIcon = categoryData?.icon
+                          const CategoryIcon = appsCategories[category].icon
                           return CategoryIcon ? (
                             <CategoryIcon className="h-6 w-6" />
                           ) : (

@@ -165,7 +165,7 @@ export const stakingConsiderations: Record<
       caution: "page-staking-considerations-saas-7-caution",
       warning: "page-staking-considerations-saas-7-warning",
       icon: "MultiClient",
-      eventName: "clicked saas diverse consensus clients",
+      eventName: "clicked saas diverse execution clients",
     },
     {
       title: "page-staking-considerations-saas-8-title",
@@ -174,7 +174,7 @@ export const stakingConsiderations: Record<
       caution: "page-staking-considerations-saas-8-caution",
       warning: "page-staking-considerations-saas-8-warning",
       icon: "MultiClient",
-      eventName: "clicked saas diverse execution clients",
+      eventName: "clicked saas diverse consensus clients",
     },
     {
       title: "page-staking-considerations-solo-8-title",

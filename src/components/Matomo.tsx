@@ -6,8 +6,10 @@ import { init, push } from "@socialgouv/matomo-next"
 
 import {
   AUTOMATION_DIMENSION_ID,
+  clearMatomoOptOutCache,
   detectAutomation,
   isOptedOut,
+  MATOMO_LS_KEY,
 } from "@/lib/utils/matomo"
 
 // Module-level flag to prevent double initialization in React Strict Mode
@@ -41,6 +43,17 @@ export default function Matomo() {
       push(["alwaysUseSendBeacon"])
       matomoInitialized = true
     }
+  }, [])
+
+  // Opting out in one tab must also stop the others, which this event reaches
+  useEffect(() => {
+    const handleStorage = ({ key }: StorageEvent) => {
+      if (key !== MATOMO_LS_KEY) return
+      clearMatomoOptOutCache()
+      if (isOptedOut()) push(["requireConsent"])
+    }
+    window.addEventListener("storage", handleStorage)
+    return () => window.removeEventListener("storage", handleStorage)
   }, [])
 
   /**

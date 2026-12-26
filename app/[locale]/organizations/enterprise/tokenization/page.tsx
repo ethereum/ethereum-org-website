@@ -211,7 +211,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
             </p>
             <ComparisonTable
               caption={t(
-                "page-organizations-enterprise-tokenization-compare-title"
+                "page-organizations-enterprise-tokenization-compare-caption"
               )}
               rowHeader={t(
                 "page-organizations-enterprise-tokenization-compare-col-functions"

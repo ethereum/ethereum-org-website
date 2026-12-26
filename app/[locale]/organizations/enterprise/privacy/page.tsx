@@ -345,7 +345,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
               </div>
               <ComparisonTable
                 caption={t(
-                  "page-organizations-enterprise-privacy-compare-title"
+                  "page-organizations-enterprise-privacy-compare-caption"
                 )}
                 columns={[
                   t("page-organizations-enterprise-privacy-compare-col-trust"),
