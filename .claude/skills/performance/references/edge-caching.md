@@ -12,6 +12,8 @@ Netlify Edge uses per-node LRU caching; low-traffic entries get evicted regardle
 
 3. **Cache translation/metadata registries** instead of re-reading from disk per request. Same pattern as `cachedStaticPages`.
 
+4. **Load route code on demand in the Netlify function** (`experimental.preloadEntriesOnStart: false` in `next.config.js`). `@netlify/plugin-nextjs` creates the Next server inside the first request of a cold instance, so Next's default preload of every route is time that visitor waits. Each route then loads on its own first hit.
+
 ## DON'T
 
 - Do NOT give a route that reads `public/content` a finite-`revalidate` getter (`createCachedGetter(..., 86400)`). The route becomes ISR, and `public/content` is not in the Netlify server function, so on-demand renders 404. Use a `revalidate: false` getter or add an `outputFileTracingIncludes` entry (SHA `e4d7a342c`, `bd9732ae0`, `e61afdbe2`; `docs/solutions/integration-issues/netlify-isr-404-async-server-components.md`).
