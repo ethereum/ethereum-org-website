@@ -15,6 +15,10 @@ FROM (
   SELECT to_address FROM \`bigquery-public-data.crypto_ethereum.transactions\` WHERE to_address IS NOT NULL
 )`
 
+// BigQuery holds each request open this long while the query runs
+const LONG_POLL_MS = 60_000
+const REQUEST_TIMEOUT_MS = 90_000
+
 // Per-query cost ceiling
 const MAX_BYTES_BILLED = String(400 * 1024 ** 3)
 
@@ -48,8 +52,9 @@ export async function fetchAccountHolders(): Promise<MetricReturnData> {
       useLegacySql: false,
       maximumBytesBilled: MAX_BYTES_BILLED,
       requestId: crypto.randomUUID(),
-      timeoutMs: 60_000,
+      timeoutMs: LONG_POLL_MS,
     }),
+    timeoutInMs: REQUEST_TIMEOUT_MS,
   })
 
   for (;;) {
@@ -67,8 +72,8 @@ export async function fetchAccountHolders(): Promise<MetricReturnData> {
     }
     const { jobId, location } = json.jobReference
     response = await fetchRetry(
-      `${api}/queries/${jobId}?location=${location}&timeoutMs=60000`,
-      { headers }
+      `${api}/queries/${jobId}?location=${location}&timeoutMs=${LONG_POLL_MS}`,
+      { headers, timeoutInMs: REQUEST_TIMEOUT_MS }
     )
   }
 }
