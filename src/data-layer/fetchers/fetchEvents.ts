@@ -8,6 +8,7 @@ import {
 import { slugify } from "@/lib/utils/url"
 
 import { uploadToS3 } from "../s3"
+import { get } from "../storage"
 
 import { fetchRetry } from "./fetchRetry"
 
@@ -82,14 +83,29 @@ export async function fetchEvents(): Promise<EventItem[]> {
   }
 }
 
+// Not the id: it is blank for non-Latin titles, and recurring events share it
+const getStoredKey = (event: EventItem) =>
+  [event.title, event.startTime, event.link].join("|")
+
 async function uploadEventImages(events: EventItem[]): Promise<EventItem[]> {
+  const previous = (await get<EventItem[]>(FETCH_EVENTS_TASK_ID)) ?? []
+  const previousByKey = new Map(
+    previous.map((event) => [getStoredKey(event), event])
+  )
+
   return Promise.all(
     events.map(async (event) => {
+      // Keep the stored image when the upload fails
+      const stored = previousByKey.get(getStoredKey(event))
       const logoImage = event.logoImage
-        ? ((await uploadToS3(event.logoImage, "events/logos")) ?? "")
+        ? ((await uploadToS3(event.logoImage, "events/logos")) ??
+          stored?.logoImage ??
+          "")
         : event.logoImage
       const bannerImage = event.bannerImage
-        ? ((await uploadToS3(event.bannerImage, "events/banners")) ?? "")
+        ? ((await uploadToS3(event.bannerImage, "events/banners")) ??
+          stored?.bannerImage ??
+          "")
         : event.bannerImage
 
       return { ...event, logoImage, bannerImage }

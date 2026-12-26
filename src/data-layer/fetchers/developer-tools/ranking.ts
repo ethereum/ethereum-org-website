@@ -4,6 +4,8 @@ import type {
   DeveloperToolsRepoLink,
 } from "@/lib/types"
 
+import { fetchRetry } from "@/data-layer/fetchers/fetchRetry"
+
 const DEPENDENCY_GRAPH_URL =
   "https://raw.githubusercontent.com/deepfunding/dependency-graph/main/datasets/gg24-phase2/seedReposWithDependenciesAndWeights.json"
 
@@ -316,24 +318,18 @@ export async function rankDeveloperToolsResources(
   resources: BuilderResourcesCatalogResource[]
   ranking: DeveloperToolsRankingMetadata
 }> {
-  let seedGraph: Record<string, unknown> = {}
-  try {
-    const response = await fetch(DEPENDENCY_GRAPH_URL)
-    if (response.ok) {
-      seedGraph = (await response.json()) as Record<string, unknown>
-    } else {
-      console.warn(
-        `Dependency graph fetch failed with status ${response.status}; continuing without official scores`
-      )
-    }
-  } catch (error) {
-    console.warn(
-      "Dependency graph fetch failed; continuing without official scores",
-      error
+  // Every score derives from this graph, so ranking without it would overwrite
+  // the last good ranking with zeros.
+  const response = await fetchRetry(DEPENDENCY_GRAPH_URL)
+  if (!response.ok) {
+    throw new Error(
+      `Dependency graph fetch failed with status ${response.status}`
     )
   }
-
-  const officialScores = calculateOfficialScores(seedGraph)
+  const officialScores = calculateOfficialScores(await response.json())
+  if (officialScores.size === 0) {
+    throw new Error("Dependency graph contains no repos")
+  }
 
   const trainingPopularitySignals: number[] = []
   const trainingOfficialScores: number[] = []
@@ -432,9 +428,15 @@ export async function rankDeveloperToolsResources(
       })
 
     const scoredRepoValues = repoScores
+      .filter((repoScore) => repoScore.source !== "unscored")
       .map((repoScore) => repoScore.score)
-      .filter((score) => score > 0)
-    const rawScore = scoredRepoValues.reduce((sum, value) => sum + value, 0)
+    const positiveValues = scoredRepoValues.filter((score) => score > 0)
+    // Penalties can push every repo to zero or below; keep the best of those so
+    // the tool ranks low instead of passing for one without data.
+    const rawScore =
+      positiveValues.length === 0 && scoredRepoValues.length > 0
+        ? Math.max(...scoredRepoValues)
+        : positiveValues.reduce((sum, value) => sum + value, 0)
 
     const hasOfficial = repoScores.some(
       (repoScore) => repoScore.source === "official-weight"
@@ -461,14 +463,15 @@ export async function rankDeveloperToolsResources(
   })
 
   const rawScores = scoredResources
+    .filter((entry) => entry.scoreSource !== "unscored")
     .map((entry) => entry.rawScore)
-    .filter((score) => score > 0)
   const medianFallbackScore = median(rawScores)
 
   const sortedByFinalScore = scoredResources
     .map((entry) => ({
       ...entry,
-      finalScore: entry.rawScore > 0 ? entry.rawScore : medianFallbackScore,
+      finalScore:
+        entry.scoreSource === "unscored" ? medianFallbackScore : entry.rawScore,
     }))
     .sort((a, b) => b.finalScore - a.finalScore)
 
