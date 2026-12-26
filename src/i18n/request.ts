@@ -1,4 +1,3 @@
-import { merge } from "lodash"
 import { notFound } from "next/navigation"
 import * as rootParams from "next/root-params"
 import { hasLocale } from "next-intl"
@@ -6,7 +5,7 @@ import { getRequestConfig } from "next-intl/server"
 
 import { routing } from "./routing"
 
-import { loadMessages } from "@/lib/i18n/loadMessages"
+import { loadMessagesWithFallback } from "@/lib/i18n/loadMessages"
 
 export default getRequestConfig(async ({ locale }) => {
   // Only read from `next/root-params` if no explicit
@@ -20,13 +19,9 @@ export default getRequestConfig(async ({ locale }) => {
     }
   }
 
-  const allLocaleMessages = await loadMessages(locale)
-  const allDefaultMessages = await loadMessages(routing.defaultLocale)
-  const messages = merge({}, allDefaultMessages, allLocaleMessages)
-
   return {
     locale,
-    messages,
+    messages: await loadMessagesWithFallback(locale),
     onError: () => {
       // Suppress errors by default, enable if needed to debug
       // console.error(error)

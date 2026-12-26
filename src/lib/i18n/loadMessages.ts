@@ -2,6 +2,8 @@ import fs from "fs"
 import { readFile } from "fs/promises"
 import path from "path"
 
+import { isEmpty, merge } from "lodash"
+
 import { DEFAULT_LOCALE, INTL_JSON_DIR, LOCALES_CODES } from "@/lib/constants"
 
 interface IntlMessages {
@@ -49,6 +51,28 @@ export async function loadMessages(locale: string) {
 
   messagesCache[locale] = messages
   return messages
+}
+
+const mergedMessagesCache: Record<string, Record<string, IntlMessages>> = {}
+
+/**
+ * A locale's messages with English filling the gaps. Merging walks every key on
+ * the site, so each locale keeps one result that all renders share: read-only.
+ */
+export async function loadMessagesWithFallback(locale: string) {
+  const defaultMessages = await loadMessages(DEFAULT_LOCALE)
+  if (locale === DEFAULT_LOCALE) return defaultMessages
+
+  const localeMessages = await loadMessages(locale)
+  // Unknown locales (bot probes) load as empty: keeping a full copy for each
+  // would grow memory without limit.
+  if (isEmpty(localeMessages)) return defaultMessages
+
+  return (mergedMessagesCache[locale] ??= merge(
+    {},
+    defaultMessages,
+    localeMessages
+  ))
 }
 
 const readEthereumName = async (locale: string) => {
