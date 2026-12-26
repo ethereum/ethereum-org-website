@@ -37,7 +37,7 @@ import { getBlogFallbackHero } from "@/lib/utils/blog"
 import { cn } from "@/lib/utils/cn"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { formatDate } from "@/lib/utils/date"
-import { formatEventDate } from "@/lib/utils/events"
+import { formatEventDate, getEventKey } from "@/lib/utils/events"
 import { getEventLocation } from "@/lib/utils/events"
 import { getBlogPostsData } from "@/lib/utils/md"
 import { getMetadata } from "@/lib/utils/metadata"
@@ -706,7 +706,7 @@ const DevelopersPage = async (props: { params: Promise<PageParams> }) => {
 
                 return (
                   <EdgeScrollItem
-                    key={event.id}
+                    key={getEventKey(event)}
                     asChild
                     className={cn(
                       "ms-4 w-[calc(100%-4rem)] max-w-md md:min-w-96 md:flex-1 lg:max-w-[33%]",

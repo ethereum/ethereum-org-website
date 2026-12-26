@@ -92,7 +92,7 @@ const CatalogItemNext = async ({ item }: { item: CatalogItem }) => {
         <LinkOverlay
           href={item.next.href}
           className="text-primary no-underline group-hover:text-primary-hover"
-          matomoEvent={detailEvent(item, "see_next")}
+          customEventOptions={detailEvent(item, "see_next")}
         >
           {item.next.name}
         </LinkOverlay>

@@ -7,8 +7,16 @@ import LagosHubBanner from "@/public/images/community/hubs/lagos-hub-banner.png"
 import LondonHubBanner from "@/public/images/community/hubs/london-hub-banner.png"
 import RomeHubBanner from "@/public/images/community/hubs/rome-hub-banner.png"
 
+export type CommunityHubId =
+  | "berlin"
+  | "buenos-aires"
+  | "hong-kong"
+  | "lagos"
+  | "london"
+  | "rome"
+
 export type CommunityHub = {
-  id: string
+  id: CommunityHubId
   location: string
   descriptionKey: string
   cadenceKey: string

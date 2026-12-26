@@ -9,7 +9,7 @@ import { ButtonLink } from "@/components/ui/buttons/Button"
 import { Grid } from "@/components/ui/grid"
 import Input from "@/components/ui/input"
 
-import { sanitize } from "../utils"
+import { getEventKey, matchesEventSearch } from "@/lib/utils/events"
 
 import EventCard from "./event-card"
 import NoResultsAlert from "./no-results-alert"
@@ -26,19 +26,14 @@ export default function FilterEvents({ events }: FilterProps) {
   const [filter, setFilter] = useState<string>("")
 
   const filterEvents = (query: string): EventItem[] => {
-    if (!query) return events
+    if (!query.trim()) return events
 
     return events.filter((e) => {
       const isOnline = e.isOnline ? t("page-events-tag-online") : ""
-      const searchable = [
-        e.title,
-        e.location,
-        e.continent,
-        isOnline,
-        ...e.tags,
-      ].join(" ")
-
-      return sanitize(searchable).includes(sanitize(query))
+      return matchesEventSearch(
+        [e.title, e.location, e.continent, isOnline, ...e.tags],
+        query
+      )
     })
   }
 
@@ -46,50 +41,8 @@ export default function FilterEvents({ events }: FilterProps) {
     setFilter(event.target.value)
   }
 
+  const hasQuery = !!filter.trim()
   const filteredEvents = filterEvents(filter)
-
-  const Results = () => {
-    if (!filter) return <></>
-
-    if (!filteredEvents.length)
-      return (
-        <NoResultsAlert variant="center">
-          {t("page-events-search-no-results")}
-        </NoResultsAlert>
-      )
-
-    return (
-      <>
-        <Grid columns={3} className="text-start">
-          {filteredEvents.slice(0, MAX_RESULTS).map((event) => (
-            <EventCard
-              key={event.id}
-              event={event}
-              variant="grid"
-              locale={locale}
-              showTypeTag
-              customEventOptions={{
-                eventCategory: "Events",
-                eventAction: "events_clicked",
-                eventName: "search results",
-              }}
-            />
-          ))}
-        </Grid>
-        {filteredEvents.length > MAX_RESULTS && (
-          <div className="flex justify-center">
-            <ButtonLink
-              href={`/community/events/search?q=${encodeURIComponent(filter)}`}
-              size="lg"
-              className="max-md:w-full"
-            >
-              {t("page-events-see-all")} ({filteredEvents.length})
-            </ButtonLink>
-          </div>
-        )}
-      </>
-    )
-  }
 
   return (
     <>
@@ -107,7 +60,43 @@ export default function FilterEvents({ events }: FilterProps) {
         </span>
       </div>
 
-      <Results />
+      {hasQuery && !filteredEvents.length && (
+        <NoResultsAlert variant="center">
+          {t("page-events-search-no-results")}
+        </NoResultsAlert>
+      )}
+
+      {hasQuery && filteredEvents.length > 0 && (
+        <>
+          <Grid columns={3} className="text-start">
+            {filteredEvents.slice(0, MAX_RESULTS).map((event) => (
+              <EventCard
+                key={getEventKey(event)}
+                event={event}
+                variant="grid"
+                locale={locale}
+                showTypeTag
+                customEventOptions={{
+                  eventCategory: "Events",
+                  eventAction: "events_clicked",
+                  eventName: "search results",
+                }}
+              />
+            ))}
+          </Grid>
+          {filteredEvents.length > MAX_RESULTS && (
+            <div className="flex justify-center">
+              <ButtonLink
+                href={`/community/events/search?q=${encodeURIComponent(filter)}`}
+                size="lg"
+                className="max-md:w-full"
+              >
+                {t("page-events-see-all")} ({filteredEvents.length})
+              </ButtonLink>
+            </div>
+          )}
+        </>
+      )}
     </>
   )
 }

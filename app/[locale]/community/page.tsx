@@ -33,7 +33,7 @@ import { Section, SectionContent } from "@/components/ui/section"
 
 import { cn } from "@/lib/utils/cn"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
-import { mapEventTranslations } from "@/lib/utils/events"
+import { getEventKey, mapEventTranslations } from "@/lib/utils/events"
 import { getStoriesData } from "@/lib/utils/md"
 import { getMetadata } from "@/lib/utils/metadata"
 import { formatCompactNumber, numberFormat } from "@/lib/utils/numbers"
@@ -270,7 +270,7 @@ export default async function Page(props: { params: Promise<PageParams> }) {
               <Grid columns={3}>
                 {conferences.map((event) => (
                   <EventCard
-                    key={event.id}
+                    key={getEventKey(event)}
                     event={event}
                     variant="grid"
                     locale={locale}
