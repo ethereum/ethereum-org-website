@@ -47,6 +47,7 @@ type Gate =
   | { kind: "limit"; retryAt: string }
   | { kind: "expired" }
   | { kind: "unavailable" }
+  | { kind: "unreachable" }
 
 /** What the server says when an attempt ran out of time */
 interface Expired {
@@ -78,7 +79,7 @@ const ExamGate = ({
 }: ExamGateProps) => {
   const t = useTranslations("page-courses")
   const locale = useLocale()
-  const { status, ended } = useAccount()
+  const { status, ended, unreachable, refetch } = useAccount()
   const [gate, setGate] = useState<Gate>({ kind: "loading" })
   const lastAnswerAt = useRef(0)
 
@@ -100,7 +101,7 @@ const ExamGate = ({
         setGate({ kind: "intro", attemptsLeft: data.attemptsLeft })
       else if (result.status === 429 && data?.retryAt)
         setGate({ kind: "limit", retryAt: data.retryAt })
-      else setGate({ kind: "unavailable" })
+      else setGate({ kind: result.status ? "unavailable" : "unreachable" })
     },
     [courseId]
   )
@@ -108,6 +109,14 @@ const ExamGate = ({
   useEffect(() => {
     if (status === "signed-in") void start(true)
   }, [status, start])
+
+  const [retrying, setRetrying] = useState(false)
+  /** The session check again, after it got no answer */
+  const recheck = async () => {
+    setRetrying(true)
+    await refetch()
+    setRetrying(false)
+  }
 
   // Ungraded and still counted: another go if today allows, else tomorrow
   const expire = (data: Expired | null) =>
@@ -151,6 +160,24 @@ const ExamGate = ({
   const iconClass = "size-10"
 
   if (
+    !retrying &&
+    (unreachable || (status === "signed-in" && gate.kind === "unreachable"))
+  )
+    return frame(
+      <ServerOff className={iconClass} aria-hidden />,
+      t("page-courses-exam-unavailable-title"),
+      t("page-courses-exam-request-failed"),
+      <Button
+        variant="ghost"
+        className={cn(chunkyButton, "w-full")}
+        onClick={() => void (unreachable ? recheck() : start(true))}
+      >
+        {t("page-courses-try-again")}
+      </Button>
+    )
+
+  if (
+    retrying ||
     status === "loading" ||
     (status === "signed-in" && gate.kind === "loading")
   )
