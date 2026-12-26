@@ -4,6 +4,7 @@ import FeedbackWidget from "@/components/FeedbackWidget/lazy"
 import Footer from "@/components/Footer"
 import KeyboardShortcuts from "@/components/KeyboardShortcuts"
 import Nav from "@/components/Nav"
+import PointerLockShield from "@/components/PointerLockShield"
 import SkipLink from "@/components/SkipLink"
 import TranslationBanner from "@/components/TranslationBanner"
 
@@ -29,6 +30,8 @@ export const BaseLayout = async ({
       {children}
 
       <Footer lastDeployLocaleTimestamp={lastDeployLocaleTimestamp} />
+
+      <PointerLockShield />
     </div>
     {/**
      * The Feedback Widget is positioned below the container to ensure it is not affecting the

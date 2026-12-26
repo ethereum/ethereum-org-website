@@ -99,15 +99,15 @@
 
 /* While a modal menu, select or dialog is open, Radix sets `pointer-events: none`
    on <body>. It inherits, so every element of the page would restyle on open and
-   on close. The page root keeps `auto` and puts a shield over itself instead:
-   above page content (up to z-banner), below every overlay (z-overlay and up).
-   Fixed page UI above the shield has to opt out, like the translation banner. */
+   on close. The page root keeps `auto` and shows PointerLockShield instead: above
+   page content (up to z-banner), below every overlay (z-overlay and up). Fixed
+   page UI above the shield has to opt out, like the translation banner. */
 @utility pointer-lock-shield {
   body[style*="pointer-events: none"] > & {
     pointer-events: auto;
 
-    &::after {
-      content: "";
+    & > [data-pointer-lock-shield] {
+      display: block;
       position: fixed;
       inset: 0;
       z-index: 1250;
