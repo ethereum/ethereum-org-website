@@ -1,3 +1,5 @@
+import type { AbstractIntlMessages } from "next-intl"
+
 import { Lang, Languages } from "@/lib/types"
 
 import * as url from "@/lib/utils/url"
@@ -127,7 +129,6 @@ const SUFFIX_PATH_ADDITIONAL_NAMESPACES: Array<[string, string[]]> = [
 const GLOSSARY_TOOLTIP_PREFIXES: string[] = [
   "/layer-2/learn/",
   "/layer-2/",
-  "/apps/",
   "/get-eth/",
   "/stablecoins/",
   "/staking/",
@@ -137,6 +138,22 @@ const GLOSSARY_TOOLTIP_PREFIXES: string[] = [
   "/gas/",
   "/roadmap/",
 ]
+
+/** Terms whose tooltips are written in code, by the namespace of the text around them */
+export const GLOSSARY_TERMS_IN_CODE: Record<string, string[]> = {
+  "component-wallet-simulator": ["nft", "web3"],
+  "page-staking": [
+    "consensus",
+    "consensus-client",
+    "defi",
+    "erc-20",
+    "execution-client",
+    "key",
+    "liquidity-tokens",
+    "smart-contract",
+    "wallet",
+  ],
+}
 
 const LAYOUT_NAMESPACES: Record<string, string[]> = {
   docs: ["page-developers-docs"],
@@ -245,18 +262,54 @@ const getRequiredNamespacesForLayout = (layout?: string) => {
   return requiredNamespaces
 }
 
+/** What a page's `I18nProvider` adds to `common`, which the root layout already sends */
 export const getRequiredNamespacesForPage = (
   path: string,
   layout?: string | undefined
 ) => {
-  const baseNamespaces = ["common"]
   const requiredNamespacesForPath = getRequiredNamespacesForPath(path)
   // TODO remove layout case since we can't use it anymore
   const requiredNamespacesForLayout = getRequiredNamespacesForLayout(layout)
 
-  return [
-    ...baseNamespaces,
-    ...requiredNamespacesForPath,
-    ...requiredNamespacesForLayout,
-  ]
+  return [...requiredNamespacesForPath, ...requiredNamespacesForLayout]
+}
+
+export const pickGlossaryTerms = (
+  allMessages: AbstractIntlMessages,
+  terms: string[]
+): AbstractIntlMessages => {
+  const wanted = new Set(terms)
+  return Object.fromEntries(
+    Object.entries(allMessages["glossary-tooltip"] ?? {}).filter(([key]) =>
+      wanted.has(key.replace(/-(term|definition)$/, ""))
+    )
+  )
+}
+
+/**
+ * Picks namespaces, cutting `glossary-tooltip` to the terms linked in them, in `markdown` or in code.
+ * A tooltip whose term is left out renders as a link to the glossary instead.
+ */
+export const pickPageMessages = (
+  allMessages: AbstractIntlMessages,
+  namespaces: string[],
+  markdown = ""
+): AbstractIntlMessages => {
+  const messages: AbstractIntlMessages = Object.fromEntries(
+    namespaces
+      .filter((ns) => ns !== "glossary-tooltip" && ns in allMessages)
+      .map((ns) => [ns, allMessages[ns]])
+  )
+  if (!namespaces.includes("glossary-tooltip")) return messages
+
+  const linkedTerms = (JSON.stringify(messages) + markdown).matchAll(
+    /(?:\/glossary\/#|termKey=\\?["'])([^\s"'<>()\\]+)/g
+  )
+  return {
+    ...messages,
+    "glossary-tooltip": pickGlossaryTerms(allMessages, [
+      ...Array.from(linkedTerms, ([, term]) => term),
+      ...namespaces.flatMap((ns) => GLOSSARY_TERMS_IN_CODE[ns] ?? []),
+    ]),
+  }
 }

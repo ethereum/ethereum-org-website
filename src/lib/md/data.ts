@@ -22,6 +22,7 @@ interface GetPageDataParams {
 
 interface PageData {
   content: React.ReactNode
+  markdown: string
   frontmatter: Frontmatter
   tocItems: ToCItem[]
   lastEditLocaleTimestamp?: string
@@ -82,6 +83,7 @@ export async function getPageData({
 
   return {
     content,
+    markdown,
     frontmatter,
     tocItems: tocItems as ToCItem[],
     lastEditLocaleTimestamp,

@@ -1,4 +1,3 @@
-import { pick } from "lodash"
 import { getMessages, getTranslations } from "next-intl/server"
 
 import type { PageParams } from "@/lib/types"
@@ -20,7 +19,10 @@ import InlineLink from "@/components/ui/Link"
 import { Section } from "@/components/ui/section"
 
 import { getMetadata } from "@/lib/utils/metadata"
-import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
+import {
+  getRequiredNamespacesForPage,
+  pickPageMessages,
+} from "@/lib/utils/translations"
 
 import { DEPOSIT_CONTRACT_ADDRESS } from "@/data/addresses"
 
@@ -42,7 +44,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
   const requiredNamespaces = getRequiredNamespacesForPage(
     "/staking/deposit-contract"
   )
-  const messages = pick(allMessages, requiredNamespaces)
+  const messages = pickPageMessages(allMessages, requiredNamespaces)
 
   const addressSources = [
     {

@@ -134,11 +134,11 @@ Use logical equivalents: `inset-s-`, `inset-e-`, `ms-`, `me-`, `ps-`, `pe-`. The
 
 `<Translation>` server-renders fine on its own, but it turns a `/glossary/#term` link into `GlossaryTooltip` -- a `"use client"` component reading the `glossary-tooltip` namespace from the client context. So a page with a glossary-link `<Translation>` must wrap it in `I18nProvider` (carrying that namespace), even if it has no other client i18n. A plain `<a href="/foo">` does NOT trigger this. See `server-vs-client.md`.
 
-### A nested `I18nProvider` replaces the outer messages, it does not merge
+### `I18nProvider` adds namespaces to the outer ones
 
-`I18nProvider` wraps `NextIntlClientProvider`, and a nested one **overrides** what an ancestor supplied rather than adding to it. The root layout ships only `common`, so wrapping part of a page in a provider carrying just `glossary-tooltip` silently strips `common` from every client component inside it -- `ExpandableCard` rendered a lowercase "more" (the `getMessageFallback` key tail) on `/staking/` until `common` was re-listed.
+`I18nProvider` merges its messages over its ancestor's, one namespace at a time (`NextIntlClientProvider` alone would replace them all). The root layout ships `common`, so don't list it again: a second copy goes into every page's navigation payload. A namespace you pass does replace the ancestor's copy of that namespace, so never pass part of `common` around components that need the rest.
 
-**Always include every namespace the subtree needs, `common` included.** The markdown route models this: `getRequiredNamespacesForPage` starts from `baseNamespaces = ["common"]` and adds the rest. The tell for a missing namespace is lowercase, hyphenated key-tail text where a label belongs -- and it only shows after hydration, since server rendering resolves messages from the request context regardless.
+**Include every other namespace the subtree needs**, picked with `pickPageMessages` when `glossary-tooltip` is one of them: it sends only the terms the page can show. A tooltip written in code (`<TooltipLink href="/glossary/#key">`) needs its term in `GLOSSARY_TERMS_IN_CODE`, or it renders as a plain glossary link. The tell for a missing namespace is lowercase, hyphenated key-tail text where a label belongs -- and it only shows after hydration, since server rendering resolves messages from the request context regardless.
 
 ### `toLocaleString` / `Intl.NumberFormat` without locale wrappers
 

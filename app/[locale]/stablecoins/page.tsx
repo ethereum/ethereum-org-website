@@ -1,4 +1,3 @@
-import { pick } from "lodash"
 import {
   ArrowLeftRight,
   Globe,
@@ -49,7 +48,10 @@ import { cn } from "@/lib/utils/cn"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getMetadata } from "@/lib/utils/metadata"
 import { buildStablecoinRows } from "@/lib/utils/stablecoins"
-import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
+import {
+  getRequiredNamespacesForPage,
+  pickPageMessages,
+} from "@/lib/utils/translations"
 import { slugify } from "@/lib/utils/url"
 
 import PageJsonLD from "./page-jsonld"
@@ -91,7 +93,7 @@ async function Page(props: { params: Promise<PageParams> }) {
   // Get i18n messages
   const allMessages = await getMessages({ locale })
   const requiredNamespaces = getRequiredNamespacesForPage("/stablecoins")
-  const messages = pick(allMessages, requiredNamespaces)
+  const messages = pickPageMessages(allMessages, requiredNamespaces)
 
   let marketsHasError = false
   let coinDetails: StablecoinsTableRow[] = []
