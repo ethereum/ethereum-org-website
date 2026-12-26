@@ -19,6 +19,8 @@ function buildHubSchemaNodes(
   t: Awaited<ReturnType<typeof getTranslations>>
 ) {
   const schema = communityHubSchemas[hub.id]
+  if (!schema) return []
+
   const description = t(hub.descriptionKey)
 
   const placeId = `#hub-location-${hub.id}`

@@ -41,26 +41,9 @@ export type CommunityHubSchemaData = {
  * hub.location is used as areaServed city name (no need to duplicate here).
  * Names are keys in the page-community-events namespace.
  */
-export const communityHubSchemas: Record<
-  CommunityHubId,
-  CommunityHubSchemaData
+export const communityHubSchemas: Partial<
+  Record<CommunityHubId, CommunityHubSchemaData>
 > = {
-  "buenos-aires": {
-    address: {
-      streetAddress: "Vedia 3892",
-      addressLocality: "Buenos Aires",
-      addressCountry: "AR",
-    },
-    containedInPlace: {
-      name: "Aleph Hub",
-    },
-    schedule: {
-      repeatFrequency: "P1D",
-      byDay: WEEKDAYS,
-      scheduleTimezone: "America/Argentina/Buenos_Aires",
-    },
-  },
-
   london: {
     address: {
       streetAddress: "41 Pitfield St",
