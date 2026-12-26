@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect } from "react"
 import { usePathname } from "next/navigation"
 
 import { IS_PROD } from "@/lib/utils/env"
@@ -15,16 +15,17 @@ import { listenForInstallPrompt } from "./install-prompt"
  */
 const CourseAppRegistration = ({ scope }: { scope: string }) => {
   const pathname = usePathname()
-  const loadedPath = useRef(pathname)
 
   useEffect(() => {
     if (!IS_PROD || !("serviceWorker" in navigator)) return
     const { serviceWorker } = navigator
     // A page loaded through the worker is already kept for offline; one
-    // reached by a link, or loaded before the worker existed, is not
-    const kept = pathname === loadedPath.current && !!serviceWorker.controller
-    // The worker looks pages up by their full URL, query string included
+    // reached by a link, or loaded before the worker existed, is not. The
+    // worker looks pages up by full URL, query string included.
     const url = window.location.href.split("#")[0]
+    const [loaded] = performance.getEntriesByType("navigation")
+    const kept =
+      loaded?.name.split("#")[0] === url && !!serviceWorker.controller
     serviceWorker
       .register("/courses-sw.js", { scope })
       .then(({ active, waiting, installing }) => {
