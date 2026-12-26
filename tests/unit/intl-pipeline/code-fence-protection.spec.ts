@@ -35,7 +35,10 @@ import { verifyMarkdown } from "../../../src/scripts/intl-pipeline/lib/verify-st
 // Side-effect import: config.ts throws on a missing GITHUB_API_TOKEN at import time.
 import "./env-shim"
 
-import { _testOnly } from "@/scripts/intl-pipeline/lib/llm/gemini"
+import {
+  _testOnly,
+  translateFenceComments,
+} from "@/scripts/intl-pipeline/lib/llm/gemini"
 
 /** The real shape of the defect: an untagged `clef` console transcript. */
 const UNTAGGED = `$ clef newaccount --keystore <path>
@@ -270,6 +273,21 @@ test("a non-string from the model is skipped, not written in", () => {
   applyBlockComments(collectBlockComments(blocks), {
     c0: 123 as unknown as string,
   })
+  expect(blocks.map((b) => b.content)).toEqual(before)
+})
+
+test("a null reply keeps the comments and still counts its tokens", async () => {
+  const { blocks } = extractCodeFencesOnly(EN)
+  const before = blocks.map((b) => b.content)
+  const tokensUsed = { input: 10, output: 1 }
+  const tokens = await translateFenceComments({
+    blocks,
+    targetLanguage: "de",
+    glossaryTerms: new Map(),
+    filePath: "x.md",
+    raw: async () => ({ text: "null", tokensUsed }),
+  })
+  expect(tokens).toEqual(tokensUsed)
   expect(blocks.map((b) => b.content)).toEqual(before)
 })
 

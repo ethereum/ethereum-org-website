@@ -857,7 +857,9 @@ export async function translateFenceComments(options: {
       label: "code-comments",
     })
     tokensUsed = result.tokensUsed
-    translatedMap = JSON.parse(stripCodeBlockWrapping(result.text, "json"))
+    // A reply of `null` parses fine but has no comments in it
+    translatedMap =
+      JSON.parse(stripCodeBlockWrapping(result.text, "json")) ?? {}
   } catch (error) {
     console.warn(
       `  [comments] ${filePath}: fence comment translation failed (non-fatal): ${error instanceof Error ? error.message : String(error)}`
