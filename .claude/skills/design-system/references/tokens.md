@@ -160,6 +160,8 @@ Use these instead of arbitrary `z-[N]` values:
 | `z-toast` | 1700 |
 | `z-tooltip` | 1800 |
 
+While a modal menu, select or dialog is open, `pointer-lock-shield` (the page root in `BaseLayout`) covers the page at 1250. Page UI inside that root stays below it (`z-banner` or lower); anything higher, like the translation banner, needs its own opt-out in that utility or it stays clickable behind an open menu.
+
 ### Gradient backgrounds
 
 **One-off design gradients** are named `@utility` classes: `bg-linear-primary` and `bg-radial-primary`. **Always check `utilities.css` for an existing one before writing any `bg-linear-*` / `from-*` / `to-*` chain.** A multi-stop gradient typed inline at a call site is a red flag - it almost always belongs in a utility.
