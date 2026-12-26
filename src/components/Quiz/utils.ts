@@ -1,4 +1,4 @@
-import type { CompletedQuizzes, QuizKey } from "@/lib/types"
+import type { CompletedQuizzes, QuizKey, UserStats } from "@/lib/types"
 
 import { numberFormat, numberToPercent } from "@/lib/utils/numbers"
 import { getTweetIntentUrl } from "@/lib/utils/url"
@@ -8,6 +8,41 @@ import type {
   QuizStatsData,
   QuizStatsEntry,
 } from "@/data-layer/fetchers/fetchQuizStats"
+
+export const INITIAL_USER_STATS: UserStats = {
+  score: 0,
+  average: [],
+  completed: {} as CompletedQuizzes,
+}
+
+const parseCompleted = (completed: unknown): unknown => {
+  if (typeof completed !== "string") return completed
+  try {
+    return JSON.parse(completed)
+  } catch {
+    return undefined
+  }
+}
+
+/**
+ * Stored stats can come from an old version of the app, which kept `completed`
+ * as a JSON string, or be damaged: keep the parts that are usable.
+ */
+export const normalizeUserStats = (stored: unknown): UserStats => {
+  const { score, average, completed } = (stored ?? {}) as Record<
+    keyof UserStats,
+    unknown
+  >
+  return {
+    score: Number.isFinite(score) ? (score as number) : 0,
+    average: Array.isArray(average) ? average.filter(Number.isFinite) : [],
+    completed: Object.fromEntries(
+      Object.entries(parseCompleted(completed) ?? {}).filter(
+        ([, result]) => Array.isArray(result) && Number.isFinite(result[1])
+      )
+    ) as CompletedQuizzes,
+  }
+}
 
 export const getTotalQuizzesPoints = () =>
   Object.values(allQuizzesData)

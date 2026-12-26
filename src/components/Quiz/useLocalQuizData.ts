@@ -1,24 +1,28 @@
-import type { CompletedQuizzes, UserStats } from "@/lib/types"
+import { type SetStateAction, useCallback, useMemo } from "react"
+
+import type { UserStats } from "@/lib/types"
 
 import { USER_STATS_KEY } from "@/lib/constants"
 
+import { INITIAL_USER_STATS, normalizeUserStats } from "./utils"
+
 import { useLocalStorage } from "@/hooks/useLocalStorage"
 
-export const INITIAL_USER_STATS: UserStats = {
-  score: 0,
-  average: [],
-  completed: {} as CompletedQuizzes,
-}
-
 export const useLocalQuizData = () => {
-  const data = useLocalStorage(USER_STATS_KEY, INITIAL_USER_STATS)
+  const [stored, setStored] = useLocalStorage<unknown>(
+    USER_STATS_KEY,
+    INITIAL_USER_STATS
+  )
 
-  // If the user has an old version of the app, convert the
-  // `completed` value from a string to an object.
-  const [current, setCurrent] = data
-  if (typeof current.completed === "string") {
-    setCurrent({ ...current, completed: JSON.parse(current.completed) })
-  }
+  const userStats = useMemo(() => normalizeUserStats(stored), [stored])
 
-  return data
+  const updateUserStats = useCallback(
+    (value: SetStateAction<UserStats>) =>
+      setStored((prev: unknown) =>
+        value instanceof Function ? value(normalizeUserStats(prev)) : value
+      ),
+    [setStored]
+  )
+
+  return [userStats, updateUserStats] as const
 }
