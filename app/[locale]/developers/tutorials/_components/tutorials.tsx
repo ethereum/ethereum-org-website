@@ -10,7 +10,7 @@ import {
   Trophy,
   X,
 } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 
 import { ITutorial, SectionNavDetails } from "@/lib/types"
 
@@ -26,10 +26,11 @@ import {
 import { Button } from "@/components/ui/buttons/Button"
 import Input from "@/components/ui/input"
 import TabNav from "@/components/ui/TabNav"
-import { Tag } from "@/components/ui/tag"
+import { TagButton } from "@/components/ui/tag"
 import TagFilter from "@/components/ui/tag-filter"
 
 import { trackCustomEvent } from "@/lib/utils/matomo"
+import { numberFormat } from "@/lib/utils/numbers"
 import { getTagCounts } from "@/lib/utils/tags"
 
 import TutorialCard from "./tutorial-card"
@@ -50,6 +51,7 @@ type TutorialsListProps = {
 const TutorialsList = ({ tutorials }: TutorialsListProps) => {
   const t = useTranslations("page-developers-tutorials")
   const tCommon = useTranslations("common")
+  const locale = useLocale()
 
   // Count-descending tag entries, dropping one-off tags (count <= 1) which add
   // noise to the filter row.
@@ -70,30 +72,31 @@ const TutorialsList = ({ tutorials }: TutorialsListProps) => {
       if (tutorial.skill)
         counts[tutorial.skill] = (counts[tutorial.skill] || 0) + 1
     })
+    const formatCount = (count = 0) => numberFormat(locale).format(count)
 
     return [
       {
         key: "all",
-        label: `${t("page-tutorial-all")} (${counts.all})`,
+        label: `${t("page-tutorial-all")} (${formatCount(counts.all)})`,
         icon: SKILL_ICONS.all,
       },
       {
         key: "beginner",
-        label: `${t("page-tutorial-beginner")} (${counts.beginner ?? 0})`,
+        label: `${t("page-tutorial-beginner")} (${formatCount(counts.beginner)})`,
         icon: SKILL_ICONS.beginner,
       },
       {
         key: "intermediate",
-        label: `${t("page-tutorial-intermediate")} (${counts.intermediate ?? 0})`,
+        label: `${t("page-tutorial-intermediate")} (${formatCount(counts.intermediate)})`,
         icon: SKILL_ICONS.intermediate,
       },
       {
         key: "advanced",
-        label: `${t("page-tutorial-advanced")} (${counts.advanced ?? 0})`,
+        label: `${t("page-tutorial-advanced")} (${formatCount(counts.advanced)})`,
         icon: SKILL_ICONS.advanced,
       },
     ]
-  }, [tutorials, t])
+  }, [tutorials, t, locale])
 
   const [selectedTags, setSelectedTags] = useState<Array<string>>([])
   const [selectedSkill, setSelectedSkill] = useState<string>("all")
@@ -217,10 +220,6 @@ const TutorialsList = ({ tutorials }: TutorialsListProps) => {
           useMotion
           motionLayoutId="tutorial-skill-highlight"
           className="w-auto justify-start md:w-fit [&>nav]:mx-0 [&>nav]:w-auto [&>nav]:max-w-none"
-          customEventOptions={{
-            eventCategory: "tutorial tags",
-            eventAction: "click",
-          }}
         />
         <div className="relative w-full lg:ms-auto lg:w-44">
           <Search className="pointer-events-none absolute inset-s-3 top-1/2 size-4 -translate-y-1/2 text-body-medium" />
@@ -234,6 +233,8 @@ const TutorialsList = ({ tutorials }: TutorialsListProps) => {
           />
           {searchQuery && (
             <button
+              type="button"
+              aria-label={tCommon("clear")}
               onClick={() => setSearchQuery("")}
               className="absolute inset-e-3 top-1/2 -translate-y-1/2 text-body-medium hover:text-body"
             >
@@ -264,7 +265,8 @@ const TutorialsList = ({ tutorials }: TutorialsListProps) => {
             </span>
 
             {selectedSkill !== "all" && (
-              <Tag
+              <TagButton
+                type="button"
                 status="tag"
                 variant="solid"
                 className="cursor-pointer gap-1"
@@ -272,12 +274,14 @@ const TutorialsList = ({ tutorials }: TutorialsListProps) => {
               >
                 {t(`page-tutorial-${selectedSkill}`)}
                 <X className="size-3" />
-              </Tag>
+                <span className="sr-only">{tCommon("filter-bar-clear")}</span>
+              </TagButton>
             )}
 
             {selectedTags.map((tag) => (
-              <Tag
+              <TagButton
                 key={tag}
+                type="button"
                 status="tag"
                 variant="solid"
                 className="cursor-pointer gap-1"
@@ -287,11 +291,13 @@ const TutorialsList = ({ tutorials }: TutorialsListProps) => {
               >
                 {tag}
                 <X className="size-3" />
-              </Tag>
+                <span className="sr-only">{tCommon("filter-bar-clear")}</span>
+              </TagButton>
             ))}
 
             {searchQuery.trim() && (
-              <Tag
+              <TagButton
+                type="button"
                 status="accent-a"
                 variant="subtle"
                 className="cursor-pointer gap-1"
@@ -299,7 +305,8 @@ const TutorialsList = ({ tutorials }: TutorialsListProps) => {
               >
                 &ldquo;{searchQuery.trim()}&rdquo;
                 <X className="size-3" />
-              </Tag>
+                <span className="sr-only">{tCommon("filter-bar-clear")}</span>
+              </TagButton>
             )}
 
             <Button

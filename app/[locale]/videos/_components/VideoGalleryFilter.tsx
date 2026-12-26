@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { Search, Timer, X } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 
 import type { VideoCardData } from "@/lib/types"
 
@@ -25,7 +25,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { Tag, TagButton } from "@/components/ui/tag"
+import { TagButton } from "@/components/ui/tag"
+
+import { numberFormat } from "@/lib/utils/numbers"
 
 import { getVideosByCategory } from "../utils"
 
@@ -48,6 +50,7 @@ const VideoGalleryFilter = ({
 }: VideoGalleryFilterProps) => {
   const t = useTranslations("page-videos")
   const tCommon = useTranslations("common")
+  const nf = numberFormat(useLocale())
 
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState("")
@@ -137,9 +140,10 @@ const VideoGalleryFilter = ({
             variant={selectedCategory === null ? "solid" : "outline"}
             status={selectedCategory === null ? "tag" : "normal"}
             className="justify-center"
+            aria-pressed={selectedCategory === null}
             onClick={() => setSelectedCategory(null)}
           >
-            {t("page-videos-category-all")} ({videos.length})
+            {t("page-videos-category-all")} ({nf.format(videos.length)})
           </TagButton>
           {categories.map((category) => {
             const isActive = selectedCategory === category.key
@@ -149,9 +153,11 @@ const VideoGalleryFilter = ({
                 variant={isActive ? "solid" : "outline"}
                 status={isActive ? "tag" : "normal"}
                 className="justify-center"
+                aria-pressed={isActive}
                 onClick={() => handleCategoryClick(category.key)}
               >
-                {t(category.labelKey)} ({categoryCounts[category.key] ?? 0})
+                {t(category.labelKey)} (
+                {nf.format(categoryCounts[category.key] ?? 0)})
               </TagButton>
             )
           })}
@@ -188,7 +194,10 @@ const VideoGalleryFilter = ({
             value={sortOrder}
             onValueChange={(value) => setSortOrder(value as SortOrder)}
           >
-            <SelectTrigger className="w-full sm:w-44">
+            <SelectTrigger
+              className="w-full sm:w-44"
+              aria-label={t("page-videos-sort-label")}
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -212,7 +221,8 @@ const VideoGalleryFilter = ({
           </span>
 
           {selectedCategory && (
-            <Tag
+            <TagButton
+              type="button"
               status="tag"
               variant="solid"
               className="cursor-pointer gap-1"
@@ -220,11 +230,13 @@ const VideoGalleryFilter = ({
             >
               {getCategoryLabel(selectedCategory)}
               <X className="size-3" />
-            </Tag>
+              <span className="sr-only">{tCommon("filter-bar-clear")}</span>
+            </TagButton>
           )}
 
           {searchQuery.trim() && (
-            <Tag
+            <TagButton
+              type="button"
               status="accent-a"
               variant="subtle"
               className="cursor-pointer gap-1"
@@ -232,11 +244,13 @@ const VideoGalleryFilter = ({
             >
               &ldquo;{searchQuery.trim()}&rdquo;
               <X className="size-3" />
-            </Tag>
+              <span className="sr-only">{tCommon("filter-bar-clear")}</span>
+            </TagButton>
           )}
 
           {sortOrder !== "newest" && (
-            <Tag
+            <TagButton
+              type="button"
               status="tag"
               variant="solid"
               className="cursor-pointer gap-1"
@@ -246,7 +260,8 @@ const VideoGalleryFilter = ({
                 ? t("page-videos-sort-oldest")
                 : t("page-videos-sort-az")}
               <X className="size-3" />
-            </Tag>
+              <span className="sr-only">{tCommon("filter-bar-clear")}</span>
+            </TagButton>
           )}
 
           <Button
@@ -276,14 +291,18 @@ const VideoGalleryFilter = ({
             >
               <CardHeader>
                 <CardBanner className="aspect-video h-auto" zoom>
-                  <Image
-                    src={video.thumbnailUrl}
-                    alt={video.title}
-                    width={480}
-                    height={270}
-                    sizes="(max-width: 479px) 100vw, (max-width: 991px) 50vw, 33vw"
-                    loading="lazy"
-                  />
+                  {video.thumbnailUrl ? (
+                    <Image
+                      src={video.thumbnailUrl}
+                      alt={video.title}
+                      width={480}
+                      height={270}
+                      sizes="(max-width: 479px) 100vw, (max-width: 991px) 50vw, 33vw"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="size-full bg-background-highlight" />
+                  )}
                 </CardBanner>
               </CardHeader>
               <CardContent>

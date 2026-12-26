@@ -63,16 +63,16 @@ const StakingBadge = ({
   </Tag>
 )
 
-const SOCIAL_PLATFORMS = [
-  "twitter",
-  "reddit",
-  "youtube",
-  "discord",
-  "stackExchange",
-  "webpage",
-] as const
+const SOCIAL_PLATFORMS = {
+  twitter: "X",
+  reddit: "Reddit",
+  youtube: "YouTube",
+  discord: "Discord",
+  stackExchange: "Stack Exchange",
+  webpage: null,
+} as const
 
-type SocialPlatform = (typeof SOCIAL_PLATFORMS)[number]
+type SocialPlatform = keyof typeof SOCIAL_PLATFORMS
 
 type StakingProductCardProps = {
   product: Product
@@ -105,11 +105,11 @@ export const StakingProductCard = async ({
 }: StakingProductCardProps) => {
   const t = await getTranslations("page-staking")
   const tCommon = await getTranslations("common")
+  const tItem = await getTranslations("component-catalog-item")
 
   const validSocials = socials
     ? (Object.entries(socials).filter(
-        ([platform, url]) =>
-          !!url && SOCIAL_PLATFORMS.includes(platform as SocialPlatform)
+        ([platform, url]) => !!url && Object.hasOwn(SOCIAL_PLATFORMS, platform)
       ) as [SocialPlatform, string][])
     : []
 
@@ -228,8 +228,16 @@ export const StakingProductCard = async ({
               >
                 <SocialListItem
                   className="p-0 **:[svg]:size-6 **:[svg]:p-0 **:[svg]:text-body hover:**:[svg]:text-primary-hover"
-                  socialIcon={platform as SocialPlatform}
+                  socialIcon={platform}
                 />
+                <span className="sr-only">
+                  {tItem("catalog-item-link-label", {
+                    name,
+                    platform:
+                      SOCIAL_PLATFORMS[platform] ??
+                      tCommon("rollup-component-website"),
+                  })}
+                </span>
               </ButtonLink>
             ))}
           </div>
