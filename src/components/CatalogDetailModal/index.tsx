@@ -80,6 +80,7 @@ const CatalogDetailModal = ({
                 alt=""
                 width={56}
                 height={56}
+                sizes="56px"
                 className="size-14 shrink-0 rounded-lg object-contain"
               />
             ) : (

@@ -584,13 +584,7 @@ async function Page(props: { params: Promise<PageParams> }) {
                 <div className="flex flex-col gap-6">
                   <PathwayCard
                     href="/wallets/find-wallet/"
-                    banner={
-                      <Image
-                        src={walletCardImg}
-                        alt=""
-                        sizes="(max-width: 640px) 100vw, 176px"
-                      />
-                    }
+                    banner={<Image src={walletCardImg} alt="" sizes="200px" />}
                     title={t("page-stablecoins-download-wallet-title")}
                     description={t(
                       "page-stablecoins-download-wallet-description"
@@ -603,11 +597,7 @@ async function Page(props: { params: Promise<PageParams> }) {
                   <PathwayCard
                     href="/get-eth/"
                     banner={
-                      <Image
-                        src={exchangeCardImg}
-                        alt=""
-                        sizes="(max-width: 640px) 100vw, 176px"
-                      />
+                      <Image src={exchangeCardImg} alt="" sizes="160px" />
                     }
                     title={t("page-stablecoins-register-exchange-title")}
                     description={t(
@@ -680,7 +670,7 @@ async function Page(props: { params: Promise<PageParams> }) {
                               <Image
                                 src={choice.image}
                                 alt={choice.alt}
-                                sizes="160px"
+                                sizes="96px"
                               />
                             </CardBanner>
                           </CardHeader>
@@ -743,13 +733,7 @@ async function Page(props: { params: Promise<PageParams> }) {
                     key={method.title}
                     className="h-full"
                     href={method.href}
-                    banner={
-                      <Image
-                        src={method.image}
-                        alt=""
-                        sizes="(max-width: 640px) 100vw, 176px"
-                      />
-                    }
+                    banner={<Image src={method.image} alt="" sizes="160px" />}
                     title={method.title}
                     description={method.description}
                     badge={method.badge}
