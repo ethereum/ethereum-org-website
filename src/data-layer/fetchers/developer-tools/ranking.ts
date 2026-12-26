@@ -4,6 +4,8 @@ import type {
   DeveloperToolsRepoLink,
 } from "@/lib/types"
 
+import { fetchRetry } from "@/data-layer/fetchers/fetchRetry"
+
 const DEPENDENCY_GRAPH_URL =
   "https://raw.githubusercontent.com/deepfunding/dependency-graph/main/datasets/gg24-phase2/seedReposWithDependenciesAndWeights.json"
 
@@ -318,7 +320,7 @@ export async function rankDeveloperToolsResources(
 }> {
   let seedGraph: Record<string, unknown> = {}
   try {
-    const response = await fetch(DEPENDENCY_GRAPH_URL)
+    const response = await fetchRetry(DEPENDENCY_GRAPH_URL)
     if (response.ok) {
       seedGraph = (await response.json()) as Record<string, unknown>
     } else {

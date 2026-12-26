@@ -101,8 +101,8 @@ export async function fetchBuilderResources(): Promise<{
   taxonomy: BuilderResourcesTaxonomy
 }> {
   const [taxonomyResponse, resourcesResponse] = await Promise.all([
-    fetch(TAXONOMY_URL),
-    fetch(RESOURCES_URL),
+    fetchRetry(TAXONOMY_URL),
+    fetchRetry(RESOURCES_URL),
   ])
 
   if (!taxonomyResponse.ok) {

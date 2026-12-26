@@ -46,22 +46,42 @@ const RETRY_BY_STATUS: RetryByStatus = {
   "500-599": RETRY_STRATEGY,
 }
 
+const DEFAULT_TIMEOUT_MS = 30_000
+
+type FetchRetryInit = Omit<RequestInit, "signal"> & {
+  /** Limit for the headers of each attempt, and again for the body. */
+  timeoutInMs?: number
+}
+
 /**
  * Drop-in replacement for `fetch()` with built-in retry on transient errors.
  * Delegates to Trigger.dev's `retry.fetch` under the hood.
+ *
+ * A stalled source rejects (after 2 attempts without headers) instead of using
+ * up the task's `maxDuration`. Raise `timeoutInMs` for sources that are slow by
+ * design.
  *
  * Callers can override retry behavior for specific status codes:
  * ```ts
  * fetchRetry(url, { headers }, { "429": { strategy: "headers", ... } })
  * ```
  */
-export function fetchRetry(
+export async function fetchRetry(
   url: string | URL,
-  init?: RequestInit,
+  { timeoutInMs = DEFAULT_TIMEOUT_MS, ...init }: FetchRetryInit = {},
   retryByStatus?: RetryByStatus
 ): Promise<Response> {
-  return retry.fetch(url, {
+  const controller = new AbortController()
+  const response = await retry.fetch(url, {
     ...init,
-    retry: { byStatus: { ...RETRY_BY_STATUS, ...retryByStatus } },
+    signal: controller.signal,
+    timeoutInMs,
+    retry: {
+      byStatus: { ...RETRY_BY_STATUS, ...retryByStatus },
+      timeout: { maxAttempts: 2 },
+    },
   })
+  // retry.fetch only times the headers. Aborting after the body is read is a no-op.
+  setTimeout(() => controller.abort(), timeoutInMs).unref()
+  return response
 }
