@@ -28,7 +28,7 @@ export const ResourceItem = ({
     hideArrow
   >
     <div className="size-6 shrink-0">
-      <Image src={imgSrc} alt={title} />
+      <Image src={imgSrc} alt={title} sizes="24px" />
     </div>
     <div className="w-full">
       <h3 className="text-base text-inherit">{title}</h3>

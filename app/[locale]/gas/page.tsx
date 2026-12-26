@@ -36,6 +36,7 @@ import { Tag } from "@/components/ui/tag"
 
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getMetadata } from "@/lib/utils/metadata"
+import { getContainedWidth } from "@/lib/utils/screen"
 import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
 
 import PageJsonLD from "./page-jsonld"
@@ -226,6 +227,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                   className="absolute inset-0 size-full object-contain"
                   src={ethImg}
                   alt=""
+                  sizes={`(max-width: 991px) ${getContainedWidth(ethImg, 256)}px, (max-width: 1536px) 50vw, 768px`}
                 />
               </div>
             </Section>
