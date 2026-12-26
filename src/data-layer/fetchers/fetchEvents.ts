@@ -83,14 +83,19 @@ export async function fetchEvents(): Promise<EventItem[]> {
   }
 }
 
+// The id is a slug of the title, which recurring events share
+const getStoredKey = (event: EventItem) => `${event.id}|${event.startTime}`
+
 async function uploadEventImages(events: EventItem[]): Promise<EventItem[]> {
   const previous = (await get<EventItem[]>(FETCH_EVENTS_TASK_ID)) ?? []
-  const previousById = new Map(previous.map((event) => [event.id, event]))
+  const previousByKey = new Map(
+    previous.map((event) => [getStoredKey(event), event])
+  )
 
   return Promise.all(
     events.map(async (event) => {
       // Keep the stored image when the upload fails
-      const stored = previousById.get(event.id)
+      const stored = previousByKey.get(getStoredKey(event))
       const logoImage = event.logoImage
         ? ((await uploadToS3(event.logoImage, "events/logos")) ??
           stored?.logoImage ??
