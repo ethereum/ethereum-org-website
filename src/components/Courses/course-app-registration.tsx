@@ -23,7 +23,8 @@ const CourseAppRegistration = ({ scope }: { scope: string }) => {
     // A page loaded through the worker is already kept for offline; one
     // reached by a link, or loaded before the worker existed, is not
     const kept = pathname === loadedPath.current && !!serviceWorker.controller
-    const url = window.location.origin + window.location.pathname
+    // The worker looks pages up by their full URL, query string included
+    const url = window.location.href.split("#")[0]
     serviceWorker
       .register("/courses-sw.js", { scope })
       .then(({ active, waiting, installing }) => {
