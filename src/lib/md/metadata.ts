@@ -1,6 +1,6 @@
 import { getMetadata, withMarkdownAlternate } from "../utils/metadata"
 
-import { compile } from "./compile"
+import { parseFrontmatter } from "./compile"
 import { importMd } from "./import"
 
 export const getMdMetadata = async ({
@@ -13,12 +13,7 @@ export const getMdMetadata = async ({
   const slug = slugArray.join("/")
 
   const { markdown } = await importMd(locale, slug)
-  const { frontmatter } = await compile({
-    markdown,
-    slugArray: slug.split("/"),
-    locale,
-    components: {},
-  })
+  const frontmatter = parseFrontmatter(markdown)
 
   const title = frontmatter.metaTitle ?? frontmatter.title
   const pageTitle = title.includes("ethereum.org")
