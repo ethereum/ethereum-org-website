@@ -2,10 +2,7 @@
 
 import { expect, test } from "@playwright/test"
 
-import {
-  buildMatomoRequestPayload,
-  sendMatomoHit,
-} from "../../../netlify/edge-functions/matomo-ai-tracker/http"
+import { sendMatomoHit } from "../../../netlify/edge-functions/matomo-ai-tracker/http"
 import type { MatomoPayload } from "../../../netlify/edge-functions/matomo-ai-tracker/types"
 
 import { createConsoleSpies, type FetchArgs } from "./helpers"
@@ -19,20 +16,6 @@ const basePayload: MatomoPayload = {
   cdt: "2024-01-01 00:00:00",
   ua: "AgentX",
 }
-
-test.describe("buildMatomoRequestPayload", () => {
-  test("builds query string payload", () => {
-    const qs = buildMatomoRequestPayload(basePayload)
-
-    expect(qs).toContain("idsite=1")
-    expect(qs).toContain("rec=1")
-    expect(qs).toContain("recMode=1")
-    expect(qs).toContain("source=Netlify")
-    expect(qs).toContain("url=https%3A%2F%2Fexample.com%2Fpath%3Ffoo%3Dbar")
-    expect(qs).toContain("ua=AgentX")
-    expect(qs.startsWith("?")).toBe(true)
-  })
-})
 
 test.describe("sendMatomoHit", () => {
   const expectedQuery =

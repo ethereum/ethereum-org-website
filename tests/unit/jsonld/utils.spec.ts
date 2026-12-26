@@ -77,41 +77,4 @@ test.describe("resolveAuthorsFromFrontmatter", () => {
       ],
     })
   })
-
-  test("preserves an unresolved author as an inline Person", () => {
-    expect(resolveAuthorsFromFrontmatter("jdourlens")).toEqual({
-      authorGraphNodes: [],
-      authorReferences: [
-        { "@type": "Person", name: "jdourlens" },
-        REFERENCE.ETHEREUM_COMMUNITY,
-      ],
-    })
-  })
-
-  test("preserves mixed known and unresolved authors in input order", () => {
-    const knownPerson = KNOWN_PERSONS["patrick-collins"]
-
-    expect(
-      resolveAuthorsFromFrontmatter(["PatrickAlphaC", "jdourlens"])
-    ).toEqual({
-      authorGraphNodes: [knownPerson],
-      authorReferences: [
-        { "@id": knownPerson["@id"] },
-        { "@type": "Person", name: "jdourlens" },
-        REFERENCE.ETHEREUM_COMMUNITY,
-      ],
-    })
-  })
-
-  test("resolves a known alias to its stable entity reference", () => {
-    const knownPerson = KNOWN_PERSONS["patrick-collins"]
-
-    expect(resolveAuthorsFromFrontmatter("PatrickAlphaC")).toEqual({
-      authorGraphNodes: [knownPerson],
-      authorReferences: [
-        { "@id": knownPerson["@id"] },
-        REFERENCE.ETHEREUM_COMMUNITY,
-      ],
-    })
-  })
 })

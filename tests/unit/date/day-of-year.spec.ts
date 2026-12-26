@@ -1,11 +1,6 @@
 /**
- * getDayOfYear used to subtract two local timestamps, so a daylight saving
- * shift between January and the given date left a remainder that pushed the
- * floored result onto the neighbouring day. It is the seed for the daily app
- * rotation, so an off-by-one there repeats or skips a day's order.
- *
- * The timezone is set per assertion because the bug is invisible in UTC, which
- * is where CI runs.
+ * The timezone is set per assertion because a daylight saving shift is
+ * invisible in UTC, which is where CI runs.
  */
 
 import { expect, test } from "@playwright/test"

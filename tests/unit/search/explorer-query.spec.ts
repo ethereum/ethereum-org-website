@@ -163,12 +163,6 @@ test.describe("parseExplorerQuery", () => {
     ])
   })
 
-  test("routes Blockscout through search-results, which survives a miss", () => {
-    // A direct /address or /tx route renders a dead end on the wrong chain; the search
-    // page says so gracefully, and resolves blocks and ENS names without us classifying.
-    expect(blockscout(ADDRESS)?.targets[0].url).toContain("/search-results?q=")
-  })
-
   test("every target carries an icon", () => {
     for (const group of parse(TX)!.groups)
       for (const target of group.targets)

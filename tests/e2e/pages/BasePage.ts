@@ -38,58 +38,10 @@ export class BasePage {
   }
 
   /**
-   * Wait for page to be fully loaded with all network requests completed
-   */
-  async waitForPageReady(): Promise<void> {
-    await this.page.waitForLoadState()
-  }
-
-  /**
-   * Scroll element into view
-   */
-  async scrollIntoView(selector: string): Promise<void> {
-    await this.page.locator(selector).scrollIntoViewIfNeeded()
-  }
-
-  /**
-   * Wait for an element to be visible with custom timeout
-   */
-  async waitForElement(selector: string, timeout = 10000): Promise<void> {
-    await this.page.waitForSelector(selector, { state: "visible", timeout })
-  }
-
-  /**
-   * Check if an element exists (without throwing if not found)
-   */
-  async elementExists(selector: string): Promise<boolean> {
-    try {
-      await this.page.waitForSelector(selector, { timeout: 1000 })
-      return true
-    } catch {
-      return false
-    }
-  }
-
-  /**
    * Navigate to a specific URL and wait for load
    */
   async navigateTo(url: string): Promise<void> {
     await this.page.goto(url)
-    await this.waitForPageReady()
-  }
-
-  /**
-   * Get the current URL
-   */
-  async getCurrentUrl(): Promise<string> {
-    return this.page.url()
-  }
-
-  /**
-   * Get page title
-   */
-  async getTitle(): Promise<string> {
-    return this.page.title()
   }
 
   /**

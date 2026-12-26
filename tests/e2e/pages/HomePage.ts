@@ -1,4 +1,4 @@
-import { expect, Page } from "@playwright/test"
+import { expect } from "@playwright/test"
 
 import { testData } from "../fixtures/testData"
 
@@ -9,10 +9,6 @@ import { BasePage } from "./BasePage"
  */
 export class HomePage extends BasePage {
   private readonly url = "/"
-
-  constructor(page: Page) {
-    super(page)
-  }
 
   /**
    * Navigate to the home page
@@ -39,12 +35,8 @@ export class HomePage extends BasePage {
   }
 
   async verifyNoResults() {
-    // No listbox, no results
+    await expect(this.searchModal.getByText(/no results/i)).toBeVisible()
     await expect(this.searchResults).not.toBeVisible()
-
-    // No results text
-    const noResults = this.searchModal.getByText(/no results/i)
-    await expect(noResults).toBeVisible()
   }
 
   /**
@@ -64,7 +56,7 @@ export class HomePage extends BasePage {
     await buildButton.hover()
 
     const builderHomeLink = this.primaryNav.getByRole("link", {
-      name: new RegExp(`^${testData.navigation.menu[2].subsections[0]}`), // Developers hub
+      name: new RegExp(`^${testData.navigation.menu[2].subsections?.[0]}`), // Developers hub
     })
     await builderHomeLink.click()
 

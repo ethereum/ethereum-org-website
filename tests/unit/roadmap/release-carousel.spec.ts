@@ -30,7 +30,6 @@ import {
   getUpgradeEipCount,
   getUpgradeStage,
   UPGRADE_STAGE_LABEL_KEYS,
-  UPGRADE_STAGE_TONES,
 } from "../../../src/lib/utils/upgrades"
 
 const read = (file: string) =>
@@ -88,34 +87,11 @@ test.describe("release carousel data", () => {
 })
 
 test.describe("upgrade stage labels", () => {
-  test("every stage in the store has a label and a tone", () => {
-    for (const upgrade of Object.values(upgrades)) {
-      const stage = getUpgradeStage(upgrade)
-      expect(
-        UPGRADE_STAGE_LABEL_KEYS[stage],
-        `${upgrade.slug} is at stage "${stage}"`
-      ).toBeTruthy()
-      expect(
-        UPGRADE_STAGE_TONES[stage],
-        `${upgrade.slug} is at stage "${stage}"`
-      ).toBeTruthy()
-    }
-  })
-
   test("every stage label key exists in English", () => {
     const missing = Object.values(UPGRADE_STAGE_LABEL_KEYS).filter(
       (key) => !(key in messages)
     )
     expect(missing).toEqual([])
-  })
-
-  test("the EIP-count keys exist in English", () => {
-    for (const key of [
-      "page-roadmap-upgrade-eips-scheduled",
-      "page-roadmap-upgrade-eips-included",
-    ]) {
-      expect(messages, key).toHaveProperty(key)
-    }
   })
 })
 

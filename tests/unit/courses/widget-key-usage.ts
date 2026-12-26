@@ -37,7 +37,7 @@ const parse = (file: string) => {
   return source
 }
 
-const resolveImport = (from: string, spec: string) => {
+export const resolveImport = (from: string, spec: string) => {
   const base = spec.startsWith("@/")
     ? path.join(REPO_ROOT, "src", spec.slice(2))
     : spec.startsWith(".")

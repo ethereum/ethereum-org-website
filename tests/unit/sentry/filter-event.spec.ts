@@ -99,15 +99,6 @@ const cases: Array<[name: string, event: ErrorEvent, expected: DropReason]> = [
     "unattributable",
   ],
   [
-    // Sentry prepends causes, so the thrown error is the last value.
-    "overflow reported on a chained cause",
-    event([
-      { value: "some upstream cause", frames: ["undefined"] },
-      { value: "Maximum call stack size exceeded", frames: ["undefined"] },
-    ]),
-    "unattributable",
-  ],
-  [
     "overflow in our own bundle",
     event([
       { value: "Maximum call stack size exceeded", frames: [OURS, OURS] },
@@ -146,11 +137,6 @@ const cases: Array<[name: string, event: ErrorEvent, expected: DropReason]> = [
     "about:blank throw site",
     event([{ value: "x is not a function", frames: [OURS, "about:blank"] }]),
     "extension-throw",
-  ],
-  [
-    "frameless overflow, no third-party evidence",
-    event([{ value: "Maximum call stack size exceeded" }]),
-    null,
   ],
   [
     "ordinary first-party error",

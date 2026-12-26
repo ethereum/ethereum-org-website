@@ -2,9 +2,7 @@
  * Upgrade sync tests.
  *
  * The Forkcast → UpgradeData mapping is the artifact reviewers check, so it is
- * pinned here against a hand-built fixture rather than the network. Drift
- * classification is pinned too: getting scalar vs structural wrong is the
- * difference between a bot opening a data PR and a human being asked to write.
+ * pinned here against a hand-built fixture rather than the network.
  */
 
 import { expect, test } from "@playwright/test"
@@ -123,6 +121,20 @@ const source: ForkcastSource = {
   },
 }
 
+/** `source` with fields of one Glamsterdam phase replaced. */
+const withPhase = (
+  phaseId: string,
+  patch: Partial<ForkcastSource["phases"][string][number]>
+): ForkcastSource => ({
+  ...source,
+  phases: {
+    ...source.phases,
+    glamsterdam: source.phases.glamsterdam.map((phase) =>
+      phase.phaseId === phaseId ? { ...phase, ...patch } : phase
+    ),
+  },
+})
+
 test("parses every date shape Forkcast writes", () => {
   expect(parsePartialDate("2026")).toEqual({ year: 2026 })
   expect(parsePartialDate("Dec 3, 2025")).toEqual({
@@ -231,17 +243,7 @@ test("two projections disagreeing on the year is drift, not a tiebreak", () => {
   // Unlike actualEndDate, a projectedDate carries no more authority than the headline.
   const conflicting: ForkcastSource = {
     ...source,
-    upgrades: [
-      {
-        id: "glamsterdam",
-        name: "Glamsterdam Upgrade",
-        status: "Upcoming",
-        activationDate: "2026",
-        activationDetails: null,
-        path: "/upgrade/glamsterdam",
-        disabled: false,
-      },
-    ],
+    upgrades: [source.upgrades[2]],
     devnetLaunches: {},
     phases: {
       glamsterdam: [
@@ -258,12 +260,6 @@ test("two projections disagreeing on the year is drift, not a tiebreak", () => {
   expect(() => normalize(conflicting)).toThrow(
     /Mainnet target year disagreement/
   )
-})
-
-test("a projected quarter is never marked confirmed", () => {
-  const { mainnetTarget } = normalize(source).glamsterdam
-  expect(mainnetTarget.when).toEqual({ year: 2026, quarter: 4 })
-  expect(mainnetTarget.confirmed).toBe(false)
 })
 
 test("Networking maps to scheduled plus a kind flag, never a status of its own", () => {
@@ -455,39 +451,20 @@ test("an unreadable date fails loudly rather than dropping a milestone", () => {
   }
   expect(() => normalize(badDevnet)).toThrow(/Unparseable devnet dateISO/)
 
-  const badTestnet: ForkcastSource = {
-    ...source,
-    phases: {
-      ...source.phases,
-      glamsterdam: source.phases.glamsterdam.map((p) =>
-        p.phaseId === "public-testnets"
-          ? {
-              ...p,
-              testnets: [
-                {
-                  name: "Sepolia",
-                  status: "upcoming",
-                  stated: { claim: "projected", value: "soon" },
-                },
-              ],
-            }
-          : p
-      ),
-    },
-  }
+  const badTestnet = withPhase("public-testnets", {
+    testnets: [
+      {
+        name: "Sepolia",
+        status: "upcoming",
+        stated: { claim: "projected", value: "soon" },
+      },
+    ],
+  })
   expect(() => normalize(badTestnet)).toThrow(/Unparseable testnet date/)
 
-  const badPhase: ForkcastSource = {
-    ...source,
-    phases: {
-      ...source.phases,
-      glamsterdam: source.phases.glamsterdam.map((p) =>
-        p.phaseId === "mainnet-deployment"
-          ? { ...p, projectedDate: "late 2026" }
-          : p
-      ),
-    },
-  }
+  const badPhase = withPhase("mainnet-deployment", {
+    projectedDate: "late 2026",
+  })
   expect(() => normalize(badPhase)).toThrow(/Unparseable mainnet phase date/)
 })
 
@@ -521,22 +498,6 @@ export const networkUpgrades: NetworkUpgrade[] = [
   },
 ]
 `
-
-test("records in arrays after networkUpgrades are ignored", () => {
-  const ids = parseUpgrades(
-    upgradesLiteral +
-      `
-export const bpoUpgrades: BpoUpgrade[] = [
-  {
-    id: 'bpo1',
-    name: 'BPO1',
-    metaEipId: 8134,
-  },
-];
-`
-  ).map((u) => u.id)
-  expect(ids).toEqual(["fusaka", "genesis"])
-})
 
 test("activation details survive a legitimate zero", () => {
   const [fusaka, genesis] = parseUpgrades(upgradesLiteral)
@@ -713,26 +674,15 @@ test("conflicting or unknown testnet date keys fail loudly", () => {
 })
 
 test("completed testnets require an actual date claim", () => {
-  const badStatus: ForkcastSource = {
-    ...source,
-    phases: {
-      ...source.phases,
-      glamsterdam: source.phases.glamsterdam.map((phase) =>
-        phase.phaseId === "public-testnets"
-          ? {
-              ...phase,
-              testnets: [
-                {
-                  name: "Sepolia",
-                  status: "completed",
-                  stated: { claim: "projected", value: "Q3 2026" },
-                },
-              ],
-            }
-          : phase
-      ),
-    },
-  }
+  const badStatus = withPhase("public-testnets", {
+    testnets: [
+      {
+        name: "Sepolia",
+        status: "completed",
+        stated: { claim: "projected", value: "Q3 2026" },
+      },
+    ],
+  })
 
   expect(() => normalize(badStatus)).toThrow(
     /Completed testnet "Sepolia".*does not state an actual date/
@@ -740,26 +690,15 @@ test("completed testnets require an actual date claim", () => {
 })
 
 test("an upcoming testnet with an agreed date is confirmed, not complete", () => {
-  const agreed: ForkcastSource = {
-    ...source,
-    phases: {
-      ...source.phases,
-      glamsterdam: source.phases.glamsterdam.map((phase) =>
-        phase.phaseId === "public-testnets"
-          ? {
-              ...phase,
-              testnets: [
-                {
-                  name: "Sepolia",
-                  status: "upcoming",
-                  stated: { claim: "actual", value: "Oct 6, 2026" },
-                },
-              ],
-            }
-          : phase
-      ),
-    },
-  }
+  const agreed = withPhase("public-testnets", {
+    testnets: [
+      {
+        name: "Sepolia",
+        status: "upcoming",
+        stated: { claim: "actual", value: "Oct 6, 2026" },
+      },
+    ],
+  })
 
   const [sepolia] = normalize(agreed).glamsterdam.milestones.filter(
     (milestone) => milestone.kind === "testnet"

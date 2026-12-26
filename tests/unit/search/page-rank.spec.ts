@@ -29,16 +29,10 @@ test.describe("pageRankForSlug", () => {
     expect(pageRankForSlug([""])).toBe(PAGE_RANK.beginner)
   })
 
-  test("prefers the shallower page when both are below a root", () => {
-    // The reported case: "issuance of eth" put /roadmap/merge/issuance above /eth/supply
-    // because a flat model scored every non-root page the same.
-    expect(pageRankForSlug(["eth", "supply"])).toBeGreaterThan(
-      pageRankForSlug(["roadmap", "merge", "issuance"])
-    )
-  })
-
   test("decays with depth and stops at the floor", () => {
     expect(pageRankForSlug(["eth"])).toBe(10)
+    // The reported case: "issuance of eth" put /roadmap/merge/issuance above /eth/supply
+    // because a flat model scored every non-root page the same.
     expect(pageRankForSlug(["eth", "supply"])).toBe(8)
     expect(pageRankForSlug(["roadmap", "merge", "issuance"])).toBe(6)
     // Deeper pages settle at the floor rather than sinking under tutorials and videos.

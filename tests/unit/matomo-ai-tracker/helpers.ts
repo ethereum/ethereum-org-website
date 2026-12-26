@@ -43,7 +43,7 @@ export interface FetchStub {
 }
 
 export const stubGlobalFetch = (
-  impl: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>
+  impl: typeof fetch = async () => new Response(null, { status: 204 })
 ): FetchStub => {
   const original = globalThis.fetch
   const calls: FetchArgs[] = []

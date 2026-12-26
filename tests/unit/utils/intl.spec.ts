@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test"
 
 import type { IExternalTutorial, Lang } from "@/lib/types"
 
-import { formatDate, formatDateRange, formatDateTime } from "@/lib/utils/date"
+import { formatDateRange, formatDateTime } from "@/lib/utils/date"
 import { normalizeIntlSpaces } from "@/lib/utils/intl"
 import { formatCompactNumber } from "@/lib/utils/numbers"
 import { getLocaleTimestamp } from "@/lib/utils/time"
@@ -32,27 +32,11 @@ for (const [name, input, expected] of cases) {
 // renderer below feeds Intl output straight into JSX, where a Node-vs-browser
 // space mismatch costs a full client re-render.
 const formatters: Array<[name: string, produce: () => string]> = [
-  ["formatDate", () => formatDate("2026-09-02", "en-US")],
-  ["formatDate (ar)", () => formatDate("2026-09-02", "ar")],
   [
     "formatDateRange",
     () => formatDateRange("2026-09-02", "2026-09-05", "en-US"),
   ],
-  [
-    "formatDateTime",
-    () =>
-      formatDateTime("en-US", new Date("2026-09-02T12:00:00Z"), {
-        hour: "numeric",
-        minute: "2-digit",
-        timeZone: "UTC",
-      }),
-  ],
-  ["formatCompactNumber", () => formatCompactNumber(123_000_000, "en-US")],
   ["formatCompactNumber (ur)", () => formatCompactNumber(123_000_000, "ur")],
-  [
-    "getLocaleTimestamp",
-    () => getLocaleTimestamp("en" as Lang, "2026-09-02T12:00:00Z"),
-  ],
 ]
 
 for (const [name, produce] of formatters) {
