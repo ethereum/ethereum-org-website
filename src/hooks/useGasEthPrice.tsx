@@ -14,7 +14,7 @@ export const useGasEthPrice = (): GasEthPriceData => {
   useEffect(() => {
     ;(async () => {
       try {
-        const res = await fetch("/api/gas-eth-price")
+        const res = await fetch("/api/gas-eth-price/")
         if (!res.ok) throw new Error("Failed to fetch gas/ETH price")
         const json: {
           ethPriceUSD: number
