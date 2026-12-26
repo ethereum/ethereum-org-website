@@ -31,6 +31,8 @@ let wasSignedIn = false
  * expired, was revoked, or was signed out in another tab), so callers can
  * say so instead of showing a first visit's sign-in offer. A guest account
  * (`guest`, made to verify lessons) is signed out everywhere else.
+ * `unreachable`: unavailable only because the session check got no answer, so
+ * `refetch` may still find an account.
  */
 export const useAccount = () => {
   const { data, isPending, error, refetch } = authClient.useSession()
@@ -46,7 +48,9 @@ export const useAccount = () => {
       : data && !data.user.isAnonymous
         ? "signed-in"
         : "signed-out"
-  if (live !== "loading") {
+  const unreachable =
+    !settled && live === "unavailable" && error?.status !== 404
+  if (live !== "loading" && !unreachable) {
     settled = live
     settledUser = live === "signed-in" ? (data?.user ?? null) : null
   }
@@ -60,7 +64,7 @@ export const useAccount = () => {
         : null
   const ended = wasSignedIn && status === "signed-out"
   const guest = live === "signed-out" && !!data?.user.isAnonymous
-  return { status, user, ended, guest, refetch } as const
+  return { status, user, ended, guest, unreachable, refetch } as const
 }
 
 const NAME_PROBLEMS: DisplayNameProblem[] = [

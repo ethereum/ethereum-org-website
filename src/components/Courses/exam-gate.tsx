@@ -47,6 +47,7 @@ type Gate =
   | { kind: "limit"; retryAt: string }
   | { kind: "expired" }
   | { kind: "unavailable" }
+  | { kind: "unreachable" }
 
 /** What the server says when an attempt ran out of time */
 interface Expired {
@@ -78,7 +79,7 @@ const ExamGate = ({
 }: ExamGateProps) => {
   const t = useTranslations("page-courses")
   const locale = useLocale()
-  const { status, ended } = useAccount()
+  const { status, ended, unreachable, refetch } = useAccount()
   const [gate, setGate] = useState<Gate>({ kind: "loading" })
   const lastAnswerAt = useRef(0)
 
@@ -100,6 +101,9 @@ const ExamGate = ({
         setGate({ kind: "intro", attemptsLeft: data.attemptsLeft })
       else if (result.status === 429 && data?.retryAt)
         setGate({ kind: "limit", retryAt: data.retryAt })
+      // No answer, or a server error that may pass
+      else if ([0, 500, 502, 504].includes(result.status))
+        setGate({ kind: "unreachable" })
       else setGate({ kind: "unavailable" })
     },
     [courseId]
@@ -149,6 +153,20 @@ const ExamGate = ({
   )
 
   const iconClass = "size-10"
+
+  if (unreachable || (status === "signed-in" && gate.kind === "unreachable"))
+    return frame(
+      <ServerOff className={iconClass} aria-hidden />,
+      t("page-courses-exam-unavailable-title"),
+      t("page-courses-exam-request-failed"),
+      <Button
+        variant="ghost"
+        className={cn(chunkyButton, "w-full")}
+        onClick={() => void (unreachable ? refetch() : start(true))}
+      >
+        {t("page-courses-try-again")}
+      </Button>
+    )
 
   if (
     status === "loading" ||
