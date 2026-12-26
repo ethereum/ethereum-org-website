@@ -69,7 +69,7 @@ const SOCIAL_PLATFORMS = {
   youtube: "YouTube",
   discord: "Discord",
   stackExchange: "Stack Exchange",
-  webpage: "Web",
+  webpage: null,
 } as const
 
 type SocialPlatform = keyof typeof SOCIAL_PLATFORMS
@@ -233,7 +233,9 @@ export const StakingProductCard = async ({
                 <span className="sr-only">
                   {tItem("catalog-item-link-label", {
                     name,
-                    platform: SOCIAL_PLATFORMS[platform],
+                    platform:
+                      SOCIAL_PLATFORMS[platform] ??
+                      tCommon("rollup-component-website"),
                   })}
                 </span>
               </ButtonLink>
