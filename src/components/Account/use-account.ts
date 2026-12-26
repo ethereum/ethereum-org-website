@@ -21,6 +21,8 @@ type AccountStatus = "loading" | "unavailable" | "signed-out" | "signed-in"
 // window regains focus, and its pending state then would hide account UI
 let settled: AccountStatus | null = null
 let settledUser: AccountUser | null = null
+// The last session check got no answer at all (stalled, or offline)
+let unanswered = false
 // Signed in at some point on this page: signed out later, the session ended
 let wasSignedIn = false
 
@@ -31,7 +33,7 @@ let wasSignedIn = false
  * expired, was revoked, or was signed out in another tab), so callers can
  * say so instead of showing a first visit's sign-in offer. A guest account
  * (`guest`, made to verify lessons) is signed out everywhere else.
- * `unreachable`: unavailable only because the session check got no answer, so
+ * `unreachable`: `unavailable` because the session check got no answer, so
  * `refetch` may still find an account.
  */
 export const useAccount = () => {
@@ -48,10 +50,9 @@ export const useAccount = () => {
       : data && !data.user.isAnonymous
         ? "signed-in"
         : "signed-out"
-  const unreachable =
-    !settled && live === "unavailable" && error?.status !== 404
-  if (live !== "loading" && !unreachable) {
+  if (live !== "loading") {
     settled = live
+    unanswered = !!error && !error.status
     settledUser = live === "signed-in" ? (data?.user ?? null) : null
   }
   if (live === "signed-in") wasSignedIn = true
@@ -64,6 +65,7 @@ export const useAccount = () => {
         : null
   const ended = wasSignedIn && status === "signed-out"
   const guest = live === "signed-out" && !!data?.user.isAnonymous
+  const unreachable = status === "unavailable" && unanswered
   return { status, user, ended, guest, unreachable, refetch } as const
 }
 

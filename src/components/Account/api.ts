@@ -3,7 +3,7 @@
 import { solveChallenge } from "altcha-lib"
 import { deriveKey } from "altcha-lib/algorithms/web/pbkdf2"
 
-import { fetchInTime, withTrailingSlash } from "@/lib/utils/api-path"
+import { fetchRepeatable, withTrailingSlash } from "@/lib/utils/api-path"
 
 import { authClient } from "@/lib/auth/client"
 
@@ -18,8 +18,7 @@ const TIME_ZONE_HEADER = "x-time-zone"
  * for a sign-in that may create an account. Returns the header value.
  */
 export const solveAccountChallenge = async () => {
-  const response = await fetchInTime("/api/account/challenge/", undefined, true)
-  const challenge = await response.json()
+  const challenge = await (await fetch("/api/account/challenge/")).json()
   const solution = await solveChallenge({ challenge, deriveKey })
   if (!solution) throw new Error("Challenge not solved")
   return btoa(JSON.stringify({ challenge, solution }))
@@ -33,10 +32,8 @@ let sessionRequest: Promise<boolean> | null = null
  */
 export const ensureSession = () =>
   (sessionRequest ??= (async () => {
-    const { data, error: unknown } = await authClient.getSession()
+    const { data } = await authClient.getSession()
     if (data) return true
-    // There may be a session, which a guest's would replace
-    if (unknown) return false
     const { error } = await authClient.signIn.anonymous({
       fetchOptions: {
         headers: { [CHALLENGE_HEADER]: await solveAccountChallenge() },
@@ -71,36 +68,35 @@ export interface ApiResult<T> {
 }
 
 /**
- * POSTs the server can take twice: a second exam start resumes the attempt,
- * an unused lesson token expires and a used one is refused
+ * Sent again when they stall, as the server can take them twice: importing
+ * merges, a second exam start resumes the attempt and a used lesson token is
+ * refused
  */
 const REPEATABLE = [
+  "/api/courses/progress",
+  "/api/courses/progress/import",
   "/api/courses/exams/start",
-  "/api/courses/lessons/start",
   "/api/courses/lessons/complete",
 ]
 
-/** JSON request to a same-origin API; status 0 when no answer comes in time */
+/** JSON request to a same-origin API; never throws on HTTP errors */
 export const requestJson = async <T>(
   path: string,
   body?: unknown,
   headers: Record<string, string> = {}
 ): Promise<ApiResult<T>> => {
   try {
-    const response = await fetchInTime(
-      withTrailingSlash(path),
-      {
-        method: body === undefined ? "GET" : "POST",
-        headers: {
-          "content-type": "application/json",
-          // Daily limits follow the learner's own calendar day
-          [TIME_ZONE_HEADER]: Intl.DateTimeFormat().resolvedOptions().timeZone,
-          ...headers,
-        },
-        body: body === undefined ? undefined : JSON.stringify(body),
+    const send = REPEATABLE.includes(path) ? fetchRepeatable : fetch
+    const response = await send(withTrailingSlash(path), {
+      method: body === undefined ? "GET" : "POST",
+      headers: {
+        "content-type": "application/json",
+        // Daily limits follow the learner's own calendar day
+        [TIME_ZONE_HEADER]: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        ...headers,
       },
-      body === undefined || REPEATABLE.includes(path)
-    )
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
     // The session ended (expired, or revoked elsewhere): have the page
     // re-read it, so account UI shows signed out instead of failing quietly
     if (response.status === 401) authClient.$store.notify("$sessionSignal")

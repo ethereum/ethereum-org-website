@@ -101,10 +101,7 @@ const ExamGate = ({
         setGate({ kind: "intro", attemptsLeft: data.attemptsLeft })
       else if (result.status === 429 && data?.retryAt)
         setGate({ kind: "limit", retryAt: data.retryAt })
-      // No answer, or a server error that may pass
-      else if ([0, 500, 502, 504].includes(result.status))
-        setGate({ kind: "unreachable" })
-      else setGate({ kind: "unavailable" })
+      else setGate({ kind: result.status ? "unavailable" : "unreachable" })
     },
     [courseId]
   )
@@ -112,6 +109,14 @@ const ExamGate = ({
   useEffect(() => {
     if (status === "signed-in") void start(true)
   }, [status, start])
+
+  const [retrying, setRetrying] = useState(false)
+  /** The session check again, after it got no answer */
+  const recheck = async () => {
+    setRetrying(true)
+    await refetch()
+    setRetrying(false)
+  }
 
   // Ungraded and still counted: another go if today allows, else tomorrow
   const expire = (data: Expired | null) =>
@@ -154,7 +159,10 @@ const ExamGate = ({
 
   const iconClass = "size-10"
 
-  if (unreachable || (status === "signed-in" && gate.kind === "unreachable"))
+  if (
+    !retrying &&
+    (unreachable || (status === "signed-in" && gate.kind === "unreachable"))
+  )
     return frame(
       <ServerOff className={iconClass} aria-hidden />,
       t("page-courses-exam-unavailable-title"),
@@ -162,13 +170,14 @@ const ExamGate = ({
       <Button
         variant="ghost"
         className={cn(chunkyButton, "w-full")}
-        onClick={() => void (unreachable ? refetch() : start(true))}
+        onClick={() => void (unreachable ? recheck() : start(true))}
       >
         {t("page-courses-try-again")}
       </Button>
     )
 
   if (
+    retrying ||
     status === "loading" ||
     (status === "signed-in" && gate.kind === "loading")
   )

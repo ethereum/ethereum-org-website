@@ -259,12 +259,7 @@ const SignInDialog = ({ trigger, onSignedIn }: SignInDialogProps) => {
 
   const signInWithPasskey = () =>
     run(
-      async () => {
-        const result = await authClient.signIn.passkey()
-        // No answer doesn't mean no passkey: don't offer to create another
-        if (result.error?.status === 0) throw new Error("No answer")
-        return result
-      },
+      () => authClient.signIn.passkey(),
       () => setOfferCreate(true)
     )
 
