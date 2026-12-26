@@ -60,6 +60,20 @@ export type PageHeroProps = Omit<
     eyebrow?: ReactNode
   } & HeroMediaProps
 
+/** Height of the image on phones, in rem: `max-h-64` less the `p-page` padding. */
+const MOBILE_IMG_REM = 14
+
+// Sources under 3.75x the phone height keep 100vw: they are served unscaled, and
+// scaling a small palette PNG adds alpha levels that make the file heavier.
+const getSizes = ({ width, height }: { width: number; height: number }) => {
+  const mobile =
+    height < MOBILE_IMG_REM * 16 * 3.75
+      ? "100vw"
+      : `min(100vw - 2rem, ${((MOBILE_IMG_REM * width) / height).toFixed(2)}rem)`
+
+  return `(min-width: ${screens["2xl"]}) ${breakpointAsNumber["2xl"] / 2}px, (min-width: ${screens.lg}) 50vw, ${mobile}`
+}
+
 const PageHero = ({
   breadcrumbs,
   eyebrow,
@@ -137,7 +151,7 @@ const PageHero = ({
             src={heroImg}
             alt=""
             preload
-            sizes={`(max-width: ${screens.lg}) 100vw, (max-width: ${screens["2xl"]}) 50vw, ${breakpointAsNumber["2xl"] / 2}px`}
+            sizes={getSizes(heroImg)}
           />
         </div>
       )}
