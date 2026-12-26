@@ -141,8 +141,8 @@ test.describe("fetchGitHubContributors", () => {
       GAS_PAGE,
     ])
     expect(appPages.gas.map(({ login }) => login)).toEqual([
-      "erin",
       "alice",
+      "erin",
       "bob",
     ])
   })

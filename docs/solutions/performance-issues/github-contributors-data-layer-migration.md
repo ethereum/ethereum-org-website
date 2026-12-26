@@ -138,9 +138,11 @@ One recursive tree read and a full refetch every week stopped working as the rep
 
 - Reads each content directory and `app/` as its own git tree, all at one master commit, and throws if any of them is still truncated.
 - Stores the commits of every path under `KEYS.GITHUB_CONTRIBUTORS_CACHE` and refetches a path only when its blob SHA changes, appears or goes away. Pages never read this key.
-- Applies the bot filters and name lookup after the cache, so changing them needs no invalidation. Bump `version` in the cache schema when the stored commit fields or the co-author pattern change.
+- Applies the bot filters and name lookup after the cache, so changing them needs no invalidation. Bump `version` in the cache schema when the stored commit fields change.
 - Fetches everything when the cache is missing, invalid, another version or over 30 days old. The age limit covers what a blob SHA can't show, such as an edit reverted between two runs. The task's `maxDuration` is set for this full run.
-- Merges a page's current and legacy paths by date, so an old path can't hide a newer edit.
+- Keeps each contributor's latest date across a page's current and legacy paths, so an old path can't hide a newer edit.
+
+A new version needs no manual run: until a run succeeds, pages keep the previous blob, and they pick up new data at the next site build.
 
 ## Results
 

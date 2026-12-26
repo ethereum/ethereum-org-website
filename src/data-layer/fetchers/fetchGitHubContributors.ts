@@ -6,7 +6,7 @@ import { CONTENT_DIR, OLD_CONTENT_DIR } from "@/lib/constants"
 
 import { get, KEYS, set } from "../storage"
 
-import { fetchRetry, parallelBatch, sleep } from "./fetchRetry"
+import { fetchRetry, parallelBatch } from "./fetchRetry"
 
 const GITHUB_API_BASE =
   "https://api.github.com/repos/ethereum/ethereum-org-website"
@@ -18,8 +18,8 @@ const BATCH_SIZE = 2
 const BATCH_DELAY_MS = 200
 
 // Bounds for rate-limit recovery. We retry a bounded number of times to
-// avoid runaway loops on persistent 403/429s, and fail at once when GitHub
-// asks for more than 5 minutes: retrying any sooner would ignore the limit.
+// avoid runaway loops on persistent 403/429s, and cap any single wait at
+// 5 minutes so a misreported reset time can't stall the task indefinitely.
 const MAX_RATE_LIMIT_RETRIES = 3
 const MAX_RATE_LIMIT_WAIT_MS = 5 * 60 * 1000
 const DEFAULT_SECONDARY_WAIT_MS = 60 * 1000
@@ -30,11 +30,14 @@ const APP_PAGES_PREFIX = "app/[locale]/"
 // every path is refetched once the cache is this old.
 const COMMIT_CACHE_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000
 
-// Only the commit fields we use, before bot filters and name lookup, so those
-// still apply to cached commits. Bump `version` when `slimCommit` or
-// CO_AUTHOR_PATTERN changes.
+// Validates API responses and cached commits, and drops the fields we don't
+// use. Bot filters and name lookup run after the cache, so they can change
+// freely; bump the cache `version` when these fields change.
 const commitSchema = z.object({
-  author: z.object({ login: z.string(), html_url: z.string() }).nullable(),
+  author: z
+    .object({ login: z.string(), html_url: z.string() })
+    .partial()
+    .nullish(),
   commit: z.object({
     author: z.object({ name: z.string(), date: z.string() }),
     message: z.string(),
@@ -77,7 +80,8 @@ async function fetchNameLookup(): Promise<NameLookup> {
   const response = await fetchRetry(url)
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch .all-contributorsrc: ${response.status}`)
+    console.warn("Failed to fetch .all-contributorsrc:", response.status)
+    return new Map()
   }
 
   const data = await response.json()
@@ -143,8 +147,6 @@ const extractLoginFromNoreplyEmail = (email: string): string | null => {
   return match ? match[1] : null
 }
 
-const CO_AUTHOR_PATTERN = /^co-authored-by:\s*(.+?)\s*<([^>]+)>/gim
-
 /**
  * Parse co-author trailers from a commit message.
  * Matches lines like: "Co-authored-by: Name <email>"
@@ -160,9 +162,11 @@ const parseCoAuthors = (
   commitDate: string,
   nameLookup: NameLookup
 ): FileContributor[] => {
+  const coAuthorPattern = /^co-authored-by:\s*(.+?)\s*<([^>]+)>/gim
   const coAuthors: FileContributor[] = []
+  let match
 
-  for (const match of message.matchAll(CO_AUTHOR_PATTERN)) {
+  while ((match = coAuthorPattern.exec(message)) !== null) {
     const name = match[1].trim()
     const email = match[2].trim()
 
@@ -261,21 +265,23 @@ function getAllHistoricalPaths(pagePath: string): string[] {
   return paths
 }
 
+const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
 /**
  * Parse a Retry-After header value (either delta-seconds or HTTP-date)
- * into a millisecond delay.
+ * into a millisecond delay, capped to MAX_RATE_LIMIT_WAIT_MS.
  */
 function parseRetryAfterMs(header: string | null): number | null {
   if (!header) return null
 
   const seconds = Number(header)
   if (!Number.isNaN(seconds)) {
-    return Math.max(0, seconds * 1000)
+    return Math.min(Math.max(0, seconds * 1000), MAX_RATE_LIMIT_WAIT_MS)
   }
 
   const epoch = Date.parse(header)
   if (!Number.isNaN(epoch)) {
-    return Math.max(0, epoch - Date.now())
+    return Math.min(Math.max(0, epoch - Date.now()), MAX_RATE_LIMIT_WAIT_MS)
   }
 
   return null
@@ -299,16 +305,17 @@ async function readRateLimitWait(response: Response): Promise<number | null> {
   if (response.headers.get("X-RateLimit-Remaining") === "0") {
     const reset = response.headers.get("X-RateLimit-Reset")
     if (reset) {
-      return Math.max(1000, +reset * 1000 - Date.now())
+      const waitMs = Math.max(0, +reset * 1000 - Date.now())
+      return Math.min(waitMs, MAX_RATE_LIMIT_WAIT_MS)
     }
   }
 
   const retryAfter = parseRetryAfterMs(response.headers.get("Retry-After"))
   if (retryAfter !== null) return retryAfter
 
-  // Secondary rate limit with the header omitted: GitHub's guidance is to
-  // wait at least one minute. A 403 can also mean "no access", so it needs
-  // the message to confirm it.
+  // No headers but a 403/429 from an authenticated request: most likely
+  // secondary rate limit with the header omitted. GitHub's guidance is
+  // to wait at least one minute before retrying.
   const body = await response
     .clone()
     .text()
@@ -321,8 +328,8 @@ async function readRateLimitWait(response: Response): Promise<number | null> {
 }
 
 /**
- * GET a repo API path as JSON. Rate-limit responses are retried with the wait
- * GitHub asks for, up to MAX_RATE_LIMIT_RETRIES. Any other non-OK status
+ * GET a repo API path as JSON. Rate-limit responses are retried
+ * with backoff up to MAX_RATE_LIMIT_RETRIES. Any other non-OK status
  * throws -- silent fallbacks here produced empty contributor lists in
  * production blob storage and surfaced as the "January 1, 1970" UI bug.
  */
@@ -342,38 +349,26 @@ async function fetchGitHubJson(
 
   const waitMs = await readRateLimitWait(response)
   if (waitMs !== null) {
-    if (attempt >= MAX_RATE_LIMIT_RETRIES || waitMs > MAX_RATE_LIMIT_WAIT_MS) {
+    if (attempt >= MAX_RATE_LIMIT_RETRIES) {
       throw new Error(
-        `GitHub rate limit not cleared for ${path} (status ${response.status} after ${attempt} retries, next wait ${Math.round(waitMs / 1000)}s)`
+        `GitHub rate limit retries exhausted for ${path} (status ${response.status} after ${attempt} attempts)`
       )
     }
     console.log(
       `Rate limited on ${path} (status ${response.status}); waiting ${Math.round(waitMs / 1000)}s before retry ${attempt + 1}/${MAX_RATE_LIMIT_RETRIES}...`
     )
-    await sleep(waitMs)
+    await delay(waitMs)
     return fetchGitHubJson(path, token, attempt + 1)
   }
 
+  // Anything else (auth failure, persistent 5xx after fetchRetry, etc.)
+  // must fail loudly. Silent empty returns previously masked partial
+  // failures and shipped them to production storage.
   const body = await response.text().catch(() => "")
   throw new Error(
     `Failed to fetch ${path}: ${response.status} ${response.statusText} -- ${body.slice(0, 300)}`
   )
 }
-
-interface GitHubApiCommit {
-  author?: { login?: string; html_url?: string } | null
-  commit: { author: { name: string; date: string }; message: string }
-}
-
-const slimCommit = ({ author, commit }: GitHubApiCommit): GitHubCommit => ({
-  author: author?.login
-    ? { login: author.login, html_url: author.html_url ?? "" }
-    : null,
-  commit: {
-    author: { name: commit.author.name, date: commit.author.date },
-    message: commit.message.match(CO_AUTHOR_PATTERN)?.join("\n") ?? "",
-  },
-})
 
 /**
  * Fetch the latest commits for a file path, as of `commitSha`. GitHub answers
@@ -387,13 +382,15 @@ async function fetchCommitsForPath(
   token: string
 ): Promise<GitHubCommit[]> {
   const params = new URLSearchParams({ path: filepath, sha: commitSha })
-  const commits = await fetchGitHubJson(`/commits?${params}`, token)
+  const commits = z
+    .array(commitSchema)
+    .parse(await fetchGitHubJson(`/commits?${params}`, token))
 
-  if (!Array.isArray(commits) || (existsOnMaster && !commits.length)) {
+  if (existsOnMaster && !commits.length) {
     throw new Error(`GitHub returned no commit history for ${filepath}`)
   }
 
-  return commits.map(slimCommit)
+  return commits
 }
 
 /** Any problem with the cache means a full fetch, never a failed run. */
@@ -419,13 +416,14 @@ async function loadCommitCache(): Promise<CommitCache> {
  * filtering out bots and parsing co-author trailers. When a commit author
  * email isn't linked to a GitHub account, the API returns `author: null`;
  * we still include those commits so the date is captured, using the git
- * commit author name as a fallback identity.
+ * commit author name as a fallback identity. Deduplicates by login,
+ * keeping the first (most recent) occurrence.
  */
 function transformCommits(
   commits: GitHubCommit[],
   nameLookup: NameLookup
 ): FileContributor[] {
-  return commits.flatMap((commit) => {
+  const contributors = commits.flatMap((commit) => {
     const login = commit.author?.login ?? commit.commit.author.name
     const date = commit.commit.author.date
 
@@ -448,22 +446,31 @@ function transformCommits(
 
     return [...primary, ...coAuthors]
   })
+
+  // Remove duplicates by login (keep first = most recent)
+  const seen = new Set<string>()
+  return contributors.filter((c: FileContributor) => {
+    if (seen.has(c.login)) return false
+    seen.add(c.login)
+    return true
+  })
 }
 
 /**
- * One entry per login at its latest date, newest first: markdown pages show
- * the first entry's date as the last update. Paths can't be merged in list
- * order, since a legacy path may hold older commits by the same person.
+ * Merge the contributors of a page's current and legacy paths: one entry per
+ * login, at its latest date. A legacy path listed first may only hold older
+ * commits by the same person.
  */
 function mergeContributors(contributors: FileContributor[]): FileContributor[] {
-  const seen = new Set<string>()
-  return contributors
-    .toSorted((a, b) => Date.parse(b.date) - Date.parse(a.date))
-    .filter((c) => {
-      if (seen.has(c.login)) return false
-      seen.add(c.login)
-      return true
-    })
+  const byLogin = new Map<string, FileContributor>()
+  for (const c of contributors) {
+    const seen = byLogin.get(c.login)
+    if (!seen) byLogin.set(c.login, c)
+    else if (Date.parse(c.date) > Date.parse(seen.date)) {
+      byLogin.set(c.login, { ...seen, date: c.date })
+    }
+  }
+  return [...byLogin.values()]
 }
 
 interface GitTreeItem {
@@ -484,7 +491,7 @@ async function readTree(
     token
   )) as { truncated: boolean; tree: GitTreeItem[] }
 
-  if (data.truncated) {
+  if (data.truncated !== false) {
     throw new Error(`GitHub truncated the tree of ${prefix || "the repo root"}`)
   }
 
@@ -710,7 +717,6 @@ export async function fetchGitHubContributors(): Promise<GitHubContributorsData>
     contentFiles: Object.keys(result.content).length,
     appPages: Object.keys(result.appPages).length,
     totalContributors,
-    fetchedPaths: changedPaths.length,
     totalTimeMs: totalTime,
     generatedAt: result.generatedAt,
   })
