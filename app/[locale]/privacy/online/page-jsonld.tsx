@@ -59,22 +59,20 @@ export default async function PrivacyOnlinePageJsonLD({
         isPartOf: webPageId,
         headline: t("page-privacy-online-title"),
         description: t("page-privacy-online-meta-description"),
-        image: `${SITE_URL}/images/doge-computer.png`,
+        image: `${SITE_URL}/images/privacy-curtains-woman-cat-computer.png`,
         author: [REFERENCE.ETHEREUM_COMMUNITY],
         publisher: REFERENCE.ETHEREUM_FOUNDATION,
         contributor: contributorList,
         about: [
           {
             "@type": "Thing",
-            name: "Online privacy",
-            description:
-              "Practical steps for protecting personal information online, including privacy-preserving apps, device settings, and data deletion requests",
+            name: t("page-privacy-online-title"),
+            description: t("page-privacy-online-meta-description"),
           },
           {
             "@type": "Thing",
-            name: "Data brokers",
-            description:
-              "Companies that collect and sell personal information, and the opt-out and deletion rights that apply to them",
+            name: t("page-privacy-online-data-brokers"),
+            description: t("page-privacy-online-policies-description"),
           },
         ],
         dateModified: lastEditDate,

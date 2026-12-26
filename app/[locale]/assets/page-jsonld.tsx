@@ -58,22 +58,18 @@ export default async function AssetsJsonLD({
             "@type": "ListItem",
             position: 1,
             name: t("page-assets-illustrations"),
-            description:
-              "Artistic works by Liam Cobb, Viktor Hachmang, Patrick Atkins, and others",
             url: normalizeUrlForJsonLd(locale, "/assets/#illustrations"),
           },
           {
             "@type": "ListItem",
             position: 2,
             name: t("page-assets-historical-artwork"),
-            description: "Historical Ethereum artwork and graphics",
             url: normalizeUrlForJsonLd(locale, "/assets/#historical"),
           },
           {
             "@type": "ListItem",
             position: 3,
             name: t("page-assets-ethereum-brand-assets"),
-            description: "Official Ethereum brand assets, logos, and graphics",
             url: normalizeUrlForJsonLd(locale, "/assets/#brand"),
           },
         ],

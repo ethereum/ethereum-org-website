@@ -15,7 +15,11 @@ import type { CatalogFilterState } from "@/components/FilterableCatalog/types"
 import { asArray } from "@/components/FilterableCatalog/utils"
 
 import { networkMaturity } from "@/lib/utils/networkMaturity"
-import { formatCompactNumber, numberFormat } from "@/lib/utils/numbers"
+import {
+  formatCompactNumber,
+  formatSmallUSD,
+  numberFormat,
+} from "@/lib/utils/numbers"
 import { formatDuration } from "@/lib/utils/time"
 
 import type { Rollup } from "@/data/networks/networks"
@@ -182,12 +186,7 @@ export function toNetworkCard(
       maximumSignificantDigits: 3,
     }).format(network.tvl),
     txFee:
-      network.txCosts === null
-        ? null
-        : `$${numberFormat(locale, {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 3,
-          }).format(network.txCosts)}`,
+      network.txCosts === null ? null : formatSmallUSD(network.txCosts, locale),
     activeAddresses:
       network.activeAddresses === null
         ? null

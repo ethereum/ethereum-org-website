@@ -383,7 +383,6 @@ export async function generateMetadata(props: {
     slug: ["roadmap"],
     title: t("page-roadmap-meta-title"),
     description: t("page-roadmap-meta-description"),
-    image: "/images/roadmap/roadmap-hub-hero.png",
   })
 }
 

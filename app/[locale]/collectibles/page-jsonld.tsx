@@ -72,17 +72,17 @@ export default async function CollectiblesJsonLD({
         additionalProperty: [
           {
             "@type": "PropertyValue",
-            name: "Total Collectors",
+            name: t("page-collectibles-stats-collectors"),
             value: stats.uniqueAddressesCount || 0,
           },
           {
             "@type": "PropertyValue",
-            name: "Total Minted",
+            name: t("page-collectibles-stats-minted"),
             value: stats.collectorsCount || 0,
           },
           {
             "@type": "PropertyValue",
-            name: "Unique Badges",
+            name: t("page-collectibles-stats-unique-badges"),
             value: stats.collectiblesCount || badges.length,
           },
         ],
