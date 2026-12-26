@@ -10,7 +10,7 @@ import { expect, test } from "@playwright/test"
 import type { Course } from "../../../src/data/courses"
 import { examKeyCovers } from "../../../src/lib/courses/exam-key"
 import {
-  answerWaitMs,
+  answerSlot,
   EXAM_ATTEMPT_TTL_MS,
   examAttemptExpired,
   examAttemptsLeft,
@@ -98,39 +98,35 @@ test.describe("samePicks", () => {
   })
 })
 
-test.describe("answerWaitMs", () => {
+test.describe("answerSlot", () => {
   const start = at("2026-11-13T10:00:00Z")
   const later = (ms: number) => new Date(start.getTime() + ms)
+  /** The last slot used by saves at these times, all of them allowed */
+  const save = (times: number[]) =>
+    times.reduce((previous, ms) => {
+      const { slot, waitMs } = answerSlot(previous, later(ms))
+      expect(waitMs).toBe(0)
+      return slot
+    }, start)
 
-  test("the k-th answer opens k paces after the start, to the millisecond", () => {
-    for (const k of [1, 2, 12]) {
-      const saved = Array.from({ length: k - 1 }, (_, i) =>
-        later((i + 1) * MIN_ANSWER_MS)
-      )
-      const opens = k * MIN_ANSWER_MS
-      expect(answerWaitMs(k - 1, start, saved, later(opens - 1))).toBe(1)
-      expect(answerWaitMs(k - 1, start, saved, later(opens))).toBe(0)
-    }
+  test("the first save opens a slot after the start, to the millisecond", () => {
+    expect(answerSlot(start, start).waitMs).toBe(MIN_ANSWER_MS)
+    expect(answerSlot(start, later(MIN_ANSWER_MS - 1)).waitMs).toBe(1)
+    expect(answerSlot(start, later(MIN_ANSWER_MS)).waitMs).toBe(0)
   })
 
-  test("late answers catch up at once, but never get ahead of the pace", () => {
-    const now = later(5 * MIN_ANSWER_MS)
-    const saved: Date[] = []
-    while (answerWaitMs(saved.length, start, saved, now) <= 0) saved.push(now)
-    expect(saved).toHaveLength(5)
-    expect(answerWaitMs(5, start, saved, now)).toBe(MIN_ANSWER_MS)
+  test("held-up saves catch up at once, never ahead of the pace", () => {
+    const now = 5 * MIN_ANSWER_MS
+    const latest = save([now, now, now, now, now])
+    expect(answerSlot(latest, later(now)).waitMs).toBe(MIN_ANSWER_MS)
   })
 
-  test("a change waits after the latest save, however old the attempt", () => {
-    const latest = 100 * MIN_ANSWER_MS
-    const saved = [later(MIN_ANSWER_MS), later(latest)]
-    for (const changed of [0, 1]) {
-      const wait = (now: number) =>
-        answerWaitMs(changed, start, saved, later(now))
-      expect(wait(latest)).toBe(MIN_ANSWER_MS)
-      expect(wait(latest + MIN_ANSWER_MS - 1)).toBe(1)
-      expect(wait(latest + MIN_ANSWER_MS)).toBe(0)
-    }
+  test("n saves use n slots, whether steady, late or all at the end", () => {
+    const steady = Array.from({ length: 16 }, (_, i) => (i + 1) * MIN_ANSWER_MS)
+    const end = steady[15]
+    const late = steady.map((ms) => Math.min(ms + 10_000, end))
+    for (const times of [steady, late, steady.map(() => end)])
+      expect(save(times)).toEqual(later(end))
   })
 })
 

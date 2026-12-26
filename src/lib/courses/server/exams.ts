@@ -8,7 +8,7 @@ import { EXAM_PASS_MARK, type ExamStep, getCourse } from "@/data/courses"
 
 import { examKeyCovers } from "../exam-key"
 import {
-  answerWaitMs,
+  answerSlot,
   examAttemptExpired,
   examAttemptsLeft,
   resumableAttempt,
@@ -217,9 +217,10 @@ export const startExam = async (request: Request, user: SessionUser) => {
 }
 
 /**
- * Saves one answer, no sooner than `answerWaitMs` allows: the next question
- * or one already answered (going back to change it). Says nothing about
- * whether it's right: the whole check is graded at the end.
+ * Saves one answer, no sooner than its `answerSlot`: the next question or one
+ * already answered (going back to change it). Says when the next save opens,
+ * and nothing about whether this one is right: the whole check is graded at
+ * the end.
  */
 export const answerExam = async (request: Request, user: SessionUser) => {
   const body = await readBody(request, answerBody)
@@ -244,26 +245,30 @@ export const answerExam = async (request: Request, user: SessionUser) => {
   const picks = question && picksFor(question).safeParse(body.optionIds)
   if (!picks?.success) return apiError("bad-request", 400)
 
-  const wait = answerWaitMs(
-    at,
-    attempt.startedAt,
-    answers.map(({ answeredAt }) => answeredAt)
+  // `answersFor` sorts by slot, so the last one is the latest
+  const { slot, waitMs } = answerSlot(
+    answers.at(-1)?.answeredAt ?? attempt.startedAt
   )
-  if (wait > 0) return apiError("too-fast", 425, { retryAfterMs: wait })
+  if (waitMs) return apiError("too-fast", 425, { retryAfterMs: waitMs })
 
   const answer = {
     optionIds: picks.data,
     correct: samePicks(picks.data, right),
-    answeredAt: new Date(),
+    answeredAt: slot,
   }
   await getDb()
     .insert(courseExamAnswer)
     .values({ attemptId: attempt.id, questionId: body.questionId, ...answer })
     .onConflictDoUpdate({
       target: [courseExamAnswer.attemptId, courseExamAnswer.questionId],
-      set: answer,
+      set: {
+        ...answer,
+        // Never back to an earlier slot: a slow parallel save would win back
+        // time already used
+        answeredAt: sql`greatest(${courseExamAnswer.answeredAt}, excluded.answered_at)`,
+      },
     })
-  return json({ saved: true })
+  return json({ saved: true, nextAfterMs: answerSlot(slot).waitMs })
 }
 
 /**

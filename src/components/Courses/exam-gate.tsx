@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import {
   BookOpen,
   CalendarClock,
@@ -80,6 +80,7 @@ const ExamGate = ({
   const locale = useLocale()
   const { status, ended } = useAccount()
   const [gate, setGate] = useState<Gate>({ kind: "loading" })
+  const nextSaveAt = useRef(0)
 
   // Opening the page only resumes an unfinished attempt: a new one starts,
   // and counts toward the day's, from the intro's button
@@ -271,16 +272,17 @@ const ExamGate = ({
       ])
     ),
     submit: async (questionId, optionIds) => {
+      // The last save said when the next one opens (`answerSlot`)
+      const wait = nextSaveAt.current - performance.now()
+      if (wait > 0) await sleep(wait)
       for (let tries = 0; tries < 3; tries++) {
-        const result = await requestJson<{ retryAfterMs?: number } & Expired>(
-          "/api/courses/exams/answer",
-          {
-            attemptId: attempt.attemptId,
-            questionId,
-            optionIds,
-          }
-        )
-        // Too soon (`answerWaitMs`): the server says how long to wait
+        const result = await requestJson<
+          { nextAfterMs?: number; retryAfterMs?: number } & Expired
+        >("/api/courses/exams/answer", {
+          attemptId: attempt.attemptId,
+          questionId,
+          optionIds,
+        })
         if (result.status === 425) {
           await sleep((result.data?.retryAfterMs ?? 500) + 100)
           continue
@@ -289,7 +291,9 @@ const ExamGate = ({
           expire(result.data)
           return false
         }
-        return result.ok
+        if (!result.ok) return false
+        nextSaveAt.current = performance.now() + (result.data?.nextAfterMs ?? 0)
+        return true
       }
       return false
     },
