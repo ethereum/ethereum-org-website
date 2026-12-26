@@ -46,6 +46,16 @@ test.describe("Data-Layer Getters", () => {
     })
   })
 
+  test("getStablecoinsData returns coins with a market cap", async () => {
+    const result = await dataLayer.getStablecoinsData()
+    expect(result![0]).toMatchObject({
+      id: expect.any(String),
+      name: expect.any(String),
+      image: expect.any(String),
+      market_cap: expect.any(Number),
+    })
+  })
+
   test("getGrowThePieBlockspaceData returns a breakdown per chain", async () => {
     const result = await dataLayer.getGrowThePieBlockspaceData()
     expect(Object.values(result!)[0]).toMatchObject({
