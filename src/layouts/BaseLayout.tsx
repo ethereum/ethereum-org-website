@@ -21,7 +21,7 @@ export const BaseLayout = async ({
     {/* Headless: binds `?` site-wide and renders only once opened. */}
     <KeyboardShortcuts />
 
-    <div className="mx-auto max-w-screen-2xl">
+    <div className="pointer-lock-shield mx-auto max-w-screen-2xl">
       <Nav />
 
       <TranslationBanner />
