@@ -55,7 +55,7 @@ const trim = async (name) => {
 const store = (name, request, response) => {
   if (!response.ok || response.type !== "basic") return
   const copy = response.clone()
-  caches
+  return caches
     .open(name)
     .then((cache) => cache.put(request, copy))
     .then(() => trim(name))
@@ -97,6 +97,22 @@ const staleWhileRevalidate = async (request, event) => {
   }
   return fresh
 }
+
+// Links between course pages request at most an RSC payload, which can't answer
+// a refresh, so the page asks for its document to be kept too
+self.addEventListener("message", (event) => {
+  const url = event.data?.cachePage
+  if (typeof url !== "string" || !url.startsWith(self.registration.scope))
+    return
+  event.waitUntil(
+    fetch(url)
+      .then((response) => {
+        // Browsers refuse a redirected response for a page load
+        if (!response.redirected) return store(PAGES, url, response)
+      })
+      .catch(() => {})
+  )
+})
 
 self.addEventListener("fetch", (event) => {
   const { request } = event

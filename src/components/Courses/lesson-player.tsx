@@ -21,6 +21,7 @@ import { Progress } from "@/components/ui/progress"
 
 import { cn } from "@/lib/utils/cn"
 import { getDirection } from "@/lib/utils/direction"
+import { numberFormat } from "@/lib/utils/numbers"
 
 import type { Lesson, LessonStep, PageLink } from "@/data/courses"
 
@@ -185,6 +186,7 @@ const LessonPlayer = ({
 }: LessonPlayerProps) => {
   const t = useTranslations("page-courses")
   const locale = useLocale()
+  const int = numberFormat(locale)
   const reduceMotion = useReducedMotion()
   const { completeLesson, completeExam } = useCourseProgress()
   const lessonSession = useLessonSession(courseId, lesson.id, !exam)
@@ -812,7 +814,7 @@ const LessonPlayer = ({
               aria-hidden
             >
               <CheckCheck className="size-5" />
-              {combo}
+              {int.format(combo)}
             </span>
           )}
           <ExitLessonButton
@@ -991,7 +993,9 @@ const LessonPlayer = ({
                             className="inline-flex items-center gap-1 rounded-full bg-(--course) px-2 py-0.5 text-sm text-white"
                           >
                             <CheckCheck className="size-4" aria-hidden />
-                            {t("page-courses-combo", { count: combo })}
+                            {t("page-courses-combo", {
+                              count: int.format(combo),
+                            })}
                           </motion.span>
                         )}
                       </p>
