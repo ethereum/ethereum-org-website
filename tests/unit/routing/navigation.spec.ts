@@ -1,6 +1,7 @@
 import fs from "fs"
 import path from "path"
 
+import { parse } from "yaml"
 import { expect, test } from "@playwright/test"
 
 import { isUpgradeShipped } from "@/lib/utils/upgrades"
@@ -86,4 +87,25 @@ test.describe("main navigation", () => {
     )
     expect(links.filter(({ href }) => !pageExists(href))).toEqual([])
   })
+})
+
+test("the developer docs menu lists every docs page once", () => {
+  type DocLink = { href?: string; items?: DocLink[] }
+  const hrefs = (links: DocLink[]): string[] =>
+    links.flatMap(({ href, items = [] }) => [
+      ...(href ? [href] : []),
+      ...hrefs(items),
+    ])
+  const listed = hrefs(
+    parse(fs.readFileSync("src/data/developer-docs-links.yaml", "utf8"))
+  )
+  const pages = fs
+    .readdirSync("public/content/developers/docs", {
+      recursive: true,
+      encoding: "utf8",
+    })
+    .filter((file) => path.basename(file) === "index.md")
+    .map((file) => path.posix.join("/developers/docs", path.dirname(file), "/"))
+
+  expect(listed.sort()).toEqual(pages.sort())
 })
