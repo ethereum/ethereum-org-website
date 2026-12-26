@@ -216,7 +216,8 @@
       "react-dom": "$react-dom"
     },
     "patchedDependencies": {
-      "typesense-docsearch-react": "patches/typesense-docsearch-react.patch"
+      "typesense-docsearch-react": "patches/typesense-docsearch-react.patch",
+      "next@16.4.5": "patches/next@16.4.5.patch"
     }
   }
 }
