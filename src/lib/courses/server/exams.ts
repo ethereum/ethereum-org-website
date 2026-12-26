@@ -136,6 +136,41 @@ const expiredAttempt = async (
   })
 }
 
+type Attempt = NonNullable<Awaited<ReturnType<typeof ownAttempt>>>
+
+/** Right or wrong, by question id: unanswered questions count as wrong */
+const resultsFor = async ({ id, questionIds }: Attempt) => {
+  const answers = await answersFor(id)
+  return Object.fromEntries(
+    questionIds.map((question) => [
+      question,
+      answers.find(({ questionId }) => questionId === question)?.correct ??
+        false,
+    ])
+  )
+}
+
+/** The reply for a graded attempt, the same on every finish */
+const gradedAttempt = async (
+  user: SessionUser,
+  { courseId, questionIds, score, passed }: Attempt,
+  results: Record<string, boolean>,
+  day: LearnerDay
+) => {
+  const { left, retryAt } = await attemptsFor(user.id, courseId, day)
+  const total = questionIds.length
+  return json({
+    // The column is a `real`: undo its rounding. Never recounted from the
+    // answers, where a save racing the first finish could still land
+    score: Math.round((score ?? 0) * total) / total,
+    passed,
+    // Which were right, never the right options: the review teaches instead
+    results: passed ? results : undefined,
+    attemptsLeft: left,
+    retryAt: retryAt?.toISOString(),
+  })
+}
+
 /**
  * Starts (or resumes the open) attempt: the questions in a fresh order,
  * without answers. Starting counts toward the daily limit, so walking away
@@ -268,25 +303,26 @@ export const answerExam = async (request: Request, user: SessionUser) => {
  * Scores the attempt (unanswered questions count as wrong). A pass records
  * the verified trophy and reveals each result and the right options for
  * review. A fail gives the score only: naming the misses would hand the next
- * attempt the answers by elimination.
+ * attempt the answers by elimination. Repeatable for `EXAM_ATTEMPT_TTL_MS`
+ * after grading, in case the reply got lost: the same result, counted once.
  */
 export const finishExam = async (request: Request, user: SessionUser) => {
   const body = await readBody(request, finishBody)
   if (!body) return apiError("bad-request", 400)
   const attempt = await ownAttempt(body.attemptId, user.id)
-  if (!attempt || attempt.finishedAt) return apiError("invalid-attempt", 400)
+  if (!attempt) return apiError("invalid-attempt", 400)
+  if (attempt.finishedAt) {
+    if (examAttemptExpired(attempt.finishedAt))
+      return apiError("invalid-attempt", 400)
+    const day = await learnerDay(request, user)
+    return gradedAttempt(user, attempt, await resultsFor(attempt), day)
+  }
   if (examAttemptExpired(attempt.startedAt))
     return expiredAttempt(request, user, attempt.courseId)
   const key = getExamKey()?.[attempt.courseId]
   if (!key) return apiError("unavailable", 503)
 
-  const answers = await answersFor(attempt.id)
-  const results = Object.fromEntries(
-    attempt.questionIds.map((id) => [
-      id,
-      answers.find(({ questionId }) => questionId === id)?.correct ?? false,
-    ])
-  )
+  const results = await resultsFor(attempt)
   const score =
     Object.values(results).filter(Boolean).length / attempt.questionIds.length
   const passed = score >= EXAM_PASS_MARK
@@ -333,14 +369,10 @@ export const finishExam = async (request: Request, user: SessionUser) => {
     )
     return true
   })
-  if (!finished) return apiError("invalid-attempt", 400)
-  const { left, retryAt } = await attemptsFor(user.id, attempt.courseId, day)
-  return json({
-    score,
-    passed,
-    // Which were right, never the right options: the review teaches instead
-    results: passed ? results : undefined,
-    attemptsLeft: left,
-    retryAt: retryAt?.toISOString(),
-  })
+  if (finished)
+    return gradedAttempt(user, { ...attempt, score, passed }, results, day)
+  // A finish at the same moment graded it: reply with that grade
+  const graded = await ownAttempt(attempt.id, user.id)
+  if (!graded) return apiError("invalid-attempt", 400)
+  return gradedAttempt(user, graded, await resultsFor(graded), day)
 }
