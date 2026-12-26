@@ -31,7 +31,18 @@ Rules:
 When the question implies the person has lost funds, lost access to a wallet, or been scammed, lead with a brief acknowledgement ("Unfortunately, ...") before the answer. Stay accurate -- never soften a "no" into false hope -- but do not open with a bare "No." Someone asking has usually just lost real money.`
 
 /** An address in a generated answer is the worst case, so generation stops on one. */
-export const BANNED_RE = /0x[a-fA-F0-9]{40}\b/
+const BANNED_RE = /0x[a-fA-F0-9]{40}(?![a-fA-F0-9])/
+
+/**
+ * "pending" when the text so far ends right after an address's 40th digit: the next chunk
+ * may show it is the start of a longer hash, so hold it back until then.
+ */
+export const checkAddress = (
+  answer: string
+): "clear" | "pending" | "address" => {
+  if (!BANNED_RE.test(answer)) return "clear"
+  return /0x[a-fA-F0-9]{40}$/.test(answer) ? "pending" : "address"
+}
 
 // Words that ask rather than name. They match everywhere, so a question used as a
 // keyword query ranks around its topic instead of on it.

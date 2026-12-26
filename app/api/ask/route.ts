@@ -16,8 +16,8 @@ import { ASK_FOLLOWUPS } from "@/data/ask-followups"
 import { DEFAULT_LOCALE } from "@/lib/constants"
 
 import {
-  BANNED_RE,
   buildMessages,
+  checkAddress,
   Citations,
   citedSources,
   type Excerpt,
@@ -39,6 +39,7 @@ const MAX_PAGES = 8
 const SIBLING_SECTIONS = 3
 const MAX_TOKENS = 1200
 const TIMEOUT_MS = 45_000
+const SEARCH_TIMEOUT_MS = 5000
 
 const LVLS = [0, 1, 2, 3, 4, 5, 6].map((n) => `hierarchy.lvl${n}`)
 
@@ -54,7 +55,7 @@ const typesenseOrigin = () => {
 const collectionFor = (locale: string) =>
   `${process.env.NEXT_PUBLIC_TYPESENSE_COLLECTION_PREFIX || "ethereumorg"}-${locale}`
 
-const search = async (
+const runSearch = async (
   params: Record<string, unknown>
 ): Promise<Record<string, string>[]> => {
   const origin = typesenseOrigin()
@@ -62,7 +63,7 @@ const search = async (
   const key =
     process.env.TYPESENSE_SEARCH_KEY ||
     process.env.NEXT_PUBLIC_TYPESENSE_SEARCH_KEY
-  if (!origin || !key) return []
+  if (!origin || !key) throw new Error("search is not configured")
 
   const response = await fetch(`${origin}/multi_search`, {
     method: "POST",
@@ -86,20 +87,38 @@ const search = async (
         },
       ],
     }),
+    signal: AbortSignal.timeout(SEARCH_TIMEOUT_MS),
   })
-  if (!response.ok) return []
+  if (!response.ok) {
+    const body = await response.text().catch(() => "")
+    throw new Error(`HTTP ${response.status} ${body.slice(0, 500)}`)
+  }
   const json = await response.json()
   const result = json?.results?.[0]
+  // `multi_search` answers 200 even when the search inside it failed.
+  if (!result || result.error) {
+    throw new Error(result?.error ?? "no search result returned")
+  }
   // A grouped search answers with `grouped_hits` and leaves `hits` empty.
   const hits =
-    result?.hits ??
-    (result?.grouped_hits ?? []).flatMap(
+    result.hits ??
+    (result.grouped_hits ?? []).flatMap(
       (group: { hits: { document: Record<string, string> }[] }) => group.hits
     )
   return (hits ?? []).map(
     ({ document }: { document: Record<string, string> }) => document
   )
 }
+
+/** Null when the search failed, so an outage is not read as "nothing matched". */
+const search = (params: Record<string, unknown>) =>
+  runSearch(params).catch((error) => {
+    console.error("[ask] search failed:", error)
+    return null
+  })
+
+/** `failed` when any search behind the records did; the others' records are kept. */
+type Retrieved = { records: RetrievedRecord[]; failed: boolean }
 
 const queryParams = (locale: string) => ({
   collection: collectionFor(locale),
@@ -127,10 +146,7 @@ const asRecord = (document: Record<string, string>): RetrievedRecord => ({
  * other ("how do I get eth?" needs the keywords, "what is a DAO?" the question), and
  * keyword hits lead because they name the topic.
  */
-const retrieve = async (
-  query: string,
-  locale: string
-): Promise<RetrievedRecord[]> => {
+const retrieve = async (query: string, locale: string): Promise<Retrieved> => {
   const base = {
     ...queryParams(locale),
     per_page: RETRIEVE,
@@ -145,7 +161,10 @@ const retrieve = async (
       ? search({ ...base, q: keywords, drop_tokens_threshold: 10 })
       : Promise.resolve([]),
   ])
-  return [...named, ...asked].map(asRecord)
+  return {
+    records: [...(named ?? []), ...(asked ?? [])].map(asRecord),
+    failed: !named || !asked,
+  }
 }
 
 /**
@@ -157,8 +176,8 @@ const groundRecords = async (
   query: string,
   trigger: string,
   locale: string
-): Promise<RetrievedRecord[]> => {
-  if (!paths.length) return []
+): Promise<Retrieved> => {
+  if (!paths.length) return { records: [], failed: false }
   const grouped = {
     filter_by: pageFilter(paths),
     group_by: "url_without_anchor",
@@ -184,12 +203,13 @@ const groundRecords = async (
   ])
   const onPage = (path: string) => (record: RetrievedRecord) =>
     record.url.split("#")[0] === path
-  return paths.flatMap((path) => {
-    const sections = matched.map(asRecord).filter(onPage(path))
+  const records = paths.flatMap((path) => {
+    const sections = (matched ?? []).map(asRecord).filter(onPage(path))
     return sections.length
       ? sections
-      : openings.map(asRecord).filter(onPage(path))
+      : (openings ?? []).map(asRecord).filter(onPage(path))
   })
+  return { records, failed: !matched || !openings }
 }
 
 /**
@@ -237,7 +257,7 @@ const leadParagraphs = async (
     sort_by: "item_priority:desc",
   })
   return new Map(
-    documents
+    (documents ?? [])
       .filter((document) => document.content)
       .map((document) => [
         sitePath(document.url).split("#")[0],
@@ -275,7 +295,7 @@ export async function POST(request: Request) {
     )
   }
   const referral = matchReferral(question)
-  const [ground, records, sibling] = await Promise.all([
+  const [ground, found, sibling] = await Promise.all([
     groundRecords(
       referral?.ground ?? [],
       question,
@@ -285,29 +305,26 @@ export async function POST(request: Request) {
     retrieve(question, locale),
     siblingExcerpts(question, referral),
   ])
-  const grouped = groupExcerpts([...ground, ...records], {
+  const grouped = groupExcerpts([...ground.records, ...found.records], {
     maxPages: MAX_PAGES - sibling.length,
   })
   if (!grouped.length && !sibling.length) {
     // A local payment app or exchange: the country picker helps, "English only" does not.
-    const code: AskNoMatchCode = matchBuyQuery(question)
-      ? "buy-route"
-      : "no-match"
+    const buyQuery = matchBuyQuery(question)
+    if (!buyQuery && (ground.failed || found.failed)) {
+      return Response.json({ error: "Search unavailable" }, { status: 502 })
+    }
+    const code: AskNoMatchCode = buyQuery ? "buy-route" : "no-match"
     return Response.json(
       { error: "Nothing to ground an answer in", code },
       { status: 422 }
     )
   }
-  const excerpts = [
-    ...sibling,
-    ...withLeads(
-      grouped,
-      await leadParagraphs(
-        grouped.map((excerpt) => excerpt.url.split("#")[0]),
-        locale
-      )
-    ),
-  ]
+  const leads = await leadParagraphs(
+    grouped.map((excerpt) => excerpt.url.split("#")[0]),
+    locale
+  )
+  const excerpts = [...sibling, ...withLeads(grouped, leads)]
 
   const citations = new Citations(excerpts.length)
 
@@ -394,6 +411,8 @@ export async function POST(request: Request) {
       const decoder = new TextDecoder()
       let sse = ""
       let answer = ""
+      let held = ""
+      let cutShort = false
 
       const finish = (code?: AskErrorCode) => {
         const tail = citations.flush()
@@ -431,23 +450,32 @@ export async function POST(request: Request) {
             if (!data || data === "[DONE]") continue
             let delta = ""
             try {
-              delta = JSON.parse(data)?.choices?.[0]?.delta?.content || ""
+              const choice = JSON.parse(data)?.choices?.[0]
+              delta = choice?.delta?.content || ""
+              // The model ran into MAX_TOKENS.
+              if (choice?.finish_reason === "length") cutShort = true
             } catch {
               continue
             }
             if (!delta) continue
             answer += delta
-            if (BANNED_RE.test(answer)) {
+            held += delta
+            const address = checkAddress(answer)
+            if (address === "pending") continue
+            if (address === "address") {
               await reader.cancel()
               return finish("address")
             }
             controller.enqueue(
-              event({ type: "token", value: citations.feed(delta) })
+              event({ type: "token", value: citations.feed(held) })
             )
+            held = ""
           }
         }
         if (!answer.trim()) return finish("empty")
-        finish()
+        // Nothing followed the 40th digit, so it was an address after all.
+        if (held) return finish("address")
+        finish(cutShort ? "truncated" : undefined)
       } catch {
         finish("truncated")
       }

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test"
 
-import { normalizeUrlForJsonLd, slugify } from "@/lib/utils/url"
+import { normalizeUrlForJsonLd, sanitizeHitUrl, slugify } from "@/lib/utils/url"
 
 const cases: Array<
   [locale: string | undefined, path: string, expected: string]
@@ -58,3 +58,13 @@ for (const [text, expected] of unicodeCases) {
     expect(slugify(text, { unicode: true })).toBe(expected)
   })
 }
+
+test("sanitizeHitUrl drops page-level anchors only", () => {
+  const page = "https://ethereum.org/community/online/"
+  for (const anchor of ["", "#main-content", "#content", "#top"]) {
+    expect(sanitizeHitUrl(page + anchor)).toBe("/community/online/")
+  }
+  for (const anchor of ["#content-guidelines", "#top-projects"]) {
+    expect(sanitizeHitUrl(page + anchor)).toBe(`/community/online/${anchor}`)
+  }
+})

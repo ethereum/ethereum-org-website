@@ -30,9 +30,7 @@ export const isFile = (href: string): boolean => extname(href).length > 0
 export const sanitizeHitUrl = (url: string): string =>
   url
     .replace(/^https?:\/\/[^/]+(?=\/)/, "")
-    .replace(`#${MAIN_CONTENT_ID}`, "")
-    .replace("#content", "")
-    .replace("#top", "")
+    .replace(new RegExp(`#(${MAIN_CONTENT_ID}|content|top)$`), "")
 
 // remove any query params or hashes from the path
 export const cleanPath = (path: string): string => path.replace(/[$#].+$/, "")
