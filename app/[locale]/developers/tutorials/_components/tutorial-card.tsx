@@ -1,3 +1,4 @@
+import { memo } from "react"
 import { ExternalLink } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 
@@ -80,4 +81,4 @@ const TutorialCard = ({ tutorial }: { tutorial: ITutorial }) => {
   )
 }
 
-export default TutorialCard
+export default memo(TutorialCard)
