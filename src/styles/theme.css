@@ -244,6 +244,12 @@
   --animate-diagram-travel-y: diagram-travel-y 700ms ease-out both;
   --animate-diagram-pop: diagram-pop 500ms ease-out both;
   --animate-blink: blink 1.06s step-end infinite;
+  /* Courses: endless loops, in CSS so the main thread can rest. Delays wait for the entry animations */
+  --animate-course-breathe: course-breathe 2.4s ease-in-out infinite;
+  --animate-course-glow: course-breathe 2.4s ease-in-out 1.3s infinite;
+  --animate-course-flicker: course-flicker 2.4s ease-in-out 1.3s infinite;
+  --animate-course-trophy-glow: course-breathe 3s ease-in-out infinite;
+  --animate-course-float: course-float 3s ease-in-out 0.8s infinite;
   /* Nav menu: panel open/close, and content sliding between sections */
   --animate-nav-panel-in: nav-panel-in 200ms ease-out;
   --animate-nav-panel-out: nav-panel-out 150ms ease-in;
@@ -296,6 +302,20 @@
   @keyframes blink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
+  }
+
+  /* Peak scale set by the element; no opacity, so what's behind never shows through */
+  @keyframes course-breathe {
+    50% { transform: scale(var(--breathe)); }
+  }
+
+  @keyframes course-flicker {
+    33.33% { transform: scaleY(1.06) rotate(-2deg); }
+    66.67% { transform: scaleY(0.98) rotate(2deg); }
+  }
+
+  @keyframes course-float {
+    50% { transform: translateY(-8px); }
   }
 
   @keyframes nav-panel-in {
