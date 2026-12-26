@@ -82,6 +82,9 @@ export const getFullUrl = (locale: string | undefined, path: string) => {
   return url.href
 }
 
+export const getTweetIntentUrl = (text: string, hashtags: string[]): string =>
+  `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&hashtags=${hashtags.join(",")}`
+
 // Remove trailing slash from slug and add leading slash
 export const normalizeSlug = (slug: string) => {
   return `/${slug.replace(/^\/+|\/+$/g, "")}`

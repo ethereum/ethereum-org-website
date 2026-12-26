@@ -1,12 +1,48 @@
-import type { CompletedQuizzes, QuizKey, QuizShareStats } from "@/lib/types"
+import type { CompletedQuizzes, QuizKey, UserStats } from "@/lib/types"
 
 import { numberFormat, numberToPercent } from "@/lib/utils/numbers"
+import { getTweetIntentUrl } from "@/lib/utils/url"
 
 import allQuizzesData, { allQuizzesInOrder } from "@/data/quizzes"
 import type {
   QuizStatsData,
   QuizStatsEntry,
 } from "@/data-layer/fetchers/fetchQuizStats"
+
+export const INITIAL_USER_STATS: UserStats = {
+  score: 0,
+  average: [],
+  completed: {} as CompletedQuizzes,
+}
+
+const parseCompleted = (completed: unknown): unknown => {
+  if (typeof completed !== "string") return completed
+  try {
+    return JSON.parse(completed)
+  } catch {
+    return undefined
+  }
+}
+
+/**
+ * Stored stats can come from an old version of the app, which kept `completed`
+ * as a JSON string, or be damaged: keep the parts that are usable.
+ */
+export const normalizeUserStats = (stored: unknown): UserStats => {
+  const { score, average, completed } = (stored ?? {}) as Record<
+    keyof UserStats,
+    unknown
+  >
+  return {
+    score: Number.isFinite(score) ? (score as number) : 0,
+    average: Array.isArray(average) ? average.filter(Number.isFinite) : [],
+    completed: Object.fromEntries(
+      Object.entries(parseCompleted(completed) ?? {}).filter(
+        ([, result]) => Array.isArray(result) && Number.isFinite(result[1])
+      )
+    ) as CompletedQuizzes,
+  }
+}
 
 export const getTotalQuizzesPoints = () =>
   Object.values(allQuizzesData)
@@ -26,21 +62,10 @@ export const getNextQuiz = (currentQuiz?: string) => {
   return nextQuiz ? nextQuiz.next : undefined
 }
 
-export const shareOnTwitter = ({ score, total }: QuizShareStats): void => {
-  const url = "https://ethereum.org/quizzes"
-  const hashtags = ["ethereumquiz", "ethereum", "quiz"]
-  const tweet =
-    score > 0
-      ? `${encodeURI(
-          `I took Ethereum quizzes on ethereum.org and overall scored ${score} out of ${total}! Try it yourself at ${url}`
-        )}`
-      : `${encodeURI(
-          `How well do you know Ethereum? Check out these Ethereum quizzes on ethereum.org: ${url}`
-        )}`
+const TWEET_HASHTAGS = ["ethereumquiz", "ethereum", "quiz"]
 
-  window.open(
-    `https://twitter.com/intent/tweet?text=${tweet}&hashtags=${hashtags}`
-  )
+export const shareOnTwitter = (text: string): void => {
+  window.open(getTweetIntentUrl(text, TWEET_HASHTAGS))
 }
 
 // These are averages over large samples; more precision than this is noise.

@@ -36,7 +36,14 @@ const Page = async (props: { params: Promise<PageParams> }) => {
   // Get i18n messages
   const allMessages = await getMessages({ locale })
   const requiredNamespaces = getRequiredNamespacesForPage("/quizzes")
-  const messages = pick(allMessages, requiredNamespaces)
+  const messages = {
+    ...pick(allMessages, requiredNamespaces),
+    "page-courses": pick(allMessages["page-courses"], [
+      "page-courses-level-beginner",
+      "page-courses-level-intermediate",
+      "page-courses-level-advanced",
+    ]),
+  }
 
   const { contributors } = await getAppPageContributorInfo(
     "quizzes",
