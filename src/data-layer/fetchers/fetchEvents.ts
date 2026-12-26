@@ -83,8 +83,9 @@ export async function fetchEvents(): Promise<EventItem[]> {
   }
 }
 
-// The id is a slug of the title, which recurring events share
-const getStoredKey = (event: EventItem) => `${event.id}|${event.startTime}`
+// Not the id: it is blank for non-Latin titles, and recurring events share it
+const getStoredKey = (event: EventItem) =>
+  [event.title, event.startTime, event.link].join("|")
 
 async function uploadEventImages(events: EventItem[]): Promise<EventItem[]> {
   const previous = (await get<EventItem[]>(FETCH_EVENTS_TASK_ID)) ?? []

@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test"
 
+import { LATEST_RSS_WINDOW_DAYS } from "@/data/latest/sources"
 import { fetchRSS, toExcerpt } from "@/data-layer/fetchers/fetchRSS"
 import mockFeeds from "@/data-layer/mocks/fetch-rss.json"
 
@@ -26,7 +27,10 @@ test.describe("fetchRSS with a failing source", () => {
   const failingFeed = stored[0].sourceFeedUrl
 
   test.beforeEach(() => {
-    Date.now = () => new Date(stored[0].pubDate).getTime()
+    // One minute after the oldest stored item leaves the window
+    const leavesWindow = new Date(stored.at(-1)!.pubDate)
+    leavesWindow.setUTCDate(leavesWindow.getUTCDate() + LATEST_RSS_WINDOW_DAYS)
+    Date.now = () => leavesWindow.getTime() + 60_000
     // Skip the pause between feeds
     globalThis.setTimeout = ((fn: () => void, ms?: number) =>
       originalSetTimeout(fn, ms === 500 ? 0 : ms)) as typeof setTimeout
@@ -48,8 +52,7 @@ test.describe("fetchRSS with a failing source", () => {
 
     const groups = (await fetchRSS()).filter((group) => group.length > 0)
 
-    expect(groups).toHaveLength(1)
-    expect(groups[0][0]).toEqual(stored[0])
+    expect(groups).toEqual([stored.slice(0, -1)])
   })
 
   test("still throws when every source fails", async () => {
