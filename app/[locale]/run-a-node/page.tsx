@@ -1,5 +1,4 @@
 import { type ReactNode } from "react"
-import { pick } from "lodash"
 import { TriangleAlert } from "lucide-react"
 import { getMessages, getTranslations } from "next-intl/server"
 
@@ -48,7 +47,10 @@ import { Section } from "@/components/ui/section"
 import { cn } from "@/lib/utils/cn"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getMetadata } from "@/lib/utils/metadata"
-import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
+import {
+  getRequiredNamespacesForPage,
+  pickPageMessages,
+} from "@/lib/utils/translations"
 
 import RunANodePageJsonLD from "./page-jsonld"
 
@@ -75,7 +77,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
 
   const allMessages = await getMessages({ locale })
   const requiredNamespaces = getRequiredNamespacesForPage("/run-a-node")
-  const messages = pick(allMessages, requiredNamespaces)
+  const messages = pickPageMessages(allMessages, requiredNamespaces)
 
   const { contributors, lastEditDate, lastEditLocaleTimestamp } =
     await getAppPageContributorInfo("run-a-node", locale as Lang)

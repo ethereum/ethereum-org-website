@@ -1,4 +1,3 @@
-import { pick } from "lodash"
 import { notFound } from "next/navigation"
 import { getMessages, getTranslations } from "next-intl/server"
 
@@ -11,7 +10,10 @@ import VideoWatch from "@/components/Videos/VideoWatch"
 import { dateToString } from "@/lib/utils/date"
 import { getLayoutFromSlug } from "@/lib/utils/layout"
 import { checkPathValidity, getPostSlugs } from "@/lib/utils/md"
-import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
+import {
+  getRequiredNamespacesForPage,
+  pickPageMessages,
+} from "@/lib/utils/translations"
 
 import { topics } from "@/data/topics"
 
@@ -35,6 +37,7 @@ export default async function Page(props: { params: Promise<SlugPageParams> }) {
 
   const {
     content,
+    markdown,
     frontmatter,
     tocItems,
     lastEditLocaleTimestamp,
@@ -60,7 +63,7 @@ export default async function Page(props: { params: Promise<SlugPageParams> }) {
   // Get i18n messages
   const allMessages = await getMessages({ locale })
   const requiredNamespaces = getRequiredNamespacesForPage(slug, layout)
-  const messages = pick(allMessages, requiredNamespaces)
+  const messages = pickPageMessages(allMessages, requiredNamespaces, markdown)
 
   if (topicConfig) {
     return (

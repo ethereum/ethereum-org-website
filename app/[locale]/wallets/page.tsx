@@ -1,5 +1,4 @@
 import { Suspense } from "react"
-import { pick } from "lodash"
 import { getMessages, getTranslations } from "next-intl/server"
 
 import type { Lang, PageParams } from "@/lib/types"
@@ -25,7 +24,10 @@ import { Section } from "@/components/ui/section"
 import { cn } from "@/lib/utils/cn"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getMetadata } from "@/lib/utils/metadata"
-import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
+import {
+  getRequiredNamespacesForPage,
+  pickPageMessages,
+} from "@/lib/utils/translations"
 
 import WalletsPageJsonLD from "./page-jsonld"
 import { WalletSimulator } from "./WalletSimulator"
@@ -43,7 +45,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
   // Get i18n messages
   const allMessages = await getMessages({ locale })
   const requiredNamespaces = getRequiredNamespacesForPage("/wallets")
-  const messages = pick(allMessages, requiredNamespaces)
+  const messages = pickPageMessages(allMessages, requiredNamespaces)
 
   const { contributors, lastEditDate, lastEditLocaleTimestamp } =
     await getAppPageContributorInfo("wallets", locale as Lang)

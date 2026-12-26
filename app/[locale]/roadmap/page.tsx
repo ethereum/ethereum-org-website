@@ -1,4 +1,3 @@
-import { pick } from "lodash"
 import { Atom } from "lucide-react"
 import { getImageProps } from "next/image"
 import { getMessages, getTranslations } from "next-intl/server"
@@ -42,7 +41,10 @@ import { Section } from "@/components/ui/section"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getMetadata } from "@/lib/utils/metadata"
 import { breakpointAsNumber } from "@/lib/utils/screen"
-import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
+import {
+  getRequiredNamespacesForPage,
+  pickPageMessages,
+} from "@/lib/utils/translations"
 
 import ReleaseCarousel from "./_components/ReleaseCarousel"
 import RoadmapPageJsonLD from "./page-jsonld"
@@ -62,7 +64,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
   // Messages for the client-only ReleaseCarousel island
   const allMessages = await getMessages({ locale })
   const requiredNamespaces = getRequiredNamespacesForPage("/roadmap")
-  const messages = pick(allMessages, requiredNamespaces)
+  const messages = pickPageMessages(allMessages, requiredNamespaces)
 
   const { contributors } = await getAppPageContributorInfo(
     "roadmap",

@@ -1,5 +1,4 @@
 import { Fragment } from "react"
-import { pick } from "lodash"
 import {
   CircleAlert,
   CircleDotDashed,
@@ -49,6 +48,10 @@ import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getMetadata } from "@/lib/utils/metadata"
 import { computeStakingApr } from "@/lib/utils/staking"
 import { buildTopicDropdown } from "@/lib/utils/topicDropdown"
+import {
+  GLOSSARY_TERMS_IN_CODE,
+  pickGlossaryTerms,
+} from "@/lib/utils/translations"
 
 import { staking } from "@/data/topics/staking"
 
@@ -101,13 +104,13 @@ const Page = async (props: { params: Promise<PageParams> }) => {
 
   const t = await getTranslations("page-staking")
 
-  // Glossary tooltips mount client-side, so their namespace has to reach the
-  // client; the root layout only provides `common`. A nested provider replaces
-  // the outer messages rather than merging, so `common` has to be re-listed.
-  const clientMessages = pick(await getMessages({ locale }), [
-    "common",
-    "glossary-tooltip",
-  ])
+  // Glossary tooltips mount client-side, so their copy has to reach the client
+  const clientMessages = {
+    "glossary-tooltip": pickGlossaryTerms(
+      await getMessages({ locale }),
+      GLOSSARY_TERMS_IN_CODE["page-staking"]
+    ),
+  }
 
   const benefits = [
     {

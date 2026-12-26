@@ -1,4 +1,3 @@
-import { pick } from "lodash"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getMessages, getTranslations } from "next-intl/server"
@@ -8,7 +7,10 @@ import mdComponents from "@/components/MdComponents"
 
 import { dateToString } from "@/lib/utils/date"
 import { getStorySlugs } from "@/lib/utils/md"
-import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
+import {
+  getRequiredNamespacesForPage,
+  pickPageMessages,
+} from "@/lib/utils/translations"
 
 import SlugJsonLD from "../../[...slug]/page-jsonld"
 
@@ -40,6 +42,7 @@ const StoryPage = async (props: {
 
   const {
     content,
+    markdown,
     frontmatter,
     tocItems,
     lastEditLocaleTimestamp,
@@ -56,7 +59,7 @@ const StoryPage = async (props: {
 
   const allMessages = await getMessages({ locale })
   const requiredNamespaces = getRequiredNamespacesForPage(fullSlug, "tutorial")
-  const messages = pick(allMessages, requiredNamespaces)
+  const messages = pickPageMessages(allMessages, requiredNamespaces, markdown)
 
   return (
     <>

@@ -1,4 +1,3 @@
-import { pick } from "lodash"
 import {
   CircleDashed,
   CircleDot,
@@ -43,7 +42,10 @@ import { Section } from "@/components/ui/section"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getMetadata } from "@/lib/utils/metadata"
 import { screens } from "@/lib/utils/screen"
-import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
+import {
+  getRequiredNamespacesForPage,
+  pickPageMessages,
+} from "@/lib/utils/translations"
 
 import { exchangesByCountryLastUpdated } from "@/data/exchangesByCountry"
 
@@ -147,7 +149,7 @@ export default async function Page(props: { params: Promise<PageParams> }) {
   // Get i18n messages
   const allMessages = await getMessages({ locale })
   const requiredNamespaces = getRequiredNamespacesForPage("/get-eth")
-  const messages = pick(allMessages, requiredNamespaces)
+  const messages = pickPageMessages(allMessages, requiredNamespaces)
 
   const { contributors, lastEditDate, lastEditLocaleTimestamp } =
     await getAppPageContributorInfo("get-eth", locale as Lang)

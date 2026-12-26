@@ -1,4 +1,3 @@
-import { pick } from "lodash"
 import { getMessages, getTranslations } from "next-intl/server"
 
 import type { Lang, PageParams } from "@/lib/types"
@@ -36,7 +35,10 @@ import { Tag } from "@/components/ui/tag"
 
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getMetadata } from "@/lib/utils/metadata"
-import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
+import {
+  getRequiredNamespacesForPage,
+  pickPageMessages,
+} from "@/lib/utils/translations"
 
 import PageJsonLD from "./page-jsonld"
 
@@ -52,7 +54,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
 
   const allMessages = await getMessages({ locale })
   const requiredNamespaces = getRequiredNamespacesForPage("/gas")
-  const messages = pick(allMessages, requiredNamespaces)
+  const messages = pickPageMessages(allMessages, requiredNamespaces)
 
   const { contributors, lastEditDate, lastEditLocaleTimestamp } =
     await getAppPageContributorInfo("gas", locale as Lang)
