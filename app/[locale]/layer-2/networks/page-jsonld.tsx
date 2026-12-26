@@ -5,7 +5,6 @@ import type { CatalogNetwork, FileContributor } from "@/lib/types"
 import PageJsonLD from "@/components/PageJsonLD"
 
 import type { NetworkCardData } from "@/lib/utils/networkData"
-import { formatSmallUSD } from "@/lib/utils/numbers"
 import { normalizeUrlForJsonLd } from "@/lib/utils/url"
 
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
@@ -92,13 +91,13 @@ export default async function Layer2NetworksPageJsonLD({
                 name: t("page-layer-2-networks-market-share"),
                 value: cards[index].tvl,
               },
-              ...(network.txCosts === null
+              ...(cards[index].txFee === null
                 ? []
                 : [
                     {
                       "@type": "PropertyValue",
                       name: t("page-layer-2-networks-avg-transaction-fee"),
-                      value: formatSmallUSD(network.txCosts, locale),
+                      value: cards[index].txFee,
                     },
                   ]),
               {
