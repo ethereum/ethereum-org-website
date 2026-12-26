@@ -175,7 +175,7 @@ const SOURCE =
 const NOTES: Record<string, Record<string, string>> = {
   ru: {
     "layer 2 (L2)": "Kept entirely lowercased as strictly requested.",
-    Teku: "Transliteration of the product name Teku.",
+    Teku: "Transliteration of the product\nname Teku.",
     // Live notes pasted into PR #19993's code comments (known-patterns 116)
     "smart contract":
       "Smart contract -- code deployed on the blockchain. NOT a legal agreement.",
@@ -337,6 +337,10 @@ test.describe("brand and tool names stay Latin (known-patterns 113)", () => {
 
   test("glossary notes never reach a prompt inside the translation (known-patterns 116)", async () => {
     const ru = await glossaryFor("ru")
+    // A line break in a note becomes a space, not a joined word
+    expect(ru.notes.get("Teku")).toBe(
+      "Transliteration of the product name Teku."
+    )
     const note = NOTES.ru["smart contract"]
     expect(ru.get("smart contract")).toBe("смарт-контракт")
 

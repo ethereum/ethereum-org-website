@@ -15,7 +15,7 @@ import {
   MAX_PROMPT_BYTES,
   MAX_SPLIT_DEPTH,
 } from "../../constants"
-import { rebuildImage, wrapperTags } from "../shared-patterns"
+import { fenceLanguage, rebuildImage, wrapperTags } from "../shared-patterns"
 import { delay } from "../workflows/utils"
 
 import {
@@ -245,12 +245,13 @@ export async function translateFile(
  *   2. Chunk if needed (same heading-based chunking as legacy path)
  *   3. Send normalized prose to Gemini (with placeholder rules in prompt)
  *   4. Verify all placeholders survived in response
- *   5. Reconstruct: replace block placeholders with originals,
+ *   5. Translate code comments separately, inside the extracted fences
+ *   6. Reconstruct: replace block placeholders with originals,
  *      rebuild wrapper placeholders with translated text
- *   6. Translate code comments separately (from normalizer tree)
  */
 async function translateNormalizedMarkdown(
-  options: TranslateFileOptions
+  options: TranslateFileOptions,
+  raw: typeof callGeminiRaw = callGeminiRaw
 ): Promise<TranslateFileResult> {
   const { filePath, fileContent, targetLanguage, glossaryTerms } = options
 
@@ -275,7 +276,8 @@ async function translateNormalizedMarkdown(
   if (chunks.length === 1) {
     const result = await callGemini(
       { ...options, fileContent: normalized, normalized: true },
-      { filePath, targetLanguage }
+      { filePath, targetLanguage },
+      raw
     )
     translatedProse = result.translatedContent
     totalTokens = result.tokensUsed
@@ -285,7 +287,8 @@ async function translateNormalizedMarkdown(
     for (let i = 0; i < chunks.length; i++) {
       const result = await callGemini(
         { ...options, fileContent: chunks[i], normalized: true },
-        { filePath, targetLanguage, chunkIndex: i, totalChunks: chunks.length }
+        { filePath, targetLanguage, chunkIndex: i, totalChunks: chunks.length },
+        raw
       )
       translatedChunks.push(result.translatedContent)
       totalTokens.input += result.tokensUsed.input
@@ -309,35 +312,37 @@ async function translateNormalizedMarkdown(
   // Step 6: Build placeholderMap from the normalizer tree
   const placeholderMap = buildPlaceholderMap(tree)
 
-  // Steps 7-8: Reconstruct, then restore heading anchor IDs from English.
-  let finalContent = restoreNormalizedMarkdown(
+  // Step 7: Translate code comments inside the extracted fences, never in the
+  // finished page, where a short comment also matches links and prose
+  const fences = liftedFences(extractions)
+  const commentTokens = await translateFenceComments({
+    blocks: fences.map((f) => f.block),
+    targetLanguage,
+    glossaryTerms,
+    filePath,
+    raw,
+  })
+  for (const { key, block } of fences) {
+    const lines = extractions.get(key)!.split("\n")
+    // An empty fence has no body line to put back
+    if (lines.length > 2)
+      extractions.set(key, [lines[0], block.content, lines.at(-1)].join("\n"))
+  }
+
+  // Steps 8-9: Reconstruct, then restore heading anchor IDs from English.
+  const finalContent = restoreNormalizedMarkdown(
     translatedProse,
     extractions,
     normalized,
     fileContent
   )
 
-  // Step 9: Translate code comments (from normalizer tree)
-  const commentNodes = collectCommentNodes(tree)
-  if (commentNodes.length > 0) {
-    try {
-      finalContent = await translateNormalizedComments(
-        finalContent,
-        commentNodes,
-        targetLanguage,
-        glossaryTerms,
-        filePath
-      )
-    } catch (error) {
-      console.warn(
-        `  [comments] ${filePath}: comment translation failed (non-fatal): ${error instanceof Error ? error.message : String(error)}`
-      )
-    }
-  }
-
   return {
     translatedContent: finalContent,
-    tokensUsed: totalTokens,
+    tokensUsed: {
+      input: totalTokens.input + commentTokens.input,
+      output: totalTokens.output + commentTokens.output,
+    },
     placeholderOrder,
     placeholderMap,
   }
@@ -723,17 +728,13 @@ function recoverPlaceholdersByPosition(
       `<HTML-PLACEHOLDER-${type}-([A-Za-z0-9]+) />`,
       "g"
     )
-    const residualTokens: string[] = []
-    let m: RegExpExecArray | null
-    while ((m = residualRe.exec(result)) !== null) {
-      residualTokens.push(m[0])
-    }
-    if (residualTokens.length !== unconsumed.length) continue
+    const residuals = result.match(residualRe)?.length ?? 0
+    if (residuals !== unconsumed.length) continue
 
-    for (let i = 0; i < residualTokens.length; i++) {
-      result = result.split(residualTokens[i]).join(unconsumed[i])
-      recovered++
-    }
+    // By occurrence, not by token: two tags may be mangled into the same one
+    let next = 0
+    result = result.replace(residualRe, () => unconsumed[next++])
+    recovered += residuals
   }
 
   if (recovered > 0) {
@@ -818,23 +819,24 @@ function reconstructFromPlaceholders(
 }
 
 /**
- * Translate the comments inside fences the incremental path lifted out, in
- * place.
+ * Translate the comments inside fences lifted out of a page, in place. Both
+ * paths use it.
  *
  * The fence bodies themselves never reach the model, so this is the only way a
- * code comment gets localized on that path -- without it, retranslating a
- * section would quietly revert its comments to English. Mirrors the full path's
- * pass: one small call for the whole file+locale, and non-fatal, because an
- * English comment is a blemish while a failed task costs the whole file.
- *
+ * code comment gets localized -- without it, retranslating a section would
+ * quietly revert its comments to English. One small call for the whole
+ * file+locale, and non-fatal, because an English comment is a blemish while a
+ * failed task costs the whole file.
  */
 export async function translateFenceComments(options: {
   blocks: CodeBlock[]
   targetLanguage: string
   glossaryTerms: Map<string, string>
   filePath: string
+  raw?: typeof callGeminiRaw
 }): Promise<{ input: number; output: number }> {
   const { blocks, targetLanguage, glossaryTerms, filePath } = options
+  const raw = options.raw ?? callGeminiRaw
   const noTokens = { input: 0, output: 0 }
 
   const found = collectBlockComments(blocks)
@@ -849,13 +851,15 @@ export async function translateFenceComments(options: {
   let translatedMap: Record<string, string>
   let tokensUsed = noTokens
   try {
-    const result = await callGeminiRaw(prompt, {
+    const result = await raw(prompt, {
       filePath,
       targetLanguage,
       label: "code-comments",
     })
     tokensUsed = result.tokensUsed
-    translatedMap = JSON.parse(stripCodeBlockWrapping(result.text, "json"))
+    // A reply of `null` parses fine but has no comments in it
+    translatedMap =
+      JSON.parse(stripCodeBlockWrapping(result.text, "json")) ?? {}
   } catch (error) {
     console.warn(
       `  [comments] ${filePath}: fence comment translation failed (non-fatal): ${error instanceof Error ? error.message : String(error)}`
@@ -869,99 +873,27 @@ export async function translateFenceComments(options: {
 }
 
 /**
- * Collect code comment nodes from the normalizer tree.
+ * The true-code fences the normalizer extracted, as blocks whose comments can
+ * be translated before the fences go back into the page. Fences the model sees
+ * (prose-tagged ones) are wrappers under another key.
  */
-function collectCommentNodes(tree: ContentNode[]): Array<{
-  text: string
-  language: string
-  line: string
-  commentType: string
-}> {
-  const comments: Array<{
-    text: string
-    language: string
-    line: string
-    commentType: string
-  }> = []
-
-  function visit(node: ContentNode): void {
-    if (node.type === "code-comment") {
-      comments.push({
-        text: node.content,
-        language: node.meta.language,
-        line: node.meta.line,
-        commentType: node.meta.commentType,
-      })
-    }
-    if ("children" in node && node.children) {
-      for (const child of node.children) {
-        visit(child)
+function liftedFences(
+  extractions: Map<string, string>
+): Array<{ key: string; block: CodeBlock }> {
+  return [...extractions]
+    .filter(([key]) => key.startsWith("<HTML-PLACEHOLDER-CODEBLOCK-"))
+    .map(([key, fence], index) => {
+      const lines = fence.split("\n")
+      return {
+        key,
+        block: {
+          index,
+          language: fenceLanguage(lines[0].trim().slice(3)),
+          content: lines.slice(1, -1).join("\n"),
+          indent: "",
+        },
       }
-    }
-  }
-
-  for (const node of tree) {
-    visit(node)
-  }
-  return comments
-}
-
-/**
- * Translate code comments using data from the normalizer tree.
- * Same approach as translateCodeComments but sources from the tree.
- */
-async function translateNormalizedComments(
-  content: string,
-  commentNodes: Array<{
-    text: string
-    language: string
-    line: string
-    commentType: string
-  }>,
-  targetLanguage: string,
-  glossaryTerms: Map<string, string>,
-  filePath: string
-): Promise<string> {
-  if (commentNodes.length === 0) return content
-
-  const commentPrompt = buildCommentPrompt({
-    comments: commentNodes.map((n) => n.text),
-    languageName: LANGUAGE_NAMES[targetLanguage] || targetLanguage,
-    glossaryTerms,
-  })
-
-  const result = await callGeminiRaw(commentPrompt, {
-    filePath,
-    targetLanguage,
-    label: "code-comments",
-  })
-
-  let translatedMap: Record<string, string>
-  try {
-    const cleaned = stripCodeBlockWrapping(result.text, "json")
-    translatedMap = JSON.parse(cleaned)
-  } catch {
-    console.warn("  [comments] Could not parse comment translation response")
-    return content
-  }
-
-  // Replace English comments with translated ones in the final content
-  for (let i = 0; i < commentNodes.length; i++) {
-    const original = commentNodes[i].text
-    const translated = translatedMap[`c${i}`]
-    // typeof: the map came from JSON.parse. Function replacement: a string one
-    // would read `$&` and friends in the comment as replacement patterns.
-    if (
-      typeof translated === "string" &&
-      translated &&
-      translated !== original
-    ) {
-      // Replace first occurrence (comments may repeat, handle one at a time)
-      content = content.replace(original, () => translated)
-    }
-  }
-
-  return content
+    })
 }
 
 /**
@@ -1689,4 +1621,5 @@ export const _testOnly = {
   reconstructFromPlaceholders,
   codePlaceholderIssues,
   callGemini,
+  translateNormalizedMarkdown,
 }

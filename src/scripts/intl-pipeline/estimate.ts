@@ -123,19 +123,25 @@ function expandTargets(): Array<{
     : [config.jsonRoot, config.mdRoot]
 
   const paths: string[] = []
+  const missing: string[] = []
   for (const seed of seeds) {
     const normalized = normalizeTargetPath(seed)
     validateTargetPath(normalized)
     const abs = path.join(process.cwd(), normalized)
-    if (fs.existsSync(abs) && fs.statSync(abs).isDirectory()) {
+    if (!fs.existsSync(abs)) {
+      missing.push(normalized)
+    } else if (fs.statSync(abs).isDirectory()) {
       const ext = normalized.startsWith(config.jsonRoot) ? ".json" : ".md"
       paths.push(
         ...walkForExt(abs, ext).map((p) => path.relative(process.cwd(), p))
       )
-    } else if (fs.existsSync(abs)) {
+    } else {
       paths.push(normalized)
     }
   }
+  // The run itself refuses these, so a mistyped path must not price as free
+  if (missing.length > 0)
+    throw new Error(`Target path(s) not found on disk: ${missing.join(", ")}`)
 
   return paths
     .filter((p) => !getExcludedReason(p))

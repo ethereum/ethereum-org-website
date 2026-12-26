@@ -28,6 +28,11 @@ import {
   mergeKeys,
   rerequestableKeys,
 } from "@/scripts/intl-pipeline/lib/gates"
+import {
+  branchExists,
+  deleteBranch,
+} from "@/scripts/intl-pipeline/lib/github/branches"
+import { findOpenPR } from "@/scripts/intl-pipeline/lib/github/pull-requests"
 import { RunFuseExceededError } from "@/scripts/intl-pipeline/lib/llm/cost-meter"
 import { verifyJson } from "@/scripts/intl-pipeline/lib/verify-structure"
 import { restoreUnchangedHeadings } from "@/scripts/intl-pipeline/pipeline"
@@ -421,5 +426,38 @@ test.describe("exclude_path", () => {
     expect(
       getExcludedReason("public/content/developers/tutorials-x/index.md", list)
     ).toBeNull()
+  })
+})
+
+test.describe("GitHub errors are not read as answers", () => {
+  const realFetch = globalThis.fetch
+  const reply = (fetch: () => Promise<Response>) => {
+    globalThis.fetch = fetch
+  }
+  test.afterEach(() => {
+    globalThis.fetch = realFetch
+  })
+
+  test("only a 404 means the branch is absent", async () => {
+    reply(async () => Response.json({}))
+    expect(await branchExists("b")).toBe(true)
+    reply(async () => new Response("", { status: 404 }))
+    expect(await branchExists("b")).toBe(false)
+    reply(async () => new Response("bad token", { status: 401 }))
+    await expect(branchExists("b")).rejects.toThrow("401")
+  })
+
+  test("a failed PR lookup is not an absent PR", async () => {
+    reply(async () => Response.json([]))
+    expect(await findOpenPR("b")).toBeNull()
+    reply(async () => new Response("bad token", { status: 401 }))
+    await expect(findOpenPR("b")).rejects.toThrow("401")
+  })
+
+  test("deleting a branch never throws", async () => {
+    reply(async () => {
+      throw new Error("socket closed")
+    })
+    expect(await deleteBranch("b")).toBe(false)
   })
 })

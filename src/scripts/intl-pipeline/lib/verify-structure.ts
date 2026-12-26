@@ -281,36 +281,37 @@ export function verifyMarkdown(
   // Code fences must survive untouched.
   const ef = fences(enSrc)
   const tf = fences(trSrc)
+  const eb = fenceBlocks(enSrc)
+  const tb = fenceBlocks(trSrc)
   if (ef.length !== tf.length)
     add("code-fence-count", `en=${ef.length} tr=${tf.length}`)
+  // A ~~~ fence, or one whose closing line no longer parses as a fence
+  else if (eb.length !== tb.length)
+    add("code-fence-count", `en=${eb.length} tr=${tb.length} parsed fences`)
   else {
     // Body-level comparison, not just the count. Only a prose-tagged fence
     // (```text and friends) is ever sent to the model, so any other fence
     // whose contents differ from English has been translated by accident --
     // the `clef` transcript whose `<path>` placeholder came back German.
-    const eb = fenceBlocks(enSrc)
-    const tb = fenceBlocks(trSrc)
-    if (eb.length === tb.length) {
-      for (let i = 0; i < eb.length; i++) {
-        if (eb[i].language !== tb[i].language) {
-          add(
-            "code-fence-lang",
-            `fence ${i + 1}: en=\`${eb[i].language || "(none)"}\` tr=\`${tb[i].language || "(none)"}\``,
-            "error",
-            fenceIdentity(tb[i])
-          )
-          continue
-        }
-        if (PROSE_FENCE_TAGS.has(eb[i].language)) continue
-        const lang = eb[i].language
-        if (fenceBody(eb[i].body, lang) !== fenceBody(tb[i].body, lang))
-          add(
-            "code-fence-content",
-            `fence ${i + 1} (\`${eb[i].language || "untagged"}\`) body differs from English`,
-            "error",
-            fenceIdentity(tb[i])
-          )
+    for (let i = 0; i < eb.length; i++) {
+      if (eb[i].language !== tb[i].language) {
+        add(
+          "code-fence-lang",
+          `fence ${i + 1}: en=\`${eb[i].language || "(none)"}\` tr=\`${tb[i].language || "(none)"}\``,
+          "error",
+          fenceIdentity(tb[i])
+        )
+        continue
       }
+      if (PROSE_FENCE_TAGS.has(eb[i].language)) continue
+      const lang = eb[i].language
+      if (fenceBody(eb[i].body, lang) !== fenceBody(tb[i].body, lang))
+        add(
+          "code-fence-content",
+          `fence ${i + 1} (\`${eb[i].language || "untagged"}\`) body differs from English`,
+          "error",
+          fenceIdentity(tb[i])
+        )
     }
   }
 
