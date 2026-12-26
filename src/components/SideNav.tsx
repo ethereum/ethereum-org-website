@@ -1,6 +1,6 @@
 "use client"
 import { useEffect, useState } from "react"
-import { ChevronLeft } from "lucide-react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { motion } from "motion/react"
 import { useTranslations } from "next-intl"
 
@@ -15,14 +15,29 @@ import { HStack } from "./ui/flex"
 import { BaseLink, LinkProps } from "./ui/Link"
 import { ChevronNext } from "./Chevron"
 
-export const ToggleChevron = ({ isOpen }: { isOpen: boolean }) => (
-  <ChevronNext
-    className={cn(
-      "size-6 shrink-0 text-body-medium transition-transform duration-400",
-      isOpen && "rotate-90 rtl:-rotate-90"
-    )}
-  />
-)
+type ToggleChevronProps = {
+  isOpen: boolean
+  contentNotTranslated?: boolean
+}
+
+export const ToggleChevron = ({
+  isOpen,
+  contentNotTranslated,
+}: ToggleChevronProps) => {
+  // Untranslated docs are laid out left-to-right even on RTL locales, where
+  // `rtl:` variants still match because `<html>` keeps `dir="rtl"`
+  const Chevron = contentNotTranslated ? ChevronRight : ChevronNext
+
+  return (
+    <Chevron
+      className={cn(
+        "size-6 shrink-0 text-body-medium transition-transform duration-400",
+        isOpen && "rotate-90",
+        isOpen && !contentNotTranslated && "rtl:-rotate-90"
+      )}
+    />
+  )
+}
 
 const innerLinksVariants = {
   open: {
@@ -57,6 +72,7 @@ const SideNavLink = ({ children, ...props }: LinkProps) => {
 export type NavLinkProps = {
   item: DeveloperDocsLink
   path: string
+  contentNotTranslated?: boolean
 }
 
 const normalizePath = (path: string) => path.replace(/\/$/, "")
@@ -76,7 +92,7 @@ const isItemInPath = (item: DeveloperDocsLink, path: string): boolean => {
   return item.items?.some((childItem) => isItemInPath(childItem, path)) ?? false
 }
 
-const NavLink = ({ item, path }: NavLinkProps) => {
+const NavLink = ({ item, path, contentNotTranslated }: NavLinkProps) => {
   const t = useTranslations("page-developers-docs")
   const isLinkInPath = isItemInPath(item, path)
   const [isOpen, setIsOpen] = useState<boolean>(isLinkInPath)
@@ -105,7 +121,10 @@ const NavLink = ({ item, path }: NavLinkProps) => {
             aria-label={item.href ? t(item.id) : undefined}
           >
             {!item.href && t(item.id)}
-            <ToggleChevron isOpen={isOpen} />
+            <ToggleChevron
+              isOpen={isOpen}
+              contentNotTranslated={contentNotTranslated}
+            />
           </button>
         </LinkContainer>
         <motion.div
@@ -116,7 +135,12 @@ const NavLink = ({ item, path }: NavLinkProps) => {
           initial={isOpen ? "open" : "closed"}
         >
           {item.items.map((childItem, idx) => (
-            <NavLink item={childItem} path={path} key={idx} />
+            <NavLink
+              item={childItem}
+              path={path}
+              contentNotTranslated={contentNotTranslated}
+              key={idx}
+            />
           ))}
         </motion.div>
       </div>
@@ -133,7 +157,11 @@ const NavLink = ({ item, path }: NavLinkProps) => {
   )
 }
 
-export const BackToDevelopersLink = () => {
+export const BackToDevelopersLink = ({
+  contentNotTranslated,
+}: {
+  contentNotTranslated?: boolean
+}) => {
   const tCommon = useTranslations("common")
   return (
     <BaseLink
@@ -141,7 +169,9 @@ export const BackToDevelopersLink = () => {
       isPartiallyActive={false}
       className="flex items-center gap-1 py-2 ps-7 pe-4 text-sm font-normal text-body-medium no-underline hover:text-primary"
     >
-      <ChevronLeft className="size-4 rtl:rotate-180" />
+      <ChevronLeft
+        className={cn("size-4", !contentNotTranslated && "rtl:rotate-180")}
+      />
       {tCommon("back-to-developers")}
     </BaseLink>
   )
@@ -149,9 +179,10 @@ export const BackToDevelopersLink = () => {
 
 export interface SideNavProps {
   path: string
+  contentNotTranslated?: boolean
 }
 
-const SideNav = ({ path }: SideNavProps) => {
+const SideNav = ({ path, contentNotTranslated }: SideNavProps) => {
   const tCommon = useTranslations("common")
 
   return (
@@ -159,9 +190,14 @@ const SideNav = ({ path }: SideNavProps) => {
       className="sticky top-19 h-[calc(100vh-80px)] w-[calc((100%-1448px)/2+256px)] min-w-64 overflow-y-auto border-e-2 bg-background pt-8 pb-16 transition-transform duration-200 max-lg:hidden"
       aria-label={tCommon("nav-developers-docs")}
     >
-      <BackToDevelopersLink />
+      <BackToDevelopersLink contentNotTranslated={contentNotTranslated} />
       {docLinks.map((item, idx) => (
-        <NavLink item={item} path={path} key={idx} />
+        <NavLink
+          item={item}
+          path={path}
+          contentNotTranslated={contentNotTranslated}
+          key={idx}
+        />
       ))}
     </nav>
   )

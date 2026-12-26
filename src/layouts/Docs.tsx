@@ -78,7 +78,10 @@ export const DocsLayout = ({
         className="flex justify-between bg-background-highlight lg:pe-8"
         dir={contentNotTranslated ? "ltr" : "unset"}
       >
-        <SideNav path={addSlashes(slug)} />
+        <SideNav
+          path={addSlashes(slug)}
+          contentNotTranslated={contentNotTranslated}
+        />
 
         <main className="min-w-0 flex-1 p-8 xl:p-16">
           <MainArticle className="flow">
