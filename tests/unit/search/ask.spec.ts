@@ -870,6 +870,8 @@ test.describe("POST /api/ask", () => {
       ["Send to ", address],
       ["Send to ", address, " now."],
       ["Send to ", `${address}.`],
+      ["Send to ", address, "_ now."],
+      ["Send to ", `${address}xyz`],
     ]) {
       const { text, last } = await read(await ask(() => found(), say(...parts)))
       expect(text).toBe("Send to ")
