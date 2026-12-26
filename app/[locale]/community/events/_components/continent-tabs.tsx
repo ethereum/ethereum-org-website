@@ -21,7 +21,7 @@ import TabNav from "@/components/ui/TabNav"
 import { Tag } from "@/components/ui/tag"
 
 import { cn } from "@/lib/utils/cn"
-import { formatEventDate } from "@/lib/utils/events"
+import { formatEventDate, getEventKey } from "@/lib/utils/events"
 
 import { TAG_STATUS_MAPPING } from "../utils"
 
@@ -147,7 +147,7 @@ export default function ContinentTabs({
 
             return (
               <div
-                key={event.id}
+                key={getEventKey(event)}
                 className="col-span-full grid grid-cols-subgrid items-center gap-x-8 gap-y-4 border-b px-6 py-4 md:px-8 lg:py-2 xl:gap-x-16"
               >
                 {/* Date */}

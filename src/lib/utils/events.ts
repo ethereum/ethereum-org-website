@@ -38,6 +38,10 @@ const normalizeSearchText = (text: string) =>
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
     .trim()
 
+/** React key for an event: its id comes from the title, which events can share. */
+export const getEventKey = ({ id, startTime, link }: EventItem) =>
+  [id, startTime, link].join("|")
+
 /** Whether the query appears in the given event fields, in any script. */
 export const matchesEventSearch = (
   fields: (string | null | undefined)[],

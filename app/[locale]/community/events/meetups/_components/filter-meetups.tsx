@@ -8,7 +8,7 @@ import type { EventItem } from "@/lib/types"
 import { Grid } from "@/components/ui/grid"
 import Input from "@/components/ui/input"
 
-import { matchesEventSearch } from "@/lib/utils/events"
+import { getEventKey, matchesEventSearch } from "@/lib/utils/events"
 
 import EventCard from "../../_components/event-card"
 import NoResultsAlert from "../../_components/no-results-alert"
@@ -51,7 +51,7 @@ export default function FilterMeetups({ events }: FilterMeetupsProps) {
         <Grid>
           {filteredEvents.map((event) => (
             <EventCard
-              key={event.id}
+              key={getEventKey(event)}
               event={event}
               variant="grid"
               locale={locale}

@@ -9,7 +9,7 @@ import { ButtonLink } from "@/components/ui/buttons/Button"
 import { Grid } from "@/components/ui/grid"
 import Input from "@/components/ui/input"
 
-import { matchesEventSearch } from "@/lib/utils/events"
+import { getEventKey, matchesEventSearch } from "@/lib/utils/events"
 
 import EventCard from "./event-card"
 import NoResultsAlert from "./no-results-alert"
@@ -71,7 +71,7 @@ export default function FilterEvents({ events }: FilterProps) {
           <Grid columns={3} className="text-start">
             {filteredEvents.slice(0, MAX_RESULTS).map((event) => (
               <EventCard
-                key={event.id}
+                key={getEventKey(event)}
                 event={event}
                 variant="grid"
                 locale={locale}

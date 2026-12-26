@@ -10,7 +10,11 @@ import Input from "@/components/ui/input"
 import { Section } from "@/components/ui/section"
 
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
-import { mapEventTranslations, matchesEventSearch } from "@/lib/utils/events"
+import {
+  getEventKey,
+  mapEventTranslations,
+  matchesEventSearch,
+} from "@/lib/utils/events"
 import { getMetadata } from "@/lib/utils/metadata"
 
 import EventCard from "../_components/event-card"
@@ -76,7 +80,7 @@ const Page = async (props: {
       <Grid>
         {filteredEvents.map((event) => (
           <EventCard
-            key={event.id}
+            key={getEventKey(event)}
             event={event}
             locale={locale}
             showTypeTag
