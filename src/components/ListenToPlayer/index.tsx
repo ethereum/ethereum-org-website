@@ -129,21 +129,28 @@ const ListenToPlayer = ({ slug, className }: ListenToPlayerProps) => {
     // Guard clause to prevent accessing playlist when empty
     if (!playlist.length || currentTrackIndex === -1) return
 
+    // Howler queues its events, so one can still arrive after off()
+    let isCurrent = true
+    const ifCurrent = (callback: () => void) => () => {
+      if (isCurrent) callback()
+    }
+
     const audioPlayer = new Howl({
       src: [playlist[currentTrackIndex].audioFile],
       html5: true,
       preload: "metadata",
-      onload: () => {
+      onload: ifCurrent(() => {
         setSound(audioPlayer)
         setTimeRemaining(audioPlayer.duration())
-      },
-      onplay: () => onStarted(audioPlayer),
-      onloaderror: () => onPlaybackError(),
-      onplayerror: () => onPlaybackError(),
-      onend: () => onTrackEnd(),
+      }),
+      onplay: ifCurrent(() => onStarted(audioPlayer)),
+      onloaderror: ifCurrent(() => onPlaybackError()),
+      onplayerror: ifCurrent(() => onPlaybackError()),
+      onend: ifCurrent(() => onTrackEnd()),
     })
 
     return () => {
+      isCurrent = false
       // Unloading aborts a pending play(), whose error must not reach the next track
       audioPlayer.off()
       audioPlayer.unload()
