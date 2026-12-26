@@ -35,9 +35,6 @@ import { useRtlFlip } from "@/hooks/useRtlFlip"
 import { useRouter } from "@/i18n/navigation"
 import { courseHref as hrefFor, COURSES_HUB } from "@/lib/courses/constants"
 
-// A passed trophy floats, and its glow breathes, for as long as it shows
-const LOOP = { duration: 3, repeat: Infinity, ease: "easeInOut" } as const
-
 /** One question to review, only after a pass: whether it was right, never
  * the right options */
 export interface ExamResult {
@@ -194,19 +191,15 @@ const ExamComplete = ({
             className="flex w-full flex-col items-center gap-6"
           >
             <div className="relative grid size-40 place-items-center">
+              {/* A passed trophy floats, and its glow breathes, for as long as it shows */}
               {passed && (
-                <motion.span
+                <span
                   aria-hidden
-                  className="absolute inset-0 rounded-full bg-[radial-gradient(circle,var(--color-yellow-300)_0%,transparent_70%)] opacity-60"
-                  animate={animate ? { scale: [1, 1.2, 1] } : undefined}
-                  transition={LOOP}
+                  className="absolute inset-0 rounded-full bg-[radial-gradient(circle,var(--color-yellow-300)_0%,transparent_70%)] opacity-60 [--breathe:1.2] motion-safe:animate-course-trophy-glow"
                 />
               )}
               {passed && animate && <Confetti />}
-              <motion.div
-                animate={passed && animate ? { y: [0, -8, 0] } : undefined}
-                transition={{ ...LOOP, delay: 0.8 }}
-              >
+              <div className={cn(passed && "motion-safe:animate-course-float")}>
                 <motion.div
                   initial={animate ? { scale: 0.3, rotate: -20 } : false}
                   animate={{ scale: 1, rotate: 0 }}
@@ -220,7 +213,7 @@ const ExamComplete = ({
                 >
                   <Trophy aria-hidden />
                 </motion.div>
-              </motion.div>
+              </div>
             </div>
 
             <div role="status" className="flex flex-col gap-2">
