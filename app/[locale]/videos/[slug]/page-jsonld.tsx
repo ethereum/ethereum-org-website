@@ -81,7 +81,9 @@ export default async function VideoPageJsonLD({
         isPartOf: { "@id": videoGalleryUrl },
         thumbnailUrl:
           frontmatter.customThumbnailUrl ||
-          `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`,
+          (youtubeId
+            ? `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`
+            : undefined),
         ...videoUrls,
         educationalLevel: frontmatter.educationLevel,
         inLanguage: frontmatter.lang,
