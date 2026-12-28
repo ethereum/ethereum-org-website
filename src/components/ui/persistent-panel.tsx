@@ -9,6 +9,9 @@ interface PersistentPanelProps {
   side?: "left" | "right" | "top" | "bottom"
   className?: string
   children: React.ReactNode
+  /** Focus the panel, not its first element, on the first open. For lazy content:
+      focus lands in the same place whether or not it has loaded. */
+  focusPanelFirst?: boolean
   onOpenChange?: (open: boolean) => void
   /** Ref to the trigger element - focus returns here on close */
   triggerRef?: React.RefObject<HTMLElement | null>
@@ -38,6 +41,7 @@ const PersistentPanel = ({
   children,
   onOpenChange,
   triggerRef,
+  focusPanelFirst = false,
   "aria-label": ariaLabel,
   "data-testid": dataTestId,
 }: PersistentPanelProps) => {
@@ -107,6 +111,7 @@ const PersistentPanel = ({
 
   // Track previous showContent state to detect visibility transitions
   const prevShowContentRef = React.useRef(showContent)
+  const focusPanelNextRef = React.useRef(focusPanelFirst)
 
   // Handle focus on visibility transitions
   // We use showContent (not open) because FocusScope trapped={showContent}
@@ -114,6 +119,12 @@ const PersistentPanel = ({
   React.useEffect(() => {
     const wasVisible = prevShowContentRef.current
     prevShowContentRef.current = showContent
+
+    if (showContent && focusPanelNextRef.current) {
+      focusPanelNextRef.current = false
+      contentRef.current?.focus({ preventScroll: true })
+      return
+    }
 
     if (showContent && !wasVisible && contentRef.current) {
       // Panel became visible: focus first element
@@ -161,7 +172,14 @@ const PersistentPanel = ({
         aria-hidden="true"
       />
 
-      <FocusScope trapped={showContent} loop={showContent} asChild>
+      <FocusScope
+        trapped={showContent}
+        loop={showContent}
+        onMountAutoFocus={
+          focusPanelFirst ? (event) => event.preventDefault() : undefined
+        }
+        asChild
+      >
         <div
           ref={contentRef}
           className={contentClasses}
