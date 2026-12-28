@@ -6,6 +6,8 @@ import type { Preview } from "@storybook/nextjs"
 import ThemeProvider from "@/components/ThemeProvider"
 import { TooltipProvider } from "@/components/ui/tooltip"
 
+import { getDirection } from "@/lib/utils/direction"
+
 import nextIntl, { baseLocales } from "./next-intl"
 import { setStorybookLocale } from "./next-intl-server"
 import { withNextThemes } from "./withNextThemes"
@@ -43,7 +45,10 @@ const preview: Preview = {
     // outside React and so can't read the provider's context. Must stay ahead
     // of the story in this list so it lands before an async component runs.
     (Story, context) => {
-      setStorybookLocale(context.globals.locale ?? nextIntl.defaultLocale)
+      const locale = context.globals.locale ?? nextIntl.defaultLocale
+      setStorybookLocale(locale)
+      // Stories don't render the root layout, which sets this in the app.
+      document.documentElement.dir = getDirection(locale).direction
       return <Story />
     },
     withNextThemes({
