@@ -51,6 +51,7 @@
   "docs-nav-gas-description": "Computational power required to process transactions, paid for in ETH by transaction senders",
   "docs-nav-golang": "Golang",
   "docs-nav-heuristics-for-web3": "Heuristics for Web3",
+  "docs-nav-indexing-and-querying": "Indexing and querying",
   "docs-nav-integrated-development-environments-ides": "Integrated Development Environments (IDEs)",
   "docs-nav-integrated-development-environments-ides-description": "The best environments to write dapp code",
   "docs-nav-interacting-with-smart-contracts": "Interacting with smart contracts",

@@ -10,6 +10,8 @@ As utilization of the network continues to grow, an increasing amount of valuabl
 
 Leveraging existing data providers can expedite development, produce more accurate results, and reduce ongoing maintenance efforts. This will enable a team to concentrate on the core functionality their project is trying to provide.
 
+Learn how to [index and query vault deposits](/developers/docs/data-and-analytics/indexing-and-querying/) using event logs and a database.
+
 ## Prerequisites {#prerequisites}
 
 You should understand the basic concept of [Block Explorers](/developers/docs/data-and-analytics/block-explorers/) in order to better understand using them in the data analytics context. In addition, familiarize yourself with the concept of an [index](/glossary/#index) to understand the benefits they add to a system design.
