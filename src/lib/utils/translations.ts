@@ -93,7 +93,7 @@ export const PREFIX_PATH_NAMESPACE_MAP: Array<[string, string]> = [
 ]
 
 const EXACT_PATH_ADDITIONAL_NAMESPACES: Record<string, string[]> = {
-  "/": ["page-10-year-anniversary", "page-app-descriptions"],
+  "/": ["page-10-year-anniversary"],
   // Client-side StablecoinsTable from /stablecoins/
   "/organizations/enterprise/tokenization/": ["page-stablecoins"],
   "/community/": ["component-story-card"],
@@ -105,19 +105,13 @@ const EXACT_PATH_ADDITIONAL_NAMESPACES: Record<string, string[]> = {
 
 const PREFIX_PATH_ADDITIONAL_NAMESPACES: Array<[string, string[]]> = [
   ["/courses/", ["component-account"]],
-  ["/developers/docs/scaling/", ["page-layer-2"]],
   ["/developers/tools/", ["page-developers-tools-descriptions"]],
-  ["/gas/", ["page-gas", "page-community"]],
-  ["/energy-consumption/", ["page-about"]],
   [
     "/10years/",
     ["page-10-year-anniversary", "component-swiper", "component-story-card"],
   ],
   ["/stories/", ["component-story-card"]],
-  [
-    "/apps/",
-    ["page-app-descriptions", "component-swiper", "component-catalog-item"],
-  ],
+  ["/apps/", ["component-swiper", "component-catalog-item"]],
 ]
 
 const SUFFIX_PATH_ADDITIONAL_NAMESPACES: Array<[string, string[]]> = [
