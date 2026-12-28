@@ -1,8 +1,8 @@
 import { getTranslations } from "next-intl/server"
 
 import { Image } from "@/components/Image"
-import ParallaxImage from "@/components/Image/ParallaxImage/lazy"
-import Morpher from "@/components/Morpher/lazy"
+import ParallaxImage from "@/components/Image/ParallaxImage"
+import Morpher from "@/components/Morpher"
 
 import TenYearBackgroundImage from "@/public/images/10-year-anniversary/10-year-background.png"
 import TenYearGraphicImage from "@/public/images/10-year-anniversary/10-year-graphic.png"
@@ -35,12 +35,13 @@ const TenYearHero = async () => {
           preload
           sizes="(max-width: 1536px) 100vw, 1536px"
         />
-        {/* CLIENT SIDE, lazy loaded */}
         <ParallaxImage
           src={TenYearGraphicImage}
           alt={t("page-10-year-anniversary-meta-title")}
           className="absolute top-0 left-0 max-h-[350px] object-contain transition-transform duration-200 ease-out"
           sizes="(max-width: 1536px) 100vw, 1536px"
+          loading="eager"
+          placeholder="empty" // a blur would show through the transparent image until hydration
         />
       </div>
       <p className="text-center text-3xl">
@@ -53,7 +54,6 @@ const TenYearHero = async () => {
             {WORDS[0]}
           </span>
           <span className="text-3xl font-bold text-accent-b md:absolute md:start-0 md:text-nowrap">
-            {/* CLIENT SIDE, lazy loaded */}
             <Morpher words={WORDS} charSet="abcdfgijklnopqsvwxyz" />
           </span>
         </span>

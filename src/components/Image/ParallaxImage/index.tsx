@@ -8,7 +8,6 @@ import { Image } from "@/components/Image"
 import { cn } from "@/lib/utils/cn"
 
 import { useEventListener } from "@/hooks/useEventListener"
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion"
 
 export type ParallaxImageProps = NextImageProps & {
   className?: string
@@ -29,18 +28,12 @@ const ParallaxImage = ({
     setPosition({ x, y })
   })
 
-  const { prefersReducedMotion } = usePrefersReducedMotion()
-  const transform = {
-    transform: `translate(${position.x}px, ${position.y}px)`,
-  }
-  const style = prefersReducedMotion ? {} : transform
-
   return (
     <Image
       src={src}
       alt={alt}
-      className={cn("animate-fade-in", className)}
-      style={style}
+      className={cn("motion-reduce:transform-none!", className)}
+      style={{ transform: `translate(${position.x}px, ${position.y}px)` }}
       {...props}
     />
   )
