@@ -371,6 +371,7 @@ async function buildGeminiTranslator(
     inlineCode,
     images,
     keptBlocks,
+    commentReuse,
   } = planned
 
   // A sane incremental update is a handful of batches. Hundreds means the
@@ -468,6 +469,7 @@ async function buildGeminiTranslator(
       targetLanguage: locale,
       glossaryTerms,
       filePath,
+      reuse: commentReuse,
     })
     totalInput += commentTokens.input
     totalOutput += commentTokens.output

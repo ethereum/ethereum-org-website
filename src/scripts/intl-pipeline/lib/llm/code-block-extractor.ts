@@ -442,6 +442,21 @@ export function collectBlockComments(blocks: CodeBlock[]): BlockComment[] {
   return found
 }
 
+/** `found` split into what `reuse` translates (keys `c<i>` over `found`) and the comments left for the model. */
+export function reuseBlockComments(
+  found: BlockComment[],
+  reuse: ReadonlyMap<string, string>
+): { reused: Record<string, string>; pending: BlockComment[] } {
+  const reused: Record<string, string> = {}
+  const pending: BlockComment[] = []
+  found.forEach((f, i) => {
+    const text = reuse.get(f.comment.text)
+    if (text === undefined) pending.push(f)
+    else reused[`c${i}`] = text
+  })
+  return { reused, pending }
+}
+
 /**
  * Write translated comments back into their blocks, in place.
  *
@@ -463,7 +478,16 @@ export function applyBlockComments(
 
     const lines = block.content.split("\n")
     const last = Math.min(comment.endLine ?? comment.line, lines.length - 1)
-    const swap = (text: string) => text.replace(comment.text, () => translated)
+    // A `//` or `#` comment ends its line, so its text is the last copy there (`sign("Sign") // Sign`)
+    const swap = (text: string) => {
+      const at =
+        comment.type === "single"
+          ? text.lastIndexOf(comment.text)
+          : text.indexOf(comment.text)
+      return at < 0
+        ? text
+        : text.slice(0, at) + translated + text.slice(at + comment.text.length)
+    }
 
     const hit = lines.findIndex(
       (line, ln) =>
