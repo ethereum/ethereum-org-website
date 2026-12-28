@@ -29,7 +29,7 @@ const ListenToPlayer = ({ slug, className }: ListenToPlayerProps) => {
   const [isPlaying, setIsPlaying] = useState(false)
   const [showWidget, setShowWidget] = useState(false)
   const [sound, setSound] = useState<Howl | null>(null)
-  const [timeRemaining, setTimeRemaining] = useState(0)
+  const [isLoading, setIsLoading] = useState(false)
   const [autoplay, setAutoplay] = useState(true)
   const [playbackSpeed, setPlaybackSpeed] = useState(1)
   const [currentTrackIndex, setCurrentTrackIndex] = useState(index)
@@ -39,16 +39,28 @@ const ListenToPlayer = ({ slug, className }: ListenToPlayerProps) => {
   // so seek and pause wait for the play event instead
   const isStarting = useRef(false)
   const pendingSeek = useRef<number | null>(null)
-  const duration = sound?.duration() ?? 0
+  const duration = playlist[currentTrackIndex]?.duration ?? 0
+  const [timeRemaining, setTimeRemaining] = useState(duration)
 
   useEffect(() => {
     setShowFeedbackWidget(!showWidget)
     return () => setShowFeedbackWidget(true)
   }, [showWidget, setShowFeedbackWidget])
 
+  // Creating the Howl fetches the audio. iOS only lets it play if the first one
+  // is created inside the tap; later tracks reuse the same audio element.
+  const createSound = () => {
+    setIsLoading(true)
+    setSound(
+      new Howl({ src: [playlist[currentTrackIndex].audioFile], html5: true })
+    )
+  }
+
   const goToTrack = (trackIndex: number) => {
+    pendingSeek.current = null
     setCountdown(0)
     setSound(null)
+    setTimeRemaining(playlist[trackIndex].duration)
     setCurrentTrackIndex(trackIndex)
   }
 
@@ -60,15 +72,19 @@ const ListenToPlayer = ({ slug, className }: ListenToPlayerProps) => {
 
   const pauseSound = () => {
     setIsPlaying(false)
-    if (!isStarting.current) sound?.pause()
+    if (isLoading) {
+      setIsLoading(false)
+      setSound(null)
+    } else if (!isStarting.current) {
+      sound?.pause()
+    }
   }
 
   const handleSeek = (time: number) => {
-    if (!sound) return
     // During the countdown the track has ended: resume it instead of moving on
     setCountdown(0)
     setTimeRemaining(duration - time)
-    if (isStarting.current) {
+    if (!sound || isStarting.current) {
       pendingSeek.current = time
       return
     }
@@ -85,14 +101,18 @@ const ListenToPlayer = ({ slug, className }: ListenToPlayerProps) => {
   const onStarted = useEffectEvent((howl: Howl) => {
     const time = pendingSeek.current
     resetStart()
+    setIsLoading(false)
     if (!isPlaying) howl.pause()
     if (howl.rate() !== playbackSpeed) howl.rate(playbackSpeed)
     if (time !== null) handleSeek(time)
   })
 
   const onPlaybackError = useEffectEvent(() => {
-    resetStart()
+    setIsLoading(false)
     setIsPlaying(false)
+    // The next play fetches the file again and carries on from here
+    setSound(null)
+    pendingSeek.current = duration - timeRemaining || null
   })
 
   // Only runs when a track ends naturally, not when it is skipped
@@ -126,8 +146,13 @@ const ListenToPlayer = ({ slug, className }: ListenToPlayerProps) => {
   }, [countdown])
 
   useEffect(() => {
-    // Guard clause to prevent accessing playlist when empty
-    if (!playlist.length || currentTrackIndex === -1) return
+    // A track skipped or auto-advanced to while playing
+    if (isPlaying) createSound()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentTrackIndex])
+
+  useEffect(() => {
+    if (!sound) return
 
     // Howler queues its events, so one can still arrive after off()
     let isCurrent = true
@@ -135,34 +160,30 @@ const ListenToPlayer = ({ slug, className }: ListenToPlayerProps) => {
       if (isCurrent) callback()
     }
 
-    const audioPlayer = new Howl({
-      src: [playlist[currentTrackIndex].audioFile],
-      html5: true,
-      preload: "metadata",
-      onload: ifCurrent(() => {
-        setSound(audioPlayer)
-        setTimeRemaining(audioPlayer.duration())
-      }),
-      onplay: ifCurrent(() => onStarted(audioPlayer)),
-      onloaderror: ifCurrent(() => onPlaybackError()),
-      onplayerror: ifCurrent(() => onPlaybackError()),
-      onend: ifCurrent(() => onTrackEnd()),
-    })
+    sound.on(
+      "play",
+      ifCurrent(() => onStarted(sound))
+    )
+    sound.on(
+      "loaderror",
+      ifCurrent(() => onPlaybackError())
+    )
+    sound.on(
+      "playerror",
+      ifCurrent(() => onPlaybackError())
+    )
+    sound.on(
+      "end",
+      ifCurrent(() => onTrackEnd())
+    )
+    startSound(sound)
 
     return () => {
       isCurrent = false
       // Unloading aborts a pending play(), whose error must not reach the next track
-      audioPlayer.off()
-      audioPlayer.unload()
-      resetStart()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentTrackIndex])
-
-  useEffect(() => {
-    // A track that loads while playing (skipped to or auto-advanced) starts itself
-    if (sound && isPlaying) {
-      startSound(sound)
+      sound.off()
+      sound.unload()
+      isStarting.current = false
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sound])
@@ -170,7 +191,7 @@ const ListenToPlayer = ({ slug, className }: ListenToPlayerProps) => {
   useEffect(() => {
     let intervalId: NodeJS.Timeout | null = null
 
-    if (isPlaying && sound) {
+    if (isPlaying && !isLoading && sound) {
       intervalId = setInterval(() => {
         const currentTime = sound.seek()
         const remaining = duration - currentTime
@@ -183,7 +204,7 @@ const ListenToPlayer = ({ slug, className }: ListenToPlayerProps) => {
         clearInterval(intervalId)
       }
     }
-  }, [isPlaying, sound, duration])
+  }, [isPlaying, isLoading, sound, duration])
 
   useEffect(() => {
     if (sound) {
@@ -203,8 +224,13 @@ const ListenToPlayer = ({ slug, className }: ListenToPlayerProps) => {
         eventAction: "click",
         eventName: "pause",
       })
-    } else if (sound) {
-      startSound(sound)
+    } else {
+      if (sound) {
+        startSound(sound)
+        setTimeRemaining(duration - sound.seek())
+      } else {
+        createSound()
+      }
       if (!startedPlaying) {
         trackCustomEvent({
           eventCategory: "Audio",
@@ -217,7 +243,6 @@ const ListenToPlayer = ({ slug, className }: ListenToPlayerProps) => {
         eventAction: "click",
         eventName: "play",
       })
-      setTimeRemaining(sound.duration() - sound.seek())
       setStartedPlaying(true)
       setIsPlaying(true)
       setShowWidget(true)
@@ -264,8 +289,8 @@ const ListenToPlayer = ({ slug, className }: ListenToPlayerProps) => {
       })
       goToTrack(currentTrackIndex + 1)
     } else {
+      pauseSound()
       sound?.stop()
-      setIsPlaying(false)
     }
   }
 
@@ -292,6 +317,7 @@ const ListenToPlayer = ({ slug, className }: ListenToPlayerProps) => {
         duration={duration}
         startedPlaying={startedPlaying}
         isPlaying={isPlaying}
+        isLoading={isLoading}
         handlePlayPause={handlePlayPause}
         timeRemaining={timeRemaining}
         className={className}
@@ -321,6 +347,7 @@ const ListenToPlayer = ({ slug, className }: ListenToPlayerProps) => {
               timeRemaining={timeRemaining}
               onSeek={handleSeek}
               isPlaying={isPlaying}
+              isLoading={isLoading}
               handlePlayPause={handlePlayPause}
               handlePrevious={handlePrevious}
               handleNext={handleNext}

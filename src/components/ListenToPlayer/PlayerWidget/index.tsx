@@ -11,6 +11,7 @@ import {
 
 import AutoplayIcon from "@/components/icons/listen-to/autoplay.svg"
 import Tooltip from "@/components/Tooltip"
+import { Spinner } from "@/components/ui/spinner"
 
 import { cn } from "@/lib/utils/cn"
 import { isMobile } from "@/lib/utils/isMobile"
@@ -41,6 +42,7 @@ interface PlayerWidgetProps {
   timeRemaining: number
   onSeek: (time: number) => void
   isPlaying: boolean
+  isLoading: boolean
   handlePlayPause: () => void
   autoplay: boolean
   setAutoplay: (autoplay: boolean) => void
@@ -61,6 +63,7 @@ const PlayerWidget = ({
   timeRemaining,
   onSeek,
   isPlaying,
+  isLoading,
   handlePlayPause,
   autoplay,
   setAutoplay,
@@ -199,8 +202,11 @@ const PlayerWidget = ({
               onClick={handlePlayPause}
               title={isPlaying ? "Pause" : "Play"}
               aria-label={isPlaying ? "Pause" : "Play"}
+              aria-busy={isLoading}
             >
-              {isPlaying ? (
+              {isLoading ? (
+                <Spinner className="text-[2rem]" />
+              ) : isPlaying ? (
                 <CirclePause className="size-8 stroke-[1.5]" />
               ) : (
                 <CirclePlay className="size-8 stroke-[1.5]" />
@@ -254,8 +260,11 @@ const PlayerWidget = ({
               onClick={handlePlayPause}
               title={isPlaying ? "Pause" : "Play"}
               aria-label={isPlaying ? "Pause" : "Play"}
+              aria-busy={isLoading}
             >
-              {isPlaying ? (
+              {isLoading ? (
+                <Spinner className="text-[2rem]" />
+              ) : isPlaying ? (
                 <CirclePause className="size-8" />
               ) : (
                 <CirclePlay className="size-8" />

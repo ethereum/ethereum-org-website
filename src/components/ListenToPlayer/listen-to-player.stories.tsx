@@ -24,11 +24,6 @@ export const PlayerWidget: Story = {
     const canvasParent = within(canvasElement.parentElement!)
 
     const playerButton = canvas.getByRole("button")
-    await waitFor(() => {
-      // TODO: hacky way to wait for the sound to be loaded
-      expect(playerButton.textContent).not.toContain("0 min")
-    })
-
     fireEvent.click(playerButton)
 
     await waitFor(async () => {

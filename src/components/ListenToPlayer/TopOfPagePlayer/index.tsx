@@ -1,10 +1,12 @@
 import { CirclePause, CirclePlay } from "lucide-react"
 
 import { Button } from "@/components/ui/buttons/Button"
+import { Spinner } from "@/components/ui/spinner"
 
 interface TopOfPagePlayerProps {
   startedPlaying: boolean
   isPlaying: boolean
+  isLoading: boolean
   duration: number
   timeRemaining: number
   handlePlayPause: () => void
@@ -14,6 +16,7 @@ interface TopOfPagePlayerProps {
 const TopOfPagePlayer = ({
   startedPlaying,
   isPlaying,
+  isLoading,
   duration,
   timeRemaining,
   handlePlayPause,
@@ -24,9 +27,16 @@ const TopOfPagePlayer = ({
     size="sm"
     isSecondary
     className={className}
+    aria-busy={isLoading}
     onClick={handlePlayPause}
   >
-    {startedPlaying && isPlaying ? <CirclePause /> : <CirclePlay />}
+    {isLoading ? (
+      <Spinner />
+    ) : startedPlaying && isPlaying ? (
+      <CirclePause />
+    ) : (
+      <CirclePlay />
+    )}
     <span>
       Listen
       <span className="max-sm:hidden">
