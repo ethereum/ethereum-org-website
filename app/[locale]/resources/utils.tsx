@@ -504,7 +504,7 @@ export const getResources = async ({
           href: "https://clientdiversity.org",
           imgSrc: IconEthGlyphEOrg,
         },
-          ],
+  ],
     },
     {
       title: t("page-resources-attestations-title"),
