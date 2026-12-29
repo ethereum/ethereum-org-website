@@ -534,6 +534,85 @@ test("check refuses criteria that are missing or broken in transit", async () =>
   await expect(check({}, fetchPage)).rejects.toThrow()
 })
 
+test.describe("URL redaction in transit", () => {
+  const quote = "A sufficiently long quote for source verification"
+  const evidence = { quote, source: "author", url: "example.org/docs" }
+  const criterion = {
+    criterion: "Active team",
+    weight: "must",
+    status: "pass",
+    ...evidence,
+  }
+  const fact = { fact: "An independently checkable statement", ...evidence }
+  const redacted = (row: object) =>
+    JSON.stringify(row).split("example.org/docs")[0] + "(example.org/redacted)"
+
+  test("keeps unrelated evidence at row and list boundaries", async () => {
+    const item = {
+      criteria: `[${redacted(criterion)},${JSON.stringify(criterion)},${redacted({ ...criterion, status: "fail" })}`,
+      facts: `[${redacted(fact)},${JSON.stringify(fact)}]`,
+    }
+    const urls: string[] = []
+    const result = await check(item, async (url: string) => {
+      urls.push(url)
+      return { status: 200, url, text: quote, links: [] }
+    })
+    expect(urls).toEqual(["https://example.org/docs"])
+    expect(result.criteria.map((c) => c.status)).toEqual([
+      "unknown",
+      "pass",
+      "unknown",
+    ])
+    expect(result.facts.map((f) => f.fact)).toEqual([fact.fact])
+    expect(result.verification).toEqual({
+      checked: 1,
+      downgraded: 2,
+      dropped: 1,
+    })
+    expect(productSites(item)).toEqual(["example.org"])
+  })
+
+  test("rejects unrelated truncation even after a redacted row", async () => {
+    const truncated = `[${JSON.stringify(criterion)}`
+    await expect(check({ criteria: truncated })).rejects.toThrow(SyntaxError)
+    await expect(
+      check({ criteria: `[${redacted(criterion)},{"criterion":` })
+    ).rejects.toThrow(SyntaxError)
+    const result = await check({
+      criteria: [{ ...criterion, status: "unknown" }],
+      facts: truncated,
+    })
+    expect(result.facts).toEqual([])
+  })
+
+  for (const order of ["source before url", "url before source"]) {
+    test(`never fetches or credits a redacted URL with ${order}`, async () => {
+      const row = ({ source, url, ...rest }: typeof evidence) =>
+        redacted(
+          order === "url before source"
+            ? { ...rest, url, source }
+            : { ...rest, source, url }
+        )
+      const item = {
+        criteria: `[${row({ ...criterion, source: "independent" })},${row(criterion)}`,
+        facts: `[${row(fact)}`,
+      }
+      const urls: string[] = []
+      const result = await check(item, async (url: string) => {
+        urls.push(url)
+        return { status: 200, url, text: quote, links: [] }
+      })
+      expect(urls).toEqual([])
+      expect(productSites(item)).toEqual([])
+      expect(result.criteria.map((c) => c.note)).toEqual([
+        "no public source",
+        "no public source",
+      ])
+      expect(result.facts).toEqual([])
+    })
+  }
+})
+
 test("check drops malformed optional lists instead of failing", async () => {
   const fetchPage = async () => ({ status: 200, url: "", text: "", links: [] })
   const item = {

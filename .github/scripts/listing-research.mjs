@@ -584,15 +584,14 @@ const STATUS = ["pass", "fail", "unknown"]
 const SOURCES = ["author", "independent", "repo"]
 const num = (v) => Number(String(v ?? "").replace(/\D/g, "")) || undefined
 const str = (v, n = 500) => String(v ?? "").slice(0, n)
-// Redaction can consume the closing quote and braces of a final URL field.
-// Discard that URL so normal verification downgrades the criterion or drops
-// the fact. Only restore delimiters at a known record boundary or list end.
+// Redaction can swallow the rest of a row, including a trailing source field.
+// Restore only the delimiters at a known boundary and leave the URL empty.
 function parseList(value) {
   try {
     return JSON.parse(value)
   } catch (error) {
     const repaired = value.replace(
-      /("source":"(?:author|independent)","url":)"\([a-z0-9.-]+\/redacted\)(?=,\{"(?:criterion|fact)":|$)/gi,
+      /("url":)"\([a-z0-9.-]+\/redacted\)(?=,\{"(?:criterion|fact)":|$)/gi,
       (match, prefix, offset) =>
         prefix + (offset + match.length === value.length ? '""}]' : '""}')
     )
