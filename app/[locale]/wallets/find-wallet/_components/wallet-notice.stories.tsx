@@ -30,7 +30,7 @@ type Story = StoryObj<typeof meta>
 export const WithLink: Story = {
   args: {
     text: "This wallet's team reported a security incident. Check their official announcement and confirm your setup is unaffected before continuing to use it.",
-    url: "https://ethereum.org/security/",
+    url: "https://example.com",
     learnMore: "Learn more",
   },
 }
