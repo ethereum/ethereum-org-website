@@ -38,7 +38,7 @@ A planned upgrade will let wallets add new types of signatures, including quantu
 
 ### Protecting the network {#protecting-the-network}
 
-Validators will move to quantum-resistant signatures. These are much larger than today's, and validators sign votes constantly. To keep the network running smoothly, researchers are building a way to combine many signatures into one small proof that anyone can check.
+Validators will move to quantum-resistant signatures. These are much larger than today's, and validators sign votes constantly. To keep the network running smoothly, researchers are building a way to combine many signatures into one small proof that anyone can check. Until that is ready, the plan is for [fewer validators to vote at a time](#timeline).
 
 ### Protecting scaling networks {#protecting-scaling-networks}
 
@@ -50,13 +50,21 @@ The changes will arrive step by step, through several network upgrades. Planned 
 
 As of December 2026, [Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) sets out these steps:
 
-- **Now**: Research and client teams are testing the new methods on test networks.
-- **First quarter of 2027 (favored)**: The [Hegotá network upgrade](/roadmap/hegota/) is set to let accounts opt in to quantum-safe signatures. The Ethereum Foundation favors shipping it in this quarter, but core developers have not set a date. Wallets will need to support the new methods before people can use them.
-- **Validator signatures (not chosen yet)**: Hegotá is set to let validators register quantum-resistant keys alongside their current ones ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Registering a key changes nothing on its own, but every validator will need to register one before the switch. How validators then switch over, and whether that happens in Izar or a later upgrade, is still being decided.
+- **Now**: Research and client teams are testing the new methods on post-quantum test networks.
+- **January 2027**: The [Glamsterdam upgrade](/roadmap/glamsterdam/) is scheduled for Mainnet on 26 January. A contract that lets validators register quantum-resistant keys ahead of time is targeted for around the middle of the month, but its date is not set.
+- **Hegotá (no confirmed date)**: The Ethereum Foundation favors shipping Hegotá in the first quarter of 2027, while [Forkcast's working estimate](https://forkcast.org/upgrade/hegota/) points to the second quarter. No date is confirmed. The [Hegotá network upgrade](/roadmap/hegota/) is set to include:
+  - Frame transactions ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), which let accounts opt in to quantum-safe signatures once wallets support them. Core developers are discussing whether to move these to a separate, later upgrade.
+  - Registration of quantum-resistant validator keys, known as leanXMSS keys ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Registering a key changes nothing until Izar.
+  - An end to new validators with the older `0x00` withdrawal credentials ([EIP-8365](https://eips.ethereum.org/EIPS/eip-8365)).
+- **Izar (no date set)**: On 22 December 2026, core developers [scheduled PQ Orbit for Izar](https://forkcast.org/calls/acdc/194/), the upgrade after Hegotá. PQ Orbit ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)) is an interim design that moves validators to quantum-resistant signatures. It is still a draft, and its final parameters are not set. Under the current plan:
+  - Validators sign with hash-based leanXMSS signatures, which are not combined into a single proof. To keep blocks manageable, only the largest validators and a rotating sample of the rest vote in each [epoch](/glossary/#epoch).
+  - Today's validator keys (BLS) are switched off, and validators without a registered quantum-resistant key are exited. Registration may close a few days before Izar; the cutoff is still being discussed.
+  - The sync committee, which light clients rely on today, is removed. Its replacement has not been decided.
+- **A later upgrade (not named yet)**: Once leanVM, the software that combines many signatures into one proof, is ready, the plan is for all validators to vote in every epoch again. Hash-based data sampling (leanDA) would replace KZG commitments, and user signatures would be combined too. The target for leanVM is the end of July 2027, after formal verification and audits.
 - **First half of 2027 (target)**: A post-quantum Ethereum base layer, the target Ethlabs set on 8 December 2026.
 - **After that**: Wallets, apps and users move to the new methods. This will take time, and there is no fixed date.
 
-None of these upgrades has a confirmed date yet, and none is a deadline for wallet users.
+Apart from Glamsterdam, none of these upgrades has a confirmed date, and none is a deadline for wallet users.
 
 ## Do I need to do anything? {#what-users-need-to-do}
 
@@ -67,6 +75,18 @@ If you hold a significant amount of ETH, or hold keys for others, check the late
 **Never share your recovery phrase** with anyone who says they can make your wallet quantum-safe. That is a scam. Ignore anyone asking you to "migrate" or "register" your wallet keys, or to send your ETH somewhere to upgrade it.
 
 <Card size="lg" title="Follow Ethereum's post-quantum work" description="pq.ethereum.org tracks the plan, progress and research, with guides for holders, developers, stakers and infrastructure teams." ctaLabel="See what it means for you" href="https://pq.ethereum.org/for-you/" />
+
+### If you run a validator {#validators}
+
+**Every validator must register a post-quantum key before Izar, or it will be exited.** Registration is not live yet, so there is no key to register today. There are client updates to install in January 2027: [check the notice for validators](/staking/#validator-notice).
+
+### If you build on Ethereum {#developers}
+
+- **Audit every place your contracts verify signatures**, including `ecrecover`, permits and custom verifiers. [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151), scheduled for Hegotá, changes how `ecrecover` treats migrated accounts and what it costs, so don't forward a fixed 3,000 gas.
+- **Test token permits (EIP-2612) and transfer authorizations (EIP-3009)** against migrated accounts.
+- **If you build a wallet**, wait for the shared post-quantum wallet standard before shipping post-quantum accounts.
+
+[Full guidance for developers and infrastructure teams](https://pq.ethereum.org/for-you/)
 
 ## Common misconceptions {#misconceptions}
 

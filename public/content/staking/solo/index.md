@@ -11,6 +11,24 @@ summaryPoints:
   - Remove trust, and never give up control of the keys to your funds
 ---
 
+{/* TODO: review after 26 Jan 2027 */}
+
+<Alert variant="warning" id="validator-notice">
+<AlertContent>
+<AlertTitle size="lg">Validators: update your clients in January 2027</AlertTitle>
+<AlertDescription>
+
+- **Before January 7, 2027:** update your consensus client to a release that includes the attester slashing pause ([EIP-8560](https://eips.ethereum.org/EIPS/eip-8560)). If you use Lighthouse, Lodestar or Prysm, update your validator client too. Keep slashing protection on.
+- **Before January 26, 2027:** run execution and consensus client releases that support [Glamsterdam](/roadmap/glamsterdam/) on Mainnet.
+- **Never run one signing key on two machines.**
+- **Post-quantum key registration is not live yet.** Nobody from the Ethereum Foundation or a client team will message you about it. Never share your keys or seed phrase.
+
+[See the latest guidance for validators](https://pq.ethereum.org/for-you/)
+
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## What is home staking? {#what-is-solo-staking}
 
 Home staking is the act of [running an Ethereum node](/run-a-node/) connected to the internet and depositing at least 32 ETH to activate a [validator](#faq), giving you the ability to participate directly in network consensus.

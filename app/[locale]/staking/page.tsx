@@ -28,6 +28,12 @@ import StakingCommunityCallout from "@/components/Staking/StakingCommunityCallou
 import StakingStatsBox from "@/components/Staking/StakingStatsBox"
 import TooltipLink from "@/components/TooltipLink"
 import { AccordionContainer } from "@/components/ui/accordion"
+import {
+  Alert,
+  AlertContent,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert"
 import { ButtonLink } from "@/components/ui/buttons/Button"
 import {
   Card,
@@ -494,6 +500,54 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         }
       >
         <I18nProvider locale={locale} messages={clientMessages}>
+          {/* TODO: review after 26 Jan 2027 */}
+          <Alert variant="warning" id="validator-notice">
+            <AlertContent>
+              <AlertTitle size="lg">
+                {t("page-staking-validator-notice-title")}
+              </AlertTitle>
+              <AlertDescription>
+                <UnorderedList>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-slashing-pause", {
+                      strong: Strong,
+                      a: (chunks) => (
+                        <InlineLink href="https://eips.ethereum.org/EIPS/eip-8560">
+                          {chunks}
+                        </InlineLink>
+                      ),
+                    })}
+                  </ListItem>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-glamsterdam", {
+                      strong: Strong,
+                      a: (chunks) => (
+                        <InlineLink href="/roadmap/glamsterdam/">
+                          {chunks}
+                        </InlineLink>
+                      ),
+                    })}
+                  </ListItem>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-one-machine", {
+                      strong: Strong,
+                    })}
+                  </ListItem>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-registration", {
+                      strong: Strong,
+                    })}
+                  </ListItem>
+                </UnorderedList>
+                <p>
+                  <InlineLink href="https://pq.ethereum.org/for-you/">
+                    {t("page-staking-validator-notice-link")}
+                  </InlineLink>
+                </p>
+              </AlertDescription>
+            </AlertContent>
+          </Alert>
+
           <Section id={tocItems.whatIsStaking.id}>
             <h2>{tocItems.whatIsStaking.title}</h2>
             <p>{t("page-staking-section-what-p1")}</p>

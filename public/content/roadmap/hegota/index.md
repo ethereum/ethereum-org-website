@@ -10,7 +10,9 @@ Hegotá is the [Ethereum](/) network upgrade expected to follow [Glamsterdam](/r
 
 Hegotá focuses on making it possible for accounts to move to quantum-resistant authentication and preparing validators for a later change to their signatures. Frame transactions are the main feature scheduled for the upgrade. The first joint execution and consensus layer development network (hegota-devnet-0) [launched on December 14, 2026](https://forkcast.org/calls/acdt/107/). Testing is underway, and some parts of the specification and scope are still being settled.
 
-Hegotá does not have a confirmed mainnet activation date. In its [December 8, 2026 update](https://blog.ethereum.org/2026/12/08/pqai-2), the Ethereum Foundation advocated a first-quarter 2027 release to bring post-quantum protections to the execution layer. The [roadmap](/roadmap/) displays the current working estimate from [Forkcast](https://forkcast.org/upgrade/hegota/), which can differ from that target. The switch to post-quantum consensus signatures is being designed separately.
+The Ethereum Foundation [favors](https://blog.ethereum.org/2026/12/08/pqai-2) shipping Hegotá in the first quarter of 2027, while [Forkcast's working estimate](https://forkcast.org/upgrade/hegota/) points to the second quarter. No date is confirmed. Core developers are also [discussing whether to move frame transactions to a separate, later upgrade](https://forkcast.org/calls/acdt/109/).
+
+The switch to post-quantum validator signatures is [scheduled for Izar](/roadmap/security/quantum-resistance/#timeline), the upgrade after Hegotá.
 
 ## Frame transactions {#frame-transactions}
 

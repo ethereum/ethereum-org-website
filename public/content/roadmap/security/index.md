@@ -61,7 +61,7 @@ The Ethereum Foundation formed a dedicated **Post-Quantum Security team** in Jan
 
 [Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) are [scheduled for inclusion in Hegotá](https://eips.ethereum.org/EIPS/eip-8081). They would let accounts choose how to verify transactions through native [account abstraction](/roadmap/account-abstraction/), giving wallets a path to adopt quantum-safe signatures. That is one step, not a network-wide migration.
 
-As of December 2026, the [target in Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) is the first half of 2027 for a post-quantum Ethereum base layer, starting with opt-in quantum-safe accounts in Hegotá. How validators will switch to quantum-safe signatures, and in which upgrade, has not been chosen yet. These are targets, not confirmed upgrade dates or deadlines for wallet users.
+As of December 2026, the [target in Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) is the first half of 2027 for a post-quantum Ethereum base layer, starting with opt-in quantum-safe accounts in Hegotá. The Ethereum Foundation favors shipping Hegotá in the first quarter of 2027, while [Forkcast's working estimate](https://forkcast.org/upgrade/hegota/) points to the second quarter. No date is confirmed. Validators are planned to switch to quantum-safe signatures in the following upgrade, Izar, which has no date yet. [See the full post-quantum timeline](/roadmap/security/quantum-resistance/#timeline). These are targets, not confirmed upgrade dates or deadlines for wallet users.
 
 <ExpandableCard title="Can quantum computers steal my ETH today?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
