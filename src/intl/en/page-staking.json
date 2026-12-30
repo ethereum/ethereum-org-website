@@ -40,6 +40,7 @@
   "page-staking-validator-notice-glamsterdam": "<strong>Before January 26, 2027:</strong> run execution and consensus client releases that support <a>Glamsterdam</a> on Mainnet.",
   "page-staking-validator-notice-one-machine": "<strong>Never run one signing key on two machines.</strong>",
   "page-staking-validator-notice-coming-soon": "<strong>Coming soon:</strong> every validator will need to register a post-quantum key before the Izar upgrade, or it will be exited. Generating these keys (XMSS) is slow, so large operators should start planning now. Consolidating validators reduces the number of keys you need.",
+  "page-staking-validator-notice-credentials": "<strong>Check your withdrawal credentials.</strong> Validators that still have 0x00 credentials can't register a post-quantum key. Under the current draft, the ETH of any that haven't switched before Izar would stay locked. <a>See how to update them</a>.",
   "page-staking-validator-notice-not-live": "<strong>Registration is not live yet.</strong> Don't register keys or send ETH anywhere until your client team or the official staking guide publishes instructions.",
   "page-staking-validator-notice-scams": "<strong>Nobody from the Ethereum Foundation or a client team will message you about this.</strong> Never share your keys or seed phrase.",
   "page-staking-validator-notice-link": "See the latest guidance for validators",

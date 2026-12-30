@@ -534,6 +534,16 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                     })}
                   </ListItem>
                   <ListItem>
+                    {t.rich("page-staking-validator-notice-credentials", {
+                      strong: Strong,
+                      a: (chunks) => (
+                        <InlineLink href="/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/">
+                          {chunks}
+                        </InlineLink>
+                      ),
+                    })}
+                  </ListItem>
+                  <ListItem>
                     {t.rich("page-staking-validator-notice-not-live", {
                       strong: Strong,
                     })}
