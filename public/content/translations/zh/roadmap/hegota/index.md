@@ -1,20 +1,20 @@
 ---
 title: "Hegotá：从一次升级到多次升级"
-metaTitle: "Hegotá：修订后的 Heze、Izar 和 Bogotá 计划"
-description: "Hegotá 最初是结合 Heze 和 Bogotá 的单次以太坊升级计划。了解核心开发者为何将这项工作分开，以及 Heze、Izar 和 Bogotá 各自计划带来的变化。"
+metaTitle: "Hegotá：修订后的 Heze、Izar 和波哥大计划"
+description: "Hegotá 最初是结合 Heze 和波哥大的单次以太坊升级计划。了解核心开发者为何将这项工作分开，以及 Heze、Izar 和波哥大各自计划带来的变化。"
 lang: zh
 template: upgrade
 ---
 
-Hegotá 最初计划为结合 Heze 和 Bogotá 的单次[以太坊](/)网络升级。2026 年 12 月 29 日，核心开发者[同意将验证者密钥注册与框架交易（frame transactions）分开](https://forkcast.org/calls/acde/252/)，以便验证者可以率先过渡。修订后的计划包括 Heze 及其执行层配套升级，随后是 Izar，最后是 Bogotá。
+Hegotá 最初计划为结合 Heze 和波哥大的单次[以太坊](/)网络升级。2026 年 12 月 29 日，核心开发者[同意将验证者密钥注册与框架交易（frame transactions）分开](https://forkcast.org/calls/acde/252/)，以便验证者可以率先过渡。修订后的计划包括 Heze 及其执行层配套升级，随后是 Izar，最后是波哥大。
 
-“Hegotá”这个名字结合了“Heze”（共识层升级，以一颗恒星命名）和“Bogotá”（执行层升级，以之前的 Devcon 举办地命名）。它现在描述的是最初的计划，而不是即将到来的网络激活。所有这些升级都将在[格拉姆斯特丹](/roadmap/glamsterdam/)之后进行，格拉姆斯特丹计划于 2027 年 1 月 26 日在主网激活。
+“Hegotá”这个名字结合了“Heze”（共识层升级，以一颗恒星命名）和“波哥大”（执行层升级，以之前的 Devcon 举办地命名）。它现在描述的是最初的计划，而不是即将到来的网络激活。所有这些升级都将在[格拉姆斯特丹](/roadmap/glamsterdam/)之后进行，格拉姆斯特丹计划于 2027 年 1 月 26 日在主网激活。
 
 ## 修订后的计划 {#stages}
 
 1. **Heze 及其执行层配套升级**：允许验证者和区块构建者[注册后量子密钥](#heze)。配套分叉尚未命名。尚未确定主网日期：[Forkcast](https://forkcast.org/upgrade/heze/) 预计 2027 年第一季度为工作预估，而非最终决定。
 2. **Izar**：通过名为 PQ Orbit 的过渡设计[将验证者过渡到后量子签名](/roadmap/security/quantum-resistance/#timeline)。它可能仅更改共识层。尚未确定主网日期：[Forkcast](https://forkcast.org/upgrade/izar/) 同样预计在 Heze 之后的 2027 年第一季度为工作预估。
-3. **Bogotá**：为执行层带来[框架交易](#frame-transactions)及相关的账户更改。在 12 月 29 日的会议上，核心开发者将 2027 年第一季度末或第二季度初作为工作目标。这不是一个确定的日期。预计会有相应的共识层升级，但其名称和内容尚未确定。
+3. **波哥大**：为执行层带来[框架交易](#frame-transactions)及相关的账户更改。在 12 月 29 日的会议上，核心开发者将 2027 年第一季度末或第二季度初作为工作目标。这不是一个确定的日期。预计会有相应的共识层升级，但其名称和内容尚未确定。
 
 ## 计划对 Heze 及其配套升级进行的更改 {#heze}
 
@@ -37,7 +37,7 @@ Hegotá 最初计划为结合 Heze 和 Bogotá 的单次[以太坊](/)网络升�
 
 注册尚未上线。[查看验证者通知](/staking/#validator-notice)。
 
-## 计划纳入 Bogotá 的框架交易 {#frame-transactions}
+## 计划纳入波哥大的框架交易 {#frame-transactions}
 
 <EipTag upgrade="bogota" id={8141} />
 
@@ -47,9 +47,9 @@ Hegotá 最初计划为结合 Heze 和 Bogotá 的单次[以太坊](/)网络升�
 
 这为钱包开发者提供了更大的灵活性，以支持密钥轮换、多重批准、批量处理操作以及代用户支付交易费等功能。它还为账户采用旨在抵御量子攻击的签名方案提供了一条途径。
 
-当 Bogotá 激活时，现有的钱包和交易不会自动变得抗量子。账户必须选择加入，钱包需要支持新的交易类型和迁移机制，而依赖原始账户签名的应用程序可能需要进行更改。有关更广泛的网络过渡，请参阅[以太坊的后量子计划](https://pq.ethereum.org/plan/)。
+当波哥大激活时，现有的钱包和交易不会自动变得抗量子。账户必须选择加入，钱包需要支持新的交易类型和迁移机制，而依赖原始账户签名的应用程序可能需要进行更改。有关更广泛的网络过渡，请参阅[以太坊的后量子计划](https://pq.ethereum.org/plan/)。
 
-## 计划纳入 Bogotá 的其他变更 {#other-scheduled-changes}
+## 计划纳入波哥大的其他变更 {#other-scheduled-changes}
 
 采用新的签名类型和停用旧密钥是分开的步骤。账户的原始密钥可用于交易和检查签名的合约中，每条路径都有自己的提案。
 
@@ -65,9 +65,9 @@ Hegotá 最初计划为结合 Heze 和 Bogotá 的单次[以太坊](/)网络升�
 
 ## 范围决定与测试 {#scope}
 
-较旧的来源仍然将 Hegotá 描述为一次升级，包括在 12 月 29 日决定之前的 [Hegotá 元 EIP（EIP-8081）](https://eips.ethereum.org/EIPS/eip-8081)。如果它们与[修订后的计划](#stages)有所不同，则以核心开发者会议的最新内容为准。Forkcast 现在将 [Heze](https://forkcast.org/upgrade/heze/)、[Izar](https://forkcast.org/upgrade/izar/) 和 [Bogotá](https://forkcast.org/upgrade/bogota/) 作为单独的升级进行跟踪。
+较旧的来源仍然将 Hegotá 描述为一次升级，包括在 12 月 29 日决定之前的 [Hegotá 元 EIP（EIP-8081）](https://eips.ethereum.org/EIPS/eip-8081)。如果它们与[修订后的计划](#stages)有所不同，则以核心开发者会议的最新内容为准。Forkcast 现在将 [Heze](https://forkcast.org/upgrade/heze/)、[Izar](https://forkcast.org/upgrade/izar/) 和 [波哥大](https://forkcast.org/upgrade/bogota/) 作为单独的升级进行跟踪。
 
-在 [2026 年 12 月 17 日的核心开发者执行层会议](https://forkcast.org/calls/acde/251/)上，核心开发者安排了 EIP-7851、EIP-8151 和 EIP-8163，并拒绝了大多数其他候选提案，包括验证者清扫阈值提案（EIP-8148）以及来自格拉姆斯特丹安全审查的两个 EVM 更改（EIP-8455 和 EIP-8456）。其他签名验证者仍在讨论中，默认情况下不包括在内。核心开发者提议在 2027 年 1 月 16 日至 18 日的研讨会前后冻结 Bogotá 规范。
+在 [2026 年 12 月 17 日的核心开发者执行层会议](https://forkcast.org/calls/acde/251/)上，核心开发者安排了 EIP-7851、EIP-8151 和 EIP-8163，并拒绝了大多数其他候选提案，包括验证者清扫阈值提案（EIP-8148）以及来自格拉姆斯特丹安全审查的两个 EVM 更改（EIP-8455 和 EIP-8456）。其他签名验证者仍在讨论中，默认情况下不包括在内。核心开发者提议在 2027 年 1 月 16 日至 18 日的研讨会前后冻结波哥大规范。
 
 首个联合执行层和共识层开发网（hegota-devnet-0）[于 2026 年 12 月 14 日启动](https://forkcast.org/calls/acdt/107/)。它测试了框架交易、后量子密钥注册、信标链清理、`0x00` 验证者更改、EIP-7851 和 EIP-8151。第二个开发网 [hegota-devnet-1](https://dora.hegota-devnet-1.ethpandaops.io/) 于 2026 年 12 月 29 日启动。两者都是在计划更改之前命名的。
 
@@ -83,7 +83,7 @@ Hegotá 最初计划为结合 Heze 和 Bogotá 的单次[以太坊](/)网络升�
 - [EIP-8483 技术规范](https://eips.ethereum.org/EIPS/eip-8483) — 后量子材料注册
 - [EIP-8558 技术规范](https://eips.ethereum.org/EIPS/eip-8558) — PQ Orbit，Izar 的草案设计
 - [EIP-8141 技术规范](https://eips.ethereum.org/EIPS/eip-8141) — 框架交易
-- Forkcast：[Heze](https://forkcast.org/upgrade/heze/)、[Izar](https://forkcast.org/upgrade/izar/) 和 [Bogotá](https://forkcast.org/upgrade/bogota/) — 每次升级的提案和测试里程碑
+- Forkcast：[Heze](https://forkcast.org/upgrade/heze/)、[Izar](https://forkcast.org/upgrade/izar/) 和 [波哥大](https://forkcast.org/upgrade/bogota/) — 每次升级的提案和测试里程碑
 - [Hegotá 元 EIP（EIP-8081）](https://eips.ethereum.org/EIPS/eip-8081) — 最初合并升级的范围
 - [以太坊的后量子过渡](https://pq.ethereum.org/transition/) — 计划在未来升级中进行的工作
 - [以太坊路线图](/roadmap/)

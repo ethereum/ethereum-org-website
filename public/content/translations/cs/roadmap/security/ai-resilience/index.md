@@ -81,7 +81,7 @@ Ethereum běží na [několika nezávisle vytvořených klientech](/developers/d
 Odolnost vůči AI sdílí svou časovou osu s [přechodem na kvantově bezpečnou kryptografii](/roadmap/security/quantum-resistance/#timeline). Jedná se o cíle pro síť, nikoli o závazky nebo termíny pro uživatele peněženek, a mohou se posunout.
 
 - **Heze, poté Izar (termíny nejsou stanoveny):** Heze a doprovodný upgrade na exekuční vrstvě umožní validátorům registrovat kvantově odolné klíče. Plánuje se, že Izar na ně validátory přepne&#x2060;<sup>[[11]](#further-reading)</sup>
-- **Bogotá (pracovní cíl: konec prvního čtvrtletí nebo začátek druhého čtvrtletí 2027):** plánuje se, že tento upgrade umožní účtům přihlásit se ke kvantově odolným podpisům. Hlavní vývojáři tento cíl ponechali 29. prosince 2026, ale nejedná se o potvrzené datum&#x2060;<sup>[[11]](#further-reading)</sup>
+- **Bogota (pracovní cíl: konec prvního čtvrtletí nebo začátek druhého čtvrtletí 2027):** plánuje se, že tento upgrade umožní účtům přihlásit se ke kvantově odolným podpisům. Hlavní vývojáři tento cíl ponechali 29. prosince 2026, ale nejedná se o potvrzené datum&#x2060;<sup>[[11]](#further-reading)</sup>
 - **První polovina 2027 (cíl Ethlabs):** cíl, který společnost Ethlabs stanovila 8. prosince 2026 pro postkvantovou základní vrstvu Etherea s odolností vůči AI. Neznamená to, že do té doby přejde každá peněženka, aplikace a síť vrstvy 2&#x2060;<sup>[[8]](#further-reading)</sup>
 
 <LinkWithArrow href="https://pq.ethereum.org/plan/">Podívejte se na nejnovější informace o postkvantovém plánu Etherea</LinkWithArrow>

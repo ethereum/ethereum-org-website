@@ -83,7 +83,7 @@ authors: ["Nixo"]
 
 ## 2025 {#2025}
 
-### Fulu-Osaka（「フサカ」） {#fusaka}
+### フルー-大阪（「フサカ」） {#fusaka}
 
 <NetworkUpgradeSummary name="fusaka" />
 

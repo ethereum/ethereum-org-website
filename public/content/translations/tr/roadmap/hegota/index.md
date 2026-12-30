@@ -1,20 +1,20 @@
 ---
 title: "Hegotá: bir yükseltmeden birkaçına"
-metaTitle: "Hegotá: revize edilmiş Heze, Izar ve Bogotá planı"
-description: "Hegotá, Heze ve Bogotá'yı birleştiren tek bir Ethereum yükseltmesi için orijinal plandı. Çekirdek geliştiricilerin çalışmayı neden ayırdığını ve Heze, Izar ve Bogotá'nın her birinin neler getirmesinin planlandığını görün."
+metaTitle: "Hegotá: revize edilmiş Heze, Izar ve Bogota planı"
+description: "Hegotá, Heze ve Bogota'yı birleştiren tek bir Ethereum yükseltmesi için orijinal plandı. Çekirdek geliştiricilerin çalışmayı neden ayırdığını ve Heze, Izar ve Bogota'nın her birinin neler getirmesinin planlandığını görün."
 lang: tr
 template: upgrade
 ---
 
-Hegotá, başlangıçta Heze ve Bogotá'yı birleştiren tek bir [Ethereum](/) ağ yükseltmesi olarak planlanmıştı. 29 Aralık 2026'da çekirdek geliştiriciler, doğrulayıcıların ilk olarak geçiş yapabilmesi için [doğrulayıcı anahtar kaydını çerçeve işlemlerinden ayırmayı kabul etti](https://forkcast.org/calls/acde/252/). Revize edilen plan, Heze ve bir yürütme katmanı eşlikçisinden, ardından Izar ve daha sonra Bogotá'dan oluşur.
+Hegotá, başlangıçta Heze ve Bogota'yı birleştiren tek bir [Ethereum](/) ağ yükseltmesi olarak planlanmıştı. 29 Aralık 2026'da çekirdek geliştiriciler, doğrulayıcıların ilk olarak geçiş yapabilmesi için [doğrulayıcı anahtar kaydını çerçeve işlemlerinden ayırmayı kabul etti](https://forkcast.org/calls/acde/252/). Revize edilen plan, Heze ve bir yürütme katmanı eşlikçisinden, ardından Izar ve daha sonra Bogota'dan oluşur.
 
-"Hegotá" adı, "Heze" (bir yıldızın adını taşıyan mutabakat katmanı yükseltmesi) ve "Bogotá" (önceki bir Devcon konumunun adını taşıyan yürütme katmanı yükseltmesi) kelimelerinin birleşiminden oluşuyordu. Artık yaklaşan bir ağ etkinleştirmesini değil, orijinal planı tanımlıyor. Tüm bu yükseltmeler, 26 Ocak 2027'de Ana Ağ için planlanan [Glamsterdam](/roadmap/glamsterdam/)'dan sonra gelecektir.
+"Hegotá" adı, "Heze" (bir yıldızın adını taşıyan mutabakat katmanı yükseltmesi) ve "Bogota" (önceki bir Devcon konumunun adını taşıyan yürütme katmanı yükseltmesi) kelimelerinin birleşiminden oluşuyordu. Artık yaklaşan bir ağ etkinleştirmesini değil, orijinal planı tanımlıyor. Tüm bu yükseltmeler, 26 Ocak 2027'de Ana Ağ için planlanan [Glamsterdam](/roadmap/glamsterdam/)'dan sonra gelecektir.
 
 ## Revize edilen plan {#stages}
 
 1. **Heze ve bir yürütme katmanı eşlikçisi**: doğrulayıcıların ve blok oluşturucuların [post-kuantum anahtarlarını kaydetmesine](#heze) olanak tanır. Eşlikçi çatallanmanın henüz bir adı yok. Belirlenmiş bir Ana Ağ tarihi yoktur: [Forkcast](https://forkcast.org/upgrade/heze/), 2027'nin ilk çeyreğini bir karar olarak değil, bir çalışma tahmini olarak öngörüyor.
 2. **Izar**: PQ Orbit adlı geçici bir tasarımla [doğrulayıcıları post-kuantum imzalara taşır](/roadmap/security/quantum-resistance/#timeline). Muhtemelen yalnızca mutabakat katmanını değiştirecektir. Belirlenmiş bir Ana Ağ tarihi yoktur: [Forkcast](https://forkcast.org/upgrade/izar/) ayrıca Heze'den sonra 2027'nin ilk çeyreğini bir çalışma tahmini olarak öngörüyor.
-3. **Bogotá**: [çerçeve işlemlerini](#frame-transactions) ve ilgili hesap değişikliklerini yürütme katmanına getirir. 29 Aralık'taki çağrıda çekirdek geliştiriciler, 2027'nin ilk çeyreğinin sonları veya ikinci çeyreğinin başları için bir çalışma hedefini korudular. Bu onaylanmış bir tarih değildir. Eşleşen bir mutabakat katmanı yükseltmesi bekleniyor, ancak adı ve içeriği henüz netleşmedi.
+3. **Bogota**: [çerçeve işlemlerini](#frame-transactions) ve ilgili hesap değişikliklerini yürütme katmanına getirir. 29 Aralık'taki çağrıda çekirdek geliştiriciler, 2027'nin ilk çeyreğinin sonları veya ikinci çeyreğinin başları için bir çalışma hedefini korudular. Bu onaylanmış bir tarih değildir. Eşleşen bir mutabakat katmanı yükseltmesi bekleniyor, ancak adı ve içeriği henüz netleşmedi.
 
 ## Heze ve eşlikçisi için planlanan değişiklikler {#heze}
 
@@ -37,7 +37,7 @@ Kayıt olmayan doğrulayıcılara ne olacağına Heze değil, Izar karar verir. 
 
 Kayıt henüz yayında değil. [Doğrulayıcılar için bildirimi kontrol edin](/staking/#validator-notice).
 
-## Bogotá için planlanan çerçeve işlemleri {#frame-transactions}
+## Bogota için planlanan çerçeve işlemleri {#frame-transactions}
 
 <EipTag upgrade="bogota" id={8141} />
 
@@ -47,9 +47,9 @@ Günümüzde çoğu Ethereum hesabı, işlemleri göndermek için tek bir özel 
 
 Bu, cüzdan geliştiricilerine anahtar rotasyonu, çoklu onaylar, eylemleri toplu işleme ve kullanıcılar adına işlem ücreti ödeme gibi özellikleri desteklemek için daha fazla esneklik sağlar. Ayrıca, hesapların kuantum saldırılarına direnmek üzere tasarlanmış imza şemalarını benimsemesi için bir yol sunar.
 
-Mevcut cüzdanlar ve işlemler, Bogotá etkinleştirildiğinde otomatik olarak kuantum dirençli hâle gelmez. Hesapların katılım sağlaması gerekir, cüzdanların yeni işlem türünü ve geçiş mekanizmalarını desteklemesi gerekecektir ve orijinal hesap imzasına dayanan uygulamaların değiştirilmesi gerekebilir. Daha geniş ağ geçişi için [Ethereum'un post-kuantum planına](https://pq.ethereum.org/plan/) bakın.
+Mevcut cüzdanlar ve işlemler, Bogota etkinleştirildiğinde otomatik olarak kuantum dirençli hâle gelmez. Hesapların katılım sağlaması gerekir, cüzdanların yeni işlem türünü ve geçiş mekanizmalarını desteklemesi gerekecektir ve orijinal hesap imzasına dayanan uygulamaların değiştirilmesi gerekebilir. Daha geniş ağ geçişi için [Ethereum'un post-kuantum planına](https://pq.ethereum.org/plan/) bakın.
 
-## Bogotá için planlanan diğer değişiklikler {#other-scheduled-changes}
+## Bogota için planlanan diğer değişiklikler {#other-scheduled-changes}
 
 Yeni bir imza türünü benimsemek ve eski anahtarı emekliye ayırmak ayrı adımlardır. Bir hesabın orijinal anahtarı, işlemlerde ve imzaları kontrol eden sözleşmelerde kullanılabilir ve her yolun kendi teklifi vardır.
 
@@ -65,9 +65,9 @@ Bu değişiklik `SELFDESTRUCT`'ı kaldırmaz. Çekirdek geliştiriciler, bu yük
 
 ## Kapsam kararları ve testler {#scope}
 
-Eski kaynaklar, 29 Aralık kararından önce gelen [Hegotá meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081) dâhil olmak üzere Hegotá'yı hâlâ tek bir yükseltme olarak tanımlamaktadır. [Revize edilen plandan](#stages) farklı oldukları yerlerde, çekirdek geliştirici çağrısı daha günceldir. Forkcast artık [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) ve [Bogotá](https://forkcast.org/upgrade/bogota/)'yı ayrı yükseltmeler olarak takip ediyor.
+Eski kaynaklar, 29 Aralık kararından önce gelen [Hegotá meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081) dâhil olmak üzere Hegotá'yı hâlâ tek bir yükseltme olarak tanımlamaktadır. [Revize edilen plandan](#stages) farklı oldukları yerlerde, çekirdek geliştirici çağrısı daha günceldir. Forkcast artık [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) ve [Bogota](https://forkcast.org/upgrade/bogota/)'yı ayrı yükseltmeler olarak takip ediyor.
 
-[17 Aralık 2026'daki All Core Devs Execution çağrısında](https://forkcast.org/calls/acde/251/), çekirdek geliştiriciler EIP-7851, EIP-8151 ve EIP-8163'ü planladı ve doğrulayıcı süpürme eşiği teklifi (EIP-8148) ile Glamsterdam güvenlik incelemesinden gelen iki EVM değişikliği (EIP-8455 ve EIP-8456) dâhil olmak üzere diğer çoğu adayı reddetti. Ek imza doğrulayıcıları hâlâ tartışılmaktadır ve varsayılan olarak dâhil edilmemiştir. Çekirdek geliştiriciler, Bogotá spesifikasyonunu 16-18 Ocak 2027'deki bir çalıştay civarında dondurmayı önerdiler.
+[17 Aralık 2026'daki All Core Devs Execution çağrısında](https://forkcast.org/calls/acde/251/), çekirdek geliştiriciler EIP-7851, EIP-8151 ve EIP-8163'ü planladı ve doğrulayıcı süpürme eşiği teklifi (EIP-8148) ile Glamsterdam güvenlik incelemesinden gelen iki EVM değişikliği (EIP-8455 ve EIP-8456) dâhil olmak üzere diğer çoğu adayı reddetti. Ek imza doğrulayıcıları hâlâ tartışılmaktadır ve varsayılan olarak dâhil edilmemiştir. Çekirdek geliştiriciler, Bogota spesifikasyonunu 16-18 Ocak 2027'deki bir çalıştay civarında dondurmayı önerdiler.
 
 İlk ortak yürütme ve mutabakat katmanı geliştirici ağı (hegota-devnet-0) [14 Aralık 2026'da başlatıldı](https://forkcast.org/calls/acdt/107/). Çerçeve işlemlerini, post-kuantum anahtar kaydını, işaret zinciri temizliğini, `0x00` doğrulayıcı değişikliğini, EIP-7851'i ve EIP-8151'i test eder. İkincisi olan [hegota-devnet-1](https://dora.hegota-devnet-1.ethpandaops.io/), 29 Aralık 2026'da başlatıldı. Her ikisi de plan değişmeden önce adlandırılmıştı.
 
@@ -83,7 +83,7 @@ Planlanan özellikler mevcut plandır. Etkinleştirmeden önceki testler sıras�
 - [EIP-8483 teknik spesifikasyonu](https://eips.ethereum.org/EIPS/eip-8483) — post-kuantum materyal kaydı
 - [EIP-8558 teknik spesifikasyonu](https://eips.ethereum.org/EIPS/eip-8558) — PQ Orbit, Izar için taslak tasarım
 - [EIP-8141 teknik spesifikasyonu](https://eips.ethereum.org/EIPS/eip-8141) — çerçeve işlemleri
-- Forkcast: [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) ve [Bogotá](https://forkcast.org/upgrade/bogota/) — her yükseltme için teklifler ve test kilometre taşları
+- Forkcast: [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) ve [Bogota](https://forkcast.org/upgrade/bogota/) — her yükseltme için teklifler ve test kilometre taşları
 - [Hegotá Meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081) — orijinal birleştirilmiş yükseltmenin kapsamı
 - [Ethereum'un post-kuantum geçişi](https://pq.ethereum.org/transition/) — gelecekteki yükseltmeler boyunca planlanan çalışmalar
 - [Ethereum yol haritası](/roadmap/)

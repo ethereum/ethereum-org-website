@@ -36,7 +36,7 @@ Ethereum prevede di sostituire le parti a rischio con metodi basati su funzioni 
 
 ### Proteggere gli account {#protecting-accounts}
 
-Un aggiornamento pianificato consentirà ai portafogli di aggiungere nuovi tipi di firme, incluse quelle resistenti ai computer quantistici. Uno degli obiettivi è consentire alle persone di mantenere un account esistente e cambiare il modo in cui è protetto, invece di spostare ogni token su un nuovo indirizzo. Il supporto varierà tra portafogli e tipi di account. Aggiungere un nuovo tipo di firma non è sufficiente da solo: anche la chiave originale dell'account deve essere ritirata in modo che non possa aggirare quella nuova. Le modifiche [programmate per l'aggiornamento Bogotá](/roadmap/hegota/#other-scheduled-changes) sono progettate per renderlo possibile. Alcune app, come i protocolli DeFi e i ponti, potrebbero anche aver bisogno dei propri aggiornamenti di sicurezza.
+Un aggiornamento pianificato consentirà ai portafogli di aggiungere nuovi tipi di firme, incluse quelle resistenti ai computer quantistici. Uno degli obiettivi è consentire alle persone di mantenere un account esistente e cambiare il modo in cui è protetto, invece di spostare ogni token su un nuovo indirizzo. Il supporto varierà tra portafogli e tipi di account. Aggiungere un nuovo tipo di firma non è sufficiente da solo: anche la chiave originale dell'account deve essere ritirata in modo che non possa aggirare quella nuova. Le modifiche [programmate per l'aggiornamento Bogotà](/roadmap/hegota/#other-scheduled-changes) sono progettate per renderlo possibile. Alcune app, come i protocolli DeFi e i ponti, potrebbero anche aver bisogno dei propri aggiornamenti di sicurezza.
 
 ### Proteggere la rete {#protecting-the-network}
 
@@ -62,7 +62,7 @@ Gli aggiornamenti successivi a Glamsterdam non hanno date confermate. Forkcast p
   - I validatori firmano con firme leanXMSS basate su hash, che non sono combinate in un'unica prova. Per mantenere i blocchi gestibili, solo i validatori più grandi e un campione a rotazione del resto votano in ogni [epoca](/glossary/#epoch).
   - Le chiavi dei validatori odierne (BLS) vengono disattivate. Per rimanere attivo, un validatore ha bisogno di una registrazione della chiave finalizzata o di un consolidamento valido in un altro validatore. Gli altri vengono fatti uscire. Il limite per la registrazione e le regole per la registrazione tardiva sono ancora aperti.
   - Il comitato di sincronizzazione, su cui i client leggeri fanno affidamento oggi, viene rimosso. Il suo sostituto non è stato deciso.
-- **Bogotá (obiettivo di lavoro: fine del primo trimestre o inizio del secondo trimestre del 2027)**: Le transazioni frame ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)) consentono agli account di optare per firme resistenti ai computer quantistici. Gli account non vengono spostati automaticamente e i portafogli devono prima aggiungere il supporto. Gli sviluppatori principali hanno mantenuto questo obiettivo alla chiamata del 29 dicembre, ma non è una data confermata.
+- **Bogotà (obiettivo di lavoro: fine del primo trimestre o inizio del secondo trimestre del 2027)**: Le transazioni frame ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)) consentono agli account di optare per firme resistenti ai computer quantistici. Gli account non vengono spostati automaticamente e i portafogli devono prima aggiungere il supporto. Gli sviluppatori principali hanno mantenuto questo obiettivo alla chiamata del 29 dicembre, ma non è una data confermata.
 
 Alcuni lavori non sono ancora assegnati a un aggiornamento:
 
@@ -89,9 +89,9 @@ La registrazione delle chiavi post-quantistiche non è ancora attiva, quindi non
 
 ### Se costruisci su Ethereum {#developers}
 
-- **Controlla ogni punto in cui i tuoi contratti verificano le firme**, inclusi `ecrecover`, permessi e verificatori personalizzati. L'[EIP-8151](https://eips.ethereum.org/EIPS/eip-8151), pianificato per Bogotá, cambia il modo in cui `ecrecover` tratta gli account migrati e quanto costa, quindi non inoltrare un gas fisso di 3.000. Non copre i verificatori di firme personalizzati, che devi rivedere separatamente.
+- **Controlla ogni punto in cui i tuoi contratti verificano le firme**, inclusi `ecrecover`, permessi e verificatori personalizzati. L'[EIP-8151](https://eips.ethereum.org/EIPS/eip-8151), pianificato per Bogotà, cambia il modo in cui `ecrecover` tratta gli account migrati e quanto costa, quindi non inoltrare un gas fisso di 3.000. Non copre i verificatori di firme personalizzati, che devi rivedere separatamente.
 - **Testa i permessi dei token (EIP-2612) e le autorizzazioni di trasferimento (EIP-3009)** rispetto agli account migrati.
-- **Se i tuoi contratti usano `SELFDESTRUCT`**, controlla la [regola pianificata per Bogotá](/roadmap/hegota/#selfdestruct). Secondo la bozza dell'EIP-8141, un account che invia una transazione frame e si distrugge manterrebbe il suo nonce, codice e archiviazione, mentre il suo saldo viene comunque trasferito. Altri usi continuerebbero a funzionare come fanno oggi.
+- **Se i tuoi contratti usano `SELFDESTRUCT`**, controlla la [regola pianificata per Bogotà](/roadmap/hegota/#selfdestruct). Secondo la bozza dell'EIP-8141, un account che invia una transazione frame e si distrugge manterrebbe il suo nonce, codice e archiviazione, mentre il suo saldo viene comunque trasferito. Altri usi continuerebbero a funzionare come fanno oggi.
 
 [Guida completa per sviluppatori e team di infrastruttura](https://pq.ethereum.org/for-you/)
 

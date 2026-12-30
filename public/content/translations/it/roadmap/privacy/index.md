@@ -47,7 +47,7 @@ Due aggiornamenti a livello di protocollo affrontano questo problema insieme:
 
 La [**EIP-8141 (Transazioni Frame)**](https://eips.ethereum.org/EIPS/eip-8141) introduce un nuovo tipo di transazione che divide le transazioni in segmenti per la convalida della firma e l'autorizzazione delle commissioni, e per le istruzioni effettive della transazione. Le transazioni frame consentono agli [smart account](/roadmap/account-abstraction/) di definire i propri schemi di firma e di utilizzare contratti esterni per coprire le commissioni del gas. Rigorose regole di sandboxing nella mempool impediscono a queste transazioni di esporre la rete ad attacchi denial-of-service.
 
-Le transazioni frame sono programmate per il [previsto aggiornamento Bogotá](/roadmap/hegota/#frame-transactions), dopo l'imminente [aggiornamento Glamsterdam](/roadmap/glamsterdam/). Le transazioni frame potrebbero anche consentire agli account di verificare le [firme resistenti ai quanti](/roadmap/security/quantum-resistance/#protecting-accounts). Modificare il modo in cui un pagamento viene autorizzato non nasconde di per sé il mittente o l'importo.
+Le transazioni frame sono programmate per il [previsto aggiornamento Bogotà](/roadmap/hegota/#frame-transactions), dopo l'imminente [aggiornamento Glamsterdam](/roadmap/glamsterdam/). Le transazioni frame potrebbero anche consentire agli account di verificare le [firme resistenti ai quanti](/roadmap/security/quantum-resistance/#protecting-accounts). Modificare il modo in cui un pagamento viene autorizzato non nasconde di per sé il mittente o l'importo.
 
 <ExpandableCard title="In che modo le transazioni frame (EIP-8141) abilitano la privacy?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 
@@ -113,7 +113,7 @@ La direzione dello sviluppo della privacy su Ethereum è plasmata dall'allineame
 
 La ricerca e lo sviluppo sulla privacy su Ethereum coinvolgono decine di team in tutto l'ecosistema. I lavori stanno avanzando sugli aggiornamenti del protocollo, sulle soluzioni a livello di accesso, sull'infrastruttura di identità e sugli strumenti attenti alla conformità.
 
-**Aggiornamenti del protocollo**: la EIP-8141 (Transazioni Frame) è programmata per il [previsto aggiornamento Bogotá](/roadmap/hegota/#frame-transactions), dopo [Glamsterdam](/roadmap/glamsterdam/). La EIP-7805 (FOCIL) è stata rifiutata per Hegotá a dicembre 2026. La EIP-8250 (Nonce con chiave) è in fase di sviluppo attivo, e la EIP-8182 (Pool schermati a livello di protocollo) è una proposta aperta. Parallelamente, sta maturando la ricerca sui coprocessori FHE per abilitare smart contract cifrati multi-party.
+**Aggiornamenti del protocollo**: la EIP-8141 (Transazioni Frame) è programmata per il [previsto aggiornamento Bogotà](/roadmap/hegota/#frame-transactions), dopo [Glamsterdam](/roadmap/glamsterdam/). La EIP-7805 (FOCIL) è stata rifiutata per Hegotá a dicembre 2026. La EIP-8250 (Nonce con chiave) è in fase di sviluppo attivo, e la EIP-8182 (Pool schermati a livello di protocollo) è una proposta aperta. Parallelamente, sta maturando la ricerca sui coprocessori FHE per abilitare smart contract cifrati multi-party.
 
 **Livello di accesso**: la ricerca sul PIR sta progredendo con implementazioni attive come [Raven](https://github.com/hisoka-io/raven) in fase di test da parte dei team infrastrutturali. L'SDK del portafoglio Kohaku è in fase di sviluppo come riferimento open-source per i portafogli che preservano la privacy.
 

@@ -59,9 +59,9 @@ FOCIL 曾被提议用于 [Hegotá](/roadmap/hegota/#focil)（最初计划在格�
 
 以太坊基金会于 2026 年 1 月成立了一个专门的**后量子安全团队**，其工作在 [pq.ethereum.org](https://pq.ethereum.org) 上公开跟踪。活跃的工作包括基于哈希的验证者签名 (leanXMSS) 搭配一个最小化的 zkVM (leanVM)，以高效地聚合较大的量子安全签名，并且截至 2026 年 12 月，已有几个后量子测试网。
 
-[框架交易 (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) 已[计划包含在规划的 Bogotá 升级中](/roadmap/hegota/#frame-transactions)。它们将允许账户通过原生的[账户抽象](/roadmap/account-abstraction/)选择如何验证交易，从而为钱包采用量子安全签名提供途径。这只是一个步骤，而不是全网范围的迁移。
+[框架交易 (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) 已[计划包含在规划的波哥大升级中](/roadmap/hegota/#frame-transactions)。它们将允许账户通过原生的[账户抽象](/roadmap/account-abstraction/)选择如何验证交易，从而为钱包采用量子安全签名提供途径。这只是一个步骤，而不是全网范围的迁移。
 
-计划让验证者先行。通过 Heze 和一个执行层配套升级，他们可以注册新密钥。在 Izar 升级中，他们将切换到抗量子签名。这两次升级都没有确认的日期。账户的可选更改将在 Bogotá 升级中进行，核心开发者正努力在 2027 年第一季度末或第二季度初实现这一目标。这也不是一个确认的日期。[查看完整的后量子时间表](/roadmap/security/quantum-resistance/#timeline)。
+计划让验证者先行。通过 Heze 和一个执行层配套升级，他们可以注册新密钥。在 Izar 升级中，他们将切换到抗量子签名。这两次升级都没有确认的日期。账户的可选更改将在波哥大升级中进行，核心开发者正努力在 2027 年第一季度末或第二季度初实现这一目标。这也不是一个确认的日期。[查看完整的后量子时间表](/roadmap/security/quantum-resistance/#timeline)。
 
 Ethlabs 已将更广泛过渡的[目标定为 2027 年上半年](https://pq.ethereum.org/plan/)。这不是钱包用户的截止日期，钱包、应用程序和[二层网络](/layer-2/) 将按照自己的节奏采用新方法。
 
@@ -96,7 +96,7 @@ Ethlabs 已将更广泛过渡的[目标定为 2027 年上半年](https://pq.ethe
 进行中：
 
 - **[格拉姆斯特丹](/roadmap/glamsterdam/) (已在 Sepolia 和 Hoodi 上线)**：该升级包括 ePBS (EIP-7732)、区块级访问列表 (EIP-7928) 以及对 Gas 定价的更改。主网激活计划于 2027 年 1 月 26 日进行。
-- **[Heze、Izar 和 Bogotá](/roadmap/hegota/#stages) (计划中)**：Heze 和一个执行层配套升级带来了后量子密钥注册 (EIP-8483)。Izar 将验证者迁移到后量子签名。框架交易 (EIP-8141) 随后在 Bogotá 升级中进行。这项工作最初被计划为一次名为 Hegotá 的升级。FOCIL (EIP-7805) 于 2026 年 12 月被拒绝纳入 Hegotá。
+- **[Heze、Izar 和波哥大](/roadmap/hegota/#stages) (计划中)**：Heze 和一个执行层配套升级带来了后量子密钥注册 (EIP-8483)。Izar 将验证者迁移到后量子签名。框架交易 (EIP-8141) 随后在波哥大升级中进行。这项工作最初被计划为一次名为 Hegotá 的升级。FOCIL (EIP-7805) 于 2026 年 12 月被拒绝纳入 Hegotá。
 - **持续进行**：各个客户端团队继续致力于简化 [EVM](/developers/docs/evm/)、协调客户端实现以及逐步淘汰已弃用的功能。关于[无状态](/roadmap/statelessness/)（让参与者在不存储所有数据的情况下验证链）的工作正在围绕量子安全的二叉哈希树进行重新设计，这将取代早期的 [Verkle 树](/roadmap/verkle-trees/)设计。最终方案尚未确定。
 
 ## 当前进展 {#current-progress}

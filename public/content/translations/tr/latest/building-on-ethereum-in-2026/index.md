@@ -63,7 +63,7 @@ Hesap varsayımı da değişiyor. Yeni uygulamaları, sanki her kullanıcı hesa
 
 ## Sırada ne var? {#whats-next}
 
-Ethereum'un bir sonraki isimlendirilmiş yükseltmesi, öne çıkan maddeler olarak Blok Düzeyinde Erişim Listeleri (BAL'ler) ve yerleşik teklifçi-oluşturucu ayrımı (ePBS) ile Glamsterdam'dır. Birlikte, katman 1 kapasitesini güvenli bir şekilde artırmanın temelini atarlar. Glamsterdam Sepolia ve Hoodi test ağlarında yayında ve [Ana Ağ etkinleştirmesinin 26 Ocak 2027'de yapılması planlanıyor](/roadmap/glamsterdam/). Çerçeve İşlemleri (EIP-8141), başlangıçta Hegotá adlı birleşik bir yükseltmenin parçası olan [planlanan Bogotá yükseltmesi](/roadmap/hegota/) için takvime alınmıştır. Çatallanma Seçimi Zorunlu Dahil Etme Listeleri (FOCIL) ilk olarak Hegotá'nın öne çıkan özelliği olarak seçilmişti, ancak çekirdek geliştiriciler [Aralık 2026'da Hegotá için FOCIL'i reddetti](https://forkcast.org/calls/acdc/193/).
+Ethereum'un bir sonraki isimlendirilmiş yükseltmesi, öne çıkan maddeler olarak Blok Düzeyinde Erişim Listeleri (BAL'ler) ve yerleşik teklifçi-oluşturucu ayrımı (ePBS) ile Glamsterdam'dır. Birlikte, katman 1 kapasitesini güvenli bir şekilde artırmanın temelini atarlar. Glamsterdam Sepolia ve Hoodi test ağlarında yayında ve [Ana Ağ etkinleştirmesinin 26 Ocak 2027'de yapılması planlanıyor](/roadmap/glamsterdam/). Çerçeve İşlemleri (EIP-8141), başlangıçta Hegotá adlı birleşik bir yükseltmenin parçası olan [planlanan Bogota yükseltmesi](/roadmap/hegota/) için takvime alınmıştır. Çatallanma Seçimi Zorunlu Dahil Etme Listeleri (FOCIL) ilk olarak Hegotá'nın öne çıkan özelliği olarak seçilmişti, ancak çekirdek geliştiriciler [Aralık 2026'da Hegotá için FOCIL'i reddetti](https://forkcast.org/calls/acdc/193/).
 
 Oluşturucular için takip etmeye değer maddeler, daha fazla L1 kapasitesi (BAL'ler) ve yerel hesap soyutlamaya giden yoldur. Glamsterdam'ın diğer öne çıkan maddesi olan ePBS, çoğunlukla L1 işlem dahil etme altındaki bir güven bağımlılığını ortadan kaldıran bir altyapı değişikliğidir. Doğrudan uygulama düzeyindeki yüzey değişikliği küçüktür.
 
@@ -71,11 +71,11 @@ BAL'ler, kullanım arttıkça L1'i ucuz tutmakla ilgilidir. Basit bir ifadeyle, 
 
 FOCIL, bir blok üreticisi onları dışarıda bırakmayı tercih etse bile geçerli işlemleri bloklara dahil etmekle ilgilidir. Bugün, bir bloğu oluşturan taraf bir işlemi görmezden gelirse, protokolün geri kalanının onu zorla dahil etmek için sınırlı yolları vardır. EIP-7805 ile birkaç doğrulayıcı fiilen "bu geçerli işlemlerin herkese açık bellek havuzunda beklediğini gördük" diyecektir. Bir sonraki bloğun daha sonra bunları içermesi gerekir, aksi takdirde doğrulayıcılar o bloğu desteklemeyi reddedebilir. Oluşturucular için bu durum; gizlilik araçları, düzenlenmiş geçişler veya bazı altyapı sağlayıcıları tarafından filtrelenebilecek kullanıcılara hizmet veren uygulamalar da dahil olmak üzere L1'e güvenilir erişimin ürünün bir parçası olduğu durumlarda önemlidir. FOCIL, Hegotá'da kullanıma sunulmayacak ancak hedeflediği sorun devam ediyor.
 
-Uygulama oluşturucuları için en yakından izlenmesi gereken Bogotá öğesi hesap soyutlamadır. EIP-8141, Çerçeve İşlemleri (Frame Transactions), doğrulama, yürütme ve gaz ödemesinin çerçevelere bölündüğü bir işlem türü ekleyecektir. Uygulamada bu, akıllı bir hesabın ERC-4337 EntryPoint'e, paketleyicilere (bundlers) veya uygulama tarafından çalıştırılan aktarıcılara (relayers) bağlı kalmadan bir işlemi kendisinin doğrulayabileceği, kendi imza kurallarını tanımlayabileceği, gazı kimin ödeyeceğini onaylayabileceği ve bir veya daha fazla eylemi yürütebileceği anlamına gelir.
+Uygulama oluşturucuları için en yakından izlenmesi gereken Bogota öğesi hesap soyutlamadır. EIP-8141, Çerçeve İşlemleri (Frame Transactions), doğrulama, yürütme ve gaz ödemesinin çerçevelere bölündüğü bir işlem türü ekleyecektir. Uygulamada bu, akıllı bir hesabın ERC-4337 EntryPoint'e, paketleyicilere (bundlers) veya uygulama tarafından çalıştırılan aktarıcılara (relayers) bağlı kalmadan bir işlemi kendisinin doğrulayabileceği, kendi imza kurallarını tanımlayabileceği, gazı kimin ödeyeceğini onaylayabileceği ve bir veya daha fazla eylemi yürütebileceği anlamına gelir.
 
 Bu, ürün varsayımlarını değiştirir. Gaz sponsorluğu, her uygulamanın ayrı ayrı düzenlemesi gereken bir altyapı yerine yerel bir hesap modeli hâline gelir. Bugün geçiş anahtarları ve kuantum sonrası geçiş gerekirse ECDSA'dan uzaklaşan bir yol dâhil olmak üzere alternatif imza şemalarını desteklemek kolaylaşır. EIP-8141 veya benzer bir yerel hesap soyutlama tasarımı hayata geçerse, oluşturucu modeli "bir EOA bir işlemi imzalar"dan "bir hesap bir işlemi nasıl doğrulayacağını, ödeyeceğini ve yürüteceğini tanımlar"a kayar.
 
-Bu bir yöndür, bir söz değil. EIP-8141 hâlâ bir Taslaktır. Aralık 2026 itibarıyla Bogotá için planlanmıştır, ancak yükseltmenin onaylanmış bir tarihi yoktur ve spesifikasyonu hâlâ değişebilir. Hesap kullanıcı deneyimi için pratik 2026 geliştirme yolu hâlâ EIP-7702 artı ERC-4337 cüzdan akışlarıdır, ancak oluşturucular programlanabilir hesaplar varsayılan hesap modeli hâline geliyormuş gibi tasarım yapmalıdır.
+Bu bir yöndür, bir söz değil. EIP-8141 hâlâ bir Taslaktır. Aralık 2026 itibarıyla Bogota için planlanmıştır, ancak yükseltmenin onaylanmış bir tarihi yoktur ve spesifikasyonu hâlâ değişebilir. Hesap kullanıcı deneyimi için pratik 2026 geliştirme yolu hâlâ EIP-7702 artı ERC-4337 cüzdan akışlarıdır, ancak oluşturucular programlanabilir hesaplar varsayılan hesap modeli hâline geliyormuş gibi tasarım yapmalıdır.
 
 ## Şimdi neleri farklı geliştirmeli? {#what-to-build-differently-now}
 
@@ -98,7 +98,7 @@ Ethereum Ana Ağı'nı yalnızca en sonunda dokunduğunuz pahalı bir uzlaşma k
 - [EIP-7928 Blok Düzeyinde Erişim Listeleri](https://eips.ethereum.org/EIPS/eip-7928)
 - [EIP-7805 Çatallanma Seçimi Zorunlu Dahil Etme Listeleri (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)
 - [EIP-8141 Çerçeve İşlemi](https://eips.ethereum.org/EIPS/eip-8141)
-- [Forkcast Bogotá Yükseltmesi](https://forkcast.org/upgrade/bogota/)
+- [Forkcast Bogota Yükseltmesi](https://forkcast.org/upgrade/bogota/)
 - [Etherscan Gaz İzleyicisi](https://etherscan.io/gastracker)
 - [EIP-7773 Glamsterdam Sert Çatallanma Metası](https://eips.ethereum.org/EIPS/eip-7773)
 - [ethereum.org üzerinde Glamsterdam yol haritası](https://ethereum.org/roadmap/glamsterdam/)

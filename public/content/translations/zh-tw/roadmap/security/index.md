@@ -59,9 +59,9 @@ FOCIL 被提議用於 [Hegotá](/roadmap/hegota/#focil)（原先計畫在格蘭�
 
 以太坊基金會於 2026 年 1 月成立了專門的**後量子安全團隊**，其工作在 [pq.ethereum.org](https://pq.ethereum.org) 上公開追蹤。活躍的工作包括基於雜湊的驗證者簽章 (leanXMSS) 搭配一個最小化的 zkVM (leanVM)，以有效地聚合較大的量子安全簽章，以及截至 2026 年 12 月，已有數個後量子測試網。
 
-[框架交易 (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) 已[排定納入計畫中的 Bogotá 升級](/roadmap/hegota/#frame-transactions)。它們將允許帳戶透過原生的[帳戶抽象化](/roadmap/account-abstraction/)來選擇如何驗證交易，為錢包提供採用量子安全簽署的途徑。這只是一個步驟，而非全網路的遷移。
+[框架交易 (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) 已[排定納入計畫中的波哥大升級](/roadmap/hegota/#frame-transactions)。它們將允許帳戶透過原生的[帳戶抽象化](/roadmap/account-abstraction/)來選擇如何驗證交易，為錢包提供採用量子安全簽署的途徑。這只是一個步驟，而非全網路的遷移。
 
-計畫將由驗證者率先進行。透過 Heze 與一個執行層的配套升級，他們可以註冊新的金鑰。在 Izar 升級中，他們將切換至抗量子簽章。這兩次升級目前都沒有確認的日期。帳戶的可選擇加入變更將在 Bogotá 升級中接續進行，核心開發者正努力在 2027 年第一季末或第二季初實現此目標。這同樣不是確認的日期。[查看完整的後量子時間表](/roadmap/security/quantum-resistance/#timeline)。
+計畫將由驗證者率先進行。透過 Heze 與一個執行層的配套升級，他們可以註冊新的金鑰。在 Izar 升級中，他們將切換至抗量子簽章。這兩次升級目前都沒有確認的日期。帳戶的可選擇加入變更將在波哥大升級中接續進行，核心開發者正努力在 2027 年第一季末或第二季初實現此目標。這同樣不是確認的日期。[查看完整的後量子時間表](/roadmap/security/quantum-resistance/#timeline)。
 
 Ethlabs 已將更廣泛過渡的[目標設定在 2027 年上半年](https://pq.ethereum.org/plan/)。這並非錢包使用者的最後期限，且錢包、應用程式與[第二層](/layer-2/) 網路將按照各自的步調採用新方法。
 
@@ -96,7 +96,7 @@ AI 模型現在在正式環境軟體中發現錯誤的速度比人類審查的�
 進行中：
 
 - **[格蘭斯特丹](/roadmap/glamsterdam/) (已在 Sepolia 和 Hoodi 上線)**：該升級包含 ePBS (EIP-7732)、區塊層級存取清單 (EIP-7928) 以及燃料定價的變更。主網啟用預定於 2027 年 1 月 26 日。
-- **[Heze、Izar 與 Bogotá](/roadmap/hegota/#stages) (計畫中)**：Heze 與一個執行層的配套升級帶來了後量子金鑰註冊 (EIP-8483)。Izar 將驗證者轉移至後量子簽章。框架交易 (EIP-8141) 則在 Bogotá 中接續進行。這項工作原先計畫作為名為 Hegotá 的單一升級。FOCIL (EIP-7805) 在 2026 年 12 月被拒絕納入 Hegotá。
+- **[Heze、Izar 與波哥大](/roadmap/hegota/#stages) (計畫中)**：Heze 與一個執行層的配套升級帶來了後量子金鑰註冊 (EIP-8483)。Izar 將驗證者轉移至後量子簽章。框架交易 (EIP-8141) 則在波哥大中接續進行。這項工作原先計畫作為名為 Hegotá 的單一升級。FOCIL (EIP-7805) 在 2026 年 12 月被拒絕納入 Hegotá。
 - **持續進行中**：簡化 [EVM](/developers/docs/evm/)、協調客戶端實作以及逐步淘汰已棄用功能的努力在各個客戶端團隊中持續進行。關於[無狀態性](/roadmap/statelessness/)（讓參與者在不儲存所有資料的情況下驗證鏈）的工作正在圍繞量子安全的二元雜湊樹進行重新設計，這將取代早期的 [Verkle 樹](/roadmap/verkle-trees/)設計。最終的方法仍有待確認。
 
 ## 目前進度 {#current-progress}

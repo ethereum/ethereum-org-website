@@ -81,7 +81,7 @@ Ethereum działa na [kilku niezależnie zbudowanych klientach](/developers/docs/
 Odporność na sztuczną inteligencję dzieli swoją oś czasu z [przejściem na kryptografię odporną na komputery kwantowe](/roadmap/security/quantum-resistance/#timeline). Są to cele dla sieci, a nie zobowiązania czy terminy dla użytkowników portfeli, i mogą one ulec zmianie.
 
 - **Heze, a następnie Izar (daty otwarte):** Heze i towarzysząca mu aktualizacja warstwy wykonawczej pozwalają walidatorom na rejestrację kluczy odpornych na ataki kwantowe. Planuje się, że Izar przełączy na nie walidatorów&#x2060;<sup>[[11]](#further-reading)</sup>
-- **Bogotá (cel roboczy: późny pierwszy kwartał lub wczesny drugi kwartał 2027 r.):** planuje się, że ta aktualizacja pozwoli kontom na dobrowolne przejście na podpisy odporne na ataki kwantowe. Główni programiści utrzymali ten cel 29 grudnia 2026 r., ale nie jest to potwierdzona data&#x2060;<sup>[[11]](#further-reading)</sup>
+- **Bogota (cel roboczy: późny pierwszy kwartał lub wczesny drugi kwartał 2027 r.):** planuje się, że ta aktualizacja pozwoli kontom na dobrowolne przejście na podpisy odporne na ataki kwantowe. Główni programiści utrzymali ten cel 29 grudnia 2026 r., ale nie jest to potwierdzona data&#x2060;<sup>[[11]](#further-reading)</sup>
 - **Pierwsza połowa 2027 r. (cel Ethlabs):** cel wyznaczony przez Ethlabs 8 grudnia 2026 r. dla postkwantowej, odpornej na AI warstwy bazowej Ethereum. Nie oznacza to, że do tego czasu każdy portfel, aplikacja i sieć warstwy 2 przejdą na ten standard&#x2060;<sup>[[8]](#further-reading)</sup>
 
 <LinkWithArrow href="https://pq.ethereum.org/plan/">Zobacz najnowsze informacje o planie postkwantowym Ethereum</LinkWithArrow>

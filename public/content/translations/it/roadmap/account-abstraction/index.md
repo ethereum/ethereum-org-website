@@ -61,7 +61,7 @@ Attualmente, i portafogli smart contract sono difficili da implementare poiché 
 
 [EIP-7702](/roadmap/pectra/7702/) è andato online con l'aggiornamento Pectra il 7 maggio 2025, consentendo agli EOA esistenti di utilizzare il codice degli smart contract. EIP-4337 è stato ampiamente adottato; la [dashboard di adozione di ERC-4337](https://www.bundlebear.com/erc4337-overview/all) traccia l'utilizzo attuale.
 
-Il passo successivo sono le [transazioni frame](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), che consentono a un account di decidere autonomamente cosa conta come transazione valida e come viene pagato il suo gas. Le transazioni frame sono attualmente programmate per il previsto aggiornamento Bogotá, che non ha una data di attivazione confermata.
+Il passo successivo sono le [transazioni frame](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), che consentono a un account di decidere autonomamente cosa conta come transazione valida e come viene pagato il suo gas. Le transazioni frame sono attualmente programmate per il previsto aggiornamento Bogotà, che non ha una data di attivazione confermata.
 
 ## Letture di approfondimento {#further-reading}
 

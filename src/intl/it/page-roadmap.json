@@ -125,7 +125,7 @@
   "page-roadmap-hegota-pq-keys-title": "Registrazione della chiave post-quantistica",
   "page-roadmap-hegota-pq-keys-item-1": "Consente ai validatori e ai costruttori di blocchi di registrare una chiave pubblica resistente ai computer quantistici in previsione di un futuro passaggio alle firme post-quantistiche",
   "page-roadmap-hegota-pq-keys-item-2": "Prepara al passaggio senza cambiare il modo in cui si firma. I validatori passerebbero alle nuove chiavi nel successivo aggiornamento Izar",
-  "page-roadmap-hegota-split-note": "Parte del piano rivisto per Hegotá, che gli sviluppatori principali hanno separato in Heze, Izar e Bogotá il 29 dicembre 2026. <a>Vedi cosa è cambiato</a>.",
+  "page-roadmap-hegota-split-note": "Parte del piano rivisto per Hegotá, che gli sviluppatori principali hanno separato in Heze, Izar e Bogotà il 29 dicembre 2026. <a>Vedi cosa è cambiato</a>.",
   "page-roadmap-izar-pq-title": "Firme post-quantistiche dei validatori",
   "page-roadmap-izar-pq-item-1": "Fa passare i validatori alle firme basate su hash con un design provvisorio chiamato PQ Orbit",
   "page-roadmap-izar-pq-item-2": "Secondo la bozza attuale, un validatore senza una chiave post-quantistica registrata o un consolidamento valido verrebbe fatto uscire",

@@ -65,7 +65,7 @@ summaryPoints:
 - [<span dir="ltr">EIP-8297</span>: شجرة ثنائية مجزأة](https://eips.ethereum.org/EIPS/eip-8297)
 - [<span dir="ltr">EIP-8347</span>: ترحيل الحالة دون اتصال بالإنترنت إلى PBT](https://eips.ethereum.org/EIPS/eip-8347)
 - [<span dir="ltr">EIP-7864</span>: حالة إيثيريوم باستخدام شجرة ثنائية موحدة](https://eips.ethereum.org/EIPS/eip-7864)
-- [كيف يمكن لـ Hegotá التأثير على خارطة طريق الحالة](https://ethresear.ch/t/how-hegota-can-influence-the-state-roadmap/25895)
+- [كيف يمكن لهيغوتا التأثير على خارطة طريق الحالة](https://ethresear.ch/t/how-hegota-can-influence-the-state-roadmap/25895)
 - [مستقبل حالة إيثيريوم](https://blog.ethereum.org/2025/12/16/future-of-state)
 - ["إكمال الدائرة: الانتقال من أشجار فيركل إلى الأشجار الثنائية في إيثيريوم" بواسطة Guillaume Ballet في EthCC[8]](https://ethcc.io/archives/completing-the-circle-transitioning-from-verkle-to-binary-trees-in-ethereum)
 

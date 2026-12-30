@@ -58,14 +58,14 @@ summaryPoints:
 
 एक नए ट्री में जाने का अर्थ है इथेरियम की सभी मौजूदा स्थिति को परिवर्तित करना। [EIP-8347](https://eips.ethereum.org/EIPS/eip-8347) एक ऑफ़लाइन माइग्रेशन का प्रस्ताव करता है: क्लाइंट एक अंतिम रूप दिए गए एंकर ब्लॉक पर स्थिति को नए ट्री में परिवर्तित करते हैं, फिर ब्लॉक-स्तरीय एक्सेस सूचियों ([EIP-7928](https://eips.ethereum.org/EIPS/eip-7928)) में दर्ज परिवर्तनों को फिर से चलाकर पकड़ते हैं। बाद में एक नेटवर्क अपग्रेड स्थिति रूट को वर्तमान ट्राई से बाइनरी ट्री में बदल देगा।
 
-इस स्विच के लिए कोई नेटवर्क अपग्रेड निर्धारित नहीं किया गया है। स्थिति-ट्री प्रस्ताव [Hegotá मेटा EIP](https://eips.ethereum.org/EIPS/eip-8081) में सूचीबद्ध नहीं है।
+इस स्विच के लिए कोई नेटवर्क अपग्रेड निर्धारित नहीं किया गया है। स्थिति-ट्री प्रस्ताव [हेगोटा मेटा EIP](https://eips.ethereum.org/EIPS/eip-8081) में सूचीबद्ध नहीं है।
 
 ## आगे की सामग्री {#further-reading}
 
 - [EIP-8297: विभाजित बाइनरी ट्री](https://eips.ethereum.org/EIPS/eip-8297)
 - [EIP-8347: PBT में ऑफ़लाइन स्थिति माइग्रेशन](https://eips.ethereum.org/EIPS/eip-8347)
 - [EIP-7864: एक एकीकृत बाइनरी ट्री का उपयोग करके इथेरियम स्थिति](https://eips.ethereum.org/EIPS/eip-7864)
-- [Hegotá स्थिति रोडमैप को कैसे प्रभावित कर सकता है](https://ethresear.ch/t/how-hegota-can-influence-the-state-roadmap/25895)
+- [हेगोटा स्थिति रोडमैप को कैसे प्रभावित कर सकता है](https://ethresear.ch/t/how-hegota-can-influence-the-state-roadmap/25895)
 - [इथेरियम की स्थिति का भविष्य](https://blog.ethereum.org/2025/12/16/future-of-state)
 - [EthCC[8] में Guillaume Ballet द्वारा "Completing the Circle: Transitioning from Verkle to Binary Trees in Ethereum"](https://ethcc.io/archives/completing-the-circle-transitioning-from-verkle-to-binary-trees-in-ethereum)
 

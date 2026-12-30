@@ -36,7 +36,7 @@ Ethereum planuje zastąpić zagrożone części metodami opartymi na funkcjach h
 
 ### Ochrona kont {#protecting-accounts}
 
-Planowana aktualizacja pozwoli portfelom na dodawanie nowych typów podpisów, w tym tych odpornych na ataki kwantowe. Jednym z celów jest umożliwienie ludziom zachowania istniejącego konta i zmiany sposobu jego zabezpieczenia, zamiast przenoszenia każdego tokena na nowy adres. Obsługa będzie się różnić w zależności od portfela i typu konta. Dodanie nowego typu podpisu to jednak za mało: oryginalny klucz konta również musi zostać wycofany, aby nie mógł ominąć nowego. Zmiany [zaplanowane w aktualizacji Bogotá](/roadmap/hegota/#other-scheduled-changes) mają to umożliwić. Niektóre aplikacje, takie jak protokoły DeFi i mosty, mogą również wymagać własnych aktualizacji bezpieczeństwa.
+Planowana aktualizacja pozwoli portfelom na dodawanie nowych typów podpisów, w tym tych odpornych na ataki kwantowe. Jednym z celów jest umożliwienie ludziom zachowania istniejącego konta i zmiany sposobu jego zabezpieczenia, zamiast przenoszenia każdego tokena na nowy adres. Obsługa będzie się różnić w zależności od portfela i typu konta. Dodanie nowego typu podpisu to jednak za mało: oryginalny klucz konta również musi zostać wycofany, aby nie mógł ominąć nowego. Zmiany [zaplanowane w aktualizacji Bogota](/roadmap/hegota/#other-scheduled-changes) mają to umożliwić. Niektóre aplikacje, takie jak protokoły DeFi i mosty, mogą również wymagać własnych aktualizacji bezpieczeństwa.
 
 ### Ochrona sieci {#protecting-the-network}
 
@@ -62,7 +62,7 @@ Aktualizacje po Glamsterdam nie mają potwierdzonych dat. Forkcast przewiduje pi
   - Walidatorzy podpisują za pomocą opartych na hashach podpisów leanXMSS, które nie są łączone w jeden dowód. Aby utrzymać bloki w rozsądnych rozmiarach, w każdej [epoce](/glossary/#epoch) głosują tylko najwięksi walidatorzy i rotacyjna próba pozostałych.
   - Dzisiejsze klucze walidatorów (BLS) zostają wyłączone. Aby pozostać aktywnym, walidator potrzebuje sfinalizowanej rejestracji klucza lub ważnej konsolidacji z innym walidatorem. Pozostali są wyłączani. Termin rejestracji i zasady późnej rejestracji są nadal otwarte.
   - Komitet synchronizacyjny, na którym dziś polegają lekkie klienty, zostaje usunięty. Jego zastępstwo nie zostało jeszcze ustalone.
-- **Bogotá (cel roboczy: późny pierwszy kwartał lub wczesny drugi kwartał 2027 r.)**: Transakcje ramowe (frame transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)) pozwalają kontom na dobrowolne korzystanie z podpisów odpornych na ataki kwantowe. Konta nie są przenoszone automatycznie, a portfele muszą najpierw dodać obsługę. Główni deweloperzy utrzymali ten cel podczas rozmowy 29 grudnia, ale nie jest to potwierdzona data.
+- **Bogota (cel roboczy: późny pierwszy kwartał lub wczesny drugi kwartał 2027 r.)**: Transakcje ramowe (frame transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)) pozwalają kontom na dobrowolne korzystanie z podpisów odpornych na ataki kwantowe. Konta nie są przenoszone automatycznie, a portfele muszą najpierw dodać obsługę. Główni deweloperzy utrzymali ten cel podczas rozmowy 29 grudnia, ale nie jest to potwierdzona data.
 
 Niektóre prace nie są jeszcze przypisane do żadnej aktualizacji:
 
@@ -89,9 +89,9 @@ Rejestracja kluczy postkwantowych nie jest jeszcze aktywna, więc dziś nie ma n
 
 ### Jeśli budujesz na Ethereum {#developers}
 
-- **Przeprowadź audyt każdego miejsca, w którym Twoje kontrakty weryfikują podpisy**, w tym `ecrecover`, pozwoleń (permits) i niestandardowych weryfikatorów. [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151), zaplanowany dla Bogotá, zmienia sposób, w jaki `ecrecover` traktuje zmigrowane konta i ile to kosztuje, więc nie przekazuj stałej wartości 3000 gazu. Nie obejmuje to niestandardowych weryfikatorów podpisów, które musisz przejrzeć osobno.
+- **Przeprowadź audyt każdego miejsca, w którym Twoje kontrakty weryfikują podpisy**, w tym `ecrecover`, pozwoleń (permits) i niestandardowych weryfikatorów. [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151), zaplanowany dla Bogoty, zmienia sposób, w jaki `ecrecover` traktuje zmigrowane konta i ile to kosztuje, więc nie przekazuj stałej wartości 3000 gazu. Nie obejmuje to niestandardowych weryfikatorów podpisów, które musisz przejrzeć osobno.
 - **Przetestuj pozwolenia na tokeny (EIP-2612) i autoryzacje transferów (EIP-3009)** na zmigrowanych kontach.
-- **Jeśli Twoje kontrakty używają `SELFDESTRUCT`**, sprawdź [zasadę zaplanowaną dla Bogotá](/roadmap/hegota/#selfdestruct). Zgodnie z wersją roboczą EIP-8141, konto, które wysyła transakcję ramową i niszczy samo siebie, zachowałoby swoje nonce, kod i pamięć, podczas gdy jego saldo nadal jest transferowane. Inne zastosowania nadal działałyby tak jak dzisiaj.
+- **Jeśli Twoje kontrakty używają `SELFDESTRUCT`**, sprawdź [zasadę zaplanowaną dla Bogoty](/roadmap/hegota/#selfdestruct). Zgodnie z wersją roboczą EIP-8141, konto, które wysyła transakcję ramową i niszczy samo siebie, zachowałoby swoje nonce, kod i pamięć, podczas gdy jego saldo nadal jest transferowane. Inne zastosowania nadal działałyby tak jak dzisiaj.
 
 [Pełne wskazówki dla deweloperów i zespołów infrastrukturalnych](https://pq.ethereum.org/for-you/)
 
