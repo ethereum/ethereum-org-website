@@ -100,5 +100,5 @@ Acha kuchukulia Mtandao Mkuu wa Ethereum kama tabaka ghali la ukamilishaji ambal
 - [EIP-8141 Muamala wa Fremu](https://eips.ethereum.org/EIPS/eip-8141)
 - [Uboreshaji wa Forkcast Bogotá](https://forkcast.org/upgrade/bogota/)
 - [Kifuatiliaji cha Gesi cha Etherscan](https://etherscan.io/gastracker)
-- [EIP-7773 Meta ya Mchepuo Mgumu wa Glamsterdam](https://eips.ethereum.org/EIPS/eip-7773)
+- [EIP-7773 Meta ya Hardfork ya Glamsterdam](https://eips.ethereum.org/EIPS/eip-7773)
 - [Ramani ya njia ya Glamsterdam kwenye ethereum.org](https://ethereum.org/roadmap/glamsterdam/)

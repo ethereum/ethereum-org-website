@@ -53,7 +53,7 @@ Dvě dřívější výzkumné myšlenky, view-merge a [tajná volba lídra](/roa
 
 Ethereum využívá [kryptografii](/glossary/#cryptography) k udržení bezpečnosti sítě a ochraně prostředků uživatelů. Časem budou některé z těchto kryptografických metod **zranitelné vůči kvantovým počítačům**, které dokážou řešit specifické matematické problémy exponenciálně rychleji než klasické stroje.
 
-**Žádný kvantový počítač dnes nedokáže prolomit kryptografii Etherea.** Potřebný hardware zatím neexistuje v dostatečném měřítku. Nedávný výzkum však naznačuje, že se tato propast zmenšuje rychleji, než se dříve očekávalo. V březnu 2026 publikovala společnost Google Quantum AI článek, ve kterém odhaduje, že prolomení 256bitové kryptografie eliptických křivek (typ, který Ethereum používá pro podpisy účtů) by mohlo vyžadovat zhruba 1 200 logických qubitů, což je asi 20krát méně než dřívější odhady.
+**Žádný kvantový počítač dnes nedokáže prolomit kryptografii Etherea.** Potřebný hardware zatím v dostatečném měřítku neexistuje. Nedávný výzkum však naznačuje, že se tato propast zmenšuje rychleji, než se dříve očekávalo. V březnu 2026 publikovala společnost Google Quantum AI článek, ve kterém odhaduje, že prolomení 256bitové kryptografie eliptických křivek (typ, který Ethereum používá pro podpisy účtů) by mohlo vyžadovat zhruba 1 200 logických qubitů, což je asi 20krát méně než dřívější odhady.
 
 Kryptografické přechody trvají roky, než se bezpečně naplánují a provedou, takže přípravy probíhají již nyní, dlouho předtím, než bude existovat samotný hardware. Byly identifikovány čtyři oblasti, které vyžadují postkvantové upgrady: podpisy konsensu validátorů (BLS), závazková schémata používaná pro dostupnost dat (KZG), podpisy účtů (ECDSA) a systémy důkazů s nulovou znalostí používané [rollupy](/glossary/#rollups).
 
@@ -61,7 +61,7 @@ Nadace Ethereum vytvořila v lednu 2026 specializovaný **tým pro postkvantovou
 
 [Rámcové transakce (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) jsou [naplánovány pro plánovaný upgrade Bogotá](/roadmap/hegota/#frame-transactions). Umožnily by účtům zvolit si způsob ověřování transakcí prostřednictvím nativní [abstrakce účtu](/roadmap/account-abstraction/), což by peněženkám poskytlo cestu k přijetí podpisů bezpečných proti kvantovým počítačům. To je jeden krok, nikoli migrace celé sítě.
 
-Plánuje se, že validátory půjdou jako první. S upgradem Heze a jeho společníkem na exekuční vrstvě si mohou zaregistrovat nové klíče. V upgradu Izar by přešli na kvantově odolné podpisy. Ani jeden z upgradů nemá potvrzené datum. Volitelné změny pro účty budou následovat v upgradu Bogotá, na kterém hlavní vývojáři pracují s cílem nasazení koncem prvního čtvrtletí nebo začátkem druhého čtvrtletí roku 2027. Ani to není potvrzené datum. [Podívejte se na úplnou postkvantovou časovou osu](/roadmap/security/quantum-resistance/#timeline).
+Plánuje se, že validátoři půjdou jako první. S upgradem Heze a doprovodným upgradem exekuční vrstvy si mohou zaregistrovat nové klíče. V upgradu Izar by přešli na kvantově odolné podpisy. Ani jeden z upgradů nemá potvrzené datum. Volitelné změny pro účty budou následovat v upgradu Bogotá, na kterém hlavní vývojáři pracují s cílem nasazení koncem prvního čtvrtletí nebo začátkem druhého čtvrtletí roku 2027. Ani to není potvrzené datum. [Podívejte se na úplnou postkvantovou časovou osu](/roadmap/security/quantum-resistance/#timeline).
 
 Společnost Ethlabs stanovila [cíl pro širší přechod na první polovinu roku 2027](https://pq.ethereum.org/plan/). Nejedná se o termín pro uživatele peněženek a peněženky, aplikace a sítě [vrstvy 2](/layer-2/) přijmou nové metody vlastním tempem.
 
@@ -96,7 +96,7 @@ Dosud realizováno:
 Probíhá:
 
 - **[Glamsterdam](/roadmap/glamsterdam/) (běží na Sepolii a Hoodi)**: Upgrade zahrnuje ePBS (EIP-7732), seznamy přístupů na úrovni bloku (EIP-7928) a změny v cenotvorbě gasu. Aktivace na Mainnetu je naplánována na 26. ledna 2027.
-- **[Heze, Izar a Bogotá](/roadmap/hegota/#stages) (v plánování)**: Heze a jeho společník na exekuční vrstvě přinášejí registraci postkvantových klíčů (EIP-8483). Izar přesouvá validátory na postkvantové podpisy. Rámcové transakce (EIP-8141) budou následovat v upgradu Bogotá. Tato práce byla původně plánována jako jeden upgrade s názvem Hegotá. FOCIL (EIP-7805) byl pro Hegotá v prosinci 2026 zamítnut.
+- **[Heze, Izar a Bogotá](/roadmap/hegota/#stages) (v plánování)**: Heze a doprovodný upgrade exekuční vrstvy přinášejí registraci postkvantových klíčů (EIP-8483). Izar přesouvá validátory na postkvantové podpisy. Rámcové transakce (EIP-8141) budou následovat v upgradu Bogotá. Tato práce byla původně plánována jako jeden upgrade s názvem Hegotá. FOCIL (EIP-7805) byl pro Hegotá v prosinci 2026 zamítnut.
 - **Průběžně**: Snahy o zjednodušení [EVM](/developers/docs/evm/), harmonizaci klientských implementací a postupné vyřazení zastaralých funkcí pokračují napříč klientskými týmy. Práce na [bezstavovosti](/roadmap/statelessness/) (umožňující účastníkům ověřovat řetězec bez ukládání všech jeho dat) se přepracovává s využitím kvantově bezpečných binárních hashovacích stromů, které by nahradily dřívější návrh [Verkle stromů](/roadmap/verkle-trees/). Konečný přístup zatím nebyl potvrzen.
 
 ## Současný pokrok {#current-progress}

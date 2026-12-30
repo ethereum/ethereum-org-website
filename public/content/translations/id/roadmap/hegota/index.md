@@ -21,7 +21,7 @@ Nama "Hegotá" menggabungkan "Heze" (peningkatan lapisan konsensus, dinamai dari
 Registrasi kunci pasca-kuantum (EIP-8483) memerlukan perubahan pada kedua lapisan, dan merupakan satu-satunya EIP yang direncanakan untuk pendamping lapisan eksekusi. Perubahan lainnya ada pada lapisan konsensus.
 
 - **Registrasi kunci pasca-kuantum ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483))**: Memberikan [validator](/glossary/#validator) dan pembangun blok cara untuk mendaftarkan kunci pasca-kuantum sebelum diperlukan. Ini adalah persiapan, bukan peralihan itu sendiri: mendaftarkan kunci tidak mengubah cara siapa pun menandatangani saat ini.
-- **Tidak ada validator 0x00 baru ([EIP-8365](https://eips.ethereum.org/EIPS/eip-8365))**: Menghentikan setoran dari membuat validator baru dengan [kredensial penarikan](/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/) `0x00` asli. Aturan ini berlaku ketika setoran diproses, sehingga juga mencakup setoran yang masih menunggu ketika peningkatan diaktivasi. Di bawah spesifikasi saat ini, ETH dalam setoran yang ditolak tidak dapat dipulihkan. Validator `0x00` yang ada tidak terpengaruh: mereka dapat terus memvalidasi, menerima top-up, dan beralih ke kredensial penarikan eksekusi.
+- **Tidak ada validator 0x00 baru ([EIP-8365](https://eips.ethereum.org/EIPS/eip-8365))**: Mencegah setoran membuat validator baru dengan [kredensial penarikan](/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/) `0x00` asli. Aturan ini berlaku ketika setoran diproses, sehingga juga mencakup setoran yang masih menunggu ketika peningkatan diaktivasi. Di bawah spesifikasi saat ini, ETH dalam setoran yang ditolak tidak dapat dipulihkan. Validator `0x00` yang ada tidak terpengaruh: mereka dapat terus memvalidasi, menerima top-up, dan beralih ke kredensial penarikan eksekusi.
 - **Pembersihan Rantai suar ([EIP-8015](https://eips.ethereum.org/EIPS/eip-8015))**: Menghapus bidang setoran lama dan `eth1data` dari Rantai suar yang tidak lagi diperlukan sejak setoran dipindahkan ke dalam protokol di [Pectra](/roadmap/pectra/).
 
 ### Siapa yang mendaftarkan kunci {#registration}
@@ -35,9 +35,9 @@ Validator dengan kredensial penarikan `0x01` atau `0x02` dapat mendaftar. Valida
 
 Apa yang terjadi pada validator yang tidak mendaftar diputuskan oleh Izar, bukan Heze. [Draf Izar saat ini (EIP-8558)](https://eips.ethereum.org/EIPS/eip-8558) hanya akan mempertahankan validator tetap aktif jika memiliki registrasi yang difinalisasi atau konsolidasi yang valid ke validator lain. Yang lain akan dikeluarkan. Validator yang dikeluarkan dengan kredensial `0x00` tidak memiliki alamat penarikan, sehingga dananya akan tetap terkunci. Batas waktu registrasi dan aturan untuk registrasi terlambat masih terbuka.
 
-Registrasi belum ditayangkan. [Periksa pemberitahuan untuk validator](/staking/#validator-notice).
+Registrasi belum aktif. [Periksa pemberitahuan untuk validator](/staking/#validator-notice).
 
-## Transaksi frame {#frame-transactions}
+## Transaksi frame, direncanakan untuk Bogotá {#frame-transactions}
 
 <EipTag upgrade="bogota" id={8141} />
 
@@ -49,7 +49,7 @@ Hal ini memberikan pengembang dompet lebih banyak fleksibilitas untuk mendukung 
 
 Dompet dan transaksi yang ada tidak secara otomatis menjadi tahan kuantum ketika Bogotá diaktivasi. Akun harus ikut serta, dompet perlu mendukung jenis transaksi baru dan mekanisme migrasi, dan aplikasi yang bergantung pada tanda tangan akun asli mungkin memerlukan perubahan. Untuk transisi jaringan yang lebih luas, lihat [rencana pasca-kuantum Ethereum](https://pq.ethereum.org/plan/).
 
-## Perubahan terjadwal lainnya {#other-scheduled-changes}
+## Perubahan lain yang direncanakan untuk Bogotá {#other-scheduled-changes}
 
 Mengadopsi jenis tanda tangan baru dan memensiunkan kunci lama adalah langkah yang terpisah. Kunci asli akun dapat digunakan dalam transaksi dan dalam kontrak yang memeriksa tanda tangan, dan setiap jalur memiliki proposalnya sendiri.
 
@@ -61,9 +61,9 @@ Proposal lebih lanjut, VOUCH ([EIP-8565](https://eips.ethereum.org/EIPS/eip-8565
 
 ### Apa yang terjadi pada SELFDESTRUCT {#selfdestruct}
 
-Perubahan ini tidak menghapus `SELFDESTRUCT`. Pengembang inti [membatalkan rencana untuk menonaktifkannya](https://forkcast.org/calls/acde/252/) (EIP-4758) dari peningkatan ini. Sebaliknya, [draf EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) menambahkan satu aturan yang lebih sempit, yang belum ditayangkan: jika akun yang mengirim transaksi frame memanggil `SELFDESTRUCT`, akun tersebut akan mempertahankan nonce, kode, dan penyimpanannya, sementara saldonya akan tetap masuk ke penerima manfaat. Setiap akun lainnya akan berperilaku seperti saat ini.
+Perubahan ini tidak menghapus `SELFDESTRUCT`. Pengembang inti [membatalkan rencana untuk menonaktifkannya](https://forkcast.org/calls/acde/252/) (EIP-4758) dari peningkatan ini. Sebaliknya, [draf EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) menambahkan satu aturan yang lebih sempit, yang belum aktif: jika akun yang mengirim transaksi frame memanggil `SELFDESTRUCT`, akun tersebut akan mempertahankan nonce, kode, dan penyimpanannya, sementara saldonya akan tetap masuk ke penerima manfaat. Setiap akun lainnya akan berperilaku seperti saat ini.
 
-## Apa lagi yang ada di Hegotá {#scope}
+## Keputusan cakupan dan pengujian {#scope}
 
 Sumber-sumber lama masih mendeskripsikan Hegotá sebagai satu peningkatan, termasuk [Hegotá meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081), yang mendahului keputusan 29 Desember. Jika berbeda dari [rencana yang direvisi](#stages), panggilan pengembang inti adalah yang lebih baru. Forkcast sekarang melacak [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/), dan [Bogotá](https://forkcast.org/upgrade/bogota/) sebagai peningkatan yang terpisah.
 

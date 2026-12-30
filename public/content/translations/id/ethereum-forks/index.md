@@ -26,20 +26,20 @@ Perangkat lunak yang mendasari Ethereum terdiri dari dua bagian, yang dikenal se
 
 Sejak tahun 2021, pembaruan pada **lapisan eksekusi** dinamai menurut nama kota [lokasi Devcon dan Devconnect sebelumnya](https://devcon.org/en/past-events/) dalam urutan kronologis:
 
-| Nama Pembaruan | Tahun Devcon(nect) | Nomor Devcon | Tanggal Pembaruan |
-| -------------- | ------------------ | ------------ | ----------------- |
-| Berlin         | 2014               | 0            | 15 Apr 2021       |
-| London         | 2015               | I            | 5 Agt 2021        |
-| Shanghai       | 2016               | II           | 12 Apr 2023       |
-| Cancun         | 2017               | III          | 13 Mar 2024       |
-| Prague         | 2018               | IV           | 7 Mei 2025        |
-| Osaka          | 2019               | V            | 3 Des 2025        |
-| **Amsterdam**  | 2022               | Devconnect   | TBD - Berikutnya  |
-| _Bogotá_       | 2022               | VI           | TBD               |
-| _Istanbul_     | 2023               | Devconnect   | TBD               |
-| _Bangkok_      | 2024               | VII          | TBD               |
-| _Buenos Aires_ | 2025               | Devconnect   | TBD               |
-| _Mumbai_       | 2026               | VIII         | TBD               |
+| Nama Pembaruan | Tahun Devcon(nect) | Nomor Devcon  | Tanggal Pembaruan |
+| -------------- | ------------------ | ------------- | ----------------- |
+| Berlin         | 2014               | 0             | 15 Apr 2021       |
+| London         | 2015               | I             | 5 Agt 2021        |
+| Shanghai       | 2016               | II            | 12 Apr 2023       |
+| Cancun         | 2017               | III           | 13 Mar 2024       |
+| Prague         | 2018               | IV            | 7 Mei 2025        |
+| Osaka          | 2019               | V             | 3 Des 2025        |
+| **Amsterdam**  | 2022               | Devconnect    | TBD - Berikutnya  |
+| _Bogotá_       | 2022               | VI            | TBD               |
+| _Istanbul_     | 2023               | Devconnect    | TBD               |
+| _Bangkok_      | 2024               | VII           | TBD               |
+| _Buenos Aires_ | 2025               | Devconnect    | TBD               |
+| _Mumbai_       | 2026               | VIII          | TBD               |
 
 **Penamaan pembaruan konsensus**
 

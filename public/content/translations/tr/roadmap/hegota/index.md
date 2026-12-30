@@ -33,11 +33,11 @@ Post-kuantum anahtar kaydı (EIP-8483) her iki katmanda da değişiklik gerektir
 
 `0x01` veya `0x02` çekim kimlik bilgilerine sahip doğrulayıcılar kayıt olabilir. Hâlâ `0x00` kimlik bilgilerine sahip olan doğrulayıcıların önce yürütme çekim kimlik bilgilerine geçmesi gerekir.
 
-Kayıt olmayan doğrulayıcılara ne olacağına Heze değil, Izar karar verir. [Mevcut Izar taslağı (EIP-8558)](https://eips.ethereum.org/EIPS/eip-8558), bir doğrulayıcıyı yalnızca kesinleşmiş bir kaydı veya başka bir doğrulayıcıya geçerli bir birleştirmesi varsa aktif tutacaktır. Diğerleri çıkış yapacaktır. `0x00` kimlik bilgilerine sahip çıkış yapmış bir doğrulayıcının çekim adresi yoktur, bu nedenle fonları kilitli kalacaktır. Kayıt kesintisi ve geç kayıt kuralları hâlâ açıktır.
+Kayıt olmayan doğrulayıcılara ne olacağına Heze değil, Izar karar verir. [Mevcut Izar taslağı (EIP-8558)](https://eips.ethereum.org/EIPS/eip-8558), bir doğrulayıcıyı yalnızca kesinleşmiş bir kaydı veya başka bir doğrulayıcıya geçerli bir birleştirmesi varsa aktif tutacaktır. Diğerleri çıkış yapacaktır. `0x00` kimlik bilgilerine sahip çıkış yapmış bir doğrulayıcının çekim adresi yoktur, bu nedenle fonları kilitli kalacaktır. Kayıt için son tarih ve geç kayıt kuralları henüz netleşmedi.
 
 Kayıt henüz yayında değil. [Doğrulayıcılar için bildirimi kontrol edin](/staking/#validator-notice).
 
-## Çerçeve işlemleri {#frame-transactions}
+## Bogotá için planlanan çerçeve işlemleri {#frame-transactions}
 
 <EipTag upgrade="bogota" id={8141} />
 
@@ -49,7 +49,7 @@ Bu, cüzdan geliştiricilerine anahtar rotasyonu, çoklu onaylar, eylemleri topl
 
 Mevcut cüzdanlar ve işlemler, Bogotá etkinleştirildiğinde otomatik olarak kuantum dirençli hâle gelmez. Hesapların katılım sağlaması gerekir, cüzdanların yeni işlem türünü ve geçiş mekanizmalarını desteklemesi gerekecektir ve orijinal hesap imzasına dayanan uygulamaların değiştirilmesi gerekebilir. Daha geniş ağ geçişi için [Ethereum'un post-kuantum planına](https://pq.ethereum.org/plan/) bakın.
 
-## Planlanan diğer değişiklikler {#other-scheduled-changes}
+## Bogotá için planlanan diğer değişiklikler {#other-scheduled-changes}
 
 Yeni bir imza türünü benimsemek ve eski anahtarı emekliye ayırmak ayrı adımlardır. Bir hesabın orijinal anahtarı, işlemlerde ve imzaları kontrol eden sözleşmelerde kullanılabilir ve her yolun kendi teklifi vardır.
 
@@ -63,7 +63,7 @@ Başka bir teklif olan VOUCH ([EIP-8565](https://eips.ethereum.org/EIPS/eip-8565
 
 Bu değişiklik `SELFDESTRUCT`'ı kaldırmaz. Çekirdek geliştiriciler, bu yükseltmeden [onu devre dışı bırakma planını](https://forkcast.org/calls/acde/252/) (EIP-4758) iptal etti. Bunun yerine, [EIP-8141 taslağı](https://eips.ethereum.org/EIPS/eip-8141) yayında olmayan daha dar bir kural ekler: çerçeve işlemi gönderen hesap `SELFDESTRUCT` çağırırsa, nonce'unu, kodunu ve depolamasını korurken bakiyesi yine de lehtara gider. Diğer tüm hesaplar bugün olduğu gibi davranacaktır.
 
-## Hegotá'da başka neler var {#scope}
+## Kapsam kararları ve testler {#scope}
 
 Eski kaynaklar, 29 Aralık kararından önce gelen [Hegotá meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081) dâhil olmak üzere Hegotá'yı hâlâ tek bir yükseltme olarak tanımlamaktadır. [Revize edilen plandan](#stages) farklı oldukları yerlerde, çekirdek geliştirici çağrısı daha günceldir. Forkcast artık [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) ve [Bogotá](https://forkcast.org/upgrade/bogota/)'yı ayrı yükseltmeler olarak takip ediyor.
 

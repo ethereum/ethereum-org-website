@@ -10,65 +10,65 @@ Eine Zeitachse aller wichtigen Meilensteine, Forks und Updates der [Ethereum](/)
 
 <ExpandableCard title="Was sind Forks?" contentPreview="Änderungen an den Regeln des Ethereum-Protokolls, die oft geplante technische Upgrades beinhalten.">
 
-Forks finden statt, wenn größere technische Upgrades oder Änderungen am Netzwerk vorgenommen werden müssen – sie stammen typischerweise von [Ethereum-Verbesserungsvorschlägen (EIPs)](/eips/) und ändern die „Regeln“ des Protokolls.
+Forks finden statt, wenn größere technische Upgrades oder Änderungen am Netzwerk vorgenommen werden müssen – sie stammen typischerweise von [Ethereum Improvement Proposals (EIPs)](/eips/) und ändern die „Regeln“ des Protokolls.
 
-Wenn Upgrades in traditioneller, zentral gesteuerter Software benötigt werden, veröffentlicht das Unternehmen einfach eine neue Version für den Endnutzer. Blockchains funktionieren anders, da es keine zentrale Eigentümerschaft gibt. [Ethereum-Clients](/developers/docs/nodes-and-clients/) müssen ihre Software aktualisieren, um die neuen Fork-Regeln zu implementieren. Zudem müssen Blockersteller (Miner in einer Proof-of-Work-Welt, Validatoren in einer Proof-of-Stake-Welt) und Knoten Blöcke erstellen und nach den neuen Regeln validieren. [Mehr zu Konsensmechanismen](/developers/docs/consensus-mechanisms/)
+Wenn Upgrades in traditioneller, zentral gesteuerter Software benötigt werden, veröffentlicht das Unternehmen einfach eine neue Version für den Endbenutzer. Blockchains funktionieren anders, da es keine zentralen Eigentümer gibt. [Ethereum-Clients](/developers/docs/nodes-and-clients/) müssen ihre Software aktualisieren, um die neuen Fork-Regeln zu implementieren. Außerdem müssen Block-Ersteller (Miner in einer Proof-of-Work (PoW)-Welt, Validatoren in einer Proof-of-Stake (PoS)-Welt) und Knoten Blöcke erstellen und nach den neuen Regeln validieren. [Mehr zu Konsensmechanismen](/developers/docs/consensus-mechanisms/)
 
-Diese Regeländerungen können zu einer vorübergehenden Spaltung im Netzwerk führen. Neue Blöcke könnten nach den neuen oder den alten Regeln produziert werden. Forks werden in der Regel im Voraus vereinbart, sodass Clients die Änderungen einstimmig übernehmen und der Fork mit den Upgrades zur Haupt-Chain wird. In seltenen Fällen können jedoch Meinungsverschiedenheiten über Forks dazu führen, dass sich das Netzwerk dauerhaft spaltet – am bekanntesten ist die Entstehung von Ethereum Classic durch den <a href="#dao-fork">DAO-Fork</a>.
+Diese Regeländerungen können zu einer vorübergehenden Spaltung im Netzwerk führen. Neue Blöcke könnten nach den neuen oder den alten Regeln produziert werden. Forks werden in der Regel im Voraus vereinbart, sodass Clients die Änderungen einstimmig übernehmen und der Fork mit den Upgrades zur Main-Chain wird. In seltenen Fällen können jedoch Meinungsverschiedenheiten über Forks dazu führen, dass sich das Netzwerk dauerhaft spaltet – am bekanntesten ist die Entstehung von Ethereum Classic durch den <a href="#dao-fork">DAO-Fork</a>.
 
 </ExpandableCard>
 
-<ExpandableCard title="Warum haben einige Upgrades mehrere Namen?" contentPreview="Namen von Upgrades folgen einem Muster">
+<ExpandableCard title="Warum haben manche Upgrades mehrere Namen?" contentPreview="Upgrade-Namen folgen einem Muster">
 
 Die Software, die Ethereum zugrunde liegt, besteht aus zwei Hälften, bekannt als die [Ausführungsschicht](/glossary/#execution-layer) und die [Konsensschicht](/glossary/#consensus-layer).
 
-**Benennung von Ausführungs-Upgrades**
+**Benennung der Ausführungs-Upgrades**
 
 Seit 2021 werden Upgrades der **Ausführungsschicht** nach den Städtenamen [früherer Devcon- und Devconnect-Standorte](https://devcon.org/en/past-events/) in chronologischer Reihenfolge benannt:
 
 | Upgrade-Name   | Devcon(nect)-Jahr | Devcon-Nummer | Upgrade-Datum |
-| -------------- | ----------------- | ------------- | ------------ |
+| -------------- | ----------------- | ------------- | ------------- |
 | Berlin         | 2014              | 0             | 15. Apr. 2021 |
 | London         | 2015              | I             | 5. Aug. 2021  |
 | Shanghai       | 2016              | II            | 12. Apr. 2023 |
 | Cancun         | 2017              | III           | 13. Mär. 2024 |
-| Prague         | 2018              | IV            | 7. Mai 2025  |
+| Prague         | 2018              | IV            | 7. Mai 2025   |
 | Osaka          | 2019              | V             | 3. Dez. 2025  |
-| **Amsterdam**  | 2022              | Devconnect    | TBD - Nächstes |
-| _Bogotá_       | 2022              | VI            | TBD          |
-| _Istanbul_     | 2023              | Devconnect    | TBD          |
-| _Bangkok_      | 2024              | VII           | TBD          |
-| _Buenos Aires_ | 2025              | Devconnect    | TBD          |
-| _Mumbai_       | 2026              | VIII          | TBD          |
+| **Amsterdam**  | 2022              | Devconnect    | TBD - Nächstes|
+| _Bogotá_       | 2022              | VI            | TBD           |
+| _Istanbul_     | 2023              | Devconnect    | TBD           |
+| _Bangkok_      | 2024              | VII           | TBD           |
+| _Buenos Aires_ | 2025              | Devconnect    | TBD           |
+| _Mumbai_       | 2026              | VIII          | TBD           |
 
-**Benennung von Konsens-Upgrades**
+**Benennung der Konsens-Upgrades**
 
 Seit dem Start der [Beacon Chain](/glossary/#beacon-chain) werden Upgrades der **Konsensschicht** nach Sternen benannt, deren Anfangsbuchstaben in alphabetischer Reihenfolge aufeinanderfolgen:
 
 | Upgrade-Name                                              | Upgrade-Datum |
-| --------------------------------------------------------- | ------------ |
+| --------------------------------------------------------- | ------------- |
 | Beacon Chain Genesis                                      | 1. Dez. 2020  |
 | [Altair](https://en.wikipedia.org/wiki/Altair)            | 27. Okt. 2021 |
 | [Bellatrix](https://en.wikipedia.org/wiki/Bellatrix)      | 6. Sep. 2022  |
 | [Capella](https://en.wikipedia.org/wiki/Capella)          | 12. Apr. 2023 |
 | [Deneb](https://en.wikipedia.org/wiki/Deneb)              | 13. Mär. 2024 |
-| [Electra](<https://en.wikipedia.org/wiki/Electra_(star)>) | 7. Mai 2025  |
+| [Electra](<https://en.wikipedia.org/wiki/Electra_(star)>) | 7. Mai 2025   |
 | [Fulu](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | 3. Dez. 2025  |
-| [**Gloas**](https://en.wikipedia.org/wiki/WASP-13)        | TBD - Nächstes |
-| [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | TBD          |
+| [**Gloas**](https://en.wikipedia.org/wiki/WASP-13)        | TBD - Nächstes|
+| [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | TBD           |
 | [_Izar_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | TBD          |
 
 **Kombinierte Benennung**
 
-Die Ausführungs- und Konsens-Upgrades wurden anfangs zu unterschiedlichen Zeiten eingeführt, aber nach [dem Merge](/roadmap/merge/) im Jahr 2022 wurden diese gleichzeitig bereitgestellt. Daher haben sich umgangssprachliche Begriffe entwickelt, um Verweise auf diese Upgrades mit einem einzigen zusammengezogenen Begriff zu vereinfachen. Dies begann mit dem _Shanghai-Capella_-Upgrade, das allgemein als „**Shapella**“ bezeichnet wird, und wird bei nachfolgenden Upgrades fortgesetzt.
+Die Ausführungs- und Konsens-Upgrades wurden anfangs zu unterschiedlichen Zeiten eingeführt, aber nach [dem Merge](/roadmap/merge/) im Jahr 2022 wurden diese gleichzeitig bereitgestellt. Daher haben sich umgangssprachliche Begriffe etabliert, um die Bezugnahme auf diese Upgrades mit einem einzigen, zusammengezogenen Begriff zu vereinfachen. Dies begann mit dem _Shanghai-Capella_-Upgrade, das allgemein als „**Shapella**“ bezeichnet wird, und wird bei nachfolgenden Upgrades fortgesetzt.
 
-| Ausführungs-Upgrade | Konsens-Upgrade | Kurzname    |
-| ----------------- | ----------------- | ------------- |
-| Shanghai          | Capella           | „Shapella“    |
-| Cancun            | Deneb             | „Dencun“      |
-| Prague            | Electra           | „Pectra“      |
-| Osaka             | Fulu              | „Fusaka“      |
-| Amsterdam         | Gloas             | „Glamsterdam“ |
+| Ausführungs-Upgrade | Konsens-Upgrade | Kurzname      |
+| ------------------- | --------------- | ------------- |
+| Shanghai            | Capella         | „Shapella“    |
+| Cancun              | Deneb           | „Dencun“      |
+| Prague              | Electra         | „Pectra“      |
+| Osaka               | Fulu            | „Fusaka“      |
+| Amsterdam           | Gloas           | „Glamsterdam“ |
 | Bogotá            | Heze              | „Hegotá“ (ursprünglicher Plan) |
 
 Bogotá und Heze waren ursprünglich geplant, gemeinsam als „Hegotá“ aktiviert zu werden. Am 29. Dezember 2026 haben die Kernentwickler [sie getrennt](/roadmap/hegota/#stages). Heze ist nun mit einem Begleiter auf der Ausführungsschicht geplant, der noch keinen Namen hat, gefolgt von Izar. Bogotá folgt später.

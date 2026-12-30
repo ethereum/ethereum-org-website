@@ -35,7 +35,7 @@
   "page-staking-more-on-pools": "Více o likvidním a společném stakingu",
   "page-staking-more-on-cex": "Více o centralizovaných burzách",
   "page-staking-learn-more-pools": "Zjistěte více o společném stakingu",
-  "page-staking-validator-notice-title": "Provozovatelé uzlů a validátoři: aktualizujte své klienty v měsíci {month}",
+  "page-staking-validator-notice-title": "Provozovatelé uzlů a validátoři: aktualizujte své klienty ({month})",
   "page-staking-validator-notice-slashing-pause": "<strong>Před {deadline} (Mainnet):</strong> aktualizujte svůj konsensuální klient na verzi, která podporuje <a>pozastavení penalizace atestátorů</a>. Pokud provozujete validátory, aktualizujte jak svůj uzel Beacon, tak klienta validátora. Ponechte ochranu proti penalizaci zapnutou. Váš exekuční klient pro toto nepotřebuje aktualizaci, pokud nezahrnuje konsensuální funkce, jako je Erigon s Caplin. <guide>Podívejte se na verze a kroky pro {day}</guide>.",
   "page-staking-validator-notice-glamsterdam": "<strong>Před {deadline} (Mainnet):</strong> aktualizujte jak svůj exekuční klient, tak svůj konsensuální klient na verze, které podporují <a>Glamsterdam</a>. <guide>Podívejte se na verze a kroky pro {day}</guide>.",
   "page-staking-validator-notice-not-live": "<strong>Registrace postkvantových klíčů ještě není spuštěna.</strong> Dnes není co registrovat. Neregistrujte klíče ani nikam neposílejte ETH, dokud tým vašeho klienta nebo oficiální průvodce stakingem nezveřejní pokyny. <guide>Postupujte podle pokynů pro sólo stakery</guide>.",

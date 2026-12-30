@@ -62,13 +62,13 @@ Desde el lanzamiento de la [cadena de balizas](/glossary/#beacon-chain), las act
 
 Las actualizaciones de ejecución y consenso se implementaron inicialmente en diferentes momentos, pero después de [La Fusión](/roadmap/merge/) en 2022, estas se han implementado simultáneamente. Como tal, han surgido términos coloquiales para simplificar las referencias a estas actualizaciones utilizando un solo término conjunto. Esto comenzó con la actualización _Shanghái-Capella_, comúnmente conocida como "**Shapella**", y continúa con las actualizaciones posteriores.
 
-| Actualización de ejecución | Actualización de consenso | Nombre corto             |
-| -------------------------- | ------------------------- | ------------------------ |
-| Shanghái                   | Capella                   | "Shapella"               |
-| Cancún                     | Deneb                     | "Dencun"                 |
-| Praga                      | Electra                   | "Pectra"                 |
-| Osaka                      | Fulu                      | "Fusaka"                 |
-| Ámsterdam                  | Gloas                     | "Glamsterdam"            |
+| Actualización de ejecución | Actualización de consenso | Nombre corto  |
+| -------------------------- | ------------------------- | ------------- |
+| Shanghái                   | Capella                   | "Shapella"    |
+| Cancún                     | Deneb                     | "Dencun"      |
+| Praga                      | Electra                   | "Pectra"      |
+| Osaka                      | Fulu                      | "Fusaka"      |
+| Ámsterdam                  | Gloas                     | "Glamsterdam" |
 | Bogotá                     | Heze                      | "Hegotá" (plan original) |
 
 Originalmente, se planeó que Bogotá y Heze se activaran juntas como "Hegotá". El 29 de diciembre de 2026, los desarrolladores principales [las separaron](/roadmap/hegota/#stages). Ahora Heze está planeada con una actualización complementaria de la capa de ejecución que aún no tiene nombre, seguida de Izar. Bogotá llegará más adelante.

@@ -22,47 +22,47 @@ Mabadiliko haya ya sheria yanaweza kuunda mgawanyiko wa muda katika mtandao. Vit
 
 Programu inayoendesha Ethereum inaundwa na nusu mbili, zinazojulikana kama [tabaka la utekelezaji](/glossary/#execution-layer) na [tabaka la mwafaka](/glossary/#consensus-layer).
 
-**Majina ya sasisho la utekelezaji**
+**Upeaji majina wa masasisho ya utekelezaji**
 
 Tangu 2021, masasisho kwenye **tabaka la utekelezaji** yanapewa majina kulingana na majina ya miji ya [maeneo ya awali ya Devcon na Devconnect](https://devcon.org/en/past-events/) kwa mpangilio wa matukio:
 
 | Jina la Sasisho | Mwaka wa Devcon(nect) | Nambari ya Devcon | Tarehe ya Sasisho |
 | -------------- | ----------------- | ------------- | ------------ |
-| Berlin         | 2014              | 0             | Apr 15, 2021 |
-| London         | 2015              | I             | Ago 5, 2021  |
-| Shanghai       | 2016              | II            | Apr 12, 2023 |
-| Cancun         | 2017              | III           | Mac 13, 2024 |
-| Prague         | 2018              | IV            | Mei 7, 2025  |
-| Osaka          | 2019              | V             | Des 3, 2025  |
-| **Amsterdam**  | 2022              | Devconnect    | TBD - Inayofuata |
-| _Bogotá_       | 2022              | VI            | TBD          |
-| _Istanbuli_    | 2023              | Devconnect    | TBD          |
-| _Bangkok_      | 2024              | VII           | TBD          |
-| _Buenos Aires_ | 2025              | Devconnect    | TBD          |
-| _Mumbai_       | 2026              | VIII          | TBD          |
+| Berlin         | 2014              | 0             | 15 Apr 2021 |
+| London         | 2015              | I             | 5 Ago 2021  |
+| Shanghai       | 2016              | II            | 12 Apr 2023 |
+| Cancun         | 2017              | III           | 13 Mac 2024 |
+| Prague         | 2018              | IV            | 7 Mei 2025  |
+| Osaka          | 2019              | V             | 3 Des 2025  |
+| **Amsterdam**  | 2022              | Devconnect    | Bado - Inayofuata   |
+| _Bogotá_       | 2022              | VI            | Bado          |
+| _Istanbul_     | 2023              | Devconnect    | Bado          |
+| _Bangkok_      | 2024              | VII           | Bado          |
+| _Buenos Aires_ | 2025              | Devconnect    | Bado          |
+| _Mumbai_       | 2026              | VIII          | Bado          |
 
-**Majina ya sasisho la mwafaka**
+**Upeaji majina wa masasisho ya mwafaka**
 
 Tangu kuzinduliwa kwa [Mnyororo wa Beacon](/glossary/#beacon-chain), masasisho kwenye **tabaka la mwafaka** yanapewa majina ya nyota za angani kuanzia na herufi zinazofuatana kwa mpangilio wa alfabeti:
 
-| Jina la Sasisho                                           | Tarehe ya Sasisho |
+| Jina la Sasisho                                              | Tarehe ya Sasisho |
 | --------------------------------------------------------- | ------------ |
-| Mwanzo wa Mnyororo wa Beacon                              | Des 1, 2020  |
-| [Altair](https://en.wikipedia.org/wiki/Altair)            | Okt 27, 2021 |
-| [Bellatrix](https://en.wikipedia.org/wiki/Bellatrix)      | Sep 6, 2022  |
-| [Capella](https://en.wikipedia.org/wiki/Capella)          | Apr 12, 2023 |
-| [Deneb](https://en.wikipedia.org/wiki/Deneb)              | Mac 13, 2024 |
-| [Electra](<https://en.wikipedia.org/wiki/Electra_(star)>) | Mei 7, 2025  |
-| [Fulu](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | Des 3, 2025  |
-| [**Gloas**](https://en.wikipedia.org/wiki/WASP-13)        | TBD - Inayofuata |
-| [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | TBD          |
-| [_Izar_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | TBD          |
+| Mwanzo wa Mnyororo wa Beacon                                      | 1 Des 2020  |
+| [Altair](https://en.wikipedia.org/wiki/Altair)            | 27 Okt 2021 |
+| [Bellatrix](https://en.wikipedia.org/wiki/Bellatrix)      | 6 Sep 2022  |
+| [Capella](https://en.wikipedia.org/wiki/Capella)          | 12 Apr 2023 |
+| [Deneb](https://en.wikipedia.org/wiki/Deneb)              | 13 Mac 2024 |
+| [Electra](<https://en.wikipedia.org/wiki/Electra_(star)>) | 7 Mei 2025  |
+| [Fulu](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | 3 Des 2025  |
+| [**Gloas**](https://en.wikipedia.org/wiki/WASP-13)        | Bado - Inayofuata   |
+| [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | Bado          |
+| [_Izar_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | Bado          |
 
-**Majina yaliyounganishwa**
+**Upeaji majina uliounganishwa**
 
 Masasisho ya utekelezaji na mwafaka awali yalizinduliwa kwa nyakati tofauti, lakini baada ya [Unganisho](/roadmap/merge/) mnamo 2022 haya yamekuwa yakitekelezwa kwa wakati mmoja. Kwa hivyo, maneno ya kawaida yameibuka ili kurahisisha marejeleo ya masasisho haya kwa kutumia neno moja lililounganishwa. Hili lilianza na sasisho la _Shanghai-Capella_, ambalo kwa kawaida hujulikana kama "**Shapella**", na linaendelezwa na masasisho yanayofuata.
 
-| Sasisho la Utekelezaji | Sasisho la Mwafaka | Jina Fupi     |
+| Sasisho la Utekelezaji | Sasisho la Mwafaka | Jina Fupi    |
 | ----------------- | ----------------- | ------------- |
 | Shanghai          | Capella           | "Shapella"    |
 | Cancun            | Deneb             | "Dencun"      |

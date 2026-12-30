@@ -21,7 +21,7 @@ Le nom « Hegotá » combinait « Heze » (la mise à jour de la couche de conse
 L'enregistrement de clé post-quantique (EIP-8483) nécessite des modifications sur les deux couches, et c'est le seul EIP prévu pour le compagnon de la couche d'exécution. Les autres changements concernent la couche de consensus.
 
 - **Enregistrement de clé post-quantique ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483))** : Donne aux [validateurs](/glossary/#validator) et aux constructeurs de blocs un moyen d'enregistrer des clés post-quantiques avant qu'elles ne soient nécessaires. Il s'agit d'une préparation, et non du passage en lui-même : l'enregistrement d'une clé ne modifie pas la façon dont quiconque signe aujourd'hui.
-- **Aucun nouveau validateur 0x00 ([EIP-8365](https://eips.ethereum.org/EIPS/eip-8365))** : Empêche les dépôts de créer de nouveaux validateurs avec les `0x00` [identifiants de retrait](/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/) d'origine. La règle s'applique lorsqu'un dépôt est traité, elle couvre donc également les dépôts toujours en attente lors de l'activation de la mise à jour. Selon la spécification actuelle, les ETH d'un dépôt rejeté ne sont pas récupérables. Les validateurs `0x00` existants ne sont pas affectés : ils peuvent continuer à valider, recevoir des recharges et passer aux identifiants de retrait de la couche d'exécution.
+- **Aucun nouveau validateur 0x00 ([EIP-8365](https://eips.ethereum.org/EIPS/eip-8365))** : Empêche les dépôts de créer de nouveaux validateurs avec les [identifiants de retrait](/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/) `0x00` d'origine. La règle s'applique lorsqu'un dépôt est traité, elle couvre donc également les dépôts toujours en attente lors de l'activation de la mise à jour. Selon la spécification actuelle, les ETH d'un dépôt rejeté ne sont pas récupérables. Les validateurs `0x00` existants ne sont pas affectés : ils peuvent continuer à valider, recevoir des recharges et passer aux identifiants de retrait de la couche d'exécution.
 - **Nettoyage de la chaîne balise ([EIP-8015](https://eips.ethereum.org/EIPS/eip-8015))** : Supprime les anciens champs de dépôt et `eth1data` de la chaîne balise qui ne sont plus nécessaires depuis que les dépôts ont été intégrés au protocole dans [Pectra](/roadmap/pectra/).
 
 ### Qui enregistre une clé {#registration}
@@ -37,7 +37,7 @@ Ce qui arrive aux validateurs qui ne s'enregistrent pas est décidé par Izar, e
 
 L'enregistrement n'est pas encore en ligne. [Consultez l'avis aux validateurs](/staking/#validator-notice).
 
-## Transactions Frame {#frame-transactions}
+## Transactions Frame, prévues pour Bogotá {#frame-transactions}
 
 <EipTag upgrade="bogota" id={8141} />
 
@@ -49,7 +49,7 @@ Cela donne aux développeurs de portefeuilles plus de flexibilité pour prendre 
 
 Les portefeuilles et les transactions existants ne deviennent pas automatiquement résistants aux ordinateurs quantiques lors de l'activation de Bogotá. Les comptes doivent y adhérer, les portefeuilles devront prendre en charge le nouveau type de transaction et les mécanismes de migration, et les applications qui s'appuient sur la signature de compte d'origine pourraient nécessiter des modifications. Pour la transition plus large du réseau, consultez le [plan post-quantique d'Ethereum](https://pq.ethereum.org/plan/).
 
-## Autres changements programmés {#other-scheduled-changes}
+## Autres changements prévus pour Bogotá {#other-scheduled-changes}
 
 L'adoption d'un nouveau type de signature et le retrait de l'ancienne clé sont des étapes distinctes. La clé d'origine d'un compte peut être utilisée dans des transactions et dans des contrats qui vérifient les signatures, et chaque voie a sa propre proposition.
 
@@ -63,7 +63,7 @@ Une autre proposition, VOUCH ([EIP-8565](https://eips.ethereum.org/EIPS/eip-8565
 
 Ce changement ne supprime pas `SELFDESTRUCT`. Les développeurs principaux [ont abandonné le projet de le désactiver](https://forkcast.org/calls/acde/252/) (EIP-4758) de cette mise à jour. À la place, le [brouillon de l'EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) ajoute une règle plus stricte, qui n'est pas en ligne : si le compte envoyant une transaction de trame appelle `SELFDESTRUCT`, il conserverait son nonce, son code et son stockage, tandis que son solde irait toujours au bénéficiaire. Tous les autres comptes se comporteraient comme ils le font aujourd'hui.
 
-## Qu'y a-t-il d'autre dans Hegotá ? {#scope}
+## Décisions sur le périmètre et tests {#scope}
 
 Les sources plus anciennes décrivent toujours Hegotá comme une seule mise à jour, y compris le [Méta EIP d'Hegotá (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081), qui est antérieur à la décision du 29 décembre. Là où elles diffèrent du [plan révisé](#stages), l'appel des développeurs principaux est plus récent. Forkcast suit désormais [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) et [Bogotá](https://forkcast.org/upgrade/bogota/) en tant que mises à jour distinctes.
 

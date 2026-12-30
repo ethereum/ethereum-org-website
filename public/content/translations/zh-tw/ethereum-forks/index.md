@@ -58,7 +58,7 @@ authors: ["尼克索"]
 | [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | 待定               |
 | [_Izar_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | 待定               |
 
-**組合命名**
+**合併命名**
 
 執行層與共識層的升級最初是在不同時間推出的，但在 2022 年[合併](/roadmap/merge/)之後，這些升級已改為同時部署。因此，出現了俗稱，使用單一的組合詞來簡化對這些升級的稱呼。這始於 _Shanghai-Capella_ 升級，通常被稱為「**沙佩拉**」，並在隨後的升級中延續。
 

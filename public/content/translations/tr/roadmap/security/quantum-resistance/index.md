@@ -57,10 +57,10 @@ Değişiklikler, çeşitli ağ yükseltmeleri aracılığıyla adım adım gelec
 
 Glamsterdam'dan sonraki yükseltmelerin kesinleşmiş tarihleri yoktur. Forkcast, Heze ve Izar için 2027'nin ilk çeyreğini öngörüyor, ancak bu bir karar değil, bir çalışma tahminidir. [29 Aralık 2026'daki çekirdek geliştirici çağrısı](https://forkcast.org/calls/acde/252/) itibarıyla planlanan sıra şöyledir:
 
-- **Heze, bir yürütme katmanı eşlikçisi ile (tarih açık)**: Doğrulayıcılar ve blok oluşturucular, leanXMSS anahtarları olarak bilinen kuantum dirençli anahtarları kaydedebilirler ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Bu, geçiş için hazırlık yapar, ancak kimsenin nasıl imzaladığını değiştirmez. Eşlikçi çatallanmanın henüz bir adı yoktur.
-- **Izar (tarih açık)**: Doğrulayıcılar kuantum dirençli imzalara geçer. Çekirdek geliştiriciler, 22 Aralık 2026'da [Izar için PQ Orbit'i planladı](https://forkcast.org/calls/acdc/194/). PQ Orbit ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)) geçici bir tasarımdır ve hala bir taslaktır. Bu taslağa göre:
+- **Heze, bir yürütme katmanı eşlikçisi ile (tarih belirlenmedi)**: Doğrulayıcılar ve blok oluşturucular, leanXMSS anahtarları olarak bilinen kuantum dirençli anahtarları kaydedebilirler ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Bu, geçiş için hazırlık yapar, ancak kimsenin nasıl imzaladığını değiştirmez. Eşlikçi çatallanmanın henüz bir adı yoktur.
+- **Izar (tarih belirlenmedi)**: Doğrulayıcılar kuantum dirençli imzalara geçer. Çekirdek geliştiriciler, 22 Aralık 2026'da [Izar için PQ Orbit'i planladı](https://forkcast.org/calls/acdc/194/). PQ Orbit ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)) geçici bir tasarımdır ve hala bir taslaktır. Bu taslağa göre:
   - Doğrulayıcılar, tek bir kanıtta birleştirilmeyen hash tabanlı leanXMSS imzalarıyla imzalarlar. Blokları yönetilebilir tutmak için, her [dönemde](/glossary/#epoch) yalnızca en büyük doğrulayıcılar ve geri kalanların dönüşümlü bir örneği oy kullanır.
-  - Günümüzün doğrulayıcı anahtarları (BLS) kapatılır. Aktif kalabilmek için bir doğrulayıcının kesinleşmiş bir anahtar kaydına veya başka bir doğrulayıcıya geçerli bir birleştirmeye (consolidation) ihtiyacı vardır. Diğerleri çıkarılır. Kayıt kesintisi ve geç kayıt kuralları hala açıktır.
+  - Günümüzün doğrulayıcı anahtarları (BLS) kapatılır. Aktif kalabilmek için bir doğrulayıcının kesinleşmiş bir anahtar kaydına veya başka bir doğrulayıcıya geçerli bir birleştirmeye (consolidation) ihtiyacı vardır. Diğerleri çıkarılır. Kayıt için son tarih ve geç kayıt kuralları henüz netleşmedi.
   - Bugün hafif istemcilerin güvendiği senkronizasyon komitesi kaldırılır. Yerine neyin geçeceğine karar verilmemiştir.
 - **Bogotá (çalışma hedefi: 2027'nin ilk çeyreğinin sonu veya ikinci çeyreğinin başı)**: Çerçeve (frame) işlemleri ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), hesapların kuantum dirençli imzalara geçiş yapmasına olanak tanır. Hesaplar otomatik olarak taşınmaz ve cüzdanların önce destek eklemesi gerekir. Çekirdek geliştiriciler bu hedefi 29 Aralık çağrısında korudular, ancak bu kesinleşmiş bir tarih değildir.
 
@@ -143,6 +143,6 @@ Hesabınızı değiştirmek, o hesabın kontrol ettiği şeyleri korur. Uygulama
 
 - [pq.ethereum.org](https://pq.ethereum.org) - _Ethereum Foundation_: Ethereum'un kuantum sonrası çalışmaları üzerine planlar, ilerleme ve araştırma
 - [PQAI transition tracker](https://forkcast.org/pqai/) - _Forkcast_: yükseltmelerin ve tekliflerin durumu
-- [PQAI #0: Preparing Ethereum for a post-quantum, post-AI world](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_: bu çalışma neden şimdi yapılıyor
+- [PQAI #0: Preparing Ethereum for a post-quantum, post-AI world](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_: çalışmanın neden şimdi gerçekleştiği
 - [Ethereum'u gelişmiş yapay zekaya hazırlamak](/roadmap/security/ai-resilience/): Ethereum'un yazılımını ve kriptografisini yapay zekadaki gelişmelere karşı nasıl güçlendirdiği
 - [Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) - _Google Quantum AI_: bugünün imzalarını kırmak için gereken kuantum bilgisayar tahminleri

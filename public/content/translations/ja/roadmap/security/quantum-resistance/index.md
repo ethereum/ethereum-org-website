@@ -40,7 +40,7 @@ template: roadmap
 
 ### ネットワークの保護 {#protecting-the-network}
 
-バリデーターは耐量子署名に移行します。これらは現在のものよりもはるかにサイズが大きく、バリデーターは常に投票に署名しています。ネットワークをスムーズに稼働させ続けるために、研究者たちは多くの署名を誰でも確認できる1つの小さな証明にまとめる方法を構築しています。その準備が整うまでは、[一度に投票するバリデーターの数を減らす](#timeline)計画です。
+バリデータは耐量子署名に移行します。これらは現在のものよりもはるかにサイズが大きく、バリデータは常に投票に署名しています。ネットワークをスムーズに稼働させ続けるために、研究者たちは多くの署名を誰でも確認できる1つの小さな証明にまとめる方法を構築しています。その準備が整うまでは、[一度に投票するバリデーターの数を減らす](#timeline)計画です。
 
 ### スケーリングネットワークの保護 {#protecting-scaling-networks}
 
@@ -143,6 +143,6 @@ ETHを受け取っても、通常のイーサリアムアカウントの公開�
 
 - [pq.ethereum.org](https://pq.ethereum.org) - _Ethereum Foundation_: イーサリアムのポスト量子に関する取り組みの計画、進捗、および研究
 - [PQAI transition tracker](https://forkcast.org/pqai/) - _Forkcast_: アップグレードと提案のステータス
-- [PQAI #0: Preparing Ethereum for a post-quantum, post-AI world](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_: なぜ今この作業が行われているのか
+- [PQAI #0: Preparing Ethereum for a post-quantum, post-AI world](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_: なぜ今この取り組みが行われているのか
 - [高度なAIに向けたイーサリアムの準備](/roadmap/security/ai-resilience/): イーサリアムがAIの進歩に対してソフトウェアと暗号技術をどのように強化しているか
 - [Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) - _Google Quantum AI_: 現在の署名を破るために必要な量子コンピューターの予測

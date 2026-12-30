@@ -143,6 +143,6 @@ Mudar sua conta protege o que essa conta controla. Aplicativos, pontes e redes d
 
 - [pq.ethereum.org](https://pq.ethereum.org) - _Ethereum Foundation_: planos, progresso e pesquisa sobre o trabalho pós-quântico do Ethereum
 - [Rastreador de transição PQAI](https://forkcast.org/pqai/) - _Forkcast_: status de atualizações e propostas
-- [PQAI #0: Preparando o Ethereum para um mundo pós-quântico e pós-IA](https://blog.ethereum.org/2026/11/23/pqai-0) - _Fundação Ethereum_: por que o trabalho está acontecendo agora
+- [PQAI #0: Preparing Ethereum for a post-quantum, post-AI world](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_: por que o trabalho está acontecendo agora
 - [Preparando o Ethereum para IA avançada](/roadmap/security/ai-resilience/): como o Ethereum está fortalecendo seu software e criptografia contra os avanços da IA
 - [Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) - _Google Quantum AI_: estimativas do computador quântico necessário para quebrar as assinaturas de hoje

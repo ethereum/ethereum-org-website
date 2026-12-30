@@ -82,7 +82,7 @@ Fork-choice enforced inclusion lists (FOCIL, EIP-7805) byly dříve navrženy ja
 - [Hovor All Core Devs Execution #252](https://forkcast.org/calls/acde/252/) — rozhodnutí z 29. prosince 2026 o oddělení upgradů
 - [Technická specifikace EIP-8483](https://eips.ethereum.org/EIPS/eip-8483) — registrace postkvantového materiálu
 - [Technická specifikace EIP-8558](https://eips.ethereum.org/EIPS/eip-8558) — PQ Orbit, návrh designu pro Izar
-- [Technická specifikace EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) — frame transakce
+- [Technická specifikace EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) — Frame transakce
 - Forkcast: [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) a [Bogotá](https://forkcast.org/upgrade/bogota/) — návrhy a milníky testování pro každý upgrade
 - [Hegotá Meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081) — rozsah původního kombinovaného upgradu
 - [Postkvantový přechod Etherea](https://pq.ethereum.org/transition/) — práce plánovaná napříč budoucími upgrady

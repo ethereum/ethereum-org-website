@@ -62,13 +62,13 @@ Od spuštění [Beacon chainu](/glossary/#beacon-chain) jsou aktualizace **vrstv
 
 Aktualizace exekuční vrstvy a vrstvy konsensu byly zpočátku zaváděny v různých časech, ale po [Merge](/roadmap/merge/) v roce 2022 jsou nasazovány současně. Proto vznikly hovorové výrazy, které zjednodušují odkazování na tyto aktualizace pomocí jediného spojeného termínu. Začalo to aktualizací _Šanghaj-Capella_, běžně označovanou jako „**Shapella**“, a pokračuje to i u následujících aktualizací.
 
-| Aktualizace exekuční vrstvy | Aktualizace vrstvy konsensu | Krátký název            |
-| --------------------------- | --------------------------- | ----------------------- |
-| Šanghaj                     | Capella                     | „Shapella“              |
-| Cancún                      | Deneb                       | „Dencun“                |
-| Praha                       | Electra                     | „Pectra“                |
-| Ósaka                       | Fulu                        | „Fusaka“                |
-| Amsterdam                   | Gloas                       | „Glamsterdam“           |
+| Aktualizace exekuční vrstvy | Aktualizace vrstvy konsensu | Krátký název  |
+| --------------------------- | --------------------------- | ------------- |
+| Šanghaj                     | Capella                     | „Shapella“    |
+| Cancún                      | Deneb                       | „Dencun“      |
+| Praha                       | Electra                     | „Pectra“      |
+| Ósaka                       | Fulu                        | „Fusaka“      |
+| Amsterdam                   | Gloas                       | „Glamsterdam“ |
 | Bogotá                      | Heze                        | „Hegotá“ (původní plán) |
 
 Bogotá a Heze se původně měly aktivovat společně jako „Hegotá“. Dne 29. prosince 2026 je hlavní vývojáři [oddělili](/roadmap/hegota/#stages). Heze je nyní plánována s doprovodnou aktualizací exekuční vrstvy, která zatím nemá název, a po ní bude následovat Izar. Bogotá přijde na řadu později.

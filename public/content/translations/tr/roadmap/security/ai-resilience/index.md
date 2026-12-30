@@ -118,7 +118,7 @@ Hayır. "Yapay zeka sonrası" bir hedeftir, bir garanti değildir. 2027 planın�
 8. [Ethereum'un post-kuantum planı](https://pq.ethereum.org/plan/) - _Ethereum Vakfı_
 9. [pqai27 üzerine ilk düşünceler](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Kuantum sonrası ve yapay zeka sonrası zaman çizelgelerine Ethlabs bakışı](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
-11. [All Core Devs Execution call #252, 29 Aralık 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
+11. [All Core Devs Execution çağrısı #252, 29 Aralık 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
 
 - [Ethereum'u kuantum bilgisayarlara hazırlamak](/roadmap/security/quantum-resistance/)
 - [Güvenlik neden önemlidir](/security/)
