@@ -30,6 +30,7 @@ import {
   PROSE_SIZE_THRESHOLD,
   restoreCodeBlocks,
   restoreComments,
+  reuseBlockComments,
 } from "./code-block-extractor"
 import { type ContentNode, normalizeContent } from "./content-normalizer"
 import { recordUsage, reserveForCall, RunFuseExceededError } from "./cost-meter"
@@ -827,23 +828,42 @@ function reconstructFromPlaceholders(
  * quietly revert its comments to English. One small call for the whole
  * file+locale, and non-fatal, because an English comment is a blemish while a
  * failed task costs the whole file.
+ *
+ * A comment `reuse` holds (its English is unchanged, see
+ * `fenceCommentTranslations`) keeps the locale's committed text and is not
+ * sent, so an edit to the code does not reword every comment around it.
  */
 export async function translateFenceComments(options: {
   blocks: CodeBlock[]
   targetLanguage: string
   glossaryTerms: Map<string, string>
   filePath: string
+  reuse?: ReadonlyMap<string, string>
   raw?: typeof callGeminiRaw
 }): Promise<{ input: number; output: number }> {
-  const { blocks, targetLanguage, glossaryTerms, filePath } = options
-  const raw = options.raw ?? callGeminiRaw
+  const {
+    blocks,
+    targetLanguage,
+    glossaryTerms,
+    filePath,
+    reuse = new Map(),
+    raw = callGeminiRaw,
+  } = options
   const noTokens = { input: 0, output: 0 }
 
   const found = collectBlockComments(blocks)
   if (found.length === 0) return noTokens
 
+  const { reused, pending } = reuseBlockComments(found, reuse)
+  applyBlockComments(found, reused)
+  if (pending.length < found.length)
+    console.log(
+      `  [comments] ${filePath}: kept ${found.length - pending.length} of ${found.length} fence comment(s) from the existing translation`
+    )
+  if (pending.length === 0) return noTokens
+
   const prompt = buildCommentPrompt({
-    comments: found.map((f) => f.comment.text),
+    comments: pending.map((f) => f.comment.text),
     languageName: LANGUAGE_NAMES[targetLanguage] || targetLanguage,
     glossaryTerms,
   })
@@ -867,7 +887,7 @@ export async function translateFenceComments(options: {
     return tokensUsed
   }
 
-  applyBlockComments(found, translatedMap)
+  applyBlockComments(pending, translatedMap)
 
   return tokensUsed
 }

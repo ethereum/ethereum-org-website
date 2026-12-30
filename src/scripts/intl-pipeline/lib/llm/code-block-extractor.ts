@@ -442,6 +442,21 @@ export function collectBlockComments(blocks: CodeBlock[]): BlockComment[] {
   return found
 }
 
+/** `found` split into what `reuse` translates (keys `c<i>` over `found`) and the comments left for the model. */
+export function reuseBlockComments(
+  found: BlockComment[],
+  reuse: ReadonlyMap<string, string>
+): { reused: Record<string, string>; pending: BlockComment[] } {
+  const reused: Record<string, string> = {}
+  const pending: BlockComment[] = []
+  found.forEach((f, i) => {
+    const text = reuse.get(f.comment.text)
+    if (text === undefined) pending.push(f)
+    else reused[`c${i}`] = text
+  })
+  return { reused, pending }
+}
+
 /**
  * Write translated comments back into their blocks, in place.
  *
