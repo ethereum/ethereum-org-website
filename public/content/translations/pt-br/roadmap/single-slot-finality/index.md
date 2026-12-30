@@ -1,15 +1,17 @@
 ---
 title: "Finalidade de slot único"
-description: "A finalidade de slot único poderia reduzir o tempo até a finalidade do Ethereum de cerca de 15 minutos para um único slot. Entenda como ela funciona e os compromissos envolvidos."
+description: "A finalidade de slot único foi uma das primeiras propostas para reduzir o tempo até a finalidade do Ethereum de cerca de 15 minutos para um único slot. Entenda como ela funciona, seus compromissos e em que ponto está a pesquisa sobre finalidade mais rápida atualmente."
 lang: pt-br
 template: roadmap
 ---
 
 Leva cerca de 15 minutos para um bloco do [Ethereum](/) ser finalizado. No entanto, podemos fazer com que o mecanismo de consenso do Ethereum valide blocos de forma mais eficiente e diminua drasticamente o tempo até a finalidade. Em vez de esperar quinze minutos, os blocos poderiam ser propostos e finalizados no mesmo slot. Esse conceito é conhecido como **finalidade de slot único (SSF)**.
 
+A SSF foi um dos primeiros designs para uma finalidade mais rápida. Desde então, a pesquisa também explorou outros designs, como a finalidade de três slots (3SF) e o Minimmit, um protocolo no qual um bloco pode ser finalizado após uma única rodada de votação. Esta página explica as ideias da SSF; o [Progresso atual](#current-progress) aborda em que ponto está a pesquisa sobre finalidade mais rápida hoje.
+
 ## O que é finalidade? {#what-is-finality}
 
-No mecanismo de consenso baseado em Prova de Participação (PoS) do Ethereum, a finalidade refere-se à garantia de que um bloco não pode ser alterado ou removido da blockchain sem queimar pelo menos 33% do total de ETH em stake. Esta é uma segurança "criptoeconômica" porque a confiança vem do custo extremamente alto associado à alteração da ordem ou do conteúdo da cadeia, o que impediria qualquer ator econômico racional de tentar fazê-lo.
+No mecanismo de consenso baseado em Prova de Participação do Ethereum, a finalidade refere-se à garantia de que um bloco não pode ser alterado ou removido da blockchain a menos que um invasor controle pelo menos um terço do total de ETH em stake, o que a penalização normalmente destruiria. Esta é uma segurança "criptoeconômica" porque a confiança vem do custo extremamente alto associado à alteração da ordem ou do conteúdo da cadeia, o que impediria qualquer ator econômico racional de tentar fazê-lo.
 
 ## Por que buscar uma finalidade mais rápida? {#why-aim-for-quicker-finality}
 
@@ -36,7 +38,7 @@ Com o design do mecanismo atual, para reduzir o tempo até a finalidade, é nece
 
 O mecanismo de consenso atual combina atestações de vários validadores, conhecidos como comitês, para reduzir o número de mensagens que cada validador precisa processar para validar um bloco. Todo validador tem a oportunidade de atestar em cada época (32 slots), mas em cada slot, apenas um subconjunto de validadores, conhecido como 'comitê', atesta. Eles fazem isso dividindo-se em sub-redes nas quais alguns validadores são selecionados para serem 'agregadores'. Cada um desses agregadores combina todas as assinaturas que veem de outros validadores em sua sub-rede em uma única assinatura agregada. O agregador que inclui o maior número de contribuições individuais passa sua assinatura agregada para o propositor de bloco, que a inclui no bloco junto com a assinatura agregada dos outros comitês.
 
-Esse processo fornece capacidade suficiente para que todo validador vote em cada época, porque `32 slots * 64 committees * 256 validators per committee = 524,288 validators per epoch`. No momento da redação deste artigo (fevereiro de 2023), existem ~513.000 validadores ativos.
+Isso dá a cada validador ativo uma chance de votar em cada época. O protocolo reorganiza todo o conjunto de validadores ativos em comitês a cada época e os distribui pelos 32 slots, com até 64 comitês por slot, de modo que os comitês aumentam à medida que o conjunto de validadores cresce. O custo é que o voto de um validador conta apenas uma vez por época, e o número de assinaturas que precisam ser agregadas e processadas cresce com o conjunto de validadores. Quando esta página foi escrita pela primeira vez em fevereiro de 2023, havia cerca de 513.000 validadores ativos.
 
 Neste esquema, só é possível que todo validador vote em um bloco distribuindo suas atestações por toda a época. No entanto, existem maneiras potenciais de melhorar o mecanismo para que _todo validador tenha a chance de atestar em cada slot_.
 </ExpandableCard>
@@ -53,13 +55,21 @@ O mecanismo de consenso atual depende de um forte acoplamento entre o dispositiv
 
 ## Questões pendentes {#outstanding-issues}
 
-O problema de escalar a agregação aumentando o número de validadores por sub-rede é que isso leva a uma carga maior na rede ponto a ponto. O problema de adicionar camadas de agregações é que é bastante complexo de projetar e adiciona latência (ou seja, pode levar mais tempo para o propositor de bloco ouvir de todos os agregadores de sub-rede). Também não está claro como lidar com o cenário em que há mais validadores ativos na rede do que pode ser processado de forma viável em cada slot, mesmo com a agregação de assinatura BLS. Uma solução potencial é que, como todos os validadores atestam em cada slot e não há comitês sob a SSF, o limite de 32 ETH no saldo efetivo poderia ser removido inteiramente, o que significa que os operadores que gerenciam vários validadores poderiam consolidar seu stake e executar menos, reduzindo o número de mensagens que os nós validadores precisam processar para contabilizar todo o conjunto de validadores. Isso depende de grandes stakers concordarem em consolidar seus validadores. Também é possível impor um limite fixo no número de validadores ou na quantidade de ETH em stake a qualquer momento. No entanto, isso exige algum mecanismo para decidir quais validadores têm permissão para participar e quais não têm, o que pode criar efeitos secundários indesejados.
+O problema de escalar a agregação aumentando o número de validadores por sub-rede é que isso leva a uma carga maior na rede ponto a ponto. O problema de adicionar camadas de agregações é que é bastante complexo de projetar e adiciona latência (ou seja, pode levar mais tempo para o propositor de bloco ouvir de todos os agregadores de sub-rede). Também não está claro como lidar com o cenário em que há mais validadores ativos na rede do que pode ser processado de forma viável em cada slot, mesmo com a agregação de assinatura BLS. Uma solução potencial é que, como todos os validadores atestam em cada slot e não há comitês sob a SSF, o limite de 32 ETH no saldo efetivo poderia ser removido inteiramente, o que significa que os operadores que gerenciam vários validadores poderiam consolidar seu stake e executar menos, reduzindo o número de mensagens que os nós validadores precisam processar para contabilizar todo o conjunto de validadores. Isso depende de grandes stakers concordarem em consolidar seus validadores. A [atualização Pectra](/roadmap/pectra/maxeb/) deu um primeiro passo nessa direção em maio de 2025 ao aumentar o saldo efetivo máximo para 2048 ETH, para que os operadores possam consolidar vários validadores em um só, o que reduz o número de validadores e as atestações que os nós precisam processar. Também é possível impor um limite fixo no número de validadores ou na quantidade de ETH em stake a qualquer momento. No entanto, isso exige algum mecanismo para decidir quais validadores têm permissão para participar e quais não têm, o que pode criar efeitos secundários indesejados.
 
 ## Progresso atual {#current-progress}
 
-A SSF está em fase de pesquisa. Não deve ser lançada por vários anos, provavelmente após outras atualizações substanciais, como uma nova árvore de estado (atualmente proposta como uma árvore binária particionada na [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) e o [danksharding](/roadmap/danksharding/).
+Nenhuma atualização implementando a SSF conforme descrito nesta página está programada. A pesquisa sobre finalidade mais rápida explorou vários designs, incluindo a finalidade de três slots (3SF), que o [roteiro do Lean Ethereum](https://leanroadmap.org/) lista sob finalidade mais rápida, e o [Minimmit](https://arxiv.org/abs/2508.10862), um protocolo no qual um bloco pode ser finalizado após uma única rodada de votação.
+
+Em setembro de 2026, a [direção de design](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality) do cluster EF Protocol era desacoplar a finalidade da produção de blocos e reconstruir a camada de consenso em torno de uma cadeia disponível e um dispositivo de finalidade, um design chamado "consenso desacoplado". Era então o principal candidato para liderar a I\*, a atualização agora chamada Izar. Desde então, as prioridades mudaram: em novembro de 2026, a EF tornou a segurança pós-quântica sua principal prioridade e disse que outros recursos teriam que esperar ([fonte](https://blog.ethereum.org/2026/11/23/pqai-0)). Em dezembro de 2026, os desenvolvedores principais [descartaram o consenso desacoplado para o curto prazo](https://forkcast.org/calls/acdc/193/) e [escolheram o PQ Orbit](https://forkcast.org/calls/acdc/194/) ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)), uma mudança pós-quântica provisória na forma como os validadores votam, como o principal recurso da Izar. Nenhuma atualização para acelerar a finalidade foi programada para qualquer bifurcação.
+
+A finalidade em segundos continua sendo um objetivo de longo prazo no [strawmap](https://strawmap.org/), o rascunho do roteiro para as próximas bifurcações do Ethereum.
 
 ## Leitura adicional {#further-reading}
 
-- [Vitalik sobre a SSF na EDCON 2022](https://www.youtube.com/watch?v=nPgUKNPWXNI)
+- [Vitalik sobre SSF na EDCON 2022](https://www.youtube.com/watch?v=nPgUKNPWXNI)
 - [Notas de Vitalik: Caminhos para a finalidade de slot único](https://notes.ethereum.org/@vbuterin/single_slot_finality)
+- [Roteiro do Lean Ethereum](https://leanroadmap.org/)
+- [Minimmit: Fast Finality with Even Faster Blocks](https://arxiv.org/abs/2508.10862)
+- [strawmap.org](https://strawmap.org/) - _EF Architecture_
+- [EF Protocol: Current and Emerging Priorities](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality) - _Ethereum Foundation_
