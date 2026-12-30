@@ -112,6 +112,7 @@ Several dashboards give real-time client diversity statistics for the execution 
 - [clientdiversity.org](https://clientdiversity.org/)
 
 **Execution layer:**
+
 - [Ethernodes](https://ethernodes.org/)
 
 ## Further reading {#further-reading}
