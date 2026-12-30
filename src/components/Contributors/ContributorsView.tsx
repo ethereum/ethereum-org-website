@@ -29,12 +29,12 @@ const ContributorCard = ({ contributor }: { contributor: Contributor }) => {
       {/*
        * Plain <img> over next/image by design. We render ~1,500 cards;
        * <Image> expands each avatar into a ~13-variant srcSet (~1.8 KB per
-       * card → ~3 MB extra HTML). GitHub avatars are served at a fixed
-       * 132×132 and don't benefit from /_next/image negotiation here.
+       * card → ~3 MB extra HTML). GitHub serves avatars at 460px by default;
+       * `s` asks for 396px, which is 132px at 3x.
        */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={contributor.avatar_url}
+        src={`${contributor.avatar_url}&s=396`}
         alt=""
         loading="lazy"
         decoding="async"

@@ -1,4 +1,5 @@
 import { Fragment } from "react"
+import type { StaticImageData } from "next/image"
 import { getTranslations } from "next-intl/server"
 
 import type { PageParams, ToCItem } from "@/lib/types"
@@ -7,7 +8,7 @@ import type { Lang } from "@/lib/types"
 import DocLink, { type DocLinkProps } from "@/components/DocLink"
 import { HubHero } from "@/components/Hero"
 import type { HubHeroProps } from "@/components/Hero/HubHero"
-import { Image, type ImageProps } from "@/components/Image"
+import { Image } from "@/components/Image"
 import { ButtonLink } from "@/components/ui/buttons/Button"
 import Callout from "@/components/ui/callout"
 import {
@@ -27,6 +28,7 @@ import { Section } from "@/components/ui/section"
 
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getMetadata } from "@/lib/utils/metadata"
+import { getContainedWidth } from "@/lib/utils/screen"
 
 import PageJsonLD from "./page-jsonld"
 
@@ -67,6 +69,12 @@ const AdditionalDocReading = ({
   </div>
 )
 
+const getCardImageSizes = (image: StaticImageData) => {
+  // The banner is 192px high and zooms in by 10% on hover
+  const width = getContainedWidth(image, 192 * 1.1)
+  return `(min-width: 1280px) ${Math.min(width, 340)}px, (min-width: ${width + 64}px) ${width}px, calc(100vw - 4rem)`
+}
+
 const LearnCard = ({
   href,
   image,
@@ -75,7 +83,7 @@ const LearnCard = ({
   ctaLabel,
 }: {
   href: string
-  image: ImageProps["src"]
+  image: StaticImageData
   title: string
   description: string
   ctaLabel: string
@@ -83,11 +91,7 @@ const LearnCard = ({
   <Card href={href}>
     <CardHeader>
       <CardBanner background="none" fit="contain" zoom>
-        <Image
-          src={image}
-          alt=""
-          sizes="(min-width: 1280px) 340px, (min-width: 992px) 440px, (min-width: 640px) calc(50vw - 2.5rem), calc(100vw - 4rem)"
-        />
+        <Image src={image} alt="" sizes={getCardImageSizes(image)} />
       </CardBanner>
     </CardHeader>
     <CardContent>

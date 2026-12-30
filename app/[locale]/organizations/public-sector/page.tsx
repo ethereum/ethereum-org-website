@@ -24,6 +24,7 @@ import { Section } from "@/components/ui/section"
 
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getMetadata } from "@/lib/utils/metadata"
+import { getContainedWidth } from "@/lib/utils/screen"
 
 import ComparisonTable from "../_components/comparison-table"
 import OrganizationPathways from "../_components/organization-pathways"
@@ -121,7 +122,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                       <Image
                         src={image}
                         alt=""
-                        sizes="(max-width: 768px) 340px, 320px"
+                        sizes={`${getContainedWidth(image, 192)}px`}
                       />
                     </CardBanner>
                   </CardHeader>

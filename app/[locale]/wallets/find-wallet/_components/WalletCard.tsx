@@ -41,6 +41,7 @@ const WalletCard = memo(function WalletCard({
         <Image
           src={wallet.image}
           alt=""
+          sizes="56px"
           className="size-14 shrink-0 rounded-lg object-contain"
         />
         <div className="flex min-w-0 flex-col gap-1">

@@ -24,6 +24,7 @@ import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getMetadata } from "@/lib/utils/metadata"
 import { metricStat, SOURCES } from "@/lib/utils/metrics"
 import { formatLargeUSD, numberFormat } from "@/lib/utils/numbers"
+import { getContainedWidth } from "@/lib/utils/screen"
 
 import ChecklistPanel from "../_components/checklist-panel"
 import ComparisonTable from "../_components/comparison-table"
@@ -160,7 +161,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                       <Image
                         src={image}
                         alt=""
-                        sizes="(max-width: 768px) 100vw, 320px"
+                        sizes={`${getContainedWidth(image, 192)}px`}
                       />
                     </CardBanner>
                   </CardHeader>

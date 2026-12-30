@@ -16,3 +16,12 @@ export const breakpointAsNumber = Object.entries(screens).reduce(
   },
   {}
 ) as Record<BreakpointKey, number>
+
+/**
+ * Width in px of an `object-contain` image in a box of the given height. Use it
+ * in `sizes` where the height limits the image, not the width of the box.
+ */
+export const getContainedWidth = (
+  { width, height }: { width: number; height: number },
+  boxHeight: number
+) => Math.ceil((boxHeight * width) / height)

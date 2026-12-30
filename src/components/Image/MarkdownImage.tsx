@@ -63,6 +63,7 @@ const MarkdownImage = ({
           alt={alt}
           width={imageWidth}
           height={imageHeight}
+          sizes={`(max-width: ${CONTENT_IMAGES_MAX_WIDTH + 32}px) calc(100vw - 2rem), ${CONTENT_IMAGES_MAX_WIDTH}px`}
           loading="lazy"
           src={transformedSrc}
           unoptimized={isAnimated}

@@ -336,6 +336,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                       <Image
                         src={l2.logo}
                         alt={l2.name}
+                        sizes="46px"
                         className="size-[46px] object-contain"
                       />
                     </div>
