@@ -9,6 +9,11 @@ export type RetryOptions = {
   retryOnStatuses?: number[]
 }
 
+// GitHub's git database can 422 on a blob/tree/commit created moments earlier
+// (replication lag); the same request succeeds shortly after.
+const GIT_OBJECT_LAG =
+  /object does not exist|tree SHA does not exist|parent SHA does not exist|tree\.sha \S+ is not a valid|BadObjectState/i
+
 export const fetchWithRetry = async (
   url: string,
   init?: RequestInit,
@@ -38,8 +43,15 @@ export const fetchWithRetry = async (
       clearTimeout(id)
       if (
         !res.ok &&
-        retryOnStatuses.includes(res.status) &&
-        attempt < retries
+        attempt < retries &&
+        (retryOnStatuses.includes(res.status) ||
+          (res.status === 422 &&
+            GIT_OBJECT_LAG.test(
+              await res
+                .clone()
+                .text()
+                .catch(() => "")
+            )))
       ) {
         // Check if this is a rate limit error and use longer backoff
         let wait = backoffMs * Math.pow(2, attempt)

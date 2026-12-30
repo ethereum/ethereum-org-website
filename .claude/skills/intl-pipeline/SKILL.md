@@ -53,6 +53,8 @@ The pipeline creates `intl/pending-{base}` on first run, commits translations to
 
 Do NOT rebase, squash, or force-push `intl/pending-{base}`. The pipeline depends on its history.
 
+A `mode=estimate` dispatch prices that same merged state (the workflow overlays `intl/pending-{base}` merged with `{base}` before `estimate.ts`), so files already translated in the open PR are not re-listed; it fails when the merge conflicts, as a translate run would. Local `pnpm intl:estimate` reads only the working tree.
+
 Before dispatching a run over many files, dry-run it: check out `{base}` with `intl/pending-{base}` merged in (what the run itself starts from) and run `pnpm intl:identity-sweep --pairs`. It merges every pair whose English moved with the model replaced by the planner's own section bodies, then runs the sanitizer and gates, so a failure it lists fails on the real run whatever the model returns. It also lists the pairs that will fall back to full translation, the expensive part of a run, with the reason.
 
 ### Incremental output keeps committed text where English did not change

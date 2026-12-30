@@ -100,6 +100,28 @@ jobs:
         # estimate modes are a different entry point: they assemble every
         # prompt, send none, and never write to GitHub.
         run: |
+          # A translate run merges base into an existing pending branch and reads
+          # its manifests (main.ts); an estimate must see the same state, or it
+          # re-lists files already translated in the open PR.
+          case "${{ inputs.mode }}" in
+            estimate|estimate_alt_backfill)
+              base="${BASE_BRANCH:-dev}"
+              pending="origin/intl/pending-${base//\//-}"
+              if git rev-parse -q --verify "$pending" > /dev/null; then
+                rc=0
+                tree=$(git merge-tree --write-tree HEAD "$pending") || rc=$?
+                if [ "$rc" -eq 0 ]; then
+                  git checkout "$tree" -- .manifests public/content src/intl
+                  echo "[estimate] Estimating against $pending merged with $base"
+                elif [ "$rc" -eq 1 ]; then
+                  echo "::error::$base conflicts with $pending; a translate run would abort the same way. Resolve conflicts on the pending branch first."
+                  exit 1
+                else
+                  echo "::error::git merge-tree failed ($rc) merging $base into $pending"
+                  exit 1
+                fi
+              fi ;;
+          esac
           case "${{ inputs.mode }}" in
             estimate)
               pnpm exec tsx ./src/scripts/intl-pipeline/estimate.ts ;;
