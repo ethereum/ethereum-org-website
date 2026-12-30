@@ -6,9 +6,9 @@ lang: zh-tw
 template: upgrade
 ---
 
-Hegotá 原本計畫為結合 Heze 和 Bogotá 的單一[以太坊](/)網路升級。在 2026 年十二月 29 日，核心開發者[同意將驗證者金鑰註冊與框架交易分開](https://forkcast.org/calls/acde/252/)，以便驗證者可以率先過渡。修訂後的計畫包含 Heze 及其執行層配套升級，隨後是 Izar，最後是 Bogotá。
+Hegotá 原本計畫為結合 Heze 和 Bogotá 的單一[以太坊](/)網路升級。在 2026 年 12 月 29 日，核心開發者[同意將驗證者金鑰註冊與框架交易分開](https://forkcast.org/calls/acde/252/)，以便驗證者可以率先過渡。修訂後的計畫包含 Heze 及其執行層配套升級，隨後是 Izar，最後是 Bogotá。
 
-「Hegotá」這個名稱結合了「Heze」（共識層升級，以一顆恆星命名）和「Bogotá」（執行層升級，以先前的 Devcon 舉辦地點命名）。它現在描述的是原始計畫，而非即將到來的網路啟用。所有這些升級都將在[格蘭斯特丹](/roadmap/glamsterdam/)之後進行，該升級預定於 2027 年一月 26 日在主網上線。
+「Hegotá」這個名稱結合了「Heze」（共識層升級，以一顆恆星命名）和「Bogotá」（執行層升級，以先前的 Devcon 舉辦地點命名）。它現在描述的是原始計畫，而非即將到來的網路啟用。所有這些升級都將在[格蘭斯特丹](/roadmap/glamsterdam/)之後進行，該升級預定於 2027 年 1 月 26 日在主網上線。
 
 ## 修訂後的計畫 {#stages}
 
@@ -37,7 +37,7 @@ Hegotá 原本計畫為結合 Heze 和 Bogotá 的單一[以太坊](/)網路升�
 
 註冊尚未上線。[查看驗證者注意事項](/staking/#validator-notice)。
 
-## 框架交易 {#frame-transactions}
+## 計畫納入 Bogotá 的框架交易 {#frame-transactions}
 
 <EipTag upgrade="bogota" id={8141} />
 
@@ -49,7 +49,7 @@ Hegotá 原本計畫為結合 Heze 和 Bogotá 的單一[以太坊](/)網路升�
 
 當 Bogotá 啟用時，現有的錢包和交易並不會自動變得抗量子。帳戶必須選擇加入，錢包需要支援新的交易類型和遷移機制，而依賴原始帳戶簽章的應用程式可能需要進行變更。有關更廣泛的網路過渡，請參閱[以太坊的後量子計畫](https://pq.ethereum.org/plan/)。
 
-## 其他已排定的變更 {#other-scheduled-changes}
+## 計畫納入 Bogotá 的其他變更 {#other-scheduled-changes}
 
 採用新的簽章類型和停用舊金鑰是分開的步驟。帳戶的原始金鑰可用於交易和檢查簽章的合約中，且每種途徑都有其專屬的提案。
 
@@ -61,9 +61,9 @@ Hegotá 原本計畫為結合 Heze 和 Bogotá 的單一[以太坊](/)網路升�
 
 ### SELFDESTRUCT 會發生什麼事 {#selfdestruct}
 
-此變更不會移除 `SELFDESTRUCT`。核心開發者[放棄了在此次升級中停用它](https://forkcast.org/calls/acde/252/)（EIP-4758）的計畫。相反地，[EIP-8141 草案](https://eips.ethereum.org/EIPS/eip-8141)新增了一項尚未上線的更嚴格規則：如果發送框架交易的帳戶呼叫 `SELFDESTRUCT`，它將保留其隨機數、程式碼和儲存空間，而其餘額仍將轉給受益人。其他所有帳戶的行為將與目前相同。
+此變更不會移除 `SELFDESTRUCT`。核心開發者[放棄了在此次升級中停用它](https://forkcast.org/calls/acde/252/)（EIP-4758）的計畫。相反地，[EIP-8141 草案](https://eips.ethereum.org/EIPS/eip-8141)新增了一項尚未上線的範圍更窄的規則：如果發送框架交易的帳戶呼叫 `SELFDESTRUCT`，它將保留其隨機數、程式碼和儲存空間，而其餘額仍將轉給受益人。其他所有帳戶的行為將與目前相同。
 
-## Hegotá 中還有什麼 {#scope}
+## 範圍決定與測試 {#scope}
 
 較舊的資料來源仍將 Hegotá 描述為單一升級，包括早於 12 月 29 日決定的 [Hegotá meta EIP（EIP-8081）](https://eips.ethereum.org/EIPS/eip-8081)。當它們與[修訂後的計畫](#stages)有所不同時，以核心開發者會議的最新內容為準。Forkcast 現在將 [Heze](https://forkcast.org/upgrade/heze/)、[Izar](https://forkcast.org/upgrade/izar/) 和 [Bogotá](https://forkcast.org/upgrade/bogota/) 作為獨立的升級進行追蹤。
 

@@ -15,7 +15,7 @@ template: upgrade
 
 [이더리움의](/) 다가오는 글램스테르담 업그레이드는 차세대 확장을 위한 길을 열기 위해 설계되었습니다. 글램스테르담은 "암스테르담(Amsterdam)"(이전 Devconnect 개최지 이름을 딴 실행 계층 업그레이드)과 "글로아스(Gloas)"(별 이름을 딴 합의 레이어 업그레이드)의 조합에서 이름이 유래되었습니다.
 
-글램스테르담은 Sepolia 테스트넷(2026년 10월 6일부터)과 [Hoodi 테스트넷](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation)(2026년 12월 15일부터)에서 가동 중입니다. **메인넷 활성화는 2027년 1월 26일 14:40:23 UTC로 예정되어 있습니다**(에포크 505,600). 진행 상황은 [Forkcast의 글램스테르담 타임라인](https://forkcast.org/upgrade/glamsterdam)에서 확인하세요.
+글램스테르담은 Sepolia 테스트넷(2026년 10월 6일부터)과 [Hoodi 테스트넷](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation)(2026년 12월 15일부터)에서 가동 중입니다. **메인넷 활성화는 2027년 1월 26일 14:40:23 UTC로 예정되어 있습니다**(에포크 505,600). 진행 상황은 [Forkcast의 글램스테르담 타임라인](https://forkcast.org/upgrade/glamsterdam)을 확인하세요.
 
 [푸사카](/roadmap/fusaka/) 업그레이드의 진전에 이어, 글램스테르담은 네트워크가 트랜잭션을 처리하고 증가하는 데이터베이스를 관리하는 방식을 재구성하여 레이어 1(L1)을 확장하는 데 중점을 두며, 이더리움이 블록을 생성하고 검증하는 방식을 근본적으로 업데이트합니다.
 

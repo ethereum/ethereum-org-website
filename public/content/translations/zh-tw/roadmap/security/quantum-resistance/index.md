@@ -44,7 +44,7 @@ template: roadmap
 
 ### 保護擴容網路 {#protecting-scaling-networks}
 
-[第二層](/layer-2/) 網路將資料發佈到以太坊，以便任何人都可以驗證。以太坊用來驗證該資料的方法，即 [KZG 承諾](/roadmap/danksharding/#what-is-kzg)，可能會被量子電腦破解，因此計畫將其替換。每個第二層網路也需要升級其自身的系統，例如跨鏈橋和管理員金鑰。
+[第二層](/layer-2/) 網路會將資料發佈到以太坊，以便任何人都可以檢查。以太坊用來驗證該資料的方法，即 [KZG 承諾](/roadmap/danksharding/#what-is-kzg)，可能會被量子電腦破解，因此計畫將其替換。每個第二層網路也需要升級其自身的系統，例如跨鏈橋和管理員金鑰。
 
 ## 這些變更何時會發生？ {#timeline}
 
@@ -81,13 +81,13 @@ template: roadmap
 
 <Card size="lg" title="關注以太坊的後量子工作" description="pq.ethereum.org 追蹤計畫、進度和研究，並為持有者、開發者、質押者和基礎設施團隊提供指南。" ctaLabel="了解這對您意味著什麼" href="https://pq.ethereum.org/for-you/" />
 
-### If you run a validator {#validators}
+### 如果您運行驗證者 {#validators}
 
 在 2027 年 1 月 7 日和 1 月 26 日之前需要安裝客戶端更新：[查看驗證者注意事項](/staking/#validator-notice)。
 
 後量子金鑰註冊尚未上線，因此目前沒有任何內容需要註冊。根據目前的 Izar 草案，驗證者需要註冊的金鑰或有效的合併才能保持活躍。[查看誰註冊了金鑰以及哪些內容仍未確定](/roadmap/hegota/#registration)。
 
-### If you build on Ethereum {#developers}
+### 如果您在以太坊上進行建構 {#developers}
 
 - **稽核您的合約驗證簽章的每個地方**，包括 `ecrecover`、許可和自訂驗證者。計畫在 Bogotá 進行的 [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151) 改變了 `ecrecover` 處理已遷移帳戶的方式及其成本，因此請勿轉發固定的 3,000 Gas。它不涵蓋自訂簽章驗證者，您需要單獨審查這些驗證者。
 - **針對已遷移帳戶測試代幣許可 (EIP-2612) 和轉帳授權 (EIP-3009)**。
@@ -133,9 +133,9 @@ template: roadmap
 
 </ExpandableCard>
 
-<ExpandableCard title="那 DeFi 應用程式、跨鏈橋或第二層網路中的資金呢？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what about funds in DeFi apps, bridges or layer 2 networks?">
+<ExpandableCard title="DeFi 應用程式、跨鏈橋或第二層網路中的資金怎麼辦？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what about funds in DeFi apps, bridges or layer 2 networks?">
 
-切換您的帳戶可以保護該帳戶所控制的內容。應用程式、跨鏈橋和第二層網路有其自身的安全性，並將單獨進行更新。請關注每個專案自身的公告以了解其計畫。
+切換您的帳戶可以保護該帳戶所控制的資產。應用程式、跨鏈橋和第二層網路有其自身的安全性，並將分別進行更新。請關注每個專案自身關於其計畫的公告。
 
 </ExpandableCard>
 

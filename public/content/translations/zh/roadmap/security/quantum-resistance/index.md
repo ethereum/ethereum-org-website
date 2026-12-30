@@ -44,7 +44,7 @@ template: roadmap
 
 ### 保护扩容网络 {#protecting-scaling-networks}
 
-[二层网络](/layer-2/) 将数据发布到以太坊，以便任何人都可以验证。以太坊用于验证该数据的方法，即 [KZG 承诺](/roadmap/danksharding/#what-is-kzg)，可能会被量子计算机破解，因此计划将其替换。每个二层网络也需要升级其自身的系统，例如跨链桥和管理员密钥。
+[二层网络](/layer-2/) 将数据发布到以太坊，以便任何人都可以检查。以太坊用于验证该数据的方法，即 [KZG 承诺](/roadmap/danksharding/#what-is-kzg)，可能会被量子计算机破解，因此计划将其替换。每个二层网络也需要升级其自身的系统，例如跨链桥和管理员密钥。
 
 ## 这些变化何时发生？ {#timeline}
 
@@ -62,7 +62,7 @@ template: roadmap
   - 验证者使用基于哈希的 leanXMSS 签名进行签名，这些签名不会组合成单个证明。为了保持区块易于管理，在每个[时段](/glossary/#epoch)中，只有最大的验证者和其余验证者的轮换样本进行投票。
   - 今天的验证者密钥（BLS）将被关闭。为了保持活跃，验证者需要已最终确定的密钥注册或有效合并到另一个验证者中。其他验证者将被退出。注册截止日期和延迟注册的规则仍未确定。
   - 如今轻客户端依赖的同步委员会将被移除。其替代方案尚未决定。
-- **Bogotá（工作目标：2027 年第一季度末或第二季度初）**：Frame 交易（[EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)）允许账户选择加入抗量子签名。账户不会自动迁移，钱包必须首先添加支持。核心开发者在 12 月 29 日的电话会议上保留了这一目标，但这并非确认的日期。
+- **Bogotá（工作目标：2027 年第一季度末或第二季度初）**：框架交易（[EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)）允许账户选择加入抗量子签名。账户不会自动迁移，钱包必须首先添加支持。核心开发者在 12 月 29 日的电话会议上保留了这一目标，但这并非确认的日期。
 
 一些工作尚未分配给特定的升级：
 
@@ -91,7 +91,7 @@ template: roadmap
 
 - **审计你的合约验证签名的每个地方**，包括 `ecrecover`、许可和自定义验证者。计划在 Bogotá 中进行的 [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151) 改变了 `ecrecover` 处理已迁移账户的方式及其成本，因此不要转发固定的 3,000 Gas。它不涵盖自定义签名验证者，你需要单独审查这些验证者。
 - **针对已迁移账户测试代币许可（EIP-2612）和转账授权（EIP-3009）**。
-- **如果你的合约使用 `SELFDESTRUCT`**，请查看[计划在 Bogotá 中实施的规则](/roadmap/hegota/#selfdestruct)。根据 EIP-8141 草案，发送 Frame 交易并销毁自身的账户将保留其随机数、代码和存储，而其余额仍会被转账。其他用途将继续像今天一样工作。
+- **如果你的合约使用 `SELFDESTRUCT`**，请查看[计划在 Bogotá 中实施的规则](/roadmap/hegota/#selfdestruct)。根据 EIP-8141 草案，发送 框架交易并销毁自身的账户将保留其随机数、代码和存储，而其余额仍会被转账。其他用途将继续像今天一样工作。
 
 [面向开发者和基础设施团队的完整指南](https://pq.ethereum.org/for-you/)
 
@@ -101,7 +101,7 @@ template: roadmap
 - **“量子计算机将摧毁整个以太坊。”** 只有部分密码学面临风险。以太坊新方法使用的哈希函数目前尚未发现能被量子计算机破解。
 - **“每个人都必须在 2027 年上半年之前切换钱包。”** 并非如此。这是 [Ethlabs 为网络过渡设定的目标](https://pq.ethereum.org/plan/)，而不是钱包、应用程序或用户切换的截止日期。[大多数持有者目前不需要采取任何行动](https://pq.ethereum.org/for-you/)。
 - **“我需要购买一个量子安全的钱包或代币。”** 你不需要购买任何东西。对任何推销此类产品的人保持警惕。
-- **“我必须将所有代币转移到一个新地址。”** 不一定。Frame 交易旨在让现有账户更改其保护方式。某些选项（例如某些智能账户）使用新地址，因此请检查你的钱包支持什么。
+- **“我必须将所有代币转移到一个新地址。”** 不一定。框架交易旨在让现有账户更改其保护方式。某些选项（例如某些智能账户）使用新地址，因此请检查你的钱包支持什么。
 
 ## 常见问题解答 {#faq}
 
@@ -133,9 +133,9 @@ template: roadmap
 
 </ExpandableCard>
 
-<ExpandableCard title="DeFi 应用、跨链桥或二层网络中的资金怎么办？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what about funds in DeFi apps, bridges or layer 2 networks?">
+<ExpandableCard title="DeFi 应用程序、跨链桥或二层网络中的资金怎么办？" eventCategory="/roadmap/security/quantum-resistance" eventName="clicked what about funds in DeFi apps, bridges or layer 2 networks?">
 
-切换你的账户可以保护该账户控制的内容。应用程序、跨链桥和二层网络具有自身的安全性，并将单独进行更新。请关注每个项目关于其计划的官方公告。
+切换你的账户可以保护该账户所控制的资产。应用程序、跨链桥和二层网络拥有自身的安全性，并将分别进行更新。请关注每个项目自己发布的计划公告。
 
 </ExpandableCard>
 
