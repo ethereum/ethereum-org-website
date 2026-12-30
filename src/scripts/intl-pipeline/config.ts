@@ -147,7 +147,6 @@ export const config = {
   allInternalCodes,
   baseBranch,
   targetBranch,
-  targetPath: targetPathRaw,
   targetPaths,
   excludePaths,
   verbose,

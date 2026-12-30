@@ -22,7 +22,6 @@ export interface TaskResult {
 
 export interface TaskPoolOptions {
   concurrency: number
-  delayBetweenMs?: number
   onLanguageComplete?: (language: string, stats: LanguageStats) => void
 }
 
@@ -36,27 +35,15 @@ export interface TaskPool {
   submit(language: string, task: () => Promise<TaskResult | void>): void
   drain(): Promise<void>
   getStats(): Record<string, LanguageStats>
-  hasErrors(): boolean
-  getErrors(): Array<{ language: string; error: Error }>
 }
 
-export function createTaskPool(options: TaskPoolOptions): TaskPool
-export function createTaskPool(concurrency: number): TaskPool
-export function createTaskPool(
-  optionsOrConcurrency: TaskPoolOptions | number
-): TaskPool {
-  const opts: TaskPoolOptions =
-    typeof optionsOrConcurrency === "number"
-      ? { concurrency: optionsOrConcurrency }
-      : optionsOrConcurrency
-
-  const limiter = createRateLimiter(opts.concurrency, opts.delayBetweenMs ?? 0)
+export function createTaskPool(opts: TaskPoolOptions): TaskPool {
+  const limiter = createRateLimiter(opts.concurrency)
 
   const stats: Record<string, LanguageStats> = {}
   const pendingByLanguage: Record<string, number> = {}
   const completedByLanguage: Set<string> = new Set()
   const allTasks: Promise<void>[] = []
-  const errors: Array<{ language: string; error: Error }> = []
 
   function ensureLanguage(lang: string) {
     if (!stats[lang]) {
@@ -85,11 +72,8 @@ export function createTaskPool(
           stats[language].totalOutputTokens += result.tokens.output
         }
         stats[language].tasksCompleted++
-      } catch (err) {
-        errors.push({
-          language,
-          error: err instanceof Error ? err : new Error(String(err)),
-        })
+      } catch {
+        // Tasks report their own failures; drain() must not reject
       } finally {
         limiter.release()
         pendingByLanguage[language]--
@@ -115,11 +99,5 @@ export function createTaskPool(
     return { ...stats }
   }
 
-  return {
-    submit,
-    drain,
-    getStats,
-    hasErrors: () => errors.length > 0,
-    getErrors: () => [...errors],
-  }
+  return { submit, drain, getStats }
 }

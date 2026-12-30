@@ -96,26 +96,9 @@ At ~4 chars/token (English), 32KB = ~8K tokens input. With CJK at ~1-2 chars/tok
 - Key order is preserved across chunks
 - Merged output matches original structure
 
-### Markdown prose chunking (enhancement to current approach)
+### Markdown prose chunking
 
-**Current:** Split at heading boundaries when > 40,000 chars (`PROSE_SIZE_THRESHOLD`).
-
-**New:** Replace `PROSE_SIZE_THRESHOLD` with `MAX_CHUNK_BYTES` (32KB). Additionally, if a single section exceeds MAX_CHUNK_BYTES, split on paragraph boundaries within that section.
-
-**Paragraph splitting algorithm:**
-
-1. Split section on blank lines (`\n\n`)
-2. Accumulate paragraphs into chunks up to MAX_CHUNK_BYTES
-3. Each chunk includes the section heading for context
-4. Minimum: at least 1 paragraph per chunk
-
-**Test assertions:**
-
-- A markdown file under MAX_CHUNK_BYTES produces 1 chunk
-- 3 sections each sized so they each fit in their own chunk produce 3 chunks (heading-boundary splits)
-- A single section of 100KB splits on paragraph boundaries into 2 chunks
-- Heading context is included in each chunk of a split section
-- Reassembled output matches original content
+`chunkProse` splits at heading boundaries when a file exceeds 40,000 chars (`PROSE_SIZE_THRESHOLD`), then on blank lines for a section that is still too large.
 
 ### Incremental section batching
 

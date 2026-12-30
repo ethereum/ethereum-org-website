@@ -11,7 +11,7 @@ test.describe("Concurrency pool", () => {
     let activeTasks = 0
     let maxActive = 0
 
-    const pool = createTaskPool({ concurrency: 2, delayBetweenMs: 0 })
+    const pool = createTaskPool({ concurrency: 2 })
 
     for (let i = 0; i < 4; i++) {
       pool.submit("ko", async () => {
@@ -29,7 +29,7 @@ test.describe("Concurrency pool", () => {
 
   test("all tasks complete regardless of submission order", async () => {
     const completed: number[] = []
-    const pool = createTaskPool({ concurrency: 3, delayBetweenMs: 0 })
+    const pool = createTaskPool({ concurrency: 3 })
 
     const delays = [30, 10, 50, 20, 40, 5]
     delays.forEach((delay, i) => {
@@ -44,7 +44,7 @@ test.describe("Concurrency pool", () => {
   })
 
   test("token stats accumulate correctly across concurrent tasks", async () => {
-    const pool = createTaskPool({ concurrency: 4, delayBetweenMs: 0 })
+    const pool = createTaskPool({ concurrency: 4 })
 
     pool.submit("ko", async () => ({ tokens: { input: 100, output: 50 } }))
     pool.submit("ko", async () => ({ tokens: { input: 200, output: 80 } }))
@@ -64,7 +64,6 @@ test.describe("Concurrency pool", () => {
 
     const pool = createTaskPool({
       concurrency: 4,
-      delayBetweenMs: 0,
       onLanguageComplete: (lang) => completions.push(lang),
     })
 

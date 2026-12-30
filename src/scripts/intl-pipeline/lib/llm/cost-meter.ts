@@ -68,10 +68,6 @@ export function recordUsage(
   calls += 1
 }
 
-export function estimatedCostUsd(): number {
-  return providerCostUsd
-}
-
 export function usageTotals(): {
   calls: number
   inputTokens: number
@@ -122,9 +118,6 @@ export function callReserveUsd(
   )
 }
 
-/** Reservation used when the caller does not say how big the prompt is. */
-const WORST_CASE_CALL_USD = callReserveUsd(MAX_PROMPT_BYTES)
-
 /**
  * The smallest fuse that lets one full wave of calls at this concurrency get
  * off the ground: every slot holding the reservation of the smallest prompt
@@ -146,14 +139,11 @@ export function minimumFuseUsd(concurrency: number): number {
  */
 export function reserveForCall(
   context: string,
-  promptBytes?: number,
+  promptBytes: number,
   irreducible = false
-): (actualUsd: number) => void {
+): () => void {
   assertRunFuse(context)
-  const reserved =
-    promptBytes === undefined
-      ? WORST_CASE_CALL_USD
-      : callReserveUsd(promptBytes, irreducible)
+  const reserved = callReserveUsd(promptBytes, irreducible)
   reservedUsd += reserved
   inFlight += 1
   let settled = false
@@ -190,7 +180,6 @@ export interface FileBudget {
   /** Account for bytes actually sent; throws when the budget is exhausted. */
   spend(bytes: number, detail: string): void
   limitBytes: number
-  spentBytes: number
   /** Chunks of translatable content the budget was sized for */
   chunks: number
 }
@@ -231,9 +220,6 @@ export function createFileBudget(
   return {
     limitBytes,
     chunks,
-    get spentBytes() {
-      return spentBytes
-    },
     assertProjected(bytes: number, detail: string) {
       if (spentBytes + bytes > limitBytes) fail(spentBytes + bytes, detail)
     },

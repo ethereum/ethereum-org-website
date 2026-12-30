@@ -28,14 +28,6 @@ import {
   verifyMarkdown,
 } from "./lib/verify-structure"
 
-export {
-  englishCounterpart,
-  type Finding,
-  type Severity,
-  verifyJson,
-  verifyMarkdown,
-} from "./lib/verify-structure"
-
 // --- driver ----------------------------------------------------------------
 
 function listAll(): string[] {
@@ -112,5 +104,4 @@ function main() {
   process.exit(errors.length ? 1 : 0)
 }
 
-if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1])))
-  main()
+main()

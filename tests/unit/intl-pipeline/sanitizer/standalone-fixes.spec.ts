@@ -44,7 +44,6 @@ const {
   fixBrokenBracketInLinks,
   stripLlmArtifactTokens,
   fixSmartQuotesInJsxAttributes,
-  stripCrowdinBoilerplate,
   fixDuplicatedTagValues,
   fixKnownBrandGarbles,
   fixMissingOpeningSup,
@@ -2124,56 +2123,6 @@ author: Ori Pomerantz
     test("leaves prose with a stray < untouched", () => {
       const input = 'Fees stay <b "cheap" for most users'
       const { content, fixCount } = fixSmartQuotesInJsxAttributes(input)
-      expect(content).toBe(input)
-      expect(fixCount).toBe(0)
-    })
-  })
-
-  test.describe("stripCrowdinBoilerplate", () => {
-    test("strips Arabic boilerplate injected mid-paragraph", () => {
-      const input =
-        "المعاملات هي تعليمات من الحسابات موقعة بشكل مشفّر. نشكرك على مشاركتك في برنامج الترجمة ethereum.org. أبسط معاملة هي نقل ETH من حساب إلى آخر."
-      const { content, fixCount } = stripCrowdinBoilerplate(input)
-      expect(content).toBe(
-        "المعاملات هي تعليمات من الحسابات موقعة بشكل مشفّر. أبسط معاملة هي نقل ETH من حساب إلى آخر."
-      )
-      expect(fixCount).toBe(1)
-    })
-
-    test("strips English boilerplate injected mid-paragraph", () => {
-      const input =
-        "Some content here. Thank you for your participation in the ethereum.org Translation Program. More content follows."
-      const { content, fixCount } = stripCrowdinBoilerplate(input)
-      expect(content).toBe("Some content here. More content follows.")
-      expect(fixCount).toBe(1)
-    })
-
-    test("preserves boilerplate when standalone paragraph", () => {
-      const input = "نشكرك على مشاركتك في برنامج الترجمة ethereum.org!"
-      const { content, fixCount } = stripCrowdinBoilerplate(input)
-      expect(content).toBe(input)
-      expect(fixCount).toBe(0)
-    })
-
-    test("preserves boilerplate as standalone line in multi-line content", () => {
-      const input =
-        "Some previous paragraph.\n\nنشكرك على مشاركتك في برنامج الترجمة ethereum.org!\n"
-      const { content, fixCount } = stripCrowdinBoilerplate(input)
-      expect(content).toBe(input)
-      expect(fixCount).toBe(0)
-    })
-
-    test("skips code blocks", () => {
-      const input =
-        "```\nSome text. نشكرك على مشاركتك في برنامج الترجمة ethereum.org. More.\n```"
-      const { content, fixCount } = stripCrowdinBoilerplate(input)
-      expect(content).toBe(input)
-      expect(fixCount).toBe(0)
-    })
-
-    test("handles no boilerplate", () => {
-      const input = "Normal content without any boilerplate text."
-      const { content, fixCount } = stripCrowdinBoilerplate(input)
       expect(content).toBe(input)
       expect(fixCount).toBe(0)
     })

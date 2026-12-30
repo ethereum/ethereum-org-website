@@ -12,7 +12,6 @@
 
 import {
   type Document,
-  isCollection,
   isMap,
   isScalar,
   isSeq,
@@ -284,10 +283,4 @@ function seqIndex(
 /** True when the path names a whole field rather than an item or subkey. */
 export function isWholeField(id: string): boolean {
   return frontmatterPath(id).length === 1
-}
-
-/** Whether a node exists at this frontmatter path. */
-export function hasFrontmatterPath(doc: Document, id: string): boolean {
-  const path = frontmatterPath(id)
-  return isCollection(doc.contents) && doc.hasIn(path)
 }

@@ -39,15 +39,6 @@ export function getLanguageGroup(code: string): LanguageGroup {
   return GROUP_MAP[code] || "latin"
 }
 
-export function isRtl(code: string): boolean {
-  return code === "ar" || code === "ur"
-}
-
-export function needsTransliteration(code: string): boolean {
-  const group = getLanguageGroup(code)
-  return group !== "latin"
-}
-
 /**
  * BiDi isolation rules for RTL translations, branched by file type.
  *
