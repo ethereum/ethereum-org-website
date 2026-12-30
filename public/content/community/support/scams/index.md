@@ -127,14 +127,10 @@ Reporting is still valuable. Reports help law enforcement track organized fraud 
 
 Recovery scams specifically target people who have already lost funds. Scammers monitor social media for people talking about being scammed, then reach out posing as "blockchain investigators" or "crypto recovery experts."
 
-They promise to trace and recover your stolen crypto for an upfront fee. After you pay, they disappear.
+They promise to trace and recover your stolen crypto for an upfront fee. After you pay, they disappear. Some pose as police or government agencies, or send you to fake crime-reporting websites, so type the address of an official reporting site into your browser yourself.
 
 **No legitimate service can reverse blockchain transactions.** Anyone promising this is lying. This is one of the most common follow-up scams.
 
 ## Learn to spot other scams {#scam-types}
 
-Scammers reuse the same handful of tricks, from fake giveaways and impersonators to signature traps. Learning them is the best way to avoid being targeted again.
-
-<DocLink href="/security/scams/">
-  How to spot crypto scams
-</DocLink>
+Scammers reuse the same handful of tricks, from fake giveaways and impersonators to signature traps. Learning them is the best way to avoid being targeted again: see [how to spot crypto scams](/security/scams/).

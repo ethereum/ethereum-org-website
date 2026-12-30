@@ -29,7 +29,7 @@ type Story = StoryObj<typeof meta>
 
 export const WithLink: Story = {
   args: {
-    text: "Keystone reported a security breach in October 2026. If you received a Keystone device after 20 October 2026, confirm with Keystone support that it's genuine before using it. Buy only directly from Keystone.",
+    text: "Keystone reported a security breach in October 2026. An older-batch Keystone received on or after October 20, 2026 could be counterfeit even if it passes Keystone's authenticity check, so contact Keystone support before using one. Keystone says it will replace these devices. Buy only directly from Keystone.",
     url: "https://x.com/KeystoneWallet/status/2114719318722404578",
     learnMore: "Learn more",
   },

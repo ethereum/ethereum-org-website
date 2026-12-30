@@ -64,8 +64,4 @@ That said, no one from Ethereum or ethereum.org will ever:
 
 **Anyone doing any of the above is trying to scam you.**
 
-If you need help, the real communities that can assist are listed on the [support page](/community/support/). These are volunteer-run, open communities—not official support channels.
-
-<DocLink href="/security/scams/">
-  How to spot crypto scams
-</DocLink>
+If you need help, the real communities that can assist are listed on the [support page](/community/support/). These are volunteer-run, open communities—not official support channels. To recognize other tricks, see [how to spot crypto scams](/security/scams/).
