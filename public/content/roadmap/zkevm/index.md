@@ -31,7 +31,7 @@ zkEVM verification transforms block validation into a "1-of-N" model:
 
 1. **Execution**: A prover executes all transactions in a block, tracking every state change
 2. **Proving**: The prover generates a cryptographic proof (a [SNARK or STARK](/zero-knowledge-proofs/#types-of-zero-knowledge-proofs)) that attests to the correctness of the execution
-3. **Verification**: Validators verify the proof instead of re-executing transactions—this is dramatically cheaper than full re-execution
+3. **Verification**: Validators would eventually verify the proof instead of re-executing transactions—this is dramatically cheaper than full re-execution
 
 The security guarantee remains the same: if the execution was incorrect, no valid proof can be generated. But now, instead of every node doing expensive computation, only the prover does—and verification is cheap enough that it doesn't constrain the gas limit.
 
@@ -83,13 +83,13 @@ The Ethereum Foundation's [zkEVM team](https://zkevm.ethereum.foundation/) leads
 
 ### Optional execution proofs {#optional-execution-proofs}
 
-The zkEVM team's first proposed protocol change is [EIP-8025](https://eips.ethereum.org/EIPS/eip-8025) (Optional Execution Proofs). Provers that choose to take part generate proofs of each block's execution and share them on the network. Nodes that opt in to verifying them can check a proof without the execution-layer state, but in this optional phase they [still re-execute every block](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer). A verified proof is only an extra signal: it doesn't determine fork choice, and validators must not delay block validation or attestation while waiting for one. EIP-8025 does not change consensus validity rules. Letting proofs replace re-execution would be a later step that needs a separate proposal.
+The zkEVM team proposed [EIP-8025](https://eips.ethereum.org/EIPS/eip-8025) (Optional Execution Proofs) as a first step towards replacing re-execution with proofs. Provers that choose to take part generate proofs of each block's execution and share them on the network. Nodes that opt in to verifying them can check a proof without the execution-layer state, but in this optional phase they [still re-execute every block](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer). A verified proof is only an extra signal: it doesn't determine fork choice, and validators must not delay block validation or attestation while waiting for one. EIP-8025 does not change consensus validity rules. Letting proofs replace re-execution would be a later step that needs a separate proposal.
 
-EIP-8025 was proposed for the Hegotá upgrade, but the Hegotá planning EIP ([EIP-8081](https://eips.ethereum.org/EIPS/eip-8081)) lists it as declined for inclusion. It remains a draft.
+EIP-8025 was proposed for the Hegotá upgrade but was declined for inclusion, as recorded in the Hegotá planning EIP ([EIP-8081](https://eips.ethereum.org/EIPS/eip-8081)). It remains a draft and is not part of any scheduled upgrade.
 
 ### Implementation status {#implementations}
 
-The [Ethereum Foundation's zkVM tracker](https://zkevm.ethereum.foundation/track) lists the zkVMs that meet its readiness criteria, which include being open source and being a 64-bit RISC-V machine that passes its ISA compliance tests. At the time of writing (November 2026), it lists:
+The [Ethereum Foundation's zkVM tracker](https://zkevm.ethereum.foundation/track) lists the zkVMs that meet its readiness criteria, which include being open source and being a 64-bit RISC-V machine that passes its ISA compliance tests. As of December 2026, it lists:
 
 | Implementation | Architecture |
 |----------------|--------------|
@@ -105,7 +105,7 @@ zkEVM L1 verification connects with several other Ethereum roadmap items:
 
 - **New state tree**: A partitioned binary tree ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), proposed in place of the earlier [Verkle tree](/roadmap/verkle-trees/) design, would enable smaller witnesses for stateless verification and is designed to be easier to prove
 - **[Statelessness](/roadmap/statelessness/)**: zkEVM is a key enabler—with ZK proofs of execution, nodes don't need full state to verify blocks
-- **[PBS](/roadmap/pbs/)**: Enshrined PBS ([ePBS](/roadmap/glamsterdam/#epbs)), scheduled for the Glamsterdam upgrade, restructures the slot so that provers get more time between a block becoming available and the attestation deadline. Block builders could also integrate proof generation, or a separate prover market could emerge
+- **[PBS](/roadmap/pbs/)**: Enshrined PBS ([ePBS](/roadmap/glamsterdam/#epbs)), included in the Glamsterdam upgrade, restructures the slot so that provers get more time between a block becoming available and the attestation deadline. Block builders could also integrate proof generation, or a separate prover market could emerge
 - **[Faster finality](/roadmap/single-slot-finality/)**: Faster proof generation could support faster finality with cryptographic guarantees
 
 <Alert variant="warning">

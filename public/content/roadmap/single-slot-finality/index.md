@@ -1,6 +1,6 @@
 ---
 title: Single slot finality
-description: "Single slot finality was the first proposal to cut Ethereum's time to finality from about 15 minutes to a single slot. Learn how it works, its tradeoffs, and where faster finality research stands now."
+description: "Single slot finality was one of the first proposals to cut Ethereum's time to finality from about 15 minutes to a single slot. Learn how it works, its tradeoffs, and where faster finality research stands now."
 lang: en
 template: roadmap
 ---
@@ -61,7 +61,7 @@ The problem with scaling aggregation by growing the number of validators per sub
 
 No upgrade implementing SSF as described on this page is scheduled. Faster finality research has explored several designs, including three-slot finality (3SF), which the [Lean Ethereum roadmap](https://leanroadmap.org/) lists under faster finality, and [Minimmit](https://arxiv.org/abs/2508.10862), a protocol in which a block can be finalized after a single round of voting.
 
-As of September 2026, the EF Protocol cluster's [current design direction](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality) decouples finality from block production and rebuilds the consensus layer around an available chain and a finality gadget. Specifications and prototypes are underway, and this "decoupled consensus" is the leading headliner candidate for I\*, the fork after Hegotá. A candidate is not a scheduled upgrade: no finality change has been scheduled for any fork. Priorities may also shift, because in November 2026 the EF made post-quantum security its top priority and said other features would have to wait ([source](https://blog.ethereum.org/2026/11/23/pqai-0)).
+In September 2026, the EF Protocol cluster's [design direction](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality) was to decouple finality from block production and rebuild the consensus layer around an available chain and a finality gadget, a design called "decoupled consensus". It was then the leading candidate to headline I\*, the upgrade now named Izar. Priorities have since shifted: in November 2026 the EF made post-quantum security its top priority and said other features would have to wait ([source](https://blog.ethereum.org/2026/11/23/pqai-0)). In December 2026, core developers [ruled out decoupled consensus for the near term](https://forkcast.org/calls/acdc/193/) and [chose PQ Orbit](https://forkcast.org/calls/acdc/194/) ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)), a post-quantum change to how validators vote, as Izar's main feature. No upgrade to speed up finality has been scheduled for any fork.
 
 Finality in seconds remains a long-range goal on the [strawmap](https://strawmap.org/), the draft roadmap for Ethereum's upcoming forks.
 
