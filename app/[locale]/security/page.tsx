@@ -488,7 +488,7 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
           <p>
             {t.rich("page-security-future-description-2", {
               a: linkTo(
-                "https://pq.ethereum.org/roadmap/",
+                "https://pq.ethereum.org/plan/",
                 sections.future.id,
                 "PQAI plan"
               ),
