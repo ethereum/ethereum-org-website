@@ -20,7 +20,7 @@ import path from "path"
 
 import { expect, test } from "@playwright/test"
 
-import { REPLANNED_UPGRADES, upgrades } from "../../../src/data/upgrades"
+import { upgrades } from "../../../src/data/upgrades"
 import type {
   Milestone,
   UpgradeData,
@@ -109,11 +109,12 @@ test.describe("upgrade stage labels", () => {
     expect(missing).toEqual([])
   })
 
-  test("every re-planned upgrade is in the store and has its English note", () => {
-    for (const [slug, replanned] of Object.entries(REPLANNED_UPGRADES)) {
-      expect(upgrades, slug).toHaveProperty(slug)
-      expect(messages, slug).toHaveProperty(replanned!.noteKey)
-    }
+  test("every release note key exists in English", () => {
+    const keys = [...releasesSource.matchAll(/key: "([^"]+)",$/gm)].map(
+      ([, key]) => key
+    )
+    expect(keys.length).toBeGreaterThan(0)
+    expect(keys.filter((key) => !(key in messages))).toEqual([])
   })
 
   test("the EIP-count keys exist in English", () => {

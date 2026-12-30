@@ -1,5 +1,5 @@
 import { generated } from "./generated"
-import { staticUpgrades } from "./static"
+import { RETIRED_UPGRADES, staticUpgrades } from "./static"
 import type { EipStatus, PartialDate, UpgradeData, UpgradeStore } from "./types"
 
 export * from "./types"
@@ -51,17 +51,15 @@ export const upgrades: UpgradeStore = {
 }
 
 /**
- * Upgrades that core developers have re-planned but Forkcast still models as
- * before, so their generated date, status and scope need a label saying so.
- * Remove an entry once the sync brings in the new forks.
+ * One EIP's entry on an upgrade, searching a retired upgrade's successors.
+ * `null` means the upgrade key itself is unknown.
  */
-export const REPLANNED_UPGRADES: Partial<
-  Record<string, { noteKey: string; href: string }>
-> = {
-  hegota: {
-    noteKey: "page-roadmap-hegota-original-plan-note",
-    href: "/roadmap/hegota/#stages",
-  },
+export const findUpgradeEip = (upgrade: string, id: number) => {
+  const slugs = upgrades[upgrade] ? [upgrade] : RETIRED_UPGRADES[upgrade]
+  if (!slugs) return null
+  return slugs
+    .flatMap((slug) => upgrades[slug]?.eips ?? [])
+    .find((eip) => eip.id === id)
 }
 
 /** True only for upgrades Forkcast tracks, not the static pre-Forkcast ones. */

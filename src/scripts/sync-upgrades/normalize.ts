@@ -6,6 +6,7 @@
  * category rather than a confidence level and so becomes `scheduled` plus a
  * flag. Status expresses confidence; kind gets its own field.
  */
+import { RETIRED_UPGRADES } from "@/data/upgrades/static"
 import type {
   EipStatus,
   Milestone,
@@ -360,7 +361,7 @@ const validateForeignKeys = (source: ForkcastSource): void => {
   }
 
   const unknownDevnetKeys = Object.keys(source.devnetLaunches).filter(
-    (id) => !upgradeIds.has(id)
+    (id) => !upgradeIds.has(id) && !(id in RETIRED_UPGRADES)
   )
   if (unknownDevnetKeys.length) {
     throw new ForkcastSyncError(

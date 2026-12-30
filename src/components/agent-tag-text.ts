@@ -23,7 +23,7 @@ import {
 } from "@/data/staking"
 import stakingProducts from "@/data/staking-products.json"
 import tenYearStories, { whatAreAppsStories } from "@/data/tenYearStories"
-import { EIP_STATUS_LABELS, upgrades } from "@/data/upgrades"
+import { EIP_STATUS_LABELS, findUpgradeEip } from "@/data/upgrades"
 
 import {
   CANONICAL_STAKING_TESTNET,
@@ -142,8 +142,8 @@ const videoWatch: AgentTagWriter = async ({ slug, startTime }, text) => {
 
 // Like the chip: no status (descoped or declined) writes nothing.
 const eipTag: AgentTagWriter = ({ upgrade, id }, text) => {
-  if (!upgrades[upgrade]) throw new Error(`unknown upgrade "${upgrade}"`)
-  const eip = upgrades[upgrade].eips.find((e) => e.id === Number(id))
+  const eip = findUpgradeEip(upgrade, Number(id))
+  if (eip === null) throw new Error(`unknown upgrade "${upgrade}"`)
   const label = eip && EIP_STATUS_LABELS[eip.status]
   return label ? `_${text.t("page-roadmap", label.key)}_` : ""
 }

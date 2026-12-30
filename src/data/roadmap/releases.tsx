@@ -7,6 +7,8 @@ import QuizzesHubHeroImage from "@/public/images/heroes/quizzes-hub-hero.png"
 import FusakaImage from "@/public/images/roadmap/roadmap-fusaka.png"
 import GlamsterdamImage from "@/public/images/roadmap/roadmap-glamsterdam.png"
 import PectraImage from "@/public/images/roadmap/roadmap-pectra.png"
+import SecurityImage from "@/public/images/roadmap/roadmap-security.png"
+import UxImage from "@/public/images/roadmap/roadmap-ux.png"
 import BeaconChainImage from "@/public/images/upgrades/core.png"
 
 type TranslationFunction = (key: string) => string
@@ -35,6 +37,13 @@ export interface Release {
   releaseName: string
   content: React.ReactNode | ((t: TranslationFunction) => React.ReactNode)
   href?: string
+  /** A line under the upgrade facts, with its `<a>` tag linked to `href`. */
+  note?: { key: string; href: string }
+}
+
+const HEGOTA_SPLIT_NOTE = {
+  key: "page-roadmap-hegota-split-note",
+  href: "/roadmap/hegota/#stages",
 }
 
 export const getReleasesData = (t: TranslationFunction): Release[] => [
@@ -241,9 +250,10 @@ export const getReleasesData = (t: TranslationFunction): Release[] => [
   },
   {
     image: GuidesHubHeroImage,
-    upgradeSlug: "hegota",
-    releaseName: "Hegotá",
-    href: "/roadmap/hegota/",
+    upgradeSlug: "heze",
+    releaseName: "Heze",
+    href: "/roadmap/hegota/#heze",
+    note: HEGOTA_SPLIT_NOTE,
     content: (
       <>
         <p>
@@ -253,6 +263,36 @@ export const getReleasesData = (t: TranslationFunction): Release[] => [
           <li>{t("page-roadmap-hegota-pq-keys-item-1")}</li>
           <li>{t("page-roadmap-hegota-pq-keys-item-2")}</li>
         </ul>
+      </>
+    ),
+  },
+  {
+    image: SecurityImage,
+    upgradeSlug: "izar",
+    releaseName: "Izar",
+    href: "/roadmap/security/quantum-resistance/#timeline",
+    note: HEGOTA_SPLIT_NOTE,
+    content: (
+      <>
+        <p>
+          <strong>{t("page-roadmap-izar-pq-title")}</strong>
+        </p>
+        <ul>
+          <li>{t("page-roadmap-izar-pq-item-1")}</li>
+          <li>{t("page-roadmap-izar-pq-item-2")}</li>
+        </ul>
+        <p>{t("page-roadmap-izar-scope-note")}</p>
+      </>
+    ),
+  },
+  {
+    image: UxImage,
+    upgradeSlug: "bogota",
+    releaseName: "Bogotá",
+    href: "/roadmap/hegota/#frame-transactions",
+    note: HEGOTA_SPLIT_NOTE,
+    content: (
+      <>
         <p>
           <strong>{t("page-roadmap-hegota-frame-title")}</strong>
         </p>
@@ -261,9 +301,7 @@ export const getReleasesData = (t: TranslationFunction): Release[] => [
           <li>{t("page-roadmap-hegota-frame-item-2")}</li>
           <li>{t("page-roadmap-hegota-frame-item-3")}</li>
         </ul>
-        {/* Hegotá is still `planning` upstream, so the slide must not read as a
-            settled feature list the way a scheduled fork's does. */}
-        <p>{t("page-roadmap-hegota-scope-note")}</p>
+        <p>{t("page-roadmap-bogota-scope-note")}</p>
       </>
     ),
   },
