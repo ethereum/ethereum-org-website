@@ -31,9 +31,9 @@ template: roadmap
 
 1. **التنفيذ**: يقوم مُثبِت بتنفيذ جميع المعاملات في الكتلة، متتبعاً كل تغيير في الحالة
 2. **الإثبات**: يقوم المُثبِت بإنشاء إثبات تشفيري ([<span dir="ltr">SNARK</span> أو <span dir="ltr">STARK</span>](/zero-knowledge-proofs/#types-of-zero-knowledge-proofs)) يشهد على صحة التنفيذ
-3. **التحقق**: يتحقق المُدَقِّقون من الإثبات بدلاً من إعادة تنفيذ المعاملات—وهذا أرخص بكثير من إعادة التنفيذ الكاملة
+3. **التحقق**: سيتحقق المُدَقِّقون في النهاية من الإثبات بدلاً من إعادة تنفيذ المعاملات—وهذا أرخص بكثير من إعادة التنفيذ الكاملة
 
-يظل الضمان الأمني كما هو: إذا كان التنفيذ غير صحيح، فلا يمكن إنشاء إثبات صالح. ولكن الآن، بدلاً من قيام كل عقدة بعمليات حسابية مكلفة، يقوم المُثبِت فقط بذلك—والتحقق رخيص بما يكفي لدرجة أنه لا يقيد حد الغاز.
+يظل الضمان الأمني كما هو: إذا كان التنفيذ غير صحيح، فلا يمكن إنشاء إثبات صالح. بدلاً من قيام كل عقدة بعمليات حسابية مكلفة، سيقوم المُثبِت فقط بذلك—والتحقق رخيص بما يكفي لدرجة أنه لن يقيد حد الغاز.
 
 ### <span dir="ltr">zkEVMs</span> من النوع 1 {#type-1-zkevm}
 
@@ -66,7 +66,7 @@ template: roadmap
 
 التحدي الرئيسي للتحقق من <span dir="ltr">zkEVM</span> في الطبقة 1 (<span dir="ltr">L1</span>) هو السرعة. يتم إنتاج كتل إيثيريوم كل <span dir="ltr">12 ثانية</span>، مما يعني أنه يجب إنشاء الإثباتات ضمن إطار زمني مماثل لتكون مفيدة للإجماع.
 
-يمكن أن تستغرق تطبيقات <span dir="ltr">zkEVM</span> الحالية من دقائق إلى ساعات لإثبات كتلة واحدة. تركز الأبحاث على سد هذه الفجوة من خلال:
+أصبح الإثبات أسرع بكثير: أظهر العديد من مُثبِتي <span dir="ltr">zkVM</span> الذين تم تتبعهم على [<span dir="ltr">Ethproofs</span>](https://ethproofs.org/) إثبات كتل الشبكة الرئيسية في أقل من <span dir="ltr">10 ثوانٍ</span>. ومع ذلك، فإن وقت الإثبات ليس هو نفسه الاستعداد للإجماع. لكي تكون الإثباتات مهمة للإجماع، يجب أيضاً إنتاجها بشكل موثوق لكل كتلة، ومشاركتها عبر الشبكة والتحقق منها في الوقت المناسب. تركز الأبحاث الآن على سد هذه الفجوة وجعل تشغيل الإثبات في الوقت الفعلي ميسور التكلفة، من خلال:
 
 - **التوازي**: توزيع عمل الإثبات عبر أجهزة متعددة
 - **أجهزة متخصصة**: تصميم دوائر وأجهزة محسنة لإثبات المعرفة الصفرية (<span dir="ltr">ZK</span>)
@@ -75,25 +75,29 @@ template: roadmap
 
 ## الأبحاث والتطبيقات الحالية {#current-research}
 
-تمول مؤسسة إيثيريوم أبحاث <span dir="ltr">zkEVM</span> من خلال فريق [رعاة الخصوصية في إيثيريوم (<span dir="ltr">PSE</span>)](https://pse.dev/). تشمل مسارات البحث الرئيسية ما يلي:
+يقود [فريق <span dir="ltr">zkEVM</span>](https://zkevm.ethereum.foundation/) التابع لمؤسسة إيثيريوم هذا العمل. تشمل مسارات البحث الرئيسية ما يلي:
 
 - **الإثبات في الوقت الفعلي**: إنشاء إثباتات كتلة كاملة ضمن خانات مدتها <span dir="ltr">12 ثانية</span>
 - **تكامل العميل**: توحيد الواجهات بين عملاء التنفيذ والمُثبِتين
 - **الحوافز الاقتصادية**: تصميم أسواق مُثبِتين وهياكل رسوم مستدامة
 
+### إثباتات التنفيذ الاختيارية {#optional-execution-proofs}
+
+اقترح فريق <span dir="ltr">zkEVM</span> مقترح [<span dir="ltr">EIP-8025</span>](https://eips.ethereum.org/EIPS/eip-8025) (إثباتات التنفيذ الاختيارية) كخطوة أولى نحو استبدال إعادة التنفيذ بالإثباتات. يقوم المُثبِتون الذين يختارون المشاركة بإنشاء إثباتات لتنفيذ كل كتلة ومشاركتها على الشبكة. يمكن للعقد التي تختار التحقق منها فحص الإثبات بدون حالة طبقة التنفيذ، ولكن في هذه المرحلة الاختيارية [لا يزالون يعيدون تنفيذ كل كتلة](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer). الإثبات الذي تم التحقق منه هو مجرد إشارة إضافية: فهو لا يحدد اختيار التفرع، ويجب على المُدَقِّقين عدم تأخير تدقيق الكتلة أو التصديق أثناء انتظار واحد. لا يغير <span dir="ltr">EIP-8025</span> قواعد صلاحية الإجماع. السماح للإثباتات باستبدال إعادة التنفيذ سيكون خطوة لاحقة تحتاج إلى مقترح منفصل.
+
+تم اقتراح <span dir="ltr">EIP-8025</span> لترقية <span dir="ltr">Hegotá</span> ولكن تم رفض إدراجه، كما هو مسجل في مقترح <span dir="ltr">EIP</span> لتخطيط <span dir="ltr">Hegotá</span> ([<span dir="ltr">EIP-8081</span>](https://eips.ethereum.org/EIPS/eip-8081)). لا يزال مسودة وليس جزءاً من أي ترقية مجدولة.
+
 ### حالة التطبيق {#implementations}
 
-يتم تطوير واختبار العديد من تطبيقات <span dir="ltr">zkVM</span> لإثبات كتلة إيثيريوم:
+يسرد [متتبع <span dir="ltr">zkVM</span> التابع لمؤسسة إيثيريوم](https://zkevm.ethereum.foundation/track) أجهزة <span dir="ltr">zkVM</span> التي تلبي معايير الجاهزية الخاصة به، والتي تشمل كونها مفتوحة المصدر وكونها آلة <span dir="ltr">RISC-V</span> بمعمارية <span dir="ltr">64 بت</span> تجتاز اختبارات الامتثال لـ <span dir="ltr">ISA</span>. اعتباراً من ديسمبر <span dir="ltr">2026</span>، يسرد:
 
-| التطبيق | البنية |
+| التطبيق | المعمارية |
 |----------------|--------------|
-| [<span dir="ltr">OpenVM</span>](https://github.com/openvm-org/openvm) | <span dir="ltr">rv32im</span> |
-| [<span dir="ltr">RISC Zero</span>](https://github.com/risc0/risc0) | <span dir="ltr">rv32im</span> |
-| [<span dir="ltr">Airbender</span>](https://github.com/matter-labs/zksync-airbender) | <span dir="ltr">rv32im</span> |
-| [<span dir="ltr">Jolt</span>](https://github.com/a16z/jolt) | <span dir="ltr">rv32im</span> |
-| [<span dir="ltr">Zisk</span>](https://github.com/0xPolygonHermez/zisk) | <span dir="ltr">rv64ima</span> |
+| [<span dir="ltr">LambdaVM</span>](https://github.com/yetanotherco/lambda_vm) | <span dir="ltr">RV64IM_Zicclsm</span> |
+| [<span dir="ltr">OpenVM</span>](https://github.com/openvm-org/openvm) | <span dir="ltr">RV64IM_Zicclsm</span> |
+| [<span dir="ltr">ZisK</span>](https://github.com/0xPolygonHermez/zisk) | <span dir="ltr">RV64IMFDAC_Zicclsm</span> |
 
-تستخدم هذه الأجهزة الافتراضية القائمة على <span dir="ltr">RISC-V</span> لتنفيذ رمز البايت الخاص بآلة إيثيريوم الافتراضية (<span dir="ltr">EVM</span>)، ثم تقوم بإنشاء إثباتات المعرفة الصفرية (<span dir="ltr">ZK</span>) للتنفيذ الصحيح. يتم تتبع نتائج الاختبارات والتقدم المحدث في [متتبع <span dir="ltr">zkVM</span> التابع لمؤسسة إيثيريوم](https://zkevm.ethereum.foundation/zkvm-tracker).
+تستخدم هذه الأجهزة الافتراضية القائمة على <span dir="ltr">RISC-V</span> لتنفيذ رمز البايت الخاص بآلة إيثيريوم الافتراضية (<span dir="ltr">EVM</span>)، ثم تقوم بإنشاء إثباتات المعرفة الصفرية (<span dir="ltr">ZK</span>) للتنفيذ الصحيح. توجد نتائج الاختبارات المحدثة على المتتبع، ويتم تتبع أداء الإثبات لهذه الأجهزة وغيرها من أجهزة <span dir="ltr">zkVM</span> على [<span dir="ltr">Ethproofs</span>](https://ethproofs.org/).
 
 ## كيف تتوافق <span dir="ltr">zkEVM</span> مع الترقيات الأخرى {#related-upgrades}
 
@@ -101,14 +105,14 @@ template: roadmap
 
 - **شجرة حالة جديدة**: شجرة ثنائية مجزأة ([<span dir="ltr">EIP-8297</span>](https://eips.ethereum.org/EIPS/eip-8297))، مقترحة بدلاً من تصميم [شجرة فيركل](/roadmap/verkle-trees/) السابق، ستمكن من استخدام شهود أصغر للتحقق في ظل انعدام الحالة وهي مصممة لتكون أسهل في الإثبات
 - **[انعدام الحالة](/roadmap/statelessness/)**: تعد <span dir="ltr">zkEVM</span> عامل تمكين رئيسي—مع إثباتات المعرفة الصفرية (<span dir="ltr">ZK</span>) للتنفيذ، لا تحتاج العقد إلى الحالة الكاملة للتحقق من الكتل
-- **[<span dir="ltr">PBS</span>](/roadmap/pbs/)**: يمكن لبناة الكتل دمج إنشاء الإثباتات، أو قد يظهر سوق منفصل للمُثبِتين
-- **[نهائية الخانة الواحدة](/roadmap/single-slot-finality/)**: يمكن أن يتيح إنشاء الإثباتات بشكل أسرع نهائية الخانة الواحدة مع ضمانات تشفيرية
+- **[<span dir="ltr">PBS</span>](/roadmap/pbs/)**: يعيد <span dir="ltr">PBS</span> المكرس ([<span dir="ltr">ePBS</span>](/roadmap/glamsterdam/#epbs))، المضمن في ترقية غلامستردام، هيكلة الخانة بحيث يحصل المُثبِتون على مزيد من الوقت بين توفر الكتلة والموعد النهائي للتصديق. يمكن لمنشئي الكتل أيضاً دمج إنشاء الإثباتات، أو قد يظهر سوق منفصل للمُثبِتين
+- **[نهائية أسرع](/roadmap/single-slot-finality/)**: يمكن أن يدعم إنشاء الإثباتات بشكل أسرع نهائية أسرع مع ضمانات تشفيرية
 
 <Alert variant="warning">
 <AlertEmoji text="🧪" />
 <AlertContent>
 <AlertDescription>
-لا يزال التحقق من <span dir="ltr">zkEVM</span> في الطبقة 1 (<span dir="ltr">L1</span>) قيد البحث النشط ولم يتم دمجه بعد في عملاء إيثيريوم في مرحلة الإنتاج.
+لا يزال التحقق من <span dir="ltr">zkEVM</span> في الطبقة 1 (<span dir="ltr">L1</span>) قيد البحث النشط ولم يتم دمجه بعد في عملاء إيثيريوم في مرحلة الإنتاج. تم اقتراح إثباتات التنفيذ الاختيارية (<span dir="ltr">EIP-8025</span>) كخطوة أولى، ولكنها غير مجدولة لترقية الشبكة.
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -117,6 +121,8 @@ template: roadmap
 
 - [مؤسسة <span dir="ltr">zkEVM</span>](https://zkevm.ethereum.foundation) - مركز أبحاث <span dir="ltr">zkEVM</span> الرسمي التابع لمؤسسة إيثيريوم
 - [<span dir="ltr">Ethproofs</span>](https://ethproofs.org/) - تتبع السباق لإثبات إيثيريوم في الوقت الفعلي
+- [<span dir="ltr">EIP-8025</span>: إثباتات التنفيذ الاختيارية](https://eips.ethereum.org/EIPS/eip-8025) - المواصفات الفنية
+- [<span dir="ltr">EIP-8025</span>: جلب إثباتات التنفيذ الاختيارية إلى <span dir="ltr">Hegotá</span>](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) - فريق <span dir="ltr">zkEVM</span> التابع لمؤسسة إيثيريوم
 - [<span dir="ltr">zkevm.fyi</span>](https://zkevm.fyi) - كتاب تقني حول <span dir="ltr">zkEVM</span> للطبقة 1 (<span dir="ltr">L1</span>)
 - [مواصفات <span dir="ltr">zkEVM</span> من <span dir="ltr">PSE</span>](https://github.com/privacy-scaling-explorations/zkevm-specs) - المواصفات التقنية
 - [<span dir="ltr">The Verge</span>](https://vitalik.eth.limo/general/2024/10/23/futures4.html) - نظرة عامة من فيتاليك على تحسينات التحقق
