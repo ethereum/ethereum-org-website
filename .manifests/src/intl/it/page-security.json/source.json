@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-security.json",
-  "generatedAt": "2026-12-21T02:33:00.617Z",
-  "rootHash": "19bef9fae849",
+  "generatedAt": "2026-12-30T14:33:13.552Z",
+  "rootHash": "e722126960d5",
   "tree": {
-    "contentHash": "4a26430b2ef5",
+    "contentHash": "5602bf23994d",
     "anchorHash": "31328c53e74a",
     "children": {
       "page-security-meta-title": {
@@ -294,7 +294,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-security-walkaway-users-description": {
-        "contentHash": "19cf9c085475",
+        "contentHash": "21bbbb463c3e",
         "anchorHash": "e3b0c44298fc"
       },
       "page-security-layers-title": {
@@ -390,11 +390,11 @@
         }
       },
       "page-security-future-description-2": {
-        "contentHash": "f97de1165623",
+        "contentHash": "665d73c4d1b7",
         "anchorHash": "4b9f7d802648",
         "children": {
           "prose:0": {
-            "contentHash": "77db2af52c98",
+            "contentHash": "c09b75a686ad",
             "anchorHash": "e3b0c44298fc"
           }
         }
@@ -408,7 +408,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-security-future-nothing-description": {
-        "contentHash": "ffb2e5ac0535",
+        "contentHash": "1bab2da2613d",
         "anchorHash": "e3b0c44298fc"
       },
       "page-security-future-scam-title": {
@@ -636,5 +636,5 @@
       "page-security-pathway-online-description"
     ]
   },
-  "sourceCommitSha": "06bc72991163f37f2cd8e0916dfd9ae0ee614aff"
+  "sourceCommitSha": "20e8450d9adf21c429993ad2aae9a67c24741bf1"
 }

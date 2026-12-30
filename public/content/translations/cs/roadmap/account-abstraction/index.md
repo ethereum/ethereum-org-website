@@ -61,7 +61,7 @@ V současné době je implementace peněženek s chytrými kontrakty náročná,
 
 [EIP-7702](/roadmap/pectra/7702/) byl spuštěn s upgradem Pectra 7. května 2025, což umožňuje stávajícím EOA používat kód chytrých kontraktů. EIP-4337 byl široce přijat; [nástěnka adopce ERC-4337](https://www.bundlebear.com/erc4337-overview/all) sleduje aktuální využití.
 
-Dalším krokem jsou [rámcové transakce](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), které umožňují účtu, aby se sám rozhodl, co se počítá jako platná transakce a jak je placen její gas. Rámcové transakce jsou v současné době naplánovány pro upgrade Hegotá, který zatím nemá datum aktivace.
+Dalším krokem jsou [rámcové transakce](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), které umožňují účtu, aby se sám rozhodl, co se počítá jako platná transakce a jak je placen její gas. Rámcové transakce jsou v současné době naplánovány pro připravovaný upgrade Bogotá, který zatím nemá potvrzené datum aktivace.
 
 ## Další čtení {#further-reading}
 

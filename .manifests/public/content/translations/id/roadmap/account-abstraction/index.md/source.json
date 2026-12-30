@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/account-abstraction/index.md",
-  "generatedAt": "2026-12-20T15:16:21.238Z",
-  "rootHash": "d4b6c3b6f184",
+  "generatedAt": "2026-12-30T14:49:29.032Z",
+  "rootHash": "f05a7a13707d",
   "tree": {
-    "contentHash": "e9735ae8fc88",
+    "contentHash": "ac9be7aa1c82",
     "anchorHash": "cbedb10637db",
     "children": {
       "frontmatter:title": {
@@ -193,7 +193,7 @@
         ]
       },
       "current-progress": {
-        "contentHash": "391741502af0",
+        "contentHash": "ff4c8e0508e7",
         "anchorHash": "aaaba4e226e7",
         "labelHash": "46814fcae9de",
         "children": {
@@ -230,7 +230,7 @@
             "anchorHash": "d633316f659e"
           },
           "prose:7": {
-            "contentHash": "b08d8593c818",
+            "contentHash": "7a43ea3bc358",
             "anchorHash": "e3b0c44298fc"
           }
         },
@@ -365,5 +365,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "0434b3a79565a46319c2450e3db22968335b18ce"
+  "sourceCommitSha": "20e8450d9adf21c429993ad2aae9a67c24741bf1"
 }

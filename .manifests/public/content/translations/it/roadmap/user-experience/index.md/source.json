@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/user-experience/index.md",
-  "generatedAt": "2026-12-20T15:31:59.723Z",
-  "rootHash": "4203bdabc497",
+  "generatedAt": "2026-12-30T14:48:25.532Z",
+  "rootHash": "2826906668cf",
   "tree": {
-    "contentHash": "2902623bd5ea",
+    "contentHash": "c46b6ee742fd",
     "anchorHash": "a77a030d9b14",
     "children": {
       "frontmatter:title": {
@@ -198,7 +198,7 @@
         ]
       },
       "current-progress": {
-        "contentHash": "3b503c4f27e5",
+        "contentHash": "07073468d010",
         "anchorHash": "81edc9f85f0b",
         "labelHash": "46814fcae9de",
         "children": {
@@ -231,7 +231,7 @@
             "anchorHash": "d633316f659e"
           },
           "prose:10": {
-            "contentHash": "325f2d691d30",
+            "contentHash": "7bc7b53a7aa1",
             "anchorHash": "e3b0c44298fc"
           },
           "link:3": {
@@ -306,5 +306,5 @@
       "current-progress"
     ]
   },
-  "sourceCommitSha": "0434b3a79565a46319c2450e3db22968335b18ce"
+  "sourceCommitSha": "20e8450d9adf21c429993ad2aae9a67c24741bf1"
 }

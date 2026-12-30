@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-security-ethereum.json",
-  "generatedAt": "2026-12-21T02:32:24.570Z",
-  "rootHash": "9e84676326cf",
+  "generatedAt": "2026-12-30T14:34:16.870Z",
+  "rootHash": "2605f8f6b73f",
   "tree": {
-    "contentHash": "bb75131735c7",
+    "contentHash": "26c3952f18d5",
     "anchorHash": "b62ce1e55d91",
     "children": {
       "page-security-ethereum-meta-title": {
@@ -512,11 +512,11 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-security-ethereum-next-description-2": {
-        "contentHash": "77803b163dbd",
+        "contentHash": "d7854654dd66",
         "anchorHash": "4b9f7d802648",
         "children": {
           "prose:0": {
-            "contentHash": "45892decbbe0",
+            "contentHash": "12658ce80878",
             "anchorHash": "e3b0c44298fc"
           }
         }
@@ -685,5 +685,5 @@
       "page-security-ethereum-pathway-scams-description"
     ]
   },
-  "sourceCommitSha": "06bc72991163f37f2cd8e0916dfd9ae0ee614aff"
+  "sourceCommitSha": "20e8450d9adf21c429993ad2aae9a67c24741bf1"
 }
