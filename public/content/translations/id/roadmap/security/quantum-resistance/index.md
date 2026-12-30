@@ -36,7 +36,7 @@ Ethereum berencana untuk mengganti bagian-bagian yang berisiko dengan metode ber
 
 ### Melindungi akun {#protecting-accounts}
 
-Peningkatan yang direncanakan akan memungkinkan dompet menambahkan jenis tanda tangan baru, termasuk yang tahan kuantum. Salah satu tujuannya adalah agar orang-orang tetap menggunakan akun yang ada dan mengubah cara pengamanannya, alih-alih memindahkan setiap token ke alamat baru. Dukungan akan bervariasi antara dompet dan jenis akun. Menambahkan jenis tanda tangan baru saja tidak cukup: kunci asli akun juga harus dipensiunkan agar tidak dapat melewati kunci yang baru. Perubahan yang [direncanakan untuk peningkatan Bogotá](/roadmap/hegota/#other-scheduled-changes) dirancang untuk memungkinkan hal tersebut. Beberapa aplikasi, seperti protokol DeFi dan jembatan, mungkin juga memerlukan pembaruan keamanan mereka sendiri.
+Peningkatan yang direncanakan akan memungkinkan dompet menambahkan jenis tanda tangan baru, termasuk yang tahan kuantum. Salah satu tujuannya adalah agar orang-orang tetap menggunakan akun yang ada dan mengubah cara pengamanannya, alih-alih memindahkan setiap token ke alamat baru. Dukungan akan bervariasi antara dompet dan jenis akun. Menambahkan jenis tanda tangan baru saja tidak cukup: kunci asli akun juga harus dipensiunkan agar tidak dapat melewati kunci yang baru. Perubahan yang [direncanakan untuk peningkatan Bogotá](/roadmap/hegota/#other-scheduled-changes) dirancang untuk memungkinkan hal tersebut. Beberapa aplikasi, seperti protokol DeFi dan bridge, mungkin juga memerlukan pembaruan keamanan mereka sendiri.
 
 ### Melindungi jaringan {#protecting-the-network}
 
@@ -44,7 +44,7 @@ Validator akan beralih ke tanda tangan tahan kuantum. Tanda tangan ini jauh lebi
 
 ### Melindungi jaringan penskalaan {#protecting-scaling-networks}
 
-Jaringan [lapisan 2](/layer-2/) memublikasikan data ke Ethereum sehingga siapa pun dapat memeriksanya. Metode yang digunakan Ethereum untuk memverifikasi data tersebut, [komitmen KZG](/roadmap/danksharding/#what-is-kzg), dapat diretas oleh komputer kuantum, sehingga rencananya adalah untuk menggantinya. Setiap jaringan lapisan 2 juga perlu meningkatkan sistemnya sendiri, seperti jembatan dan kunci admin.
+Jaringan [lapisan 2](/layer-2/) memublikasikan data ke Ethereum sehingga siapa pun dapat memeriksanya. Metode yang digunakan Ethereum untuk memverifikasi data tersebut, [komitmen KZG](/roadmap/danksharding/#what-is-kzg), dapat diretas oleh komputer kuantum, sehingga rencananya adalah untuk menggantinya. Setiap jaringan lapisan 2 juga perlu meningkatkan sistemnya sendiri, seperti bridge dan kunci admin.
 
 ## Kapan perubahan akan terjadi? {#timeline}
 
@@ -57,14 +57,14 @@ Dua tanggal telah dijadwalkan:
 
 Peningkatan setelah Glamsterdam belum memiliki tanggal pasti. Forkcast memproyeksikan kuartal pertama tahun 2027 untuk Heze dan Izar, tetapi itu adalah perkiraan kerja, bukan keputusan. Per [panggilan pengembang inti pada 29 Desember 2026](https://forkcast.org/calls/acde/252/), urutan yang direncanakan adalah:
 
-- **Heze, dengan pendamping lapisan eksekusi (tanggal terbuka)**: Validator dan pembangun blok dapat mendaftarkan kunci tahan kuantum, yang dikenal sebagai kunci leanXMSS ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Ini mempersiapkan peralihan, tetapi tidak mengubah cara siapa pun menandatangani. Percabangan pendamping belum memiliki nama.
-- **Izar (tanggal terbuka)**: Validator beralih ke tanda tangan tahan kuantum. Pengembang inti [menjadwalkan PQ Orbit untuk Izar](https://forkcast.org/calls/acdc/194/) pada 22 Desember 2026. PQ Orbit ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)) adalah desain sementara, dan masih berupa draf. Berdasarkan draf tersebut:
+- **Heze, dengan pendamping lapisan eksekusi (tanggal belum ditentukan)**: Validator dan pembangun blok dapat mendaftarkan kunci tahan kuantum, yang dikenal sebagai kunci leanXMSS ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Ini mempersiapkan peralihan, tetapi tidak mengubah cara siapa pun menandatangani. Percabangan pendamping belum memiliki nama.
+- **Izar (tanggal belum ditentukan)**: Validator beralih ke tanda tangan tahan kuantum. Pengembang inti [menjadwalkan PQ Orbit untuk Izar](https://forkcast.org/calls/acdc/194/) pada 22 Desember 2026. PQ Orbit ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)) adalah desain sementara, dan masih berupa draf. Berdasarkan draf tersebut:
   - Validator menandatangani dengan tanda tangan leanXMSS berbasis hash, yang tidak digabungkan menjadi satu bukti. Untuk menjaga blok tetap dapat dikelola, hanya validator terbesar dan sampel bergilir dari sisanya yang memilih di setiap [Epok](/glossary/#epoch).
   - Kunci validator saat ini (BLS) dimatikan. Untuk tetap aktif, validator memerlukan pendaftaran kunci yang difinalisasi atau konsolidasi yang valid ke validator lain. Yang lain dikeluarkan. Batas waktu pendaftaran dan aturan untuk pendaftaran terlambat masih terbuka.
   - Komite sinkronisasi, yang diandalkan oleh klien ringan saat ini, dihapus. Penggantinya belum diputuskan.
 - **Bogotá (target kerja: akhir kuartal pertama atau awal kuartal kedua tahun 2027)**: Transaksi bingkai ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)) memungkinkan akun memilih ikut serta dalam tanda tangan tahan kuantum. Akun tidak dipindahkan secara otomatis, dan dompet harus menambahkan dukungan terlebih dahulu. Pengembang inti mempertahankan target ini pada panggilan 29 Desember, tetapi ini bukan tanggal pasti.
 
-Beberapa pekerjaan belum ditugaskan ke peningkatan:
+Beberapa pekerjaan belum ditetapkan untuk peningkatan mana pun:
 
 - **Menggabungkan tanda tangan**: Setelah leanVM, perangkat lunak yang menggabungkan banyak tanda tangan menjadi satu bukti, siap, tujuannya adalah agar semua validator memilih di setiap Epok lagi. Tim yang membangunnya memperkirakan bahwa leanVM akan siap pada akhir Juli 2027, setelah verifikasi formal dan audit. Itu bukan tanggal peningkatan.
 - **Tanda tangan data dan pengguna**: Para peneliti juga berencana untuk mengganti komitmen KZG dengan komitmen data berbasis hash, dan untuk menggabungkan tanda tangan pengguna. Ini bisa tiba di peningkatan yang berbeda.
@@ -85,7 +85,7 @@ Jika Anda memegang ETH dalam jumlah yang signifikan, atau memegang kunci untuk o
 
 Ada pembaruan klien yang harus diinstal sebelum 7 Januari dan 26 Januari 2027: [periksa pemberitahuan untuk validator](/staking/#validator-notice).
 
-Pendaftaran kunci pasca-kuantum belum ditayangkan, jadi tidak ada yang perlu didaftarkan saat ini. Berdasarkan draf Izar saat ini, validator akan memerlukan kunci yang terdaftar atau konsolidasi yang valid untuk tetap aktif. [Lihat siapa yang mendaftarkan kunci dan apa yang masih terbuka](/roadmap/hegota/#registration).
+Pendaftaran kunci pasca-kuantum belum aktif, jadi tidak ada yang perlu didaftarkan saat ini. Berdasarkan draf Izar saat ini, validator akan memerlukan kunci yang terdaftar atau konsolidasi yang valid untuk tetap aktif. [Lihat siapa yang mendaftarkan kunci dan apa yang masih terbuka](/roadmap/hegota/#registration).
 
 ### Jika Anda membangun di Ethereum {#developers}
 
@@ -143,6 +143,6 @@ Beralih akun akan melindungi apa yang dikendalikan oleh akun tersebut. Aplikasi,
 
 - [pq.ethereum.org](https://pq.ethereum.org) - _Ethereum Foundation_: rencana, kemajuan, dan penelitian tentang pekerjaan pascakuantum Ethereum
 - [Pelacak transisi PQAI](https://forkcast.org/pqai/) - _Forkcast_: status peningkatan dan proposal
-- [PQAI #0: Mempersiapkan Ethereum untuk dunia pasca-kuantum, pasca-AI](https://blog.ethereum.org/2026/11/23/pqai-0) - _Yayasan Ethereum_: mengapa pekerjaan ini dilakukan sekarang
+- [PQAI #0: Preparing Ethereum for a post-quantum, post-AI world](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_: mengapa pekerjaan ini dilakukan sekarang
 - [Mempersiapkan Ethereum untuk AI tingkat lanjut](/roadmap/security/ai-resilience/): bagaimana Ethereum memperkuat perangkat lunak dan kriptografinya terhadap kemajuan AI
 - [Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) - _Google Quantum AI_: perkiraan komputer kuantum yang dibutuhkan untuk memecahkan tanda tangan saat ini

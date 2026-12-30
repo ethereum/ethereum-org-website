@@ -37,7 +37,7 @@ Các trình xác thực có thông tin xác thực rút tiền `0x01` hoặc `0x
 
 Việc đăng ký chưa diễn ra. [Kiểm tra thông báo dành cho các trình xác thực](/staking/#validator-notice).
 
-## Giao dịch khung {#frame-transactions}
+## Giao dịch khung, được lên kế hoạch cho Bogotá {#frame-transactions}
 
 <EipTag upgrade="bogota" id={8141} />
 
@@ -49,7 +49,7 @@ Hầu hết các tài khoản Ethereum hiện nay đều dựa vào chữ ký t�
 
 Các ví và giao dịch hiện tại không tự động trở nên kháng lượng tử khi Bogotá kích hoạt. Các tài khoản phải chọn tham gia, các ví sẽ cần hỗ trợ loại giao dịch mới và các cơ chế di chuyển, và các ứng dụng dựa trên chữ ký tài khoản ban đầu có thể cần thay đổi. Đối với quá trình chuyển đổi mạng lưới rộng hơn, hãy xem [kế hoạch hậu lượng tử của Ethereum](https://pq.ethereum.org/plan/).
 
-## Các thay đổi khác đã được lên lịch {#other-scheduled-changes}
+## Các thay đổi khác được lên kế hoạch cho Bogotá {#other-scheduled-changes}
 
 Việc áp dụng một loại chữ ký mới và ngừng hoạt động khóa cũ là các bước riêng biệt. Khóa ban đầu của một tài khoản có thể được sử dụng trong các giao dịch và trong các hợp đồng kiểm tra chữ ký, và mỗi con đường đều có đề xuất riêng.
 
@@ -63,7 +63,7 @@ Một đề xuất xa hơn, VOUCH ([EIP-8565](https://eips.ethereum.org/EIPS/eip
 
 Thay đổi này không loại bỏ `SELFDESTRUCT`. Các nhà phát triển cốt lõi [đã từ bỏ kế hoạch vô hiệu hóa nó](https://forkcast.org/calls/acde/252/) (EIP-4758) khỏi bản nâng cấp này. Thay vào đó, [bản nháp EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) thêm một quy tắc hẹp hơn, hiện chưa có hiệu lực: nếu tài khoản gửi một giao dịch khung gọi `SELFDESTRUCT`, nó sẽ giữ lại nonce, mã và lưu trữ của mình, trong khi số dư của nó vẫn sẽ chuyển đến người thụ hưởng. Mọi tài khoản khác sẽ hoạt động như hiện tại.
 
-## Còn gì khác trong Hegotá {#scope}
+## Quyết định về phạm vi và thử nghiệm {#scope}
 
 Các nguồn cũ hơn vẫn mô tả Hegotá là một bản nâng cấp, bao gồm [Hegotá meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081), có trước quyết định ngày 29 tháng 12. Khi chúng khác với [kế hoạch đã được sửa đổi](#stages), cuộc gọi của nhà phát triển cốt lõi là mới hơn. Forkcast hiện theo dõi [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) và [Bogotá](https://forkcast.org/upgrade/bogota/) như các bản nâng cấp riêng biệt.
 

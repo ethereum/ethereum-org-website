@@ -130,7 +130,7 @@
   "page-roadmap-izar-pq-item-1": "Chuyển đổi các trình xác thực sang chữ ký dựa trên mã băm với một thiết kế tạm thời có tên là PQ Orbit",
   "page-roadmap-izar-pq-item-2": "Theo bản dự thảo hiện tại, một trình xác thực không có khóa hậu lượng tử đã đăng ký hoặc một sự hợp nhất hợp lệ sẽ bị thoát",
   "page-roadmap-izar-scope-note": "PQ Orbit (EIP-8558) vẫn là một bản dự thảo, vì vậy các quy tắc này có thể thay đổi.",
-  "page-roadmap-bogota-scope-note": "Phạm vi chưa phải là cuối cùng. Các thay đổi Tài khoản khác, chẳng hạn như ngừng sử dụng khóa ban đầu của một Tài khoản, được lên kế hoạch cùng với các giao dịch Frame.",
+  "page-roadmap-bogota-scope-note": "Phạm vi chưa phải là cuối cùng. Các thay đổi tài khoản khác, chẳng hạn như ngừng sử dụng khóa ban đầu của một tài khoản, được lên kế hoạch cùng với các giao dịch khung.",
   "page-roadmap-upgrade-status-heading": "Trạng thái nâng cấp",
   "page-roadmap-upgrade-status-phase-devnet": "Thử nghiệm trên các mạng phát triển",
   "page-roadmap-upgrade-status-target": "Dự kiến trên Mạng chính",

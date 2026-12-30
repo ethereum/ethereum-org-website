@@ -80,7 +80,7 @@ Ethereum inaendeshwa kwenye [wateja kadhaa waliojengwa kwa kujitegemea](/develop
 
 Ustahimilivu wa AI unashiriki ratiba yake na [kuhamia kwenye kriptografia salama kwa kwanta](/roadmap/security/quantum-resistance/#timeline). Haya ni malengo kwa mtandao, si ahadi au tarehe za mwisho kwa watumiaji wa mkoba, na yanaweza kubadilika.
 
-- **Heze, kisha Izar (tarehe wazi):** Heze na mshirika wa tabaka la utekelezaji huruhusu wathibitishaji kusajili funguo zinazokinza kwanta. Izar imepangwa kubadilisha wathibitishaji kwenda kwao&#x2060;<sup>[[11]](#further-reading)</sup>
+- **Heze, kisha Izar (tarehe hazijapangwa):** Heze na mshirika wa tabaka la utekelezaji huruhusu wathibitishaji kusajili funguo zinazokinza kwanta. Izar imepangwa kuwahamisha wathibitishaji kwenye funguo hizo&#x2060;<sup>[[11]](#further-reading)</sup>
 - **Bogotá (lengo la kazi: mwishoni mwa robo ya kwanza au mwanzoni mwa robo ya pili ya 2027):** uboreshaji huu umepangwa kuruhusu akaunti kuchagua kutumia sahihi zinazokinza kwanta. Wasanidi wakuu walidumisha lengo hili tarehe 29 Desemba 2026, lakini si tarehe iliyothibitishwa&#x2060;<sup>[[11]](#further-reading)</sup>
 - **Nusu ya kwanza ya 2027 (lengo la Ethlabs):** lengo ambalo Ethlabs iliweka tarehe 8 Desemba 2026 kwa safu ya msingi ya Ethereum ya baada ya kwanta, yenye ustahimilivu dhidi ya AI. Haimaanishi kwamba kila mkoba, programu na mtandao wa tabaka la 2 utakuwa umehamia kufikia wakati huo&#x2060;<sup>[[8]](#further-reading)</sup>
 

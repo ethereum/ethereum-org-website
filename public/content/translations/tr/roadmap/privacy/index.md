@@ -47,7 +47,7 @@ Bir işlem gönderildikten sonra, zincir içi kaydedilmeden önce onu gözlemley
 
 [**EIP-8141 (Çerçeve İşlemler)**](https://eips.ethereum.org/EIPS/eip-8141), işlemleri imza doğrulaması ve ücret yetkilendirmesi ile asıl işlem talimatları için bölümlere ayıran yeni bir işlem türü sunar. Çerçeve işlemler, [akıllı hesapların](/roadmap/account-abstraction/) kendi imza şemalarını tanımlamasına ve gaz ücretlerini karşılamak için harici sözleşmeler kullanmasına olanak tanır. Bellek havuzundaki katı korumalı alan (sandboxing) kuralları, bu işlemlerin ağı hizmet reddi (denial-of-service) saldırılarına açmasını engeller.
 
-Çerçeve işlemler, yaklaşan [Glamsterdam yükseltmesinden](/roadmap/glamsterdam/) sonraki [planlanan Bogotá yükseltmesi](/roadmap/hegota/#frame-transactions) için programlanmıştır. Çerçeve işlemleri ayrıca hesapların [kuantum dirençli imzaları](/roadmap/security/quantum-resistance/#protecting-accounts) doğrulamasına da olanak tanıyabilir. Bir ödemenin nasıl yetkilendirildiğini değiştirmek, tek başına göndericiyi veya tutarı gizlemez.
+Çerçeve işlemler, yaklaşan [Glamsterdam yükseltmesinden](/roadmap/glamsterdam/) sonraki [planlanan Bogotá yükseltmesi](/roadmap/hegota/#frame-transactions) için takvime alınmıştır. Çerçeve işlemleri ayrıca hesapların [kuantum dirençli imzaları](/roadmap/security/quantum-resistance/#protecting-accounts) doğrulamasına da olanak tanıyabilir. Bir ödemenin nasıl yetkilendirildiğini değiştirmek, tek başına göndericiyi veya tutarı gizlemez.
 
 <ExpandableCard title="Çerçeve işlemler (EIP-8141) gizliliği nasıl sağlar?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 
@@ -113,7 +113,7 @@ Ethereum'da gizlilik gelişiminin yönü, tek bir organizasyondan ziyade ekosist
 
 Ethereum'da gizlilik üzerine araştırma ve geliştirme, ekosistem genelinde düzinelerce ekibi kapsar. Protokol yükseltmeleri, erişim katmanı çözümleri, kimlik altyapısı ve uyumluluk bilincine sahip araçlar üzerinde çalışmalar ilerlemektedir.
 
-**Protokol yükseltmeleri**: EIP-8141 (Çerçeve İşlemleri), [Glamsterdam](/roadmap/glamsterdam/)'dan sonraki [planlanan Bogotá yükseltmesi](/roadmap/hegota/#frame-transactions) için programlanmıştır. EIP-7805 (FOCIL), Aralık 2026'da Hegotá için reddedildi. EIP-8250 (Anahtarlı Nonce'lar) aktif geliştirme aşamasındadır ve EIP-8182 (Protokol Düzeyinde Korumalı Havuzlar) açık bir tekliftir. Buna paralel olarak, çok partili şifrelenmiş akıllı sözleşmeleri mümkün kılmak için FHE yardımcı işlemcileri etrafındaki araştırmalar olgunlaşmaktadır.
+**Protokol yükseltmeleri**: EIP-8141 (Çerçeve İşlemleri), [Glamsterdam](/roadmap/glamsterdam/)'dan sonraki [planlanan Bogotá yükseltmesi](/roadmap/hegota/#frame-transactions) için takvime alınmıştır. EIP-7805 (FOCIL), Aralık 2026'da Hegotá için reddedildi. EIP-8250 (Anahtarlı Nonce'lar) aktif geliştirme aşamasındadır ve EIP-8182 (Protokol Düzeyinde Korumalı Havuzlar) açık bir tekliftir. Buna paralel olarak, çok partili şifrelenmiş akıllı sözleşmeleri mümkün kılmak için FHE yardımcı işlemcileri etrafındaki araştırmalar olgunlaşmaktadır.
 
 **Erişim katmanı**: PIR araştırması, altyapı ekipleri tarafından test edilen [Raven](https://github.com/hisoka-io/raven) gibi aktif uygulamalarla ilerlemektedir. Kohaku cüzdan SDK'sı, gizliliği koruyan cüzdanlar için açık kaynaklı bir referans olarak geliştirilme aşamasındadır.
 

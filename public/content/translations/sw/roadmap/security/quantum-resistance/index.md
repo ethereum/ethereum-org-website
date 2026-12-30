@@ -36,11 +36,11 @@ Ethereum inapanga kubadilisha sehemu zilizo hatarini na mbinu zinazotegemea uten
 
 ### Kulinda akaunti {#protecting-accounts}
 
-Usasishaji uliopangwa utaruhusu mikoba kuongeza aina mpya za sahihi, zikiwemo zile zinazokinza kwanta. Lengo moja ni kuruhusu watu kuweka akaunti iliyopo na kubadilisha jinsi inavyolindwa, badala ya kuhamisha kila tokeni kwenye anwani mpya. Usaidizi utatofautiana kati ya mikoba na aina za akaunti. Kuongeza aina mpya ya sahihi hakutoshi peke yake: ufunguo wa asili wa akaunti pia unapaswa kustaafishwa ili usiweze kukwepa ule mpya. Mabadiliko [yaliyopangwa kwa usasishaji wa Bogotá](/roadmap/hegota/#other-scheduled-changes) yameundwa kufanya hilo liwezekane. Baadhi ya programu, kama vile itifaki za DeFi na madaraja, zinaweza pia kuhitaji masasisho yao ya usalama.
+Usasishaji uliopangwa utaruhusu mikoba kuongeza aina mpya za sahihi, zikiwemo zile zinazostahimili kwanta. Lengo moja ni kuruhusu watu kuweka akaunti iliyopo na kubadilisha jinsi inavyolindwa, badala ya kuhamisha kila tokeni kwenye anwani mpya. Usaidizi utatofautiana kati ya mikoba na aina za akaunti. Kuongeza aina mpya ya sahihi hakutoshi peke yake: ufunguo wa asili wa akaunti pia unapaswa kustaafishwa ili usiweze kukwepa ule mpya. Mabadiliko [yaliyopangwa kwa usasishaji wa Bogotá](/roadmap/hegota/#other-scheduled-changes) yameundwa kufanya hilo liwezekane. Baadhi ya programu, kama vile itifaki za DeFi na madaraja, zinaweza pia kuhitaji masasisho yao ya usalama.
 
 ### Kulinda mtandao {#protecting-the-network}
 
-Wathibitishaji watahamia kwenye sahihi zinazokinza kwanta. Hizi ni kubwa zaidi kuliko za leo, na wathibitishaji hutia sahihi kura kila wakati. Ili kuweka mtandao ukiendelea vizuri, watafiti wanaunda njia ya kuchanganya sahihi nyingi kuwa uthibitisho mmoja mdogo ambao mtu yeyote anaweza kuangalia. Hadi hilo litakapokuwa tayari, mpango ni kwa [wathibitishaji wachache kupiga kura kwa wakati mmoja](#timeline).
+Wathibitishaji watahamia kwenye sahihi zinazostahimili kwanta. Hizi ni kubwa zaidi kuliko za leo, na wathibitishaji hutia sahihi kura kila wakati. Ili kuweka mtandao ukiendelea vizuri, watafiti wanaunda njia ya kuchanganya sahihi nyingi kuwa uthibitisho mmoja mdogo ambao mtu yeyote anaweza kuangalia. Hadi hilo litakapokuwa tayari, mpango ni kwa [wathibitishaji wachache kupiga kura kwa wakati mmoja](#timeline).
 
 ### Kulinda mitandao ya kuongeza uwezo {#protecting-scaling-networks}
 
@@ -57,8 +57,8 @@ Tarehe mbili zimepangwa:
 
 Masasisho baada ya Glamsterdam hayana tarehe zilizothibitishwa. Forkcast inakadiria robo ya kwanza ya 2027 kwa Heze na Izar, lakini hilo ni makadirio ya kazi, sio uamuzi. Kufikia [simu ya wasanidi programu wakuu mnamo 29 Desemba 2026](https://forkcast.org/calls/acde/252/), mpangilio uliopangwa ni:
 
-- **Heze, pamoja na mchepuo mwenza wa tabaka la utekelezaji (tarehe wazi)**: Wathibitishaji na wajenga kizuizi wanaweza kusajili funguo zinazokinza kwanta, zinazojulikana kama funguo za leanXMSS ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Hii inatayarisha kwa mabadiliko, lakini haibadilishi jinsi mtu yeyote anavyotia sahihi. Mchepuo mwenza hauna jina bado.
-- **Izar (tarehe wazi)**: Wathibitishaji wanabadilisha kwenda kwenye sahihi zinazokinza kwanta. Wasanidi programu wakuu [walipanga PQ Orbit kwa Izar](https://forkcast.org/calls/acdc/194/) mnamo 22 Desemba 2026. PQ Orbit ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)) ni muundo wa muda, na bado ni rasimu. Chini ya rasimu hiyo:
+- **Heze, pamoja na mchepuo mwenza wa tabaka la utekelezaji (tarehe haijapangwa)**: Wathibitishaji na wajenga kizuizi wanaweza kusajili funguo zinazokinza kwanta, zinazojulikana kama funguo za leanXMSS ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Hii inatayarisha kwa mabadiliko, lakini haibadilishi jinsi mtu yeyote anavyotia sahihi. Mchepuo mwenza hauna jina bado.
+- **Izar (tarehe haijapangwa)**: Wathibitishaji wanabadilisha kwenda kwenye sahihi zinazokinza kwanta. Wasanidi programu wakuu [walipanga PQ Orbit kwa Izar](https://forkcast.org/calls/acdc/194/) mnamo 22 Desemba 2026. PQ Orbit ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)) ni muundo wa muda, na bado ni rasimu. Chini ya rasimu hiyo:
   - Wathibitishaji hutia sahihi kwa sahihi za leanXMSS zinazotegemea heshi, ambazo hazijachanganywa kuwa uthibitisho mmoja. Ili kuweka vitalu viweze kudhibitiwa, wathibitishaji wakubwa pekee na sampuli inayozunguka ya waliosalia ndio hupiga kura katika kila [kipindi](/glossary/#epoch).
   - Funguo za wathibitishaji za leo (BLS) zinazimwa. Ili kubaki amilifu, mthibitishaji anahitaji usajili wa ufunguo uliokamilishwa au ujumuishaji halali kwenye mthibitishaji mwingine. Wengine hutolewa. Mwisho wa usajili na sheria za usajili uliochelewa bado ziko wazi.
   - Kamati ya usawazishaji, ambayo wateja wepesi wanaitegemea leo, inaondolewa. Mbadala wake haujaamuliwa.

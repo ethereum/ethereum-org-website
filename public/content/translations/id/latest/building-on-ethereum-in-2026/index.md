@@ -100,5 +100,5 @@ Berhentilah memperlakukan Mainnet Ethereum sebagai lapisan penyelesaian mahal ya
 - [EIP-8141 Transaksi Bingkai](https://eips.ethereum.org/EIPS/eip-8141)
 - [Peningkatan Bogotá Forkcast](https://forkcast.org/upgrade/bogota/)
 - [Pelacak Gas Etherscan](https://etherscan.io/gastracker)
-- [EIP-7773 Glamsterdam Hardfork Meta](https://eips.ethereum.org/EIPS/eip-7773)
+- [Meta Hardfork Glamsterdam EIP-7773](https://eips.ethereum.org/EIPS/eip-7773)
 - [Peta jalan Glamsterdam di ethereum.org](https://ethereum.org/roadmap/glamsterdam/)
