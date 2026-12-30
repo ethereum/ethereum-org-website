@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/zero-knowledge-proofs-5-levels/index.md",
   "generatedAt": "2026-09-30T19:19:10.365Z",
-  "rootHash": "3648378ab210",
+  "rootHash": "582161af0e13",
   "tree": {
-    "contentHash": "19c6942e91b3",
-    "anchorHash": "ee15caafa874",
+    "contentHash": "d9f9a1f2d8c8",
+    "anchorHash": "d0ba9e0dcc38",
     "children": {
       "frontmatter:title": {
         "contentHash": "9e9d1bd72102",
@@ -62,8 +62,8 @@
         "anchorHash": "db73b12c2249"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "27cba1f8a0c9"
+        "contentHash": "27cba1f8a0c9",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "c727b509481c",

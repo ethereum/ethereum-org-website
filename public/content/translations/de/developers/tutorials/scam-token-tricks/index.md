@@ -83,7 +83,7 @@ Und tatsächlich, wenn wir in Etherscan nachsehen, sehen wir, dass der Betrüger
 
 ### Die gefälschte `_transfer`-Funktion {#the-fake-transfer-function}
 
-Es ist Standard, dass tatsächliche Transfers über [eine interne `_transfer`-Funktion](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer) erfolgen.
+Es ist Standard, dass tatsächliche Transfers über [eine interne `_transfer`-Funktion](/developers/tutorials/erc20-annotated-code/#transfer) erfolgen.
 
 In `wARB` sieht diese Funktion fast legitim aus:
 
@@ -235,7 +235,7 @@ Diese Probleme mit der Codequalität _beweisen_ nicht, dass dieser Code ein Betr
 
 #### Die `mount`-Funktion {#the-mount-function}
 
-Obwohl es in [dem Standard](https://eips.ethereum.org/EIPS/eip-20) nicht spezifiziert ist, wird die Funktion, die neue Token erstellt, im Allgemeinen [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn) genannt.
+Obwohl es in [dem Standard](https://eips.ethereum.org/EIPS/eip-20) nicht spezifiziert ist, wird die Funktion, die neue Token erstellt, im Allgemeinen [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn) genannt.
 
 Wenn wir in den `wARB`-Konstruktor schauen, sehen wir, dass die Prägefunktion aus irgendeinem Grund in `mount` umbenannt wurde und fünfmal mit einem Fünftel des anfänglichen Angebots aufgerufen wird, anstatt aus Effizienzgründen einmal für den gesamten Betrag.
 

@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/eip-4844-dencun-explained/index.md",
   "generatedAt": "2026-09-30T18:37:48.894Z",
-  "rootHash": "00d09598641f",
+  "rootHash": "278b87408b02",
   "tree": {
-    "contentHash": "2b2eaf9cd100",
-    "anchorHash": "9ab932c72878",
+    "contentHash": "c1f7834b2b93",
+    "anchorHash": "dd53d55df96c",
     "children": {
       "frontmatter:title": {
         "contentHash": "d2de02a7d0b3",
@@ -62,8 +62,8 @@
         "anchorHash": "4198f4149a33"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "92345ffa2b24"
+        "contentHash": "92345ffa2b24",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "722ee00828e3",

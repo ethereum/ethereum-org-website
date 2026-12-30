@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "স্টেকিং লঞ্চপ্যাড ভিজিট করুন",
   "comp-withdrawal-credentials-placeholder": "ভ্যালিডেটর সূচক",
   "comp-withdrawal-credentials-verify": "{network}-এ যাচাই করুন",
-  "page-staking-withdrawals-when": "চালু হয়েছে!",
   "page-staking-image-alt": "স্টেকিং লঞ্চপ্যাডের জন্য রাইনো মাসকটের ছবি।",
   "page-staking-benefits-1-title": "পুরস্কার অর্জন করুন",
   "page-staking-benefits-1-description": "নেটওয়ার্ককে <a>ঐক্যমত</a>-এ পৌঁছাতে সাহায্য করে এমন কাজের জন্য পুরস্কার দেওয়া হয়। আপনি এমন সফ্টওয়্যার চালানোর জন্য পুরস্কার পাবেন যা সঠিকভাবে ট্রানজ্যাকশনগুলোকে নতুন ব্লকে ব্যাচ করে এবং অন্যান্য ভ্যালিডেটরের কাজ পরীক্ষা করে, কারণ এটিই চেইনটিকে নিরাপদে চলতে সাহায্য করে।",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "কীভাবে আপনার ETH স্টেক করবেন",
   "page-staking-toc-comparison-of-options": "স্টেকিং বিকল্পগুলোর তুলনা",
   "page-staking-toc-further": "আরও পড়ুন",
-  "page-staking-dom-info-title": "ইথেরিয়ামের সাথে স্টেকিং",
   "page-staking-join-community": "স্টেকার কমিউনিটিতে যোগ দিন",
   "page-staking-join-community-desc": "EthStaker হলো ইথেরিয়ামে স্টেকিং সম্পর্কে আলোচনা করতে এবং শেখার জন্য সবার একটি কমিউনিটি। পরামর্শ, সহায়তা এবং স্টেকিং সম্পর্কিত সব বিষয়ে কথা বলতে বিশ্বজুড়ে হাজার হাজার সদস্যের সাথে যোগ দিন।",
   "page-staking-meta-description": "ইথেরিয়াম স্টেকিংয়ের একটি ওভারভিউ: ঝুঁকি, পুরস্কার, প্রয়োজনীয়তা এবং এটি কোথায় করতে হবে।",
   "page-staking-meta-title": "ইথেরিয়াম স্টেকিং: এটি কীভাবে কাজ করে?",
-  "page-staking-withdrawals-important-notices": "গুরুত্বপূর্ণ নোটিশ",
-  "page-staking-withdrawals-important-notices-desc": "উত্তোলন এখনও উপলব্ধ নয়। আরও তথ্যের জন্য অনুগ্রহ করে <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">ইথ২ মার্জ এবং মার্জ-পরবর্তী FAQ</a> পড়ুন।",
   "page-upgrades-merge-btn": "দ্য মার্জ সম্পর্কে আরও জানুন",
-  "subscribe-to-ef-blog": "সর্বশেষ প্রোটোকল ঘোষণার ইমেল বিজ্ঞপ্তি পেতে <a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">EF ব্লগে সাবস্ক্রাইব করুন</a>।",
   "page-staking-any-amount": "যেকোনো পরিমাণ",
   "page-staking-network-testnet": "{network} টেস্টনেট"
 }

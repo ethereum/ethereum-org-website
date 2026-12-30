@@ -160,7 +160,7 @@ Zejména to zahrnuje EIP-4844, známý jako **proto-danksharding**, který význ
 - [Rollupy vrstvy 2](/layer-2/)
 - [Proto-danksharding](/roadmap/scaling/#proto-danksharding)
 - [Danksharding](/roadmap/danksharding/)
-- [Přečtěte si specifikaci aktualizace Cancún](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [Přečtěte si specifikaci aktualizace Cancún](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### Shrnutí aktualizace Deneb {#deneb-summary}
 
@@ -209,7 +209,7 @@ Aktualizace Šanghaj přinesla výběry ze stakingu do exekuční vrstvy. V tand
 
 </ExpandableCard>
 
-- [Přečtěte si specifikaci aktualizace Šanghaj](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [Přečtěte si specifikaci aktualizace Šanghaj](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### Shrnutí aktualizace Capella {#capella-summary}
 
@@ -234,7 +234,7 @@ Aktualizace také poskytla funkci automatického vybírání účtů (sweeping),
 
 Aktualizace Paříž byla spuštěna tím, že blockchain využívající důkaz prací (PoW) překročil [konečnou celkovou obtížnost](/glossary/#terminal-total-difficulty) 58750000000000000000000. K tomu došlo v bloku 15537393 dne 15. září 2022, což spustilo aktualizaci Paříž v následujícím bloku. Paříž představovala přechod na [Merge](/roadmap/merge/) – její hlavní funkcí bylo vypnutí těžebního algoritmu [PoW](/developers/docs/consensus-mechanisms/pow) a související logiky konsensu a místo toho zapnutí [důkazu podílem (PoS)](/developers/docs/consensus-mechanisms/pos). Samotná Paříž byla aktualizací [exekučních klientů](/developers/docs/nodes-and-clients/#execution-clients) (ekvivalent aktualizace Bellatrix na vrstvě konsensu), která jim umožnila přijímat instrukce od připojených [klientů konsensu](/developers/docs/nodes-and-clients/#consensus-clients). To vyžadovalo aktivaci nové sady interních metod API, souhrnně označovaných jako [Engine API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md). Šlo pravděpodobně o nejvýznamnější aktualizaci v historii Etherea od [Homestead](#homestead)!
 
-- [Přečtěte si specifikaci aktualizace Paříž](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [Přečtěte si specifikaci aktualizace Paříž](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="EIP pro Paříž" contentPreview="Oficiální vylepšení zahrnutá v této aktualizaci.">
 
@@ -326,7 +326,7 @@ Altair byla první velká aktualizace sítě, která měla přesný čas spušt�
 
 #### Shrnutí {#london-summary}
 
-Aktualizace London zavedla [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559), který reformoval trh s transakčními poplatky, spolu se změnami ve způsobu zpracování vratek gasu a harmonogramu [doby ledové (Ice Age)](/glossary/#ice-age).
+Aktualizace London zavedla [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559), který reformoval trh s transakčními poplatky, spolu se změnami ve způsobu zpracování vratek gasu a harmonogramu [doby ledové (Ice Age)](/glossary/#difficulty-bomb).
 
 #### Co byla aktualizace London / EIP-1559? {#eip-1559}
 
@@ -342,7 +342,7 @@ Implementace [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) v aktualizaci L
 
 Toto video vysvětluje EIP-1559 a výhody, které přináší: [Vysvětlení EIP-1559](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [Jste vývojář decentralizovaných aplikací (dapp)? Nezapomeňte aktualizovat své knihovny a nástroje.](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [Jste vývojář decentralizovaných aplikací (dapp)? Nezapomeňte aktualizovat své knihovny a nástroje.](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [Přečtěte si oznámení Nadace Ethereum](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [Přečtěte si vysvětlení od Ethereum Cat Herders](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 

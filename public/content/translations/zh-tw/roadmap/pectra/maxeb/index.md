@@ -30,11 +30,11 @@ maxEB = 驗證者的最大有效餘額 (MAXimum Effective Balance)。在佩克�
 
 1. **第 0 型**提款憑證：如果您的驗證者提款憑證以 `0x00...` 開頭，表示您在沙佩拉 (Shapella) 硬分叉之前進行了存款，且尚未設定提款地址。
 
-![Type 0 withdrawal credential](./0x00-wd.png)
+![第 0 型提款憑證](./0x00-wd.png)
 
 2. **第 1 型**提款憑證：如果您的驗證者提款憑證以 `0x01...` 開頭，表示您在沙佩拉硬分叉之後進行了存款，或者已經將您的**第 0 型**憑證轉換為**第 1 型**憑證。
 
- ![Type 1 withdrawal credential](./0x01-wd.png)
+ ![第 1 型提款憑證](./0x01-wd.png)
 
 3. **第 2 型**提款憑證：這種新的提款憑證類型將以 `0x02...` 開頭，並將在佩克特拉之後啟用。擁有**第 2 型**提款憑證的驗證者有時被稱為「**複利驗證者 (compounding validators)**」
 
@@ -80,7 +80,7 @@ MaxEB 允許驗證者將其全部餘額發送給另一個驗證者。提交合�
 - 不處於退出狀態（或被罰沒）
 - 沒有待處理的手動觸發提款（不適用於自動清掃）
 
-![conversion illustration](./conversion.png)
+![轉換圖解](./conversion.png)
 
 ### 合併的要求 {#requirements-for-consolidating}
 
@@ -95,7 +95,7 @@ MaxEB 允許驗證者將其全部餘額發送給另一個驗證者。提交合�
 - 具有**第 2 型**提款憑證
 - 不處於退出狀態。
 
-![consolidation illustration](./consolidation.png)
+![合併圖解](./consolidation.png)
 
 ### 合併請求 {#the-consolidation-request}
 

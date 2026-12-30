@@ -1,18 +1,18 @@
 {
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/deploying-your-first-smart-contract/index.md",
-  "generatedAt": "2026-06-19T22:41:31.683Z",
-  "rootHash": "d88df295a4ee",
+  "generatedAt": "2026-12-01T04:33:49.910Z",
+  "rootHash": "90a7121e776d",
   "tree": {
-    "contentHash": "d84cf3fbf195",
-    "anchorHash": "15ff51437f9a",
+    "contentHash": "ca855fff6d46",
+    "anchorHash": "7a99ec2f76ad",
     "children": {
       "frontmatter:title": {
         "contentHash": "297498d17581",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
-        "contentHash": "ad8fd71a3bc5",
+        "contentHash": "3b2b07e547b5",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:author": {
@@ -52,8 +52,8 @@
         "anchorHash": "d0c2ebfa3490"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "0d8f2ca508b8"
+        "contentHash": "0d8f2ca508b8",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",
@@ -62,14 +62,6 @@
       "frontmatter:published": {
         "contentHash": "e3b0c44298fc",
         "anchorHash": "6fe48db1b9ec"
-      },
-      "frontmatter:source": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "f26cb6fb8ba7"
-      },
-      "frontmatter:sourceUrl": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "3a4c39ac42c3"
       },
       "frontmatter:address": {
         "contentHash": "e3b0c44298fc",
@@ -92,20 +84,20 @@
         "anchorHash": "c7308a37e8aa"
       },
       "prose:5": {
-        "contentHash": "d31e262a5a83",
+        "contentHash": "6808fa8498e6",
         "anchorHash": "e3b0c44298fc"
       },
       "link:2": {
-        "contentHash": "51a752edf8b3",
+        "contentHash": "3009be769fb8",
         "anchorHash": "a6ab4d2bdd72"
       },
       "prose:6": {
-        "contentHash": "50813e62b949",
+        "contentHash": "ab23ace3881f",
         "anchorHash": "e3b0c44298fc"
       },
       "writing-our-contract": {
         "contentHash": "7b53f0ddd80f",
-        "anchorHash": "80ba7fdfdeb6",
+        "anchorHash": "18c71412e068",
         "labelHash": "87ca6cc84fa2",
         "children": {
           "_label": {
@@ -150,7 +142,7 @@
           },
           "code-fence:10": {
             "contentHash": "e3b0c44298fc",
-            "anchorHash": "9126e0aab256"
+            "anchorHash": "3767bd1f7304"
           },
           "prose:6": {
             "contentHash": "b4b419d99313",
@@ -233,8 +225,8 @@
         ]
       },
       "deploying-our-contract": {
-        "contentHash": "003834bf9a77",
-        "anchorHash": "1e53725018ff",
+        "contentHash": "db983cadaf02",
+        "anchorHash": "e5355bca8056",
         "labelHash": "6db5d537b1d1",
         "children": {
           "_label": {
@@ -282,7 +274,7 @@
             "anchorHash": "d36a74b2ca1d"
           },
           "prose:25": {
-            "contentHash": "5bc3923edd2b",
+            "contentHash": "b42d1a1a2ed3",
             "anchorHash": "e3b0c44298fc"
           },
           "image:5": {
@@ -295,7 +287,7 @@
           },
           "inline-code:6": {
             "contentHash": "e3b0c44298fc",
-            "anchorHash": "efe899c74558"
+            "anchorHash": "6c35493a2b93"
           },
           "prose:27": {
             "contentHash": "a9548b84fca3",
@@ -311,7 +303,7 @@
           },
           "inline-code:8": {
             "contentHash": "e3b0c44298fc",
-            "anchorHash": "74cba2db85fb"
+            "anchorHash": "63b8b5d1da89"
           },
           "prose:29": {
             "contentHash": "b140f68c9f30",
@@ -338,7 +330,7 @@
             "anchorHash": "6c35493a2b93"
           },
           "prose:32": {
-            "contentHash": "78cc07a085d2",
+            "contentHash": "dcfef5ef80fa",
             "anchorHash": "e3b0c44298fc"
           },
           "inline-code:12": {
@@ -461,8 +453,6 @@
       "frontmatter:breadcrumb",
       "frontmatter:lang",
       "frontmatter:published",
-      "frontmatter:source",
-      "frontmatter:sourceUrl",
       "frontmatter:address",
       "prose:3",
       "link:0",
@@ -475,5 +465,5 @@
       "deploying-our-contract"
     ]
   },
-  "sourceCommitSha": "1d108007c381bf3350d7e706746f624a9050ea3e"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

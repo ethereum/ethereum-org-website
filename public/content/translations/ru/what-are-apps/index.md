@@ -50,7 +50,7 @@ summary: "Приложения на Эфириуме бесплатны, гло�
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Иллюстрация создания блока разработчиком Эфириума](./developers-eth-blocks.png)
 
 </div>
 

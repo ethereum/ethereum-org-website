@@ -146,7 +146,7 @@ contract UserProxy {
     }
 ```
 
-如果我们被所有者_直接_调用，则使用提供的调用数据调用目标。
+如果我们被所有者<em>直接</em>调用，则使用提供的调用数据调用目标。
 
 ```solidity
     function signedAccess(
@@ -766,20 +766,20 @@ export {Token}
 
 此外，我们正在鼓励不良的用户行为。这是我们要求用户签名的内容：
 
-![Screen capture with opaque calldata](./fig-1-opaque-calldata.png)
+![包含不透明调用数据的屏幕截图](./fig-1-opaque-calldata.png)
 
 <em>我们</em>知道这是针对用户想要转账的代币、金额和目标地址的合法 ERC-20 转账。但大多数用户不知道如何解释调用数据，也不知道他们正在签名什么。这是糟糕的设计，原因有两个：
 
 - 一些用户不会使用我们，因为他们不信任我们让他们签名的数据。
-- 其他用户_会_信任我们，并认为他们应该直接对调用数据进行签名，而无需了解它是什么。这意味着如果攻击者 Adam 设法将他们重定向到他的网站，他就可以让他们签名一笔交易，将用户拥有的所有 USDC（或 DAI，或任何其他 ERC-20）授权给他。
+- 其他用户<em>会</em>信任我们，并认为他们应该直接对调用数据进行签名，而无需了解它是什么。这意味着如果攻击者 Adam 设法将他们重定向到他的网站，他就可以让他们签名一笔交易，将用户拥有的所有 USDC（或 DAI，或任何其他 ERC-20）授权给他。
 
 解决方案是在 `UserProxy` 中为常用函数（例如转账）提供单独的函数。这样用户就可以对他们理解的内容进行签名。
 
-![Screen capture with transfer details](./fig-2-transparent-signature.png)
+![包含转账详情的屏幕截图](./fig-2-transparent-signature.png)
 
 <strong>注意：</strong>虽然用户可以使用他们想要的任何钱包，但强烈建议使用 EIP-712 的应用程序鼓励他们使用[显示完整签名数据](https://rabby.io/)的钱包。一些钱包会截断地址，这是不安全的。攻击者可以创建一个开头和结尾字符相同，但中间不同的地址。
 
-![Screen capture with truncated addresses](./fig-3-truncated-addresses.png)
+![包含截断地址的屏幕截图](./fig-3-truncated-addresses.png)
 
 ## 结论 {#conclusion}
 

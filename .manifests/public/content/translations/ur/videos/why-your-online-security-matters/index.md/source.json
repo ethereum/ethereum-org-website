@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/why-your-online-security-matters/index.md",
   "generatedAt": "2026-07-23T00:41:13.531Z",
-  "rootHash": "66f8a6f7362a",
+  "rootHash": "2ead41f7bc6e",
   "tree": {
-    "contentHash": "dfae2cbee95d",
-    "anchorHash": "27a9615203cf",
+    "contentHash": "fe2ee4a369b4",
+    "anchorHash": "65202ddb288a",
     "children": {
       "frontmatter:title": {
         "contentHash": "33191fb439de",
@@ -54,8 +54,8 @@
         "anchorHash": "089343fc4bc0"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "54a57c3147c4"
+        "contentHash": "54a57c3147c4",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "ebe4973a11f7",

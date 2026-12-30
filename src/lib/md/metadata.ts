@@ -1,4 +1,4 @@
-import { getMetadata } from "../utils/metadata"
+import { getMetadata, withMarkdownAlternate } from "../utils/metadata"
 
 import { compile } from "./compile"
 import { importMd } from "./import"
@@ -37,18 +37,5 @@ export const getMdMetadata = async ({
     author,
   })
 
-  // Advertise the raw markdown source. Only markdown-backed pages get this --
-  // React pages have no .md counterpart, so this stays out of getMetadata().
-  const canonical = metadata.alternates?.canonical
-  if (!canonical) return metadata
-
-  return {
-    ...metadata,
-    alternates: {
-      ...metadata.alternates,
-      types: {
-        "text/markdown": `${String(canonical).replace(/\/$/, "")}.md`,
-      },
-    },
-  }
+  return withMarkdownAlternate(metadata)
 }

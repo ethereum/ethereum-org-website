@@ -1,6 +1,6 @@
 ---
-title: 在家質押你的 ETH
-description: 關於如何開始在家質押 ETH 的概述
+title: "在家質押你的 ETH"
+description: "如何在家質押你的 ETH：使用 32 個 ETH 運行你自己的以太坊驗證者，直接從協定中獲得獎勵並幫助保護網路安全。"
 lang: zh-tw
 template: staking
 image: /images/staking/leslie-solo.png
@@ -60,7 +60,7 @@ summaryPoints:
 <ExpandableCard title="安全的金鑰管理" eventCategory="SoloStaking" eventName="clicked secure key management">
 就像私鑰保護你的以太坊地址一樣，你需要專門為你的驗證者產生金鑰。你必須了解如何確保任何助記詞或私鑰的安全。{' '}
 
-[以太坊安全與防騙](/security/)
+[以太坊安全與防騙](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="維護" eventCategory="SoloStaking" eventName="clicked maintenance">
@@ -104,7 +104,7 @@ summaryPoints:
 
 ## 在質押啟動板上開始 {#get-started-on-the-staking-launchpad}
 
-質押啟動板 (Staking Launchpad) 是一個開源應用程式，將幫助你成為一名質押者。它將引導你選擇客戶端、產生金鑰並將你的 ETH 存入質押存款合約。提供了一份檢查清單，以確保你已涵蓋所有內容，從而安全地設定你的驗證者。
+Staking Launchpad 是一個開源應用程式，可協助你成為質押者。它將引導你選擇客戶端、產生金鑰，並將你的 ETH 存入[質押存款合約](/staking/deposit-contract/)。這裡提供了一份檢查清單，確保你已完成所有步驟，安全地設定你的驗證者。
 
 <StakingLaunchpadWidget />
 
@@ -175,7 +175,7 @@ summaryPoints:
 <ExpandableCard title="我可以存入超過 32 ETH 嗎？">
 是的。具有_複利_ (0x02) 提款憑證的驗證者可以持有高達 2048 個 ETH 的有效餘額，而啟用的最低要求仍為 32 個 ETH。複利驗證者上的獎勵會自動添加到其質押中，並且它會在超過 32 個 ETH 最低限額的每個完整 ETH 上賺取獎勵，因此你可以質押非 32 倍數的金額。請參閱[複利與 2048 ETH 上限](#compounding)。
 
-具有_一般提款_ (0x01) 憑證的驗證者其有效餘額上限仍為 32 個 ETH，任何超過該數值的餘額每隔幾天就會自動轉移到提款地址。
+具有<em>一般提款</em> (0x01) 憑證的驗證者其有效餘額上限仍為 32 個 ETH，任何超過該數值的餘額每隔幾天就會自動轉移到提款地址。
 
 對於複利驗證者，只有超過 2048 個 ETH 上限的餘額才會自動轉移。要提取低於該數值的任何金額，你需要從你的提款地址觸發部分提款（這是一筆需要消耗燃料的交易），這可以提取超過 32 個 ETH 最低限額的任何餘額。如果你運行多個驗證者，你也可以將它們合併為一個單一的複利驗證者，而無需退出網路。
 

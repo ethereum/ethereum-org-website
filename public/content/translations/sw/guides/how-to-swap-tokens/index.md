@@ -1,6 +1,6 @@
 ---
 title: Jinsi ya kubadilisha tokeni
-description: Mwongozo wa jinsi ya kubadilisha tokeni kwenye Ethereum.
+description: "Mwongozo wa hatua kwa hatua wa kubadilisha tokeni kwenye Ethereum: unganisha mkoba wako kwenye soko la ubadilishanaji lililogatuliwa, kagua ada na tofauti ya utekelezaji, na uthibitishe biashara."
 lang: sw
 ---
 
@@ -27,19 +27,19 @@ Inavutia? Jifunze zaidi kuhusu nini maana ya [fedha zilizogatuliwa (DeFi)](/defi
 ## 2. Chagua jozi ya tokeni unazotaka kubadilisha {#2-select-the-pair-of-tokens-you-wish-to-swap}
 
 Kwa mfano, ETH na DAI. Hakikisha una fedha katika mojawapo ya tokeni hizo mbili.
-![Common interface for swapping](./swap1.png)
+![Kiolesura cha kawaida cha badilishano](./swap1.png)
 
 ## 3. Weka kiasi cha tokeni unachotaka kufanyia biashara na ubofye badilisha {#3-enter-the-amount-of-tokens-you-want-to-trade-and-click-swap}
 
 Soko litahesabu kiotomatiki ni tokeni ngapi utapata.
 
-![Common interface for swapping](./swap2.png)
+![Kiolesura cha kawaida cha badilishano](./swap2.png)
 
 ## 4. Thibitisha muamala {#4-confirm-the-transaction}
 
 Kagua maelezo ya muamala. Angalia kiwango cha ubadilishaji na ada nyingine zozote ili kuzuia mshangao mbaya.
 
-![Common interface for reviewing the transaction](./swap3.png)
+![Kiolesura cha kawaida cha kukagua muamala](./swap3.png)
 
 ## 5. Subiri muamala uchakatwe {#5-wait-for-the-transaction-to-be-processed}
 

@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "Besuchen Sie das Staking Launchpad",
   "comp-withdrawal-credentials-placeholder": "Validator-Index",
   "comp-withdrawal-credentials-verify": "Auf {network} verifizieren",
-  "page-staking-withdrawals-when": "Veröffentlicht!",
   "page-staking-image-alt": "Bild des Nashorn-Maskottchens für das Staking Launchpad.",
   "page-staking-benefits-1-title": "Belohnungen verdienen",
   "page-staking-benefits-1-description": "Belohnungen werden für Aktionen vergeben, die dem Netzwerk helfen, einen <a>Konsens</a> zu erreichen. Sie erhalten Belohnungen für das Ausführen von Software, die Transaktionen ordnungsgemäß in neuen Blöcken bündelt und die Arbeit anderer Validatoren überprüft, da dies den sicheren Betrieb der Chain gewährleistet.",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "So staken Sie Ihre ETH",
   "page-staking-toc-comparison-of-options": "Vergleich der Staking-Optionen",
   "page-staking-toc-further": "Weiterführende Literatur",
-  "page-staking-dom-info-title": "Staking mit Ethereum",
   "page-staking-join-community": "Treten Sie der Staker-Community bei",
   "page-staking-join-community-desc": "EthStaker ist eine Community für alle, um über Staking auf Ethereum zu diskutieren und zu lernen. Schließen Sie sich Zehntausenden von Mitgliedern aus der ganzen Welt an, um Ratschläge und Unterstützung zu erhalten und über alles rund ums Staking zu sprechen.",
   "page-staking-meta-description": "Ein Überblick über Ethereum-Staking: die Risiken, Belohnungen, Anforderungen und wo man es durchführen kann.",
   "page-staking-meta-title": "Ethereum-Staking: Wie funktioniert es?",
-  "page-staking-withdrawals-important-notices": "Wichtige Hinweise",
-  "page-staking-withdrawals-important-notices-desc": "Abhebungen sind noch nicht verfügbar. Bitte lesen Sie die <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">FAQ zum Eth2-Merge und der Zeit danach</a> für weitere Informationen.",
   "page-upgrades-merge-btn": "Mehr über den Merge",
-  "subscribe-to-ef-blog": "<a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">Abonnieren Sie den EF-Blog</a>, um E-Mail-Benachrichtigungen zu den neuesten Protokollankündigungen zu erhalten.",
   "page-staking-any-amount": "Beliebiger Betrag",
   "page-staking-network-testnet": "{network}-Testnetz"
 }

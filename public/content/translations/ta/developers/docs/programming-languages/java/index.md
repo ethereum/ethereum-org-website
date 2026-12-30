@@ -34,9 +34,9 @@ incomplete: true
 - [Web3j சீட் ஷீட்](<https://kauri.io/web3j-cheat-sheet-(java-ethereum)/5dfa1ea941ac3d0001ce1d90/c>)
 
 EVM அடிப்படையிலான தொகுதிச்சங்கிலிகளுடன் தொடர்புகொள்வதற்கான ஒத்திசைவற்ற, உயர்-செயல்திறன் கொண்ட Kotlin நிரலகமான [ethers-kt](https://github.com/Kr1ptal/ethers-kt)-ஐ எவ்வாறு பயன்படுத்துவது என்பதை அறிக. இது JVM மற்றும் Android இயங்குதளங்களை இலக்காகக் கொண்டது.
-- [ERC20 டோக்கன்களைப் பரிமாற்றம் செய்தல்](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/abi/TransferERC20.kt)
-- [நிகழ்வு கவனிப்புடன் UniswapV2 பரிமாற்றம்](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
-- [ETH / ERC20 இருப்பு கண்காணிப்பான்](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
+- [ERC20 டோக்கன்களைப் பரிமாற்றம் செய்தல்](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/abi/TransferERC20.kt)
+- [நிகழ்வு கவனிப்புடன் UniswapV2 பரிமாற்றம்](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
+- [ETH / ERC20 இருப்பு கண்காணிப்பான்](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
 
 ## இடைநிலை கட்டுரைகள் {#intermediate-articles}
 

@@ -1,7 +1,7 @@
 ---
-title: Giới thiệu về hợp đồng thông minh
+title: "Giới thiệu về hợp đồng thông minh"
 metaTitle: "Hợp đồng thông minh: Chúng là gì và lợi ích của chúng"
-description: Giới thiệu phi kỹ thuật về hợp đồng thông minh
+description: "Hợp đồng thông minh là gì? Một bài giới thiệu phi kỹ thuật về các chương trình chạy trên Ethereum và vận hành các ứng dụng như DeFi, NFT và DAO mà không cần bên trung gian."
 lang: vi
 ---
 
@@ -25,17 +25,19 @@ Alice và Bob đang tham gia một cuộc đua xe đạp. Giả sử Alice cá c
 
 Ví dụ ngớ ngẩn này minh họa vấn đề với bất kỳ thỏa thuận không thông minh nào. Ngay cả khi các điều kiện của thỏa thuận được đáp ứng (tức là bạn là người chiến thắng cuộc đua), bạn vẫn phải tin tưởng một người khác để thực hiện thỏa thuận (tức là trả tiền cược).
 
-## Một máy bán hàng tự động kỹ thuật số {#vending-machine}
+## Máy bán hàng tự động kỹ thuật số {#vending-machine}
 
-Một phép ẩn dụ đơn giản cho hợp đồng thông minh là một máy bán hàng tự động, hoạt động khá giống với một hợp đồng thông minh - các đầu vào cụ thể đảm bảo các đầu ra đã được xác định trước.
+Một phép ẩn dụ đơn giản cho hợp đồng thông minh là máy bán hàng tự động, nó hoạt động khá giống với một hợp đồng thông minh - các đầu vào cụ thể đảm bảo các đầu ra được xác định trước.
 
 - Bạn chọn một sản phẩm
 - Máy bán hàng tự động hiển thị giá
-- Bạn thanh toán mức giá đó
+- Bạn thanh toán giá đó
 - Máy bán hàng tự động xác minh rằng bạn đã trả đúng số tiền
-- Máy bán hàng tự động đưa cho bạn món hàng của bạn
+- Máy bán hàng tự động đưa cho bạn món hàng
 
-Máy bán hàng tự động sẽ chỉ phân phát sản phẩm bạn mong muốn sau khi tất cả các yêu cầu được đáp ứng. Nếu bạn không chọn sản phẩm hoặc không đưa đủ tiền, máy bán hàng tự động sẽ không đưa ra sản phẩm của bạn.
+Máy bán hàng tự động sẽ chỉ đưa ra sản phẩm bạn mong muốn sau khi tất cả các yêu cầu được đáp ứng. Nếu bạn không chọn sản phẩm hoặc không nạp đủ tiền, máy bán hàng tự động sẽ không đưa ra sản phẩm cho bạn.
+
+<VendingMachineDiagram />
 
 ## Thực thi tự động {#automation}
 

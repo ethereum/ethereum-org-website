@@ -2,22 +2,7 @@
   "page-upgrades-merge-infographic-el": "Ethereum Durumu: işlemler, uygulamalar, sözleşmeler, bakiyeler",
   "page-upgrades-merge-infographic-alt-text": "İş Kanıtı (PoW) sisteminden Hisse Kanıtı (PoS) sistemine geçiş sırasında İşaret zincirinin Ethereum'un yürütme katmanıyla nasıl birleştiğini gösteren infografik.",
   "page-upgrades-beacon-date": "Yayınlandı!",
-  "page-upgrades-merge-date": "Eylül 2022",
-  "page-upgrades-shards-date": "~2023",
-  "page-upgrades-pbs": "Yakın zamanda değil - 2024/25'te bekleniyor",
-  "page-upgrades-post-merge-banner-tutorial-ood": "Bu eğitim Birleşme sonrasında güncelliğini yitirmiştir ve çalışmayabilir. Katkıda bulunmak isterseniz lütfen bir PR açın.",
   "page-upgrades-upgrades-guide": "Ethereum güncellemeleri rehberi",
   "page-upgrades-upgrades-docking": "Birleşme",
-  "page-upgrades-shard-title": "Parçalama",
-  "page-upgrades-upgrades-beacon-chain": "İşaret zinciri",
-  "consensus-beaconscan-title": "beaconscan",
-  "consensus-beaconscan-in-title": "beaconcha.in",
-  "consensus-beaconcha-in-desc": "Açık kaynaklı İşaret zinciri gezgini",
-  "consensus-beaconscan-desc": "İşaret zinciri gezgini - mutabakat katmanı için Etherscan",
-  "consensus-become-staker": "Staker olun",
-  "consensus-become-staker-desc": "Staking yayında! Ağın güvenliğini sağlamaya yardımcı olmak için ETH'nizi stake etmek istiyorsanız, risklerin farkında olduğunuzdan emin olun.",
-  "consensus-explore": "Verileri keşfedin",
-  "consensus-run-beacon-chain": "Bir fikir birliği istemcisi çalıştırın",
-  "consensus-run-beacon-chain-desc": "Ethereum'un mümkün olduğunca çok çalışan istemciye ihtiyacı var. Bu Ethereum kamu malına yardımcı olun!",
-  "read-more": "Daha fazla oku"
+  "page-upgrades-upgrades-beacon-chain": "İşaret zinciri"
 }

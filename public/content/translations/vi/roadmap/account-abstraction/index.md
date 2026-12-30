@@ -41,6 +41,8 @@ Trừu tượng hóa tài khoản giải quyết vấn đề này bằng cách s
 
 Ví dụ: các khóa dự phòng có thể được thêm vào một ví, cho phép thay thế khóa nếu khóa chính bị xâm phạm. Mỗi khóa có thể được bảo mật theo cách khác nhau hoặc được phân phối cho các cá nhân đáng tin cậy, làm tăng đáng kể tính bảo mật. Các quy tắc ví bổ sung có thể giảm thiểu thiệt hại do lộ khóa, chẳng hạn như yêu cầu nhiều chữ ký cho các giao dịch có giá trị cao hoặc hạn chế các giao dịch đối với các địa chỉ đáng tin cậy.
 
+Một quy tắc mà một tài khoản thông minh có thể thay đổi là cách nó kiểm tra một chữ ký. Ví dụ: một tài khoản có thể chấp nhận một phương thức ký mới trong khi vẫn giữ nguyên địa chỉ. Một khóa cũ hơn vẫn có quyền chuyển tiền vẫn là một cách để truy cập. [Cách Ethereum đang chuẩn bị các tài khoản cho máy tính lượng tử](/roadmap/security/quantum-resistance/#protecting-accounts).
+
 ## Trải nghiệm người dùng tốt hơn {#better-user-experience}
 
 Trừu tượng hóa tài khoản nâng cao đáng kể trải nghiệm người dùng và tính bảo mật bằng cách hỗ trợ các ví hợp đồng thông minh ở cấp độ giao thức. Các nhà phát triển có thể tự do đổi mới, cải thiện việc gộp giao dịch để đạt được tốc độ và hiệu quả. Các giao dịch hoán đổi đơn giản có thể trở thành các thao tác chỉ với một cú nhấp chuột, cải thiện đáng kể tính dễ sử dụng.
@@ -53,17 +55,20 @@ Hiện tại, các ví hợp đồng thông minh rất khó triển khai vì ch�
 
 ### EIP-4337: Trừu tượng hóa tài khoản không cần thay đổi giao thức {#eip-4337-account-abstraction-without-protocol-changes}
 
-EIP-4337 cho phép hỗ trợ ví hợp đồng thông minh nguyên bản mà không cần sửa đổi giao thức cốt lõi của Ethereum. Nó giới thiệu các đối tượng `UserOperation` được thu thập thành các lô giao dịch bởi các trình xác thực, đơn giản hóa việc phát triển ví. Hợp đồng EntryPoint của EIP-4337 đã được triển khai trên Mạng chính Ethereum vào ngày 1 tháng 3 năm 2023 và đã tạo điều kiện cho việc tạo ra hơn 26 triệu ví thông minh và 170 triệu UserOperations.
+[ERC-4337](https://eips.ethereum.org/EIPS/eip-4337) cho phép các ví hợp đồng thông minh mà không làm thay đổi giao thức cốt lõi của Ethereum. Người dùng gửi các đối tượng `UserOperation`, mà các trình đóng gói sẽ đóng gói thành các giao dịch để đưa vào một khối. Hợp đồng EntryPoint của ERC-4337 lần đầu tiên được triển khai trên Mạng chính Ethereum vào tháng 3 năm 2023.
 
 ## Tiến độ hiện tại {#current-progress}
 
-Là một phần của bản nâng cấp Pectra của Ethereum, EIP-7702 được lên lịch vào ngày 7 tháng 5 năm 2025. EIP-4337 đã được áp dụng rộng rãi, [với hơn 26 triệu tài khoản thông minh được triển khai và hơn 170 triệu UserOperations được xử lý](https://www.bundlebear.com/erc4337-overview/all).
+[EIP-7702](/roadmap/pectra/7702/) đã đi vào hoạt động cùng với bản nâng cấp Pectra vào ngày 7 tháng 5 năm 2025, cho phép các EOA hiện tại sử dụng mã hợp đồng thông minh. EIP-4337 đã được áp dụng rộng rãi; [bảng điều khiển áp dụng ERC-4337](https://www.bundlebear.com/erc4337-overview/all) theo dõi mức độ sử dụng hiện tại.
+
+Bước tiếp theo là [các giao dịch khung](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), cho phép một tài khoản tự quyết định điều gì được tính là một giao dịch hợp lệ và cách thanh toán Gas của nó. Các giao dịch khung hiện được lên lịch cho bản nâng cấp Hegotá, bản nâng cấp này vẫn chưa có ngày kích hoạt.
 
 ## Đọc thêm {#further-reading}
 
 - [erc4337.io](https://docs.erc4337.io/)
 - [Tài liệu về EIP-4337](https://eips.ethereum.org/EIPS/eip-4337)
 - [Tài liệu về EIP-7702](https://eips.ethereum.org/EIPS/eip-7702)
+- [Tài liệu EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)
 - [Bảng điều khiển áp dụng ERC-4337](https://www.bundlebear.com/erc4337-overview/all)
 - ["Con đường đến với Trừu tượng hóa tài khoản" của Vitalik](https://notes.ethereum.org/@vbuterin/account_abstraction_roadmap#Transaction-inclusion-lists)
 - [Blog của Vitalik về các ví khôi phục xã hội](https://vitalik.eth.limo/general/2021/01/11/recovery.html)

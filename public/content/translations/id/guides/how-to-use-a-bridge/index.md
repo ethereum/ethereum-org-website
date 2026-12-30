@@ -27,19 +27,19 @@ Beberapa lapisan 2 yang populer adalah:
 
 Pastikan dompet Anda terhubung ke jaringan Mainnet Ethereum. Jika tidak, situs web akan secara otomatis meminta Anda untuk beralih jaringan.
 
-![Common interface for bridging tokens](./bridge1.png)
+![Antarmuka umum untuk menjembatani token](./bridge1.png)
 
 ## 4. Tentukan jumlah dan pindahkan dana {#4-specify-the-amount-and-move-the-funds}
 
 Tinjau jumlah yang akan Anda dapatkan sebagai imbalannya di jaringan lapisan 2 dan biayanya untuk menghindari kejutan yang tidak menyenangkan.
 
-![Common interface for bridging tokens](./bridge2.png)
+![Antarmuka umum untuk menjembatani token](./bridge2.png)
 
 ## 5. Konfirmasi transaksi di dompet Anda {#5-confirm-the-transaction-in-your-wallet}
 
 Anda harus membayar biaya (disebut [gas](/glossary/#gas)) dalam bentuk ETH untuk memproses transaksi.
 
-![Common interface for bridging tokens](./bridge3.png)
+![Antarmuka umum untuk menjembatani token](./bridge3.png)
 
 ## 6. Tunggu dana Anda dipindahkan {#6-wait-for-your-funds-to-be-moved}
 

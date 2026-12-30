@@ -12,6 +12,7 @@ import { Grid } from "@/components/ui/grid"
 
 import {
   APP_TAG_VARIANTS,
+  getDiscoverableAppsData,
   getDiscoverApps,
   getHighlightedApps,
 } from "@/lib/utils/apps"
@@ -36,18 +37,20 @@ const Page = async (props: { params: Promise<PageParams> }) => {
   const { locale } = params
 
   // Fetch data using the new data-layer functions (already cached)
-  const [appsData, communityPicks] = await Promise.all([
+  const [allAppsData, communityPicks] = await Promise.all([
     getAppsData(),
     getCommunityPicks(),
   ])
 
   // Handle null cases - throw error if required data is missing
-  if (!appsData) {
+  if (!allAppsData) {
     throw new Error("Failed to fetch apps data")
   }
   if (!communityPicks) {
     throw new Error("Failed to fetch community picks data")
   }
+
+  const appsData = getDiscoverableAppsData(allAppsData)
 
   // Get 3 random highlighted apps
   const highlightedApps = getHighlightedApps(appsData, 3)

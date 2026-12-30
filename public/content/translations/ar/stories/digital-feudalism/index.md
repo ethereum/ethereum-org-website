@@ -29,7 +29,7 @@ lang: ar
 
 تتغير شروطهم. فيختفي عملك. 
 
-![A video game explorer character standing at a blocked door](./tarrance-image-1.png)
+![شخصية مستكشف في لعبة فيديو تقف أمام باب مغلق](./tarrance-image-1.png)
 
 لا يتجلى الإقطاع الرقمي بوضوح في أي مكان أكثر مما يتجلى في الألعاب.
 
@@ -37,13 +37,13 @@ lang: ar
 
 حركة ["أوقفوا قتل الألعاب"](https://en.wikipedia.org/wiki/Stop_Killing_Games) موجودة لأن اللاعبين قد طفح بهم الكيل. 
 
-![Screenshot of video game with the user's access revoked](./tarrance-2.png)
+![لقطة شاشة للعبة فيديو مع إلغاء وصول المستخدم](./tarrance-2.png)
 
 إنه جزء من القصة الأسطورية لنشأة إيثيريوم.
 
 عندما قامت شركة <span dir="ltr">Blizzard</span> بإضعاف شخصية فيتاليك بوتيرين (المؤسس المشارك لـ إيثيريوم) في لعبة <span dir="ltr">World of Warcraft</span>، أدرك الخطر: السيطرة المركزية تعني أن كل ما تبنيه يمكن تدميره في لحظة وبمجرد نزوة. 
 
-![A video game explorer character looking at runes](./tarrance-3.png) 
+![شخصية مستكشف في لعبة فيديو تنظر إلى رموز رونية](./tarrance-3.png) 
 
 حتى عندما تستمر الألعاب، فإن كل ما تبنيه يكون في خطر.
 
@@ -59,7 +59,7 @@ lang: ar
 
 أشعلوا الألعاب النارية وودعوا اللعبة. كانت بمثابة جنازة لعالم بنوه وأحبوه لكنهم لم يمتلكوه أبدًا. 
 
-![Screenshot of the game landscape and community during the Star Wars Galaxies game shut down in-game event](./tarrance-4.png) 
+![لقطة شاشة لمناظر اللعبة والمجتمع أثناء حدث إغلاق لعبة Star Wars Galaxies داخل اللعبة](./tarrance-4.png) 
 
 ## ماذا يحدث عندما يتحكم اللاعبون في عوالمهم {#what-happens-when-players-control-their-worlds}
 
@@ -69,7 +69,7 @@ lang: ar
 
 إعلان رقمي للحقوق.
 
-![Illusration of the digital declaration of rights](./tarrance-5.png) 
+![رسم توضيحي للإعلان الرقمي للحقوق](./tarrance-5.png) 
 
 روح [الألعاب على السلسلة](/gaming/) هي روح المصادر المفتوحة.
 
@@ -77,13 +77,13 @@ lang: ar
 
 الآن، تقدم المحركات على السلسلة مثل [<span dir="ltr">Dojo</span>](https://dojoengine.org/) لاستوديوهات الألعاب بديلًا عن إطلاق الألعاب على خوادم مركزية.
 
-![Screenshot of a campaign image with text 'The unity runtime fee is dead'](./tarrance-6.png) 
+![لقطة شاشة لصورة حملة تحمل النص 'The unity runtime fee is dead'](./tarrance-6.png) 
 
 ابتكر ريتشارد غارفيلد أول علامة تجارية لشركة <span dir="ltr">Hasbro</span> بقيمة مليار دولار، وهي *<span dir="ltr">Magic: The Gathering</span>*. 
 
 الآن، يقوم ببناء ألعاب على السلسلة حتى يتمكن اللاعبون من "الاستمرار في لعب هذه الألعاب حتى بعد أن نتوقف عن دعمها رسميًا."
 
-![Image of a deck of Magic: The Gathering cards](./tarrance-7.png) 
+![صورة لمجموعة بطاقات لعبة Magic: The Gathering](./tarrance-7.png) 
 
 بدأ الأمر مع [مشروع <span dir="ltr">Loot</span>](https://www.lootproject.com/) الخاص بـ [دوم هوفمان](https://domhofmann.com/).
 
@@ -93,7 +93,7 @@ lang: ar
 - قام البناة مثل [<span dir="ltr">Cartridge</span>](https://cartridge.gg/) بتحويل ذلك إلى حقيقة.
 - محركات مثل [<span dir="ltr">Dojo</span>](https://dojoengine.org/) تجعل العوالم مفتوحة افتراضيًا.
 
-![Loot NFT bag listing eight items: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
+![حقيبة Loot NFT تسرد ثمانية عناصر: "Grim Shout" Grave Wand of Skill +1، وHard Leather Armor، وDivine Hood، وHard Leather Belt، و"Death Root" Ornate Greaves of Skill، وStudded Leather Gloves، وNecklace of Enlightenment، وGold Ring](./tarrance-8.png)
 
 إذا كنت تريد أن تعرف كيف يبدو الشعور بالهروب من الإقطاع الرقمي، فلا تأخذ بكلامي فقط.
 
@@ -101,7 +101,7 @@ lang: ar
 
 المستقبل الذي أتحدث عنه؟ إنه متاح الآن.
 
-![Screenshot of the Loot Survivor video game picturing a knight fighting a monster](./tarrance-9.png) 
+![لقطة شاشة للعبة الفيديو Loot Survivor تُظهر فارسا يقاتل وحشا](./tarrance-9.png) 
 
 ## جعل الكريبتو يختفي {#making-crypto-disappear}
 
@@ -149,7 +149,7 @@ lang: ar
 
 كان الحريق حتميًا. لكن المركزية كانت خيارًا. 
 
-![Illustration of books burning](./tarrance-10.png) 
+![رسم توضيحي لحرق الكتب](./tarrance-10.png) 
 
 إن بناء الألعاب على السلسلة لا يعني بناء قبو أكثر أمانًا لعوالمك.
 
@@ -157,7 +157,7 @@ lang: ar
 
 منسوخة، وموسعة، ومعاد بناؤها، ومحفوظة، وليست مغلقة خلف باب واحد. 
 
-![Illustration of a world map with glowing nodes connecting across the countries](./tarrance-11.png) 
+![رسم توضيحي لخريطة العالم مع عقد متوهجة تتصل عبر البلدان](./tarrance-11.png) 
 
 عندما يكون الكود على السلسلة:
 
@@ -179,7 +179,7 @@ lang: ar
 
 هذا ليس مجرد لعب أفضل. إنها الحرية. 
 
-![A video game explorer character looking out at the glowing earth in a night sky full of earth planets](./tarrance-12.png) 
+![شخصية مستكشف في لعبة فيديو تنظر إلى الأرض المتوهجة في سماء ليلية مليئة بكواكب الأرض](./tarrance-12.png) 
 
 <Divider />
 

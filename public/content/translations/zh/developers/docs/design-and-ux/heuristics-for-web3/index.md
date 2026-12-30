@@ -35,7 +35,7 @@ lang: zh
 **示例：**
 显示交易中涉及的每个步骤有助于用户了解他们处于流程的哪个阶段。适当的图标可以让用户了解其操作的状态。
 
-![Informing the user about each step when swapping tokens](./Image1.png)
+![兑换代币时告知用户每个步骤](./Image1.png)
 
 ### 2. 内置安全与信任 {#security-and-trust-are-backed-in}
 
@@ -53,7 +53,7 @@ lang: zh
 **示例：** 
 在页脚以醒目的尺寸包含你的审计报告。
 
-![Audits referenced in the website footer](./Image2.png)
+![网站页脚中引用的审计](./Image2.png)
 
 ### 3. 最重要的信息一目了然 {#the-most-important-info-is-obvious}
 
@@ -67,7 +67,7 @@ lang: zh
 
 **示例：** 浏览时很容易找到全彩的大型代币。APR 很大，并用强调色突出显示。
 
-![The token and APR are easy to find](./Image3.png)
+![代币和 APR 很容易找到](./Image3.png)
 
 ### 4. 清晰的术语 {#clear-terminology}
 
@@ -85,7 +85,7 @@ lang: zh
 **示例：**
 “你的奖励”是一个被广泛理解的中性术语；而不是为这个项目编造的新词。奖励以美元计价，以匹配现实世界的心智模型，即使奖励本身是另一种代币。
 
-![Token rewards, displayed in U.S. dollars](./Image4.png)
+![以美元显示的代币奖励](./Image4.png)
 
 ### 5. 操作尽可能简短 {#actions-are-as-short-as-possible}
 
@@ -98,7 +98,7 @@ lang: zh
 
 **示例：** 将“添加流动性”和“质押”结合起来是一个简单的加速器示例，可以为用户节省时间和 Gas。
 
-![Modal showing a switch to combine the deposit and stake actions](./Image5.png)
+![显示合并存款和质押操作开关的模态框](./Image5.png)
 
 ### 6. 网络连接可见且灵活 {#network-connections-are-visible-and-flexible}
 
@@ -114,7 +114,7 @@ lang: zh
 
 **示例：** 在应用栏中向用户显示他们连接的网络，并允许他们进行更改。
 
-![Dropdown button showing the connected network](./Image6.png)
+![显示已连接网络的下拉按钮](./Image6.png)
 
 ### 7. 从应用程序而非钱包进行控制 {#control-from-the-app-not-the-wallet}
 
@@ -129,4 +129,4 @@ lang: zh
 
 **示例：** 一个精巧的容器向用户显示他们钱包中有哪些相关的代币，主号召性用语 (CTA) 提供了更改网络的快捷方式。
 
-![Main CTA is prompting the user to switch network](./Image7.png)
+![主 CTA 提示用户切换网络](./Image7.png)

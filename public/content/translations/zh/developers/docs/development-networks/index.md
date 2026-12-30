@@ -18,7 +18,7 @@ lang: zh
 
 **为什么不直接在本地运行一个标准的以太坊节点？**
 
-你_可以_[运行一个节点](/developers/docs/nodes-and-clients/#running-your-own-node)，但由于开发网络是专门为开发而构建的，它们通常包含一些便捷的功能，例如：
+你<em>可以</em>[运行一个节点](/developers/docs/nodes-and-clients/#running-your-own-node)，但由于开发网络是专门为开发而构建的，它们通常包含一些便捷的功能，例如：
 
 - 确定性地为本地区块链填充数据（例如，具有 ETH 余额的帐户）
 - 在收到每笔交易时立即按顺序生成区块，没有任何延迟

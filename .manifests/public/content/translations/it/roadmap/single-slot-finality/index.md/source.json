@@ -1,18 +1,18 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/single-slot-finality/index.md",
-  "generatedAt": "2026-07-23T22:50:18.778Z",
-  "rootHash": "9bb8f5a5f505",
+  "generatedAt": "2026-12-20T15:30:13.504Z",
+  "rootHash": "cc14a5587f78",
   "tree": {
-    "contentHash": "cd76e7c935a4",
-    "anchorHash": "725a23f7e9d8",
+    "contentHash": "e739a81a7d8c",
+    "anchorHash": "f14d7672b811",
     "children": {
       "frontmatter:title": {
         "contentHash": "26be487ae07f",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
-        "contentHash": "0ee533f97767",
+        "contentHash": "8c5bc0354a6e",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
@@ -209,8 +209,8 @@
         ]
       },
       "current-progress": {
-        "contentHash": "ad92ca67a3ba",
-        "anchorHash": "e2fd227870ae",
+        "contentHash": "5ae04d2c01f6",
+        "anchorHash": "f64ad896dc41",
         "labelHash": "46814fcae9de",
         "children": {
           "_label": {
@@ -218,15 +218,15 @@
             "anchorHash": "e3b0c44298fc"
           },
           "prose:2": {
-            "contentHash": "3b5c65ff1414",
+            "contentHash": "15deb6a23f81",
             "anchorHash": "e3b0c44298fc"
           },
           "link:0": {
-            "contentHash": "fdf6b8b2922f",
-            "anchorHash": "dbd9c3cd11b2"
+            "contentHash": "70de463e747e",
+            "anchorHash": "858a2069f2b6"
           },
           "prose:3": {
-            "contentHash": "6201111b83a0",
+            "contentHash": "177e9e7313d9",
             "anchorHash": "e3b0c44298fc"
           },
           "link:1": {
@@ -300,5 +300,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "9fbda251935a99d698459c3ce514c22fdce5a065"
+  "sourceCommitSha": "0434b3a79565a46319c2450e3db22968335b18ce"
 }

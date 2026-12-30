@@ -4,7 +4,7 @@ description: "以太坊智能合约测试技术与注意事项概述。"
 lang: zh
 ---
 
-像以太坊这样的公共区块链是不可变的，这使得在部署后很难更改智能合约代码。虽然存在用于执行“虚拟升级”的[合约升级模式](/developers/docs/smart-contracts/upgrading/)，但这些模式难以实现且需要社会共识。此外，升级只能在发现错误_之后_修复它——如果攻击者首先发现了漏洞，你的智能合约就有被利用的风险。
+像以太坊这样的公共区块链是不可变的，这使得在部署后很难更改智能合约代码。虽然存在用于执行“虚拟升级”的[合约升级模式](/developers/docs/smart-contracts/upgrading/)，但这些模式难以实现且需要社会共识。此外，升级只能在发现错误<em>之后</em>修复它——如果攻击者首先发现了漏洞，你的智能合约就有被利用的风险。
 
 出于这些原因，在[部署](/developers/docs/smart-contracts/deploying/)到主网之前测试智能合约是[安全](/developers/docs/smart-contracts/security/)的最低要求。有许多技术可用于测试合约和评估代码正确性；你的选择取决于你的需求。尽管如此，由不同工具和方法组成的测试套件是捕获合约代码中次要和主要安全缺陷的理想选择。
 
@@ -165,7 +165,7 @@ Solidity 智能合约的单元测试框架有不同的语言版本（主要是 J
 
 静态分析器将智能合约的源代码作为输入，并输出声明合约是否满足属性的结果。与动态分析不同，静态分析不涉及执行合约来分析其正确性。相反，静态分析推理智能合约在执行期间可能采取的所有可能路径（即，通过检查源代码的结构来确定它在运行时的合约操作意味着什么）。
 
-[代码检查 (Linting)](https://www.perforce.com/blog/qac/what-is-linting) 和[静态测试](https://www.techtarget.com/whatis/definition/static-analysis-static-code-analysis)是对合约运行静态分析的常见方法。两者都需要分析合约执行的低级表示，例如编译器输出的[抽象语法树](https://en.m.wikipedia.org/wiki/Abstract_syntax_tree)和[控制流图](https://www.geeksforgeeks.org/software-engineering-control-flow-graph-cfg/amp/)。
+[代码检查 (Linting)](https://www.perforce.com/blog/qac/what-is-linting) 和[静态测试](https://www.techtarget.com/whatis/definition/static-analysis-static-code-analysis)是对合约运行静态分析的常见方法。两者都需要分析合约执行的低级表示，例如编译器输出的[抽象语法树](https://en.m.wikipedia.org/wiki/Abstract_syntax_tree)和[控制流图](https://www.geeksforgeeks.org/software-engineering/software-engineering-control-flow-graph-cfg/)。
 
 在大多数情况下，静态分析有助于检测安全问题，例如在合约代码中使用不安全的结构、语法错误或违反编码标准。然而，众所周知，静态分析器在检测更深层次的漏洞时通常不够完善，并且可能会产生过多的误报。
 
@@ -224,13 +224,13 @@ Solidity 智能合约的单元测试框架有不同的语言版本（主要是 J
 
 ## 测试与形式化验证 {#testing-vs-formal-verification}
 
-虽然测试有助于确认合约对某些数据输入返回预期结果，但它无法最终证明测试期间未使用的输入也是如此。因此，测试智能合约不能保证“功能正确性”（即，它不能表明程序对_所有_输入值集都按要求运行）。
+虽然测试有助于确认合约对某些数据输入返回预期结果，但它无法最终证明测试期间未使用的输入也是如此。因此，测试智能合约不能保证“功能正确性”（即，它不能表明程序对<em>所有</em>输入值集都按要求运行）。
 
 形式化验证是一种通过检查程序的正式模型是否与正式规范相匹配来评估软件正确性的方法。正式模型是程序的抽象数学表示，而正式规范定义了程序的属性（即关于程序执行的逻辑断言）。
 
 因为属性是用数学术语编写的，所以可以使用逻辑推理规则来验证系统的正式（数学）模型是否满足规范。因此，据说形式化验证工具可以产生系统正确性的“数学证明”。
 
-与测试不同，形式化验证可用于验证智能合约的执行是否满足_所有_执行的正式规范（即它没有错误），而无需使用样本数据执行它。这不仅减少了运行数十个单元测试所花费的时间，而且在捕获隐藏漏洞方面也更有效。话虽如此，形式化验证技术根据其实现的难度和实用性而处于一个范围内。
+与测试不同，形式化验证可用于验证智能合约的执行是否满足<em>所有</em>执行的正式规范（即它没有错误），而无需使用样本数据执行它。这不仅减少了运行数十个单元测试所花费的时间，而且在捕获隐藏漏洞方面也更有效。话虽如此，形式化验证技术根据其实现的难度和实用性而处于一个范围内。
 
 [更多关于智能合约形式化验证的信息。](/developers/docs/smart-contracts/formal-verification)
 
@@ -238,7 +238,7 @@ Solidity 智能合约的单元测试框架有不同的语言版本（主要是 J
 
 如前所述，严格的测试很少能保证合约中没有错误；形式化验证方法可以提供更强的正确性保证，但目前难以使用且会产生大量成本。
 
-尽管如此，你仍然可以通过进行独立的代码审查来进一步增加捕获合约漏洞的可能性。[智能合约审计](https://www.immunebytes.com/blog/what-is-a-smart-contract-audit/)和[漏洞赏金](https://medium.com/immunefi/a-defi-security-standard-the-scaling-bug-bounty-9b83dfdc1ba7)是让其他人分析你的合约的两种方法。
+尽管如此，你仍然可以通过进行独立的代码审查来进一步增加捕获合约漏洞的可能性。[智能合约审计](https://web.archive.org/web/20260410153159/https://immunebytes.com/blog/what-is-a-smart-contract-audit/)和[漏洞赏金](https://medium.com/immunefi/a-defi-security-standard-the-scaling-bug-bounty-9b83dfdc1ba7)是让其他人分析你的合约的两种方法。
 
 审计由在发现智能合约中的安全缺陷和不良开发实践案例方面经验丰富的审计员执行。审计通常包括测试（可能还有形式化验证）以及对整个代码库的手动审查。
 
@@ -278,7 +278,7 @@ Solidity 智能合约的单元测试框架有不同的语言版本（主要是 J
 
 - **[Ethlint](https://ethlint.readthedocs.io/en/latest/)** - _用于强制执行 Solidity 智能合约编程语言的样式和安全最佳实践的代码检查工具 (Linter)。_
 
-- **[Cyfrin Aderyn](https://cyfrin.io/tools/aderyn)** - _基于 Rust 的静态分析器，专为 Web3 智能合约安全和开发而设计。_
+- **[Cyfrin Aderyn](https://aderyn.cyfrin.io/overview)** - _基于 Rust 的静态分析器，专为 Web3 智能合约安全和开发而设计。_
 
 - **[Wake](https://ackeeblockchain.com/wake/docs/latest/static-analysis/using-detectors/)** - _基于 Python 的静态分析框架，具有漏洞和代码质量检测器、用于从代码中提取有用信息的打印机以及对编写自定义子模块的支持。_
 
@@ -298,10 +298,9 @@ Solidity 智能合约的单元测试框架有不同的语言版本（主要是 J
 
 ## 相关教程 {#related-tutorials}
 
-- [不同测试产品的概述和比较](/developers/tutorials/guide-to-smart-contract-security-tools/) \_
-- [如何使用埃基德纳 (Echidna) 测试智能合约](/developers/tutorials/how-to-use-echidna-to-test-smart-contracts/)
-- [如何使用曼蒂科尔 (Manticore) 查找智能合约错误](/developers/tutorials/how-to-use-manticore-to-find-smart-contract-bugs/)
-- [如何使用斯莱瑟 (Slither) 查找智能合约错误](/developers/tutorials/how-to-use-slither-to-find-smart-contract-bugs/)
+- [不同测试产品的概述与比较](/developers/tutorials/guide-to-smart-contract-security-tools/) \_
+- [如何使用 Echidna 测试智能合约](/developers/tutorials/how-to-use-echidna-to-test-smart-contracts/)
+- [如何使用 Slither 发现智能合约漏洞](/developers/tutorials/how-to-use-slither-to-find-smart-contract-bugs/)
 - [如何模拟 Solidity 合约进行测试](/developers/tutorials/how-to-mock-solidity-contracts-for-testing/)
 - [如何使用 Foundry 在 Solidity 中运行单元测试](https://www.rareskills.io/post/foundry-testing-solidity)
 

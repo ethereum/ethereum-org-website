@@ -6,12 +6,10 @@ import { appendFileSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 
+import { BOT, BOUNTY_FILES, parseReview } from "./review.mjs"
+
 export const LISTING =
   /^public\/content\/(?!translations\/)(.*\/)?(nodes-as-a-service|data-and-analytics|backend|block-explorers|frameworks|grants|get-involved|security|staking-products|wallets|bridges|dapps|tools)\/index\.md$|^src\/data\/(wallets|exchanges|apps|dapps|developer|community|layer-2|networks|externalTutorials)|^public\/images\/(wallets|exchanges|dapps|apps|developers|layer-2)/
-export const BOUNTY_FILES = [
-  "src/data/consensus-bounty-hunters.json",
-  "src/data/execution-bounty-hunters.json",
-]
 const AUTOMATION = new Set([
   "ethorg-agent",
   "ethorg-agent-code",
@@ -157,19 +155,6 @@ export function evaluate(pr, ctx) {
   return res("team")
 }
 
-export function parseReview(bodies) {
-  for (const body of [...bodies].reverse()) {
-    const m = body?.match(/<!-- ethorg-review: (.*) -->/)
-    if (!m) continue
-    try {
-      return JSON.parse(m[1])
-    } catch {
-      return null
-    }
-  }
-  return null
-}
-
 // Throws rather than returning [], so a reworded CODEOWNERS line can't silently switch the bounty lane off.
 export function bountyOwners(codeowners) {
   const fields = codeowners
@@ -212,7 +197,6 @@ export function delayHours(raw) {
 }
 
 // ---------- GitHub I/O ----------
-const BOT = "ethorg-agent[bot]"
 const MARK = "<!-- pr-gate -->"
 const DELAY = delayHours(process.env.BOT_MERGE_DELAY_HOURS)
 

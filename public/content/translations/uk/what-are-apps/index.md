@@ -50,7 +50,7 @@ summary: "Застосунки на Етеріумі безкоштовні, г�
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Ілюстрація створення блоку розробником Етеріуму](./developers-eth-blocks.png)
 
 </div>
 

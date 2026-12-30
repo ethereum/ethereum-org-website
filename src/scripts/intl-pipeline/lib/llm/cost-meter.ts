@@ -17,7 +17,8 @@ import {
   MAX_PROMPT_BYTES,
   MIN_CONTENT_BUDGET_BYTES,
   OUTPUT_RATE_USD_PER_1M,
-  REASONING_TOKENS_PER_CALL,
+  REASONING_BASE_TOKENS,
+  REASONING_PER_OUTPUT_TOKEN,
   RUN_FUSE_USD,
 } from "../../constants"
 
@@ -94,18 +95,29 @@ export function runFuseUsd(): number {
 /** Bytes per token for the English-heavy prompts the pipeline sends. */
 const BYTES_PER_TOKEN = 3
 
+/** Reasoning tokens a call spends writing `visibleOutputTokens` of answer */
+export function reasoningTokensFor(visibleOutputTokens: number): number {
+  return (
+    REASONING_BASE_TOKENS + REASONING_PER_OUTPUT_TOKEN * visibleOutputTokens
+  )
+}
+
 /**
- * Upper-bound cost of one call from its prompt size: the prompt as input, an
- * output of the same size (a translation), and the per-call reasoning. Sized
- * from the prompt actually being sent, not the ceiling: a run at concurrency
- * 16 used to reserve 16 x $0.31 = $4.89 of ceiling before it had spent a cent,
- * which made any fuse under $5 trip on reservations alone (run 35252423844).
+ * Upper-bound cost of one call from its prompt size: the prompt as input, and
+ * as output its translation (one chunk at most, unless the call carries an
+ * irreducible chunk) plus its reasoning. Run 35252423844.
  */
-export function callReserveUsd(promptBytes: number): number {
+export function callReserveUsd(
+  promptBytes: number,
+  irreducible = false
+): number {
   const promptTokens = promptBytes / BYTES_PER_TOKEN
+  const outputTokens = irreducible
+    ? promptTokens
+    : Math.min(promptTokens, MAX_CHUNK_BYTES / BYTES_PER_TOKEN)
   return (
     (promptTokens / 1_000_000) * INPUT_RATE_USD_PER_1M +
-    ((promptTokens + REASONING_TOKENS_PER_CALL) / 1_000_000) *
+    ((outputTokens + reasoningTokensFor(outputTokens)) / 1_000_000) *
       OUTPUT_RATE_USD_PER_1M
   )
 }
@@ -134,13 +146,14 @@ export function minimumFuseUsd(concurrency: number): number {
  */
 export function reserveForCall(
   context: string,
-  promptBytes?: number
+  promptBytes?: number,
+  irreducible = false
 ): (actualUsd: number) => void {
   assertRunFuse(context)
   const reserved =
     promptBytes === undefined
       ? WORST_CASE_CALL_USD
-      : callReserveUsd(promptBytes)
+      : callReserveUsd(promptBytes, irreducible)
   reservedUsd += reserved
   inFlight += 1
   let settled = false
@@ -178,6 +191,8 @@ export interface FileBudget {
   spend(bytes: number, detail: string): void
   limitBytes: number
   spentBytes: number
+  /** Chunks of translatable content the budget was sized for */
+  chunks: number
 }
 
 /**
@@ -187,7 +202,9 @@ export interface FileBudget {
  * a 200KB file gets one chunk's budget rather than a proportional one.
  *
  * `translatableBytes` is wire bytes (content plus <SECTION> envelope) so the
- * budget and the batcher measure the same thing.
+ * budget and the batcher measure the same thing. `extraBytes` is added to the
+ * limit as is, not scaled into chunks: the projected bytes revise references
+ * add (see plan.ts).
  *
  * Only planned prompt bytes are charged here. Retries re-send the same prompt
  * and are already bounded per call; charging them would fail a legitimate file
@@ -195,10 +212,11 @@ export interface FileBudget {
  */
 export function createFileBudget(
   label: string,
-  translatableBytes: number
+  translatableBytes: number,
+  extraBytes = 0
 ): FileBudget {
   const chunks = Math.max(1, Math.ceil(translatableBytes / MAX_CHUNK_BYTES))
-  const limitBytes = chunks * MAX_PROMPT_BYTES
+  const limitBytes = chunks * MAX_PROMPT_BYTES + extraBytes
   let spentBytes = 0
 
   const fail = (attempted: number, detail: string) => {
@@ -212,6 +230,7 @@ export function createFileBudget(
 
   return {
     limitBytes,
+    chunks,
     get spentBytes() {
       return spentBytes
     },

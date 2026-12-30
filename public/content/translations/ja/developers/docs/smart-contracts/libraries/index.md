@@ -16,7 +16,7 @@ lang: ja
 
 ### 動作 {#behaviors}
 
-スマート・コントラクトを記述する際、コントラクト内で保護された操作を実行するための_管理者_アドレスを割り当てたり、予期しない問題が発生した場合に備えて緊急の_一時停止_ボタンを追加したりするなど、同じようなパターンを何度も記述することになる可能性が高くなります。
+スマート・コントラクトを記述する際、コントラクト内で保護された操作を実行するための<em>管理者</em>アドレスを割り当てたり、予期しない問題が発生した場合に備えて緊急の<em>一時停止</em>ボタンを追加したりするなど、同じようなパターンを何度も記述することになる可能性が高くなります。
 
 スマート・コントラクトのライブラリは通常、これらの動作の再利用可能な実装を、Solidityの[ライブラリ](https://solidity.readthedocs.io/en/v0.7.2/contracts.html#libraries)として、または[継承](https://solidity.readthedocs.io/en/v0.7.2/contracts.html#inheritance)を通じて提供します。
 
@@ -56,7 +56,7 @@ contract MyContract is Ownable {
 
 [コンポーザビリティとインターオペラビリティ](/developers/docs/smart-contracts/composability/)を促進するために、イーサリアムコミュニティは**ERC**という形でいくつかの標準規格を定義しています。詳細については、[標準規格](/developers/docs/standards/)のセクションをご覧ください。
 
-コントラクトの一部としてERCを含める場合、独自の実装を作成しようとするよりも、標準的な実装を探すことをお勧めします。多くのスマート・コントラクトのライブラリには、最も人気のあるERCの実装が含まれています。たとえば、広く普及している[ERC-20代替可能トークン標準](/developers/tutorials/understand-the-erc-20-token-smart-contract/)は、[HQ20](https://github.com/HQ20/contracts/blob/master/contracts/token/README.md)、[DappSys](https://github.com/dapphub/ds-token/)、および[オープンツェッペリン](https://docs.openzeppelin.com/contracts/3.x/erc20)にあります。さらに、一部のERCは、ERC自体の一部として標準的な実装を提供しています。
+コントラクトの一部としてERCを含める場合、独自の実装を作成しようとするよりも、標準的な実装を探すことをお勧めします。多くのスマート・コントラクトのライブラリには、最も人気のあるERCの実装が含まれています。たとえば、広く普及している[ERC-20代替可能トークン標準](/developers/docs/standards/tokens/erc-20/)は、[HQ20](https://github.com/HQ20/contracts/blob/master/contracts/token/README.md)、[DappSys](https://github.com/dapphub/ds-token/)、および[オープンツェッペリン](https://docs.openzeppelin.com/contracts/3.x/erc20)にあります。さらに、一部のERCは、ERC自体の一部として標準的な実装を提供しています。
 
 一部のERCは独立したものではなく、他のERCへの追加機能であることにも言及しておく価値があります。たとえば、[ERC-2612](https://eips.ethereum.org/EIPS/eip-2612)は、使いやすさを向上させるための拡張機能をERC-20に追加します。
 
@@ -109,8 +109,7 @@ contract MyNFT is ERC721 {
 
 ## 関連チュートリアル {#related-tutorials}
 
-- [イーサリアム開発者のためのセキュリティの考慮事項](/developers/docs/smart-contracts/security/) _– ライブラリの使用を含む、スマート・コントラクトを構築する際のセキュリティの考慮事項に関するチュートリアルです。_
-- [ERC-20トークンのスマート・コントラクトを理解する](/developers/tutorials/understand-the-erc-20-token-smart-contract/) _- 複数のライブラリによって提供されるERC-20標準に関するチュートリアルです。_
+- [イーサリアム開発者のためのセキュリティに関する考慮事項](/developers/docs/smart-contracts/security/) _– ライブラリの使用を含む、スマート・コントラクトを構築する際のセキュリティに関する考慮事項についてのチュートリアル。_
 
 ## 参考文献 {#further-reading}
 

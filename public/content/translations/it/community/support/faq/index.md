@@ -63,7 +63,7 @@ Le transazioni su Ethereum possono bloccarsi quando la commissione del gas che h
 
 I giveaway di Ethereum sono truffe progettate per rubare i tuoi ETH. Non lasciarti tentare da offerte che sembrano troppo belle per essere vere. Se invii ETH a un indirizzo di giveaway, non riceverai alcun giveaway e non sarai in grado di recuperare i tuoi fondi.
 
-[Maggiori informazioni sulla prevenzione delle truffe](/security/#common-scams)
+[Maggiori informazioni sulla prevenzione delle truffe](/security/scams/)
 
 ## Come posso mettere in staking gli ETH? {#how-to-stake}
 

@@ -4,7 +4,7 @@ import type { EventItem } from "@/lib/types"
 
 import type { DevelopersPath, VideoCourse } from "./types"
 
-import { getEventsData } from "@/lib/data"
+import { getEvents } from "@/lib/events"
 import cyfrinBasicBanner from "@/public/images/developers/cyfrin-basic-banner.webp"
 import cyfrinFoundryAdvancedBanner from "@/public/images/developers/cyfrin-foundry-advanced-banner.webp"
 import cyfrinFoundryFundamentalsBanner from "@/public/images/developers/cyfrin-foundry-fundamentals-banner.webp"
@@ -101,16 +101,10 @@ export const getVideoCourses = async (): Promise<VideoCourse[]> => {
 }
 
 export const getHackathons = async (): Promise<EventItem[]> => {
-  const events = await getEventsData()
-  if (!events) return []
-  const now = new Date()
-  return events.filter((e) => {
-    const isHackathon =
+  const events = await getEvents()
+  return events.filter(
+    (e) =>
       e.eventTypes?.includes("hackathon") ||
       e.tags?.some((tag) => tag.toLowerCase() === "hackathon")
-    if (!isHackathon) return false
-    // Guard against stale cached data showing past events
-    const cutoff = e.endTime ? new Date(e.endTime) : new Date(e.startTime)
-    return cutoff >= now
-  })
+  )
 }

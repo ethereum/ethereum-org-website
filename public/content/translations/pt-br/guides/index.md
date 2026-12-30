@@ -1,6 +1,6 @@
 ---
 title: Guias do Ethereum
-description: Uma coleção de guias práticos explicando o básico do uso do Ethereum para iniciantes.
+description: "Uma coleção de guias práticos explicando o básico do uso do Ethereum para iniciantes."
 lang: pt-br
 ---
 
@@ -18,8 +18,10 @@ Você quer começar sua jornada no Ethereum? Nossos guias práticos conduzem voc
 
 2. [Como identificar tokens fraudulentos](/guides/how-to-id-scam-tokens/) - O que são tokens fraudulentos? Como eles fazem para parecer legítimos e como você os identifica para se proteger e evitar cair em golpes?
 
+3. [Como verificar e remover uma delegação EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) - Se sua conta foi delegada a um contrato inteligente, este guia mostra como identificar e desativar isso.
+
 ## Usando o Ethereum {#using-ethereum}
 
-1. [Como transferir tokens via ponte para a camada 2 (l2)](/guides/how-to-use-a-bridge/) - As transações no Ethereum estão muito caras? Considere mudar para as soluções de escalabilidade do Ethereum chamadas de camada 2 (l2).
+1. [Como transferir tokens via ponte para a camada 2 (L2)](/guides/how-to-use-a-bridge/) - As transações no Ethereum estão muito caras? Considere mudar para as soluções de escalabilidade do Ethereum chamadas de camada 2 (L2).
 
 2. [Como trocar tokens](/guides/how-to-swap-tokens/) - Você quer trocar seus tokens por outros diferentes? Este guia simples mostrará como fazer isso.

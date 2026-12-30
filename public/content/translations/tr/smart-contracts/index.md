@@ -1,7 +1,7 @@
 ---
-title: Akıllı sözleşmelere giriş
+title: "Akıllı sözleşmelere giriş"
 metaTitle: "Akıllı sözleşmeler: Nedir ve faydaları nelerdir"
-description: Akıllı sözleşmelere teknik olmayan bir giriş
+description: "Akıllı sözleşmeler nedir? Ethereum üzerinde çalışan ve DeFi, NFT'ler ve DAO'lar gibi uygulamalara aracılar olmadan güç veren programlara teknik olmayan bir giriş."
 lang: tr
 ---
 
@@ -27,15 +27,17 @@ Bu basit örnek, akıllı olmayan herhangi bir anlaşmadaki sorunu göstermekted
 
 ## Dijital bir otomat {#vending-machine}
 
-Akıllı sözleşme için basit bir metafor, akıllı sözleşmeye biraz benzer şekilde çalışan bir otomattır; belirli girdiler önceden belirlenmiş çıktıları garanti eder.
+Bir akıllı sözleşme için basit bir metafor, bir akıllı sözleşmeye biraz benzer şekilde çalışan bir otomattır - belirli girdiler önceden belirlenmiş çıktıları garanti eder.
 
 - Bir ürün seçersiniz
 - Otomat fiyatı gösterir
 - Fiyatı ödersiniz
-- Otomat doğru miktarı ödediğinizi doğrular
+- Otomat doğru tutarı ödediğinizi doğrular
 - Otomat size ürününüzü verir
 
-Otomat, yalnızca tüm gereksinimler karşılandıktan sonra istediğiniz ürünü verecektir. Bir ürün seçmezseniz veya yeterli para atmazsanız, otomat ürününüzü vermez.
+Otomat, yalnızca tüm gereksinimler karşılandıktan sonra istediğiniz ürünü verecektir. Bir ürün seçmezseniz veya yeterli para atmazsanız, otomat ürününüzü vermeyecektir.
+
+<VendingMachineDiagram />
 
 ## Otomatik yürütme {#automation}
 

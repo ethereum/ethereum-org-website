@@ -1,6 +1,6 @@
 ---
 title: Fai staking di ETH da casa
-description: Una panoramica su come iniziare a fare staking di ETH da casa
+description: "Come fare staking di ETH da casa: esegui il tuo validatore Ethereum con 32 ETH, guadagna ricompense direttamente dal protocollo e contribuisci a proteggere la rete."
 lang: it
 template: staking
 image: /images/staking/leslie-solo.png
@@ -60,7 +60,7 @@ Poiché l'aggiornamento Fusaka ha introdotto PeerDAS, un nodo di staking deve so
 <ExpandableCard title="Gestione sicura delle chiavi" eventCategory="SoloStaking" eventName="clicked secure key management">
 Proprio come le chiavi private proteggono il tuo indirizzo Ethereum, dovrai generare chiavi specifiche per il tuo validatore. Devi capire come mantenere al sicuro eventuali frasi seme (seed phrase) o chiavi private.{' '}
 
-[Sicurezza di Ethereum e prevenzione delle truffe](/security/)
+[Sicurezza di Ethereum e prevenzione delle truffe](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="Manutenzione" eventCategory="SoloStaking" eventName="clicked maintenance">
@@ -102,9 +102,9 @@ Se esegui più validatori, puoi consolidarli in un singolo validatore composto s
 
 [Maggiori informazioni sui prelievi di staking](/staking/withdrawals/)
 
-## Inizia sullo Staking Launchpad {#get-started-on-the-staking-launchpad}
+## Inizia con lo Staking Launchpad {#get-started-on-the-staking-launchpad}
 
-Lo Staking Launchpad è un'applicazione open source che ti aiuterà a diventare uno staker. Ti guiderà nella scelta dei tuoi client, genererà le tue chiavi e depositerà i tuoi ETH nel contratto di deposito di staking. Viene fornita una lista di controllo per assicurarti di aver coperto tutto per configurare il tuo validatore in modo sicuro.
+Lo Staking Launchpad è un'applicazione open source che ti aiuterà a diventare uno staker. Ti guiderà nella scelta dei tuoi client, nella generazione delle tue chiavi e nel deposito dei tuoi ETH nel [contratto di deposito di staking](/staking/deposit-contract/). Viene fornita una lista di controllo per assicurarti di aver coperto tutto per configurare il tuo validatore in modo sicuro.
 
 <StakingLaunchpadWidget />
 

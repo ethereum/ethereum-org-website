@@ -26,7 +26,8 @@ import path from "path"
 
 import { expect, test } from "@playwright/test"
 
-import { upgrades } from "../../../src/data/upgrades"
+import { findUpgradeEip, upgrades } from "../../../src/data/upgrades"
+import { RETIRED_UPGRADES } from "../../../src/data/upgrades/static"
 
 const PAGES = [
   { slug: "glamsterdam", file: "public/content/roadmap/glamsterdam/index.md" },
@@ -65,6 +66,19 @@ const taggedEips = (markdown: string, slug: string): number[] =>
  * a chip with a typo'd id or a wrong `upgrade` renders nothing on any page, so
  * that failure is worth catching everywhere.
  */
+test("a retired upgrade's successors are in the store", () => {
+  for (const [retired, successors] of Object.entries(RETIRED_UPGRADES)) {
+    expect(upgrades, retired).not.toHaveProperty(retired)
+    for (const slug of successors!)
+      expect(upgrades, retired).toHaveProperty(slug)
+  }
+})
+
+test("an EIP under a retired upgrade key resolves through its successors", () => {
+  expect(findUpgradeEip("hegota", 8141)).toBeTruthy()
+  expect(findUpgradeEip("not-an-upgrade", 8141)).toBeNull()
+})
+
 test("every EipTag in roadmap content resolves to a data entry", () => {
   const dir = path.join(process.cwd(), "public/content/roadmap")
   const files = fs

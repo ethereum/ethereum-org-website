@@ -59,7 +59,7 @@ authors: ["Nixo"]
 
 **統合された命名規則**
 
-実行レイヤーとコンセンサス・レイヤーのアップグレードは当初、異なる時期に展開されていましたが、2022年の[マージ](/roadmap/merge/)以降は同時にデプロイされるようになりました。そのため、これらのアップグレードを1つの結合された用語で簡単に参照するための通称が生まれました。これは_シャンハイ・カペラ_・アップグレード（一般に「**シャペラ**」と呼ばれる）から始まり、その後のアップグレードでも継続されています。
+実行レイヤーとコンセンサス・レイヤーのアップグレードは当初、異なる時期に展開されていましたが、2022年の[マージ](/roadmap/merge/)以降は同時にデプロイされるようになりました。そのため、これらのアップグレードを1つの結合された用語で簡単に参照するための通称が生まれました。これは<em>シャンハイ・カペラ</em>・アップグレード（一般に「**シャペラ**」と呼ばれる）から始まり、その後のアップグレードでも継続されています。
 
 | 実行レイヤーのアップグレード | コンセンサス・レイヤーのアップグレード | 略称    |
 | ----------------- | ----------------- | ------------- |
@@ -140,7 +140,7 @@ authors: ["Nixo"]
 
 #### カンクンの概要 {#cancun-summary}
 
-カンクン・アップグレードには、デネブのコンセンサス・アップグレードと連動して、スケーラビリティの向上を目的としたイーサリアムの_実行_に対する一連の改善が含まれています。
+カンクン・アップグレードには、デネブのコンセンサス・アップグレードと連動して、スケーラビリティの向上を目的としたイーサリアムの<em>実行</em>に対する一連の改善が含まれています。
 
 特に、**プロト・ダンクシャーディング**として知られるEIP-4844が含まれており、これによりレイヤー2 (L2) ロールアップのデータ・ストレージ・コストが大幅に削減されます。これは、ロールアップが短期間メインネットにデータを投稿できるようにするデータ「ブロブ」の導入によって実現されます。その結果、レイヤー2 (L2) ロールアップのユーザーのトランザクション手数料が大幅に低下します。
 
@@ -160,15 +160,15 @@ authors: ["Nixo"]
 - [レイヤー2 (L2) ロールアップ](/layer-2/)
 - [プロト・ダンクシャーディング](/roadmap/scaling/#proto-danksharding)
 - [ダンクシャーディング](/roadmap/danksharding/)
-- [カンクン・アップグレードの仕様を読む](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [カンクン・アップグレードの仕様を読む](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### デネブの概要 {#deneb-summary}
 
-デネブ・アップグレードには、スケーラビリティの向上を目的としたイーサリアムの_コンセンサス_に対する一連の改善が含まれています。このアップグレードは、プロト・ダンクシャーディング（EIP-4844）を有効にするためのカンクンの実行アップグレードや、ビーコン・チェーンに対するその他の改善と連動して行われます。
+デネブ・アップグレードには、スケーラビリティの向上を目的としたイーサリアムの<em>コンセンサス</em>に対する一連の改善が含まれています。このアップグレードは、プロト・ダンクシャーディング（EIP-4844）を有効にするためのカンクンの実行アップグレードや、ビーコン・チェーンに対するその他の改善と連動して行われます。
 
 事前生成された署名付きの「自発的エグジット・メッセージ」の有効期限がなくなるため、サードパーティのノード・オペレーターに資金をステーキングしているユーザーは、より多くのコントロールを得ることができます。この署名付きエグジット・メッセージにより、ステーカーはノードの運用をデリゲートしつつ、誰の許可も得ることなく、いつでも安全にエグジットして資金を引き出す能力を維持できます。
 
-EIP-7514は、バリデータがネットワークに参加できる「チャーン」レートを1エポックあたり8に制限することで、ETHの発行を厳格化します。ETHの発行量はステークされたETHの総量に比例するため、参加するバリデータの数を制限することで、新規発行されるETHの_成長率_に上限を設けるとともに、ノード・オペレーターのハードウェア要件を軽減し、分散化を促進します。
+EIP-7514は、バリデータがネットワークに参加できる「チャーン」レートを1エポックあたり8に制限することで、ETHの発行を厳格化します。ETHの発行量はステークされたETHの総量に比例するため、参加するバリデータの数を制限することで、新規発行されるETHの<em>成長率</em>に上限を設けるとともに、ノード・オペレーターのハードウェア要件を軽減し、分散化を促進します。
 
 <ExpandableCard title="デネブ EIPs" contentPreview="このアップグレードに含まれる公式の改善提案">
 
@@ -209,7 +209,7 @@ EIP-7514は、バリデータがネットワークに参加できる「チャー
 
 </ExpandableCard>
 
-- [シャンハイ・アップグレードの仕様を読む](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [シャンハイ・アップグレードの仕様を読む](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### カペラの概要 {#capella-summary}
 
@@ -234,7 +234,7 @@ EIP-7514は、バリデータがネットワークに参加できる「チャー
 
 パリ・アップグレードは、プルーフ・オブ・ワーク (PoW) ブロックチェーンが58750000000000000000000の[最終合計難易度](/glossary/#terminal-total-difficulty)を超えたことによってトリガーされました。これは2022年9月15日のブロック15537393で発生し、次のブロックでパリ・アップグレードがトリガーされました。パリは[マージ](/roadmap/merge/)への移行でした。その主な特徴は、[プルーフ・オブ・ワーク (PoW)](/developers/docs/consensus-mechanisms/pow)のマイニング・アルゴリズムと関連するコンセンサス・ロジックをオフにし、代わりに[プルーフ・オブ・ステーク (PoS)](/developers/docs/consensus-mechanisms/pos)をオンにすることでした。パリ自体は、[実行クライアント](/developers/docs/nodes-and-clients/#execution-clients)に対するアップグレードであり（コンセンサス・レイヤーにおけるベラトリックスに相当）、接続された[コンセンサス・クライアント](/developers/docs/nodes-and-clients/#consensus-clients)からの指示を受け取ることができるようにするものでした。これには、総称して[Engine API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md)と呼ばれる新しい内部APIメソッドのセットを有効にする必要がありました。これは間違いなく、[ホームステッド](#homestead)以来のイーサリアムの歴史において最も重要なアップグレードでした！
 
-- [パリ・アップグレードの仕様を読む](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [パリ・アップグレードの仕様を読む](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="パリ EIPs" contentPreview="このアップグレードに含まれる公式の改善提案。">
 
@@ -326,7 +326,7 @@ EIP-7514は、バリデータがネットワークに参加できる「チャー
 
 #### 概要 {#london-summary}
 
-ロンドン（London）アップグレードでは、トランザクション手数料市場を改革する[EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)が導入されたほか、ガスの払い戻しの処理方法や[アイスエイジ](/glossary/#ice-age)のスケジュールに変更が加えられました。
+ロンドン（London）アップグレードでは、トランザクション手数料市場を改革する[EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)が導入されたほか、ガスの払い戻しの処理方法や[アイスエイジ](/glossary/#difficulty-bomb)のスケジュールに変更が加えられました。
 
 #### ロンドン・アップグレード / EIP-1559とは？ {#eip-1559}
 
@@ -342,7 +342,7 @@ EIP-7514は、バリデータがネットワークに参加できる「チャー
 
 以下の動画では、EIP-1559とそのメリットについて解説しています：[EIP-1559の解説](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [分散型アプリケーション (dapp) の開発者ですか？ライブラリとツールのアップグレードを忘れないでください。](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [分散型アプリケーション (dapp) の開発者ですか？ライブラリとツールのアップグレードを忘れないでください。](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [イーサリアム財団の発表を読む](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [Ethereum Cat Herdersの解説を読む](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 

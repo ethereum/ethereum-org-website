@@ -29,7 +29,7 @@ lang: te
 
 వారి నిబంధనలు మారుతాయి. మీ శ్రమ మాయమవుతుంది. 
 
-![A video game explorer character standing at a blocked door](./tarrance-image-1.png)
+![మూసివేయబడిన తలుపు వద్ద నిలబడి ఉన్న ఒక వీడియో గేమ్ ఎక్స్‌ప్లోరర్ క్యారెక్టర్](./tarrance-image-1.png)
 
 గేమింగ్‌లో కంటే డిజిటల్ ఫ్యూడలిజం మరెక్కడా ఇంత స్పష్టంగా కనిపించదు.
 
@@ -37,13 +37,13 @@ lang: te
 
 ఆటగాళ్లు విసిగిపోయినందునే ['స్టాప్ కిల్లింగ్ గేమ్స్' ఉద్యమం](https://en.wikipedia.org/wiki/Stop_Killing_Games) ఉనికిలోకి వచ్చింది. 
 
-![Screenshot of video game with the user's access revoked](./tarrance-2.png)
+![వినియోగదారు యాక్సెస్ రద్దు చేయబడిన వీడియో గేమ్ యొక్క స్క్రీన్‌షాట్](./tarrance-2.png)
 
 ఇది ఎథీరియం యొక్క ప్రసిద్ధ మూల కథలో ఒక భాగం.
 
 Blizzard విటాలిక్ బుటెరిన్ (ఎథీరియం సహ-వ్యవస్థాపకుడు) యొక్క World of Warcraft క్యారెక్టర్‌ను బలహీనపరిచినప్పుడు, అతను ప్రమాదాన్ని గ్రహించాడు: కేంద్రీకృత నియంత్రణ అంటే మీరు నిర్మించినదంతా వారి ఇష్టానుసారం నాశనం చేయబడవచ్చు. 
 
-![A video game explorer character looking at runes](./tarrance-3.png) 
+![రూన్‌లను చూస్తున్న ఒక వీడియో గేమ్ ఎక్స్‌ప్లోరర్ క్యారెక్టర్](./tarrance-3.png) 
 
 గేమ్‌లు మనుగడ సాగించినప్పటికీ, మీరు నిర్మించినదంతా ప్రమాదంలోనే ఉంటుంది.
 
@@ -59,7 +59,7 @@ Star Wars Galaxies గేమ్ మూసివేయబడినప్పుడ
 
 వారు బాణసంచా కాల్చి వీడ్కోలు పలికారు. ఇది వారు నిర్మించి, ప్రేమించిన, కానీ ఎన్నడూ స్వంతం చేసుకోని ప్రపంచానికి జరిగిన అంత్యక్రియలు. 
 
-![Screenshot of the game landscape and community during the Star Wars Galaxies game shut down in-game event](./tarrance-4.png) 
+![Star Wars Galaxies గేమ్ షట్‌డౌన్ ఇన్-గేమ్ ఘటన సమయంలో గేమ్ ల్యాండ్‌స్కేప్ మరియు కమ్యూనిటీ యొక్క స్క్రీన్‌షాట్](./tarrance-4.png) 
 
 ## ఆటగాళ్లు తమ ప్రపంచాలను నియంత్రిస్తే ఏమవుతుంది {#what-happens-when-players-control-their-worlds}
 
@@ -69,7 +69,7 @@ Star Wars Galaxies గేమ్ మూసివేయబడినప్పుడ
 
 ఒక డిజిటల్ హక్కుల ప్రకటన.
 
-![Illusration of the digital declaration of rights](./tarrance-5.png) 
+![డిజిటల్ హక్కుల ప్రకటన యొక్క ఇలస్ట్రేషన్](./tarrance-5.png) 
 
 [ఆన్‌చైన్ గేమింగ్](/gaming/) యొక్క స్ఫూర్తి ఓపెన్-సోర్స్ స్ఫూర్తి లాంటిదే.
 
@@ -77,13 +77,13 @@ Unity రన్‌టైమ్ ఫీజులతో గేమ్ డెవల�
 
 ఇప్పుడు [Dojo](https://dojoengine.org/) వంటి ఆన్‌చైన్ ఇంజిన్‌లు కేంద్రీకృత సర్వర్‌లలో గేమ్‌లను విడుదల చేయడానికి ప్రత్యామ్నాయాన్ని గేమ్ స్టూడియోలకు అందిస్తున్నాయి.
 
-![Screenshot of a campaign image with text 'The unity runtime fee is dead'](./tarrance-6.png) 
+!['The unity runtime fee is dead' అనే వచనంతో ఉన్న ప్రచార చిత్రం యొక్క స్క్రీన్‌షాట్](./tarrance-6.png) 
 
 రిచర్డ్ గార్ఫీల్డ్ Hasbro యొక్క మొదటి బిలియన్-డాలర్ బ్రాండ్ అయిన *Magic: The Gathering*ను సృష్టించాడు. 
 
 ఇప్పుడు అతను ఆన్‌చైన్ గేమ్‌లను నిర్మిస్తున్నాడు, తద్వారా "మేము అధికారికంగా మద్దతు ఇవ్వడం ఆపివేసిన తర్వాత కూడా ఆటగాళ్లు ఈ గేమ్‌లను ఆడుతూనే ఉండగలరు."
 
-![Image of a deck of Magic: The Gathering cards](./tarrance-7.png) 
+![Magic: The Gathering కార్డ్‌ల డెక్ యొక్క చిత్రం](./tarrance-7.png) 
 
 ఇది [డామ్ హాఫ్‌మన్](https://domhofmann.com/) యొక్క [Loot ప్రాజెక్ట్](https://www.lootproject.com/)తో ప్రారంభమైంది.
 
@@ -93,7 +93,7 @@ Unity రన్‌టైమ్ ఫీజులతో గేమ్ డెవల�
 - [Cartridge](https://cartridge.gg/) వంటి బిల్డర్‌లు దానిని నిజం చేశారు.
 - [Dojo](https://dojoengine.org/) వంటి ఇంజిన్‌లు ప్రపంచాలను అప్రమేయంగా ఓపెన్‌గా ఉంచుతాయి.
 
-![Loot NFT bag listing eight items: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
+![ఎనిమిది వస్తువులను జాబితా చేసే Loot NFT బ్యాగ్: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
 
 డిజిటల్ ఫ్యూడలిజం నుండి తప్పించుకోవడం ఎలా ఉంటుందో మీరు తెలుసుకోవాలనుకుంటే, నా మాటను గుడ్డిగా నమ్మకండి.
 
@@ -101,7 +101,7 @@ Unity రన్‌టైమ్ ఫీజులతో గేమ్ డెవల�
 
 నేను మాట్లాడుతున్న భవిష్యత్తు? అది ఇప్పటికే లైవ్‌లో ఉంది.
 
-![Screenshot of the Loot Survivor video game picturing a knight fighting a monster](./tarrance-9.png) 
+![ఒక రాక్షసుడితో పోరాడుతున్న నైట్‌ను చూపే Loot Survivor వీడియో గేమ్ యొక్క స్క్రీన్‌షాట్](./tarrance-9.png) 
 
 ## క్రిప్టోను అదృశ్యం చేయడం {#making-crypto-disappear}
 
@@ -149,7 +149,7 @@ DOTA అనేది Warcraft III లోపల కమ్యూనిటీ-త�
 
 మంటలు అనివార్యం. కేంద్రీకరణ అనేది ఒక ఎంపిక. 
 
-![Illustration of books burning](./tarrance-10.png) 
+![పుస్తకాలు దహనం చేయబడుతున్న ఇలస్ట్రేషన్](./tarrance-10.png) 
 
 ఆన్‌చైన్ గేమ్‌లను నిర్మించడం అంటే మీ ప్రపంచాల కోసం సురక్షితమైన ఖజానాను నిర్మించడం కాదు.
 
@@ -157,7 +157,7 @@ DOTA అనేది Warcraft III లోపల కమ్యూనిటీ-త�
 
 కాపీ చేయబడినవి, విస్తరించబడినవి, పునర్నిర్మించబడినవి, భద్రపరచబడినవి, ఒకే తలుపు వెనుక బంధించబడనివి. 
 
-![Illustration of a world map with glowing nodes connecting across the countries](./tarrance-11.png) 
+![దేశాల అంతటా అనుసంధానించబడిన మెరుస్తున్న నోడ్‌లతో ఉన్న ప్రపంచ పటం యొక్క ఇలస్ట్రేషన్](./tarrance-11.png) 
 
 కోడ్ ఆన్‌చైన్‌లో ఉన్నప్పుడు:
 
@@ -179,7 +179,7 @@ DOTA అనేది Warcraft III లోపల కమ్యూనిటీ-త�
 
 అది కేవలం మెరుగైన గేమింగ్ మాత్రమే కాదు. అది స్వేచ్ఛ. 
 
-![A video game explorer character looking out at the glowing earth in a night sky full of earth planets](./tarrance-12.png) 
+![భూమి వంటి గ్రహాలతో నిండిన రాత్రి ఆకాశంలో మెరుస్తున్న భూమిని చూస్తున్న ఒక వీడియో గేమ్ ఎక్స్‌ప్లోరర్ క్యారెక్టర్](./tarrance-12.png) 
 
 <Divider />
 

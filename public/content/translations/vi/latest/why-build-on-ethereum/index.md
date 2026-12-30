@@ -47,7 +47,7 @@ Tornado Cash là một hợp đồng trộn quyền riêng tư giúp phá vỡ l
 
 Điều đó có vẻ đáng báo động, và thực sự là như vậy. Sau đó, tỷ lệ này đã giảm xuống. Các rơ-le mới được ra mắt rõ ràng là không có bộ lọc, bao gồm Ultra Sound và Agnostic, và những người đề xuất được tự do thêm chúng vào thiết lập MEV-Boost của họ. Không ai có thể ép buộc mọi người đề xuất sử dụng một rơ-le có lọc, vì vậy tỷ lệ này không thể duy trì ở mức đỉnh. Đến đầu năm 2023, nó đã xuống dưới 50% và trong suốt phần còn lại của năm 2023, nó dao động trong khoảng từ 27% đến 47%. OFAC đã xóa Tornado Cash khỏi danh sách trừng phạt vào tháng 3 năm 2025. Sự kiện này vẫn là bài kiểm tra sức chịu đựng về khả năng chống kiểm duyệt rõ ràng nhất của Ethereum.
 
-Ethereum cũng đang đưa nhiều hơn sự đảm bảo này vào chính giao thức. Một bản nâng cấp theo kế hoạch có tên là FOCIL (EIP-7805) bổ sung các danh sách bao gồm. Các trình xác thực được chọn ngẫu nhiên sẽ công bố các giao dịch mà họ thấy trong mempool công khai và khối tiếp theo dự kiến sẽ đáp ứng các danh sách đó. Nếu một khối bỏ qua chúng, phần còn lại của mạng lưới có thể từ chối nó. Vì vậy, không ai có thể ngăn cản người dùng của bạn sử dụng ứng dụng của bạn.
+Ethereum cũng đang nỗ lực để đưa thêm nhiều sự đảm bảo này vào chính giao thức. Một bản nâng cấp được đề xuất có tên là FOCIL (EIP-7805) sẽ thêm các danh sách bao gồm. Các trình xác thực được chọn ngẫu nhiên sẽ công bố các giao dịch mà họ thấy trong mempool công khai, và khối tiếp theo sẽ phải thỏa mãn các danh sách đó. Nếu một khối bỏ qua chúng, phần còn lại của mạng lưới có thể từ chối nó, vì vậy không ai có thể ngăn cản người dùng của bạn sử dụng ứng dụng của bạn.
 
 ## Không cần cấp phép {#permissionless}
 

@@ -17,15 +17,15 @@ Así que has oído hablar de esto de Ethereum y estás listo para adentrarte en 
 
 ## Requisitos previos (flexibles) {#soft-prerequisites}
 
-Esta publicación aspira a ser accesible para una amplia gama de desarrolladores. Se utilizarán [herramientas de Python](/developers/docs/programming-languages/python/), pero son solo un vehículo para las ideas; no hay problema si no eres un desarrollador de Python. Sin embargo, haré solo algunas suposiciones sobre lo que ya sabes, para que podamos pasar rápidamente a las partes específicas de Ethereum.
+Esta publicación aspira a ser accesible para una amplia gama de desarrolladores. Se utilizarán [herramientas de Python](/developers/docs/programming-languages/python/), pero son solo un vehículo para las ideas; no hay problema si no eres desarrollador de Python. Sin embargo, haré algunas suposiciones sobre lo que ya sabes, para que podamos pasar rápidamente a las partes específicas de Ethereum.
 
 Suposiciones:
 
 - Sabes manejarte en una terminal,
 - Has escrito algunas líneas de código en Python,
-- Tienes instalada la versión 3.6 o superior de Python en tu máquina (se recomienda encarecidamente el uso de un [entorno virtual](https://realpython.com/effective-python-environment/#virtual-environments)), y
-- has usado `pip`, el instalador de paquetes de Python.
-  Nuevamente, si algo de esto no es cierto, o no planeas reproducir el código de este artículo, es probable que aún puedas seguirlo sin problemas.
+- Tienes instalada la versión 3.10 o superior de Python en tu máquina (se recomienda encarecidamente el uso de un [entorno virtual](https://realpython.com/effective-python-environment/#virtual-environments)), y
+- has utilizado `pip`, el instalador de paquetes de Python.
+  Nuevamente, si alguna de estas afirmaciones no es cierta, o si no planeas reproducir el código de este artículo, es probable que aún puedas seguirlo sin problemas.
 
 ## Cadenas de bloques, en resumen {#blockchains-briefly}
 
@@ -45,7 +45,7 @@ Cada [bloque](/developers/docs/blocks/) tiene una referencia al bloque que lo pr
 
 <FeaturedText>Nota: Ethereum hace un uso regular de <a href="https://wikipedia.org/wiki/Hash_function">funciones hash</a> para producir valores de tamaño fijo ("hashes"). Los hashes juegan un papel importante en Ethereum, pero por ahora puedes pensar en ellos como identificadores únicos.</FeaturedText>
 
-![A diagram depicting a blockchain including the data inside  each block](./blockchain-diagram.png)
+![Un diagrama que representa una cadena de bloques incluyendo los datos dentro de cada bloque](./blockchain-diagram.png)
 
 _Una cadena de bloques es esencialmente una lista enlazada; cada bloque tiene una referencia al bloque anterior._
 
@@ -63,7 +63,7 @@ Los desarrolladores de Python que quieran interactuar con Ethereum probablemente
 
 Los [clientes de Ethereum](/developers/docs/nodes-and-clients/) se pueden configurar para que sean accesibles mediante [IPC](https://wikipedia.org/wiki/Inter-process_communication), HTTP o Websockets, por lo que Web3.py deberá reflejar esta configuración. Web3.py se refiere a estas opciones de conexión como **proveedores**. Querrás elegir uno de los tres proveedores para vincular la instancia de Web3.py con tu nodo.
 
-![A diagram showing how web3.py uses IPC to connect your application to an Ethereum node](./web3py-and-nodes.png)
+![Un diagrama que muestra cómo Web3.py usa IPC para conectar tu aplicación a un nodo de Ethereum](./web3py-and-nodes.png)
 
 _Configura el nodo de Ethereum y Web3.py para que se comuniquen a través del mismo protocolo, por ejemplo, IPC en este diagrama._
 
@@ -81,9 +81,9 @@ w3.eth.send_transaction({'from': ..., 'to': ..., 'value': ...})
 
 En este tutorial, solo trabajaremos dentro de un intérprete de Python. No crearemos directorios, archivos, clases ni funciones.
 
-<FeaturedText>Nota: En los ejemplos a continuación, los comandos que comienzan con `$` están destinados a ejecutarse en la terminal. (No escribas el `$`, solo significa el comienzo de la línea).</FeaturedText>
+<FeaturedText>Nota: En los ejemplos a continuación, los comandos que comienzan con `$` están destinados a ejecutarse en la terminal. (No escribas el `$`, solo indica el comienzo de la línea).</FeaturedText>
 
-Primero, instala [IPython](https://ipython.org/) para tener un entorno fácil de usar en el que explorar. IPython ofrece autocompletado con tabulador, entre otras características, lo que hace que sea mucho más fácil ver qué es posible dentro de Web3.py.
+Primero, instala [IPython](https://ipython.org/) para tener un entorno fácil de usar en el que explorar. IPython ofrece autocompletado con la tecla Tabulador, entre otras características, lo que facilita mucho ver qué es posible dentro de Web3.py.
 
 ```bash
 pip install ipython
@@ -95,15 +95,13 @@ Web3.py se publica bajo el nombre `web3`. Instálalo de la siguiente manera:
 pip install web3
 ```
 
-Una cosa más: vamos a simular una cadena de bloques más adelante, lo que requiere un par de dependencias más. Puedes instalarlas a través de:
+Una cosa más: más adelante simularemos una cadena de bloques, lo que requiere un par de dependencias adicionales. Puedes instalarlas a través de:
 
 ```bash
 pip install 'web3[tester]'
 ```
 
-¡Ya estás listo para empezar!
-
-Nota: El paquete `web3[tester]` funciona hasta Python 3.10.xx
+¡Ya tienes todo listo para empezar!
 
 ## Pon en marcha un entorno de pruebas {#spin-up-a-sandbox}
 
@@ -125,16 +123,16 @@ Ahora estás viendo un shell interactivo de Python. Esencialmente, es un entorno
 In [1]: from web3 import Web3
 ```
 
-## Presentación del módulo Web3 {#introducing-the-web3-module}
+## Introducción al módulo Web3 {#introducing-the-web3-module}
 
 Además de ser una puerta de enlace a Ethereum, el módulo [Web3](https://web3py.readthedocs.io/en/stable/overview.html#base-api) ofrece algunas funciones de conveniencia. Exploremos un par de ellas.
 
 En una aplicación de Ethereum, comúnmente necesitarás convertir denominaciones de moneda. El módulo Web3 proporciona un par de métodos auxiliares solo para esto: [from_wei](https://web3py.readthedocs.io/en/stable/web3.main.html#web3.Web3.from_wei) y [to_wei](https://web3py.readthedocs.io/en/stable/web3.main.html#web3.Web3.to_wei).
 
 <FeaturedText>
-Nota: Las computadoras son notoriamente malas para manejar matemáticas decimales. Para evitar esto, los desarrolladores a menudo almacenan montos en dólares en centavos. Por ejemplo, un artículo con un precio de $5.99 puede almacenarse en la base de datos como 599.
+Nota: Las computadoras son notoriamente malas para manejar matemáticas decimales. Para evitar esto, los desarrolladores a menudo almacenan cantidades en dólares como centavos. Por ejemplo, un artículo con un precio de $5.99 puede almacenarse en la base de datos como 599.
 
-Se utiliza un patrón similar al manejar transacciones en <b>ether</b>. Sin embargo, en lugar de dos puntos decimales, ¡ether tiene 18! La denominación más pequeña de ether se llama <b>Wei</b>, por lo que ese es el valor especificado al enviar transacciones.
+Se utiliza un patrón similar al manejar transacciones en <b>ether</b>. Sin embargo, en lugar de dos decimales, ¡el ether tiene 18! La denominación más pequeña de ether se llama <b>Wei</b>, por lo que ese es el valor especificado al enviar transacciones.
 
 1 ether = 1000000000000000000 Wei
 
@@ -142,7 +140,7 @@ Se utiliza un patrón similar al manejar transacciones en <b>ether</b>. Sin emba
 
 </FeaturedText>
 
-Intenta convertir algunos valores a y desde Wei. Ten en cuenta que [hay nombres para muchas de las denominaciones](https://web3py.readthedocs.io/en/stable/troubleshooting.html#how-do-i-convert-currency-denominations) entre ether y Wei. Una de las más conocidas entre ellas es **Gwei**, ya que a menudo es como se representan las tarifas de transacción.
+Intenta convertir algunos valores a y desde Wei. Ten en cuenta que [hay nombres para muchas de las denominaciones](https://web3py.readthedocs.io/en/stable/troubleshooting.html#how-do-i-convert-currency-denominations) entre ether y Wei. Una de las más conocidas entre ellas es **Gwei**, ya que a menudo es así como se representan las tarifas de transacción.
 
 ```python
 In [2]: Web3.to_wei(1, 'ether')
@@ -152,7 +150,7 @@ In [3]: Web3.from_wei(500000000, 'gwei')
 Out[3]: Decimal('0.5')
 ```
 
-Otros métodos de utilidad en el módulo Web3 incluyen convertidores de formato de datos (por ejemplo, [`toHex`](https://web3py.readthedocs.io/en/stable/web3.main.html#web3.Web3.toHex)), ayudantes de direcciones (por ejemplo, [`isAddress`](https://web3py.readthedocs.io/en/stable/web3.main.html#web3.Web3.isAddress)) y funciones hash (por ejemplo, [`keccak`](https://web3py.readthedocs.io/en/stable/web3.main.html#web3.Web3.keccak)). Muchos de estos se cubrirán más adelante en la serie. Para ver todos los métodos y propiedades disponibles, utiliza el autocompletado de IPython escribiendo `Web3`. y presionando la tecla de tabulación dos veces después del punto.
+Otros métodos de utilidad en el módulo Web3 incluyen convertidores de formato de datos (por ejemplo, [`to_hex`](https://web3py.readthedocs.io/en/stable/web3.main.html#web3.Web3.to_hex)), funciones auxiliares para direcciones (por ejemplo, [`is_address`](https://web3py.readthedocs.io/en/stable/web3.main.html#web3.Web3.is_address)) y funciones hash (por ejemplo, [`keccak`](https://web3py.readthedocs.io/en/stable/web3.main.html#web3.Web3.keccak)). Muchos de estos se cubrirán más adelante en la serie. Para ver todos los métodos y propiedades disponibles, utiliza el autocompletado de IPython escribiendo `Web3`. y presionando la tecla Tabulador dos veces después del punto.
 
 ## Habla con la cadena {#talk-to-the-chain}
 
@@ -168,11 +166,11 @@ No seguiremos este camino, pero un ejemplo de un flujo de trabajo completo utili
 
 Si bien esta es una forma "real" de hacerlo, el proceso de sincronización lleva horas y es innecesario si solo deseas un entorno de desarrollo. Web3.py expone un cuarto proveedor para este propósito, el **EthereumTesterProvider**. Este proveedor de pruebas se vincula a un nodo de Ethereum simulado con permisos relajados y moneda falsa para jugar.
 
-![A diagram showing the EthereumTesterProvider linking your web3.py application to a simulated Ethereum node](./ethereumtesterprovider.png)
+![Un diagrama que muestra al EthereumTesterProvider vinculando tu aplicación Web3.py a un nodo de Ethereum simulado](./ethereumtesterprovider.png)
 
 _El EthereumTesterProvider se conecta a un nodo simulado y es útil para entornos de desarrollo rápidos._
 
-Ese nodo simulado se llama [eth-tester](https://github.com/ethereum/eth-tester) y lo instalamos como parte del comando `pip install web3[tester]`. Configurar Web3.py para usar este proveedor de pruebas es tan simple como:
+Ese nodo simulado se llama [eth-tester](https://github.com/ApeWorX/eth-tester) y lo instalamos como parte del comando `pip install web3[tester]`. Configurar Web3.py para usar este proveedor de pruebas es tan simple como:
 
 ```python
 In [4]: w3 = Web3(Web3.EthereumTesterProvider())
@@ -294,10 +292,10 @@ Out[13]: 1000003000000000000000000
 
 ¡El último se ve bien! El saldo pasó de 1,000,000 a 1,000,003 ether. ¿Pero qué pasó con la primera cuenta? Parece haber perdido un poco más de tres ether. Por desgracia, nada en la vida es gratis, y usar la red pública de Ethereum requiere que compenses a tus pares por su papel de apoyo. Se dedujo una pequeña tarifa de transacción de la cuenta que envió la transacción: esta tarifa es la cantidad de gas quemado (21000 unidades de gas para una transferencia de ETH) multiplicada por una tarifa base que varía según la actividad de la red más una tarifa de prioridad que va al validador que incluye la transacción en un bloque.
 
-Más sobre el [gas](/developers/docs/gas/#post-london)
+Más sobre el [gas](/developers/docs/gas/)
 
 <FeaturedText>Nota: En la red pública, las tarifas de transacción son variables según la demanda de la red y la rapidez con la que deseas que se procese una transacción. Si estás interesado en un desglose de cómo se calculan las tarifas, consulta mi publicación anterior sobre <a href="https://medium.com/ethereum-grid/ethereum-101-how-are-transactions-included-in-a-block-9ae5f491853f">cómo se incluyen las transacciones en un bloque</a>.</FeaturedText>
 
 ## Y respira {#and-breathe}
 
-Llevamos un rato en esto, así que este parece un lugar tan bueno como cualquier otro para tomar un descanso. La madriguera del conejo continúa, y seguiremos explorando en la segunda parte de esta serie. Algunos conceptos por venir: conectarse a un nodo real, contratos inteligentes y tokens. ¿Tienes preguntas de seguimiento? ¡Házmelo saber! Tus comentarios influirán en hacia dónde vamos a partir de aquí. Las solicitudes son bienvenidas a través de [Twitter](https://twitter.com/wolovim).
+Llevamos un rato en esto, así que este parece un lugar tan bueno como cualquier otro para tomar un descanso. La madriguera del conejo continúa, y seguiremos explorando en la segunda parte de esta serie. Algunos conceptos por venir: conectarse a un nodo real, contratos inteligentes y tokens. ¿Tienes preguntas de seguimiento? ¡Házmelo saber! Tus comentarios influirán en hacia dónde vamos a partir de aquí. Las solicitudes son bienvenidas a través de [Twitter](https://x.com/wolovim).

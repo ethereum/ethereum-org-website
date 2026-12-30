@@ -68,6 +68,14 @@ lang: zh-tw
 
 對於匿名會員制，在編寫自己的電路之前，請先尋找現有的協定。Semaphore 將群組會員制和基於作廢者的防止重複使用機制打包成合約和 JavaScript 函式庫。對於私密投票和治理，MACI 是專門的途徑，因為它增加了防勾結的特性。成熟的協定通常比新的電路更安全。
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+<strong>2026 年 12 月更新：</strong>搭配 snarkjs 的 Circom、搭配 Barretenberg 的 Noir、Semaphore 和 MACI 的預設鏈上驗證者，以及 RISC Zero 和 SP1 的 EVM 驗證者，全都是基於 BN254 檢查證明。以太坊基金會現在表示，BN254 [應被視為不安全，包含面對傳統攻擊者時](https://blog.ethereum.org/2026/12/06/bn254-security-warning)。如果你基於上述任何一項進行開發，請在部署任何保護真實價值的項目之前閱讀該公告。
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## 僅有證明是不夠的 {#the-proof-is-not-enough}
 
 如果錢包流程洩漏了關聯性，即使是完美的證明也會失效。從錢包 A 註冊，稍後又從錢包 A 進行操作，任何觀察者都能將這些交易連結起來。在操作前夕從錢包 A 轉帳給錢包 B，這筆資金交易也會造成同樣的問題。

@@ -23,7 +23,7 @@ lang: ur
 
 پرانے ہالی ووڈ سسٹم کو بدلنے کی کوشش کر رہی ہوں کیونکہ یہ بہت خراب ہے۔ 
 
-![Animated reel of shots from pplpleasr's video work](./pplpleasr-intro.mp4)
+![pplpleasr کے ویڈیو کام کے شاٹس کی اینیمیٹڈ ریل](./pplpleasr-intro.mp4)
 
 میرا پہلا وائرل لمحہ تب آیا جب میں نے <span dir="ltr">2021</span> میں [یونی سویپ <span dir="ltr">v3</span> کے اعلان کی ویڈیو](https://x.com/Uniswap/status/1374069664297406467?s=20) بنائی، جسے <span dir="ltr">24</span> گھنٹوں میں <span dir="ltr">500,000</span> سے زیادہ بار دیکھا گیا۔
 
@@ -39,7 +39,7 @@ lang: ur
 
 اس فروخت نے اجتماعی سرمایہ کاری کی ایک ایسی لہر شروع کی جسے ہم آج بھی محسوس کرتے ہیں۔ 
 
-![Collage of screenshots of media headlines covering the PleasrDAO launch and purchase](./pplpleasr-2.jpeg) 
+![PleasrDAO کے آغاز اور خریداری کا احاطہ کرنے والی میڈیا ہیڈلائنز کے اسکرین شاٹس کا کولاج](./pplpleasr-2.jpeg) 
 
 یہ ایک ایسا ثقافتی لمحہ تھا جس نے ثابت کیا کہ ایتھیریم پر اجتماعی سرمائے کی کوآرڈینیشن نہ صرف ممکن ہے، بلکہ طاقتور بھی ہے۔ اس نے <span dir="ltr">Juicebox</span> پروٹوکول، <span dir="ltr">PartyDAO</span>، اور دیگر کو متاثر کرنے میں مدد کی۔
 
@@ -49,7 +49,7 @@ lang: ur
 
 اس نے <span dir="ltr">48</span> گھنٹوں میں <span dir="ltr">1,036 ETH</span> جمع کیے، جسے مکمل طور پر ایتھیریم کمیونٹی نے فنڈ کیا تھا۔ 
 
-![Screenshot of the Crowdfund raising ETH for Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
+![ایتھیریم: دی انفینٹ گارڈن کے لیے ETH جمع کرنے والے کراؤڈ فنڈ کا اسکرین شاٹ](./pplpleasr-3.jpeg) 
 
 اس نے مجھے ایک بڑا سوال پوچھنے پر مجبور کیا: اگر ایتھیریم ایک فلم کو فنڈ کر سکتا ہے، تو بہت سی فلموں کو کیوں نہیں؟
 
@@ -64,13 +64,13 @@ lang: ur
 - پلیئر میں براہ راست کہانی کے فیصلوں پر ووٹ دینے کے لیے اسٹیک کیا
 - ایک <span dir="ltr">ERC-20</span> (ہمارا اٹینشن ٹوکن) کمایا 
 
-![White Rabbit choose-your-own-adventure anime demo](./white-rabbit.mp4#800x400)
+![White Rabbit کا اپنا ایڈونچر خود چنیں اینیمی ڈیمو](./white-rabbit.mp4#800x400)
 
 <span dir="ltr">ERC-20</span> کو ایک بانڈنگ کرو (bonding curve) پر جاری کیا گیا تھا۔ آپ جتنی جلدی اور جتنا زیادہ شامل ہوتے، اتنا ہی زیادہ کماتے۔ ووٹ (جیسے مرکزی کردار کا نام میرائی رکھنا) <span dir="ltr">Snapshot</span> کے ذریعے ہوئے۔ 
 
 شمولیت کا صرف انعام ہی نہیں دیا گیا، بلکہ اس نے کہانی کو خود شکل دینے میں بھی مدد کی۔
 
-![Screenshot of an onchain vote for tokenholders to decide the main character's name in the White Rabbit animme series ](./pplpleasr-5.jpeg) 
+![White Rabbit اینیمی سیریز میں مرکزی کردار کا نام طے کرنے کے لیے ٹوکن ہولڈرز کے لیے ایک آن چین ووٹ کا اسکرین شاٹ](./pplpleasr-5.jpeg) 
 
 جن حصوں پر مجھے سب سے زیادہ فخر ہے ان میں سے ایک: کریڈٹس۔ وہ جامد (static) نہیں تھے، بلکہ ریئل ٹائم میں اپ ڈیٹ ہوتے تھے۔
 
@@ -80,7 +80,7 @@ lang: ur
 - ایسوسی ایٹ پروڈیوسر
 - پروڈکشن اسسٹنٹ (آخری نمبر کے لیے، ہاہا) 
 
-![Screenshot of the film credits on the White Rabbit anime series](./pplpleasr-6.jpeg) 
+![White Rabbit اینیمی سیریز پر فلم کریڈٹس کا اسکرین شاٹ](./pplpleasr-6.jpeg) 
 
 کریڈٹس میں ہر پروڈیوسر ایک ENS یا والیٹ کا پتہ ہے۔ ترتیب ایک لیجر کی طرح لائیو اپ ڈیٹ ہوتی ہے۔
 
@@ -94,7 +94,7 @@ lang: ur
 
 یہ شہرت کے پیچھے بھاگنے کے بارے میں نہیں ہے، بلکہ یہ ہے کہ ایتھیریم کی کہانیاں کلچر کو منتقل کر سکتی ہیں۔ 
 
-![Combined image showing a picture from the Devcon premiere of White Rabbit and a screenshot of Mirai on the cover of Vogue Taiwan](./pplpleasr-7.png) 
+![White Rabbit کے Devcon پریمیئر کی تصویر اور Vogue Taiwan کے سرورق پر Mirai کا اسکرین شاٹ دکھانے والی مشترکہ تصویر](./pplpleasr-7.png) 
 
 ہم نے حال ہی میں مختلف انواع (genres) میں <span dir="ltr">5</span> اوریجنل پائلٹس ریلیز کیے ہیں، جن میں سے ہر ایک مختلف تخلیق کار کا ہے۔ جنہیں ہم نے فنڈ اور شریک پروڈیوس کیا ہے۔
 
@@ -116,7 +116,7 @@ lang: ur
 
 ہم مل کر یہ ثابت کر سکتے ہیں کہ یہ نظام کام کرتا ہے، تاکہ مزید تخلیق کار اور مداح <span dir="ltr">Web3</span> میں آنا چاہیں۔ اس لیے نہیں کہ انہیں آنا پڑے گا، بلکہ اس لیے کہ یہ بہتر ہے۔
 
-![Combined image showing two stills from Shibuya films](./pplpleasr-8.png) 
+![Shibuya فلموں کے دو اسٹلز دکھانے والی مشترکہ تصویر](./pplpleasr-8.png) 
 
 <Divider />
 

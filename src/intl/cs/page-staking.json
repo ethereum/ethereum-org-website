@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "Navštívit Staking Launchpad",
   "comp-withdrawal-credentials-placeholder": "Index validátora",
   "comp-withdrawal-credentials-verify": "Ověřit na síti {network}",
-  "page-staking-withdrawals-when": "Spuštěno!",
   "page-staking-image-alt": "Obrázek maskota nosorožce pro Staking Launchpad.",
   "page-staking-benefits-1-title": "Získejte odměny",
   "page-staking-benefits-1-description": "Odměny se udělují za akce, které pomáhají síti dosáhnout <a>konsensu</a>. Získáte odměny za provozování softwaru, který správně seskupuje transakce do nových bloků a kontroluje práci ostatních validátorů, protože to je to, co udržuje bezpečný chod řetězce.",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "Jak stakovat vaše ETH",
   "page-staking-toc-comparison-of-options": "Srovnání možností stakingu",
   "page-staking-toc-further": "Další čtení",
-  "page-staking-dom-info-title": "Staking s Ethereem",
   "page-staking-join-community": "Připojte se ke komunitě stakerů",
   "page-staking-join-community-desc": "EthStaker je komunita pro všechny, kteří chtějí diskutovat a učit se o stakingu na Ethereu. Připojte se k desítkám tisíc členů z celého světa a získejte rady, podporu a bavte se o všem, co se týká stakingu.",
   "page-staking-meta-description": "Přehled stakingu na Ethereu: rizika, odměny, požadavky a kde s ním začít.",
   "page-staking-meta-title": "Staking na Ethereu: Jak to funguje?",
-  "page-staking-withdrawals-important-notices": "Důležitá upozornění",
-  "page-staking-withdrawals-important-notices-desc": "Výběry zatím nejsou k dispozici. Přečtěte si prosím <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">často kladené dotazy k Eth2 Merge a období po něm</a> pro více informací.",
   "page-upgrades-merge-btn": "Více o Merge",
-  "subscribe-to-ef-blog": "<a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">Přihlaste se k odběru blogu EF</a>, abyste dostávali e-mailová upozornění na nejnovější oznámení o protokolu.",
   "page-staking-any-amount": "Jakákoliv částka",
   "page-staking-network-testnet": "testnet {network}"
 }

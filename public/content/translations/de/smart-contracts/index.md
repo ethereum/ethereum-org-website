@@ -1,7 +1,7 @@
 ---
-title: Einführung in Smart Contracts
+title: "Einführung in Smart Contracts"
 metaTitle: "Smart Contracts: Was sie sind und ihre Vorteile"
-description: Eine nicht-technische Einführung in Smart Contracts
+description: "Was sind Smart Contracts? Eine nicht-technische Einführung in die Programme, die auf Ethereum laufen und Apps wie DeFi, NFTs und DAOs ohne Vermittler antreiben."
 lang: de
 ---
 
@@ -27,7 +27,7 @@ Dieses einfache Beispiel veranschaulicht das Problem mit jeder nicht-smarten Ver
 
 ## Ein digitaler Verkaufsautomat {#vending-machine}
 
-Eine einfache Metapher für einen Smart Contract ist ein Verkaufsautomat, der ähnlich wie ein Smart Contract funktioniert – spezifische Eingaben garantieren vorher festgelegte Ausgaben.
+Eine einfache Metapher für einen Smart Contract ist ein Verkaufsautomat, der ähnlich wie ein Smart Contract funktioniert – bestimmte Eingaben garantieren vorher festgelegte Ausgaben.
 
 - Du wählst ein Produkt aus
 - Der Verkaufsautomat zeigt den Preis an
@@ -35,7 +35,9 @@ Eine einfache Metapher für einen Smart Contract ist ein Verkaufsautomat, der ä
 - Der Verkaufsautomat überprüft, ob du den richtigen Betrag bezahlt hast
 - Der Verkaufsautomat gibt dir deinen Artikel
 
-Der Verkaufsautomat gibt dein gewünschtes Produkt erst aus, nachdem alle Anforderungen erfüllt sind. Wenn du kein Produkt auswählst oder nicht genug Geld einwirfst, gibt der Verkaufsautomat dein Produkt nicht heraus.
+Der Verkaufsautomat gibt dein gewünschtes Produkt erst aus, wenn alle Anforderungen erfüllt sind. Wenn du kein Produkt auswählst oder nicht genug Geld einwirfst, gibt der Verkaufsautomat dein Produkt nicht heraus.
+
+<VendingMachineDiagram />
 
 ## Automatische Ausführung {#automation}
 

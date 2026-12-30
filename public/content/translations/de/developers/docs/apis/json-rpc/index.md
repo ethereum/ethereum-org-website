@@ -1101,7 +1101,7 @@ Generiert und gibt eine Schätzung zurück, wie viel Gas erforderlich ist, damit
 
 **Parameter**
 
-Siehe [eth_call](#eth-call)-Parameter, mit der Ausnahme, dass alle Eigenschaften optional sind. Wenn kein Gaslimit angegeben ist, verwendet Geth das Block-Gaslimit des ausstehenden Blocks als Obergrenze. Infolgedessen reicht die zurückgegebene Schätzung möglicherweise nicht aus, um den Aufruf/die Transaktion auszuführen, wenn die Gasmenge höher ist als das Gaslimit des ausstehenden Blocks.
+Siehe [eth_call](#eth-call)-Parameter, mit der Ausnahme, dass alle Eigenschaften optional sind. Wenn kein Gaslimit angegeben ist, ist die Obergrenze das Gaslimit des ausgewählten Blocks (`latest`, wenn kein Block angegeben ist), weiter begrenzt durch jegliches Protokoll-Gaslimit pro Transaktion (wie 2^24 von [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) seit Fusaka), das RPC-Gaslimit des Knotens und, falls ein Gaspreis angegeben ist, das, was das Guthaben des Senders bezahlen kann. Infolgedessen reicht die zurückgegebene Schätzung möglicherweise nicht aus, um den Aufruf/die Transaktion auszuführen, wenn mehr Gas als diese Grenze benötigt wird.
 
 **Rückgabe**
 

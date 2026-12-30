@@ -1,7 +1,7 @@
 ---
 title: "イーサリアムでの支払い"
 metaTitle: "イーサリアムでの支払い"
-description: "イーサリアムでの支払いの概要"
+description: "イーサリアムでの支払いはどのように機能するのでしょうか？銀行を介さずに、ETHやステーブルコインを使って、多くの場合数秒かつ低コストで世界中に送金する方法を学びましょう。"
 lang: ja
 template: use-cases
 sidebarDepth: 2
@@ -19,7 +19,7 @@ summaryPoints:
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum logo on the computer screen](./computer.png)
+![コンピュータ画面上のイーサリアムのロゴ](./computer.png)
 
 </div>
 
@@ -142,7 +142,7 @@ summaryPoints:
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![Ethereum Robot Image](./eth_robot.png)
+![イーサリアムロボットの画像](./eth_robot.png)
 
 </div>
 
@@ -189,7 +189,7 @@ summaryPoints:
 
 <div style={{maxWidth: "320px", margin: "0 auto"}}>
 
-![walking image](./walking.png)
+![歩いている画像](./walking.png)
 
 </div>
 

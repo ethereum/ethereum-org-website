@@ -83,7 +83,7 @@ contract WrappedArbitrum is Context, IERC20 {
 
 ### 가짜 `_transfer` 함수 {#the-fake-transfer-function}
 
-실제 전송은 [내부 `_transfer` 함수](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer)를 사용하여 이루어지는 것이 표준입니다.
+실제 전송은 [내부 `_transfer` 함수](/developers/tutorials/erc20-annotated-code/#transfer)를 사용하여 이루어지는 것이 표준입니다.
 
 `wARB`에서 이 함수는 거의 합법적인 것처럼 보입니다.
 
@@ -235,7 +235,7 @@ ERC-20 컨트랙트에는 허용량을 위한 [`approve` 함수](/developers/tut
 
 #### `mount` 함수 {#the-mount-function}
 
-[표준](https://eips.ethereum.org/EIPS/eip-20)에 명시되어 있지는 않지만, 일반적으로 새로운 토큰을 생성하는 함수는 [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn)라고 부릅니다.
+[표준](https://eips.ethereum.org/EIPS/eip-20)에 명시되어 있지는 않지만, 일반적으로 새로운 토큰을 생성하는 함수는 [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn)라고 부릅니다.
 
 `wARB` 생성자를 살펴보면, 어떤 이유에서인지 발행 함수가 `mount`로 이름이 변경되었으며, 효율성을 위해 전체 금액에 대해 한 번 호출하는 대신 초기 공급량의 5분의 1씩 다섯 번 호출되는 것을 볼 수 있습니다.
 

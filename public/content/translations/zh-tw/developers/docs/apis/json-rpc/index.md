@@ -699,7 +699,7 @@ curl -X POST --data '{"jsonrpc":"2.0", "method": "eth_getStorageAt", "params": [
 
 ### eth_getTransactionCount {#eth-gettransactioncount}
 
-傳回從某個地址_發送_的交易數量。
+傳回從某個地址<em>發送</em>的交易數量。
 
 <ButtonLink size="sm" variant="outline" href="https://ethereum-json-rpc.com/?method=eth_getTransactionCount">
   在遊樂場中嘗試端點
@@ -1101,7 +1101,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_call","params":[{see above}]
 
 **參數**
 
-請參閱 [eth_call](#eth-call) 的參數，差別在於所有屬性皆為選填。如果未指定 Gas 限制，Geth 會使用待處理區塊的區塊 Gas 限制作為上限。因此，當燃料量高於待處理區塊的 Gas 限制時，回傳的估算值可能不足以執行該呼叫／交易。
+請參閱 [eth_call](#eth-call) 的參數，差別在於所有屬性皆為選填。如果未指定 Gas 限制，其上限為所選區塊的 Gas 限制（未給定區塊時為 `latest`），並進一步受到任何協定每筆交易 Gas 限制（例如自富薩卡升級以來的 [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) 的 2^24）、節點的 RPC Gas 上限，以及（如果給定了 Gas 價格）發送者餘額所能支付的金額所限制。因此，當呼叫／交易需要的 Gas 超過該上限時，回傳的估算值可能不足以執行該呼叫／交易。
 
 **回傳值**
 
@@ -1390,7 +1390,7 @@ params: ["0x85d995eba9763907fdf35cd2034144dd9d53ce32cbec21349d4b12823c6860c5"]
 - `logsBloom`：`DATA`，256 位元組 - 供輕客戶端快速擷取相關日誌的布隆過濾器。
 - `type`：`QUANTITY` - 交易類型的整數，`0x0` 為傳統交易，`0x1` 為存取清單類型，`0x2` 為動態費用。
 
-它還會回傳_以下其中一項_：
+它還會回傳<em>以下其中一項</em>：
 
 - `root`：`DATA` 32 位元組的交易後狀態根（拜占庭升級前）
 - `status`：`QUANTITY` 為 `1`（成功）或 `0`（失敗）
@@ -1658,7 +1658,7 @@ params: [
   - `blockNumber`: `QUANTITY` - 包含該日誌的區塊號碼。當其為待處理時為 `null`。當其為待處理的日誌時為 `null`。
   - `address`: `DATA`，20 位元組 - 產生此日誌的來源地址。
   - `data`: `DATA` - 可變長度的非索引日誌資料。（在 _Solidity_ 中：零個或多個 32 位元組的非索引日誌參數。）
-  - `topics`: `Array of DATA` - 包含 0 到 4 個 32 位元組 `DATA` 的索引日誌參數陣列。（在 _Solidity_ 中：第一個主題是事件簽章的_雜湊_（例如 `Deposit(address,bytes32,uint256)`），除非您使用 `anonymous` 說明符宣告該事件。）
+  - `topics`: `Array of DATA` - 包含 0 到 4 個 32 位元組 `DATA` 的索引日誌參數陣列。（在 _Solidity_ 中：第一個主題是事件簽章的<em>雜湊</em>（例如 `Deposit(address,bytes32,uint256)`），除非您使用 `anonymous` 說明符宣告該事件。）
 
 - **範例**
 

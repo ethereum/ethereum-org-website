@@ -262,6 +262,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                 <p>
                   <Translation id="page-gas:page-gas-how-is-gas-calculated-text-2" />
                 </p>
+                <p>{t("page-gas-fee-example")}</p>
               </div>
               <Table variant="minimal" className="max-w-full min-w-auto">
                 <TableCaption className="caption-bottom">
@@ -327,6 +328,9 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                     <Translation id="page-gas:page-gas-faq-question-3-a-1" />
                   </p>
                   <p>{t("page-gas-faq-question-3-a-2")}</p>
+                </ExpandableCard>
+                <ExpandableCard title={t("page-gas-faq-question-4-q")}>
+                  <p>{t("page-gas-faq-question-4-a")}</p>
                 </ExpandableCard>
               </AccordionContainer>
             </Section>

@@ -139,7 +139,7 @@ authors: ["尼克索"]
 
 #### 坎昆摘要 {#cancun-summary}
 
-坎昆升級包含了一系列對以太坊_執行_的改進，旨在提高可擴展性，並與 Deneb 共識升級協同進行。
+坎昆升級包含了一系列對以太坊<em>執行</em>的改進，旨在提高可擴展性，並與 Deneb 共識升級協同進行。
 
 值得注意的是，這包含了 EIP-4844，即所謂的**原始 Danksharding**，它顯著降低了第二層 (L2) 匯總的資料儲存成本。這是透過引入「資料塊」來實現的，它允許匯總將資料發佈到主網並保留一小段時間。這為第二層 (L2) 匯總的使用者帶來了顯著降低的交易手續費。
 
@@ -159,15 +159,15 @@ authors: ["尼克索"]
 - [第二層 (L2) 匯總](/layer-2/)
 - [原始 Danksharding](/roadmap/scaling/#proto-danksharding)
 - [丹克分片](/roadmap/danksharding/)
-- [閱讀坎昆升級規格](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [閱讀坎昆升級規格](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### Deneb 摘要 {#deneb-summary}
 
-Deneb 升級包含了一系列對以太坊_共識_的改進，旨在提高可擴展性。此升級與坎昆執行升級協同進行，以啟用原始 Danksharding (EIP-4844)，並包含對信標鏈的其他改進。
+Deneb 升級包含了一系列對以太坊<em>共識</em>的改進，旨在提高可擴展性。此升級與坎昆執行升級協同進行，以啟用原始 Danksharding (EIP-4844)，並包含對信標鏈的其他改進。
 
 預先產生的已簽章「自願退出訊息」不再過期，從而讓將資金質押給第三方節點營運商的使用者擁有更多控制權。有了這個已簽章的退出訊息，質押者可以委託節點營運，同時保有隨時安全退出並提款的能力，而無需徵求任何人的許可。
 
-EIP-7514 透過將驗證者加入網路的「流動」率限制為每個紀元八 (8) 個，從而緊縮了 ETH 的發行。由於 ETH 發行量與總質押的 ETH 成正比，限制加入的驗證者數量可以限制新發行 ETH 的_增長率_，同時也降低了節點營運商的硬體要求，有助於去中心化。
+EIP-7514 透過將驗證者加入網路的「流動」率限制為每個紀元八 (8) 個，從而緊縮了 ETH 的發行。由於 ETH 發行量與總質押的 ETH 成正比，限制加入的驗證者數量可以限制新發行 ETH 的<em>增長率</em>，同時也降低了節點營運商的硬體要求，有助於去中心化。
 
 <ExpandableCard title="Deneb EIP" contentPreview="包含在此次升級中的官方改進">
 
@@ -208,7 +208,7 @@ EIP-7514 透過將驗證者加入網路的「流動」率限制為每個紀元�
 
 </ExpandableCard>
 
-- [閱讀上海升級規格](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [閱讀上海升級規格](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### Capella 摘要 {#capella-summary}
 
@@ -233,7 +233,7 @@ Capella 升級是共識層（信標鏈）的第三次重大升級，並啟用了
 
 巴黎升級是由工作量證明 (PoW) 區塊鏈超過 58750000000000000000000 的[終端總難度](/glossary/#terminal-total-difficulty)所觸發。這發生在 2022 年 9 月 15 日的第 15537393 個區塊，並在下一個區塊觸發了巴黎升級。巴黎升級是[合併](/roadmap/merge/)過渡——其主要特徵是關閉[工作量證明 (PoW)](/developers/docs/consensus-mechanisms/pow)挖礦演算法及相關的共識邏輯，並改為啟用[權益證明 (PoS)](/developers/docs/consensus-mechanisms/pos)。巴黎升級本身是對[執行用戶端](/developers/docs/nodes-and-clients/#execution-clients)的升級（相當於共識層上的 Bellatrix 升級），使它們能夠接收來自其連接的[共識用戶端](/developers/docs/nodes-and-clients/#consensus-clients)的指令。這需要啟用一組新的內部 API 方法，統稱為[引擎 API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md)。這可以說是以太坊歷史上自[霍姆斯特德](#homestead)以來最重要的升級！
 
-- [閱讀巴黎升級規格](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [閱讀巴黎升級規格](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="巴黎 EIP" contentPreview="包含在此次升級中的官方改進。">
 
@@ -325,7 +325,7 @@ Altair 是第一個具有確切推出時間的重大網路升級。在此之前�
 
 #### 摘要 {#london-summary}
 
-倫敦升級引入了 [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)，改革了交易手續費市場，並改變了 Gas 退款的處理方式以及[冰河時期](/glossary/#ice-age)的時程。
+倫敦升級引入了 [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)，改革了交易手續費市場，並改變了 Gas 退款的處理方式以及[冰河時期](/glossary/#difficulty-bomb)的時程。
 
 #### 什麼是倫敦升級 / EIP-1559？ {#eip-1559}
 
@@ -341,7 +341,7 @@ Altair 是第一個具有確切推出時間的重大網路升級。在此之前�
 
 這部影片解釋了 EIP-1559 及其帶來的好處：[EIP-1559 解釋](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [您是去中心化應用程式 (dapp) 開發者嗎？請務必升級您的函式庫和工具。](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [您是去中心化應用程式 (dapp) 開發者嗎？請務必升級您的函式庫和工具。](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [閱讀以太坊基金會公告](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [閱讀 Ethereum Cat Herders 的解釋文章](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 

@@ -763,7 +763,7 @@ Il nostro server è vulnerabile agli attacchi denial-of-service. Questo attacco 
 
 Inoltre, stiamo incoraggiando un cattivo comportamento da parte dell'utente. Questo è ciò che chiediamo all'utente di firmare:
 
-![Screen capture with opaque calldata](./fig-1-opaque-calldata.png)
+![Schermata con dati di chiamata opachi](./fig-1-opaque-calldata.png)
 
 _Noi_ sappiamo che questo è un trasferimento ERC-20 legittimo per il token, l'importo e l'indirizzo di destinazione che l'utente desidera trasferire. Ma la maggior parte degli utenti non sa come interpretare i dati di chiamata e non ha idea di cosa stia firmando. Questa è una cattiva progettazione, per due motivi:
 
@@ -772,11 +772,11 @@ _Noi_ sappiamo che questo è un trasferimento ERC-20 legittimo per il token, l'i
 
 La soluzione è avere funzioni separate in `UserProxy` per le funzioni comunemente utilizzate, come il trasferimento. In questo modo gli utenti possono firmare qualcosa che capiscono.
 
-![Screen capture with transfer details](./fig-2-transparent-signature.png)
+![Schermata con dettagli del trasferimento](./fig-2-transparent-signature.png)
 
 **Nota:** Sebbene gli utenti possano utilizzare qualsiasi portafoglio desiderino, è altamente raccomandato che le applicazioni che utilizzano EIP-712 li incoraggino a utilizzare un portafoglio che [mostri l'intero dato della firma](https://rabby.io/). Alcuni portafogli troncano l'indirizzo, il che è insicuro. Un utente malintenzionato può creare un indirizzo che ha gli stessi caratteri iniziali e finali, ma differisce nel mezzo.
 
-![Screen capture with truncated addresses](./fig-3-truncated-addresses.png)
+![Schermata con indirizzi troncati](./fig-3-truncated-addresses.png)
 
 ## Conclusione {#conclusion}
 

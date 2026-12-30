@@ -1,7 +1,7 @@
 ---
 title: Introduzione agli smart contract
 metaTitle: "Smart contract: cosa sono e i loro vantaggi"
-description: Un'introduzione non tecnica agli smart contract
+description: Cosa sono gli smart contract? Un'introduzione non tecnica ai programmi che vengono eseguiti su Ethereum e alimentano app come DeFi, NFT e DAO senza intermediari.
 lang: it
 ---
 
@@ -27,7 +27,7 @@ Questo stupido esempio illustra il problema di qualsiasi accordo non "smart". An
 
 ## Un distributore automatico digitale {#vending-machine}
 
-Una semplice metafora per uno smart contract è un distributore automatico, che funziona in modo un po' simile a uno smart contract: input specifici garantiscono output predeterminati.
+Una semplice metafora per uno smart contract è un distributore automatico, che funziona in modo simile a uno smart contract: input specifici garantiscono output predeterminati.
 
 - Selezioni un prodotto
 - Il distributore automatico mostra il prezzo
@@ -35,7 +35,9 @@ Una semplice metafora per uno smart contract è un distributore automatico, che 
 - Il distributore automatico verifica che tu abbia pagato l'importo corretto
 - Il distributore automatico ti consegna l'articolo
 
-Il distributore automatico erogherà il prodotto desiderato solo dopo che tutti i requisiti saranno stati soddisfatti. Se non selezioni un prodotto o non inserisci abbastanza denaro, il distributore automatico non ti darà il prodotto.
+Il distributore automatico erogherà il prodotto desiderato solo dopo che tutti i requisiti saranno stati soddisfatti. Se non selezioni un prodotto o non inserisci abbastanza denaro, il distributore automatico non erogherà il prodotto.
+
+<VendingMachineDiagram />
 
 ## Esecuzione automatica {#automation}
 

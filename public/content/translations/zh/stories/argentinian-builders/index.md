@@ -36,7 +36,7 @@ Devconnect 将于 11 月[来到阿根廷](https://devconnect.org/)。这个国�
 
 但当他们无法获得美元时，他们就会寻找任何类似美元的东西。
 
-![Screenshot from Google Search Trends showing Argentina as top country for searches of Ethereum DAI](./santiago2.jpeg)
+![Google 搜索趋势的屏幕截图，显示阿根廷是以太坊 DAI 搜索量最高的国家](./santiago2.jpeg)
 
 _[来源](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&q=ethereum%20dai&hl=en)。_
 
@@ -52,7 +52,7 @@ _[来源](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&
 
 我彻底入坑了。 
 
-![Image of the Casa Voltaire coworking house](./santiago3.jpeg)
+![Casa Voltaire 联合办公空间的图片](./santiago3.jpeg)
 
 _[伏尔泰之家 - 来源](https://www.lanacion.com.ar/la-nacion-revista/casa-voltaire-como-era-el-lugar-de-reunion-de-quienes-iniciaron-empresas-que-hoy-valen-millones-nid05032022/#google_vignette)。_
 
@@ -60,7 +60,7 @@ _[伏尔泰之家 - 来源](https://www.lanacion.com.ar/la-nacion-revista/casa-v
 
 但这仅仅是在阿根廷土生土长的众多项目中的一小部分。
 
-![Collage of logos of Argentinian crypto projects](./santiago4.jpeg)
+![阿根廷加密货币项目徽标的拼贴图](./santiago4.jpeg)
 
 而且不仅仅是项目。
 
@@ -68,13 +68,13 @@ _[伏尔泰之家 - 来源](https://www.lanacion.com.ar/la-nacion-revista/casa-v
 
 我们不仅使用加密货币——我们还建设它。
 
-![List of Argentinian crypto projects](./santiago5.jpeg)
+![阿根廷加密货币项目列表](./santiago5.jpeg)
 
 你知道吗，如果按开发者总数进行标准化计算，阿根廷活跃的 Web3 建设者数量是美国的 2.8 倍？
 
 而这仅仅是那些主动报告其所在位置的人。
 
-![Web3 devs rate by country](./santiago6.jpeg)
+![按国家/地区划分的 Web3 开发者比例](./santiago6.jpeg)
 
 _来源：[Electric Capital 开发者报告](https://www.developerreport.com/)，[GitHub 创新图谱](https://innovationgraph.github.com/)。_
 
@@ -84,7 +84,7 @@ _来源：[Electric Capital 开发者报告](https://www.developerreport.com/)�
 
 很少有人知道，一种智能合约语言（Vyper 的前身）之所以退出流通，是因为阿根廷一所房子里出具的一份审计报告。
 
-![Screenshot of a Vitalik Buterin Tweet about Serpent language](./santiago7.jpeg)
+![维塔利克·布特林关于 Serpent 语言的推文截图](./santiago7.jpeg)
 
 _[来源](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-solidity-migration-5d91e4ae90dd)。_
 
@@ -102,7 +102,7 @@ _[来源](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-so
 
 （是的，下面 T 恤上写着“Devcon BA 2020”）
 
-![Picture of Argentinian builders wearing Devcon BA 2020 t-shirts](./santiago9.jpeg)
+![穿着 Devcon BA 2020 T 恤的阿根廷建设者的照片](./santiago9.jpeg)
 
 _[来源](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7thedevconba2020-campaign-trail)。_
 
@@ -110,7 +110,7 @@ _[来源](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7th
 
 不仅因为它展示了以太坊对去中心化的承诺，还因为我们可以向世界展示我们的实力。
 
-![Aerial view of Buenos Aires from Devconnect coverage](./santiago10.jpeg)
+![Devconnect 报道中的布宜诺斯艾利斯鸟瞰图](./santiago10.jpeg)
 
 _[来源](https://www.forbes.com/sites/astanley/2025/09/30/devconnect-brings-an-ethereum-worlds-fair-to-buenos-aires/)。_
 

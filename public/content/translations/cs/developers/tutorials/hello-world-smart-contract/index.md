@@ -25,11 +25,11 @@ Jakmile si vytvoříte účet na Alchemy, můžete si vygenerovat API klíč vyt
 
 1.  Přejděte na stránku „Create new app“ (Vytvořit novou aplikaci) na svém panelu Alchemy tak, že v navigačním panelu vyberete „Select an app“ (Vybrat aplikaci) a kliknete na „Create new app“.
 
-![Hello world create app](./hello-world-create-app.png)
+![Vytvoření aplikace Hello world](./hello-world-create-app.png)
 
 2. Pojmenujte svou aplikaci „Hello World“, přidejte krátký popis a vyberte případ použití, např. „Infra & Tooling“. Dále vyhledejte „Ethereum“ a vyberte síť.
 
-![create app view hello world](./create-app-view-hello-world.png)
+![Zobrazení vytvoření aplikace Hello world](./create-app-view-hello-world.png)
 
 3. Pokračujte kliknutím na „Next“ (Další), poté na „Create app“ (Vytvořit aplikaci) a to je vše! Vaše aplikace by se měla objevit v rozbalovací nabídce navigačního panelu s API klíčem, který si můžete zkopírovat.
 
@@ -41,7 +41,7 @@ MetaMask si můžete stáhnout a účet na Ethereu si zdarma vytvořit [zde](htt
 
 Pokud v seznamu nevidíte síť Sepolia, otevřete nabídku v pravém horním rohu, vyberte „Networks“ (Sítě) a ve spodní části seznamu sítí zapněte možnost „Show test networks“ (Zobrazit testovací sítě) (viz [průvodce MetaMasku pro zobrazení testovacích sítí](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/)). Poté v nabídce výběru sítě vyberte „Sepolia“.
 
-![metamask sepolia example](./metamask-sepolia-example.png)
+![Příklad MetaMask Sepolia](./metamask-sepolia-example.png)
 
 ## Krok 4: Přidání etheru z faucetu {#step-4}
 
@@ -200,7 +200,7 @@ Vytvořte soubor `.env` v kořenovém adresáři našeho projektu a přidejte do
 - Postupujte podle [těchto pokynů](https://support.metamask.io/configure/accounts/how-to-export-an-accounts-private-key/) pro export vašeho soukromého klíče
 - Níže se podívejte, jak získat HTTP Alchemy API URL
 
-![get alchemy api key](./get-alchemy-api-key.png)
+![Získání Alchemy API klíče](./get-alchemy-api-key.png)
 
 Zkopírujte Alchemy API URL
 
@@ -333,11 +333,11 @@ Contract deployed to address: 0x6cd7d44516a20882cEa2DE9f205bF401c0d23570
 
 Pokud přejdeme na [Etherscan sítě Sepolia](https://sepolia.etherscan.io/) a vyhledáme adresu našeho kontraktu, měli bychom vidět, že byl úspěšně nasazen. Transakce bude vypadat nějak takto:
 
-![etherscan contract](./etherscan-contract.png)
+![Etherscan kontrakt](./etherscan-contract.png)
 
 Adresa `From` by se měla shodovat s adresou vašeho účtu MetaMask a adresa `To` bude říkat „Contract Creation“, ale pokud klikneme na transakci, uvidíme adresu našeho kontraktu v poli `To`:
 
-![etherscan transaction](./etherscan-transaction.png)
+![Etherscan transakce](./etherscan-transaction.png)
 
 Gratulujeme! Právě jste nasadili chytrý kontrakt do řetězce Ethereum 🎉
 

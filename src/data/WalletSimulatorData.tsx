@@ -322,7 +322,9 @@ export function useWalletOnboardingSimData(): SimulatorData {
                 <p className="font-bold">{t("sim-cw-desc-6-next")}</p>
                 <OrderedList>
                   <ListItem>
-                    <Link href="/security/">{t("sim-cw-desc-6-link-1")}</Link>
+                    <Link href="/security/ethereum/">
+                      {t("sim-cw-desc-6-link-1")}
+                    </Link>
                   </ListItem>
                   <ListItem>
                     <Link href="/what-is-ethereum/">

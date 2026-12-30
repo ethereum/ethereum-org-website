@@ -1,7 +1,7 @@
 ---
 title: "Co jsou důkazy s nulovou znalostí?"
 metaTitle: "Důkazy s nulovou znalostí"
-description: "Netechnický úvod do důkazů s nulovou znalostí pro začátečníky."
+description: "Co jsou důkazy s nulovou znalostí? Úvod pro začátečníky do toho, jak ZK důkazy ověřují nárok bez odhalení dat a jak je Ethereum využívá."
 lang: cs
 ---
 
@@ -38,6 +38,14 @@ Existují specifické „mince zaměřené na soukromí“ (privacy coins) navr�
 Zabudováním technologie s nulovým vědomím do protokolu umožňují [blockchainové](/glossary/#blockchain) sítě zaměřené na soukromí [uzlům](/glossary/#node) validovat transakce bez nutnosti přístupu k transakčním datům. [EIP-7503](https://eips.ethereum.org/EIPS/eip-7503) je příkladem navrhovaného designu, který umožní nativní soukromé převody hodnoty na blockchainu [Ethereum](/). Takové návrhy je však obtížné implementovat kvůli kombinaci obav o bezpečnost, regulaci a uživatelskou zkušenost (UX).  
 
 **Důkazy s nulovou znalostí se také používají k anonymizaci transakcí na veřejných blockchainech**. Příkladem je Tornado Cash, decentralizovaná, nekustodiální služba, která uživatelům umožňuje provádět soukromé transakce na Ethereu. Tornado Cash používá důkazy s nulovou znalostí k zamlžení podrobností o transakcích a zaručení finančního soukromí. Bohužel, protože se jedná o nástroje pro soukromí typu „opt-in“ (na vyžádání), jsou spojovány s nezákonnou činností. Aby se to překonalo, soukromí se nakonec musí stát výchozím nastavením na veřejných blockchainech. Zjistěte více o [soukromí na Ethereu](/privacy/).
+
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Prosinec 2026:** Důkazy Tornado Cash spoléhají na BN254, eliptickou křivku, o které Nadace Ethereum tvrdí, že [by nyní měla být považována za nezabezpečenou](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Jeho uživatelům se doporučuje, aby v nadcházejících týdnech v klidu vybrali své prostředky. Stejná křivka je základem mnoha dalších systémů s nulovou znalostí, včetně Semaphore a MACI, které jsou popsány níže.
+</AlertDescription>
+</AlertContent>
+</Alert>
 
 ### Ochrana identity {#identity-protection}
 
@@ -100,7 +108,7 @@ Zde přicházejí na řadu ověřitelné výpočty. Když uzel provede transakci
 
 [Zero-knowledge rollupy](/developers/docs/scaling/zk-rollups) a [validia](/developers/docs/scaling/validium/) jsou dvě offchain řešení škálování, která používají důkazy platnosti k zajištění bezpečné škálovatelnosti. Tyto protokoly provádějí tisíce transakcí offchain a předkládají důkazy k ověření na Ethereu. Tyto výsledky lze aplikovat okamžitě po ověření důkazu, což Ethereu umožňuje zpracovat více transakcí bez zvýšení výpočetní zátěže na základní vrstvě.
 
-Kromě škálování na vrstvě 2 (l2) mohou důkazy s nulovou znalostí také ověřovat samotné provádění bloků na vrstvě 1 (l1) Etherea. [zkEVM pro ověřování na l1](/roadmap/zkevm/) by validátorům umožnilo ověřovat bloky kontrolou důkazu namísto opětovného provádění všech transakcí – což by umožnilo vyšší limity gasu bez zvýšení hardwarových požadavků na validátory.
+Kromě škálování na vrstvě 2 (L2) mohou důkazy s nulovou znalostí také ověřovat samotné provádění bloků na vrstvě 1 (L1) Etherea. [zkEVM pro ověřování na L1](/roadmap/zkevm/) by validátorům umožnilo ověřovat bloky kontrolou důkazu namísto opětovného provádění všech transakcí – což by umožnilo vyšší limity gasu bez zvýšení hardwarových požadavků na validátory.
 
 ### Snížení úplatkářství a tajných dohod při onchain hlasování {#secure-blockchain-voting}
 
@@ -140,27 +148,29 @@ Ale v případech, kdy koordinátor zůstává čestný, představuje MACI mocn�
 
 ## Jak fungují důkazy s nulovou znalostí? {#how-do-zero-knowledge-proofs-work}
 
-Důkaz s nulovou znalostí vám umožňuje prokázat pravdivost tvrzení, aniž byste sdíleli obsah tvrzení nebo odhalili, jak jste pravdu zjistili. Aby to bylo možné, protokoly s nulovým vědomím spoléhají na algoritmy, které přijmou nějaká data jako vstup a vrátí „pravda“ (true) nebo „nepravda“ (false) jako výstup.
+Důkaz s nulovou znalostí vám umožňuje prokázat pravdivost tvrzení, aniž byste sdíleli obsah tohoto tvrzení nebo odhalili, jak jste tuto pravdu zjistili. Aby to bylo možné, protokoly s nulovým vědomím spoléhají na algoritmy, které přijímají určitá data jako vstup a jako výstup vracejí „pravda“ (true) nebo „nepravda“ (false).
 
 Protokol s nulovým vědomím musí splňovat následující kritéria:
 
-1. **Úplnost (Completeness)**: Pokud je vstup platný, protokol s nulovým vědomím vždy vrátí „pravda“. Pokud je tedy základní tvrzení pravdivé a dokazovatel i ověřovatel jednají čestně, důkaz může být přijat.
+1. **Úplnost**: Pokud je vstup platný, protokol s nulovým vědomím vždy vrátí „pravda“. Pokud je tedy základní tvrzení pravdivé a dokazovatel i ověřovatel jednají poctivě, důkaz může být přijat.
 
-2. **Korektnost (Soundness)**: Pokud je vstup neplatný, je teoreticky nemožné oklamat protokol s nulovým vědomím, aby vrátil „pravda“. Lhající dokazovatel tedy nemůže oklamat čestného ověřovatele, aby uvěřil, že neplatné tvrzení je platné (s výjimkou nepatrné pravděpodobnosti).
+2. **Spolehlivost**: Pokud je vstup neplatný, je teoreticky nemožné oklamat protokol s nulovým vědomím tak, aby vrátil „pravda“. Lživý dokazovatel tedy nemůže oklamat poctivého ověřovatele, aby uvěřil, že neplatné tvrzení je platné (s výjimkou nepatrné pravděpodobnosti).
 
-3. **Nulové vědomí (Zero-knowledge)**: Ověřovatel se o tvrzení nedozví nic jiného než jeho platnost nebo neplatnost (má o tvrzení „nulové vědomí“). Tento požadavek také brání ověřovateli odvodit z důkazu původní vstup (obsah tvrzení).
+3. **Nulové vědomí**: Ověřovatel se o tvrzení nedozví nic jiného než jeho platnost či neplatnost (má o tvrzení „nulové vědomí“). Tento požadavek také brání ověřovateli odvodit z důkazu původní vstup (obsah tvrzení).
 
-V základní podobě se důkaz s nulovou znalostí skládá ze tří prvků: **svědek (witness)**, **výzva (challenge)** a **odpověď (response)**.
+V základní podobě se důkaz s nulovou znalostí skládá ze tří prvků: **svědek**, **výzva** a **odpověď**.
 
-- **Svědek**: Pomocí důkazu s nulovou znalostí chce dokazovatel prokázat znalost nějaké skryté informace. Tajná informace je „svědkem“ důkazu a předpokládaná znalost svědka dokazovatelem vytváří sadu otázek, na které může odpovědět pouze strana se znalostí této informace. Dokazovatel tedy zahájí proces dokazování tím, že náhodně vybere otázku, vypočítá odpověď a odešle ji ověřovateli.
+- **Svědek**: U důkazu s nulovou znalostí chce dokazovatel prokázat znalost nějaké skryté informace. Tajná informace je „svědkem“ důkazu a předpokládaná znalost svědka dokazovatelem vytváří sadu otázek, na které může odpovědět pouze strana se znalostí této informace. Dokazovatel tedy zahájí proces dokazování tím, že náhodně vybere otázku, vypočítá odpověď a odešle ji ověřovateli.
 
 - **Výzva**: Ověřovatel náhodně vybere další otázku ze sady a požádá dokazovatele, aby na ni odpověděl.
 
-- **Odpověď**: Dokazovatel přijme otázku, vypočítá odpověď a vrátí ji ověřovateli. Odpověď dokazovatele umožňuje ověřovateli zkontrolovat, zda má dokazovatel skutečně přístup ke svědkovi. Aby se zajistilo, že dokazovatel neuhodl naslepo a nezískal správné odpovědi náhodou, vybere ověřovatel další otázky. Opakováním této interakce mnohokrát se možnost, že dokazovatel předstírá znalost svědka, výrazně snižuje, dokud není ověřovatel spokojen.
+- **Odpověď**: Dokazovatel přijme otázku, vypočítá odpověď a vrátí ji ověřovateli. Odpověď dokazovatele umožňuje ověřovateli zkontrolovat, zda má dokazovatel skutečně přístup ke svědkovi. Aby se zajistilo, že dokazovatel neuhoduje naslepo a nezískává správné odpovědi náhodou, vybere ověřovatel další otázky. Opakováním této interakce mnohokrát se možnost, že by dokazovatel předstíral znalost svědka, výrazně snižuje, dokud není ověřovatel spokojen.
 
 Výše uvedené popisuje strukturu „interaktivního důkazu s nulovou znalostí“. Rané protokoly s nulovým vědomím používaly interaktivní dokazování, kde ověření platnosti tvrzení vyžadovalo obousměrnou komunikaci mezi dokazovateli a ověřovateli.
 
-Dobrým příkladem, který ilustruje, jak fungují interaktivní důkazy, je slavný [příběh o jeskyni Ali Baby](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) od Jean-Jacquese Quisquatera. V příběhu chce Peggy (dokazovatel) dokázat Victorovi (ověřovateli), že zná tajnou frázi k otevření magických dveří, aniž by tuto frázi odhalila.
+Dobrým příkladem, který ilustruje, jak fungují interaktivní důkazy, je slavný [příběh o jeskyni Ali Baby](https://en.wikipedia.org/wiki/Zero-knowledge_proof#The_Ali_Baba_cave) od Jean-Jacquese Quisquatera. V tomto příběhu chce Peggy (dokazovatel) dokázat Victorovi (ověřovateli), že zná tajnou frázi k otevření magických dveří, aniž by tuto frázi prozradila. Jeskyně má tvar prstence s dveřmi vzadu. Peggy vejde jednou ze stran, zatímco Victor čeká venku, a poté Victor zavolá, ze které strany by se měla vrátit. Pokud zná frázi, může to udělat vždy; pokud ne, má v každém kole pouze 50% šanci, takže po mnoha kolech je Victor přesvědčen, aniž by frázi kdy slyšel.
+
+<ZkProofGameDiagram />
 
 ### Neinteraktivní důkazy s nulovou znalostí {#non-interactive-zero-knowledge-proofs}
 

@@ -50,7 +50,7 @@ Zużycie energii przez Ethereum jest bardzo niskie, ale nie zawsze tak było. Et
 
 Od samego początku Ethereum planowało wdrożenie mechanizmu konsensusu opartego na dowodzie stawki, ale zrobienie tego bez poświęcania bezpieczeństwa i decentralizacji wymagało lat ukierunkowanych badań i rozwoju. Dlatego do uruchomienia sieci użyto mechanizmu dowodu pracy. Dowód pracy wymaga od górników użycia ich sprzętu komputerowego do obliczenia wartości, co wiąże się ze zużyciem energii w tym procesie.
 
-![Comparing Ethereum's energy consumption pre- and post-Merge, using the Eiffel Tower (330 meters tall) on the left to symbolize the high energy consumption before The Merge, and a small 4 cm tall Lego figure on the right to represent the dramatic reduction in energy usage after The Merge](energy_consumption_pre_post_merge.png)
+![Porównanie zużycia energii przez Ethereum przed i po The Merge, gdzie Wieża Eiffla (330 metrów wysokości) po lewej stronie symbolizuje wysokie zużycie energii przed The Merge, a mała, 4-centymetrowa figurka Lego po prawej stronie reprezentuje drastyczny spadek zużycia energii po The Merge](energy_consumption_pre_post_merge.png)
 
 CCRI szacuje, że The Merge zmniejszyło roczne zużycie energii elektrycznej przez Ethereum o ponad **99,988%**. Podobnie ślad węglowy Ethereum został zmniejszony o około **99,992%** (z 11 016 000 do 870 ton CO2e). Aby uświadomić sobie skalę, redukcja emisji jest jak przejście od wysokości Wieży Eiffla do małej plastikowej figurki, jak zilustrowano na powyższym rysunku. W rezultacie koszt środowiskowy zabezpieczenia sieci został drastycznie zmniejszony. Jednocześnie uważa się, że bezpieczeństwo sieci uległo poprawie.
 

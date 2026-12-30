@@ -29,7 +29,7 @@ Inteligentne kontrakty Ethereum są jak publiczne interfejsy API, więc każdy m
 
 ### Krótszy cykl rozwoju {#shorter-development-cycle}
 
-Kompozycyjność zmniejsza nakład pracy, jaki programiści muszą włożyć w tworzenie [aplikacji dapp](/apps/#what-are-dapps). [Jak ujął to Naval Ravikant:](https://twitter.com/naval/status/1444366754650656770) „Open source oznacza, że każdy problem musi zostać rozwiązany tylko raz”.
+Kompozycyjność zmniejsza nakład pracy, jaki programiści muszą włożyć w tworzenie [aplikacji dapp](/what-are-apps/). [Jak ujął to Naval Ravikant:](https://twitter.com/naval/status/1444366754650656770) „Open source oznacza, że każdy problem musi zostać rozwiązany tylko raz”.
 
 Jeśli istnieje inteligentny kontrakt, który rozwiązuje dany problem, inni programiści mogą go ponownie wykorzystać, dzięki czemu nie muszą rozwiązywać tego samego problemu. W ten sposób programiści mogą wziąć istniejące biblioteki oprogramowania i dodać dodatkową funkcjonalność, aby tworzyć nowe aplikacje dapp.
 
@@ -62,10 +62,6 @@ Budowanie dedykowanych systemów zarządzania dla [DAO](/dao/) może być drogie
 ### Zarządzanie tożsamością {#identity-management}
 
 Zamiast budować niestandardowy system uwierzytelniania lub polegać na scentralizowanych dostawcach, możesz zintegrować narzędzia zdecentralizowanej tożsamości (DID), aby zarządzać uwierzytelnianiem użytkowników. Przykładem jest [SpruceID](https://www.spruceid.com/), zestaw narzędzi open-source, który oferuje funkcjonalność „Zaloguj się przez Ethereum” (Sign in with Ethereum), pozwalającą użytkownikom na uwierzytelnianie tożsamości za pomocą portfela Ethereum.
-
-## Powiązane samouczki {#related-tutorials}
-
-- [Rozpocznij tworzenie frontendu swojej aplikacji dapp za pomocą create-eth-app](/developers/tutorials/kickstart-your-dapp-frontend-development-with-create-eth-app/) _– Przegląd tego, jak używać create-eth-app do tworzenia aplikacji z popularnymi inteligentnymi kontraktami bez dodatkowej konfiguracji._
 
 ## Dalsza lektura {#further-reading}
 

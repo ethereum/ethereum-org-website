@@ -329,7 +329,11 @@ export const generated = {
     name: "Glamsterdam",
     status: "upcoming",
     mainnetTarget: {
-      when: null,
+      when: {
+        year: 2027,
+        month: 1,
+        day: 26,
+      },
       confirmed: false,
     },
     milestones: [
@@ -462,6 +466,25 @@ export const generated = {
           day: 6,
         },
         status: "complete",
+      },
+      {
+        kind: "testnet",
+        network: "Hoodi",
+        when: {
+          year: 2026,
+          month: 12,
+          day: 15,
+        },
+        status: "complete",
+      },
+      {
+        kind: "mainnet",
+        when: {
+          year: 2027,
+          month: 1,
+          day: 26,
+        },
+        status: "projected",
       },
     ],
     eips: [
@@ -669,12 +692,107 @@ export const generated = {
           date: "2026-08-04",
         },
       },
+      {
+        id: 8560,
+        status: "scheduled",
+        networking: false,
+        decidedAt: {
+          call: "acdc/194",
+          date: "2026-12-22",
+        },
+      },
     ],
     sourceUrl: "https://forkcast.org/upgrade/glamsterdam",
   },
-  hegota: {
-    slug: "hegota",
-    name: "Hegotá",
+  heze: {
+    slug: "heze",
+    name: "Heze",
+    status: "planning",
+    mainnetTarget: {
+      when: {
+        year: 2027,
+        quarter: 1,
+      },
+      confirmed: false,
+    },
+    milestones: [
+      {
+        kind: "mainnet",
+        when: {
+          year: 2027,
+          quarter: 1,
+        },
+        status: "projected",
+      },
+    ],
+    eips: [
+      {
+        id: 8015,
+        status: "scheduled",
+        networking: false,
+        decidedAt: {
+          call: "acdc/190",
+          date: "2026-10-29",
+        },
+      },
+      {
+        id: 8365,
+        status: "scheduled",
+        networking: false,
+        decidedAt: {
+          call: "acdc/193",
+          date: "2026-12-10",
+        },
+      },
+      {
+        id: 8483,
+        status: "scheduled",
+        networking: false,
+        decidedAt: {
+          call: "acdc/193",
+          date: "2026-12-10",
+        },
+      },
+    ],
+    sourceUrl: "https://forkcast.org/upgrade/heze",
+  },
+  izar: {
+    slug: "izar",
+    name: "Izar",
+    status: "planning",
+    mainnetTarget: {
+      when: {
+        year: 2027,
+        quarter: 1,
+      },
+      confirmed: false,
+    },
+    milestones: [
+      {
+        kind: "mainnet",
+        when: {
+          year: 2027,
+          quarter: 1,
+        },
+        status: "projected",
+      },
+    ],
+    eips: [
+      {
+        id: 8558,
+        status: "scheduled",
+        networking: false,
+        decidedAt: {
+          call: "acdc/194",
+          date: "2026-12-22",
+        },
+      },
+    ],
+    sourceUrl: "https://forkcast.org/upgrade/izar",
+  },
+  bogota: {
+    slug: "bogota",
+    name: "Bogotá",
     status: "planning",
     mainnetTarget: {
       when: {
@@ -684,22 +802,6 @@ export const generated = {
       confirmed: false,
     },
     milestones: [
-      {
-        kind: "testnet",
-        network: "Sepolia",
-        when: {
-          year: 2027,
-        },
-        status: "projected",
-      },
-      {
-        kind: "testnet",
-        network: "Hoodi",
-        when: {
-          year: 2027,
-        },
-        status: "projected",
-      },
       {
         kind: "mainnet",
         when: {
@@ -711,111 +813,12 @@ export const generated = {
     ],
     eips: [
       {
-        id: 3298,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
-        },
-      },
-      {
-        id: 4758,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/247",
-          date: "2026-10-08",
-        },
-      },
-      {
-        id: 5920,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/247",
-          date: "2026-10-08",
-        },
-      },
-      {
-        id: 7668,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
-        },
-      },
-      {
-        id: 7709,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/247",
-          date: "2026-10-08",
-        },
-      },
-      {
-        id: 7805,
+        id: 7851,
         status: "scheduled",
         networking: false,
         decidedAt: {
-          call: "acdc/175",
-          date: "2026-02-19",
-        },
-      },
-      {
-        id: 7906,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
-        },
-      },
-      {
-        id: 7979,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
-        },
-      },
-      {
-        id: 8015,
-        status: "scheduled",
-        networking: false,
-        decidedAt: {
-          call: "acdc/190",
-          date: "2026-10-29",
-        },
-      },
-      {
-        id: 8077,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/247",
-          date: "2026-10-08",
-        },
-      },
-      {
-        id: 8116,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/247",
-          date: "2026-10-08",
-        },
-      },
-      {
-        id: 8131,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
+          call: "acde/251",
+          date: "2026-12-17",
         },
       },
       {
@@ -828,123 +831,24 @@ export const generated = {
         },
       },
       {
-        id: 8148,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acdc/190",
-          date: "2026-10-29",
-        },
-      },
-      {
         id: 8151,
-        status: "considered",
+        status: "scheduled",
         networking: false,
         decidedAt: {
-          call: "acde/247",
-          date: "2026-10-08",
+          call: "acde/251",
+          date: "2026-12-17",
         },
       },
       {
         id: 8163,
-        status: "considered",
+        status: "scheduled",
         networking: false,
         decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
-        },
-      },
-      {
-        id: 8250,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
-        },
-      },
-      {
-        id: 8253,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
-        },
-      },
-      {
-        id: 8272,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
-        },
-      },
-      {
-        id: 8279,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/246",
-          date: "2026-09-24",
-        },
-      },
-      {
-        id: 8298,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/247",
-          date: "2026-10-08",
-        },
-      },
-      {
-        id: 8334,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acdc/190",
-          date: "2026-10-29",
-        },
-      },
-      {
-        id: 8360,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acde/247",
-          date: "2026-10-08",
-        },
-      },
-      {
-        id: 8365,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acdc/188",
-          date: "2026-10-01",
-        },
-      },
-      {
-        id: 8383,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acdc/190",
-          date: "2026-10-29",
-        },
-      },
-      {
-        id: 8411,
-        status: "considered",
-        networking: false,
-        decidedAt: {
-          call: "acdc/190",
-          date: "2026-10-29",
+          call: "acde/251",
+          date: "2026-12-17",
         },
       },
     ],
-    sourceUrl: "https://forkcast.org/upgrade/hegota",
+    sourceUrl: "https://forkcast.org/upgrade/bogota",
   },
 } satisfies UpgradeStore

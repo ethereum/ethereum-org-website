@@ -83,7 +83,7 @@ Dan memang, jika kita melihat di Etherscan kita melihat bahwa penipu hanya mengg
 
 ### Fungsi `_transfer` palsu {#the-fake-transfer-function}
 
-Merupakan standar untuk membuat transfer aktual terjadi menggunakan [fungsi `_transfer` internal](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer).
+Merupakan standar untuk membuat transfer aktual terjadi menggunakan [fungsi `_transfer` internal](/developers/tutorials/erc20-annotated-code/#transfer).
 
 Dalam `wARB` fungsi ini terlihat hampir sah:
 
@@ -235,7 +235,7 @@ Masalah kualitas kode ini tidak _membuktikan_ bahwa kode ini adalah penipuan, te
 
 #### Fungsi `mount` {#the-mount-function}
 
-Meskipun tidak ditentukan dalam [standar tersebut](https://eips.ethereum.org/EIPS/eip-20), secara umum fungsi yang membuat token baru disebut [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn).
+Meskipun tidak ditentukan dalam [standar tersebut](https://eips.ethereum.org/EIPS/eip-20), secara umum fungsi yang membuat token baru disebut [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn).
 
 Jika kita melihat di konstruktor `wARB`, kita melihat fungsi pencetakan waktu telah diubah namanya menjadi `mount` karena suatu alasan, dan dipanggil lima kali dengan seperlima dari pasokan awal, alih-alih sekali untuk seluruh jumlah demi efisiensi.
 

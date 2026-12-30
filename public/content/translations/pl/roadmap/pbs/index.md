@@ -1,19 +1,19 @@
 ---
 title: Separacja proponującego i budującego
-description: Dowiedz się, jak i dlaczego walidatorzy Ethereum podzielą swoje obowiązki związane z budowaniem i rozgłaszaniem bloków.
+description: "Dowiedz się, jak i dlaczego walidatory Ethereum oddzielają budowanie bloków od ich proponowania, oraz w jaki sposób wbudowane PBS (ePBS) wprowadza to do protokołu."
 lang: pl
 template: roadmap
 ---
 
-Obecni walidatorzy [Ethereum](/) tworzą _i_ rozgłaszają bloki. Grupują transakcje, o których dowiedzieli się za pośrednictwem sieci plotkującej (gossip network), i pakują je w blok, który jest wysyłany do węzłów partnerskich w sieci Ethereum. **Separacja proponującego i budującego (PBS)** dzieli te zadania między wielu walidatorów. Budowniczowie bloków stają się odpowiedzialni za tworzenie bloków i oferowanie ich proponującemu blok w każdym slocie. Proponujący blok nie widzi zawartości bloku, po prostu wybiera ten najbardziej opłacalny, otrzymując opłatę od budowniczego bloków (lub budowniczy płaci stawkę proponującemu) przed wysłaniem bloku do swoich węzłów partnerskich.
+W [Ethereum](/) w każdym slocie wybierany jest walidator, który ma zaproponować blok. Proponujący może zbudować blok lokalnie lub pozyskać go od wyspecjalizowanego budowniczego. Ten podział nazywa się **separacją proponującego i budującego (PBS)**. Obecnie w Sieci głównej walidatory mogą używać [MEV-Boost](https://github.com/flashbots/mev-boost), aby otrzymywać oferty za pośrednictwem przekaźników poza protokołem Ethereum.
 
-Jest to ważna aktualizacja z kilku powodów. Po pierwsze, stwarza możliwości zapobiegania cenzurze transakcji na poziomie protokołu. Po drugie, zapobiega wypieraniu hobbystycznych walidatorów przez graczy instytucjonalnych, którzy mogą lepiej optymalizować zyskowność budowania swoich bloków. Po trzecie, pomaga w skalowaniu Ethereum, umożliwiając aktualizacje danksharding.
+Wprowadzenie PBS do protokołu (ePBS) ma znaczenie z kilku powodów. Po pierwsze, może współpracować z listami włączeń, aby opierać się cenzurze transakcji na poziomie protokołu. Po drugie, zapobiega wypieraniu hobbystycznych walidatorów przez graczy instytucjonalnych, którzy mogą lepiej optymalizować zyskowność budowania swoich bloków. Po trzecie, pomaga w skalowaniu Ethereum, umożliwiając aktualizacje danksharding.
 
 ## PBS a odporność na cenzurę {#pbs-and-censorship-resistance}
 
-Oddzielenie budowniczych bloków od proponujących bloki znacznie utrudnia budowniczym bloków cenzurowanie transakcji. Wynika to z faktu, że można dodać stosunkowo złożone kryteria włączenia, które zapewniają, że przed zaproponowaniem bloku nie miała miejsca żadna cenzura. Ponieważ proponujący blok jest odrębnym podmiotem od budowniczego bloków, może on przyjąć rolę obrońcy przed cenzurującymi budowniczymi bloków.
+Samo oddzielenie budowania bloków od ich proponowania nie zapobiega cenzurze. Listy włączeń to jeden ze sposobów na utrudnienie budowniczym pomijania prawidłowych transakcji.
 
-Na przykład można wprowadzić listy włączenia (inclusion lists), dzięki którym walidatorzy, wiedząc o transakcjach, ale nie widząc ich w blokach, mogą narzucić je jako obowiązkowe w następnym bloku. Lista włączenia jest generowana z lokalnego mempoola proponującego blok (listy transakcji, o których wie) i wysyłana do węzłów partnerskich tuż przed zaproponowaniem bloku. Jeśli brakuje którejkolwiek z transakcji z listy włączenia, proponujący może odrzucić blok, dodać brakujące transakcje przed jego zaproponowaniem lub zaproponować go i pozwolić, aby został odrzucony przez innych walidatorów po jego otrzymaniu. Istnieje również potencjalnie bardziej wydajna wersja tego pomysłu, która zakłada, że budowniczowie muszą w pełni wykorzystać dostępną przestrzeń bloku, a jeśli tego nie zrobią, transakcje są dodawane z listy włączenia proponującego. Jest to wciąż obszar aktywnych badań, a optymalna konfiguracja list włączenia nie została jeszcze ustalona.
+W ramach list włączeń wymuszanych przez wybór rozwidlenia ([FOCIL](/roadmap/hegota/#focil), [EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)), komitet walidatorów publikuje listy transakcji ze swoich lokalnych pul transakcji. Poświadczające walidatory sprawdzają, czy blok zawiera kwalifikujące się transakcje z list, które otrzymali na czas. FOCIL został zaproponowany dla aktualizacji Hegotá, ale główni programiści odrzucili go dla Hegotá w grudniu 2026 r.
 
 [Zaszyfrowane mempoole](https://www.youtube.com/watch?v=fHDjgFcha0M&list=PLpktWkixc1gUqkyc1-iE6TT0RWQTBJELe&index=3) mogłyby również uniemożliwić budowniczym i proponującym poznanie, które transakcje włączają do bloku, dopóki blok nie zostanie już rozgłoszony.
 
@@ -36,11 +36,11 @@ Osoby prywatne mogłyby być zachęcane do stakowania w pulach, a nie na własn�
 
 ## PBS a danksharding {#pbs-and-danksharding}
 
-Danksharding to sposób, w jaki Ethereum przeskaluje się do >100 000 transakcji na sekundę i zminimalizuje opłaty dla użytkowników rollupów. Opiera się na PBS, ponieważ zwiększa obciążenie pracą budowniczych bloków, którzy będą musieli obliczać dowody dla maksymalnie 64 MB danych rollupa w czasie krótszym niż 1 sekunda. Prawdopodobnie będzie to wymagało wyspecjalizowanych budowniczych, którzy będą w stanie przeznaczyć na to zadanie dość znaczny sprzęt. Jednak w obecnej sytuacji budowanie bloków i tak mogłoby stawać się coraz bardziej scentralizowane wokół bardziej zaawansowanych i potężnych operatorów ze względu na wyodrębnianie MEV. Separacja proponującego i budującego to sposób na zaakceptowanie tej rzeczywistości i zapobieżenie wywieraniu przez nią siły centralizującej na walidację bloku (ważna część) lub dystrybucję nagród za staking. Ogromną korzyścią poboczną jest to, że wyspecjalizowani budowniczowie bloków są również chętni i zdolni do obliczania niezbędnych dowodów danych dla dankshardingu.
+Danksharding to sposób, w jaki Ethereum przeskaluje się do >100 000 transakcji na sekundę i zminimalizuje opłaty dla użytkowników rollupów. Opiera się on na PBS, ponieważ zwiększa obciążenie pracą budowniczych bloków, którzy będą musieli obsługiwać znacznie większe ilości danych blobów w każdym slocie. Prawdopodobnie będzie to wymagało wyspecjalizowanych budowniczych, którzy będą w stanie przeznaczyć na to zadanie dość znaczny sprzęt. Jednak w obecnej sytuacji budowanie bloków i tak mogłoby stawać się coraz bardziej scentralizowane wokół bardziej zaawansowanych i potężnych operatorów ze względu na wyodrębnianie MEV. Separacja proponującego i budującego to sposób na zaakceptowanie tej rzeczywistości i zapobieżenie wywieraniu przez nią siły centralizującej na walidację bloku (ważna część) lub dystrybucję nagród za staking. Ogromną dodatkową korzyścią jest to, że wyspecjalizowani budowniczowie bloków są również chętni i zdolni do podjęcia dodatkowej pracy z danymi, której wymaga danksharding.
 
 ## Obecny postęp {#current-progress}
 
-PBS znajduje się w zaawansowanym stadium badań, ale wciąż pozostaje kilka ważnych pytań projektowych, które należy rozwiązać, zanim będzie można stworzyć jego prototyp w klientach Ethereum. Nie ma jeszcze sfinalizowanej specyfikacji. Oznacza to, że do wdrożenia PBS pozostał prawdopodobnie rok lub więcej. Sprawdź najnowszy [stan badań](https://notes.ethereum.org/@vbuterin/pbs_censorship_resistance).
+Wbudowana separacja proponującego i budującego (ePBS, [EIP-7732](https://eips.ethereum.org/EIPS/eip-7732)) wprowadza ten podział do protokołu. Jest to główna funkcja [aktualizacji Glamsterdam](/roadmap/glamsterdam/#epbs). Zobacz [stronę Glamsterdam](/roadmap/glamsterdam/), aby zapoznać się z aktualnym harmonogramem dla sieci testowej i Sieci głównej.
 
 ## Dalsza lektura {#further-reading}
 
@@ -48,3 +48,5 @@ PBS znajduje się w zaawansowanym stadium badań, ale wciąż pozostaje kilka wa
 - [Projekty rynku opłat przyjazne dla PBS](https://ethresear.ch/t/proposer-block-builder-separation-friendly-fee-market-designs/9725)
 - [PBS a odporność na cenzurę](https://notes.ethereum.org/@fradamt/H1TsYRfJc#Secondary-auctions)
 - [Listy włączenia](https://notes.ethereum.org/@fradamt/forward-inclusion-lists)
+- [EIP-7732: Wbudowana separacja proponującego i budującego](https://eips.ethereum.org/EIPS/eip-7732)
+- [EIP-7805: Listy włączeń wymuszane przez wybór rozwidlenia (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)

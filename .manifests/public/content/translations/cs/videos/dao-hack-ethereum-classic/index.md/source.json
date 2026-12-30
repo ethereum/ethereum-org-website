@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/dao-hack-ethereum-classic/index.md",
   "generatedAt": "2026-09-30T18:35:31.977Z",
-  "rootHash": "5d9ef0086c61",
+  "rootHash": "f940d7250e02",
   "tree": {
-    "contentHash": "87aeeefd8610",
-    "anchorHash": "79671751c690",
+    "contentHash": "e5cdfd71ffba",
+    "anchorHash": "83a94f315143",
     "children": {
       "frontmatter:title": {
         "contentHash": "fe653d677d99",
@@ -54,8 +54,8 @@
         "anchorHash": "ac6a51791a9c"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "5be5187fe898"
+        "contentHash": "5be5187fe898",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "ff388753e032",

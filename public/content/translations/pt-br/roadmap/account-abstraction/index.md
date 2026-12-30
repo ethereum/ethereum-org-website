@@ -41,6 +41,8 @@ A abstração de conta resolve isso usando um contrato inteligente para manter a
 
 Por exemplo, chaves de backup podem ser adicionadas a uma carteira, permitindo a substituição da chave se a chave primária for comprometida. Cada chave pode ser protegida de forma diferente ou distribuída entre indivíduos confiáveis, aumentando significativamente a segurança. Regras adicionais da carteira podem mitigar os danos causados pela exposição da chave, como exigir múltiplas assinaturas para transações de alto valor ou restringir transações a endereços confiáveis.
 
+Uma regra que uma conta inteligente pode mudar é como ela verifica uma assinatura. Por exemplo, uma conta poderia aceitar um novo método de assinatura mantendo o mesmo endereço. Uma chave mais antiga que ainda tem permissão para movimentar fundos continua sendo uma forma de acesso. [Como o Ethereum está preparando as contas para computadores quânticos](/roadmap/security/quantum-resistance/#protecting-accounts).
+
 ## Melhor experiência do usuário {#better-user-experience}
 
 A abstração de conta melhora muito a experiência do usuário e a segurança ao suportar carteiras de contrato inteligente no nível do protocolo. Os desenvolvedores podem inovar livremente, melhorando o agrupamento de transações para velocidade e eficiência. Trocas simples podem se tornar operações de um clique, melhorando significativamente a facilidade de uso.
@@ -53,17 +55,20 @@ Atualmente, as carteiras de contrato inteligente são desafiadoras de implementa
 
 ### EIP-4337: Abstração de conta sem mudanças no protocolo {#eip-4337-account-abstraction-without-protocol-changes}
 
-A EIP-4337 permite o suporte nativo a carteiras de contrato inteligente sem modificar o protocolo principal do Ethereum. Ela introduz objetos `UserOperation` coletados em lotes de transações por validadores, simplificando o desenvolvimento de carteiras. O contrato EntryPoint da EIP-4337 foi implantado na Rede Principal do Ethereum em 1º de março de 2023 e facilitou a criação de mais de 26 milhões de carteiras inteligentes e 170 milhões de UserOperations.
+[ERC-4337](https://eips.ethereum.org/EIPS/eip-4337) permite carteiras de contrato inteligente sem alterar o protocolo principal do Ethereum. Os usuários enviam objetos `UserOperation`, que os empacotadores agrupam em transações para inclusão em um bloco. O contrato EntryPoint do ERC-4337 foi implantado pela primeira vez na Rede Principal do Ethereum em março de 2023.
 
 ## Progresso atual {#current-progress}
 
-Como parte da atualização Pectra do Ethereum, a EIP-7702 está programada para 7 de maio de 2025. A EIP-4337 foi amplamente adotada, [com mais de 26 milhões de contas inteligentes implantadas e mais de 170 milhões de UserOperations processadas](https://www.bundlebear.com/erc4337-overview/all).
+A [EIP-7702](/roadmap/pectra/7702/) entrou no ar com a atualização Pectra em 7 de maio de 2025, permitindo que as EOAs existentes usem código de contrato inteligente. A EIP-4337 foi amplamente adotada; o [painel de adoção do ERC-4337](https://www.bundlebear.com/erc4337-overview/all) rastreia o uso atual.
+
+O próximo passo são as [transações de quadro](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), que permitem que uma conta decida por si mesma o que conta como uma transação válida e como seu gás é pago. As transações de quadro estão atualmente programadas para a atualização Hegotá, que ainda não tem data de ativação.
 
 ## Leitura adicional {#further-reading}
 
 - [erc4337.io](https://docs.erc4337.io/)
 - [Documentação da EIP-4337](https://eips.ethereum.org/EIPS/eip-4337)
 - [Documentação da EIP-7702](https://eips.ethereum.org/EIPS/eip-7702)
+- [Documentação da EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)
 - [Painel de adoção da ERC-4337](https://www.bundlebear.com/erc4337-overview/all)
 - ["O Caminho para a Abstração de Conta" por Vitalik](https://notes.ethereum.org/@vbuterin/account_abstraction_roadmap#Transaction-inclusion-lists)
 - [Blog do Vitalik sobre carteiras de recuperação social](https://vitalik.eth.limo/general/2021/01/11/recovery.html)

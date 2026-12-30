@@ -35,7 +35,7 @@ Kullanıcılar, önceki adımlarının sonucuna göre sonraki adımlarına karar
 **Örnek:**
 Bir işlemdeki her adımı göstermek, kullanıcıların süreçte nerede olduklarını bilmelerine yardımcı olur. Uygun simgeler, kullanıcının eylemlerinin durumunu bilmesini sağlar.
 
-![Informing the user about each step when swapping tokens](./Image1.png)
+![Token'ları takas ederken kullanıcıyı her adım hakkında bilgilendirme](./Image1.png)
 
 ### 2. Güvenlik ve güven yerleşiktir {#security-and-trust-are-backed-in}
 
@@ -53,7 +53,7 @@ Güvenliğe öncelik verilmeli ve bu durum kullanıcı için vurgulanmalıdır.
 **Örnek:** 
 Denetimlerinizi alt bilgide (footer) belirgin bir boyutta ekleyin.
 
-![Audits referenced in the website footer](./Image2.png)
+![Web sitesi alt bilgisinde referans verilen denetimler](./Image2.png)
 
 ### 3. En önemli bilgi belirgindir {#the-most-important-info-is-obvious}
 
@@ -67,7 +67,7 @@ Karmaşık sistemler için yalnızca en alakalı verileri gösterin. Neyin en ö
 
 **Örnek:** Tam renkli büyük Token'ları göz gezdirirken bulmak kolaydır. APR büyüktür ve vurgu rengiyle öne çıkarılmıştır.
 
-![The token and APR are easy to find](./Image3.png)
+![Token ve APR'yi bulmak kolaydır](./Image3.png)
 
 ### 4. Net terminoloji {#clear-terminology}
 
@@ -85,7 +85,7 @@ En geniş insan grubu tarafından anlaşılabilecek basit terimler kullanmaya ç
 **Örnek:**
 "Ödülleriniz" geniş çapta anlaşılan, tarafsız bir terimdir; bu proje için uydurulmuş yeni bir kelime değildir. Ödüllerin kendisi başka bir Token cinsinden olsa bile, ödüller gerçek dünyadaki zihinsel modellerle eşleşmesi için USD cinsinden ifade edilir.
 
-![Token rewards, displayed in U.S. dollars](./Image4.png)
+![ABD doları cinsinden gösterilen Token ödülleri](./Image4.png)
 
 ### 5. Eylemler olabildiğince kısadır {#actions-are-as-short-as-possible}
 
@@ -98,7 +98,7 @@ Bu, kullanıcı arayüzünün yanı sıra akıllı sözleşme düzeyinde de yap�
 
 **Örnek:** "Likidite ekle" ve "stake" işlemlerini birleştirmek, kullanıcıya hem zaman hem de Gaz tasarrufu sağlayan bir hızlandırıcının basit bir örneğidir.
 
-![Modal showing a switch to combine the deposit and stake actions](./Image5.png)
+![Yatırma ve stake işlemlerini birleştirmek için bir anahtar gösteren modal](./Image5.png)
 
 ### 6. Ağ bağlantıları görünür ve esnektir {#network-connections-are-visible-and-flexible}
 
@@ -114,7 +114,7 @@ Bu, özellikle çok zincirli (multichain) uygulamalarda önemlidir. Uygulamanın
 
 **Örnek:** Kullanıcıya hangi ağa bağlı olduğunu gösterin ve uygulama çubuğunda (appbar) bunu değiştirmesine izin verin.
 
-![Dropdown button showing the connected network](./Image6.png)
+![Bağlı ağı gösteren açılır düğme](./Image6.png)
 
 ### 7. Kontrol cüzdandan değil, uygulamadandır {#control-from-the-app-not-the-wallet}
 
@@ -129,4 +129,4 @@ Web3'te, kullanıcı arayüzünde gerçekleştirdiğiniz eylemler ve cüzdanda g
 
 **Örnek:** İnce bir kapsayıcı, kullanıcıya cüzdanında hangi ilgili Token'lara sahip olduğunu gösterir ve ana eylem çağrısı (CTA) ağı değiştirmek için bir kısayol sağlar.
 
-![Main CTA is prompting the user to switch network](./Image7.png)
+![Ana CTA, kullanıcıyı ağı değiştirmeye yönlendiriyor](./Image7.png)

@@ -52,6 +52,21 @@ export const VariantSimulator: Story = {
   },
 }
 
+export const VariantStacked: Story = {
+  args: {
+    variant: "stacked",
+    title: "A longer title that a translation can make longer still",
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`stacked` variant puts the close button on its own top row, so the title spans the full width. Use it when the title is long or translated, rather than letting it wrap around the close button.",
+      },
+    },
+  },
+}
+
 export const VariantUnstyled: Story = {
   args: {
     variant: "unstyled",
@@ -64,6 +79,19 @@ export const VariantUnstyled: Story = {
       description: {
         story:
           "`unstyled` variant strips the default content padding, rounding, and background so the consumer can render custom chrome.",
+      },
+    },
+  },
+}
+
+export const FullscreenMobile: Story = {
+  args: { fullscreenMobile: true, size: "lg" },
+  globals: { viewport: { value: "base" } },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`fullscreenMobile` drops the overlay padding and the content's max-width, radius, and large padding below `md`, so the dialog fills a phone screen instead of floating as a cramped card. Above `md` it renders exactly like the default. Used by the stepped history dialog on `/open-source`.",
       },
     },
   },

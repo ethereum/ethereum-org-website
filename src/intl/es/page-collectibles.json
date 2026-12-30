@@ -11,9 +11,6 @@
   "page-collectibles-code-content-developer-5pr": "Insignia de 5 PR fusionados",
   "page-collectibles-code-content-developer-desc": "Cualquier mejora fusionada en el sitio web.",
   "page-collectibles-code-content-developer-title": "Desarrollador",
-  "page-collectibles-code-content-gitpoap-1pr": "Insignia de PR fusionado",
-  "page-collectibles-code-content-gitpoap-desc": "Se puede reclamar automáticamente después de que se fusione tu PR.",
-  "page-collectibles-code-content-gitpoap-title": "GitPOAP",
   "page-collectibles-code-content-instructions-1": "Ve a nuestro <a href=\"https://github.com/ethereum/ethereum-org-website\">repositorio de GitHub</a>",
   "page-collectibles-code-content-instructions-2": "Elige un problema en el que trabajar",
   "page-collectibles-code-content-instructions-3": "Haz un commit de una solución o mejora",
@@ -26,10 +23,11 @@
   "page-collectibles-contributor-img-alt": "Dos colaboradores charlando",
   "page-collectibles-contributor-progress-label": "Reclamado",
   "page-collectibles-current-year-title": "Año actual",
+  "page-collectibles-design-badge-alt": "Insignia de diseño y pruebas de usuario",
+  "page-collectibles-developer-badge-alt": "Insignia de desarrollador",
   "page-collectibles-get-started": "Comenzar",
   "page-collectibles-hero-description": "Demuestra que trabajaste en ethereum.org, en cadena.",
   "page-collectibles-hero-header": "Coleccionables de Ethereum.org",
-  "page-collectibles-hero-title": "Insignias",
   "page-collectibles-how-step1-desc": "al sitio web",
   "page-collectibles-how-step1-title": "Contribuye",
   "page-collectibles-how-step2-desc": "en Discord",
@@ -58,7 +56,9 @@
   "page-collectibles-translations-10000": "Insignia de 10 000 palabras",
   "page-collectibles-translations-250": "Insignia de 250 palabras",
   "page-collectibles-translations-50000": "Insignia de 50 000 palabras",
+  "page-collectibles-translations-badge-alt": "Insignia de traducciones",
   "page-collectibles-translations-badge-desc": "A cualquier idioma.",
   "page-collectibles-translations-desc": "Estas insignias reconocen las contribuciones pasadas al Programa de Traducción de ethereum.org, que está llegando a su fin y ya no está realizando la incorporación de nuevos traductores.",
-  "page-collectibles-translations-title": "Traducciones"
+  "page-collectibles-translations-title": "Traducciones",
+  "page-collectibles-writing-badge-alt": "Insignia de redactor"
 }

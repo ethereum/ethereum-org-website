@@ -31,13 +31,13 @@ Aynı şekilde, bir dijital imza ilişkili bir mesaj olmadan hiçbir anlam ifade
 
 ## EIP-1271 neden var? {#why-does-eip-1271-exist}
 
-Ethereum tabanlı blokzincirlerinde kullanılmak üzere bir dijital imza oluşturmak için genellikle sizden başka kimsenin bilmediği gizli bir özel anahtara ihtiyacınız vardır. İmzanızı size ait yapan şey budur (gizli anahtarı bilmeden başka hiç kimse aynı imzayı oluşturamaz).
+Ethereum tabanlı blokzincirlerinde kullanılmak üzere bir dijital imza oluşturmak için genellikle başka hiç kimsenin bilmediği gizli bir özel anahtara ihtiyacınız vardır. İmzanızı size ait yapan şey budur (gizli anahtarı bilmeden başka hiç kimse aynı imzayı oluşturamaz).
 
-Ethereum hesabınızla (yani harici olarak sahip olunan hesabınız/EOA) ilişkili bir özel anahtar vardır ve bu, bir web sitesi veya merkeziyetsiz uygulama (dapp) sizden bir imza istediğinde (örneğin, "Ethereum ile Giriş Yap" için) tipik olarak kullanılan özel anahtardır.
+Ethereum hesabınızla (yani harici sahipli hesabınızla/EOA'nızla) ilişkili bir özel anahtar vardır ve bu, bir web sitesi veya dapp sizden bir imza istediğinde (örneğin, "Ethereum ile Giriş Yap" için) tipik olarak kullanılan özel anahtardır.
 
-Bir uygulama, ethers.js gibi üçüncü taraf bir kütüphane kullanarak oluşturduğunuz bir imzayı [özel anahtarınızı bilmeden](https://en.wikipedia.org/wiki/Public-key_cryptography) [doğrulayabilir](https://www.alchemy.com/docs/how-to-verify-a-message-signature-on-ethereum) ve imzayı oluşturanın _siz_ olduğunuzdan emin olabilir.
+Bir uygulama, Viem veya Ethers.js gibi bir kütüphane kullanarak oluşturduğunuz bir imzayı [özel anahtarınızı bilmeden](https://en.wikipedia.org/wiki/Public-key_cryptography) [doğrulayabilir](https://viem.sh/docs/actions/public/verifyMessage) ve imzayı oluşturanın _siz_ olduğunuzdan emin olabilir.
 
-> Aslında, EOA dijital imzaları açık anahtarlı kriptografi kullandığından, **zincir dışı** olarak oluşturulabilir ve doğrulanabilirler! Gazsız DAO oylaması bu şekilde çalışır; oyları zincir içi göndermek yerine, kriptografik kütüphaneler kullanılarak zincir dışı dijital imzalar oluşturulabilir ve doğrulanabilir.
+> Aslında, EOA dijital imzaları açık anahtar kriptografisi kullandığından, **zincir dışı** olarak oluşturulabilir ve doğrulanabilirler! Gazsız DAO oylaması bu şekilde çalışır; oyları zincir içi göndermek yerine, kriptografik kütüphaneler kullanılarak zincir dışı dijital imzalar oluşturulabilir ve doğrulanabilir.
 
 EOA hesaplarının bir özel anahtarı varken, akıllı sözleşme hesaplarının herhangi bir özel veya gizli anahtarı yoktur (bu nedenle "Ethereum ile Giriş Yap" vb. akıllı sözleşme hesaplarıyla yerel olarak çalışamaz).
 
@@ -57,9 +57,9 @@ Eğer `isValidSignature` geçerli bir sonuç döndürürse, bu hemen hemen sözl
 
 ### Arayüz {#interface}
 
-İşte EIP-1271 spesifikasyonundaki tam arayüz (aşağıda `_hash` parametresi hakkında konuşacağız, ancak şimdilik bunu doğrulanan mesaj olarak düşünün):
+İşte EIP-1271 spesifikasyonundaki kesin arayüz (aşağıda `_hash` parametresi hakkında konuşacağız, ancak şimdilik bunu doğrulanan mesaj olarak düşünün):
 
-```jsx
+```solidity
 pragma solidity ^0.5.0;
 
 contract ERC1271 {
@@ -72,7 +72,7 @@ contract ERC1271 {
    * @param _hash      İmzalanacak verinin hash'i
    * @param _signature _hash ile ilişkili imza bayt dizisi
    *
-   * İşlev başarılı olduğunda 0x1626ba7e bytes4 sihirli değerini döndürmelidir.
+   * Fonksiyon başarılı olduğunda bytes4 sihirli değeri 0x1626ba7e'yi döndürmelidir.
    * Durumu değiştirmemelidir (solc < 0.5 için STATICCALL, solc > 0.5 için view değiştiricisi kullanarak)
    * Harici çağrılara izin vermelidir
    */
@@ -85,30 +85,42 @@ contract ERC1271 {
 }
 ```
 
+Bu spesifikasyon parçacığı Solidity 0.5'i hedefler ve böyle bir sözleşmenin `abstract` ve işlevinin `virtual` olarak işaretlenmesini gerektiren Solidity 0.8 ile derlenmez. Güncel bir derleyici ile, bunun yerine onu bir arayüz olarak bildirin:
+
+```solidity
+pragma solidity ^0.8.0;
+
+interface IERC1271 {
+    function isValidSignature(bytes32 hash, bytes memory signature) external view returns (bytes4 magicValue);
+}
+```
+
+OpenZeppelin Contracts bu arayüzü [`IERC1271`](https://docs.openzeppelin.com/contracts/5.x/api/interfaces#IERC1271) olarak sunar ve [`SignatureChecker`](https://docs.openzeppelin.com/contracts/5.x/api/utils/cryptography#SignatureChecker) kütüphanesi, bir EOA'dan veya bir EIP-1271 sözleşmesinden gelen bir imzayı doğrular.
+
 ## Örnek EIP-1271 Uygulaması: Safe {#example-eip-1271-implementation-safe}
 
-Sözleşmeler `isValidSignature` işlevini birçok şekilde uygulayabilir; spesifikasyon tam uygulama hakkında pek bir şey söylemez.
+Sözleşmeler `isValidSignature` işlevini birçok şekilde uygulayabilir; spesifikasyon kesin uygulama hakkında pek bir şey söylemez.
 
-EIP-1271'i uygulayan dikkate değer bir sözleşme Safe'tir (eski adıyla Gnosis Safe).
+EIP-1271'i uygulayan dikkate değer sözleşmelerden biri Safe'tir (eski adıyla Gnosis Safe).
 
-Safe'in kodunda, `isValidSignature` imzaların [iki şekilde](https://ethereum.stackexchange.com/questions/122635/signing-messages-as-a-gnosis-safe-eip1271-support) oluşturulup doğrulanabileceği şekilde [uygulanmıştır](https://github.com/safe-global/safe-contracts/blob/main/contracts/handler/CompatibilityFallbackHandler.sol):
+Safe'in kodunda (burada [v1.5.0 sürümüne](https://github.com/safe-fndn/safe-smart-account/releases/tag/v1.5.0) bağlantı verilmiştir), `isValidSignature` imzaların [iki şekilde](https://ethereum.stackexchange.com/questions/122635/signing-messages-as-a-gnosis-safe-eip1271-support) oluşturulup doğrulanabileceği şekilde [uygulanmıştır](https://github.com/safe-fndn/safe-smart-account/blob/dc437e8fba8b4805d76bcbd1c668c9fd3d1e83be/contracts/handler/CompatibilityFallbackHandler.sol):
 
 1. Zincir içi mesajlar
-   1. Oluşturma: Bir Safe sahibi, bir mesajı "imzalamak" için yeni bir Safe işlemi oluşturur ve mesajı işleme veri olarak geçirir. Çoklu imza eşiğine ulaşmak için yeterli sayıda sahip işlemi imzaladığında, işlem yayınlanır ve çalıştırılır. İşlemde, mesajı "onaylanmış" mesajlar listesine ekleyen (`signMessage(bytes calldata _data)`) adında bir Safe işlevi vardır.
-   2. Doğrulama: Safe sözleşmesinde `isValidSignature` işlevini çağırın ve doğrulanacak mesajı mesaj parametresi olarak ve [imza parametresi için boş bir değer](https://github.com/safe-global/safe-contracts/blob/main/contracts/handler/CompatibilityFallbackHandler.sol#L32) (yani `0x`) geçirin. Safe, imza parametresinin boş olduğunu görecek ve imzayı kriptografik olarak doğrulamak yerine, sadece devam edip mesajın "onaylanmış" mesajlar listesinde olup olmadığını kontrol etmesi gerektiğini bilecektir.
+   1. Oluşturma: Bir Safe sahibi, bir mesajı "imzalamak" için yeni bir Safe işlemi oluşturur ve mesajı işleme veri olarak geçirir. Yeterli sayıda sahip, çoklu imza eşiğine ulaşmak için işlemi imzaladığında, işlem yayınlanır ve çalıştırılır. İşlemde, mesajı "onaylanmış" mesajlar listesine ekleyen ([`signMessage(bytes calldata _data)`](https://github.com/safe-fndn/safe-smart-account/blob/dc437e8fba8b4805d76bcbd1c668c9fd3d1e83be/contracts/libraries/SignMessageLib.sol)) adlı bir Safe işlevi bulunur.
+   2. Doğrulama: Safe sözleşmesinde `isValidSignature` işlevini çağırın ve doğrulanacak mesajı mesaj parametresi olarak ve [imza parametresi için boş bir değer](https://github.com/safe-fndn/safe-smart-account/blob/dc437e8fba8b4805d76bcbd1c668c9fd3d1e83be/contracts/handler/CompatibilityFallbackHandler.sol#L78-L79) (yani `0x`) geçirin. Safe, imza parametresinin boş olduğunu görecek ve imzayı kriptografik olarak doğrulamak yerine, sadece devam edip mesajın "onaylanmış" mesajlar listesinde olup olmadığını kontrol etmesi gerektiğini bilecektir.
 2. Zincir dışı mesajlar:
-   1. Oluşturma: Bir Safe sahibi zincir dışı bir mesaj oluşturur, ardından çoklu imza onay eşiğini aşmak için yeterli imza olana kadar diğer Safe sahiplerinin mesajı tek tek imzalamasını sağlar.
+   1. Oluşturma: Bir Safe sahibi zincir dışı bir mesaj oluşturur, ardından çoklu imza onay eşiğini aşmaya yetecek kadar imza olana kadar diğer Safe sahiplerinin mesajı tek tek imzalamasını sağlar.
    2. Doğrulama: `isValidSignature` işlevini çağırın. Mesaj parametresinde, doğrulanacak mesajı geçirin. İmza parametresinde, her bir Safe sahibinin bireysel imzalarını arka arkaya birleştirilmiş olarak geçirin. Safe, eşiği karşılamak için yeterli imza olup olmadığını **ve** her bir imzanın geçerli olup olmadığını kontrol edecektir. Eğer öyleyse, başarılı imza doğrulamasını belirten bir değer döndürecektir.
 
 ## `_hash` parametresi tam olarak nedir? Neden tüm mesajı geçirmiyoruz? {#what-exactly-is-the-hash-parameter-why-not-pass-the-whole-message}
 
 [EIP-1271 arayüzündeki](https://eips.ethereum.org/EIPS/eip-1271) `isValidSignature` işlevinin mesajın kendisini değil, bunun yerine bir `_hash` parametresi aldığını fark etmiş olabilirsiniz. Bunun anlamı, rastgele uzunluktaki tam mesajı `isValidSignature` işlevine geçirmek yerine, mesajın 32 baytlık bir hash'ini (genellikle keccak256) geçirmemizdir.
 
-Çağrı verisinin (calldata) her bir baytı — yani bir akıllı sözleşme işlevine geçirilen işlev parametresi verisi — [16 gaz (sıfır bayt ise 4 gaz) maliyetindedir](https://eips.ethereum.org/EIPS/eip-2028), bu nedenle bir mesaj uzunsa bu çok fazla gaz tasarrufu sağlayabilir.
+Çağrı verisinin her bir baytı — yani bir akıllı sözleşme işlevine geçirilen işlev parametresi verisi — [16 gaz (sıfır bayt ise 4 gaz) maliyetindedir](https://eips.ethereum.org/EIPS/eip-2028) (ve Pectra yükseltmesinden bu yana, veri yoğun işlemler [daha yüksek bir taban fiyat](https://eips.ethereum.org/EIPS/eip-7623) öder), bu nedenle mesaj uzunsa bu çok fazla gaz tasarrufu sağlayabilir.
 
 ### Önceki EIP-1271 Spesifikasyonları {#previous-eip-1271-specifications}
 
-Pratikte, ilk parametresi `bytes` türünde (sabit uzunluklu `bytes32` yerine rastgele uzunlukta) ve parametre adı `message` olan bir `isValidSignature` işlevine sahip EIP-1271 spesifikasyonları vardır. Bu, EIP-1271 standardının [daha eski bir sürümüdür](https://github.com/safe-global/safe-contracts/issues/391#issuecomment-1075427206).
+Pratikte, ilk parametresi `bytes` türünde (sabit uzunluklu `bytes32` yerine rastgele uzunlukta) ve parametre adı `message` olan bir `isValidSignature` işlevine sahip EIP-1271 spesifikasyonları vardır. Bu, EIP-1271 standardının [daha eski bir sürümüdür](https://github.com/safe-fndn/safe-smart-account/issues/391#issuecomment-1075427206).
 
 ## EIP-1271 kendi sözleşmelerimde nasıl uygulanmalıdır? {#how-should-eip-1271-be-implemented-in-my-own-contracts}
 

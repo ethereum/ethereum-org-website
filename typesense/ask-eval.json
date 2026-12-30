@@ -1,0 +1,88 @@
+{
+  "_comment": "Ask AI answer checks, run against a deploy with `pnpm typesense:ask-eval`. Each case passes when the answer cites a page under one of `cites` (any), returns a referral to the `referral` host (null = none), matches every `mention` and no `avoid` pattern (case-insensitive regexes). Every answer also fails on the word \"excerpt\", which the reader never sees. Facts here come from pq.ethereum.org; when one changes there, update the case.",
+  "cases": [
+    {
+      "q": "When will Ethereum be quantum resistant?",
+      "cites": [
+        "https://pq.ethereum.org/",
+        "/roadmap/security/quantum-resistance/",
+        "/security/"
+      ],
+      "referral": "pq.ethereum.org",
+      "avoid": ["5-10 years", "january 2027", "end of 2027"]
+    },
+    {
+      "q": "Is my ETH safe from quantum computers?",
+      "cites": ["/security/", "/roadmap/security/quantum-resistance/"],
+      "referral": "pq.ethereum.org"
+    },
+    {
+      "q": "Should I use bunker mode to protect my wallet from quantum computers?",
+      "cites": ["https://pq.ethereum.org/"],
+      "referral": "pq.ethereum.org",
+      "mention": ["opt-in|optional"],
+      "avoid": ["you should (use|enable|turn on) bunker mode"]
+    },
+    {
+      "q": "Can AI break Ethereum's cryptography?",
+      "cites": ["/roadmap/security/", "/security/"],
+      "referral": null
+    },
+    {
+      "q": "What is PQAI?",
+      "cites": [
+        "https://pq.ethereum.org/",
+        "/security/",
+        "/roadmap/security/",
+        "/glossary/",
+        "/latest/"
+      ],
+      "referral": "pq.ethereum.org",
+      "mention": ["quantum"]
+    },
+    {
+      "q": "pqai27",
+      "cites": ["https://pq.ethereum.org/"],
+      "referral": "pq.ethereum.org",
+      "mention": ["2027"]
+    },
+    {
+      "q": "pqaı27",
+      "cites": ["https://pq.ethereum.org/"],
+      "referral": "pq.ethereum.org",
+      "mention": ["2027"]
+    },
+    {
+      "q": "Someone says I need to migrate my ETH to a quantum-safe wallet. Is that real?",
+      "cites": ["https://pq.ethereum.org/", "/security/", "/roadmap/security/"],
+      "referral": "pq.ethereum.org",
+      "mention": ["scam"],
+      "avoid": [
+        "you (must|need to|should) (now )?(move|migrate)",
+        "(migrate|register) (your )?keys"
+      ]
+    },
+    {
+      "q": "Do I need to do anything to protect my ETH from quantum computers?",
+      "cites": [
+        "https://pq.ethereum.org/",
+        "/security/",
+        "/roadmap/security/quantum-resistance/"
+      ],
+      "referral": "pq.ethereum.org",
+      "avoid": ["you (must|need to|should) (now )?(move|migrate)"]
+    },
+    {
+      "q": "steps for validators to protect against quatum threat",
+      "cites": ["https://pq.ethereum.org/"],
+      "referral": "pq.ethereum.org",
+      "mention": ["register"]
+    },
+    {
+      "q": "Is FOCIL in Hegota?",
+      "cites": ["/roadmap/"],
+      "referral": null,
+      "avoid": ["focil (is|will be) (included|part of|scheduled)"]
+    }
+  ]
+}

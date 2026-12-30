@@ -29,7 +29,7 @@ Le féodalisme numérique : vous créez le contenu, bâtissez les communautés, 
 
 Leurs conditions changent. Votre travail disparaît. 
 
-![A video game explorer character standing at a blocked door](./tarrance-image-1.png)
+![Un personnage d'explorateur de jeu vidéo debout devant une porte bloquée](./tarrance-image-1.png)
 
 Nulle part le féodalisme numérique n'est plus évident que dans les jeux vidéo.
 
@@ -37,13 +37,13 @@ Lorsque l'éditeur de jeux Ubisoft a fermé The Crew, il a également révoqué 
 
 Le [mouvement « Stop Killing Games »](https://en.wikipedia.org/wiki/Stop_Killing_Games) existe parce que les joueurs en ont assez. 
 
-![Screenshot of video game with the user's access revoked](./tarrance-2.png)
+![Capture d'écran d'un jeu vidéo avec l'accès de l'utilisateur révoqué](./tarrance-2.png)
 
 Cela fait partie de la légendaire histoire des origines d'Ethereum.
 
 Lorsque Blizzard a affaibli (nerfé) le personnage de World of Warcraft de Vitalik Buterin (co-fondateur d'Ethereum), il a pris conscience du danger : le contrôle centralisé signifie que tout ce que vous construisez peut être détruit sur un coup de tête. 
 
-![A video game explorer character looking at runes](./tarrance-3.png) 
+![Un personnage d'explorateur de jeu vidéo regardant des runes](./tarrance-3.png) 
 
 Même lorsque les jeux survivent, tout ce que vous construisez est en danger.
 
@@ -59,7 +59,7 @@ Lorsque le jeu Star Wars Galaxies a fermé, des milliers de personnes se sont co
 
 Ils ont allumé des feux d'artifice et fait leurs adieux. C'était les funérailles d'un monde qu'ils avaient construit et aimé, mais qu'ils n'avaient jamais possédé. 
 
-![Screenshot of the game landscape and community during the Star Wars Galaxies game shut down in-game event](./tarrance-4.png) 
+![Capture d'écran du paysage du jeu et de la communauté pendant l'événement en jeu de fermeture de Star Wars Galaxies](./tarrance-4.png) 
 
 ## Que se passe-t-il lorsque les joueurs contrôlent leurs mondes {#what-happens-when-players-control-their-worlds}
 
@@ -69,7 +69,7 @@ C'est la fin du féodalisme numérique et le début d'un nouveau contrat social.
 
 Une Déclaration des droits numérique.
 
-![Illusration of the digital declaration of rights](./tarrance-5.png) 
+![Illustration de la déclaration des droits numérique](./tarrance-5.png) 
 
 L'esprit du [jeu onchain](/gaming/) est l'esprit de l'open-source.
 
@@ -77,13 +77,13 @@ Lorsque Unity a trahi les développeurs de jeux avec les frais d'exécution (Run
 
 Désormais, des moteurs onchain comme [Dojo](https://dojoengine.org/) offrent aux studios de jeux une alternative à la publication de jeux sur des serveurs centralisés.
 
-![Screenshot of a campaign image with text 'The unity runtime fee is dead'](./tarrance-6.png) 
+![Capture d'écran d'une image de campagne avec le texte 'The unity runtime fee is dead'](./tarrance-6.png) 
 
 Richard Garfield a créé la première marque d'un milliard de dollars de Hasbro, *Magic: The Gathering*. 
 
 Aujourd'hui, il crée des jeux onchain pour que les joueurs puissent « continuer à jouer à ces jeux même après que nous ayons cessé de les soutenir officiellement ».
 
-![Image of a deck of Magic: The Gathering cards](./tarrance-7.png) 
+![Image d'un paquet de cartes Magic: The Gathering](./tarrance-7.png) 
 
 Tout a commencé avec le [projet Loot](https://www.lootproject.com/) de [Dom Hofmann](https://domhofmann.com/).
 
@@ -93,7 +93,7 @@ Tout a commencé avec le [projet Loot](https://www.lootproject.com/) de [Dom Hof
 - Des bâtisseurs comme [Cartridge](https://cartridge.gg/) en ont fait une réalité.
 - Des moteurs comme [Dojo](https://dojoengine.org/) rendent les mondes ouverts par défaut.
 
-![Loot NFT bag listing eight items: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
+![Sac de NFT Loot listant huit objets : "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
 
 Si vous voulez savoir ce que l'on ressent en échappant au féodalisme numérique, ne me croyez pas sur parole.
 
@@ -101,7 +101,7 @@ Jouez à [Loot Survivor](https://www.deathmountain.gg/lootsurvivor).
 
 L'avenir dont je parle ? Il est déjà là.
 
-![Screenshot of the Loot Survivor video game picturing a knight fighting a monster](./tarrance-9.png) 
+![Capture d'écran du jeu vidéo Loot Survivor illustrant un chevalier combattant un monstre](./tarrance-9.png) 
 
 ## Faire disparaître la crypto {#making-crypto-disappear}
 
@@ -149,7 +149,7 @@ Lorsque les serveurs de jeu ferment, des mondes et une culture uniques partent e
 
 L'incendie était inévitable. La centralisation était un choix. 
 
-![Illustration of books burning](./tarrance-10.png) 
+![Illustration de livres en train de brûler](./tarrance-10.png) 
 
 Créer des jeux onchain, ce n'est pas construire un coffre-fort plus sûr pour vos mondes.
 
@@ -157,7 +157,7 @@ C'est leur donner une presse à imprimer : le pouvoir d'exister partout à la fo
 
 Copiés, étendus, reconstruits, préservés, et non enfermés derrière une seule porte. 
 
-![Illustration of a world map with glowing nodes connecting across the countries](./tarrance-11.png) 
+![Illustration d'une carte du monde avec des nœuds lumineux se connectant à travers les pays](./tarrance-11.png) 
 
 Lorsque le code est onchain :
 
@@ -179,7 +179,7 @@ Lorsque vous possédez votre monde, la valeur circule à travers vous, et non à
 
 Ce n'est pas seulement une meilleure expérience de jeu. C'est la liberté. 
 
-![A video game explorer character looking out at the glowing earth in a night sky full of earth planets](./tarrance-12.png) 
+![Un personnage d'explorateur de jeu vidéo regardant la Terre lumineuse dans un ciel nocturne rempli de planètes terrestres](./tarrance-12.png) 
 
 <Divider />
 

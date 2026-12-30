@@ -74,13 +74,13 @@ Emise na exekuční vrstvě je od Merge nulová. Důkaz prací (PoW) již není 
 
 Emise na vrstvě konsensu pokračuje i dnes stejně jako před Merge, s malými odměnami pro validátory, kteří potvrzují a navrhují bloky. Odměny validátorů se nadále připisují k _zůstatkům validátorů_, které jsou spravovány v rámci vrstvy konsensu. Na rozdíl od běžných účtů („exekučních“ účtů), které mohou provádět transakce na Mainnetu, se jedná o oddělené účty Etherea, které nemohou volně provádět transakce s jinými účty Etherea. Prostředky na těchto účtech lze vybrat pouze na jedinou specifikovanou exekuční adresu.
 
-Od upgradu Šanghaj/Capella, který proběhl v dubnu 2023, byly tyto výběry stakerům umožněny. Stakeři jsou motivováni k výběru svých _výdělků/odměn (zůstatek nad 32 ETH)_, protože tyto prostředky jinak nepřispívají k váze jejich staku (která je maximálně 32).
+Od upgradu Šanghaj/Capella, který proběhl v dubnu 2023, jsou tyto výběry pro stakery povoleny. Stakeři jsou motivováni k výběru svých _výdělků/odměn (zůstatek nad 32 ETH)_, protože tyto prostředky jinak nepřispívají k váze jejich staku (která je u validátorů s pověřením k výběru `0x01` omezena na maximálně 32 ETH). Od upgradu [Pectra](/roadmap/pectra/maxeb/) mohou mít validátoři s pověřením ke skládání odměn `0x02` efektivní zůstatek až 2048 ETH, takže se jejich odměny nadále přičítají k váze jejich staku až do tohoto limitu.
 
-Stakeři se také mohou rozhodnout pro výstup a vybrat celý zůstatek svého validátora. Aby bylo zajištěno, že Ethereum zůstane stabilní, je počet validátorů, kteří mohou odejít současně, omezen.
+Stakeři se také mohou rozhodnout pro výstup a vybrat celý zůstatek svého validátora. Aby bylo zajištěno, že Ethereum zůstane stabilní, je množství staku, které může odejít současně, omezeno.
 
-V daný den může provést výstup přibližně 0,33 % z celkového počtu validátorů. Ve výchozím nastavení mohou provést výstup čtyři (4) validátoři za epochu (každých 6,4 minuty, neboli 900 denně). Další jeden (1) validátor má povolen výstup za každých 65 536 (2<sup>16</sup>) dalších validátorů nad 262 144 (2<sup>18</sup>). Například při více než 327 680 validátorech jich může odejít pět (5) za epochu (1 125 denně). Šest (6) jich bude povoleno při celkovém počtu aktivních validátorů nad 393 216 a tak dále.
+Od upgradu Pectra se tento limit („fluktuace“) měří ve stakovaných ETH za epochu (každých 6,4 minuty) spíše než v počtu validátorů. V každé epoše protokol vypočítá limit fluktuace jako 1/65 536 (2<sup>16</sup>) z celkového aktivního staku, zaokrouhlený dolů na celé ETH, s minimem 128 ETH. Výstupy mohou využít až tento limit, s maximem 256 ETH za epochu. Vklady nového staku podléhají stejnému limitu na epochu, ale počítají se odděleně, takže výstupy a vklady nečerpají z jednoho sdíleného rozpočtu. Konsolidace, při kterých validátoři slučují své zůstatky, mají svůj vlastní limit: jakoukoli část limitu fluktuace, která přesahuje 256 ETH. Tento limit záměrně zabraňuje tomu, aby bylo současně vybráno velké destabilizující množství stakovaných ETH.
 
-S tím, jak bude vybírat více validátorů, se maximální počet vystupujících validátorů bude postupně snižovat na minimum čtyř, aby se záměrně zabránilo současnému výběru velkého, destabilizujícího množství stakovaného ETH.
+Plánuje se, že upgrade Glamsterdam toto znovu změní pomocí [EIP-8061](/roadmap/glamsterdam/#increase-exit-and-consolidation-churn), který dává výstupům a konsolidacím oddělené, větší limity fluktuace.
 
 ### Rozbor inflace po Merge {#post-merge-inflation-breakdown}
 

@@ -1,0 +1,114 @@
+{
+  "version": 2,
+  "locale": "fr",
+  "translatedAt": "2026-12-01T05:00:22.962Z",
+  "englishManifestHash": "ded20a67a116",
+  "placeholderOrder": [
+    "LINK-42e833",
+    "LINK-d89cb7",
+    "LINK-98464c",
+    "LINK-8a4f66",
+    "LINK-2abfba",
+    "LINK-88300a",
+    "CODE-99f4ae",
+    "LINK-3410eb",
+    "CODE-9074db",
+    "LINK-6fbd63",
+    "CODE-0fff9e",
+    "LINK-34897f",
+    "LINK-342ab5",
+    "HTMLTAG-7a1718"
+  ],
+  "placeholderMap": {
+    "HTMLTAG-7a1718": {
+      "type": "html-tag",
+      "values": {
+        "tagName": "br"
+      }
+    },
+    "CODE-99f4ae": {
+      "type": "inline-code",
+      "values": {
+        "content": "0xef0100"
+      }
+    },
+    "CODE-9074db": {
+      "type": "inline-code",
+      "values": {
+        "content": "eth_getCode"
+      }
+    },
+    "CODE-0fff9e": {
+      "type": "inline-code",
+      "values": {
+        "content": "0x0000000000000000000000000000000000000000"
+      }
+    },
+    "LINK-42e833": {
+      "type": "link",
+      "values": {
+        "url": "/roadmap/pectra/"
+      }
+    },
+    "LINK-d89cb7": {
+      "type": "link",
+      "values": {
+        "url": "/glossary/#smart-contract"
+      }
+    },
+    "LINK-98464c": {
+      "type": "link",
+      "values": {
+        "url": "/glossary/#gas"
+      }
+    },
+    "LINK-8a4f66": {
+      "type": "link",
+      "values": {
+        "url": "https://eth.blockscout.com/"
+      }
+    },
+    "LINK-2abfba": {
+      "type": "link",
+      "values": {
+        "url": "https://etherscan.io/"
+      }
+    },
+    "LINK-88300a": {
+      "type": "link",
+      "values": {
+        "url": "https://revoke.cash/"
+      }
+    },
+    "LINK-3410eb": {
+      "type": "link",
+      "values": {
+        "url": "/developers/docs/apis/json-rpc/#eth-getcode"
+      }
+    },
+    "LINK-6fbd63": {
+      "type": "link",
+      "values": {
+        "url": "/roadmap/pectra/7702/#known-implementations"
+      }
+    },
+    "LINK-34897f": {
+      "type": "link",
+      "values": {
+        "url": "/guides/how-to-revoke-token-access/"
+      }
+    },
+    "LINK-342ab5": {
+      "type": "link",
+      "values": {
+        "url": "/roadmap/pectra/7702/#hardware-wallet-guidelines"
+      }
+    }
+  },
+  "sections": {
+    "_all": {
+      "translatedAt": "2026-12-01T05:00:22.962Z",
+      "status": "success"
+    }
+  }
+}

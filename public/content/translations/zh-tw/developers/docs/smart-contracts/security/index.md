@@ -6,7 +6,7 @@ lang: zh-tw
 
 智能合約極具彈性，能夠控制大量的價值與資料，同時根據部署在區塊鏈上的程式碼執行不可變的邏輯。這創造了一個充滿活力的無須信任且去中心化應用程式生態系統，提供了許多傳統系統所沒有的優勢。它們也為企圖透過利用智能合約漏洞來獲利的攻擊者提供了機會。
 
-像[以太坊](/)這樣的公有區塊鏈，進一步使保護智能合約安全的問題變得更加複雜。已部署的合約程式碼_通常_無法更改以修補安全漏洞，而從智能合約中被盜的資產極難追蹤，且由於不可竄改性，大多無法追回。
+像[以太坊](/)這樣的公有區塊鏈，進一步使保護智能合約安全的問題變得更加複雜。已部署的合約程式碼<em>通常</em>無法更改以修補安全漏洞，而從智能合約中被盜的資產極難追蹤，且由於不可竄改性，大多無法追回。
 
 雖然數據不一，但據估計，因智能合約安全缺陷而被盜或遺失的總價值輕易超過 10 億美元。這包括一些備受矚目的事件，例如 [DAO 駭客攻擊](https://hackingdistributed.com/2016/06/18/analysis-of-the-dao-exploit/)（被盜 360 萬枚 ETH，以今日價格計算價值超過 10 億美元）、[Parity 多重簽名錢包駭客攻擊](https://www.coindesk.com/markets/2017/07/19/30-million-ether-reported-stolen-due-to-parity-wallet-breach)（駭客造成 3000 萬美元損失），以及 [Parity 凍結錢包問題](https://www.theguardian.com/technology/2017/nov/08/cryptocurrency-300m-dollars-stolen-bug-ether)（超過 3 億美元的 ETH 被永久鎖定）。
 
@@ -78,7 +78,7 @@ contract VendingMachine {
 
 不幸的是，如果單獨使用，單元測試在提高智能合約安全性方面的效果微乎其微。單元測試可能證明函式對於模擬資料能正確執行，但單元測試的有效性僅取決於所編寫的測試。這使得很難偵測到可能破壞智能合約安全性的遺漏邊緣情況和漏洞。
 
-更好的方法是將單元測試與使用[靜態和動態分析](/developers/docs/smart-contracts/testing/#static-dynamic-analysis)執行的基於屬性的測試結合起來。靜態分析依賴於低階表示法，例如[控制流程圖](https://en.wikipedia.org/wiki/Control-flow_graph)和[抽象語法樹](https://deepsource.io/glossary/ast/)，來分析可達的程式狀態和執行路徑。同時，動態分析技術（例如[智能合約模糊測試](https://www.cyfrin.io/blog/smart-contract-fuzzing-and-invariants-testing-foundry)）使用隨機輸入值執行合約程式碼，以偵測違反安全屬性的操作。
+更好的方法是將單元測試與使用[靜態和動態分析](/developers/docs/smart-contracts/testing/#property-based-testing-for-smart-contracts)執行的基於屬性的測試結合起來。靜態分析依賴於低階表示法，例如[控制流程圖](https://en.wikipedia.org/wiki/Control-flow_graph)和[抽象語法樹](https://deepsource.io/glossary/ast/)，來分析可達的程式狀態和執行路徑。同時，動態分析技術（例如[智能合約模糊測試](https://www.cyfrin.io/blog/smart-contract-fuzzing-and-invariants-testing-foundry)）使用隨機輸入值執行合約程式碼，以偵測違反安全屬性的操作。
 
 [形式化驗證](/developers/docs/smart-contracts/formal-verification)是另一種驗證智能合約中安全屬性的技術。與常規測試不同，形式化驗證可以確鑿地證明智能合約中沒有錯誤。這是透過建立一個捕捉所需安全屬性的形式化規範，並證明合約的形式化模型遵守該規範來實現的。
 
@@ -129,7 +129,7 @@ contract VendingMachine {
 
 雖然以太坊智能合約預設是不可變的，但可以透過使用升級模式來實現某種程度的可變性。在嚴重缺陷導致舊合約無法使用，且部署新邏輯是最可行選項的情況下，升級合約是必要的。
 
-合約升級機制的運作方式各不相同，但「代理模式」是升級智能合約較受歡迎的方法之一。[代理模式](https://www.cyfrin.io/blog/upgradeable-proxy-smart-contract-pattern)將應用程式的狀態和邏輯拆分到_兩個_合約中。第一個合約（稱為「代理合約」）儲存狀態變數（例如，使用者餘額），而第二個合約（稱為「邏輯合約」）則保存用於執行合約函式的程式碼。
+合約升級機制的運作方式各不相同，但「代理模式」是升級智能合約較受歡迎的方法之一。[代理模式](https://www.cyfrin.io/blog/upgradeable-proxy-smart-contract-pattern)將應用程式的狀態和邏輯拆分到<em>兩個</em>合約中。第一個合約（稱為「代理合約」）儲存狀態變數（例如，使用者餘額），而第二個合約（稱為「邏輯合約」）則保存用於執行合約函式的程式碼。
 
 帳戶與代理合約互動，代理合約使用 [`delegatecall()`](https://docs.soliditylang.org/en/v0.8.16/introduction-to-smart-contracts.html?highlight=delegatecall#delegatecall-callcode-and-libraries) 低階呼叫將所有函式呼叫分派給邏輯合約。與一般的訊息呼叫不同，`delegatecall()` 確保在邏輯合約地址執行的程式碼是在呼叫合約的上下文中執行的。這意味著邏輯合約將始終寫入代理的儲存空間（而不是其自身的儲存空間），並且保留了 `msg.sender` 和 `msg.value` 的原始值。
 
@@ -262,7 +262,7 @@ contract Victim {
 2. 將資金發送到呼叫地址
 3. 將其餘額重設為 0，防止使用者進行額外提款
 
-`Victim` 合約中的 `withdraw()` 函式遵循「檢查-互動-效果 (checks-interactions-effects)」模式。它會_檢查_是否滿足執行所需的條件（即使用者有正的 ETH 餘額），並透過將 ETH 發送到呼叫者的地址來執行_互動_，然後再套用交易的_效果_（即減少使用者的餘額）。
+`Victim` 合約中的 `withdraw()` 函式遵循「檢查-互動-效果 (checks-interactions-effects)」模式。它會<em>檢查</em>是否滿足執行所需的條件（即使用者有正的 ETH 餘額），並透過將 ETH 發送到呼叫者的地址來執行<em>互動</em>，然後再套用交易的<em>效果</em>（即減少使用者的餘額）。
 
 如果從外部擁有的帳戶 (EOA) 呼叫 `withdraw()`，函式會按預期執行：`msg.sender.call.value()` 將 ETH 發送給呼叫者。然而，如果 `msg.sender` 是一個智能合約帳戶呼叫 `withdraw()`，使用 `msg.sender.call.value()` 發送資金也會觸發儲存在該地址的程式碼執行。
 
@@ -289,7 +289,7 @@ contract Victim {
 2. 將 1 ETH 存入受害者合約
 3. 提取儲存在智能合約中的 1 ETH
 
-這裡沒有什麼問題，除了 `Attacker` 有另一個函式，如果傳入的 `msg.sender.call.value` 剩餘的燃料 (gas) 超過 40,000，它會再次呼叫 `Victim` 中的 `withdraw()`。這使得 `Attacker` 能夠在第一次呼叫 `withdraw` 完成_之前_，重新進入 `Victim` 並提取更多資金。循環看起來像這樣：
+這裡沒有什麼問題，除了 `Attacker` 有另一個函式，如果傳入的 `msg.sender.call.value` 剩餘的燃料 (gas) 超過 40,000，它會再次呼叫 `Victim` 中的 `withdraw()`。這使得 `Attacker` 能夠在第一次呼叫 `withdraw` 完成<em>之前</em>，重新進入 `Victim` 並提取更多資金。循環看起來像這樣：
 
 ```solidity
 - Attacker's EOA calls `Attacker.beginAttack()` with 1 ETH
@@ -323,7 +323,7 @@ contract NoLongerAVictim {
 }
 ```
 
-此合約對使用者的餘額執行_檢查_，套用 `withdraw()` 函式的_效果_（透過將使用者的餘額重設為 0），然後繼續執行_互動_（將 ETH 發送到使用者的地址）。這確保了合約在外部呼叫之前更新其儲存空間，消除了促成第一次攻擊的重入條件。`Attacker` 合約仍然可以回呼到 `NoLongerAVictim`，但由於 `balances[msg.sender]` 已被設定為 0，額外的提款將拋出錯誤。
+此合約對使用者的餘額執行<em>檢查</em>，套用 `withdraw()` 函式的<em>效果</em>（透過將使用者的餘額重設為 0），然後繼續執行<em>互動</em>（將 ETH 發送到使用者的地址）。這確保了合約在外部呼叫之前更新其儲存空間，消除了促成第一次攻擊的重入條件。`Attacker` 合約仍然可以回呼到 `NoLongerAVictim`，但由於 `balances[msg.sender]` 已被設定為 0，額外的提款將拋出錯誤。
 
 另一個選項是使用互斥鎖（通常稱為「mutex」），它會鎖定合約狀態的一部分，直到函式呼叫完成。這是使用一個布林變數來實作的，該變數在函式執行前設定為 `true`，並在呼叫完成後恢復為 `false`。如下例所示，使用互斥鎖可保護函式在原始呼叫仍在處理時免受遞迴呼叫的影響，從而有效阻止重入。
 
@@ -461,9 +461,9 @@ contract Attack {
 
 - **[形式化驗證工具](/developers/docs/smart-contracts/formal-verification/#formal-verification-tools)** - _用於驗證智能合約功能正確性與檢查不變量 (invariants) 的工具。_
 
-- **[智能合約稽核服務](/developers/docs/smart-contracts/testing/#smart-contract-auditing-services)** - _為以太坊開發專案提供智能合約稽核服務的組織列表。_
+- **[智能合約稽核服務](#smart-contract-auditing-services)** - _為以太坊開發專案提供智能合約稽核服務的組織列表。_
 
-- **[漏洞賞金平台](/developers/docs/smart-contracts/testing/#bug-bounty-platforms)** - _用於協調漏洞賞金並獎勵負責任地揭露智能合約中嚴重漏洞的平台。_
+- **[漏洞賞金平台](#bug-bounty-platforms)** - _用於協調漏洞賞金並獎勵負責任地揭露智能合約中嚴重漏洞的平台。_
 
 - **[Fork Checker](https://forkchecker.hashex.org/)** - _一個免費的線上工具，用於檢查有關分叉合約的所有可用資訊。_
 
@@ -563,9 +563,7 @@ contract Attack {
 
 - [如何撰寫安全的智能合約](/developers/tutorials/secure-development-workflow/)
 
-- [如何使用斯立瑟尋找智能合約漏洞](/developers/tutorials/how-to-use-slither-to-find-smart-contract-bugs/)
-
-- [如何使用曼蒂科爾尋找智能合約漏洞](/developers/tutorials/how-to-use-manticore-to-find-smart-contract-bugs/)
+- [如何使用 Slither 尋找智能合約錯誤](/developers/tutorials/how-to-use-slither-to-find-smart-contract-bugs/)
 
 - [智能合約安全指南](/developers/tutorials/smart-contract-security-guidelines/)
 

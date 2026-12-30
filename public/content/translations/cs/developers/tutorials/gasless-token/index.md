@@ -763,7 +763,7 @@ Náš server je zranitelný vůči útokům denial-of-service. Tento útok je vy
 
 Navíc podporujeme špatné chování uživatelů. Toto je to, co po uživateli žádáme, aby podepsal:
 
-![Screen capture with opaque calldata](./fig-1-opaque-calldata.png)
+![Snímek obrazovky s neprůhlednými daty volání](./fig-1-opaque-calldata.png)
 
 _My_ víme, že se jedná o legitimní převod ERC-20 pro token, částku a cílovou adresu, kterou chce uživatel převést. Většina uživatelů ale neví, jak interpretovat data volání (calldata), a nemá tušení, co podepisuje. To je špatný návrh ze dvou důvodů:
 
@@ -772,11 +772,11 @@ _My_ víme, že se jedná o legitimní převod ERC-20 pro token, částku a cíl
 
 Řešením je mít v `UserProxy` samostatné funkce pro běžně používané funkce, jako je převod. Pak mohou uživatelé podepsat něco, čemu rozumí.
 
-![Screen capture with transfer details](./fig-2-transparent-signature.png)
+![Snímek obrazovky s podrobnostmi o převodu](./fig-2-transparent-signature.png)
 
 **Poznámka:** Ačkoli uživatelé mohou používat jakoukoli peněženku chtějí, důrazně se doporučuje, aby je aplikace používající EIP-712 povzbuzovaly k používání peněženky, která [zobrazuje celá data podpisu](https://rabby.io/). Některé peněženky adresu zkracují, což je nebezpečné. Útočník může vytvořit adresu, která má stejné počáteční a koncové znaky, ale liší se uprostřed.
 
-![Screen capture with truncated addresses](./fig-3-truncated-addresses.png)
+![Snímek obrazovky se zkrácenými adresami](./fig-3-truncated-addresses.png)
 
 ## Závěr {#conclusion}
 

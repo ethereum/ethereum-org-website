@@ -30,7 +30,7 @@ Kiolesura cha mtumiaji (UI) kwa ujumla kina vipengele vitatu:
 2. Kitufe
 3. Paneli ya maelezo
 
-![Generic DEX UI, showing the three main elements](./1.png)
+![UI ya DEX kwa ujumla, ikionyesha vipengele vitatu vikuu](./1.png)
 
 
 ## Tofauti {#variations}
@@ -49,13 +49,13 @@ Hili ni sanduku ambapo unachagua ni tokeni gani unataka kufanyia badilishano. Ki
 
 DEX kwa kawaida huonyesha maelezo ya ziada katika mstari mmoja juu na mstari mmoja chini, ingawa hii inaweza kusanidiwa tofauti.
 
-![Input row, with a details row above and below](./2.png)
+![Mstari wa kuingiza data, ukiwa na mstari wa maelezo juu na chini](./2.png)
 
 ## Tofauti {#variations2}
 
 Tofauti mbili za UI zinaonyeshwa hapa; moja isiyo na mipaka yoyote, na kuunda muundo ulio wazi sana, na moja ambapo mstari wa kuingiza data una mpaka, na kuunda mwelekeo kwenye kipengele hicho.
 
-![Two UI variations of the main form](./3.png)
+![Tofauti mbili za UI za fomu kuu](./3.png)
 
 Muundo huu wa kimsingi unaruhusu **vipande vinne muhimu vya maelezo** kuonyeshwa katika muundo: kimoja katika kila kona. Ikiwa kuna mstari mmoja tu wa juu/chini, basi kuna nafasi mbili tu.
 
@@ -78,7 +78,7 @@ Maelezo ya ziada yanaweza kuonyeshwa chini ya fomu kuu. Kwa kuwa aina hii ya mae
 - kuiweka kwa uchache iwezekanavyo, au;
 - kuificha katika paneli kunjufu (accordion)
 
-![Details shown in the corners of that main form](./4.png)
+![Maelezo yaliyoonyeshwa kwenye pembe za fomu hiyo kuu](./4.png)
 
 ## Maelezo ya ziada ya kujumuisha {#extra-info-to-include}
 
@@ -103,13 +103,13 @@ Watumiaji wengi wataacha tofauti ya utekelezaji ya msingi hata hivyo.
 
 Watumiaji wengi (hasa wale wanaofanya badilishano la kiasi kidogo) hawatajali kuhusu maelezo haya; wataingiza tu nambari na kubofya badilishano.
 
-![Some details show the same thing](./5.png)
+![Baadhi ya maelezo yanaonyesha kitu kile kile](./5.png)
 
 Ni maelezo gani hasa yanayoonyeshwa yatategemea hadhira yako na hisia gani unataka programu iwe nayo.
 
 Ikiwa utajumuisha uvumilivu wa tofauti ya utekelezaji katika paneli ya maelezo, unapaswa pia kuifanya iweze kuhaririwa moja kwa moja kutoka hapa. Huu ni mfano mzuri wa "kiharakishi"; mbinu nzuri ya UX inayoweza kuharakisha mtiririko wa watumiaji wenye uzoefu, bila kuathiri matumizi ya jumla ya programu.
 
-![Slippage can be controlled from the details panel](./6.png)
+![Tofauti ya utekelezaji inaweza kudhibitiwa kutoka kwenye paneli ya maelezo](./6.png)
 
 Ni wazo zuri kufikiria kwa makini sio tu kuhusu kipande kimoja maalum cha taarifa kwenye skrini moja, bali kuhusu mtiririko mzima:
 Kuingiza nambari katika Fomu Kuu → Kukagua Maelezo → Kubofya kwenye Skrini ya Kuhakiki (ikiwa una skrini ya kuhakiki). 
@@ -147,17 +147,17 @@ Kifurushi cha Figma kilichojumuishwa kina vipengele vitupu, vyenye muhtasari na 
 
 Angalia mifano hapa chini ili kuona njia tofauti unazoweza kuweka yote pamoja:
 
-![3 rows in a filled style](./7.png)
+![Mistari 3 katika mtindo uliojazwa](./7.png)
 
-![3 rows in a outlined style](./8.png)
+![Mistari 3 katika mtindo wenye mpaka](./8.png)
 
-![2 rows in an empty style](./9.png)
+![Mistari 2 katika mtindo mtupu](./9.png)
 
-![3 rows in an outlined style, with a details panel](./10.png)
+![Mistari 3 katika mtindo wenye mpaka, pamoja na paneli ya maelezo](./10.png)
 
-![3 rows with the input row in an outlined style](./11.png)
+![Mistari 3 huku mstari wa kuingiza data ukiwa katika mtindo wenye mpaka](./11.png)
 
-![2 rows in a filled style](./12.png)
+![Mistari 2 katika mtindo uliojazwa](./12.png)
 
 ## Lakini tokeni inapaswa kwenda upande gani? {#but-which-side-should-the-token-go-on}
 
@@ -169,7 +169,7 @@ Kawaida ya kifedha kwa asili huweka alama ya sarafu kabla ya nambari, k.m., $50,
 
 Kwa mtumiaji wa kawaida - hasa mtu anayesoma kutoka kushoto kwenda kulia, juu hadi chini - tokeni upande wa kulia labda inahisi asili zaidi.
 
-![A UI with tokens on the left](./13.png)
+![UI yenye tokeni upande wa kushoto](./13.png)
 
 Kuweka tokeni upande wa kushoto na nambari zote upande wa kulia kunaonekana kwa ulinganifu wa kupendeza, ambayo ni faida, lakini kuna hasara nyingine kwa mpangilio huu.
 
@@ -181,9 +181,9 @@ Hatimaye, kuna faida na hasara kwa chaguzi zote mbili, lakini inavutia jinsi mwe
 
 Usiwe na kitufe tofauti cha Idhinisha. Pia usiwe na mbofyo tofauti wa Idhinisha. Mtumiaji anataka kufanya Badilishano, kwa hivyo sema tu "badilishano" kwenye kitufe na uanzishe uidhinishaji kama hatua ya kwanza. Kidirisha kinaweza kuonyesha maendeleo kwa kutumia kiashiria cha hatua, au arifa rahisi ya "muamala 1 kati ya 2 - inaidhinisha".
 
-![A UI with separate buttons for approve and swap](./14.png)
+![UI yenye vitufe tofauti vya idhinisha na badilishano](./14.png)
 
-![A UI with one button that says approve](./15.png)
+![UI yenye kitufe kimoja kinachosema idhinisha](./15.png)
 
 ### Kitufe kama msaada wa kimuktadha {#button-as-contextual-help}
 
@@ -199,9 +199,9 @@ Ikiwa kitendo kikuu - BADILISHANO - hakipatikani kutokana na hitilafu, sababu ya
 
 Kitufe pia kinaweza **kuhusishwa na kitendo** kinachohitaji kufanywa. Kwa mfano, ikiwa mtumiaji hawezi kufanya badilishano kwa sababu yuko kwenye mtandao usio sahihi, kitufe kinapaswa kusema "badilisha kwenda Ethereum", na wakati mtumiaji anabofya kwenye kitufe, inapaswa kubadilisha mtandao kwenda Ethereum. Hii inaharakisha mtiririko wa mtumiaji kwa kiasi kikubwa.
 
-![Key actions being initiated from the main CTA](./16.png)
+![Vitendo muhimu vinavyoanzishwa kutoka kwenye CTA kuu](./16.png)
 
-![Error message shown within the main CTA](./17.png)
+![Ujumbe wa hitilafu ulioonyeshwa ndani ya CTA kuu](./17.png)
 
 ## Jenga yako mwenyewe na faili hili la figma {#build-your-own-with-this-figma-file}
 

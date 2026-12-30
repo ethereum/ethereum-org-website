@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/roadmap/pectra/maxeb/index.md",
   "generatedAt": "2026-07-23T00:24:38.747Z",
-  "rootHash": "2121219ff476",
+  "rootHash": "baf9d8779ef9",
   "tree": {
-    "contentHash": "3b1634130a21",
-    "anchorHash": "0affe4b4e6fc",
+    "contentHash": "51375f2a1c04",
+    "anchorHash": "59286fc49c55",
     "children": {
       "frontmatter:title": {
         "contentHash": "f584dbcca6ac",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "2ab07434cece"
+        "contentHash": "2ab07434cece",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "e01c0b56b435",

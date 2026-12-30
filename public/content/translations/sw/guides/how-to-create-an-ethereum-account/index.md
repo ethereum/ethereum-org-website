@@ -1,7 +1,7 @@
 ---
 title: Jinsi ya kuunda akaunti ya Ethereum
 metaTitle: Jinsi ya "kuunda" akaunti ya Ethereum
-description: Mwongozo wa hatua kwa hatua wa kuunda akaunti ya Ethereum kwa kutumia mkoba.
+description: "Mwongozo wa hatua kwa hatua wa kuunda akaunti ya Ethereum: chagua mkoba, hifadhi kirai chako cha kurejesha kwa usalama na upate anwani yako ya kwanza ya Ethereum."
 lang: sw
 ---
 
@@ -20,7 +20,7 @@ Mkoba ni programu inayokusaidia kudhibiti akaunti yako ya Ethereum. Kuna makumi 
 
 Ikiwa wewe ni mgeni, unaweza kuchagua kichujio cha "Mgeni kwenye kripto" kwenye ukurasa wa "tafuta mkoba" ili kutambua mikoba inayopaswa kujumuisha vipengele vyote muhimu vinavyofaa kwa wanaoanza.
 
-![Filter selection on 'find a wallet' page](./wallet-box.png)
+![Uchaguzi wa kichujio kwenye ukurasa wa 'tafuta mkoba'](./wallet-box.png)
 
 Pia kuna vichujio vingine vya wasifu ili kukidhi mahitaji yako. Hii ni mifano ya mikoba inayotumiwa sana - unapaswa kufanya utafiti wako mwenyewe kabla ya kuamini programu yoyote.
 

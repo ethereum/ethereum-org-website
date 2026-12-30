@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/proof-of-authority-explained/index.md",
   "generatedAt": "2026-09-30T19:15:43.680Z",
-  "rootHash": "a212c5e68d46",
+  "rootHash": "3cc4f9a4d8d0",
   "tree": {
-    "contentHash": "cdfac4ffa5db",
-    "anchorHash": "28301c2170a4",
+    "contentHash": "5c5cba31aa20",
+    "anchorHash": "b66c5394038e",
     "children": {
       "frontmatter:title": {
         "contentHash": "f19abfcb4c61",
@@ -54,8 +54,8 @@
         "anchorHash": "fb6c3a084bda"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "735235928bab"
+        "contentHash": "735235928bab",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "4a648acdd90f",

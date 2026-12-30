@@ -8,7 +8,7 @@ skill: advanced
 breadcrumb: Slither
 published: 2020-06-09
 source: Building secure contracts
-sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/program-analysis/slither
+sourceUrl: https://github.com/crytic/slither/tree/master/docs/src/tutorials
 ---
 
 ## Jinsi ya kutumia Slither {#how-to-use-slither}
@@ -22,35 +22,51 @@ Lengo la mafunzo haya ni kuonyesha jinsi ya kutumia Slither kupata hitilafu kiot
 
 ## Usakinishaji {#installation}
 
-Slither inahitaji Python >= 3.6. Inaweza kusakinishwa kupitia pip au kwa kutumia Docker.
+Slither inahitaji Python 3.10 au toleo jipya zaidi. Inaweza kusakinishwa kwa [uv](https://github.com/astral-sh/uv), kwa pip ndani ya mazingira pepe, au kwa kutumia Docker.
 
-Slither kupitia pip:
+Slither kupitia uv:
 
-```bash
-pip3 install --user slither-analyzer
+```sh
+uv tool install slither-analyzer
+```
+
+Slither kupitia pip, ndani ya mazingira pepe:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install slither-analyzer
+```
+
+Isipokuwa mradi wako unatumia [mfumo wa ukusanyaji unaotumika](https://github.com/crytic/crytic-compile) kama vile Foundry au Hardhat, Slither inahitaji kikusanyaji cha Solidity (`solc`). [solc-select](https://github.com/crytic/solc-select) inakuruhusu kusakinisha na kubadilisha kati ya matoleo ya kikusanyaji. Usakinishaji wa pip hapo juu unaijumuisha katika mazingira pepe; kwa uv, isakinishe kwa `uv tool install solc-select`. Chagua toleo ambalo mikataba yako inatumia, kwa mfano:
+
+```sh
+solc-select install 0.8.28
+solc-select use 0.8.28
 ```
 
 Slither kupitia Docker:
 
-```bash
-docker pull trailofbits/eth-security-toolbox
-docker run -it -v "$PWD":/home/trufflecon trailofbits/eth-security-toolbox
+```sh
+docker pull ghcr.io/trailofbits/eth-security-toolbox:nightly
+docker run -it -v "$PWD":/share ghcr.io/trailofbits/eth-security-toolbox:nightly
 ```
 
-_Amri ya mwisho inaendesha eth-security-toolbox kwenye Docker ambayo ina ufikiaji wa saraka yako ya sasa. Unaweza kubadilisha faili kutoka kwa mwenyeji wako, na kuendesha zana kwenye faili kutoka kwa Docker_
+_Amri ya mwisho inaendesha [eth-security-toolbox](https://github.com/trailofbits/eth-security-toolbox) kwenye Docker ambayo ina ufikiaji wa saraka yako ya sasa. Unaweza kubadilisha faili kutoka kwa seva pangishi yako, na kuendesha zana kwenye faili kutoka kwenye Docker_
 
 Ndani ya Docker, endesha:
 
-```bash
-solc-select 0.5.11
-cd /home/trufflecon/
+```sh
+cd /share
 ```
+
+Taswira inakuja na matoleo kadhaa ya `solc` yaliyosakinishwa awali. Tumia `solc-select versions` kuyaorodhesha, na `solc-select install` na `solc-select use` kama inavyoonyeshwa hapo juu ili kubadilisha matoleo.
 
 ### Kuendesha hati {#running-a-script}
 
 Ili kuendesha hati ya Python na Python 3:
 
-```bash
+```sh
 python3 script.py
 ```
 
@@ -58,13 +74,11 @@ python3 script.py
 
 **Mstari wa amri dhidi ya hati zilizofafanuliwa na mtumiaji.** Slither inakuja na seti ya vigunduzi vilivyofafanuliwa awali ambavyo hupata hitilafu nyingi za kawaida. Kuita Slither kutoka kwenye mstari wa amri kutaendesha vigunduzi vyote, hakuna ujuzi wa kina wa uchanganuzi tuli unaohitajika:
 
-```bash
+```sh
 slither project_paths
 ```
 
 Mbali na vigunduzi, Slither ina uwezo wa kukagua msimbo kupitia [vichapishaji](https://github.com/crytic/slither#printers) na [zana](https://github.com/crytic/slither#tools) zake.
-
-Tumia [crytic.io](https://github.com/crytic) kupata ufikiaji wa vigunduzi vya kibinafsi na ujumuishaji wa GitHub.
 
 ## Uchanganuzi tuli {#static-analysis}
 
@@ -86,7 +100,7 @@ Tofauti na uchanganuzi thabiti, ambao hutoa sababu kuhusu njia moja ya utekeleza
 
 AST hutumiwa kila wakati kikusanyaji kinapochanganua msimbo. Pengine ni muundo wa kimsingi zaidi ambao uchanganuzi tuli unaweza kufanywa.
 
-Kwa ufupi, AST ni mti uliopangwa ambapo, kwa kawaida, kila jani lina kigezo au mara kwa mara na nodi za ndani ni viendeshaji au shughuli za mtiririko wa udhibiti. Fikiria msimbo ufuatao:
+Kwa ufupi, AST ni mti uliopangwa ambapo, kwa kawaida, kila jani lina kigezo au thamani isiyobadilika na nodi za ndani ni viendeshaji au shughuli za mtiririko wa udhibiti. Fikiria msimbo ufuatao:
 
 ```solidity
 function safeAdd(uint a, uint b) pure internal returns(uint){
@@ -97,13 +111,13 @@ function safeAdd(uint a, uint b) pure internal returns(uint){
 }
 ```
 
-AST inayolingana imeonyeshwa katika:
+AST inayolingana inaonyeshwa katika:
 
 ![AST](./ast.png)
 
-Slither hutumia AST iliyosafirishwa na solc.
+Slither inatumia AST iliyosafirishwa na solc.
 
-Ingawa ni rahisi kujenga, AST ni muundo uliowekwa. Wakati mwingine, hii sio rahisi zaidi kuchanganua. Kwa mfano, ili kutambua shughuli zinazotumiwa na usemi `a + b <= a`, lazima kwanza uchanganue `<=` na kisha `+`. Mbinu ya kawaida ni kutumia kile kinachoitwa muundo wa mgeni, ambacho hupitia mti kwa kujirudia. Slither ina mgeni wa jumla katika [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py).
+Ingawa ni rahisi kujenga, AST ni muundo uliowekwa ndani. Wakati mwingine, hii sio rahisi zaidi kuchanganua. Kwa mfano, ili kutambua shughuli zinazotumiwa na usemi `a + b <= a`, lazima kwanza uchanganue `<=` na kisha `+`. Mbinu ya kawaida ni kutumia kile kinachoitwa muundo wa mgeni, ambao hupitia mti kwa kujirudia. Slither ina mgeni wa jumla katika [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py).
 
 Msimbo ufuatao unatumia `ExpressionVisitor` kugundua ikiwa usemi una nyongeza:
 
@@ -112,6 +126,11 @@ from slither.visitors.expression.expression import ExpressionVisitor
 from slither.core.expressions.binary_operation import BinaryOperationType
 
 class HasAddition(ExpressionVisitor):
+
+    def __init__(self, expression):
+        # Lazima iwekwe kabla ya super().__init__(), ambayo hutembelea kielelezo
+        self._result = False
+        super().__init__(expression)
 
     def result(self):
         return self._result
@@ -169,21 +188,21 @@ Slither inakuja na uwezo uliojengewa ndani wa [utegemezi wa data](https://github
 
 Mfano wa matumizi ya utegemezi wa data unaweza kupatikana katika [kigunduzi hatari cha usawa mkali](https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities). Hapa Slither itatafuta ulinganisho mkali wa usawa kwa thamani hatari ([incorrect_strict_equality.py#L86-L87](https://github.com/crytic/slither/blob/6d86220a53603476f9567c3358524ea4db07fb25/slither/detectors/statements/incorrect_strict_equality.py#L86-L87)), na itamjulisha mtumiaji kwamba inapaswa kutumia `>=` au `<=` badala ya `==`, ili kuzuia mshambuliaji kunasa mkataba. Miongoni mwa mengine, kigunduzi kitazingatia kama hatari thamani ya kurudi ya wito kwa `balanceOf(address)` ([incorrect_strict_equality.py#L63-L64](https://github.com/crytic/slither/blob/6d86220a53603476f9567c3358524ea4db07fb25/slither/detectors/statements/incorrect_strict_equality.py#L63-L64)), na itatumia injini ya utegemezi wa data kufuatilia matumizi yake.
 
-#### Ukokotoaji wa uhakika uliowekwa {#fixed-point-computation-2}
+#### Ukokotoaji wa nukta isiyobadilika {#fixed-point-computation-2}
 
 Ikiwa uchanganuzi wako unapitia CFG na kufuata kingo, kuna uwezekano wa kuona nodi zilizotembelewa tayari. Kwa mfano, ikiwa kitanzi kinawasilishwa kama inavyoonyeshwa hapa chini:
 
 ```solidity
-for(uint i; i < range; ++){
-    variable_a += 1
+for(uint i; i < range; ++i){
+    variable_a += 1;
 }
 ```
 
-Uchanganuzi wako utahitaji kujua wakati wa kuacha. Kuna mikakati miwili mikuu hapa: (1) kurudia kwenye kila nodi idadi isiyo na kikomo ya nyakati, (2) kukokotoa kile kinachoitwa _fixpoint_. Fixpoint kimsingi inamaanisha kuwa kuchanganua nodi hii hakutoi habari yoyote ya maana.
+Uchanganuzi wako utahitaji kujua wakati wa kusimama. Kuna mikakati miwili mikuu hapa: (1) kurudia kwenye kila nodi kwa idadi maalum ya nyakati, (2) kukokotoa kile kinachoitwa _nukta isiyobadilika_ (fixpoint). Nukta isiyobadilika kimsingi inamaanisha kuwa kuchanganua nodi hii hakutoi taarifa yoyote ya maana.
 
-Mfano wa fixpoint inayotumiwa inaweza kupatikana katika vigunduzi vya uingiaji upya: Slither inachunguza nodi, na kutafuta simu za nje, kuandika na kusoma kwenye hifadhi. Mara tu inapofikia fixpoint ([reentrancy.py#L125-L131](https://github.com/crytic/slither/blob/master/slither/detectors/reentrancy/reentrancy.py#L125-L131)), inasimamisha uchunguzi, na kuchanganua matokeo ili kuona ikiwa uingiaji upya upo, kupitia mifumo tofauti ya uingiaji upya ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)).
+Mfano wa nukta isiyobadilika inayotumika unaweza kupatikana katika vigunduzi vya uingiaji upya: Slither inachunguza nodi, na kutafuta simu za nje, kuandika na kusoma kwenye hifadhi. Mara tu inapofikia nukta isiyobadilika ([reentrancy.py#L312-L319](https://github.com/crytic/slither/blob/eef5df948b8992eff85786b6b0bb4a193933e2c9/slither/detectors/reentrancy/reentrancy.py#L312-L319)), inasimamisha uchunguzi, na kuchanganua matokeo ili kuona ikiwa uingiaji upya upo, kupitia mifumo tofauti ya uingiaji upya ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)).
 
-Kuandika uchanganuzi kwa kutumia ukokotoaji mzuri wa uhakika uliowekwa kunahitaji uelewa mzuri wa jinsi uchanganuzi unavyoeneza habari zake.
+Kuandika uchanganuzi kwa kutumia ukokotoaji bora wa nukta isiyobadilika kunahitaji uelewa mzuri wa jinsi uchanganuzi unavyosambaza taarifa zake.
 
 ### Uwakilishi wa kati {#intermediate-representation}
 
@@ -205,30 +224,30 @@ slither = Slither('/path/to/project')
 
 ### Kuchunguza mikataba na utendaji {#exploring-contracts-and-functions}
 
-Kitu cha `Slither` kina:
+Kipengee cha `Slither` kina:
 
 - `contracts (list(Contract)`: orodha ya mikataba
-- `contracts_derived (list(Contract)`: orodha ya mikataba ambayo haijarithiwa na mkataba mwingine (kikundi kidogo cha mikataba)
-- `get_contract_from_name (str)`: Rudisha mkataba kutoka kwa jina lake
+- `contracts_derived (list(Contract)`: orodha ya mikataba ambayo haijarithiwa na mkataba mwingine (sehemu ndogo ya mikataba)
+- `get_contract_from_name (str)`: Rejesha orodha ya mikataba yenye jina hilo (tumia `[0]` kwa wa kwanza)
 
-Kitu cha `Contract` kina:
+Kipengee cha `Contract` kina:
 
 - `name (str)`: Jina la mkataba
 - `functions (list(Function))`: Orodha ya utendaji
 - `modifiers (list(Modifier))`: Orodha ya utendaji
 - `all_functions_called (list(Function/Modifier))`: Orodha ya utendaji wote wa ndani unaoweza kufikiwa na mkataba
 - `inheritance (list(Contract))`: Orodha ya mikataba iliyorithiwa
-- `get_function_from_signature (str)`: Rudisha Utendaji kutoka kwa sahihi yake
-- `get_modifier_from_signature (str)`: Rudisha Kirekebishaji kutoka kwa sahihi yake
-- `get_state_variable_from_name (str)`: Rudisha Kigezo cha Hali kutoka kwa jina lake
+- `get_function_from_signature (str)`: Rejesha Utendaji kutoka kwenye sahihi yake
+- `get_modifier_from_signature (str)`: Rejesha Kirekebishaji kutoka kwenye sahihi yake
+- `get_state_variable_from_name (str)`: Rejesha Kigezo cha Hali kutoka kwenye jina lake
 
-Kitu cha `Function` au `Modifier` kina:
+Kipengee cha `Function` au `Modifier` kina:
 
 - `name (str)`: Jina la utendaji
-- `contract (contract)`: mkataba ambapo utendaji umetangazwa
+- `contract (contract)`: Mkataba ambapo utendaji umetangazwa
 - `nodes (list(Node))`: Orodha ya nodi zinazounda CFG ya utendaji/kirekebishaji
-- `entry_point (Node)`: Sehemu ya kuingia ya CFG
+- `entry_point (Node)`: Sehemu ya kuingilia ya CFG
 - `variables_read (list(Variable))`: Orodha ya vigezo vilivyosomwa
 - `variables_written (list(Variable))`: Orodha ya vigezo vilivyoandikwa
-- `state_variables_read (list(StateVariable))`: Orodha ya vigezo vya hali vilivyosomwa (kikundi kidogo cha vigezo vilivyosomwa)
-- `state_variables_written (list(StateVariable))`: Orodha ya vigezo vya hali vilivyoandikwa (kikundi kidogo cha vigezo vilivyoandikwa)
+- `state_variables_read (list(StateVariable))`: Orodha ya vigezo vya hali vilivyosomwa (sehemu ndogo ya `variables_read`)
+- `state_variables_written (list(StateVariable))`: Orodha ya vigezo vya hali vilivyoandikwa (sehemu ndogo ya `variables_written`)

@@ -1,6 +1,6 @@
 ---
 title: Regeneratives Finanzwesen (ReFi)
-description: "Ein Überblick über ReFi und seine aktuellen Anwendungsfälle."
+description: "Was ist Regeneratives Finanzwesen (ReFi)? Erfahren Sie, wie Ethereum-Werkzeuge öffentliche Güter, Klimaschutz und Gemeinschaftsprojekte finanzieren, die eine dauerhafte positive Wirkung erzielen."
 lang: de
 template: use-cases
 sidebarDepth: 2
@@ -20,7 +20,7 @@ Stattdessen zielt ReFi darauf ab, ökologische, kommunale oder soziale Probleme 
 
 Eine der Grundlagen von ReFi ist das Konzept der regenerativen Ökonomie, das von John Fullerton vom Capital Institute entwickelt wurde. Er schlug [acht miteinander verbundene Prinzipien](https://capitalinstitute.org/8-principles-regenerative-economy/) vor, die der systemischen Gesundheit zugrunde liegen:
 
-![Eight interconnected principles](refi-regenerative-economy-diagram.png)
+![Acht miteinander verbundene Prinzipien](refi-regenerative-economy-diagram.png)
 
 ReFi-Projekte setzen diese Prinzipien mithilfe von [Smart Contracts](/glossary/#smart-contract) und Anwendungen für [Dezentralisierte Finanzen (DeFi)](/glossary/#defi) um, um Anreize für regeneratives Verhalten zu schaffen, z. B. die Wiederherstellung geschädigter Ökosysteme, und um die groß angelegte Zusammenarbeit bei globalen Problemen wie dem Klimawandel und dem Verlust der biologischen Vielfalt zu erleichtern.
 

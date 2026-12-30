@@ -29,7 +29,7 @@ lang: ja
 
 しかし、正当なトークンは通常ソースコードを公開しているため、正当に見せかけるために詐欺トークンの作者も同じことをすることがあります。[wARB](https://etherscan.io/token/0xb047c8032b99841713b8e3872f06cf32beb27b82#code)はソースコードが公開されているトークンの1つであり、その仕組みを理解しやすくなっています。
 
-コントラクトのデプロイヤーはソースコードを公開するかどうかを選択できますが、間違ったソースコードを公開することは_できません_。ブロック・エクスプローラーは提供されたソースコードを独立してコンパイルし、全く同じバイトコードが得られない場合は、そのソースコードを拒否します。[これについて詳しくはEtherscanのサイトで読むことができます](https://etherscan.io/verifyContract)。
+コントラクトのデプロイヤーはソースコードを公開するかどうかを選択できますが、間違ったソースコードを公開することは<em>できません</em>。ブロック・エクスプローラーは提供されたソースコードを独立してコンパイルし、全く同じバイトコードが得られない場合は、そのソースコードを拒否します。[これについて詳しくはEtherscanのサイトで読むことができます](https://etherscan.io/verifyContract)。
 
 ## 正当なERC-20トークンとの比較 {#compare-legit-erc20}
 
@@ -83,7 +83,7 @@ contract WrappedArbitrum is Context, IERC20 {
 
 ### 偽の`_transfer`関数 {#the-fake-transfer-function}
 
-実際の送金は[内部の`_transfer`関数](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer)を使用して行われるのが標準的です。
+実際の送金は[内部の`_transfer`関数](/developers/tutorials/erc20-annotated-code/#transfer)を使用して行われるのが標準的です。
 
 `wARB`では、この関数はほぼ正当なものに見えます。
 
@@ -231,11 +231,11 @@ ERC-20コントラクトにはアローワンスのための[`approve`関数](/d
 
 ### コード品質の問題 {#code-quality-issues}
 
-これらのコード品質の問題は、このコードが詐欺であることを_証明_するものではありませんが、疑わしく見せます。アービトラムのような組織化された企業が、これほどひどいコードをリリースすることは通常ありません。
+これらのコード品質の問題は、このコードが詐欺であることを<em>証明</em>するものではありませんが、疑わしく見せます。アービトラムのような組織化された企業が、これほどひどいコードをリリースすることは通常ありません。
 
 #### `mount`関数 {#the-mount-function}
 
-[標準](https://eips.ethereum.org/EIPS/eip-20)では指定されていませんが、一般的に新しいトークンを作成する関数は[`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn)と呼ばれます。
+[標準](https://eips.ethereum.org/EIPS/eip-20)では指定されていませんが、一般的に新しいトークンを作成する関数は[`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn)と呼ばれます。
 
 `wARB`のコンストラクタを見ると、ミント関数がなぜか`mount`に名前変更されており、効率化のために全額を1回で呼び出すのではなく、初期供給量の5分の1ずつ5回呼び出されていることがわかります。
 
@@ -262,7 +262,7 @@ ERC-20コントラクトにはアローワンスのための[`approve`関数](/d
         require(msg.sender == contract_owner, "ERC20: mint to the zero address");
 ```
 
-`require`を見ると、コントラクトの所有者のみがミントを許可されていることがわかります。これは正当です。しかし、エラーメッセージは_only owner is allowed to mint_（所有者のみがミントを許可されています）などのようになるべきです。それにもかかわらず、無関係な_ERC20: mint to the zero address_（ERC20: ゼロ・アドレスへのミント）となっています。ゼロ・アドレスへのミントに対する正しいテストは`require(account != address(0), "<error message>")`ですが、このコントラクトはそれをわざわざチェックしていません。
+`require`を見ると、コントラクトの所有者のみがミントを許可されていることがわかります。これは正当です。しかし、エラーメッセージは<em>only owner is allowed to mint</em>（所有者のみがミントを許可されています）などのようになるべきです。それにもかかわらず、無関係な<em>ERC20: mint to the zero address</em>（ERC20: ゼロ・アドレスへのミント）となっています。ゼロ・アドレスへのミントに対する正しいテストは`require(account != address(0), "<error message>")`ですが、このコントラクトはそれをわざわざチェックしていません。
 
 ```solidity
         _totalSupply = _totalSupply.add(amount);
@@ -301,7 +301,7 @@ ERC-20コントラクトにはアローワンスのための[`approve`関数](/d
     }
 ```
 
-`auth`と`approver`は、コントラクトが`contract_owner`によって呼び出されたことをチェックするため、より理にかなっています。ミンティングなどの特定の特権アクションは、そのアカウントに限定されることが期待されます。しかし、_全く同じこと_を行う2つの別々の関数を持つことに何の意味があるのでしょうか？
+`auth`と`approver`は、コントラクトが`contract_owner`によって呼び出されたことをチェックするため、より理にかなっています。ミンティングなどの特定の特権アクションは、そのアカウントに限定されることが期待されます。しかし、<em>全く同じこと</em>を行う2つの別々の関数を持つことに何の意味があるのでしょうか？
 
 ## 自動的に検出できることは何か？ {#what-can-we-detect-automatically}
 
@@ -457,7 +457,7 @@ console.log(testResults)
 
 ## 結論 {#conclusion}
 
-ERC-20詐欺の自動検出は、[偽陰性（見逃し）](https://en.wikipedia.org/wiki/False_positives_and_false_negatives#False_negative_error)に悩まされます。なぜなら、詐欺は現実の何も表していない、ごく普通のERC-20トークンのコントラクトを使用できるからです。そのため、常に_信頼できるソースからトークンのアドレスを取得する_ように努めるべきです。
+ERC-20詐欺の自動検出は、[偽陰性（見逃し）](https://en.wikipedia.org/wiki/False_positives_and_false_negatives#False_negative_error)に悩まされます。なぜなら、詐欺は現実の何も表していない、ごく普通のERC-20トークンのコントラクトを使用できるからです。そのため、常に<em>信頼できるソースからトークンのアドレスを取得する</em>ように努めるべきです。
 
 自動検出は、多くのトークンが存在し、それらを自動的に処理する必要がある分散型金融 (DeFi)の構成要素など、特定のケースで役立ちます。しかし、いつものように[買い手危険負担（caveat emptor）](https://www.investopedia.com/terms/c/caveatemptor.asp)の原則に従い、自分自身で調査（DYOR）を行い、ユーザーにも同様に行うよう促してください。
 

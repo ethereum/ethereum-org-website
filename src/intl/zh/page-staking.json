@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "访问质押启动板",
   "comp-withdrawal-credentials-placeholder": "验证者索引",
   "comp-withdrawal-credentials-verify": "在 {network} 上验证",
-  "page-staking-withdrawals-when": "已发布！",
   "page-staking-image-alt": "质押启动板的犀牛吉祥物图片。",
   "page-staking-benefits-1-title": "赚取奖励",
   "page-staking-benefits-1-description": "奖励会发放给帮助网络达成<a>共识</a>的操作。您将因运行正确地将交易打包到新区块中并检查其他验证者工作的软件而获得奖励，因为这正是保持链安全运行的原因。",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "如何质押你的 ETH",
   "page-staking-toc-comparison-of-options": "质押选项比较",
   "page-staking-toc-further": "延伸阅读",
-  "page-staking-dom-info-title": "参与以太坊质押",
   "page-staking-join-community": "加入质押者社区",
   "page-staking-join-community-desc": "EthStaker 是一个供所有人讨论和学习以太坊质押的社区。加入来自全球的数万名成员，获取建议、支持并讨论与质押相关的所有内容。",
   "page-staking-meta-description": "以太坊质押概述：风险、奖励、要求以及在哪里进行质押。",
   "page-staking-meta-title": "以太坊质押：它是如何运作的？",
-  "page-staking-withdrawals-important-notices": "重要通知",
-  "page-staking-withdrawals-important-notices-desc": "提款暂不可用。请阅读 <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">Eth2 合并及合并后常见问题解答</a> 了解更多信息。",
   "page-upgrades-merge-btn": "更多关于合并的信息",
-  "subscribe-to-ef-blog": "<a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">订阅 EF 博客</a>以接收最新协议公告的电子邮件通知。",
   "page-staking-any-amount": "任意金额",
   "page-staking-network-testnet": "{network} 测试网"
 }

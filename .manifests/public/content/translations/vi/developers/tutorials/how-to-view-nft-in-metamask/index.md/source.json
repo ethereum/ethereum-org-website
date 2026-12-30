@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/how-to-view-nft-in-metamask/index.md",
   "generatedAt": "2026-10-22T21:20:52.840Z",
-  "rootHash": "d34a843983d2",
+  "rootHash": "c80a4164115c",
   "tree": {
-    "contentHash": "1f096a9e988a",
-    "anchorHash": "473a00033dff",
+    "contentHash": "02f27d4514f5",
+    "anchorHash": "6b7c17ac945d",
     "children": {
       "frontmatter:title": {
         "contentHash": "551a634fe1e2",
@@ -47,8 +47,8 @@
         "anchorHash": "d0c2ebfa3490"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "e58c30844572"
+        "contentHash": "e58c30844572",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

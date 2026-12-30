@@ -1,6 +1,6 @@
 ---
 title: "Comment échanger des jetons"
-description: "Un guide sur la façon d'échanger des jetons sur Ethereum."
+description: "Un guide étape par étape pour échanger des jetons sur Ethereum : connectez votre portefeuille à un échange décentralisé, passez en revue les frais et le glissement, et confirmez la transaction."
 lang: fr
 ---
 
@@ -27,19 +27,19 @@ Intéressant ? Apprenez-en plus sur ce qu'est la [finance décentralisée (DeFi)
 ## 2. Sélectionnez la paire de jetons que vous souhaitez échanger {#2-select-the-pair-of-tokens-you-wish-to-swap}
 
 Par exemple, ETH et DAI. Assurez-vous d'avoir des fonds dans l'un des deux jetons.
-![Common interface for swapping](./swap1.png)
+![Interface courante pour l'échange](./swap1.png)
 
 ## 3. Entrez le montant de jetons que vous souhaitez échanger et cliquez sur échanger {#3-enter-the-amount-of-tokens-you-want-to-trade-and-click-swap}
 
 La plateforme d'échange calculera automatiquement combien de jetons vous obtiendrez.
 
-![Common interface for swapping](./swap2.png)
+![Interface courante pour l'échange](./swap2.png)
 
 ## 4. Confirmez la transaction {#4-confirm-the-transaction}
 
 Passez en revue les détails de la transaction. Vérifiez le taux de change et tous les autres frais pour éviter les mauvaises surprises.
 
-![Common interface for reviewing the transaction](./swap3.png)
+![Interface courante pour vérifier la transaction](./swap3.png)
 
 ## 5. Attendez que la transaction soit traitée {#5-wait-for-the-transaction-to-be-processed}
 

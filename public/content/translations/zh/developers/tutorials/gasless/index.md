@@ -17,7 +17,7 @@ published: 2026-02-27
 
 本教程中的技术仅在你控制智能合约时才有效。还有其他技术，包括[账户抽象](https://eips.ethereum.org/EIPS/eip-4337)，可以让你赞助到其他智能合约的交易，我希望在未来的教程中介绍这些技术。
 
-注意：这_不是_生产级别的代码。它容易受到重大攻击，并且缺乏主要功能。在[本指南的漏洞部分](#vulnerabilities)了解更多信息。
+注意：这<em>不是</em>生产级别的代码。它容易受到重大攻击，并且缺乏主要功能。在[本指南的漏洞部分](#vulnerabilities)了解更多信息。
 
 ### 前提条件 {#prerequisites}
 
@@ -310,9 +310,9 @@ React 钩子 [`useCallback`](https://react.dev/reference/react/useCallback) 允�
 
 ## 漏洞 {#vulnerabilities}
 
-这_不是_生产级别的代码。它容易受到重大攻击，并且缺乏主要功能。以下是一些漏洞以及如何解决它们。
+这<em>不是</em>生产级别的代码。它容易受到重大攻击，并且缺乏主要功能。以下是一些漏洞以及如何解决它们。
 
-要查看其中一些攻击，请点击_Attacks_标题下的按钮，看看会发生什么。对于 **Invalid signature** 按钮，请检查服务器控制台以查看交易响应。
+要查看其中一些攻击，请点击<em>Attacks</em>标题下的按钮，看看会发生什么。对于 **Invalid signature** 按钮，请检查服务器控制台以查看交易响应。
 
 ### 服务器上的拒绝服务攻击 {#dos-on-server}
 
@@ -342,7 +342,7 @@ React 钩子 [`useCallback`](https://react.dev/reference/react/useCallback) 允�
 
 ### 从其他服务器访问 {#other-servers}
 
-目前，我们允许任何地址提交 `sponsorSetGreeting`。为了去中心化，这可能正是我们想要的。或者，也许我们想确保赞助的交易通过_我们_的服务器，在这种情况下，我们会在智能合约中检查 `msg.sender`。
+目前，我们允许任何地址提交 `sponsorSetGreeting`。为了去中心化，这可能正是我们想要的。或者，也许我们想确保赞助的交易通过<em>我们</em>的服务器，在这种情况下，我们会在智能合约中检查 `msg.sender`。
 
 无论哪种方式，这都应该是一个有意识的设计决策，而不仅仅是没有考虑这个问题的结果。
 

@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-founders.json",
-  "generatedAt": "2026-10-21T21:37:57.214Z",
-  "rootHash": "969316148a0b",
+  "generatedAt": "2026-12-01T04:24:14.596Z",
+  "rootHash": "a82f95869242",
   "tree": {
-    "contentHash": "702191d6d30a",
-    "anchorHash": "361bb66ccdeb",
+    "contentHash": "7987324c832e",
+    "anchorHash": "0545a4c4613b",
     "children": {
       "page-founders-accelerators-alliance-terms-description": {
         "contentHash": "d694102bd620",
@@ -187,10 +187,6 @@
         "contentHash": "63e822d6f31f",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-founders-succeed-p1": {
-        "contentHash": "1cd5bbc9d835",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-founders-tag-accelerator": {
         "contentHash": "418f3fb67e12",
         "anchorHash": "e3b0c44298fc"
@@ -311,7 +307,6 @@
       "page-founders-rfpsearch-cta",
       "page-founders-rfpsearch-h3",
       "page-founders-rfpsearch-p",
-      "page-founders-succeed-p1",
       "page-founders-tag-accelerator",
       "page-founders-tag-audit-subsidies",
       "page-founders-tag-cohort-closed",
@@ -334,5 +329,5 @@
       "page-founders-title"
     ]
   },
-  "sourceCommitSha": "9c82bea6ad613e9a18800c759b53182ae5da2f03"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

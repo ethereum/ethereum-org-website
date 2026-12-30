@@ -8,7 +8,7 @@ Kuna njia nyingi za kuhifadhi taarifa moja kwa moja kwenye mnyororo wa vitalu, a
 
 - Blobs za EIP-4844
 - Data za mwito (Calldata)
-- Nje ya mnyororo na mifumo ya tabaka la 1 (l1)
+- Nje ya mnyororo na mifumo ya tabaka la 1 (L1)
 - "Msimbo" wa mkataba
 - Matukio
 - Hifadhi ya EVM
@@ -31,7 +31,7 @@ Kwa ujumla, usalama wa taarifa unajumuisha sifa tatu:
 
 - _Upatikanaji_, taarifa inapatikana kwa chombo chochote kilichoidhinishwa. Kwenye mnyororo wa vitalu, hii kwa kawaida hufikiwa kwa kuwa na taarifa inayopatikana kwenye kila [nodi kamili](https://ethereum.org/developers/docs/nodes-and-clients/#full-node).
 
-Suluhu tofauti hapa zote zina uadilifu bora, kwa sababu heshi huchapishwa kwenye tabaka la 1 (l1). Hata hivyo, zina hakikisho tofauti za upatikanaji.
+Suluhu tofauti hapa zote zina uadilifu bora, kwa sababu heshi huchapishwa kwenye tabaka la 1 (L1). Hata hivyo, zina hakikisho tofauti za upatikanaji.
 
 ## Matakwa ya awali {#prerequisites}
 
@@ -63,7 +63,7 @@ Data za mwito inarejelea baiti zinazotumwa kama sehemu ya muamala. Inahifadhiwa 
 
 Hii ndiyo njia ya bei nafuu zaidi ya kuweka data kwa kudumu kwenye mnyororo wa vitalu. Gharama kwa kila baiti ni gesi 4 za utekelezaji (ikiwa baiti ni sifuri) au gesi 16 (thamani nyingine yoyote). Ikiwa data imeshinikizwa, ambayo ni desturi ya kawaida, basi kila thamani ya baiti ina uwezekano sawa, kwa hivyo gharama ya wastani ni takriban gesi 15.95 kwa kila baiti.
 
-Wakati wa kuandika, bei ni Gwei 12/gesi na 2300 $/ETH, ambayo inamaanisha gharama ni takriban senti 45 kwa kila kilobaiti. Kwa sababu hii ilikuwa njia ya bei nafuu zaidi kabla ya EIP-4844, hii ndiyo njia ambayo mikusanyiko ilitumia kuhifadhi taarifa za muamala, ambazo zinahitaji kupatikana kwa ajili ya [changamoto za makosa](https://docs.optimism.io/stack/protocol/overview#fault-proofs), lakini hazihitaji kupatikana moja kwa moja mnyororoni.
+Wakati wa kuandika, bei ni Gwei 12/gesi na 2300 $/ETH, ambayo inamaanisha gharama ni takriban senti 45 kwa kila kilobaiti. Kwa sababu hii ilikuwa njia ya bei nafuu zaidi kabla ya EIP-4844, hii ndiyo njia ambayo mikusanyiko ilitumia kuhifadhi taarifa za muamala, ambazo zinahitaji kupatikana kwa ajili ya [changamoto za makosa](https://docs.optimism.io/op-stack/fault-proofs/explainer), lakini hazihitaji kupatikana moja kwa moja mnyororoni.
 
 Hizi hapa ni anwani za kuona miamala iliyochapishwa na baadhi ya mikusanyiko maarufu.
 
@@ -73,7 +73,7 @@ Hizi hapa ni anwani za kuona miamala iliyochapishwa na baadhi ya mikusanyiko maa
 | [Arbitrum](https://arbitrum.io/)     | [`0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6`](https://eth.blockscout.com/address/0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6) |
 | [Base](https://base.org/)            | [`0xFF00000000000000000000000000000000008453`](https://eth.blockscout.com/address/0xFF00000000000000000000000000000000008453) |
 
-## Nje ya mnyororo na mifumo ya tabaka la 1 (l1) {#offchain-with-l1-mechs}
+## Nje ya mnyororo na mifumo ya tabaka la 1 (L1) {#offchain-with-l1-mechs}
 
 Kulingana na mabadilishano yako ya usalama, inaweza kukubalika kuweka taarifa mahali pengine na kutumia mfumo unaohakikisha data inapatikana inapohitajika. Kuna mahitaji mawili ili hili lifanye kazi:
 
@@ -112,7 +112,7 @@ Jedwali hili linatoa muhtasari wa chaguzi tofauti, faida na hasara zake.
 | --------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | Blobs za EIP-4844              | Nje ya mnyororo            | Hakikisho la Ethereum kwa [\~siku 18](https://github.com/ethereum/consensus-specs/blob/master/specs/deneb/p2p-interface.md#configuration) | Heshi pekee ndiyo inapatikana                                           |                                                                         |
 | Data za mwito                    | Nje ya mnyororo            | Hakikisho la Ethereum milele (sehemu ya mnyororo wa vitalu)                                                                                | Inapatikana tu ikiwa imeandikwa kwenye mkataba, na kwenye muamala huo |
-| Nje ya mnyororo na mifumo ya tabaka la 1 (l1) | Nje ya mnyororo            | Hakikisho la "mhakiki mmoja mwaminifu" wakati wa kipindi cha changamoto                                                                        | Heshi pekee                                                        | Imehakikishwa na mfumo wa changamoto, tu wakati wa kipindi cha changamoto |
+| Nje ya mnyororo na mifumo ya tabaka la 1 (L1) | Nje ya mnyororo            | Hakikisho la "mhakiki mmoja mwaminifu" wakati wa kipindi cha changamoto                                                                        | Heshi pekee                                                        | Imehakikishwa na mfumo wa changamoto, tu wakati wa kipindi cha changamoto |
 | Msimbo wa mkataba               | Mnyororoni au nje ya mnyororo | Hakikisho la Ethereum milele (sehemu ya mnyororo wa vitalu)                                                                                | Ndiyo                                                              | Imeandikwa kwenye anwani "nasibu", haiwezi kuanza na `0xEF`                 |
 | Matukio                      | Mnyororoni             | Hakikisho la Ethereum milele (sehemu ya mnyororo wa vitalu)                                                                                | Hapana                                                               |
 | Hifadhi                     | Mnyororoni             | Hakikisho la Ethereum milele (sehemu ya mnyororo wa vitalu na hali ya sasa hadi ifutwe na kuandikwa upya)                                        | Ndiyo                                                              |

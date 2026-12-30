@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/ethereum-things-i-like-mariano-conti/index.md",
   "generatedAt": "2026-09-30T18:40:02.741Z",
-  "rootHash": "1e557d7518bb",
+  "rootHash": "94115ddcf6aa",
   "tree": {
-    "contentHash": "ecfab1177742",
-    "anchorHash": "ef4058f1626a",
+    "contentHash": "f44d128a17ab",
+    "anchorHash": "aef2adf709db",
     "children": {
       "frontmatter:title": {
         "contentHash": "faf0dd2c6539",
@@ -54,8 +54,8 @@
         "anchorHash": "b1cc2e711844"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "797ef3657a5f"
+        "contentHash": "797ef3657a5f",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "606994c2d021",

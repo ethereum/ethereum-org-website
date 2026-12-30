@@ -242,7 +242,11 @@ const CollectiblesCurrentYear = ({
         <p className="mt-2">{t("page-collectibles-code-content-desc")}</p>
         <Accordion type="single" collapsible>
           <AccordionItem value="item-1" className="mt-4">
-            <AccordionTrigger className="w-full justify-start !border-none !px-0 py-2 font-bold hover:bg-transparent [&[data-state=open]]:bg-transparent">
+            <AccordionTrigger
+              className="w-full justify-start !border-none !px-0 py-2 font-bold hover:bg-transparent [&[data-state=open]]:bg-transparent"
+              headingLevel="h4"
+              headingId="code-content-instructions"
+            >
               {t("page-collectibles-instructions-label")}
             </AccordionTrigger>
             <AccordionContent className="text-base">
@@ -273,7 +277,7 @@ const CollectiblesCurrentYear = ({
                   address && !developerBadge.owned && "[&_img]:grayscale"
                 )}
                 src={developerBadge.image}
-                alt="Developer badge" // TODO: extract intl
+                alt={t("page-collectibles-developer-badge-alt")}
                 href={developerBadge.link}
               >
                 <h4 className="text-lg">
@@ -309,7 +313,7 @@ const CollectiblesCurrentYear = ({
                   address && !writingBadge.owned && "[&_img]:grayscale"
                 )}
                 src={writingBadge.image}
-                alt="Writer badge" // TODO: extract intl
+                alt={t("page-collectibles-writing-badge-alt")}
                 href={writingBadge.link}
               >
                 <h4 className="text-lg">
@@ -338,7 +342,7 @@ const CollectiblesCurrentYear = ({
                     "[&_img]:grayscale"
                 )}
                 src={designBadge.image}
-                alt="Design / user testing badge" // TODO: extract intl
+                alt={t("page-collectibles-design-badge-alt")}
                 href={designBadge.link}
               >
                 <h4 className="text-lg">
@@ -379,7 +383,7 @@ const CollectiblesCurrentYear = ({
               <HighlightCardBody
                 href={translationBadge.link}
                 src={translationBadge.image}
-                alt="Translations"
+                alt={t("page-collectibles-translations-badge-alt")}
                 className={cn(
                   address && !translationBadge.owned && "[&_img]:grayscale"
                 )}
@@ -428,7 +432,11 @@ const CollectiblesCurrentYear = ({
 
         <Accordion type="single" collapsible>
           <AccordionItem value="item-1" className="mt-4">
-            <AccordionTrigger className="w-full justify-start !border-none !px-0 py-2 font-bold hover:bg-transparent [&[data-state=open]]:bg-transparent">
+            <AccordionTrigger
+              className="w-full justify-start !border-none !px-0 py-2 font-bold hover:bg-transparent [&[data-state=open]]:bg-transparent"
+              headingLevel="h4"
+              headingId="social-instructions"
+            >
               {t("page-collectibles-instructions-label")}
             </AccordionTrigger>
             <AccordionContent className="text-base">

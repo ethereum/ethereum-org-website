@@ -102,14 +102,12 @@ El ecosistema de Ethereum tiene la misión de financiar bienes públicos y proye
 
 - [Trabajos en ethereum.org](/about/#open-jobs)
 - [Bolsa de trabajo de la Fundación Ethereum](https://jobs.ashbyhq.com/ethereum-foundation)
-- [JobStash](https://jobstash.xyz)
 - [Bolsa de trabajo de Ethereum](https://www.ethereumjobboard.com/)
 - [Trabajos en criptomonedas](https://cryptocurrencyjobs.co/ethereum/)
 - [Carreras en ConsenSys](https://consensys.net/careers/)
 - [Lista de trabajos cripto](https://cryptojobslist.com/ethereum-jobs)
 - [Bolsa de trabajo de Bankless](https://www.bankless.com/jobs)
 - [Trabajos en Web3](https://web3.career)
-- [Web3 Army](https://web3army.xyz/)
 - [Trabajos en Crypto Valley](https://cryptovalley.jobs/)
 - [Trabajos en Ethereum](https://startup.jobs/ethereum-jobs)
 

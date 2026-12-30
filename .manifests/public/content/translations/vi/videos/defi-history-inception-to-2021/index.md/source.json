@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/defi-history-inception-to-2021/index.md",
   "generatedAt": "2026-09-30T18:36:40.040Z",
-  "rootHash": "c5d3339ec2a1",
+  "rootHash": "48e17e56d8ff",
   "tree": {
-    "contentHash": "e18864719f56",
-    "anchorHash": "a31f1aa2592e",
+    "contentHash": "515f5e0ac0e8",
+    "anchorHash": "dbb847d5ffe3",
     "children": {
       "frontmatter:title": {
         "contentHash": "b77029ee0134",
@@ -54,8 +54,8 @@
         "anchorHash": "4198f4149a33"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "21915b9129ef"
+        "contentHash": "21915b9129ef",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "82a7a9bb6daa",

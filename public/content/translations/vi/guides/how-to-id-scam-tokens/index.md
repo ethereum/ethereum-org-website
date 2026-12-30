@@ -73,17 +73,17 @@ Cách tốt nhất để tránh điều này là kiểm tra cẩn thận URL c�
 
 Các token lừa đảo thường có các pool thanh khoản rất nhỏ, nếu có, bởi vì những kẻ lừa đảo không muốn mạo hiểm với tài sản thật. Ví dụ, pool Uniswap `ARB`/`ETH` nắm giữ khoảng một triệu đô la ([xem tại đây để biết giá trị cập nhật](https://app.uniswap.org/explore#/pools/0x755e5a186f0469583bd2e80d1216e02ab88ec6ca)) và việc mua hoặc bán một lượng nhỏ sẽ không làm thay đổi giá:
 
-![Buying a legitimate token](./uniswap-real.png)
+![Mua một token hợp pháp](./uniswap-real.png)
 
 Nhưng khi bạn cố gắng mua token lừa đảo `wARB`, ngay cả một giao dịch mua rất nhỏ cũng sẽ làm thay đổi giá hơn 90%:
 
-![Buying a scam token](./uniswap-scam.png)
+![Mua một token lừa đảo](./uniswap-scam.png)
 
 Đây là một bằng chứng khác cho chúng ta thấy `wARB` không có khả năng là một token hợp pháp.
 
 3. **Tra cứu trên Etherscan**. Rất nhiều token lừa đảo đã được cộng đồng xác định và báo cáo. Những token như vậy được [đánh dấu trên Etherscan](https://info.etherscan.com/etherscan-token-reputation/). Mặc dù Etherscan không phải là một nguồn sự thật có thẩm quyền (bản chất của các mạng phi tập trung là không thể có một nguồn có thẩm quyền về tính hợp pháp), nhưng các token được Etherscan xác định là lừa đảo thì rất có khả năng là lừa đảo.
 
-   ![Scam token in Etherscan](./etherscan-scam.png)
+   ![Token lừa đảo trên Etherscan](./etherscan-scam.png)
 
 ## Kết luận {#conclusion}
 

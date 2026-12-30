@@ -25,7 +25,7 @@ Cơ chế đằng sau bằng chứng công việc (PoW) là một bước đột
 
 ### Bitcoin Như Một Hệ Thống Chuyển Đổi Trạng Thái {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![Chuyển đổi trạng thái Ethereum](./ethereum-state-transition.png)
 
 Từ quan điểm kỹ thuật, sổ cái của một loại tiền mã hóa như Bitcoin có thể được coi là một hệ thống chuyển đổi trạng thái, trong đó có một "trạng thái" bao gồm tình trạng sở hữu của tất cả các bitcoin hiện có và một "hàm chuyển đổi trạng thái" nhận vào một trạng thái và một giao dịch rồi xuất ra một trạng thái mới là kết quả. Ví dụ, trong một hệ thống ngân hàng tiêu chuẩn, trạng thái là một bảng cân đối kế toán, một giao dịch là một yêu cầu chuyển $X từ A sang B, và hàm chuyển đổi trạng thái sẽ giảm giá trị trong tài khoản của A đi $X và tăng giá trị trong tài khoản của B lên $X. Nếu tài khoản của A có ít hơn $X ngay từ đầu, hàm chuyển đổi trạng thái sẽ trả về một lỗi. Do đó, người ta có thể định nghĩa một cách chính thức:
 
@@ -73,7 +73,7 @@ Nửa đầu của bước đầu tiên ngăn người gửi giao dịch chi ti�
 
 ### Khai thác {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![Các khối Ethereum](./ethereum-blocks.png)
 
 Nếu chúng ta có quyền truy cập vào một dịch vụ tập trung đáng tin cậy, hệ thống này sẽ rất dễ triển khai; nó có thể được lập trình chính xác như mô tả, sử dụng ổ cứng của một máy chủ tập trung để theo dõi trạng thái. Tuy nhiên, với Bitcoin, chúng ta đang cố gắng xây dựng một hệ thống tiền tệ phi tập trung, vì vậy chúng ta sẽ cần kết hợp hệ thống giao dịch trạng thái với một hệ thống đồng thuận để đảm bảo rằng mọi người đều đồng ý về thứ tự của các giao dịch. Quá trình đồng thuận phi tập trung của Bitcoin yêu cầu các nút trong mạng lưới liên tục cố gắng tạo ra các gói giao dịch được gọi là "khối". Mạng lưới được thiết kế để tạo ra khoảng một khối mỗi mười phút, với mỗi khối chứa một dấu thời gian, một nonce, một tham chiếu đến (tức là mã băm của) khối trước đó và một danh sách tất cả các giao dịch đã diễn ra kể từ khối trước đó. Theo thời gian, điều này tạo ra một "chuỗi khối" liên tục, không ngừng phát triển, liên tục cập nhật để đại diện cho trạng thái mới nhất của sổ cái Bitcoin.
 
@@ -103,7 +103,7 @@ Khi bước (1) đã diễn ra, sau vài phút, một thợ đào nào đó sẽ
 
 ### Cây Merkle {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![SPV trong Bitcoin](./spv-bitcoin.png)
 
 _Trái: chỉ cần trình bày một số lượng nhỏ các nút trong cây Merkle là đủ để đưa ra bằng chứng về tính hợp lệ của một nhánh._
 
@@ -186,7 +186,7 @@ Lưu ý rằng hạn mức Gas được chỉ định bởi một giao dịch ho
 
 ### Hàm chuyển đổi trạng thái Ethereum {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![Chuyển đổi trạng thái ether](./ether-state-transition.png)
 
 Hàm chuyển đổi trạng thái Ethereum, `APPLY(S,TX) -> S'` có thể được định nghĩa như sau:
 
@@ -231,7 +231,7 @@ Mô hình thực thi chính thức của mã EVM đơn giản một cách đáng
 
 ### Chuỗi khối và Khai thác {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![Sơ đồ áp dụng khối Ethereum](./ethereum-apply-block-diagram.png)
 
 Chuỗi khối Ethereum về nhiều mặt tương tự như chuỗi khối Bitcoin, mặc dù nó có một số điểm khác biệt. Sự khác biệt chính giữa Ethereum và Bitcoin liên quan đến kiến trúc chuỗi khối là, không giống như Bitcoin, các khối Ethereum chứa một bản sao của cả danh sách giao dịch và trạng thái gần đây nhất. Ngoài ra, hai giá trị khác là số khối và độ khó cũng được lưu trữ trong khối. Thuật toán xác thực khối cơ bản trong Ethereum như sau:
 
@@ -447,7 +447,7 @@ Mô hình phát hành sẽ như sau:
 
 #### Tốc độ tăng trưởng nguồn cung dài hạn (phần trăm) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![Lạm phát Ethereum](./ethereum-inflation.png)
 
 _Mặc dù phát hành tiền tệ tuyến tính, giống như Bitcoin theo thời gian, tốc độ tăng trưởng nguồn cung vẫn có xu hướng tiến về 0._
 

@@ -41,6 +41,8 @@ Abstrakce účtu to řeší pomocí chytrého kontraktu, který drží aktiva a 
 
 Do peněženky lze například přidat záložní klíče, což umožňuje výměnu klíče v případě kompromitace primárního klíče. Každý klíč může být zabezpečen jinak nebo distribuován mezi důvěryhodné osoby, což výrazně zvyšuje bezpečnost. Další pravidla peněženky mohou zmírnit škody způsobené odhalením klíče, například vyžadováním více podpisů pro transakce s vysokou hodnotou nebo omezením transakcí na důvěryhodné adresy.
 
+Jedním z pravidel, které může chytrý účet změnit, je způsob kontroly podpisu. Účet by například mohl přijmout novou metodu podepisování a zároveň si zachovat stejnou adresu. Starší klíč, který má stále oprávnění přesouvat prostředky, zůstává způsobem přístupu. [Jak Ethereum připravuje účty na kvantové počítače](/roadmap/security/quantum-resistance/#protecting-accounts).
+
 ## Lepší uživatelský zážitek {#better-user-experience}
 
 Abstrakce účtu výrazně zlepšuje uživatelský zážitek a bezpečnost tím, že podporuje peněženky s chytrými kontrakty na úrovni protokolu. Vývojáři mohou volně inovovat a zlepšovat sdružování transakcí pro vyšší rychlost a efektivitu. Jednoduché swapy se mohou stát operacemi na jedno kliknutí, což výrazně usnadňuje používání.
@@ -53,17 +55,20 @@ V současné době je implementace peněženek s chytrými kontrakty náročná,
 
 ### EIP-4337: Abstrakce účtu bez změn protokolu {#eip-4337-account-abstraction-without-protocol-changes}
 
-EIP-4337 umožňuje nativní podporu peněženek s chytrými kontrakty bez úpravy základního protokolu Etherea. Zavádí objekty `UserOperation`, které validátoři shromažďují do transakčních balíčků, což zjednodušuje vývoj peněženek. Kontrakt EntryPoint pro EIP-4337 byl nasazen na Ethereum Mainnet 1. března 2023 a usnadnil vytvoření více než 26 milionů chytrých peněženek a 170 milionů UserOperations.
+[ERC-4337](https://eips.ethereum.org/EIPS/eip-4337) umožňuje peněženky s chytrými kontrakty bez změny základního protokolu Etherea. Uživatelé odesílají objekty `UserOperation`, které bundlery balí do transakcí pro zahrnutí do bloku. Kontrakt EntryPoint pro ERC-4337 byl poprvé nasazen na Ethereum Mainnet v březnu 2023.
 
 ## Současný pokrok {#current-progress}
 
-V rámci upgradu Pectra sítě Ethereum je EIP-7702 naplánován na 7. května 2025. EIP-4337 byl široce přijat, [přičemž bylo nasazeno více než 26 milionů chytrých účtů a zpracováno více než 170 milionů UserOperations](https://www.bundlebear.com/erc4337-overview/all).
+[EIP-7702](/roadmap/pectra/7702/) byl spuštěn s upgradem Pectra 7. května 2025, což umožňuje stávajícím EOA používat kód chytrých kontraktů. EIP-4337 byl široce přijat; [nástěnka adopce ERC-4337](https://www.bundlebear.com/erc4337-overview/all) sleduje aktuální využití.
+
+Dalším krokem jsou [rámcové transakce](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), které umožňují účtu, aby se sám rozhodl, co se počítá jako platná transakce a jak je placen její gas. Rámcové transakce jsou v současné době naplánovány pro upgrade Hegotá, který zatím nemá datum aktivace.
 
 ## Další čtení {#further-reading}
 
 - [erc4337.io](https://docs.erc4337.io/)
 - [Dokumentace k EIP-4337](https://eips.ethereum.org/EIPS/eip-4337)
 - [Dokumentace k EIP-7702](https://eips.ethereum.org/EIPS/eip-7702)
+- [Dokumentace k EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)
 - [Přehled adopce ERC-4337](https://www.bundlebear.com/erc4337-overview/all)
 - [Vitalikova „Cesta k abstrakci účtu“](https://notes.ethereum.org/@vbuterin/account_abstraction_roadmap#Transaction-inclusion-lists)
 - [Vitalikův blog o peněženkách se sociální obnovou](https://vitalik.eth.limo/general/2021/01/11/recovery.html)

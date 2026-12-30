@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/why-privacy-matters/index.md",
   "generatedAt": "2026-07-23T00:37:03.838Z",
-  "rootHash": "e4bda4e67e7f",
+  "rootHash": "03248fd2ce53",
   "tree": {
-    "contentHash": "2310bbf759bf",
-    "anchorHash": "4529f6d26605",
+    "contentHash": "c207996bfe47",
+    "anchorHash": "e9bd40cd0a6a",
     "children": {
       "frontmatter:title": {
         "contentHash": "49909f69c8ef",
@@ -54,8 +54,8 @@
         "anchorHash": "0665fb3c9b40"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "54a57c3147c4"
+        "contentHash": "54a57c3147c4",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "b268c3fb3357",

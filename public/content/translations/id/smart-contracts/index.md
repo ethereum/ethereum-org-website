@@ -1,7 +1,7 @@
 ---
 title: Pengantar kontrak pintar
 metaTitle: "Kontrak pintar: Apa itu dan apa manfaatnya"
-description: Pengantar non-teknis tentang kontrak pintar
+description: Apa itu kontrak pintar? Pengantar non-teknis tentang program yang berjalan di Ethereum dan menggerakkan aplikasi seperti DeFi, NFT, dan DAO tanpa perantara.
 lang: id
 ---
 
@@ -27,15 +27,17 @@ Contoh konyol ini mengilustrasikan masalah dengan perjanjian non-pintar apa pun.
 
 ## Mesin penjual otomatis digital {#vending-machine}
 
-Metafora sederhana untuk kontrak pintar adalah mesin penjual otomatis, yang bekerja agak mirip dengan kontrak pintar - masukan spesifik menjamin keluaran yang telah ditentukan sebelumnya.
+Metafora sederhana untuk kontrak pintar adalah mesin penjual otomatis, yang bekerja agak mirip dengan kontrak pintar - input tertentu menjamin output yang telah ditentukan sebelumnya.
 
 - Anda memilih produk
 - Mesin penjual otomatis menampilkan harga
-- Anda membayar harganya
+- Anda membayar harga tersebut
 - Mesin penjual otomatis memverifikasi bahwa Anda membayar jumlah yang tepat
 - Mesin penjual otomatis memberikan barang Anda
 
 Mesin penjual otomatis hanya akan mengeluarkan produk yang Anda inginkan setelah semua persyaratan terpenuhi. Jika Anda tidak memilih produk atau memasukkan cukup uang, mesin penjual otomatis tidak akan mengeluarkan produk Anda.
+
+<VendingMachineDiagram />
 
 ## Eksekusi otomatis {#automation}
 

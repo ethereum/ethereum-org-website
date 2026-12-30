@@ -6,7 +6,7 @@ lang: zh
 
 智能合约非常灵活，能够控制大量的价值和数据，同时基于部署在区块链上的代码运行不可变的逻辑。这创造了一个充满活力的无须信任和去中心化应用生态系统，与传统系统相比，它们提供了许多优势。它们也为那些试图通过利用智能合约中的漏洞来获利的攻击者提供了机会。
 
-像[以太坊](/)这样的公共区块链进一步使保护智能合约安全的问题复杂化。部署的合约代码_通常_无法更改以修补安全漏洞，而从智能合约中窃取的资产极难追踪，并且由于不可变性，大部分无法追回。
+像[以太坊](/)这样的公共区块链进一步使保护智能合约安全的问题复杂化。部署的合约代码<em>通常</em>无法更改以修补安全漏洞，而从智能合约中窃取的资产极难追踪，并且由于不可变性，大部分无法追回。
 
 尽管数据各不相同，但据估计，由于智能合约中的安全缺陷而被盗或丢失的价值总额轻而易举地超过了 10 亿美元。这包括一些备受瞩目的事件，例如 [DAO 黑客攻击](https://hackingdistributed.com/2016/06/18/analysis-of-the-dao-exploit/)（被盗 360 万个 ETH，按今天的价格计算价值超过 10 亿美元）、[Parity 多重签名钱包黑客攻击](https://www.coindesk.com/markets/2017/07/19/30-million-ether-reported-stolen-due-to-parity-wallet-breach)（黑客窃取了 3000 万美元）以及 [Parity 冻结钱包问题](https://www.theguardian.com/technology/2017/nov/08/cryptocurrency-300m-dollars-stolen-bug-ether)（价值超过 3 亿美元的 ETH 被永久锁定）。
 
@@ -78,7 +78,7 @@ contract VendingMachine {
 
 不幸的是，如果单独使用，单元测试在提高智能合约安全性方面效果甚微。单元测试可能证明函数对于模拟数据执行正确，但单元测试的有效性仅取决于编写的测试。这使得很难检测到可能破坏智能合约安全性的遗漏边缘情况和漏洞。
 
-更好的方法是将单元测试与使用[静态和动态分析](/developers/docs/smart-contracts/testing/#static-dynamic-analysis)执行的基于属性的测试相结合。静态分析依赖于底层表示，例如[控制流图](https://en.wikipedia.org/wiki/Control-flow_graph)和[抽象语法树](https://deepsource.io/glossary/ast/)，来分析可达的程序状态和执行路径。同时，动态分析技术（例如[智能合约模糊测试](https://www.cyfrin.io/blog/smart-contract-fuzzing-and-invariants-testing-foundry)）使用随机输入值执行合约代码，以检测违反安全属性的操作。
+更好的方法是将单元测试与使用[静态和动态分析](/developers/docs/smart-contracts/testing/#property-based-testing-for-smart-contracts)执行的基于属性的测试相结合。静态分析依赖于底层表示，例如[控制流图](https://en.wikipedia.org/wiki/Control-flow_graph)和[抽象语法树](https://deepsource.io/glossary/ast/)，来分析可达的程序状态和执行路径。同时，动态分析技术（例如[智能合约模糊测试](https://www.cyfrin.io/blog/smart-contract-fuzzing-and-invariants-testing-foundry)）使用随机输入值执行合约代码，以检测违反安全属性的操作。
 
 [形式化验证](/developers/docs/smart-contracts/formal-verification)是另一种验证智能合约中安全属性的技术。与常规测试不同，形式化验证可以最终证明智能合约中不存在错误。这是通过创建一个捕获所需安全属性的形式化规范，并证明合约的形式化模型遵守该规范来实现的。
 
@@ -99,7 +99,7 @@ contract VendingMachine {
 
 建立漏洞赏金计划是实施外部代码审查的另一种方法。漏洞赏金是给予发现应用程序漏洞的个人（通常是白帽黑客）的财务奖励。
 
-如果使用得当，漏洞赏金会激励黑客社区的成员检查你的代码是否存在严重缺陷。一个真实的例子是“无限金钱漏洞”，该漏洞本可以让攻击者在 [Optimism](https://www.optimism.io/)（一个在以太坊上运行的[二层网络 (l2)](/layer-2/) 协议）上创建无限数量的以太币。幸运的是，一位白帽黑客[发现了这个缺陷](https://www.saurik.com/optimism.html)并通知了团队，[在此过程中获得了巨额奖金](https://cryptoslate.com/critical-bug-in-ethereum-l2-optimism-2m-bounty-paid/)。
+如果使用得当，漏洞赏金会激励黑客社区的成员检查你的代码是否存在严重缺陷。一个真实的例子是“无限金钱漏洞”，该漏洞本可以让攻击者在 [Optimism](https://www.optimism.io/)（一个在以太坊上运行的[二层网络 (L2)](/layer-2/) 协议）上创建无限数量的以太币。幸运的是，一位白帽黑客[发现了这个缺陷](https://www.saurik.com/optimism.html)并通知了团队，[在此过程中获得了巨额奖金](https://cryptoslate.com/critical-bug-in-ethereum-l2-optimism-2m-bounty-paid/)。
 
 一个有用的策略是根据面临风险的资金数额按比例设置漏洞赏金计划的奖金。这种被称为“[可扩展漏洞赏金](https://medium.com/immunefi/a-defi-security-standard-the-scaling-bug-bounty-9b83dfdc1ba7)”的方法为个人提供了财务激励，鼓励他们负责任地披露漏洞而不是利用它们。
 
@@ -129,7 +129,7 @@ contract VendingMachine {
 
 虽然以太坊智能合约默认是不可变的，但可以通过使用升级模式来实现某种程度的可变性。在严重缺陷导致旧合约无法使用且部署新逻辑是最可行选择的情况下，升级合约是必要的。
 
-合约升级机制的工作方式各不相同，但“代理模式”是升级智能合约的更流行方法之一。[代理模式](https://www.cyfrin.io/blog/upgradeable-proxy-smart-contract-pattern)将应用程序的状态和逻辑拆分到_两个_合约中。第一个合约（称为“代理合约”）存储状态变量（例如，用户余额），而第二个合约（称为“逻辑合约”）保存用于执行合约函数的代码。
+合约升级机制的工作方式各不相同，但“代理模式”是升级智能合约的更流行方法之一。[代理模式](https://www.cyfrin.io/blog/upgradeable-proxy-smart-contract-pattern)将应用程序的状态和逻辑拆分到<em>两个</em>合约中。第一个合约（称为“代理合约”）存储状态变量（例如，用户余额），而第二个合约（称为“逻辑合约”）保存用于执行合约函数的代码。
 
 账户与代理合约交互，代理合约使用 [`delegatecall()`](https://docs.soliditylang.org/en/v0.8.16/introduction-to-smart-contracts.html?highlight=delegatecall#delegatecall-callcode-and-libraries) 底层调用将所有函数调用分派给逻辑合约。与常规消息调用不同，`delegatecall()` 确保在逻辑合约地址运行的代码在调用合约的上下文中执行。这意味着逻辑合约将始终写入代理的存储（而不是其自己的存储），并且保留了 `msg.sender` 和 `msg.value` 的原始值。
 
@@ -262,7 +262,7 @@ contract Victim {
 2. 将资金发送到调用地址
 3. 将其余额重置为 0，防止用户进行额外的提款
 
-`Victim` 合约中的 `withdraw()` 函数遵循“检查-交互-效果”模式。它_检查_执行所需的条件是否满足（即用户有正的 ETH 余额），并通过将 ETH 发送到调用者的地址来执行_交互_，然后再应用交易的_效果_（即减少用户的余额）。
+`Victim` 合约中的 `withdraw()` 函数遵循“检查-交互-效果”模式。它<em>检查</em>执行所需的条件是否满足（即用户有正的 ETH 余额），并通过将 ETH 发送到调用者的地址来执行<em>交互</em>，然后再应用交易的<em>效果</em>（即减少用户的余额）。
 
 如果从外部拥有账户 (EOA) 调用 `withdraw()`，该函数将按预期执行：`msg.sender.call.value()` 将 ETH 发送给调用者。但是，如果 `msg.sender` 是一个智能合约账户调用 `withdraw()`，使用 `msg.sender.call.value()` 发送资金也将触发存储在该地址的代码运行。
 
@@ -289,7 +289,7 @@ contract Victim {
 2. 将 1 ETH 存入 Victim 合约
 3. 提取存储在智能合约中的 1 ETH
 
-这里没有什么问题，除了 `Attacker` 有另一个函数，如果传入的 `msg.sender.call.value` 剩余的 Gas 超过 40,000，它会再次调用 `Victim` 中的 `withdraw()`。这使得 `Attacker` 能够重入 `Victim` 并在第一次调用 `withdraw` 完成_之前_提取更多资金。循环如下所示：
+这里没有什么问题，除了 `Attacker` 有另一个函数，如果传入的 `msg.sender.call.value` 剩余的 Gas 超过 40,000，它会再次调用 `Victim` 中的 `withdraw()`。这使得 `Attacker` 能够重入 `Victim` 并在第一次调用 `withdraw` 完成<em>之前</em>提取更多资金。循环如下所示：
 
 ```solidity
 - Attacker's EOA calls `Attacker.beginAttack()` with 1 ETH
@@ -323,7 +323,7 @@ contract NoLongerAVictim {
 }
 ```
 
-该合约对用户的余额执行_检查_，应用 `withdraw()` 函数的_效果_（通过将用户的余额重置为 0），然后继续执行_交互_（将 ETH 发送到用户的地址）。这确保了合约在外部调用之前更新其存储，从而消除了促成第一次攻击的重入条件。`Attacker` 合约仍然可以回调 `NoLongerAVictim`，但由于 `balances[msg.sender]` 已设置为 0，额外的提款将抛出错误。
+该合约对用户的余额执行<em>检查</em>，应用 `withdraw()` 函数的<em>效果</em>（通过将用户的余额重置为 0），然后继续执行<em>交互</em>（将 ETH 发送到用户的地址）。这确保了合约在外部调用之前更新其存储，从而消除了促成第一次攻击的重入条件。`Attacker` 合约仍然可以回调 `NoLongerAVictim`，但由于 `balances[msg.sender]` 已设置为 0，额外的提款将抛出错误。
 
 另一个选择是使用互斥锁（通常描述为“mutex”），它锁定合约状态的一部分，直到函数调用完成。这是使用一个布尔变量来实现的，该变量在函数执行之前设置为 `true`，并在调用完成后恢复为 `false`。如下面的示例所示，使用互斥锁可以保护函数在原始调用仍在处理时免受递归调用的影响，从而有效地阻止重入。
 
@@ -435,7 +435,7 @@ contract Attack {
 
 ##### 如何防止整数下溢和溢出
 
-从 0.8.0 版本开始，Solidity 编译器拒绝导致整数下溢和溢出的代码。但是，使用较低编译器版本编译的合约应该对涉及算术运算的函数执行检查，或者使用检查下溢/溢出的库（例如 [SafeMath](https://docs.openzeppelin.com/contracts/2.x/api/math)）。
+从 0.8.0 版本开始，Solidity 编译器拒绝导致整数下溢和溢出的代码。但是，使用较低编译器版本编译的合约应该对涉及算术运算的函数执行检查，或者使用检查下溢/溢出的库（例如 [SafeMath](https://docs.openzeppelin.com/contracts/3.x/api/math)）。
 
 #### 预言机操纵 {#oracle-manipulation}
 
@@ -463,9 +463,9 @@ DEX 价格通常是准确的，这在很大程度上归功于套利者恢复了�
 
 - **[形式化验证工具](/developers/docs/smart-contracts/formal-verification/#formal-verification-tools)** - _用于验证智能合约功能正确性并检查不变量的工具。_
 
-- **[智能合约审计服务](/developers/docs/smart-contracts/testing/#smart-contract-auditing-services)** - _为以太坊开发项目提供智能合约审计服务的组织列表。_
+- **[智能合约审计服务](#smart-contract-auditing-services)** - _为以太坊开发项目提供智能合约审计服务的组织列表。_
 
-- **[漏洞赏金平台](/developers/docs/smart-contracts/testing/#bug-bounty-platforms)** - _用于协调漏洞赏金并奖励负责任地披露智能合约中严重漏洞的平台。_
+- **[漏洞赏金平台](#bug-bounty-platforms)** - _用于协调漏洞赏金并奖励负责任地披露智能合约中严重漏洞的平台。_
 
 - **[Fork Checker](https://forkchecker.hashex.org/)** - _一个免费的在线工具，用于检查有关分叉合约的所有可用信息。_
 
@@ -565,9 +565,7 @@ DEX 价格通常是准确的，这在很大程度上归功于套利者恢复了�
 
 - [如何编写安全的智能合约](/developers/tutorials/secure-development-workflow/)
 
-- [如何使用斯莱瑟查找智能合约漏洞](/developers/tutorials/how-to-use-slither-to-find-smart-contract-bugs/)
-
-- [如何使用曼蒂科尔查找智能合约漏洞](/developers/tutorials/how-to-use-manticore-to-find-smart-contract-bugs/)
+- [如何使用 Slither 寻找智能合约漏洞](/developers/tutorials/how-to-use-slither-to-find-smart-contract-bugs/)
 
 - [智能合约安全指南](/developers/tutorials/smart-contract-security-guidelines/)
 

@@ -29,7 +29,7 @@ Dijital feodalizm: İçeriği siz yaratırsınız, toplulukları siz kurarsını
 
 Şartları değişir. Sizin emeğiniz yok olur. 
 
-![A video game explorer character standing at a blocked door](./tarrance-image-1.png)
+![Kapalı bir kapının önünde duran bir video oyunu kaşif karakteri](./tarrance-image-1.png)
 
 Dijital feodalizm hiçbir yerde oyun dünyasındaki kadar belirgin değildir.
 
@@ -37,13 +37,13 @@ Oyun yayıncısı Ubisoft, The Crew'u kapattığında, oyunu satın alan herkesi
 
 Oyuncuların artık canına tak ettiği için ['Oyunları Öldürmeyi Durdurun' (Stop Killing Games) hareketi](https://en.wikipedia.org/wiki/Stop_Killing_Games) var. 
 
-![Screenshot of video game with the user's access revoked](./tarrance-2.png)
+![Kullanıcı erişiminin iptal edildiği video oyunu ekran görüntüsü](./tarrance-2.png)
 
 Bu, Ethereum'un efsanevi köken hikayesinin bir parçasıdır.
 
 Blizzard, Vitalik Buterin'in (Ethereum'un kurucu ortağı) World of Warcraft karakterini zayıflattığında (nerf), o tehlikenin farkına vardı: Merkezi kontrol, inşa ettiğiniz her şeyin bir heves uğruna yok edilebileceği anlamına gelir. 
 
-![A video game explorer character looking at runes](./tarrance-3.png) 
+![Rünlere bakan bir video oyunu kaşif karakteri](./tarrance-3.png) 
 
 Oyunlar hayatta kalsa bile, inşa ettiğiniz her şey risk altındadır.
 
@@ -59,7 +59,7 @@ Star Wars Galaxies oyunu kapandığında, binlerce kişi 14 yıllık topluluklar
 
 Havai fişekler yakıp veda ettiler. Bu, inşa ettikleri ve sevdikleri ama asla sahip olamadıkları bir dünyanın cenazesiydi. 
 
-![Screenshot of the game landscape and community during the Star Wars Galaxies game shut down in-game event](./tarrance-4.png) 
+![Star Wars Galaxies oyununun kapatılmasına dair oyun içi olay sırasında oyun manzarasının ve topluluğun ekran görüntüsü](./tarrance-4.png) 
 
 ## Oyuncular kendi dünyalarını kontrol ettiğinde ne olur? {#what-happens-when-players-control-their-worlds}
 
@@ -69,7 +69,7 @@ Bu, dijital feodalizmin sonu ve yeni bir toplumsal sözleşmenin başlangıcıd�
 
 Dijital bir Haklar Bildirgesi.
 
-![Illusration of the digital declaration of rights](./tarrance-5.png) 
+![Dijital haklar bildirgesi illüstrasyonu](./tarrance-5.png) 
 
 [Zincir içi oyunların](/gaming/) ruhu, açık kaynağın ruhudur.
 
@@ -77,13 +77,13 @@ Unity, Çalışma Zamanı Ücretleri (Runtime Fees) ile oyun geliştiricilerine 
 
 Şimdi [Dojo](https://dojoengine.org/) gibi zincir içi motorlar, oyun stüdyolarına oyunları merkezi sunucularda yayınlamaya bir alternatif sunuyor.
 
-![Screenshot of a campaign image with text 'The unity runtime fee is dead'](./tarrance-6.png) 
+![Üzerinde 'The unity runtime fee is dead' yazan bir kampanya görselinin ekran görüntüsü](./tarrance-6.png) 
 
 Richard Garfield, Hasbro'nun ilk milyar dolarlık markası olan *Magic: The Gathering*'i yarattı. 
 
 Şimdi ise oyuncuların "biz resmi olarak desteklemeyi bıraktıktan sonra bile bu oyunları oynamaya devam edebilmeleri" için zincir içi oyunlar geliştiriyor.
 
-![Image of a deck of Magic: The Gathering cards](./tarrance-7.png) 
+![Bir deste Magic: The Gathering kartı görseli](./tarrance-7.png) 
 
 Her şey [Dom Hofmann'ın](https://domhofmann.com/) [Loot projesiyle](https://www.lootproject.com/) başladı.
 
@@ -93,7 +93,7 @@ Her şey [Dom Hofmann'ın](https://domhofmann.com/) [Loot projesiyle](https://ww
 - [Cartridge](https://cartridge.gg/) gibi geliştiriciler bunu gerçeğe dönüştürdü.
 - [Dojo](https://dojoengine.org/) gibi motorlar dünyaları varsayılan olarak açık hale getiriyor.
 
-![Loot NFT bag listing eight items: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
+![Sekiz öğeyi listeleyen Loot NFT çantası: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
 
 Dijital feodalizmden kaçmanın nasıl bir his olduğunu bilmek istiyorsanız, sadece benim sözüme güvenmeyin.
 
@@ -101,7 +101,7 @@ Dijital feodalizmden kaçmanın nasıl bir his olduğunu bilmek istiyorsanız, s
 
 Bahsettiğim gelecek mi? Şu an yayında.
 
-![Screenshot of the Loot Survivor video game picturing a knight fighting a monster](./tarrance-9.png) 
+![Bir canavarla savaşan bir şövalyeyi gösteren Loot Survivor video oyunu ekran görüntüsü](./tarrance-9.png) 
 
 ## Kriptoyu görünmez kılmak {#making-crypto-disappear}
 
@@ -149,7 +149,7 @@ Oyun sunucuları kapandığında, eşsiz dünyalar ve kültürler kül olup gide
 
 Yangın kaçınılmazdı. Merkeziyetçilik ise bir seçimdi. 
 
-![Illustration of books burning](./tarrance-10.png) 
+![Yanan kitapların illüstrasyonu](./tarrance-10.png) 
 
 Zincir içi oyunlar inşa etmek, dünyalarınız için daha güvenli bir kasa inşa etmek değildir.
 
@@ -157,7 +157,7 @@ Bu onlara bir matbaa vermektir: Aynı anda her yerde var olma gücü.
 
 Kopyalanan, genişletilen, yeniden inşa edilen, korunan; tek bir kapının ardına kilitlenmeyen bir güç. 
 
-![Illustration of a world map with glowing nodes connecting across the countries](./tarrance-11.png) 
+![Ülkeler arasında birbirine bağlanan parlayan düğümlerin olduğu dünya haritası illüstrasyonu](./tarrance-11.png) 
 
 Kod zincir içi olduğunda:
 
@@ -179,7 +179,7 @@ Kendi dünyanıza sahip olduğunuzda, değer sizden değil, sizin aracılığın
 
 Bu sadece daha iyi bir oyun deneyimi değil. Bu özgürlüktür. 
 
-![A video game explorer character looking out at the glowing earth in a night sky full of earth planets](./tarrance-12.png) 
+![Dünya gezegenleriyle dolu bir gece gökyüzünde parlayan Dünya'ya bakan bir video oyunu kaşif karakteri](./tarrance-12.png) 
 
 <Divider />
 

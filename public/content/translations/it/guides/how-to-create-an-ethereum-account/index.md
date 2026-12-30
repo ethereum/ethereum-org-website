@@ -1,7 +1,7 @@
 ---
 title: Come creare un account Ethereum
 metaTitle: Come "creare" un account Ethereum
-description: Una guida passo passo sulla creazione di un account Ethereum utilizzando un portafoglio.
+description: "Una guida passo passo per creare un account Ethereum: scegli un portafoglio, salva la tua frase di recupero in modo sicuro e ottieni il tuo primo indirizzo Ethereum."
 lang: it
 ---
 
@@ -20,7 +20,7 @@ Un portafoglio è un'app che ti aiuta a gestire il tuo account Ethereum. Ci sono
 
 Se sei un principiante, puoi selezionare il filtro "Nuovo alle cripto" nella pagina "trova un portafoglio" per identificare i portafogli che dovrebbero includere tutte le funzionalità necessarie adatte ai principianti.
 
-![Filter selection on 'find a wallet' page](./wallet-box.png)
+![Selezione del filtro nella pagina 'trova un portafoglio'](./wallet-box.png)
 
 Ci sono anche altri filtri di profilo per soddisfare le tue esigenze. Questi sono esempi di portafogli comunemente usati: dovresti fare le tue ricerche prima di fidarti di qualsiasi software.
 

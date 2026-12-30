@@ -63,7 +63,7 @@ Transakce v síti Ethereum se mohou zaseknout, když byl poplatek za plyn, kter�
 
 Rozdávání Etherea (giveaways) jsou podvody navržené tak, aby vám ukradly vaše ETH. Nenechte se zlákat nabídkami, které se zdají být příliš dobré na to, aby to byla pravda. Pokud pošlete ETH na adresu rozdávání, nic neobdržíte a nebudete moci získat své prostředky zpět.
 
-[Více o prevenci podvodů](/security/#common-scams)
+[Více o prevenci podvodů](/security/scams/)
 
 ## Jak mohu stakovat ETH? {#how-to-stake}
 

@@ -35,7 +35,7 @@ Người dùng quyết định các bước tiếp theo dựa trên kết quả 
 **Ví dụ:**
 Việc hiển thị từng bước liên quan đến một giao dịch giúp người dùng biết họ đang ở đâu trong quy trình. Các biểu tượng phù hợp cho người dùng biết trạng thái hành động của họ.
 
-![Informing the user about each step when swapping tokens](./Image1.png)
+![Thông báo cho người dùng về từng bước khi hoán đổi token](./Image1.png)
 
 ### 2. Bảo mật và niềm tin được tích hợp sẵn {#security-and-trust-are-backed-in}
 
@@ -53,7 +53,7 @@ Mọi người rất quan tâm đến dữ liệu của họ. Sự an toàn thư
 **Ví dụ:** 
 Đưa các bản kiểm toán của bạn vào phần chân trang (footer), với kích thước nổi bật.
 
-![Audits referenced in the website footer](./Image2.png)
+![Các bản kiểm toán được tham chiếu ở phần chân trang của trang web](./Image2.png)
 
 ### 3. Thông tin quan trọng nhất phải rõ ràng {#the-most-important-info-is-obvious}
 
@@ -67,7 +67,7 @@ Quá nhiều thông tin sẽ gây choáng ngợp và người dùng thường d�
 
 **Ví dụ:** Các token lớn với đầy đủ màu sắc rất dễ tìm thấy khi quét. APR được làm lớn và làm nổi bật bằng màu nhấn.
 
-![The token and APR are easy to find](./Image3.png)
+![Token và APR rất dễ tìm thấy](./Image3.png)
 
 ### 4. Thuật ngữ rõ ràng {#clear-terminology}
 
@@ -85,7 +85,7 @@ Cố gắng sử dụng các thuật ngữ đơn giản mà nhóm người rộn
 **Ví dụ:**
 "Phần thưởng của bạn" là một thuật ngữ trung lập, được hiểu rộng rãi; không phải là một từ mới được tạo ra cho dự án này. Phần thưởng được tính bằng USD để phù hợp với các mô hình tư duy trong thế giới thực, ngay cả khi bản thân phần thưởng là một token khác.
 
-![Token rewards, displayed in U.S. dollars](./Image4.png)
+![Phần thưởng token, được hiển thị bằng đô la Mỹ](./Image4.png)
 
 ### 5. Các hành động càng ngắn càng tốt {#actions-are-as-short-as-possible}
 
@@ -98,7 +98,7 @@ Tăng tốc độ tương tác của người dùng bằng cách nhóm các hàn
 
 **Ví dụ:** Kết hợp "thêm thanh khoản" và "đặt cọc" là một ví dụ đơn giản về một bộ tăng tốc giúp người dùng tiết kiệm cả thời gian và Gas.
 
-![Modal showing a switch to combine the deposit and stake actions](./Image5.png)
+![Hộp thoại hiển thị một công tắc để kết hợp các hành động nạp và đặt cọc](./Image5.png)
 
 ### 6. Các kết nối mạng lưới hiển thị rõ ràng và linh hoạt {#network-connections-are-visible-and-flexible}
 
@@ -114,7 +114,7 @@ Thông báo cho người dùng biết họ đang kết nối với mạng lướ
 
 **Ví dụ:** Cho người dùng thấy họ đang kết nối với mạng lưới nào và cho phép họ thay đổi nó trên thanh ứng dụng (appbar).
 
-![Dropdown button showing the connected network](./Image6.png)
+![Nút thả xuống hiển thị mạng lưới đã kết nối](./Image6.png)
 
 ### 7. Kiểm soát từ ứng dụng, không phải từ ví {#control-from-the-app-not-the-wallet}
 
@@ -129,4 +129,4 @@ Trong Web3, có những hành động bạn thực hiện trên UI và những h
 
 **Ví dụ:** Một vùng chứa (container) tinh tế cho người dùng thấy họ có những token liên quan nào trong ví của mình và CTA chính cung cấp một phím tắt để thay đổi mạng lưới.
 
-![Main CTA is prompting the user to switch network](./Image7.png)
+![CTA chính đang nhắc người dùng chuyển đổi mạng lưới](./Image7.png)

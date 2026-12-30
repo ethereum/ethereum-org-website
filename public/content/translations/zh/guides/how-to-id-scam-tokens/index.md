@@ -53,7 +53,7 @@ contentPreview=''>
 
 - **合法的所有者**。诈骗代币通常会向那些有望成为真实代币合法持有者的地址空投大量余额。
 
-  例如，让我们再看看 `wARB`。[大约 16% 的代币](https://eth.blockscout.com/token/0xb047c8032b99841713b8e3872f06cf32beb27b82?tab=holders)由一个公共标签为 [Arbitrum Foundation: Deployer](https://eth.blockscout.com/address/0x1C8db745ABe3C8162119b9Ef2c13864Cd1FDD72F) 的地址持有。这_不是_一个假地址，它确实是[在以太坊主网上部署真实 ARB 合约](https://eth.blockscout.com/tx/0x242b50ab4fe9896cb0439cfe6e2321d23feede7eeceb31aa2dbb46fc06ed2670)的地址。
+  例如，让我们再看看 `wARB`。[大约 16% 的代币](https://eth.blockscout.com/token/0xb047c8032b99841713b8e3872f06cf32beb27b82?tab=holders)由一个公共标签为 [Arbitrum Foundation: Deployer](https://eth.blockscout.com/address/0x1C8db745ABe3C8162119b9Ef2c13864Cd1FDD72F) 的地址持有。这<em>不是</em>一个假地址，它确实是[在以太坊主网上部署真实 ARB 合约](https://eth.blockscout.com/tx/0x242b50ab4fe9896cb0439cfe6e2321d23feede7eeceb31aa2dbb46fc06ed2670)的地址。
 
   因为一个地址的 ERC-20 余额是 ERC-20 合约存储的一部分，所以它可以由合约指定为合约开发者想要的任何值。合约也有可能禁止转账，这样合法用户就无法摆脱这些诈骗代币。
 
@@ -73,23 +73,23 @@ contentPreview=''>
 
 诈骗代币通常只有极小的流动性池（如果有的话），因为诈骗者不想拿真实资产冒险。例如，`ARB`/`ETH` 尤尼斯瓦普池持有大约一百万美元（[在此处查看最新价值](https://app.uniswap.org/explore#/pools/0x755e5a186f0469583bd2e80d1216e02ab88ec6ca)），买卖少量代币不会改变价格：
 
-![Buying a legitimate token](./uniswap-real.png)
+![购买合法的代币](./uniswap-real.png)
 
 但是，当你尝试购买诈骗代币 `wARB` 时，即使是极少量的购买也会使价格变动超过 90%：
 
-![Buying a scam token](./uniswap-scam.png)
+![购买诈骗代币](./uniswap-scam.png)
 
 这是另一个向我们表明 `wARB` 不太可能是合法代币的证据。
 
 3. **在 Etherscan 中查看**。许多诈骗代币已经被社区识别并举报。此类代币[在 Etherscan 中会被标记](https://info.etherscan.com/etherscan-token-reputation/)。虽然 Etherscan 不是权威的真相来源（去中心化网络的性质决定了不可能有权威的合法性来源），但被 Etherscan 识别为诈骗的代币很可能就是诈骗代币。
 
-   ![Scam token in Etherscan](./etherscan-scam.png)
+   ![Etherscan 中的诈骗代币](./etherscan-scam.png)
 
 ## 结论 {#conclusion}
 
 只要世界上存在价值，就会有试图将其据为己有的诈骗者，而在一个去中心化的世界里，除了你自己，没有人能保护你。希望你能记住以下几点，以帮助区分合法代币和诈骗代币：
 
 - 诈骗代币会冒充合法代币，它们可以使用相同的名称、符号等。
-- 诈骗代币_不能_使用相同的合约地址。
+- 诈骗代币<em>不能</em>使用相同的合约地址。
 - 获取合法代币地址的最佳来源是发行该代币的组织。
 - 如果做不到这一点，你可以使用流行且受信任的应用程序，例如 [尤尼斯瓦普 (Uniswap)](https://app.uniswap.org/#/swap) 和 [Blockscout](https://eth.blockscout.com/)。

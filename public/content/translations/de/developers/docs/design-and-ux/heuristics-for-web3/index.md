@@ -35,7 +35,7 @@ Benutzer entscheiden über ihre nächsten Schritte basierend auf dem Ergebnis ih
 **Beispiel:**
 Das Anzeigen jedes Schritts einer Transaktion hilft den Benutzern zu wissen, wo sie sich im Prozess befinden. Entsprechende Symbole informieren den Benutzer über den Status seiner Aktionen.
 
-![Informing the user about each step when swapping tokens](./Image1.png)
+![Den Benutzer über jeden Schritt beim Tauschen von Token informieren](./Image1.png)
 
 ### 2. Sicherheit und Vertrauen sind fest integriert {#security-and-trust-are-backed-in}
 
@@ -53,7 +53,7 @@ Menschen legen großen Wert auf ihre Daten. Sicherheit ist oft ein Hauptanliegen
 **Beispiel:** 
 Fügen Sie Ihre Audits in einer gut sichtbaren Größe in die Fußzeile ein.
 
-![Audits referenced in the website footer](./Image2.png)
+![In der Fußzeile der Website referenzierte Audits](./Image2.png)
 
 ### 3. Die wichtigsten Informationen sind offensichtlich {#the-most-important-info-is-obvious}
 
@@ -67,7 +67,7 @@ Zu viele Informationen sind überwältigend und Benutzer orientieren sich bei En
 
 **Beispiel:** Große Token in voller Farbe sind beim Überfliegen leicht zu finden. Die APR ist groß und in einer Akzentfarbe hervorgehoben.
 
-![The token and APR are easy to find](./Image3.png)
+![Der Token und die APR sind leicht zu finden](./Image3.png)
 
 ### 4. Klare Terminologie {#clear-terminology}
 
@@ -85,7 +85,7 @@ Versuchen Sie, einfache Begriffe zu verwenden, die von der breitesten Personengr
 **Beispiel:**
 „Ihre Belohnungen“ ist ein weithin verstandener, neutraler Begriff; kein neues Wort, das für dieses Projekt erfunden wurde. Die Belohnungen sind in USD angegeben, um den mentalen Modellen der realen Welt zu entsprechen, auch wenn die Belohnungen selbst in einem anderen Token erfolgen.
 
-![Token rewards, displayed in U.S. dollars](./Image4.png)
+![Token-Belohnungen, angezeigt in US-Dollar](./Image4.png)
 
 ### 5. Aktionen sind so kurz wie möglich {#actions-are-as-short-as-possible}
 
@@ -98,7 +98,7 @@ Dies kann sowohl auf der Ebene des Smart Contracts als auch in der Benutzeroberf
 
 **Beispiel:** Die Kombination von „Liquidität hinzufügen“ und „staken“ ist ein einfaches Beispiel für einen Beschleuniger, der dem Benutzer sowohl Zeit als auch Gas spart.
 
-![Modal showing a switch to combine the deposit and stake actions](./Image5.png)
+![Modal, das einen Schalter zur Kombination der Einzahlungs- und Stake-Aktionen zeigt](./Image5.png)
 
 ### 6. Netzwerkverbindungen sind sichtbar und flexibel {#network-connections-are-visible-and-flexible}
 
@@ -114,7 +114,7 @@ Dies ist besonders bei Multichain-Apps wichtig. Die Hauptfunktionen der App soll
 
 **Beispiel:** Zeigen Sie dem Benutzer in der App-Leiste an, mit welchem Netzwerk er verbunden ist, und ermöglichen Sie ihm, es zu ändern.
 
-![Dropdown button showing the connected network](./Image6.png)
+![Dropdown-Button, der das verbundene Netzwerk anzeigt](./Image6.png)
 
 ### 7. Steuerung über die App, nicht über die Wallet {#control-from-the-app-not-the-wallet}
 
@@ -129,4 +129,4 @@ Im Web3 gibt es Aktionen, die Sie in der UI ausführen, und Aktionen, die Sie in
 
 **Beispiel:** Ein dezenter Container zeigt dem Benutzer, welche relevanten Token er in seiner Wallet hat, und der Haupt-CTA bietet eine Verknüpfung zum Wechseln des Netzwerks.
 
-![Main CTA is prompting the user to switch network](./Image7.png)
+![Der Haupt-CTA fordert den Benutzer auf, das Netzwerk zu wechseln](./Image7.png)

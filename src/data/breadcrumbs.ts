@@ -7,6 +7,7 @@
 export const BREADCRUMB_HUBS = [
   "/community/",
   "/contributing/",
+  "/courses/",
   "/developers/",
   "/learn/",
   "/organizations/",
@@ -123,6 +124,7 @@ export const BREADCRUMB_LABEL_KEYS: Record<string, string> = {
     "breadcrumb-security-challenges-overview",
   "/real-world-assets/": "breadcrumb-rwa",
   "/resources/": "breadcrumb-resources",
+  "/security/ethereum/": "breadcrumb-security-ethereum",
   "/staking/saas/": "breadcrumb-delegated-staking",
   "/staking/solo/": "breadcrumb-home-staking",
   "/what-is-ether/": "breadcrumb-what-is-ether",

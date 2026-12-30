@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/developers/docs/apis/json-rpc/index.md",
-  "generatedAt": "2026-06-29T23:55:50.583Z",
-  "rootHash": "2226a315b14c",
+  "generatedAt": "2026-12-18T23:05:57.101Z",
+  "rootHash": "e82f59ae56dd",
   "tree": {
-    "contentHash": "3ff0749c1d3e",
-    "anchorHash": "8aca539af25c",
+    "contentHash": "cdfbfc12b60e",
+    "anchorHash": "70ff64da4fc3",
     "children": {
       "frontmatter:title": {
         "contentHash": "376771824ebe",
@@ -817,8 +817,8 @@
         ]
       },
       "json-rpc-methods": {
-        "contentHash": "789d752ebfe8",
-        "anchorHash": "de7d44846acd",
+        "contentHash": "77b2821522ff",
+        "anchorHash": "6991390bde02",
         "labelHash": "504092065bb3",
         "children": {
           "_label": {
@@ -3970,8 +3970,8 @@
             ]
           },
           "eth-estimategas": {
-            "contentHash": "f66904fdc1a3",
-            "anchorHash": "b725908b3bf8",
+            "contentHash": "8703981ed030",
+            "anchorHash": "1f742dce949b",
             "labelHash": "45b8e9ea894c",
             "children": {
               "_label": {
@@ -4010,7 +4010,7 @@
                   "prose:0"
                 ]
               },
-              "prose:2": {
+              "prose:4": {
                 "contentHash": "d64f0e33ce49",
                 "anchorHash": "e3b0c44298fc"
               },
@@ -4018,27 +4018,43 @@
                 "contentHash": "17a6754dfdd8",
                 "anchorHash": "c3c6faad51de"
               },
-              "prose:3": {
-                "contentHash": "b85726a80b1e",
+              "prose:5": {
+                "contentHash": "f1c4425c2e8f",
                 "anchorHash": "e3b0c44298fc"
               },
               "inline-code:1": {
                 "contentHash": "e3b0c44298fc",
+                "anchorHash": "5e1e2bcac305"
+              },
+              "prose:6": {
+                "contentHash": "a625597ac3e8",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:2": {
+                "contentHash": "bfaa4b4856b6",
+                "anchorHash": "3c114e442159"
+              },
+              "prose:7": {
+                "contentHash": "9655755e4595",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "inline-code:3": {
+                "contentHash": "e3b0c44298fc",
                 "anchorHash": "cfd0e2add0b2"
               },
-              "prose:4": {
+              "prose:8": {
                 "contentHash": "8bad827c3d9b",
                 "anchorHash": "e3b0c44298fc"
               },
-              "code-comment:8": {
+              "code-comment:12": {
                 "contentHash": "59f03d642b41",
                 "anchorHash": "e3b0c44298fc"
               },
-              "code-comment:9": {
+              "code-comment:13": {
                 "contentHash": "6e7d50e84f47",
                 "anchorHash": "e3b0c44298fc"
               },
-              "code-fence:10": {
+              "code-fence:14": {
                 "contentHash": "e3b0c44298fc",
                 "anchorHash": "996b34277eb3"
               }
@@ -4047,14 +4063,18 @@
               "_label",
               "prose:0",
               "component:2",
-              "prose:2",
-              "link:0",
-              "prose:3",
-              "inline-code:1",
               "prose:4",
-              "code-comment:8",
-              "code-comment:9",
-              "code-fence:10"
+              "link:0",
+              "prose:5",
+              "inline-code:1",
+              "prose:6",
+              "link:2",
+              "prose:7",
+              "inline-code:3",
+              "prose:8",
+              "code-comment:12",
+              "code-comment:13",
+              "code-fence:14"
             ]
           },
           "eth-getblockbyhash": {
@@ -8101,5 +8121,5 @@
       "related-topics"
     ]
   },
-  "sourceCommitSha": "ba63911ff40cf440ccba7536fab2f94ce336ec57"
+  "sourceCommitSha": "4d9b48f9be63b142732c1edac71ae0cb68e956df"
 }

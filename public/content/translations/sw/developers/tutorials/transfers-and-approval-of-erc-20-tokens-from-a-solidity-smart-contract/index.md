@@ -7,24 +7,23 @@ skill: intermediate
 breadcrumb: Uhamisho wa ERC-20
 lang: sw
 published: 2020-04-07
-source: EthereumDev
-sourceUrl: https://ethereumdev.io/transfers-and-approval-or-erc20-tokens-from-a-solidity-smart-contract/
 address: "0x19dE91Af973F404EDF5B4c093983a7c6E3EC8ccE"
 ---
 
-Katika mafunzo yaliyopita tulijifunza [muundo wa tokeni ya ERC-20 katika Solidity](/developers/tutorials/understand-the-erc-20-token-smart-contract/) kwenye mnyororo wa vitalu wa Ethereum. Katika makala haya tutaona jinsi tunavyoweza kutumia mkataba mahiri kuingiliana na tokeni kwa kutumia lugha ya Solidity.
+Katika mafunzo yaliyopita tulijifunza [muundo wa tokeni ya ERC-20 katika Solidity](/developers/tutorials/erc20-annotated-code/) kwenye mnyororo wa vitalu wa Ethereum. Katika makala haya tutaona jinsi tunavyoweza kutumia mkataba mahiri kuingiliana na tokeni kwa kutumia lugha ya Solidity.
 
-Kwa mkataba mahiri huu, tutaunda soko la kubadilishana lililogatuliwa (DEX) la mfano ambapo mtumiaji anaweza kufanya badilishano la Etha kwa [tokeni yetu ya ERC-20](/developers/docs/standards/tokens/erc-20/) iliyosambazwa hivi karibuni.
+Kwa mkataba mahiri huu, tutaunda soko la ubadilishanaji lililogatuliwa (DEX) la mfano ambapo mtumiaji anaweza kufanya biashara ya Etha kwa [tokeni yetu ya ERC-20](/developers/docs/standards/tokens/erc-20/) iliyosambazwa hivi karibuni.
 
-Kwa mafunzo haya tutatumia msimbo tulioandika katika mafunzo yaliyopita kama msingi. DEX yetu itaunda mfano wa mkataba katika konstrukta yake na kufanya shughuli za:
+Kwa mafunzo haya tutatumia utekelezaji mdogo wa ERC-20 kama msingi. DEX yetu itaunda mfano wa mkataba katika konstrukta yake na kufanya shughuli za:
 
 - kubadilisha tokeni kuwa Etha
 - kubadilisha Etha kuwa tokeni
 
-Tutaaza msimbo wetu wa soko la kubadilishana lililogatuliwa kwa kuongeza msingi wetu rahisi wa msimbo wa ERC20:
+Tutaanza msimbo wetu wa soko la ubadilishanaji lililogatuliwa kwa kuongeza msimbo wetu rahisi wa ERC20:
 
 ```solidity
-pragma solidity ^0.8.0;
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
 
 interface IERC20 {
 
@@ -56,12 +55,12 @@ contract ERC20Basic is IERC20 {
     uint256 totalSupply_ = 10 ether;
 
 
-   constructor() {
-	balances[msg.sender] = totalSupply_;
+    constructor() {
+        balances[msg.sender] = totalSupply_;
     }
 
     function totalSupply() public override view returns (uint256) {
-	return totalSupply_;
+        return totalSupply_;
     }
 
     function balanceOf(address tokenOwner) public override view returns (uint256) {
@@ -101,7 +100,7 @@ contract ERC20Basic is IERC20 {
 
 ```
 
-Mkataba mahiri wetu mpya wa DEX utasambaza ERC-20 na kupata zote zilizotolewa:
+Mkataba mahiri wetu mpya wa DEX utasambaza ERC-20 na kupata usambazaji wote:
 
 ```solidity
 contract DEX {
@@ -128,16 +127,16 @@ contract DEX {
 
 Kwa hivyo sasa tuna DEX yetu na ina akiba yote ya tokeni inayopatikana. Mkataba una vipengele viwili:
 
-- `buy`: Mtumiaji anaweza kutuma Etha na kupata tokeni kama badilishano
-- `sell`: Mtumiaji anaweza kuamua kutuma tokeni ili kupata Etha
+- `buy`: Mtumiaji anaweza kutuma Etha na kupata tokeni kwa kubadilishana
+- `sell`: Mtumiaji anaweza kuamua kutuma tokeni ili kupata Etha tena
 
 ## Kipengele cha kununua {#the-buy-function}
 
-Hebu tuandike msimbo wa kipengele cha kununua. Kwanza tutahitaji kuangalia kiasi cha Etha ambacho ujumbe unao na kuthibitisha kwamba mikataba inamiliki tokeni za kutosha na kwamba ujumbe una Etha ndani yake. Ikiwa mkataba unamiliki tokeni za kutosha utatuma idadi ya tokeni kwa mtumiaji na kutoa tukio la `Bought`.
+Hebu tuandike msimbo wa kipengele cha kununua. Kwanza tutahitaji kuangalia kiasi cha Etha ambacho ujumbe una na kuthibitisha kwamba mikataba inamiliki tokeni za kutosha na kwamba ujumbe una Etha ndani yake. Ikiwa mkataba unamiliki tokeni za kutosha utatuma idadi ya tokeni kwa mtumiaji na kutoa tukio la `Bought`.
 
 Kumbuka kwamba ikiwa tutaita kipengele cha hitaji katika hali ya hitilafu Etha iliyotumwa itarejeshwa moja kwa moja na kurudishwa kwa mtumiaji.
 
-Ili kurahisisha mambo, tunabadilisha tu tokeni 1 kwa Wei 1.
+Ili kurahisisha mambo, tunabadilisha kipimo 1 cha msingi cha tokeni kwa Wei 1. Kwa kuwa tokeni ina desimali 18, kama Etha, kutuma Etha 1 kunanunua tokeni 1 kamili.
 
 ```solidity
 function buy() payable public {
@@ -145,68 +144,94 @@ function buy() payable public {
     uint256 dexBalance = token.balanceOf(address(this));
     require(amountTobuy > 0, "You need to send some ether");
     require(amountTobuy <= dexBalance, "Not enough tokens in the reserve");
-    token.transfer(msg.sender, amountTobuy);
+    require(token.transfer(msg.sender, amountTobuy), "Token transfer failed");
     emit Bought(amountTobuy);
 }
 ```
 
 Katika hali ambapo ununuzi umefanikiwa tunapaswa kuona matukio mawili katika muamala: Tukio la `Transfer` la tokeni na tukio la `Bought`.
 
-![Two events in the transaction: Transfer and Bought](./transfer-and-bought-events.png)
+![Matukio mawili katika muamala: Hamisho na Kununuliwa](./transfer-and-bought-events.png)
 
 ## Kipengele cha kuuza {#the-sell-function}
 
-Kipengele kinachohusika na uuzaji kwanza kitahitaji mtumiaji awe ameidhinisha kiasi kwa kuita kipengele cha idhinisha kabla. Kuidhinisha hamisho kunahitaji tokeni ya ERC20Basic iliyoundwa na DEX iitwe na mtumiaji. Hili linaweza kufikiwa kwa kuita kwanza kipengele cha `token()` cha mkataba wa DEX ili kupata anwani ambapo DEX ilisambaza mkataba wa ERC20Basic unaoitwa `token`. Kisha tunaunda mfano wa mkataba huo katika kipindi chetu na kuita kipengele chake cha `approve`. Kisha tunaweza kuita kipengele cha `sell` cha DEX na kufanya badilishano la tokeni zetu kurudi kuwa Etha. Kwa mfano, hivi ndivyo inavyoonekana katika kipindi cha mwingiliano cha Brownie:
+Kipengele kinachohusika na uuzaji kwanza kitahitaji mtumiaji awe ameidhinisha kiasi kwa kuita kipengele cha idhinisha mapema. Kuidhinisha hamisho kunahitaji tokeni ya ERC20Basic iliyoundwa na DEX iitwe na mtumiaji. Hili linaweza kufikiwa kwa kuita kwanza kipengele cha `token()` cha mkataba wa DEX ili kupata anwani ambapo DEX ilisambaza mkataba wa ERC20Basic unaoitwa `token`. Kisha tunaita kipengele chake cha `approve`. Kisha tunaweza kuita kipengele cha `sell` cha DEX na kubadilishana tokeni zetu ili kupata Etha.
 
-```python
-#### Python katika kiweko cha mwingiliano cha Brownie...
+Katika Remix, nakili anwani iliyorejeshwa na `token()`, chagua `ERC20Basic` katika orodha ya mkataba ya paneli ya Deploy & Run, bandika anwani kwenye **At Address** na uite `approve` kutoka hapo. Kutoka kwenye mstari wa amri, unaweza kufanya vivyo hivyo na [Foundry](https://getfoundry.sh/introduction/installation): hifadhi msimbo kamili mwishoni mwa mafunzo haya kama `src/DEX.sol` katika mradi mpya (`forge init dex`), kisha uanzishe mnyororo wa maendeleo wa ndani katika terminali tofauti:
 
-# kusambaza DEX
-dex = DEX.deploy({'from':account1})
-
-# ita kitendakazi cha buy kufanya badilishano la Etha kwa tokeni
-# 1e18 ni Etha 1 katika kipimo cha Wei
-dex.buy({'from': account2, 1e18})
-
-# pata anwani ya usambazaji ya tokeni ya ERC20
-# ambayo ilisambazwa wakati wa uundaji wa mkataba wa DEX
-# dex.token() inarejesha anwani iliyosambazwa ya tokeni
-token = ERC20Basic.at(dex.token())
-
-# ita kitendakazi cha idhinisha cha tokeni
-# idhinisha anwani ya dex kama mtumiaji
-# na ni tokeni zako ngapi inaruhusiwa kutumia
-token.approve(dex.address, 3e18, {'from':account2})
-
+```sh
+anvil
 ```
 
-Kisha wakati kipengele cha kuuza kinaitwa, tutaangalia ikiwa hamisho kutoka kwa anwani ya mpigaji hadi anwani ya mkataba lilifanikiwa na kisha kutuma Etha kurudi kwenye anwani ya mpigaji.
+Anvil inachapisha orodha ya akaunti za majaribio zilizofadhiliwa na funguo zao za kibinafsi. Tumia mbili kati yao kusambaza DEX, kununua tokeni na kuidhinisha DEX kuzitumia:
+
+```sh
+export RPC_URL=http://127.0.0.1:8545
+export ACCOUNT1_KEY=<private key (0) printed by anvil>
+export ACCOUNT2_KEY=<private key (1) printed by anvil>
+
+# kusambaza DEX
+forge create src/DEX.sol:DEX --rpc-url $RPC_URL --private-key $ACCOUNT1_KEY --broadcast
+
+# nakili anwani ya "Deployed to" kutoka kwenye matokeo hapo juu
+export DEX=<DEX contract address>
+
+# ita kazi ya buy ili kufanya badilishano la Etha kwa tokeni
+# 1ether ni Wei 10^18, hivyo hii inanunua tokeni 1 kamili
+cast send $DEX "buy()" --value 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
+
+# pata anwani ya usambazaji kwa tokeni ya ERC20
+# iliyosambazwa wakati wa uundaji wa mkataba wa DEX
+export TOKEN=$(cast call $DEX "token()(address)" --rpc-url $RPC_URL)
+
+# ita kazi ya approve ya tokeni
+# idhinisha anwani ya DEX kama mtumiaji
+# na ni tokeni zako ngapi inaruhusiwa kutumia
+cast send $TOKEN "approve(address,uint256)" $DEX 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
+```
+
+Kisha wakati kipengele cha kuuza kinaitwa, tutaangalia ikiwa hamisho kutoka kwa anwani ya mpigaji hadi anwani ya mkataba lilifanikiwa na kisha kutuma Etha kurudi kwa anwani ya mpigaji. Etha inatumwa mwisho, baada ya ukaguzi wote na mabadiliko ya hali, kufuatia [muundo wa ukaguzi-athari-mwingiliano](https://docs.soliditylang.org/en/latest/security-considerations.html#use-the-checks-effects-interactions-pattern). Tunaituma kwa `call` ya kiwango cha chini na kuangalia kwamba ilifanikiwa, kwa kuwa `transfer` imeachwa kutumika katika matoleo ya hivi karibuni ya Solidity.
 
 ```solidity
 function sell(uint256 amount) public {
     require(amount > 0, "You need to sell at least some tokens");
     uint256 allowance = token.allowance(msg.sender, address(this));
     require(allowance >= amount, "Check the token allowance");
-    token.transferFrom(msg.sender, address(this), amount);
-    payable(msg.sender).transfer(amount);
+    require(token.transferFrom(msg.sender, address(this), amount), "Token transfer failed");
     emit Sold(amount);
+    (bool sent, ) = payable(msg.sender).call{value: amount}("");
+    require(sent, "Failed to send ether");
 }
 ```
 
-Ikiwa kila kitu kinafanya kazi unapaswa kuona matukio 2 (`Transfer` na `Sold`) katika muamala na salio lako la tokeni na salio la Etha kusasishwa.
+Ukiwa na Foundry, badilishano la kurudi linaonekana hivi:
 
-![Two events in the transaction: Transfer and Sold](./transfer-and-sold-events.png)
+```sh
+cast send $DEX "sell(uint256)" 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
+
+# kagua masalio ya akaunti ya pili
+export ACCOUNT2=$(cast wallet address --private-key $ACCOUNT2_KEY)
+cast call $TOKEN "balanceOf(address)(uint256)" $ACCOUNT2 --rpc-url $RPC_URL
+cast balance $ACCOUNT2 --ether --rpc-url $RPC_URL
+```
+
+Ikiwa kila kitu kinafanya kazi unapaswa kuona matukio 2 (`Transfer` na `Sold`) katika muamala na salio lako la tokeni na salio la Etha likisasishwa.
+
+![Matukio mawili katika muamala: Hamisho na Kuuzwa](./transfer-and-sold-events.png)
 
 <Divider />
 
-Kutoka kwenye mafunzo haya tuliona jinsi ya kuangalia salio na kibali cha tokeni ya ERC-20 na pia jinsi ya kuita `Transfer` na `TransferFrom` ya mkataba mahiri wa ERC20 kwa kutumia kiolesura.
+Kutoka kwa mafunzo haya tuliona jinsi ya kuangalia salio na kibali cha tokeni ya ERC-20 na pia jinsi ya kuita `Transfer` na `TransferFrom` ya mkataba mahiri wa ERC20 kwa kutumia kiolesura.
 
-Mara tu unapofanya muamala tuna mafunzo ya JavaScript ya [kusubiri na kupata maelezo kuhusu miamala](https://ethereumdev.io/waiting-for-a-transaction-to-be-mined-on-ethereum-with-js/) iliyofanywa kwenye mkataba wako na [mafunzo ya kusimbua matukio yanayotokana na uhamisho wa tokeni au matukio mengine yoyote](https://ethereumdev.io/how-to-decode-event-logs-in-javascript-using-abi-decoder/) mradi tu una ABI.
+Kumbuka kwamba DEX inaangalia `bool` iliyorejeshwa na `transfer` na `transferFrom`. Baadhi ya tokeni katika matumizi halisi hazifuati kiwango kikamilifu na hazirejeshi chochote; wakati mkataba wako lazima ufanye kazi na tokeni zozote za ERC-20, tumia kifuniko kama vile [SafeERC20](https://docs.openzeppelin.com/contracts/5.x/api/token/erc20#SafeERC20) ya OpenZeppelin.
 
-Huu hapa ni msimbo kamili wa mafunzo:
+Mara tu unapofanya muamala, unaweza kutumia maktaba ya JavaScript kama viem [kusubiri muamala ujumuishwe kwenye kitalu](https://viem.sh/docs/actions/public/waitForTransactionReceipt) na [kusimbua matukio](https://viem.sh/docs/contract/parseEventLogs) yanayotokana na uhamisho wa tokeni au matukio mengine yoyote, mradi tu una ABI. Tazama pia [kuweka kumbukumbu za data kutoka kwa mikataba mahiri na matukio](/developers/tutorials/logging-events-smart-contracts/).
+
+Hapa kuna msimbo kamili wa mafunzo:
 
 ```solidity
-pragma solidity ^0.8.0;
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
 
 interface IERC20 {
 
@@ -238,12 +263,12 @@ contract ERC20Basic is IERC20 {
     uint256 totalSupply_ = 10 ether;
 
 
-   constructor() {
-	balances[msg.sender] = totalSupply_;
+    constructor() {
+        balances[msg.sender] = totalSupply_;
     }
 
     function totalSupply() public override view returns (uint256) {
-	return totalSupply_;
+        return totalSupply_;
     }
 
     function balanceOf(address tokenOwner) public override view returns (uint256) {
@@ -298,7 +323,7 @@ contract DEX {
         uint256 dexBalance = token.balanceOf(address(this));
         require(amountTobuy > 0, "You need to send some ether");
         require(amountTobuy <= dexBalance, "Not enough tokens in the reserve");
-        token.transfer(msg.sender, amountTobuy);
+        require(token.transfer(msg.sender, amountTobuy), "Token transfer failed");
         emit Bought(amountTobuy);
     }
 
@@ -306,9 +331,10 @@ contract DEX {
         require(amount > 0, "You need to sell at least some tokens");
         uint256 allowance = token.allowance(msg.sender, address(this));
         require(allowance >= amount, "Check the token allowance");
-        token.transferFrom(msg.sender, address(this), amount);
-        payable(msg.sender).transfer(amount);
+        require(token.transferFrom(msg.sender, address(this), amount), "Token transfer failed");
         emit Sold(amount);
+        (bool sent, ) = payable(msg.sender).call{value: amount}("");
+        require(sent, "Failed to send ether");
     }
 
 }

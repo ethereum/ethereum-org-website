@@ -63,7 +63,7 @@ Dữ liệu lệnh gọi đề cập đến các byte được gửi như một 
 
 Đây là phương pháp rẻ nhất để đưa dữ liệu vĩnh viễn vào chuỗi khối. Chi phí cho mỗi byte là 4 Gas thực thi (nếu byte là 0) hoặc 16 Gas (bất kỳ giá trị nào khác). Nếu dữ liệu được nén, đây là một thực tiễn tiêu chuẩn, thì mọi giá trị byte đều có khả năng xảy ra như nhau, do đó chi phí trung bình xấp xỉ 15,95 Gas mỗi byte.
 
-Tại thời điểm viết bài, giá là 12 Gwei/Gas và 2300 $/ETH, có nghĩa là chi phí xấp xỉ 45 xu mỗi kilobyte. Bởi vì đây là phương pháp rẻ nhất trước EIP-4844, đây là phương pháp mà các bản cuộn đã sử dụng để lưu trữ thông tin giao dịch, vốn cần phải có sẵn cho [các thử thách lỗi](https://docs.optimism.io/stack/protocol/overview#fault-proofs), nhưng không cần phải có thể truy cập trực tiếp trên chuỗi.
+Tại thời điểm viết bài, giá là 12 Gwei/Gas và 2300 $/ETH, có nghĩa là chi phí xấp xỉ 45 xu mỗi kilobyte. Bởi vì đây là phương pháp rẻ nhất trước EIP-4844, đây là phương pháp mà các bản cuộn đã sử dụng để lưu trữ thông tin giao dịch, vốn cần phải có sẵn cho [các thử thách lỗi](https://docs.optimism.io/op-stack/fault-proofs/explainer), nhưng không cần phải có thể truy cập trực tiếp trên chuỗi.
 
 Dưới đây là các địa chỉ để xem các giao dịch được đăng bởi một số bản cuộn nổi tiếng.
 

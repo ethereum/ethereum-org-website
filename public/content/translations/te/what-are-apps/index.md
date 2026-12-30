@@ -50,7 +50,7 @@ summary: "ఎథీరియంపై అప్లికేషన్లు ఉ�
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![ఎథీరియం డెవలపర్ బ్లాక్ నిర్మాణం యొక్క ఇలస్ట్రేషన్](./developers-eth-blocks.png)
 
 </div>
 

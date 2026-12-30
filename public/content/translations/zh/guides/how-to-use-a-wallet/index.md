@@ -21,12 +21,12 @@ lang: zh
 
 你需要向任何想给你汇款的人提供你的公开地址。许多钱包应用允许你复制地址或显示二维码供扫描，以便更轻松地使用。避免手动输入任何以太坊地址。这很容易导致笔误并造成资金丢失。
 
-不同的应用可能会有所不同或使用不同的语言，但如果你尝试转账资金，它们应该会引导你完成类似的过程。
+不同的应用可能会有所不同或使用不同的语言，但如果你尝试接收加密货币，它们应该会引导你完成类似的过程。
 
 1. 打开你的钱包应用。
 2. 点击“接收”（或类似措辞的选项）。
 3. 将你的以太坊地址复制到剪贴板。
-4. 向发送方提供你的接收以太坊地址。
+4. 与发送方分享你的接收地址和网络名称。
 
 ## 发送加密货币 {#send-cryptocurrency}
 
@@ -37,7 +37,7 @@ lang: zh
 3. 输入接收地址或用相机扫描二维码，这样你就不必手动输入地址。
 4. 点击钱包中的“发送”按钮（或类似措辞的替代选项）。
 
-![Send field for crypto address](./send.png)
+![加密货币地址的发送字段](./send.png)
 <br/>
 
 5. 许多资产（如 DAI 或 USDC）存在于多个网络上。在转账加密货币代币时，请确保接收方使用的是与你相同的网络，因为它们不可互换。
@@ -52,14 +52,14 @@ lang: zh
 2. 如果项目的登录页面只是对项目的静态描述，你应该能够点击菜单中的“打开应用”按钮，这将导航到实际的 Web 应用。
 3. 进入应用后，点击“连接”。
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![允许用户使用钱包连接到网站的按钮](./connect1.png)
 
 4. 从提供的选项列表中选择你的钱包。如果你看不到你的钱包，它可能隐藏在“WalletConnect”选项下。
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![从钱包列表中选择要连接的钱包](./connect2.png)
 
 5. 在你的钱包中确认签名请求以建立连接。**签名此消息不应要求花费任何 ETH**。
-6. 就是这样！开始使用该应用吧。你可以在我们的[去中心化应用 (dapp) 页面](/apps/#explore)上找到一些有趣的项目。
+6. 就是这样！开始使用该应用吧。你可以在我们的[去中心化应用 (dapp) 页面](/apps/)上找到一些有趣的项目。
    <br />
 
 <Alert variant="update">
@@ -73,6 +73,14 @@ lang: zh
 </Alert>
 
 ## 常见问题 {#frequently-asked-questions}
+
+### 什么是助记词？ {#what-is-a-seed-phrase}
+
+助记词（也称为恢复短语）是一组可以恢复你账户访问权限的单词列表。你永远不需要为了接收 ETH 或连接到应用而分享它。[了解如何保护你的恢复短语](/security/ethereum/#protect-your-recovery-phrase)。
+
+### 如果我丢失了恢复短语怎么办？ {#lost-recovery-phrase}
+
+如果你仍然可以访问你的钱包，请在退出登录或删除应用之前检查其备份选项。如果该短语是你唯一的恢复方法，并且你不再拥有访问权限，支持人员也无法为你重置它。为了避免依赖单一短语，请[查看具有其他恢复选项的钱包](/security/ethereum/#go-beyond-a-single-key)。
 
 ### 如果我拥有一个 ETH 地址，我在其他区块链上是否拥有相同的地址？ {#if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains}
 

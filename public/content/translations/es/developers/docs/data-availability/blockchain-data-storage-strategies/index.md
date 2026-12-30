@@ -63,7 +63,7 @@ Los datos de llamada (calldata) se refieren a los bytes enviados como parte de l
 
 Este es el método más económico para colocar datos de forma permanente en la cadena de bloques. El costo por byte es de 4 de gas de ejecución (si el byte es cero) o 16 de gas (cualquier otro valor). Si los datos están comprimidos, lo cual es una práctica estándar, entonces cada valor de byte tiene la misma probabilidad, por lo que el costo promedio es de aproximadamente 15,95 de gas por byte.
 
-Al momento de escribir este artículo, los precios son de 12 Gwei/gas y 2300 $/ETH, lo que significa que el costo es de aproximadamente 45 centavos por kilobyte. Debido a que este era el método más barato antes de EIP-4844, este es el método que usaban los rollups para almacenar la información de las transacciones, la cual debe estar disponible para los [desafíos de fallas](https://docs.optimism.io/stack/protocol/overview#fault-proofs), pero no necesita ser accesible directamente en cadena.
+Al momento de escribir este artículo, los precios son de 12 Gwei/gas y 2300 $/ETH, lo que significa que el costo es de aproximadamente 45 centavos por kilobyte. Debido a que este era el método más barato antes de EIP-4844, este es el método que usaban los rollups para almacenar la información de las transacciones, la cual debe estar disponible para los [desafíos de fallas](https://docs.optimism.io/op-stack/fault-proofs/explainer), pero no necesita ser accesible directamente en cadena.
 
 Aquí están las direcciones para ver las transacciones publicadas por algunos rollups famosos.
 

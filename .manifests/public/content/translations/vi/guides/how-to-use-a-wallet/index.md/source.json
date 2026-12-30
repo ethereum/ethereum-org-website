@@ -1,19 +1,19 @@
 {
   "version": 2,
   "sourceFile": "public/content/guides/how-to-use-a-wallet/index.md",
-  "generatedAt": "2026-06-30T00:51:02.892Z",
-  "rootHash": "6472e979e4f6",
+  "generatedAt": "2026-12-22T15:05:24.716Z",
+  "rootHash": "f4de9c360412",
   "tree": {
-    "contentHash": "0c0e8edf71ad",
-    "anchorHash": "41df80ecf2d3",
+    "contentHash": "37c0a11d820e",
+    "anchorHash": "eb14139f7412",
     "children": {
       "frontmatter:title": {
         "contentHash": "2b58bdf9f156",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "be35cf45646e"
+        "contentHash": "be35cf45646e",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "dd3f1590caa4",
@@ -55,7 +55,7 @@
         ]
       },
       "receive-cryptocurrency": {
-        "contentHash": "9c70efb44f33",
+        "contentHash": "fe799607e365",
         "anchorHash": "4b9f7d802648",
         "labelHash": "2c293cd66b44",
         "children": {
@@ -64,7 +64,7 @@
             "anchorHash": "e3b0c44298fc"
           },
           "prose:0": {
-            "contentHash": "631fce52c57e",
+            "contentHash": "70c0dfbcee8b",
             "anchorHash": "e3b0c44298fc"
           }
         },
@@ -109,7 +109,7 @@
       },
       "connecting-to-projects": {
         "contentHash": "9afa678bda86",
-        "anchorHash": "184e459422e0",
+        "anchorHash": "d5813b1ee599",
         "labelHash": "efd3be6ddfae",
         "children": {
           "_label": {
@@ -138,7 +138,7 @@
           },
           "link:2": {
             "contentHash": "46de0975e258",
-            "anchorHash": "6c7d348a0523"
+            "anchorHash": "a795708e2f70"
           },
           "prose:6": {
             "contentHash": "cdb4ee2aea69",
@@ -225,13 +225,71 @@
         ]
       },
       "frequently-asked-questions": {
-        "contentHash": "4e7f7f0decc7",
-        "anchorHash": "c40a8f19a11b",
+        "contentHash": "bc7b13f4422d",
+        "anchorHash": "8ca441709c7e",
         "labelHash": "e956a9404b46",
         "children": {
           "_label": {
             "contentHash": "e956a9404b46",
             "anchorHash": "e3b0c44298fc"
+          },
+          "what-is-a-seed-phrase": {
+            "contentHash": "94e808f566e2",
+            "anchorHash": "81dd626bf2a1",
+            "labelHash": "2be9792684f5",
+            "children": {
+              "_label": {
+                "contentHash": "2be9792684f5",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "prose:1": {
+                "contentHash": "ee88483ee551",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "82627d6b37f8",
+                "anchorHash": "5c55953aca03"
+              },
+              "prose:2": {
+                "contentHash": "cdb4ee2aea69",
+                "anchorHash": "e3b0c44298fc"
+              }
+            },
+            "childrenOrder": [
+              "_label",
+              "prose:1",
+              "link:0",
+              "prose:2"
+            ]
+          },
+          "lost-recovery-phrase": {
+            "contentHash": "41bd918846ad",
+            "anchorHash": "f3aa6612848e",
+            "labelHash": "81696755f202",
+            "children": {
+              "_label": {
+                "contentHash": "81696755f202",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "prose:1": {
+                "contentHash": "3942351c1c1e",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "c6f3ce62b973",
+                "anchorHash": "331f072be04a"
+              },
+              "prose:2": {
+                "contentHash": "cdb4ee2aea69",
+                "anchorHash": "e3b0c44298fc"
+              }
+            },
+            "childrenOrder": [
+              "_label",
+              "prose:1",
+              "link:0",
+              "prose:2"
+            ]
           },
           "if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains": {
             "contentHash": "691781051e61",
@@ -332,6 +390,8 @@
         },
         "childrenOrder": [
           "_label",
+          "what-is-a-seed-phrase",
+          "lost-recovery-phrase",
           "if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains",
           "can-i-use-the-same-address-on-multiple-devices",
           "i-have-not-received-the-crypto-where-can-i-check-the-status-of-a-transaction",
@@ -354,5 +414,5 @@
       "frequently-asked-questions"
     ]
   },
-  "sourceCommitSha": "ba63911ff40cf440ccba7536fab2f94ce336ec57"
+  "sourceCommitSha": "c1b381c89dc2311d9a64201a8a8501264fc9bca1"
 }

@@ -68,6 +68,14 @@ lang: ar
 
 بالنسبة للعضوية المجهولة، ابحث عن بروتوكول موجود قبل كتابة دائرتك الخاصة. يجمع <span dir="ltr">Semaphore</span> عضوية المجموعة ومنع الاستخدام المزدوج القائم على المُبطل في عقود ومكتبات <span dir="ltr">JavaScript</span>. بالنسبة للتصويت الخاص والحوكمة، يُعد <span dir="ltr">MACI</span> هو المسار المتخصص لأنه يضيف خصائص مكافحة التواطؤ. غالبًا ما تكون البروتوكولات الناضجة أكثر أمانًا من الدوائر الجديدة.
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**تحديث، ديسمبر 2026:** تتحقق جميع عقود المتحقق الافتراضية على السلسلة لـ <span dir="ltr">Circom</span> مع <span dir="ltr">snarkjs</span>، و<span dir="ltr">Noir</span> مع <span dir="ltr">Barretenberg</span>، و<span dir="ltr">Semaphore</span> و<span dir="ltr">MACI</span>، وعقود متحقق <span dir="ltr">EVM</span> لـ <span dir="ltr">RISC Zero</span> و<span dir="ltr">SP1</span>، من الإثباتات عبر <span dir="ltr">BN254</span>. تقول مؤسسة إيثيريوم الآن إنه يجب التعامل مع <span dir="ltr">BN254</span> [على أنه غير آمن، بما في ذلك ضد المهاجمين الكلاسيكيين](https://blog.ethereum.org/2026/12/06/bn254-security-warning). إذا كنت تبني على أي من هذه، فاقرأ التحذير قبل نشر أي شيء يحمي قيمة حقيقية.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## الإثبات ليس كافيًا {#the-proof-is-not-enough}
 
 حتى الإثبات المثالي يفشل إذا كان تدفق المحفظة يسرب الرابط. سجل من المحفظة أ وتصرف لاحقًا من المحفظة أ، ويمكن لأي شخص يراقب ربط المعاملات. قم بتمويل المحفظة ب من المحفظة أ قبل التصرف مباشرة، وتخلق معاملة التمويل تلك نفس المشكلة.

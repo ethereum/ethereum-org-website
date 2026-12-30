@@ -2,7 +2,6 @@ import { getTranslations } from "next-intl/server"
 
 import type { Lang, Params } from "@/lib/types"
 
-import BugBountyCards from "@/components/BugBountyCards"
 import CardList, { type CardProps } from "@/components/CardList"
 import ContentFeedback from "@/components/ContentFeedback"
 import Emoji from "@/components/Emoji"
@@ -30,6 +29,7 @@ import { getMetadata } from "@/lib/utils/metadata"
 import consensusData from "@/data/consensus-bounty-hunters.json"
 import executionData from "@/data/execution-bounty-hunters.json"
 
+import BugBountyCards from "./_components/bug-bounty-cards"
 import Leaderboard from "./_components/bug-bounty-leaderboard"
 import BugBountyJsonLD from "./page-jsonld"
 

@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/hash-function-eth-build/index.md",
   "generatedAt": "2026-09-30T18:41:05.323Z",
-  "rootHash": "1c9774df415e",
+  "rootHash": "fd5b991e3a74",
   "tree": {
-    "contentHash": "6c4853b54e64",
-    "anchorHash": "1ba463144e76",
+    "contentHash": "c931b4cb4409",
+    "anchorHash": "e7f32b5c4b94",
     "children": {
       "frontmatter:title": {
         "contentHash": "ba21b97fd69e",
@@ -54,8 +54,8 @@
         "anchorHash": "e618f8f25b6b"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "12fd0878f70b"
+        "contentHash": "12fd0878f70b",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "a08bd79cb1e3",

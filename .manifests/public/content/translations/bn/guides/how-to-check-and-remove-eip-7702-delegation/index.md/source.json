@@ -1,0 +1,438 @@
+{
+  "version": 2,
+  "sourceFile": "public/content/guides/how-to-check-and-remove-eip-7702-delegation/index.md",
+  "generatedAt": "2026-12-01T04:59:53.506Z",
+  "rootHash": "ded20a67a116",
+  "tree": {
+    "contentHash": "3ef6ccf19ad9",
+    "anchorHash": "3298cfd5e2a1",
+    "children": {
+      "frontmatter:title": {
+        "contentHash": "e39854e7b5d6",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "frontmatter:description": {
+        "contentHash": "3c135481891c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "frontmatter:lang": {
+        "contentHash": "e3b0c44298fc",
+        "anchorHash": "dbd3a49d0d90"
+      },
+      "prose:3": {
+        "contentHash": "6da232c0545c",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "link:0": {
+        "contentHash": "00f384b17c1b",
+        "anchorHash": "d9d83a207b8e"
+      },
+      "prose:4": {
+        "contentHash": "dc854167c0ed",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "link:1": {
+        "contentHash": "d0665bba31dc",
+        "anchorHash": "89d756280b47"
+      },
+      "prose:5": {
+        "contentHash": "80760d9a9676",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "link:2": {
+        "contentHash": "2fe840e13244",
+        "anchorHash": "3a0cd05a64ae"
+      },
+      "prose:6": {
+        "contentHash": "e8d6eed1b68d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "what-a-delegation-is": {
+        "contentHash": "e2a0525d2160",
+        "anchorHash": "4b9f7d802648",
+        "labelHash": "02732df48898",
+        "children": {
+          "_label": {
+            "contentHash": "02732df48898",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "prose:0": {
+            "contentHash": "3753f12ca4c9",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "_label",
+          "prose:0"
+        ]
+      },
+      "step-1-check-your-account": {
+        "contentHash": "e4fc8e1d268d",
+        "anchorHash": "3b91556787b7",
+        "labelHash": "111716cf9570",
+        "children": {
+          "_label": {
+            "contentHash": "111716cf9570",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "prose:5": {
+            "contentHash": "0c63b7b735f1",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:0": {
+            "contentHash": "3dee05652774",
+            "anchorHash": "146b245b34dd"
+          },
+          "prose:6": {
+            "contentHash": "7175517a370b",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:1": {
+            "contentHash": "d0299bb7f22b",
+            "anchorHash": "37ab6f3e27a9"
+          },
+          "prose:7": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:2": {
+            "contentHash": "85e9dd05d2c0",
+            "anchorHash": "85e6de2830ef"
+          },
+          "prose:8": {
+            "contentHash": "6854288f29ab",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "inline-code:3": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "99f4ae9dade9"
+          },
+          "prose:9": {
+            "contentHash": "643486435720",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:4": {
+            "contentHash": "179ff6cc0b7d",
+            "anchorHash": "0ba171490c02"
+          },
+          "prose:10": {
+            "contentHash": "47998aa355a3",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "_label",
+          "prose:5",
+          "link:0",
+          "prose:6",
+          "link:1",
+          "prose:7",
+          "link:2",
+          "prose:8",
+          "inline-code:3",
+          "prose:9",
+          "link:4",
+          "prose:10"
+        ]
+      },
+      "step-2-decide-whether-you-expect-it": {
+        "contentHash": "a5075680e9be",
+        "anchorHash": "2e4bcd83e491",
+        "labelHash": "0477c0baa7dd",
+        "children": {
+          "_label": {
+            "contentHash": "0477c0baa7dd",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "prose:1": {
+            "contentHash": "efe7e1e18527",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:0": {
+            "contentHash": "f980739a5afd",
+            "anchorHash": "f763095e7fa3"
+          },
+          "prose:2": {
+            "contentHash": "c20a9a536c0a",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "_label",
+          "prose:1",
+          "link:0",
+          "prose:2"
+        ]
+      },
+      "step-3-remove-the-delegation": {
+        "contentHash": "b580d85d3068",
+        "anchorHash": "4b6e0258f4ea",
+        "labelHash": "f6e3e9b2deae",
+        "children": {
+          "_label": {
+            "contentHash": "f6e3e9b2deae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "prose:1": {
+            "contentHash": "dd8ca936aef7",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "inline-code:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "0fff9ee671b0"
+          },
+          "prose:2": {
+            "contentHash": "f2f610256b0b",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "_label",
+          "prose:1",
+          "inline-code:0",
+          "prose:2"
+        ]
+      },
+      "step-4-when-removing-it-isnt-enough": {
+        "contentHash": "113c6176d306",
+        "anchorHash": "c7afe4993e3b",
+        "labelHash": "714826f9d3c3",
+        "children": {
+          "_label": {
+            "contentHash": "714826f9d3c3",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "prose:1": {
+            "contentHash": "36ee71d7b83d",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:0": {
+            "contentHash": "e5c0eb81f901",
+            "anchorHash": "e99a14df0c81"
+          },
+          "prose:2": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "_label",
+          "prose:1",
+          "link:0",
+          "prose:2"
+        ]
+      },
+      "how-to-avoid-this": {
+        "contentHash": "36449d44ed9b",
+        "anchorHash": "451fb5e156cd",
+        "labelHash": "d911b1f19317",
+        "children": {
+          "_label": {
+            "contentHash": "d911b1f19317",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "prose:1": {
+            "contentHash": "cf737b8ec519",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:0": {
+            "contentHash": "0cf0c156e2fd",
+            "anchorHash": "f915f5a12139"
+          },
+          "prose:2": {
+            "contentHash": "3446da20c884",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "component:4": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "component:5": {
+            "contentHash": "8184307f03ac",
+            "anchorHash": "3f8b8c1f14e1",
+            "children": {
+              "attr:variant": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "2937013f2181"
+              },
+              "component:0": {
+                "contentHash": "4b9f7d802648",
+                "anchorHash": "491aaf33b92d",
+                "children": {
+                  "attr:text": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "252d79a64486"
+                  }
+                }
+              },
+              "component:1": {
+                "contentHash": "d667df3337db",
+                "anchorHash": "cb22b4d52cd6",
+                "children": {
+                  "attr:className": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "e796b9e20a49"
+                  },
+                  "prose:0": {
+                    "contentHash": "9aec37764785",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "component:1": {
+                    "contentHash": "7a1de0a9b8a3",
+                    "anchorHash": "1b106ab55d9a",
+                    "children": {
+                      "attr:href": {
+                        "contentHash": "e3b0c44298fc",
+                        "anchorHash": "65c77e41e1a7"
+                      },
+                      "prose:0": {
+                        "contentHash": "7816680efa5d",
+                        "anchorHash": "e3b0c44298fc"
+                      }
+                    },
+                    "childrenOrder": [
+                      "attr:href",
+                      "prose:0"
+                    ]
+                  }
+                },
+                "childrenOrder": [
+                  "attr:className",
+                  "prose:0",
+                  "component:1"
+                ]
+              }
+            },
+            "childrenOrder": [
+              "attr:variant",
+              "component:0",
+              "component:1"
+            ]
+          }
+        },
+        "childrenOrder": [
+          "_label",
+          "prose:1",
+          "link:0",
+          "prose:2",
+          "component:4",
+          "component:5"
+        ]
+      },
+      "frequently-asked-questions": {
+        "contentHash": "cb3163c9d929",
+        "anchorHash": "a38519008361",
+        "labelHash": "e956a9404b46",
+        "children": {
+          "_label": {
+            "contentHash": "e956a9404b46",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "does-removing-a-delegation-cost-money": {
+            "contentHash": "17b818f907a9",
+            "anchorHash": "4b9f7d802648",
+            "labelHash": "8645ab103ae3",
+            "children": {
+              "_label": {
+                "contentHash": "8645ab103ae3",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "prose:0": {
+                "contentHash": "9bf99b39e723",
+                "anchorHash": "e3b0c44298fc"
+              }
+            },
+            "childrenOrder": [
+              "_label",
+              "prose:0"
+            ]
+          },
+          "will-removing-a-delegation-affect-my-assets": {
+            "contentHash": "e09c078dbfb0",
+            "anchorHash": "4b9f7d802648",
+            "labelHash": "5506e9fa889f",
+            "children": {
+              "_label": {
+                "contentHash": "5506e9fa889f",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "prose:0": {
+                "contentHash": "3748dea5e3ed",
+                "anchorHash": "e3b0c44298fc"
+              }
+            },
+            "childrenOrder": [
+              "_label",
+              "prose:0"
+            ]
+          },
+          "do-i-still-need-to-revoke-approvals": {
+            "contentHash": "c3c4a34c76be",
+            "anchorHash": "4b9f7d802648",
+            "labelHash": "dd7823482ff6",
+            "children": {
+              "_label": {
+                "contentHash": "dd7823482ff6",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "prose:0": {
+                "contentHash": "ccd45774f66f",
+                "anchorHash": "e3b0c44298fc"
+              }
+            },
+            "childrenOrder": [
+              "_label",
+              "prose:0"
+            ]
+          },
+          "can-someone-delegate-without-my-signature": {
+            "contentHash": "1ecd54b4a792",
+            "anchorHash": "4b9f7d802648",
+            "labelHash": "92ce70fcc4d9",
+            "children": {
+              "_label": {
+                "contentHash": "92ce70fcc4d9",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "prose:0": {
+                "contentHash": "82a9603e22d2",
+                "anchorHash": "e3b0c44298fc"
+              }
+            },
+            "childrenOrder": [
+              "_label",
+              "prose:0"
+            ]
+          }
+        },
+        "childrenOrder": [
+          "_label",
+          "does-removing-a-delegation-cost-money",
+          "will-removing-a-delegation-affect-my-assets",
+          "do-i-still-need-to-revoke-approvals",
+          "can-someone-delegate-without-my-signature"
+        ]
+      }
+    },
+    "childrenOrder": [
+      "frontmatter:title",
+      "frontmatter:description",
+      "frontmatter:lang",
+      "prose:3",
+      "link:0",
+      "prose:4",
+      "link:1",
+      "prose:5",
+      "link:2",
+      "prose:6",
+      "what-a-delegation-is",
+      "step-1-check-your-account",
+      "step-2-decide-whether-you-expect-it",
+      "step-3-remove-the-delegation",
+      "step-4-when-removing-it-isnt-enough",
+      "how-to-avoid-this",
+      "frequently-asked-questions"
+    ]
+  },
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+}

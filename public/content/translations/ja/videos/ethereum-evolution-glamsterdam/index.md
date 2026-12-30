@@ -14,7 +14,7 @@ author: ETHDenver
 breadcrumb: "イーサリアムの進化"
 ---
 
-Offchain Labsおよびプリズム（Prysm）の**プレストン・ヴァン・ルーン（Preston Van Loon）**による、ETHDenverでのプレゼンテーションです。プレストンは、イーサリアムの最近のアップグレードのスピードや、ペクトラ（Pectra）、フサカ（Fusaka）、PeerDAS、グラムステルダム（Glamsterdam）、FOCIL、スロット時間の短縮、より高速なファイナリティなど、ネットワークの今後の展望について解説します。
+Offchain Labsおよびプリズム（Prysm）の<strong>プレストン・ヴァン・ルーン（Preston Van Loon）</strong>による、ETHDenverでのプレゼンテーションです。プレストンは、イーサリアムの最近のアップグレードのスピードや、ペクトラ（Pectra）、フサカ（Fusaka）、PeerDAS、グラムステルダム（Glamsterdam）、FOCIL、スロット時間の短縮、より高速なファイナリティなど、ネットワークの今後の展望について解説します。
 
 *このトランスクリプトは、ETHDenverが公開した[元のビデオのトランスクリプト](https://www.youtube.com/watch?v=GgKveVMLnoo)のアクセシブルなコピーです。読みやすさを考慮して軽く編集されています。*
 

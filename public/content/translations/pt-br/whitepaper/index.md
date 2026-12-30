@@ -25,7 +25,7 @@ O mecanismo por trás da Prova de Trabalho (PoW) foi um avanço no espaço porqu
 
 ### Bitcoin Como Um Sistema de Transição de Estado {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![Transição de estado do Ethereum](./ethereum-state-transition.png)
 
 Do ponto de vista técnico, o livro-razão de uma criptomoeda como o Bitcoin pode ser pensado como um sistema de transição de estado, onde há um "estado" que consiste no status de propriedade de todos os bitcoins existentes e uma "função de transição de estado" que pega um estado e uma transação e produz um novo estado que é o resultado. Em um sistema bancário padrão, por exemplo, o estado é um balanço patrimonial, uma transação é uma solicitação para mover $X de A para B, e a função de transição de estado reduz o valor na conta de A em $X e aumenta o valor na conta de B em $X. Se a conta de A tiver menos de $X em primeiro lugar, a função de transição de estado retorna um erro. Portanto, pode-se definir formalmente:
 
@@ -73,7 +73,7 @@ A primeira metade do primeiro passo impede que os remetentes de transações gas
 
 ### Mineração {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![Blocos do Ethereum](./ethereum-blocks.png)
 
 Se tivéssemos acesso a um serviço centralizado confiável, este sistema seria trivial de implementar; ele poderia simplesmente ser codificado exatamente como descrito, usando o disco rígido de um servidor centralizado para rastrear o estado. No entanto, com o Bitcoin, estamos tentando construir um sistema de moeda descentralizada, então precisaremos combinar o sistema de transição de estado com um sistema de consenso para garantir que todos concordem com a ordem das transações. O processo de consenso descentralizado do Bitcoin exige que os nós da rede tentem continuamente produzir pacotes de transações chamados "blocos". A rede destina-se a produzir aproximadamente um bloco a cada dez minutos, com cada bloco contendo um carimbo de data/hora, um nonce, uma referência (ou seja, hash) ao bloco anterior e uma lista de todas as transações que ocorreram desde o bloco anterior. Com o tempo, isso cria uma "blockchain" persistente e em constante crescimento que se atualiza constantemente para representar o estado mais recente do livro-razão do Bitcoin.
 
@@ -103,7 +103,7 @@ Uma vez que o passo (1) tenha ocorrido, após alguns minutos algum minerador inc
 
 ### Árvores de Merkle {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![SPV no Bitcoin](./spv-bitcoin.png)
 
 _Esquerda: é suficiente apresentar apenas um pequeno número de nós em uma árvore de Merkle para dar uma prova da validade de um ramo._
 
@@ -186,7 +186,7 @@ Observe que a permissão de gas atribuída por uma transação ou contrato se ap
 
 ### Função de Transição de Estado do Ethereum {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![Transição de estado do ether](./ether-state-transition.png)
 
 A função de transição de estado do Ethereum, `APPLY(S,TX) -> S'`, pode ser definida da seguinte forma:
 
@@ -231,7 +231,7 @@ O modelo de execução formal do código EVM é surpreendentemente simples. Enqu
 
 ### Blockchain e Mineração {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![Diagrama de aplicação de bloco do Ethereum](./ethereum-apply-block-diagram.png)
 
 A blockchain do Ethereum é, de muitas maneiras, semelhante à blockchain do Bitcoin, embora tenha algumas diferenças. A principal diferença entre o Ethereum e o Bitcoin em relação à arquitetura da blockchain é que, ao contrário do Bitcoin, os blocos do Ethereum contêm uma cópia tanto da lista de transações quanto do estado mais recente. Além disso, dois outros valores, o número do bloco e a dificuldade, também são armazenados no bloco. O algoritmo básico de validação de bloco no Ethereum é o seguinte:
 
@@ -447,7 +447,7 @@ O modelo de emissão será o seguinte:
 
 #### Taxa de Crescimento da Oferta a Longo Prazo (porcentagem) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![Inflação do Ethereum](./ethereum-inflation.png)
 
 _Apesar da emissão linear de moeda, assim como no Bitcoin, ao longo do tempo a taxa de crescimento da oferta tende a zero._
 

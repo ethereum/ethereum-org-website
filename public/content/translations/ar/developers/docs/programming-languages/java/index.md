@@ -34,9 +34,9 @@ incomplete: true
 - [ورقة مرجعية لـ <span dir="ltr">Web3j</span>](<https://kauri.io/web3j-cheat-sheet-(java-ethereum)/5dfa1ea941ac3d0001ce1d90/c>)
 
 تعلم كيفية استخدام [<span dir="ltr">ethers-kt</span>](https://github.com/Kr1ptal/ethers-kt)، وهي مكتبة <span dir="ltr">Kotlin</span> غير متزامنة وعالية الأداء للتفاعل مع سلاسل الكتل المعتمدة على جهاز إيثيريوم الظاهري (<span dir="ltr">EVM</span>). تستهدف منصات <span dir="ltr">JVM</span> و<span dir="ltr">Android</span>.
-- [تحويل رموز <span dir="ltr">ERC-20</span>](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/abi/TransferERC20.kt)
-- [مبادلة <span dir="ltr">UniswapV2</span> مع الاستماع للأحداث](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
-- [متتبع رصيد <span dir="ltr">ETH</span> / <span dir="ltr">ERC-20</span>](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
+- [تحويل رموز <span dir="ltr">ERC-20</span>](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/abi/TransferERC20.kt)
+- [مبادلة <span dir="ltr">UniswapV2</span> مع الاستماع للأحداث](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
+- [متتبع رصيد <span dir="ltr">ETH</span> / <span dir="ltr">ERC-20</span>](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
 
 ## مقالات متوسطة {#intermediate-articles}
 

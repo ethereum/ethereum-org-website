@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/stories/funding-culture/index.md",
   "generatedAt": "2026-07-23T00:26:17.935Z",
-  "rootHash": "e5d129608311",
+  "rootHash": "8135caf355e0",
   "tree": {
-    "contentHash": "534e69c8f796",
-    "anchorHash": "a66d4b7c3b18",
+    "contentHash": "ba054384605a",
+    "anchorHash": "84a2760a845b",
     "children": {
       "frontmatter:title": {
         "contentHash": "2b0b70287c81",
@@ -55,8 +55,8 @@
         "anchorHash": "38c40bdd7656"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "e483d657d849"
+        "contentHash": "e483d657d849",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

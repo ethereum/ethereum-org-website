@@ -91,7 +91,7 @@ Die meisten Ethereum-Blöcke werden derzeit von einer kleinen Anzahl spezialisie
 
 ### Zustandswachstum und Zustandslosigkeit {#state-growth-and-statelessness}
 
-Jeder Full Node speichert den Zustand von Ethereum, sodass die Rate, mit der dieser Zustand wächst, eine Untergrenze für die Kosten seines Betriebs festlegt. Kurzfristig konzentriert sich die Forschung auf die Neupreisgestaltung der Operationen, die Zustand erzeugen, und auf den Historienverfall für Daten, die Knoten nicht mehr aufbewahren müssen. Längerfristig ist geplant, Ethereums hexären Merkle-Patricia-Trie durch einen Binärbaum zu ersetzen, der viel kleinere Beweise erzeugt, und sich in Richtung Zustandslosigkeit zu bewegen, sodass ein Knoten Blöcke verifizieren kann, ohne den gesamten Zustand zu halten. Frühere Arbeiten in diesem Bereich gingen von Verkle-Bäumen aus; der aktuelle Vorschlag ist ein einheitlicher Binärbaum, der den für diese frühere Arbeitslinie spezifizierten Zeugen-Gasplan (Witness Gas Schedule) übernimmt.
+Jeder Full Node speichert den Zustand von Ethereum, sodass die Rate, mit der dieser Zustand wächst, eine Untergrenze für die Kosten seines Betriebs festlegt. Kurzfristig konzentriert sich die Forschung auf die Neupreisgestaltung der Operationen, die Zustand erzeugen, und auf den Historienverfall für Daten, die Knoten nicht mehr aufbewahren müssen. Langfristig ist geplant, den hexären Merkle-Patricia-Trie von Ethereum durch einen binären Baum zu ersetzen, der viel kleinere Beweise erzeugt, und sich in Richtung Zustandslosigkeit zu bewegen, sodass ein Knoten Blöcke verifizieren kann, ohne den gesamten Zustand zu halten. Frühere Arbeiten in diesem Bereich gingen von Verkle-Bäumen aus; der aktuelle Vorschlag ist ein partitionierter binärer Baum ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), der die Gas-Struktur unverändert lässt.
 
 #### Hintergrundlektüre {#background-reading-22}
 
@@ -100,8 +100,8 @@ Jeder Full Node speichert den Zustand von Ethereum, sodass die Rate, mit der die
 
 #### Aktuelle Forschung {#recent-research-22}
 
-- [EIP-7864: Ethereum-Zustand unter Verwendung eines einheitlichen Binärbaums](https://eips.ethereum.org/EIPS/eip-7864)
-- [EIP-4762: Änderungen der Gaskosten für Zustandslosigkeit](https://eips.ethereum.org/EIPS/eip-4762)
+- [EIP-8297: Partitionierter binärer Baum](https://eips.ethereum.org/EIPS/eip-8297)
+- [EIP-8347: Offline-Zustandsmigration zum PBT](https://eips.ethereum.org/EIPS/eip-8347)
 - [Warum ein dezentraler Zustand für Ethereum wichtig ist](https://ethresear.ch/t/why-decentralized-state-is-important-for-ethereum/25622)
 
 ### Post-Quanten-Kryptographie {#post-quantum-cryptography}
@@ -159,13 +159,13 @@ Es gibt mittlerweile mehrere Layer-2-Protokolle, die Ethereum skalieren, indem s
 #### Hintergrundlektüre {#background-reading-2}
 
 - [Einführung in Layer 2](/layer-2/)
-- [L2BEAT: Skalierungszusammenfassung](https://l2beat.com/scaling/summary)
+- [ETHBEAT: Skalierungszusammenfassung](https://ethbeat.org/layer2s/summary)
 - [Eine Rollup-zentrierte Ethereum-Roadmap](https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698)
 
 #### Aktuelle Forschung {#recent-research-2}
 
 - [Ethresear.ch Layer 2](https://ethresear.ch/c/layer-2/32)
-- [L2BEAT: Onchain-Kosten](https://l2beat.com/scaling/costs)
+- [ETHBEAT: Onchain-Kosten](https://ethbeat.org/layer2s/costs)
 - [Bauen auf Ethereum im Jahr 2026: Was sich geändert hat](/latest/building-on-ethereum-in-2026/)
 
 ### Interoperabilität {#interoperability}
@@ -248,7 +248,7 @@ Ethereum-Wallets können Browser-Erweiterungen, Desktop- und mobile Apps oder Sm
 #### Hintergrundlektüre {#background-reading-7}
 
 - [Einführung in Wallets](/wallets/)
-- [Einführung in die Wallet-Sicherheit](/security/)
+- [Einführung in die Wallet-Sicherheit](/security/ethereum/)
 - [Kontoabstraktion](/roadmap/account-abstraction/)
 - [EIP-7702](/roadmap/pectra/7702/)
 - [Ethresear.ch Sicherheit](https://ethresear.ch/c/security/25)
@@ -386,8 +386,8 @@ Es besteht Bedarf an mehr Datenanalyse-Tools und Dashboards, die detaillierte In
 #### Aktuelle Forschung {#recent-research-14}
 
 - [Datenanalyse der Robust Incentives Group](https://rig.ethereum.org/)
-- [ethPandaOps Open Data](https://ethpandaops.io/data/)
-- [L2BEAT: Skalierungszusammenfassung](https://l2beat.com/scaling/summary)
+- [Offene Daten von ethPandaOps](https://ethpandaops.io/data/)
+- [ETHBEAT: Skalierungszusammenfassung](https://ethbeat.org/layer2s/summary)
 
 ## Apps und Tooling {#apps-and-tooling}
 

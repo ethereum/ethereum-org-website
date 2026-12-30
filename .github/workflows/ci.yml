@@ -61,6 +61,12 @@ jobs:
         with:
           globs: ${{ steps.changed.outputs.files }}
 
+      - name: Check emphasis in changed translations
+        if: github.event_name == 'pull_request' && github.base_ref != 'master' && github.base_ref != 'staging'
+        run: |
+          git diff --name-only --diff-filter=ACMR origin/${{ github.base_ref }}...HEAD -- 'public/content/translations/*.md' \
+            | xargs -r node_modules/.bin/tsx src/scripts/intl-pipeline/check-emphasis.ts
+
   content-checks:
     name: Orphaned intl keys & added links
     if: github.event_name == 'pull_request' && github.base_ref != 'master' && github.base_ref != 'staging'

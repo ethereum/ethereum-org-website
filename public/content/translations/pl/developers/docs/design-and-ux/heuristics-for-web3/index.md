@@ -35,7 +35,7 @@ Użytkownicy decydują o swoich kolejnych krokach na podstawie wyników poprzedn
 **Przykład:**
 Pokazanie każdego kroku związanego z transakcją pomaga użytkownikom zorientować się, na jakim etapie procesu się znajdują. Odpowiednie ikony informują użytkownika o statusie jego działań.
 
-![Informing the user about each step when swapping tokens](./Image1.png)
+![Informowanie użytkownika o każdym kroku podczas wymiany tokenów](./Image1.png)
 
 ### 2. Bezpieczeństwo i zaufanie są wbudowane {#security-and-trust-are-backed-in}
 
@@ -53,7 +53,7 @@ Ludzie bardzo dbają o swoje dane. Bezpieczeństwo jest często głównym zmartw
 **Przykład:** 
 Umieść swoje audyty w stopce, w widocznym rozmiarze.
 
-![Audits referenced in the website footer](./Image2.png)
+![Audyty wymienione w stopce strony](./Image2.png)
 
 ### 3. Najważniejsze informacje są oczywiste {#the-most-important-info-is-obvious}
 
@@ -67,7 +67,7 @@ Zbyt duża ilość informacji przytłacza, a użytkownicy zazwyczaj opierają si
 
 **Przykład:** Duże tokeny w pełnym kolorze są łatwe do znalezienia podczas skanowania wzrokiem. APR jest duże i wyróżnione kolorem akcentującym.
 
-![The token and APR are easy to find](./Image3.png)
+![Token i APR są łatwe do znalezienia](./Image3.png)
 
 ### 4. Jasna terminologia {#clear-terminology}
 
@@ -85,7 +85,7 @@ Staraj się używać prostych terminów, które będą zrozumiałe dla jak najsz
 **Przykład:**
 „Twoje nagrody” to powszechnie zrozumiały, neutralny termin; nie jest to nowe słowo wymyślone na potrzeby tego projektu. Nagrody są denominowane w USD, aby pasowały do modeli mentalnych ze świata rzeczywistego, nawet jeśli same nagrody są w innym tokenie.
 
-![Token rewards, displayed in U.S. dollars](./Image4.png)
+![Nagrody w tokenach wyświetlane w dolarach amerykańskich](./Image4.png)
 
 ### 5. Akcje są tak krótkie, jak to możliwe {#actions-are-as-short-as-possible}
 
@@ -98,7 +98,7 @@ Można to zrobić na poziomie inteligentnego kontraktu, a także w interfejsie u
 
 **Przykład:** Połączenie „dodaj płynność” i „stakuj” to prosty przykład akceleratora, który oszczędza użytkownikowi zarówno czas, jak i gaz.
 
-![Modal showing a switch to combine the deposit and stake actions](./Image5.png)
+![Okno modalne pokazujące przełącznik do łączenia akcji wpłaty i stakingu](./Image5.png)
 
 ### 6. Połączenia sieciowe są widoczne i elastyczne {#network-connections-are-visible-and-flexible}
 
@@ -114,7 +114,7 @@ Jest to szczególnie ważne w aplikacjach wielosieciowych (multichain). Główne
 
 **Przykład:** Pokaż użytkownikowi, do jakiej sieci jest podłączony, i pozwól mu ją zmienić na pasku aplikacji.
 
-![Dropdown button showing the connected network](./Image6.png)
+![Przycisk rozwijany pokazujący podłączoną sieć](./Image6.png)
 
 ### 7. Kontrola z poziomu aplikacji, a nie portfela {#control-from-the-app-not-the-wallet}
 
@@ -129,4 +129,4 @@ W Web3 istnieją akcje, które wykonujesz w interfejsie użytkownika, oraz akcje
 
 **Przykład:** Subtelny kontener pokazuje użytkownikowi, jakie odpowiednie tokeny ma w swoim portfelu, a główne wezwanie do działania (CTA) zapewnia skrót do zmiany sieci.
 
-![Main CTA is prompting the user to switch network](./Image7.png)
+![Główne CTA zachęcające użytkownika do zmiany sieci](./Image7.png)

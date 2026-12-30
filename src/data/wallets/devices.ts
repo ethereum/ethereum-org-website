@@ -22,7 +22,17 @@ const DEVICE_LABEL_KEYS: Record<WalletDeviceId, string> = {
 }
 
 export function getWalletDevices(
-  wallet: WalletData
+  wallet: Pick<
+    WalletData,
+    | "linux"
+    | "windows"
+    | "macOS"
+    | "ios"
+    | "android"
+    | "firefox"
+    | "chromium"
+    | "hardware"
+  >
 ): Record<WalletDeviceId, boolean> {
   return {
     desktop: wallet.linux || wallet.windows || wallet.macOS,

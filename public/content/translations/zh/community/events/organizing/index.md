@@ -113,7 +113,7 @@ hideEditButton: true
 
 #### 为你的事件提供资金的替代形式 {#alternative-forms-of-funding-your-event}
 
-资助 (Grants) 是许多组织者忽视的另一个潜在资金来源。像以太坊基金会的[生态系统支持计划](https://esp.ethereum.foundation/) (ESP) 和[其他资助计划](https://ethereum.org/community/grants/#ethereum-grants)的存在就是为了支持社区驱动的事件。
+资助 (Grants) 是许多组织者忽视的另一个潜在资金来源。像以太坊基金会的[生态系统支持计划](https://esp.ethereum.foundation/) (ESP) 和[其他资助计划](/community/grants/)的存在就是为了支持社区驱动的事件。
 
 除了资金赞助外，还可以考虑实物合作伙伴关系，尤其是在餐饮方面。与当地文化或科技社区契合的品牌可以成为你事件的绝佳合作伙伴。咖啡品牌、饮料公司，甚至当地的披萨店可能愿意提供产品以换取在事件中的曝光度。这些合作有助于降低成本，同时提升与会者的体验。
 
@@ -215,3 +215,5 @@ X.com 将成为你社交媒体推广的支柱。尽量在那里保持活跃并�
 - [ETH 社区 AMA](https://x.com/NapulETH/status/1905732699094151623)
 
 文章：
+
+

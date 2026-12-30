@@ -113,7 +113,7 @@ hideEditButton: true
 
 #### 為您的活動提供資金的替代形式 {#alternative-forms-of-funding-your-event}
 
-贈款是許多主辦方忽略的另一個潛在資金來源。像以太坊基金會的[生態系統支援計畫](https://esp.ethereum.foundation/) (ESP) 和[其他贈款計畫](https://ethereum.org/community/grants/#ethereum-grants)的存在，就是為了支持社群驅動的活動。
+贈款是許多主辦方忽略的另一個潛在資金來源。像以太坊基金會的[生態系統支援計畫](https://esp.ethereum.foundation/) (ESP) 和[其他贈款計畫](/community/grants/)的存在，就是為了支持社群驅動的活動。
 
 除了資金贊助外，還可以考慮實物合作夥伴關係，特別是在餐飲方面。與當地文化或科技社群契合的品牌可以成為您活動的絕佳合作夥伴。咖啡品牌、飲料公司，甚至是當地的披薩店，可能都願意提供產品以換取在活動中的曝光度。這些合作有助於降低成本，同時提升與會者的體驗。
 
@@ -215,3 +215,5 @@ Podcast：如何從頭到尾舉辦並宣傳一場 ETH 活動：
 - [ETH 社群 AMA](https://x.com/NapulETH/status/1905732699094151623)
 
 文章：
+
+

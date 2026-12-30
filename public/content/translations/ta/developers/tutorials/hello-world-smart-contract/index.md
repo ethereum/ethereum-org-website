@@ -25,11 +25,11 @@ published: 2021-03-31
 
 1.  உங்கள் Alchemy டாஷ்போர்டில் உள்ள வழிசெலுத்தல் பட்டியில் (nav bar) "Select an app" என்பதைத் தேர்ந்தெடுத்து, "Create new app" என்பதைக் கிளிக் செய்வதன் மூலம் "Create new app" பக்கத்திற்குச் செல்லவும்.
 
-![Hello world create app](./hello-world-create-app.png)
+![Hello world செயலியை உருவாக்குதல்](./hello-world-create-app.png)
 
 2. உங்கள் செயலிக்கு “Hello World” என்று பெயரிட்டு, ஒரு சிறிய விளக்கத்தை அளித்து, பயன்பாட்டு வகையைத் தேர்ந்தெடுக்கவும், எ.கா., "Infra & Tooling." அடுத்து, "Ethereum" என்று தேடி, பிணையத்தைத் தேர்ந்தெடுக்கவும்.
 
-![create app view hello world](./create-app-view-hello-world.png)
+![Hello world செயலியை உருவாக்கும் காட்சி](./create-app-view-hello-world.png)
 
 3. தொடர "Next" என்பதைக் கிளிக் செய்து, பின்னர் “Create app” என்பதைக் கிளிக் செய்யவும், அவ்வளவுதான்! நகலெடுக்கக் கிடைக்கக்கூடிய API திறவுகோலுடன், உங்கள் செயலி வழிசெலுத்தல் பட்டி கீழ்தோன்றும் மெனுவில் (dropdown menu) தோன்ற வேண்டும்.
 
@@ -41,7 +41,7 @@ published: 2021-03-31
 
 பட்டியலில் Sepolia-ஐ நீங்கள் காணவில்லை என்றால், மேல் வலது மூலையில் உள்ள மெனுவைத் திறந்து, "Networks" என்பதைத் தேர்ந்தெடுத்து, பிணையப் பட்டியலின் கீழே உள்ள "Show test networks" என்பதை இயக்கவும் ([சோதனைப் பிணையங்களைப் பார்ப்பதற்கான மெட்டாமேஸ்க் வழிகாட்டியைக்](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/) காண்க). பின்னர் பிணையத் தேர்வு மெனுவில் "Sepolia" என்பதைத் தேர்ந்தெடுக்கவும்.
 
-![metamask sepolia example](./metamask-sepolia-example.png)
+![MetaMask Sepolia எடுத்துக்காட்டு](./metamask-sepolia-example.png)
 
 ## படி 4: ஒரு பாசெட்டிலிருந்து ஈதரைச் சேர்க்கவும் {#step-4}
 
@@ -200,7 +200,7 @@ contract HelloWorld {
 - உங்கள் தனிப்பட்ட திறவுகோலை ஏற்றுமதி செய்ய [இந்த வழிமுறைகளைப்](https://support.metamask.io/configure/accounts/how-to-export-an-accounts-private-key/) பின்பற்றவும்
 - HTTP Alchemy API URL-ஐப் பெறக் கீழே பார்க்கவும்
 
-![get alchemy api key](./get-alchemy-api-key.png)
+![Alchemy API திறவுகோலைப் பெறுதல்](./get-alchemy-api-key.png)
 
 Alchemy API URL-ஐ நகலெடுக்கவும்
 
@@ -333,11 +333,11 @@ Contract deployed to address: 0x6cd7d44516a20882cEa2DE9f205bF401c0d23570
 
 நாம் [Sepolia Etherscan](https://sepolia.etherscan.io/)-க்குச் சென்று நமது ஒப்பந்த முகவரியைத் தேடினால், அது வெற்றிகரமாக நிலைநிறுத்தப்பட்டிருப்பதைக் காண முடியும். பரிவர்த்தனை இதுபோன்று இருக்கும்:
 
-![etherscan contract](./etherscan-contract.png)
+![Etherscan ஒப்பந்தம்](./etherscan-contract.png)
 
 `From` முகவரி உங்கள் மெட்டாமேஸ்க் கணக்கு முகவரியுடன் பொருந்த வேண்டும் மற்றும் To முகவரி “Contract Creation” என்று கூறும், ஆனால் நாம் பரிவர்த்தனையைக் கிளிக் செய்தால் `To` புலத்தில் நமது ஒப்பந்த முகவரியைக் காண்போம்:
 
-![etherscan transaction](./etherscan-transaction.png)
+![Etherscan பரிவர்த்தனை](./etherscan-transaction.png)
 
 வாழ்த்துகள்! நீங்கள் எத்திரியம் சங்கிலியில் ஒரு திறன் ஒப்பந்தத்தை நிலைநிறுத்திவிட்டீர்கள் 🎉
 

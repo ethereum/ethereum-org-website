@@ -1,7 +1,7 @@
 ---
 title: Cancun-Deneb (Dencun)
 metaTitle: Cancun-Deneb (Dencun) FAQ
-description: Häufig gestellte Fragen zum Cancun-Deneb (Dencun) Netzwerk-Upgrade
+description: "Häufig gestellte Fragen zum Cancun-Deneb (Dencun) Netzwerk-Upgrade"
 lang: de
 template: upgrade
 ---
@@ -23,7 +23,7 @@ Dies reduziert die Kosten von Rollups erheblich, begrenzt das Chain-Wachstum und
 - **Keine Aktion für Ihre ETH erforderlich**: Nach dem Ethereum Dencun-Upgrade müssen Sie Ihre ETH nicht konvertieren oder aktualisieren. Ihre Kontostände bleiben gleich und die ETH, die Sie derzeit halten, bleiben nach dem Hard Fork in ihrer bestehenden Form zugänglich.
 - **Vorsicht vor Betrug!** <Emoji text="⚠️" /> jeder, der Sie anweist, Ihre ETH zu „aktualisieren“, versucht, Sie zu betrügen.** Sie müssen im Zusammenhang mit diesem Upgrade nichts tun. Ihre Vermögenswerte bleiben völlig unberührt. Denken Sie daran: Informiert zu bleiben ist der beste Schutz vor Betrug.
 
-[Mehr zum Erkennen und Vermeiden von Betrug](/security/)
+[Mehr zum Erkennen und Vermeiden von Betrug](/security/scams/)
 
 ## Welches Problem löst das Dencun-Netzwerk-Upgrade? {#network-impact}
 
@@ -39,22 +39,21 @@ Die Einführung von Proto-Danksharding im Dencun-Upgrade fügt einen günstigere
 
 ## Wie wird auf alte Blob-Daten zugegriffen? {#historical-access}
 
-Während reguläre Ethereum-Knoten immer den _aktuellen Zustand_ des Netzwerks speichern, können historische Blob-Daten etwa 18 Tage nach ihrer Einführung verworfen werden. Bevor diese Daten verworfen werden, stellt Ethereum sicher, dass sie allen Netzwerkteilnehmern zur Verfügung gestellt wurden, sodass Zeit bleibt für:
+Während reguläre Ethereum-Knoten immer den _aktuellen Zustand_ des Netzwerks speichern, können historische Blob-Daten etwa 18 Tage nach ihrer Einführung verworfen werden. Bevor diese Daten verworfen werden, stellt Ethereum sicher, dass sie allen Netzwerkteilnehmern zur Verfügung gestellt wurden, was ausreichend Zeit bietet für:
 
-- Interessierte Parteien, um die Daten herunterzuladen und zu speichern.
-- Den Abschluss aller Rollup-Challenge-Perioden.
-- Die Finalisierung der Rollup-Transaktionen.
+- das Herunterladen und Speichern der Daten durch interessierte Parteien.
+- den Abschluss aller Rollup-Challenge-Perioden.
+- die Finalisierung der Rollup-Transaktionen.
 
-_Historische_ Blob-Daten können aus verschiedenen Gründen gewünscht sein und können mithilfe mehrerer dezentraler Protokolle gespeichert und abgerufen werden:
+_Historische_ Blob-Daten können aus verschiedenen Gründen gewünscht sein und über mehrere dezentrale Protokolle gespeichert und abgerufen werden:
 
-- **Indexierungsprotokolle von Drittanbietern**, wie The Graph, speichern diese Daten über ein dezentrales Netzwerk von Knotenbetreibern, die durch kryptoökonomische Mechanismen motiviert werden.
+- **Indexierungsprotokolle von Drittanbietern** wie The Graph speichern diese Daten über ein dezentrales Netzwerk von Knotenbetreibern, die durch kryptoökonomische Mechanismen incentiviert werden.
 - **BitTorrent** ist ein dezentrales Protokoll, bei dem Freiwillige diese Daten speichern und an andere verteilen können.
-- Das **[Ethereum-Portal-Netzwerk](/developers/docs/networking-layer/portal-network/)** zielt darauf ab, den Zugriff auf alle Ethereum-Daten über ein dezentrales Netzwerk von Knotenbetreibern zu ermöglichen, indem Daten ähnlich wie bei BitTorrent unter den Teilnehmern verteilt werden.
-- **Einzelne Benutzer** können jederzeit eigene Kopien beliebiger Daten für historische Referenzen speichern.
+- **Einzelne Benutzer** können jederzeit ihre eigenen Kopien beliebiger Daten für historische Referenzzwecke speichern.
 - **Rollup-Anbieter** haben einen Anreiz, diese Daten zu speichern, um die Benutzererfahrung ihres Rollups zu verbessern.
-- **Block-Explorer** betreiben in der Regel Archivknoten, die all diese Informationen für eine einfache historische Referenz indizieren und speichern und für Benutzer über eine Weboberfläche zugänglich sind.
+- **Block-Explorer** betreiben in der Regel Archivknoten, die all diese Informationen für eine einfache historische Referenz indexieren und speichern und für Benutzer über eine Weboberfläche zugänglich machen.
 
-Es ist wichtig zu beachten, dass die Wiederherstellung des historischen Zustands auf einem **1-von-N-Vertrauensmodell** basiert. Das bedeutet, dass Sie nur Daten aus _einer einzigen vertrauenswürdigen Quelle_ benötigen, um deren Richtigkeit anhand des aktuellen Zustands des Netzwerks zu überprüfen.
+Es ist wichtig zu beachten, dass die Wiederherstellung des historischen Zustands auf einem **1-von-N-Vertrauensmodell** basiert. Das bedeutet, dass Sie nur Daten von _einer einzigen vertrauenswürdigen Quelle_ benötigen, um deren Richtigkeit anhand des aktuellen Zustands des Netzwerks zu überprüfen.
 
 ## Wie trägt dieses Upgrade zur breiteren Ethereum-Roadmap bei? {#roadmap-impact}
 
@@ -70,8 +69,8 @@ Die Konsens-Clients verwalten die _Validator_-Software, die vollständig aktuali
 
 ## Wie wirkt sich Cancun-Deneb (Dencun) auf Ethereum-Testnetze aus? {#testnet-impact}
 
-- Devnets, Sepolia und Holesky haben alle das Dencun-Upgrade durchlaufen und Proto-Danksharding ist vollständig funktionsfähig.
-- Rollup-Entwickler können diese Netzwerke für EIP-4844-Tests verwenden.
+- Devnets, Sepolia und Holesky haben alle das Dencun-Upgrade durchlaufen und Proto-Danksharding ausgeführt. Holesky wurde inzwischen [abgeschaltet](https://blog.ethereum.org/2025/09/01/holesky-shutdown-announcement)
+- Sepolia wird für Anwendungs- und Tooling-Tests empfohlen, einschließlich EIP-4844. Hoodi unterstützt ebenfalls Blobs und ist für Protokoll- und Infrastrukturtests vorgesehen.
 - Die meisten Benutzer werden von dieser Änderung an den jeweiligen Testnetzen völlig unberührt bleiben.
 
 ## Werden nun alle Transaktionen auf L2s temporären Blob-Speicherplatz verwenden, oder kann man wählen? {#calldata-vs-blobs}

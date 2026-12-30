@@ -1,19 +1,19 @@
 ---
 title: Tách biệt người đề xuất và người xây dựng
-description: Tìm hiểu cách thức và lý do tại sao các trình xác thực Ethereum sẽ chia tách trách nhiệm tạo khối và phát sóng khối của họ.
+description: "Tìm hiểu cách thức và lý do tại sao các trình xác thực Ethereum tách biệt việc tạo khối khỏi việc đề xuất khối, và cách PBS được tích hợp (ePBS) đưa điều này vào giao thức."
 lang: vi
 template: roadmap
 ---
 
-Các trình xác thực [Ethereum](/) hiện nay tạo _và_ phát sóng các khối. Họ gom các giao dịch mà họ đã nhận được thông qua mạng lưới gossip và đóng gói chúng thành một khối được gửi đến các node ngang hàng trên mạng lưới Ethereum. **Tách biệt người đề xuất và người xây dựng (PBS)** chia các nhiệm vụ này cho nhiều trình xác thực. Các trình tạo block chịu trách nhiệm tạo các khối và cung cấp chúng cho người đề xuất khối trong mỗi khe. Người đề xuất khối không thể nhìn thấy nội dung của khối, họ chỉ đơn giản là chọn khối có lợi nhuận cao nhất, nhận một khoản phí từ trình tạo block (hoặc trình xây dựng trả một khoản giá thầu cho người đề xuất) trước khi gửi khối đến các node ngang hàng của mình.
+Trong [Ethereum](/), một trình xác thực được chọn để đề xuất một khối trong mỗi khe. Một người đề xuất có thể tạo khối cục bộ hoặc lấy một khối từ một trình xây dựng chuyên biệt. Sự phân chia này được gọi là **tách biệt người đề xuất và người xây dựng (PBS)**. Trên Mạng chính hiện nay, các trình xác thực có thể sử dụng [MEV-Boost](https://github.com/flashbots/mev-boost) để nhận các giá thầu thông qua các rơ-le bên ngoài giao thức Ethereum.
 
-Đây là một bản nâng cấp quan trọng vì một số lý do. Đầu tiên, nó tạo cơ hội để ngăn chặn việc kiểm duyệt giao dịch ở cấp độ giao thức. Thứ hai, nó ngăn chặn các trình xác thực nghiệp dư bị đánh bại bởi các tổ chức lớn có khả năng tối ưu hóa lợi nhuận từ việc tạo khối của họ tốt hơn. Thứ ba, nó giúp mở rộng quy mô Ethereum bằng cách kích hoạt các bản nâng cấp danksharding.
+Việc đưa PBS vào giao thức (ePBS) rất quan trọng vì một số lý do. Thứ nhất, nó có thể hoạt động cùng với các danh sách bao gồm để chống lại việc kiểm duyệt giao dịch ở cấp độ giao thức. Thứ hai, nó ngăn chặn các trình xác thực nghiệp dư bị vượt mặt bởi các tổ chức có khả năng tối ưu hóa lợi nhuận từ việc tạo khối của họ tốt hơn. Thứ ba, nó giúp mở rộng quy mô Ethereum bằng cách kích hoạt các bản nâng cấp danksharding.
 
 ## PBS và khả năng chống kiểm duyệt {#pbs-and-censorship-resistance}
 
-Việc tách biệt các trình tạo block và người đề xuất khối khiến cho các trình tạo block khó kiểm duyệt giao dịch hơn rất nhiều. Điều này là do các tiêu chí đưa vào tương đối phức tạp có thể được thêm vào để đảm bảo không có sự kiểm duyệt nào diễn ra trước khi khối được đề xuất. Vì người đề xuất khối là một thực thể riêng biệt với trình tạo block, nó có thể đảm nhận vai trò bảo vệ chống lại các trình tạo block có hành vi kiểm duyệt.
+Việc tách biệt việc tạo khối khỏi việc đề xuất khối tự nó không ngăn chặn được sự kiểm duyệt. Các danh sách bao gồm là một cách để làm cho các trình xây dựng khó bỏ qua các giao dịch hợp lệ hơn.
 
-Ví dụ, các danh sách đưa vào (inclusion list) có thể được giới thiệu để khi các trình xác thực biết về các giao dịch nhưng không thấy chúng được đưa vào các khối, họ có thể bắt buộc chúng phải có trong khối tiếp theo. Danh sách đưa vào được tạo từ mempool cục bộ của người đề xuất khối (danh sách các giao dịch mà nó biết) và được gửi đến các node ngang hàng của họ ngay trước khi một khối được đề xuất. Nếu bất kỳ giao dịch nào từ danh sách đưa vào bị thiếu, người đề xuất có thể từ chối khối, thêm các giao dịch bị thiếu trước khi đề xuất nó, hoặc đề xuất nó và để nó bị các trình xác thực khác từ chối khi họ nhận được. Cũng có một phiên bản tiềm năng hiệu quả hơn của ý tưởng này khẳng định rằng các trình xây dựng phải sử dụng tối đa không gian khối có sẵn và nếu họ không làm vậy, các giao dịch sẽ được thêm vào từ danh sách đưa vào của người đề xuất. Đây vẫn là một lĩnh vực đang được tích cực nghiên cứu và cấu hình tối ưu cho các danh sách đưa vào vẫn chưa được xác định.
+Theo các danh sách bao gồm được thực thi bằng lựa chọn phân nhánh ([FOCIL](/roadmap/hegota/#focil), [EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)), một ủy ban các trình xác thực công bố danh sách các giao dịch từ các bể giao dịch cục bộ của họ. Các trình xác thực chứng thực sẽ kiểm tra xem khối có bao gồm các giao dịch đủ điều kiện từ các danh sách mà họ nhận được kịp thời hay không. FOCIL đã được đề xuất cho bản nâng cấp Hegotá, nhưng các nhà phát triển cốt lõi đã từ chối nó cho Hegotá vào tháng 12 năm 2026.
 
 [Các mempool được mã hóa](https://www.youtube.com/watch?v=fHDjgFcha0M&list=PLpktWkixc1gUqkyc1-iE6TT0RWQTBJELe&index=3) cũng có thể khiến các trình xây dựng và người đề xuất không thể biết họ đang đưa những giao dịch nào vào một khối cho đến khi khối đó đã được phát sóng.
 
@@ -36,11 +36,11 @@ Các cá nhân có thể được khuyến khích đặt cọc với các pool t
 
 ## PBS và Danksharding {#pbs-and-danksharding}
 
-Danksharding là cách Ethereum sẽ mở rộng quy mô lên >100.000 giao dịch mỗi giây và giảm thiểu phí cho người dùng Rollup. Nó dựa vào PBS vì nó làm tăng khối lượng công việc cho các trình tạo block, những người sẽ phải tính toán các bằng chứng cho tối đa 64 MB dữ liệu Rollup trong vòng chưa đầy 1 giây. Điều này có thể sẽ yêu cầu các trình xây dựng chuyên biệt có thể cống hiến phần cứng khá đáng kể cho nhiệm vụ này. Tuy nhiên, trong tình hình hiện tại, việc tạo khối có thể ngày càng trở nên tập trung xung quanh các nhà điều hành tinh vi và mạnh mẽ hơn do việc trích xuất MEV. Tách biệt người đề xuất và người xây dựng (PBS) là một cách để đón nhận thực tế này và ngăn chặn nó tạo ra lực lượng tập trung hóa lên việc xác thực khối (phần quan trọng) hoặc việc phân phối phần thưởng đặt cọc. Một lợi ích phụ tuyệt vời là các trình tạo block chuyên biệt cũng sẵn sàng và có khả năng tính toán các bằng chứng dữ liệu cần thiết cho danksharding.
+danksharding là cách Ethereum sẽ mở rộng quy mô lên >100.000 giao dịch mỗi giây và giảm thiểu phí cho người dùng Rollup. Nó dựa vào PBS vì nó làm tăng khối lượng công việc cho các trình tạo block, những người sẽ phải xử lý lượng khối dữ liệu lớn hơn nhiều trong mỗi khe. Điều này có thể sẽ yêu cầu các trình xây dựng chuyên biệt có thể dành phần cứng khá đáng kể cho nhiệm vụ này. Tuy nhiên, trong tình hình hiện tại, việc tạo khối có thể ngày càng trở nên tập trung xung quanh các nhà điều hành tinh vi và mạnh mẽ hơn do việc trích xuất MEV. Tách biệt người đề xuất và người xây dựng (PBS) là một cách để chấp nhận thực tế này và ngăn chặn nó tạo ra lực lượng tập trung hóa đối với việc xác thực khối (phần quan trọng) hoặc việc phân phối các phần thưởng đặt cọc. Một lợi ích phụ tuyệt vời là các trình tạo block chuyên biệt cũng sẵn sàng và có khả năng đảm nhận thêm công việc dữ liệu mà danksharding yêu cầu.
 
 ## Tiến độ hiện tại {#current-progress}
 
-PBS đang ở giai đoạn nghiên cứu nâng cao, nhưng vẫn còn một số câu hỏi thiết kế quan trọng cần được giải quyết trước khi nó có thể được tạo nguyên mẫu trong các client Ethereum. Vẫn chưa có đặc tả đã chung cuộc nào. Điều này có nghĩa là PBS có thể sẽ mất một năm hoặc hơn nữa. Kiểm tra [tình trạng nghiên cứu](https://notes.ethereum.org/@vbuterin/pbs_censorship_resistance) mới nhất.
+Tách biệt người đề xuất và người xây dựng được tích hợp (ePBS, [EIP-7732](https://eips.ethereum.org/EIPS/eip-7732)) đưa sự phân chia này vào giao thức. Đây là một tính năng nổi bật của [bản nâng cấp Glamsterdam](/roadmap/glamsterdam/#epbs). Xem [trang Glamsterdam](/roadmap/glamsterdam/) để biết lịch trình mạng thử nghiệm và Mạng chính hiện tại.
 
 ## Đọc thêm {#further-reading}
 
@@ -48,3 +48,5 @@ PBS đang ở giai đoạn nghiên cứu nâng cao, nhưng vẫn còn một số
 - [Các thiết kế thị trường phí thân thiện với PBS](https://ethresear.ch/t/proposer-block-builder-separation-friendly-fee-market-designs/9725)
 - [PBS và khả năng chống kiểm duyệt](https://notes.ethereum.org/@fradamt/H1TsYRfJc#Secondary-auctions)
 - [Danh sách đưa vào (Inclusion lists)](https://notes.ethereum.org/@fradamt/forward-inclusion-lists)
+- [EIP-7732: Tách biệt người đề xuất và người xây dựng (PBS) được tích hợp](https://eips.ethereum.org/EIPS/eip-7732)
+- [EIP-7805: Danh sách bao gồm được thực thi bằng lựa chọn phân nhánh (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)

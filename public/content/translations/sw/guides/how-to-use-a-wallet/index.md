@@ -21,12 +21,12 @@ Anwani yako ni kama anwani yako ya nyumbani: unahitaji kuwaambia watu ni nini il
 
 Unahitaji kumpa mtu yeyote anayetaka kukutumia pesa anwani yako ya umma. Programu nyingi za mkoba hukuruhusu kunakili anwani yako au kuonyesha msimbo wa QR ili kuchanganua kwa matumizi rahisi. Epuka kuandika anwani yoyote ya Ethereum wewe mwenyewe. Hii inaweza kusababisha makosa ya kiuandishi kwa urahisi na kupoteza fedha.
 
-Programu tofauti zinaweza kutofautiana au kutumia lugha tofauti, lakini zinapaswa kukupitisha kwenye mchakato sawa ikiwa unajaribu kufanya hamisho la fedha.
+Programu tofauti zinaweza kutofautiana au kutumia lugha tofauti, lakini zinapaswa kukupitisha kwenye mchakato sawa ikiwa unajaribu kupokea kripto.
 
 1. Fungua programu yako ya mkoba.
 2. Bofya "Pokea" (au chaguo lenye maneno sawa).
 3. Nakili anwani yako ya Ethereum kwenye ubao wa kunakili.
-4. Mpe mtumaji anwani yako ya kupokea ya Ethereum.
+4. Shiriki anwani yako ya kupokea na jina la mtandao na mtumaji.
 
 ## Kutuma sarafu-fiche {#send-cryptocurrency}
 
@@ -37,7 +37,7 @@ Je, ungependa kutuma ETH kwenye mkoba mwingine?
 3. Weka anwani ya kupokea au changanua msimbo wa QR na kamera yako ili usilazimike kuandika anwani wewe mwenyewe.
 4. Bofya kitufe cha “Tuma” kwenye mkoba wako (au mbadala wenye maneno sawa).
 
-![Send field for crypto address](./send.png)
+![Sehemu ya kutuma kwa anwani ya kripto](./send.png)
 <br/>
 
 5. Rasilimali nyingi, kama DAI au USDC, zipo kwenye mitandao mingi. Unapofanya hamisho la tokeni za kripto, hakikisha kuwa mpokeaji anatumia mtandao sawa na wewe, kwa kuwa hizi haziwezi kubadilishana.
@@ -52,14 +52,14 @@ Anwani yako itakuwa sawa katika miradi yote ya Ethereum. Huhitaji kujisajili kib
 2. Ikiwa ukurasa wa kutua wa mradi ni maelezo tu ya mradi, unapaswa kuweza kubofya kitufe cha "Fungua Programu" kwenye menyu ambacho kitakuelekeza kwenye programu halisi ya wavuti.
 3. Pindi unapokuwa kwenye programu bofya “Unganisha”.
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![Kitufe kinachoruhusu mtumiaji kuunganisha kwenye tovuti kwa kutumia mkoba](./connect1.png)
 
 4. Chagua mkoba wako kutoka kwenye orodha ya chaguo zilizotolewa. Ikiwa huwezi kuona mkoba wako, unaweza kuwa umefichwa chini ya chaguo la “WalletConnect”.
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![Kuchagua kutoka kwenye orodha ya mikoba ili kuunganisha](./connect2.png)
 
 5. Thibitisha ombi la sahihi kwenye mkoba wako ili kuanzisha muunganisho. **Kusaini ujumbe huu hakupaswi kuhitaji kutumia ETH yoyote**.
-6. Ndio hivyo! Anza kutumia programu. Unaweza kupata baadhi ya miradi ya kuvutia kwenye [ukurasa wetu wa programu tumizi zilizogatuliwa (dapps)](/apps/#explore).
+6. Ndio hivyo! Anza kutumia programu. Unaweza kupata baadhi ya miradi ya kuvutia kwenye [ukurasa wetu wa programu tumizi zilizogatuliwa (dapps)](/apps/).
    <br />
 
 <Alert variant="update">
@@ -73,6 +73,14 @@ Anwani yako itakuwa sawa katika miradi yote ya Ethereum. Huhitaji kujisajili kib
 </Alert>
 
 ## Maswali yanayoulizwa mara kwa mara {#frequently-asked-questions}
+
+### Kirai cha mbegu ni nini? {#what-is-a-seed-phrase}
+
+Kirai cha mbegu, ambacho pia huitwa kirai cha kurejesha, ni orodha ya maneno inayoweza kurejesha ufikiaji wa akaunti zako. Huhitaji kamwe kukishiriki ili kupokea ETH au kuunganisha kwenye programu. [Jifunze jinsi ya kulinda kirai chako cha kurejesha](/security/ethereum/#protect-your-recovery-phrase).
+
+### Je, ikiwa nitapoteza kirai changu cha kurejesha? {#lost-recovery-phrase}
+
+Ikiwa bado una ufikiaji wa mkoba wako, angalia chaguo zake za kuhifadhi nakala kabla ya kutoka au kuondoa programu. Ikiwa kirai hicho kilikuwa njia yako pekee ya kurejesha na huna ufikiaji tena, usaidizi hauwezi kukuwekea upya. Ili kuepuka kutegemea kirai kimoja, [tazama mikoba yenye chaguo zingine za kurejesha](/security/ethereum/#go-beyond-a-single-key).
 
 ### Ikiwa ninamiliki anwani ya ETH, je, ninamiliki anwani sawa kwenye minyororo ya vitalu mingine? {#if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains}
 

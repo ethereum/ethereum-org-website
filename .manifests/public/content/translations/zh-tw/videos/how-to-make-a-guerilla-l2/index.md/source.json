@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/how-to-make-a-guerilla-l2/index.md",
   "generatedAt": "2026-09-30T18:41:09.492Z",
-  "rootHash": "c5ee4ebbb64c",
+  "rootHash": "fa46695f9027",
   "tree": {
-    "contentHash": "a05de62fde4f",
-    "anchorHash": "774a0e81ac65",
+    "contentHash": "90580789c907",
+    "anchorHash": "1b63d47fb516",
     "children": {
       "frontmatter:title": {
         "contentHash": "8e5a72c13dce",
@@ -62,8 +62,8 @@
         "anchorHash": "75a4a556e1f3"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "f88fff3e0ca7"
+        "contentHash": "f88fff3e0ca7",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "143da4e40dd5",

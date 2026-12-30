@@ -7,24 +7,23 @@ skill: intermediate
 breadcrumb: Transfer ERC-20
 lang: id
 published: 2020-04-07
-source: EthereumDev
-sourceUrl: https://ethereumdev.io/transfers-and-approval-or-erc20-tokens-from-a-solidity-smart-contract/
 address: "0x19dE91Af973F404EDF5B4c093983a7c6E3EC8ccE"
 ---
 
-Pada tutorial sebelumnya, kita telah mempelajari [anatomi token ERC-20 di Solidity](/developers/tutorials/understand-the-erc-20-token-smart-contract/) pada rantai blok Ethereum. Dalam artikel ini, kita akan melihat bagaimana kita dapat menggunakan kontrak pintar untuk berinteraksi dengan token menggunakan bahasa Solidity.
+Pada tutorial sebelumnya kita telah mempelajari [anatomi token ERC-20 di Solidity](/developers/tutorials/erc20-annotated-code/) pada rantai blok Ethereum. Dalam artikel ini kita akan melihat bagaimana kita dapat menggunakan kontrak pintar untuk berinteraksi dengan token menggunakan bahasa Solidity.
 
-Untuk kontrak pintar ini, kita akan membuat bursa terdesentralisasi (DEX) tiruan yang nyata di mana pengguna dapat menukar ether dengan [token ERC-20](/developers/docs/standards/tokens/erc-20/) kita yang baru saja disebarkan.
+Untuk kontrak pintar ini, kita akan membuat bursa terdesentralisasi (DEX) tiruan nyata di mana pengguna dapat memperdagangkan Ether untuk [token ERC-20](/developers/docs/standards/tokens/erc-20/) kita yang baru disebarkan.
 
-Untuk tutorial ini, kita akan menggunakan kode yang kita tulis pada tutorial sebelumnya sebagai dasar. DEX kita akan menginisiasi instansiasi kontrak di dalam konstruktornya dan melakukan operasi:
+Untuk tutorial ini kita akan menggunakan implementasi ERC-20 minimal sebagai dasar. DEX kita akan membuat instansiasi kontrak di dalam konstruktornya dan melakukan operasi:
 
-- menukar token menjadi ether
-- menukar ether menjadi token
+- menukar token menjadi Ether
+- menukar Ether menjadi token
 
 Kita akan memulai kode bursa terdesentralisasi kita dengan menambahkan basis kode ERC20 sederhana kita:
 
 ```solidity
-pragma solidity ^0.8.0;
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
 
 interface IERC20 {
 
@@ -56,12 +55,12 @@ contract ERC20Basic is IERC20 {
     uint256 totalSupply_ = 10 ether;
 
 
-   constructor() {
-	balances[msg.sender] = totalSupply_;
+    constructor() {
+        balances[msg.sender] = totalSupply_;
     }
 
     function totalSupply() public override view returns (uint256) {
-	return totalSupply_;
+        return totalSupply_;
     }
 
     function balanceOf(address tokenOwner) public override view returns (uint256) {
@@ -128,16 +127,16 @@ contract DEX {
 
 Jadi sekarang kita memiliki DEX kita dan ia memiliki semua cadangan token yang tersedia. Kontrak tersebut memiliki dua fungsi:
 
-- `buy`: Pengguna dapat mengirim ether dan mendapatkan token sebagai gantinya
-- `sell`: Pengguna dapat memutuskan untuk mengirim token untuk mendapatkan ether kembali
+- `buy`: Pengguna dapat mengirim Ether dan mendapatkan token sebagai gantinya
+- `sell`: Pengguna dapat memutuskan untuk mengirim token untuk mendapatkan Ether kembali
 
 ## Fungsi buy (beli) {#the-buy-function}
 
-Mari kita kodekan fungsi buy. Pertama-tama kita perlu memeriksa jumlah ether yang terkandung dalam pesan dan memverifikasi bahwa kontrak memiliki cukup token dan bahwa pesan tersebut memiliki sejumlah ether di dalamnya. Jika kontrak memiliki cukup token, ia akan mengirimkan sejumlah token kepada pengguna dan memancarkan peristiwa `Bought`.
+Mari kita kodekan fungsi beli. Pertama-tama kita perlu memeriksa jumlah Ether yang terkandung dalam pesan dan memverifikasi bahwa kontrak memiliki cukup token dan bahwa pesan tersebut memiliki sejumlah Ether di dalamnya. Jika kontrak memiliki cukup token, ia akan mengirimkan sejumlah token kepada pengguna dan memancarkan kejadian `Bought`.
 
-Perhatikan bahwa jika kita memanggil fungsi require (wajibkan) jika terjadi kesalahan, ether yang dikirim akan langsung dikembalikan (reverted) dan diberikan kembali kepada pengguna.
+Perhatikan bahwa jika kita memanggil fungsi wajibkan jika terjadi kesalahan, Ether yang dikirim akan langsung dikembalikan dan diberikan kembali kepada pengguna.
 
-Agar tetap sederhana, kita hanya menukar 1 token dengan 1 Wei.
+Agar tetap sederhana, kita menukar 1 unit dasar token dengan 1 Wei. Karena token memiliki 18 desimal, seperti Ether, mengirim 1 Ether akan membeli tepat 1 token.
 
 ```solidity
 function buy() payable public {
@@ -145,68 +144,94 @@ function buy() payable public {
     uint256 dexBalance = token.balanceOf(address(this));
     require(amountTobuy > 0, "You need to send some ether");
     require(amountTobuy <= dexBalance, "Not enough tokens in the reserve");
-    token.transfer(msg.sender, amountTobuy);
+    require(token.transfer(msg.sender, amountTobuy), "Token transfer failed");
     emit Bought(amountTobuy);
 }
 ```
 
-Jika pembelian berhasil, kita akan melihat dua peristiwa dalam transaksi: `Transfer` token dan peristiwa `Bought`.
+Jika pembelian berhasil, kita akan melihat dua kejadian dalam transaksi: `Transfer` token dan kejadian `Bought`.
 
-![Two events in the transaction: Transfer and Bought](./transfer-and-bought-events.png)
+![Dua kejadian dalam transaksi: Transfer dan Bought](./transfer-and-bought-events.png)
 
 ## Fungsi sell (jual) {#the-sell-function}
 
-Fungsi yang bertanggung jawab untuk penjualan pertama-tama akan mensyaratkan pengguna untuk menyetujui jumlah tersebut dengan memanggil fungsi approve sebelumnya. Menyetujui transfer mengharuskan token ERC20Basic yang diinisiasi oleh DEX dipanggil oleh pengguna. Hal ini dapat dicapai dengan terlebih dahulu memanggil fungsi `token()` dari kontrak DEX untuk mengambil alamat di mana DEX menyebarkan kontrak ERC20Basic yang disebut `token`. Kemudian kita membuat instansiasi dari kontrak tersebut di sesi kita dan memanggil fungsi `approve` miliknya. Setelah itu, kita dapat memanggil fungsi `sell` dari DEX dan menukar token kita kembali menjadi ether. Sebagai contoh, beginilah tampilannya dalam sesi Brownie interaktif:
+Fungsi yang bertanggung jawab untuk penjualan pertama-tama akan mewajibkan pengguna untuk menyetujui jumlah tersebut dengan memanggil fungsi menyetujui sebelumnya. Menyetujui transfer mewajibkan token ERC20Basic yang diinisiasi oleh DEX untuk dipanggil oleh pengguna. Hal ini dapat dicapai dengan terlebih dahulu memanggil fungsi `token()` dari kontrak DEX untuk mengambil alamat di mana DEX menyebarkan kontrak ERC20Basic yang disebut `token`. Kemudian kita memanggil fungsi `approve` miliknya. Setelah itu kita dapat memanggil fungsi `sell` dari DEX dan menukar kembali token kita dengan Ether.
 
-```python
-#### Python di konsol Brownie interaktif...
+Di Remix, salin alamat yang dikembalikan oleh `token()`, pilih `ERC20Basic` dalam daftar kontrak di panel Deploy & Run, tempelkan alamat ke **At Address** dan panggil `approve` dari sana. Dari baris perintah, Anda dapat melakukan hal yang sama dengan [Foundry](https://getfoundry.sh/introduction/installation): simpan kode lengkap di akhir tutorial ini sebagai `src/DEX.sol` dalam proyek baru (`forge init dex`), lalu mulai rantai pengembangan lokal di terminal terpisah:
 
-# menyebarkan DEX
-dex = DEX.deploy({'from':account1})
-
-# panggil fungsi buy untuk tukar ether dengan token
-# 1e18 adalah 1 ether dalam denominasi Wei
-dex.buy({'from': account2, 1e18})
-
-# dapatkan alamat penyebaran untuk token ERC-20
-# yang disebarkan selama pembuatan kontrak DEX
-# dex.token() mengembalikan alamat yang disebarkan untuk token
-token = ERC20Basic.at(dex.token())
-
-# panggil fungsi menyetujui dari token
-# menyetujui alamat dex sebagai pembelanja
-# dan berapa banyak token Anda yang diizinkan untuk dibelanjakan
-token.approve(dex.address, 3e18, {'from':account2})
-
+```sh
+anvil
 ```
 
-Kemudian ketika fungsi sell dipanggil, kita akan memeriksa apakah transfer dari alamat pemanggil ke alamat kontrak berhasil dan kemudian mengirimkan Ether kembali ke alamat pemanggil.
+Anvil mencetak daftar akun pengujian yang didanai dan kunci pribadinya. Gunakan dua di antaranya untuk menyebarkan DEX, membeli token, dan menyetujui DEX untuk membelanjakannya:
+
+```sh
+export RPC_URL=http://127.0.0.1:8545
+export ACCOUNT1_KEY=<private key (0) printed by anvil>
+export ACCOUNT2_KEY=<private key (1) printed by anvil>
+
+# menyebarkan DEX
+forge create src/DEX.sol:DEX --rpc-url $RPC_URL --private-key $ACCOUNT1_KEY --broadcast
+
+# salin alamat "Deployed to" dari output di atas
+export DEX=<DEX contract address>
+
+# panggil fungsi buy untuk menukar Ether dengan token
+# 1ether adalah 10^18 Wei, jadi ini membeli 1 token penuh
+cast send $DEX "buy()" --value 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
+
+# dapatkan alamat penyebaran untuk token ERC20
+# yang disebarkan selama pembuatan kontrak DEX
+export TOKEN=$(cast call $DEX "token()(address)" --rpc-url $RPC_URL)
+
+# panggil fungsi approve dari token
+# menyetujui alamat DEX sebagai pembelanja
+# dan berapa banyak token Anda yang diizinkan untuk dibelanjakan
+cast send $TOKEN "approve(address,uint256)" $DEX 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
+```
+
+Kemudian ketika fungsi jual dipanggil, kita akan memeriksa apakah transfer dari alamat pemanggil ke alamat kontrak berhasil dan kemudian mengirimkan Ether kembali ke alamat pemanggil. Ether dikirim terakhir, setelah semua pemeriksaan dan perubahan state, mengikuti [pola checks-effects-interactions](https://docs.soliditylang.org/en/latest/security-considerations.html#use-the-checks-effects-interactions-pattern). Kita mengirimkannya dengan `call` tingkat rendah dan memeriksa bahwa itu berhasil, karena `transfer` sudah usang di versi Solidity terbaru.
 
 ```solidity
 function sell(uint256 amount) public {
     require(amount > 0, "You need to sell at least some tokens");
     uint256 allowance = token.allowance(msg.sender, address(this));
     require(allowance >= amount, "Check the token allowance");
-    token.transferFrom(msg.sender, address(this), amount);
-    payable(msg.sender).transfer(amount);
+    require(token.transferFrom(msg.sender, address(this), amount), "Token transfer failed");
     emit Sold(amount);
+    (bool sent, ) = payable(msg.sender).call{value: amount}("");
+    require(sent, "Failed to send ether");
 }
 ```
 
-Jika semuanya berjalan lancar, Anda akan melihat 2 peristiwa (sebuah `Transfer` dan `Sold`) dalam transaksi dan saldo token serta saldo ether Anda diperbarui.
+Dengan Foundry, tukar kembali terlihat seperti ini:
 
-![Two events in the transaction: Transfer and Sold](./transfer-and-sold-events.png)
+```sh
+cast send $DEX "sell(uint256)" 1ether --rpc-url $RPC_URL --private-key $ACCOUNT2_KEY
+
+# periksa saldo dari akun kedua
+export ACCOUNT2=$(cast wallet address --private-key $ACCOUNT2_KEY)
+cast call $TOKEN "balanceOf(address)(uint256)" $ACCOUNT2 --rpc-url $RPC_URL
+cast balance $ACCOUNT2 --ether --rpc-url $RPC_URL
+```
+
+Jika semuanya berfungsi, Anda akan melihat 2 kejadian (sebuah `Transfer` dan `Sold`) dalam transaksi dan saldo token serta saldo Ether Anda diperbarui.
+
+![Dua kejadian dalam transaksi: Transfer dan Sold](./transfer-and-sold-events.png)
 
 <Divider />
 
 Dari tutorial ini kita melihat cara memeriksa saldo dan jatah dari token ERC-20 dan juga cara memanggil `Transfer` dan `TransferFrom` dari kontrak pintar ERC20 menggunakan antarmuka.
 
-Setelah Anda melakukan transaksi, kami memiliki tutorial JavaScript untuk [menunggu dan mendapatkan detail tentang transaksi](https://ethereumdev.io/waiting-for-a-transaction-to-be-mined-on-ethereum-with-js/) yang dilakukan pada kontrak Anda dan [tutorial untuk mendekode peristiwa yang dihasilkan oleh transfer token atau peristiwa lainnya](https://ethereumdev.io/how-to-decode-event-logs-in-javascript-using-abi-decoder/) selama Anda memiliki ABI.
+Perhatikan bahwa DEX memeriksa `bool` yang dikembalikan oleh `transfer` dan `transferFrom`. Beberapa token dalam praktiknya tidak mengikuti standar secara persis dan tidak mengembalikan apa pun; ketika kontrak Anda harus bekerja dengan token ERC-20 arbitrer, gunakan pembungkus seperti [SafeERC20](https://docs.openzeppelin.com/contracts/5.x/api/token/erc20#SafeERC20) dari OpenZeppelin.
+
+Setelah Anda melakukan transaksi, Anda dapat menggunakan Pustaka JavaScript seperti viem untuk [menunggu transaksi dimasukkan ke dalam blok](https://viem.sh/docs/actions/public/waitForTransactionReceipt) dan untuk [mendekode kejadian](https://viem.sh/docs/contract/parseEventLogs) yang dihasilkan oleh transfer token atau kejadian lainnya, selama Anda memiliki ABI. Lihat juga [mencatat data dari kontrak pintar dengan kejadian](/developers/tutorials/logging-events-smart-contracts/).
 
 Berikut adalah kode lengkap untuk tutorial ini:
 
 ```solidity
-pragma solidity ^0.8.0;
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
 
 interface IERC20 {
 
@@ -238,12 +263,12 @@ contract ERC20Basic is IERC20 {
     uint256 totalSupply_ = 10 ether;
 
 
-   constructor() {
-	balances[msg.sender] = totalSupply_;
+    constructor() {
+        balances[msg.sender] = totalSupply_;
     }
 
     function totalSupply() public override view returns (uint256) {
-	return totalSupply_;
+        return totalSupply_;
     }
 
     function balanceOf(address tokenOwner) public override view returns (uint256) {
@@ -298,7 +323,7 @@ contract DEX {
         uint256 dexBalance = token.balanceOf(address(this));
         require(amountTobuy > 0, "You need to send some ether");
         require(amountTobuy <= dexBalance, "Not enough tokens in the reserve");
-        token.transfer(msg.sender, amountTobuy);
+        require(token.transfer(msg.sender, amountTobuy), "Token transfer failed");
         emit Bought(amountTobuy);
     }
 
@@ -306,9 +331,10 @@ contract DEX {
         require(amount > 0, "You need to sell at least some tokens");
         uint256 allowance = token.allowance(msg.sender, address(this));
         require(allowance >= amount, "Check the token allowance");
-        token.transferFrom(msg.sender, address(this), amount);
-        payable(msg.sender).transfer(amount);
+        require(token.transferFrom(msg.sender, address(this), amount), "Token transfer failed");
         emit Sold(amount);
+        (bool sent, ) = payable(msg.sender).call{value: amount}("");
+        require(sent, "Failed to send ether");
     }
 
 }

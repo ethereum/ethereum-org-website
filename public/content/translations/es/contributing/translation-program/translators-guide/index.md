@@ -77,8 +77,8 @@ Algunas cadenas contienen títulos de artículos externos. La mayoría de nuestr
 
 A continuación, puede encontrar algunos ejemplos de cómo se ven estas cadenas para los traductores y cómo identificarlas (los enlaces a los artículos se pueden encontrar principalmente en la parte inferior de estas páginas, en la sección 'Lectura adicional'):
 
-![Article titles in sidebar.png](./article-titles-in-sidebar.png)
-![Article titles in editor.png](./article-titles-in-editor.png)
+![Títulos de artículos en sidebar.png](./article-titles-in-sidebar.png)
+![Títulos de artículos en editor.png](./article-titles-in-editor.png)
 
 ## Advertencias de Crowdin {#crowdin-warnings}
 
@@ -88,7 +88,7 @@ Si ve una advertencia como esta, vuelva atrás y revise la traducción sugerida.
 **Nunca ignore estas advertencias, ya que generalmente significan que algo anda mal o que a la traducción le falta una parte clave del texto original.**
 
 Un ejemplo de una advertencia de Crowdin cuando olvida agregar una etiqueta a su traducción:
-![Example of a Crowdin warning](./crowdin-warning-example.png)
+![Ejemplo de una advertencia de Crowdin](./crowdin-warning-example.png)
 
 ## Manejo de etiquetas y fragmentos de código {#dealing-with-tags}
 
@@ -99,12 +99,12 @@ Gran parte del contenido original contiene etiquetas y variables, que están res
 Para facilitar la gestión de etiquetas y copiarlas directamente del texto original, recomendamos cambiar su configuración en el editor de Crowdin.
 
 1. Abra la configuración
-   ![How to open settings in the editor](./editor-settings.png)
+   ![Cómo abrir la configuración en el editor](./editor-settings.png)
 
 2. Desplácese hacia abajo hasta la sección 'HTML tags displaying' (Visualización de etiquetas HTML)
 
 3. Seleccione 'Hide' (Ocultar)
-   ![Please select 'Hide'](./hide-tags.png)
+   ![Por favor, seleccione 'Hide'](./hide-tags.png)
 
 4. Haga clic en 'Save' (Guardar)
 
@@ -119,7 +119,7 @@ Estos deben ser idénticos al original y no deben cambiarse ni traducirse. Si tr
 
 La mejor manera de manejar los enlaces es copiarlos directamente del texto original, ya sea haciendo clic en ellos o usando el botón 'Copiar origen' (`Alt+C`).
 
-![Example of link.png](./example-of-link.png)
+![Ejemplo de link.png](./example-of-link.png)
 
 Los enlaces también aparecen en el texto original en forma de etiquetas (es decir, `<0>` `</0>`). Si pasa el cursor sobre la etiqueta, el editor mostrará su contenido completo; a veces, estas etiquetas representarán enlaces.
 
@@ -127,7 +127,7 @@ Es muy importante copiar los enlaces del texto original y no cambiar su orden.
 
 Si se cambia el orden de las etiquetas, el enlace que representan se romperá.
 
-![Example of links inside tags.png](./example-of-links-inside-tags.png)
+![Ejemplo de enlaces dentro de etiquetas.png](./example-of-links-inside-tags.png)
 
 **Etiquetas y variables**
 
@@ -143,7 +143,7 @@ Descentralizado - _Texto traducible_
 
 `</strong>` - _Etiqueta de cierre_
 
-![Example of 'strong' tags.png](./example-of-strong-tags.png)
+![Ejemplo de etiquetas 'strong'.png](./example-of-strong-tags.png)
 
 Los fragmentos de código deben abordarse de manera ligeramente diferente a las otras etiquetas, ya que contienen código que no debe traducirse.
 
@@ -155,13 +155,13 @@ nonce - _Texto no traducible_
 
 `</code>` - _Etiqueta de cierre_
 
-![Example of code snippets.png](./example-of-code-snippets.png)
+![Ejemplo de fragmentos de código.png](./example-of-code-snippets.png)
 
 El texto original también contiene etiquetas acortadas, que solo contienen números, lo que significa que su función no es inmediatamente obvia. Puede pasar el cursor sobre estas etiquetas para ver exactamente qué función cumplen.
 
 En el siguiente ejemplo, puede ver que al pasar el cursor sobre la etiqueta `<0>` se muestra que representa `<code>` y contiene un fragmento de código, por lo tanto, el contenido dentro de estas etiquetas no debe traducirse.
 
-![Example of ambiguous tags.png](./example-of-ambiguous-tags.png)
+![Ejemplo de etiquetas ambiguas.png](./example-of-ambiguous-tags.png)
 
 ## Formas cortas frente a formas completas/abreviaturas {#short-vs-full-forms}
 
@@ -193,7 +193,7 @@ El texto del botón se puede identificar viendo las capturas de pantalla de cont
 
 Las traducciones de los botones deben ser lo más breves posible para evitar desajustes de formato. Además, las traducciones de los botones deben ser imperativas, es decir, presentar una orden o solicitud.
 
-![How to find a button.png](./how-to-find-a-button.png)
+![Cómo encontrar un botón.png](./how-to-find-a-button.png)
 
 ## Traducción para la inclusión {#translating-for-inclusivity}
 

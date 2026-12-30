@@ -21,12 +21,13 @@ Sie sollten die grundlegenden Konzepte von Ethereum verstehen, damit Sie die Dat
 
 ## Dienste {#services}
 
-- [Blockchair](https://blockchair.com/ethereum) – Privater Ethereum-Explorer. Auch zum Sortieren und Filtern von (Mempool-)Daten. Verfügbar auf Spanisch, Französisch, Italienisch, Niederländisch, Portugiesisch, Russisch, Chinesisch und Farsi
+- [Blockchair](https://blockchair.com/ethereum) - Privater Ethereum-Explorer. Auch zum Sortieren und Filtern von (Mempool-)Daten. Verfügbar auf Spanisch, Französisch, Italienisch, Niederländisch, Portugiesisch, Russisch, Chinesisch und Farsi
 - [Chainlens](https://www.chainlens.com/)
-- [DexGuru Block Explorer](https://ethereum.dex.guru/)
+- [DexGuru Block-Explorer](https://ethereum.dex.guru/)
 - [Etherchain](https://www.etherchain.org/)
-- [Etherscan](https://etherscan.io/) – Auch auf Chinesisch, Koreanisch, Russisch und Japanisch verfügbar
-- [Ethplorer](https://ethplorer.io/) – Ein Block-Explorer mit Fokus auf Token. Auch auf Chinesisch, Spanisch, Französisch, Türkisch, Russisch, Koreanisch und Vietnamesisch verfügbar
+- [Etherscan](https://etherscan.io/) - Auch verfügbar auf Chinesisch, Koreanisch, Russisch und Japanisch
+- [Ethplorer](https://ethplorer.io/) - Ein Block-Explorer mit Fokus auf Token. Auch verfügbar auf Chinesisch, Spanisch, Französisch, Türkisch, Russisch, Koreanisch und Vietnamesisch
+- [Ethscanner](https://ethscanner.io/) - Von Routescan. Steuert verifizierte Verträge zum offenen Datensatz der Verifier Alliance bei und zeigt kettenübergreifende Transaktionen an
 - [Ethseer](https://ethseer.io)
 - [EthVM](https://www.ethvm.com/)
 - [OKLink](https://www.oklink.com/eth)
@@ -74,27 +75,27 @@ Block-Explorer liefern Ihnen nicht nur Daten über den Gasverbrauch in Transakti
 
 ### Transaktionen {#transactions}
 
-Block-Explorer sind zu einem gängigen Ort geworden, an dem Menschen den Fortschritt ihrer Transaktionen verfolgen. Das liegt daran, dass der Detaillierungsgrad, den Sie erhalten können, zusätzliche Sicherheit bietet. Transaktionsdaten umfassen:
+Block-Explorer sind zu einem gängigen Ort geworden, an dem Menschen den Fortschritt ihrer Transaktionen verfolgen. Das liegt daran, dass der Detailgrad, den man erhält, zusätzliche Sicherheit bietet. Zu den Transaktionsdaten gehören:
 
 **Standarddaten**
 
-- Transaktions-Hash – Ein Hash, der generiert wird, wenn die Transaktion eingereicht wird
-- Status – Ein Hinweis darauf, ob die Transaktion ausstehend, fehlgeschlagen oder erfolgreich ist
+- Transaktions-Hash – Ein Hash, der generiert wird, wenn die Transaktion übermittelt wird
+- Status – Eine Angabe darüber, ob die Transaktion ausstehend, fehlgeschlagen oder erfolgreich ist
 - Block – Der Block, in den die Transaktion aufgenommen wurde
 - Zeitstempel – Die Zeit, zu der eine Transaktion in einen von einem Validator vorgeschlagenen Block aufgenommen wurde
-- Von – Die Adresse des Kontos, das die Transaktion eingereicht hat
+- Von – Die Adresse des Kontos, das die Transaktion übermittelt hat
 - An – Die Adresse des Empfängers oder Smart Contracts, mit dem die Transaktion interagiert
 - Übertragene Token – Eine Liste von Token, die als Teil der Transaktion übertragen wurden
 - Wert – Der gesamte ETH-Wert, der übertragen wird
-- Transaktionsgebühr – Der Betrag, der an den Validator gezahlt wird, um die Transaktion zu verarbeiten (berechnet durch Gaspreis\*verwendetes Gas)
+- Transaktionsgebühr – Die gesamte für die Transaktion gezahlte Gebühr (berechnet durch Gaspreis\*verwendetes Gas). Der Teil der Grundgebühr wird verbrannt, und nur die Prioritätsgebühr geht an den Validator
 
 **Erweiterte Daten**
 
 - Gaslimit – Die maximale Anzahl an Gaseinheiten, die diese Transaktion verbrauchen kann
 - Verwendetes Gas – Die tatsächliche Menge an Gaseinheiten, die die Transaktion verbraucht hat
 - Gaspreis – Der festgelegte Preis pro Gaseinheit
-- Nonce – Die Transaktionsnummer für die Adresse `from` (denken Sie daran, dass dies bei 0 beginnt, sodass eine Nonce von `100` tatsächlich die 101. Transaktion wäre, die von diesem Konto eingereicht wurde)
-- Eingabedaten – Jegliche zusätzlichen Informationen, die von der Transaktion benötigt werden
+- Nonce – Die Transaktionsnummer für die `from`-Adresse (beachten Sie, dass diese bei 0 beginnt, sodass eine Nonce von `100` tatsächlich die 101. Transaktion wäre, die von diesem Konto übermittelt wird)
+- Eingabedaten – Jegliche zusätzlichen Informationen, die für die Transaktion erforderlich sind
 
 ### Konten {#accounts}
 

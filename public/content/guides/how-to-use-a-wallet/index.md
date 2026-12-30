@@ -21,12 +21,12 @@ Your address is like your home address: you need to tell people what it is so th
 
 You need to provide whoever wants to send you money with your public address. Many wallet apps let you copy your address or show a QR code to scan for easier usage. Avoid typing any Ethereum address manually. This can easily lead to clerical errors and lost funds.
 
-Different apps may vary or use different language, but they should take you through a similar process if you are trying to transfer funds.
+Different apps may vary or use different language, but they should take you through a similar process if you are trying to receive crypto.
 
 1. Open your wallet app.
 2. Click on "Receive" (or similarly worded option).
 3. Copy your Ethereum address to clipboard.
-4. Provide the sender with your receiving Ethereum address.
+4. Share your receiving address and the network name with the sender.
 
 ## Send cryptocurrency {#send-cryptocurrency}
 
@@ -73,6 +73,14 @@ Your address will be the same in all Ethereum projects. You do not need to regis
 </Alert>
 
 ## Frequently asked questions {#frequently-asked-questions}
+
+### What is a seed phrase? {#what-is-a-seed-phrase}
+
+A seed phrase, also called a recovery phrase, is a list of words that can restore access to your accounts. You never need to share it to receive ETH or connect to an app. [Learn how to protect your recovery phrase](/security/ethereum/#protect-your-recovery-phrase).
+
+### What if I lose my recovery phrase? {#lost-recovery-phrase}
+
+If you still have access to your wallet, check its backup options before signing out or removing the app. If the phrase was your only recovery method and you no longer have access, support cannot reset it for you. To avoid relying on a single phrase, [see wallets with other recovery options](/security/ethereum/#go-beyond-a-single-key).
 
 ### If I own an ETH address, do I own the same address on other blockchains? {#if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains}
 

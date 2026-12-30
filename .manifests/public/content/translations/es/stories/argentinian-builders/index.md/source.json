@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/stories/argentinian-builders/index.md",
   "generatedAt": "2026-06-30T00:55:03.805Z",
-  "rootHash": "018d0eecf5d1",
+  "rootHash": "b721db76c09c",
   "tree": {
-    "contentHash": "b0fedaf66313",
-    "anchorHash": "374e12e4f6d8",
+    "contentHash": "44d10d6ca1f3",
+    "anchorHash": "b96b01029530",
     "children": {
       "frontmatter:title": {
         "contentHash": "a219f1e8d212",
@@ -55,8 +55,8 @@
         "anchorHash": "37a316189190"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "85259ec7ee8b"
+        "contentHash": "85259ec7ee8b",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

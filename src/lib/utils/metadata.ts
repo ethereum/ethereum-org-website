@@ -182,3 +182,18 @@ export const getMetadata = async ({
 
   return base
 }
+
+/** Advertises a page's agent-facing markdown copy (`/<page>.md`); only pages that have one. */
+export const withMarkdownAlternate = (metadata: Metadata): Metadata => {
+  const canonical = metadata.alternates?.canonical
+  if (!canonical) return metadata
+  return {
+    ...metadata,
+    alternates: {
+      ...metadata.alternates,
+      types: {
+        "text/markdown": `${String(canonical).replace(/\/$/, "")}.md`,
+      },
+    },
+  }
+}

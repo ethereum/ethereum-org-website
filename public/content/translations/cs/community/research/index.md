@@ -91,7 +91,7 @@ Většinu bloků Etherea v současnosti sestavuje malý počet specializovaných
 
 ### Růst stavu a bezstavovost {#state-growth-and-statelessness}
 
-Každý plný uzel ukládá stav Etherea, takže rychlost, jakou tento stav roste, stanovuje spodní hranici nákladů na jeho provoz. V krátkodobém horizontu se výzkum zaměřuje na přecenění operací, které vytvářejí stav, a na exspiraci historie, kterou uzly již nepotřebují uchovávat. V delším horizontu je v plánu nahradit hexární Merkle-Patricia trie Etherea binárním stromem, který produkuje mnohem menší důkazy, a posunout se směrem k bezstavovosti, aby uzel mohl ověřovat bloky bez nutnosti uchovávat celý stav. Dřívější práce v této oblasti předpokládaly Verkle stromy; současným návrhem je jednotný binární strom, který přebírá plán gasu pro svědky (witness gas schedule) specifikovaný pro tuto dřívější linii práce.
+Každý plný uzel ukládá stav Etherea, takže rychlost, jakou tento stav roste, stanovuje spodní hranici nákladů na jeho provoz. V krátkodobém horizontu se výzkum zaměřuje na přecenění operací, které vytvářejí stav, a na exspiraci historie, kterou uzly již nepotřebují uchovávat. V dlouhodobějším horizontu je v plánu nahradit hexární Merkle-Patricia trie Etherea binárním stromem, který produkuje mnohem menší důkazy, a posunout se směrem k bezstavovosti, aby uzel mohl ověřovat bloky bez nutnosti uchovávat celý stav. Dřívější práce v této oblasti předpokládaly Verkle stromy; současným návrhem je rozdělený binární strom ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), který ponechává rozvrh gasu beze změny.
 
 #### Doporučená četba {#background-reading-22}
 
@@ -100,8 +100,8 @@ Každý plný uzel ukládá stav Etherea, takže rychlost, jakou tento stav rost
 
 #### Nedávný výzkum {#recent-research-22}
 
-- [EIP-7864: Stav Etherea pomocí jednotného binárního stromu](https://eips.ethereum.org/EIPS/eip-7864)
-- [EIP-4762: Změny nákladů na gas pro bezstavovost](https://eips.ethereum.org/EIPS/eip-4762)
+- [EIP-8297: Rozdělený binární strom](https://eips.ethereum.org/EIPS/eip-8297)
+- [EIP-8347: Offline migrace stavu na PBT](https://eips.ethereum.org/EIPS/eip-8347)
 - [Proč je decentralizovaný stav pro Ethereum důležitý](https://ethresear.ch/t/why-decentralized-state-is-important-for-ethereum/25622)
 
 ### Postkvantová kryptografie {#post-quantum-cryptography}
@@ -158,14 +158,14 @@ Nyní existuje několik protokolů vrstvy 2 (L2), které škálují Ethereum pom
 
 #### Doporučená četba {#background-reading-2}
 
-- [Úvod do vrstvy 2 (L2)](/layer-2/)
-- [L2BEAT: shrnutí škálování](https://l2beat.com/scaling/summary)
+- [Úvod do vrstvy 2](/layer-2/)
+- [ETHBEAT: shrnutí škálování](https://ethbeat.org/layer2s/summary)
 - [Plán vývoje Etherea zaměřený na rollupy](https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698)
 
 #### Nedávný výzkum {#recent-research-2}
 
-- [Vrstva 2 na Ethresear.ch](https://ethresear.ch/c/layer-2/32)
-- [L2BEAT: onchain náklady](https://l2beat.com/scaling/costs)
+- [Ethresear.ch vrstva 2](https://ethresear.ch/c/layer-2/32)
+- [ETHBEAT: onchain náklady](https://ethbeat.org/layer2s/costs)
 - [Budování na Ethereu v roce 2026: co se změnilo](/latest/building-on-ethereum-in-2026/)
 
 ### Interoperabilita {#interoperability}
@@ -248,7 +248,7 @@ Peněženky Etherea mohou být rozšíření prohlížeče, desktopové a mobiln
 #### Doporučená četba {#background-reading-7}
 
 - [Úvod do peněženek](/wallets/)
-- [Úvod do bezpečnosti peněženek](/security/)
+- [Úvod do bezpečnosti peněženek](/security/ethereum/)
 - [Abstrakce účtu](/roadmap/account-abstraction/)
 - [EIP-7702](/roadmap/pectra/7702/)
 - [Bezpečnost na Ethresear.ch](https://ethresear.ch/c/security/25)
@@ -385,9 +385,9 @@ Je potřeba více nástrojů pro analýzu dat a řídicích panelů (dashboards)
 
 #### Nedávný výzkum {#recent-research-14}
 
-- [Analýza dat Skupiny pro robustní pobídky](https://rig.ethereum.org/)
+- [Analýza dat Robust Incentives Group](https://rig.ethereum.org/)
 - [Otevřená data ethPandaOps](https://ethpandaops.io/data/)
-- [L2BEAT: shrnutí škálování](https://l2beat.com/scaling/summary)
+- [ETHBEAT: shrnutí škálování](https://ethbeat.org/layer2s/summary)
 
 ## Aplikace a nástroje {#apps-and-tooling}
 

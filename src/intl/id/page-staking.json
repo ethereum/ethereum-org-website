@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "Kunjungi Staking Launchpad",
   "comp-withdrawal-credentials-placeholder": "Indeks validator",
   "comp-withdrawal-credentials-verify": "Verifikasi di {network}",
-  "page-staking-withdrawals-when": "Telah dirilis!",
   "page-staking-image-alt": "Gambar maskot Badak untuk staking launchpad.",
   "page-staking-benefits-1-title": "Dapatkan imbalan",
   "page-staking-benefits-1-description": "Imbalan diberikan untuk tindakan yang membantu jaringan mencapai <a>konsensus</a>. Anda akan mendapatkan imbalan karena menjalankan perangkat lunak yang mengelompokkan transaksi dengan benar ke dalam blok baru dan memeriksa pekerjaan validator lain karena itulah yang membuat rantai berjalan dengan aman.",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "Cara melakukan stake ETH Anda",
   "page-staking-toc-comparison-of-options": "Perbandingan opsi staking",
   "page-staking-toc-further": "Bacaan lebih lanjut",
-  "page-staking-dom-info-title": "Staking dengan Ethereum",
   "page-staking-join-community": "Bergabung dengan komunitas staker",
   "page-staking-join-community-desc": "EthStaker adalah komunitas bagi siapa saja untuk berdiskusi dan belajar tentang staking di Ethereum. Bergabunglah dengan puluhan ribu anggota dari seluruh dunia untuk mendapatkan saran, dukungan, dan membicarakan segala hal tentang staking.",
   "page-staking-meta-description": "Gambaran umum tentang staking Ethereum: risiko, imbalan, persyaratan, dan tempat melakukannya.",
   "page-staking-meta-title": "Staking Ethereum: Bagaimana cara kerjanya?",
-  "page-staking-withdrawals-important-notices": "Pemberitahuan penting",
-  "page-staking-withdrawals-important-notices-desc": "Penarikan belum tersedia. Silakan baca <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">FAQ The Merge Eth2 dan pasca-Merge</a> untuk informasi lebih lanjut.",
   "page-upgrades-merge-btn": "Lebih lanjut tentang The Merge",
-  "subscribe-to-ef-blog": "<a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">Berlangganan Blog EF</a> untuk menerima notifikasi email tentang pengumuman protokol terbaru.",
   "page-staking-any-amount": "Jumlah berapa pun",
   "page-staking-network-testnet": "testnet {network}"
 }

@@ -30,7 +30,7 @@ UI umumnya berisi tiga elemen:
 2. Tombol
 3. Panel detail
 
-![Generic DEX UI, showing the three main elements](./1.png)
+![UI DEX umum, menampilkan tiga elemen utama](./1.png)
 
 
 ## Variasi {#variations}
@@ -49,13 +49,13 @@ Ini adalah kotak tempat Anda benar-benar memilih token mana yang ingin Anda tuka
 
 DEX biasanya menampilkan detail tambahan dalam satu baris di atas dan satu baris di bawah, meskipun ini dapat dikonfigurasi secara berbeda.
 
-![Input row, with a details row above and below](./2.png)
+![Baris input, dengan baris detail di atas dan di bawahnya](./2.png)
 
 ## Variasi {#variations2}
 
 Dua variasi UI ditampilkan di sini; satu tanpa batas apa pun, menciptakan desain yang sangat terbuka, dan satu lagi di mana baris input memiliki batas, menciptakan fokus pada elemen tersebut.
 
-![Two UI variations of the main form](./3.png)
+![Dua variasi UI dari formulir utama](./3.png)
 
 Struktur dasar ini memungkinkan **empat bagian info utama** ditampilkan dalam desain: satu di setiap sudut. Jika hanya ada satu baris atas/bawah, maka hanya ada dua tempat.
 
@@ -78,7 +78,7 @@ Detail tambahan dapat ditampilkan di bawah formulir utama. Karena jenis info ini
 - menjaganya seminimal mungkin, atau;
 - menyembunyikannya di panel akordeon
 
-![Details shown in the corners of that main form](./4.png)
+![Detail yang ditampilkan di sudut-sudut formulir utama tersebut](./4.png)
 
 ## Info tambahan yang harus disertakan {#extra-info-to-include}
 
@@ -103,13 +103,13 @@ Sebagian besar pengguna toh akan membiarkan selisih harga bawaan.
 
 Banyak pengguna (terutama mereka yang menukar dalam jumlah kecil) tidak akan peduli dengan detail ini; mereka hanya akan memasukkan angka dan menekan tukar.
 
-![Some details show the same thing](./5.png)
+![Beberapa detail menunjukkan hal yang sama](./5.png)
 
 Detail apa saja yang ditampilkan akan bergantung pada audiens Anda dan nuansa apa yang Anda inginkan untuk aplikasi tersebut.
 
 Jika Anda menyertakan toleransi selisih harga di panel detail, Anda juga harus membuatnya dapat diedit langsung dari sini. Ini adalah contoh yang baik dari “akselerator”; trik UX rapi yang dapat mempercepat alur pengguna berpengalaman, tanpa memengaruhi kegunaan umum aplikasi.
 
-![Slippage can be controlled from the details panel](./6.png)
+![Selisih harga dapat dikontrol dari panel detail](./6.png)
 
 Ada baiknya untuk memikirkan secara saksama bukan hanya tentang satu informasi spesifik di satu layar, tetapi tentang keseluruhan alur:
 Memasukkan angka di Formulir Utama → Memindai Detail → Mengklik ke Layar Pratinjau (jika Anda memiliki layar pratinjau). 
@@ -147,17 +147,17 @@ Kit Figma yang disertakan berisi komponen kosong, bergaris luar, dan terisi.
 
 Lihatlah contoh-contoh di bawah ini untuk melihat berbagai cara Anda dapat menyatukan semuanya:
 
-![3 rows in a filled style](./7.png)
+![3 baris dalam gaya terisi](./7.png)
 
-![3 rows in a outlined style](./8.png)
+![3 baris dalam gaya bergaris luar](./8.png)
 
-![2 rows in an empty style](./9.png)
+![2 baris dalam gaya kosong](./9.png)
 
-![3 rows in an outlined style, with a details panel](./10.png)
+![3 baris dalam gaya bergaris luar, dengan panel detail](./10.png)
 
-![3 rows with the input row in an outlined style](./11.png)
+![3 baris dengan baris input dalam gaya bergaris luar](./11.png)
 
-![2 rows in a filled style](./12.png)
+![2 baris dalam gaya terisi](./12.png)
 
 ## Tetapi di sisi mana token harus diletakkan? {#but-which-side-should-the-token-go-on}
 
@@ -169,7 +169,7 @@ Konvensi keuangan secara tradisional menempatkan simbol mata uang sebelum angka,
 
 Bagi pengguna umum - terutama seseorang yang membaca dari kiri ke kanan, atas ke bawah - token di sebelah kanan mungkin terasa lebih alami.
 
-![A UI with tokens on the left](./13.png)
+![UI dengan token di sebelah kiri](./13.png)
 
 Menempatkan token di sebelah kiri dan semua angka di sebelah kanan terlihat simetris dan menyenangkan, yang merupakan nilai tambah, tetapi ada kelemahan lain pada tata letak ini.
 
@@ -181,9 +181,9 @@ Pada akhirnya, ada nilai plus dan minus untuk kedua opsi tersebut, tetapi menari
 
 Jangan memiliki tombol terpisah untuk Menyetujui. Juga jangan memiliki klik terpisah untuk Menyetujui. Pengguna ingin Menukar, jadi cukup katakan “tukar” pada tombol dan mulai persetujuan sebagai langkah pertama. Modal dapat menunjukkan kemajuan dengan pelangkah (stepper), atau pemberitahuan sederhana “tx 1 dari 2 - menyetujui”.
 
-![A UI with separate buttons for approve and swap](./14.png)
+![UI dengan tombol terpisah untuk menyetujui dan tukar](./14.png)
 
-![A UI with one button that says approve](./15.png)
+![UI dengan satu tombol yang bertuliskan menyetujui](./15.png)
 
 ### Tombol sebagai bantuan kontekstual {#button-as-contextual-help}
 
@@ -199,9 +199,9 @@ Jika tindakan utama - TUKAR - tidak tersedia karena kesalahan, alasannya dapat d
 
 Tombol juga dapat **dipetakan ke tindakan** yang perlu dilakukan. Misalnya, jika pengguna tidak dapat menukar karena mereka berada di jaringan yang salah, tombol tersebut harus mengatakan “beralih ke Ethereum”, dan ketika pengguna mengklik tombol tersebut, itu harus mengalihkan jaringan ke Ethereum. Ini mempercepat alur pengguna secara signifikan.
 
-![Key actions being initiated from the main CTA](./16.png)
+![Tindakan kunci yang dimulai dari CTA utama](./16.png)
 
-![Error message shown within the main CTA](./17.png)
+![Pesan kesalahan ditampilkan di dalam CTA utama](./17.png)
 
 ## Bangun milik Anda sendiri dengan file Figma ini {#build-your-own-with-this-figma-file}
 

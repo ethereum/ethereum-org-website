@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/community/support/faq/index.md",
-  "generatedAt": "2026-06-08T07:31:15.703Z",
-  "rootHash": "1c96ffd90f07",
+  "generatedAt": "2026-12-20T15:14:53.306Z",
+  "rootHash": "bc24a5add98d",
   "tree": {
     "contentHash": "80db4a13a84e",
-    "anchorHash": "418ce787aaf2",
+    "anchorHash": "2374301402bf",
     "children": {
       "frontmatter:title": {
         "contentHash": "e956a9404b46",
@@ -234,7 +234,7 @@
       },
       "giveaway-scam": {
         "contentHash": "015dfbe45dd9",
-        "anchorHash": "e806b86b2188",
+        "anchorHash": "bd6c7e18b6ea",
         "labelHash": "e142cf34cd4e",
         "children": {
           "_label": {
@@ -247,7 +247,7 @@
           },
           "link:0": {
             "contentHash": "4e21c196f6a9",
-            "anchorHash": "0745828f0cec"
+            "anchorHash": "12a5475159ef"
           }
         },
         "childrenOrder": [
@@ -367,5 +367,5 @@
       "mining-ethereum"
     ]
   },
-  "sourceCommitSha": "3386cef003bcde632c49b86dc3a898f33b1363d4"
+  "sourceCommitSha": "0434b3a79565a46319c2450e3db22968335b18ce"
 }

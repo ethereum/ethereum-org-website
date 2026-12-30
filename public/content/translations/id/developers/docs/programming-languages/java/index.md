@@ -34,9 +34,9 @@ Pelajari cara menggunakan [Web3j](https://github.com/web3j/web3j) dan Hyperledge
 - [Lembar Sontekan Web3j](<https://kauri.io/web3j-cheat-sheet-(java-ethereum)/5dfa1ea941ac3d0001ce1d90/c>)
 
 Pelajari cara menggunakan [ethers-kt](https://github.com/Kr1ptal/ethers-kt), pustaka Kotlin asinkron berkinerja tinggi untuk berinteraksi dengan rantai blok berbasis EVM. Menargetkan platform JVM dan Android.
-- [Transfer token ERC-20](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/abi/TransferERC20.kt)
-- [Tukar UniswapV2 dengan mendengarkan peristiwa](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
-- [Pelacak saldo ETH / ERC-20](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
+- [Transfer token ERC-20](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/abi/TransferERC20.kt)
+- [Tukar UniswapV2 dengan mendengarkan peristiwa](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
+- [Pelacak saldo ETH / ERC-20](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
 
 ## Artikel tingkat menengah {#intermediate-articles}
 

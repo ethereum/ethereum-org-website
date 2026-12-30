@@ -88,7 +88,7 @@ contract WrappedArbitrum is Context, IERC20 {
 
 ### बनावट `_transfer` फंक्शन {#the-fake-transfer-function}
 
-प्रत्यक्ष हस्तांतरण [अंतर्गत `_transfer` फंक्शन](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer) वापरून होणे हे मानक आहे.
+प्रत्यक्ष हस्तांतरण [अंतर्गत `_transfer` फंक्शन](/developers/tutorials/erc20-annotated-code/#transfer) वापरून होणे हे मानक आहे.
 
 `wARB` मध्ये हे फंक्शन जवळजवळ कायदेशीर दिसते:
 
@@ -240,7 +240,7 @@ ERC-20 कॉन्ट्रॅक्ट्समध्ये मंजुरी
 
 #### `mount` फंक्शन {#the-mount-function}
 
-जरी ते [मानकामध्ये](https://eips.ethereum.org/EIPS/eip-20) निर्दिष्ट केलेले नसले तरी, सामान्यतः नवीन टोकन्स तयार करणाऱ्या फंक्शनला [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn) म्हटले जाते.
+जरी ते [मानकामध्ये](https://eips.ethereum.org/EIPS/eip-20) निर्दिष्ट केलेले नसले तरी, सामान्यतः नवीन टोकन्स तयार करणाऱ्या फंक्शनला [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn) म्हटले जाते.
 
 जर आपण `wARB` कन्स्ट्रक्टरमध्ये पाहिले, तर आपल्याला दिसेल की टाइम मिंट फंक्शनचे नाव काही कारणास्तव `mount` असे बदलले गेले आहे, आणि कार्यक्षमतेसाठी संपूर्ण रकमेसाठी एकदा कॉल करण्याऐवजी, प्रारंभिक पुरवठ्याच्या पाचव्या भागासह पाच वेळा कॉल केले जाते.
 

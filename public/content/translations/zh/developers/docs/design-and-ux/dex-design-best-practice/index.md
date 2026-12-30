@@ -30,7 +30,7 @@ lang: zh
 2. 按钮
 3. 详情面板
 
-![Generic DEX UI, showing the three main elements](./1.png)
+![通用 DEX UI，显示三个主要元素](./1.png)
 
 
 ## 变体 {#variations}
@@ -49,13 +49,13 @@ lang: zh
 
 去中心化交易所通常在上方一行和下方一行显示额外的细节，尽管这可以有不同的配置。
 
-![Input row, with a details row above and below](./2.png)
+![输入行，上方和下方各有一个详情行](./2.png)
 
 ## 变体 {#variations2}
 
 这里展示了两种 UI 变体；一种没有任何边框，创造了一种非常开放的设计，另一种输入行有边框，从而将焦点集中在该元素上。
 
-![Two UI variations of the main form](./3.png)
+![主表单的两种 UI 变体](./3.png)
 
 这种基本结构允许在设计中显示**四个关键信息**：每个角落一个。如果只有顶部/底部一行，那么就只有两个位置。
 
@@ -78,7 +78,7 @@ lang: zh
 - 尽可能保持极简，或者；
 - 将其隐藏在手风琴面板中
 
-![Details shown in the corners of that main form](./4.png)
+![显示在主表单角落的详情](./4.png)
 
 ## 需包含的额外信息 {#extra-info-to-include}
 
@@ -103,13 +103,13 @@ lang: zh
 
 许多用户（尤其是那些兑换小额资金的用户）不会关心这些细节；他们只会输入一个数字并点击兑换。
 
-![Some details show the same thing](./5.png)
+![一些详情显示相同的内容](./5.png)
 
 确切显示哪些细节将取决于你的受众以及你希望应用程序具有什么样的感觉。
 
 如果你确实在详情面板中包含了滑点容差，你也应该让它直接在这里可编辑。这是“加速器”的一个很好的例子；一个巧妙的 UX 技巧，可以加快有经验用户的流程，而不会影响应用程序的整体可用性。
 
-![Slippage can be controlled from the details panel](./6.png)
+![可以从详情面板控制滑点](./6.png)
 
 仔细思考不仅是一个屏幕上的某一条特定信息，而是整个流程，这是一个好主意：
 在主表单中输入数字 → 浏览详情 → 点击进入预览屏幕（如果你有预览屏幕）。 
@@ -147,17 +147,17 @@ lang: zh
 
 看看下面的示例，了解将它们组合在一起的不同方式：
 
-![3 rows in a filled style](./7.png)
+![填充风格的 3 行](./7.png)
 
-![3 rows in a outlined style](./8.png)
+![轮廓风格的 3 行](./8.png)
 
-![2 rows in an empty style](./9.png)
+![空白风格的 2 行](./9.png)
 
-![3 rows in an outlined style, with a details panel](./10.png)
+![轮廓风格的 3 行，带有详情面板](./10.png)
 
-![3 rows with the input row in an outlined style](./11.png)
+![3 行，其中输入行为轮廓风格](./11.png)
 
-![2 rows in a filled style](./12.png)
+![填充风格的 2 行](./12.png)
 
 ## 但是代币应该放在哪一边？ {#but-which-side-should-the-token-go-on}
 
@@ -169,7 +169,7 @@ lang: zh
 
 对于普通用户——尤其是从左到右、从上到下阅读的人——代币在右侧可能感觉更自然。
 
-![A UI with tokens on the left](./13.png)
+![代币在左侧的 UI](./13.png)
 
 将代币放在左侧，所有数字放在右侧看起来令人愉悦地对称，这是一个优点，但这种布局还有另一个缺点。
 
@@ -181,9 +181,9 @@ lang: zh
 
 不要为授权设置单独的按钮。也不要为授权设置单独的点击。用户想要兑换，所以只需在按钮上写“兑换”，并将授权作为第一步启动。模态框可以通过步进器显示进度，或者显示一个简单的“交易 1/2 - 授权中”通知。
 
-![A UI with separate buttons for approve and swap](./14.png)
+![带有单独授权和兑换按钮的 UI](./14.png)
 
-![A UI with one button that says approve](./15.png)
+![带有显示授权的单个按钮的 UI](./15.png)
 
 ### 按钮作为上下文帮助 {#button-as-contextual-help}
 
@@ -199,9 +199,9 @@ lang: zh
 
 按钮也可以**映射到需要执行的操作**。例如，如果用户因为在错误的网络上而无法兑换，按钮应该显示“切换到以太坊”，当用户点击按钮时，它应该将网络切换到以太坊。这显著加快了用户流程。
 
-![Key actions being initiated from the main CTA](./16.png)
+![从主 CTA 发起的关键操作](./16.png)
 
-![Error message shown within the main CTA](./17.png)
+![主 CTA 中显示的错误消息](./17.png)
 
 ## 使用此 Figma 文件构建你自己的设计 {#build-your-own-with-this-figma-file}
 

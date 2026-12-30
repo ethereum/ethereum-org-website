@@ -68,6 +68,14 @@ Správný technologický stack závisí na daném úkolu. Circom se snarkjs je d
 
 Pro anonymní členství sáhněte po existujícím protokolu, než začnete psát vlastní obvod. Semaphore balí skupinové členství a prevenci dvojího použití založenou na nulifikátoru do kontraktů a knihoven v JavaScriptu. Pro soukromé hlasování a správu je MACI specializovanou cestou, protože přidává vlastnosti proti tajným dohodám. Zralé protokoly jsou často bezpečnější než nové obvody.
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Aktualizace, prosinec 2026:** Výchozí onchain ověřovatelé pro Circom se snarkjs, Noir s Barretenbergem, Semaphore a MACI a EVM ověřovatelé pro RISC Zero a SP1 všichni kontrolují důkazy nad BN254. Nadace Ethereum nyní uvádí, že BN254 [by se mělo považovat za nezabezpečené, a to i proti klasickým útočníkům](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Pokud na některém z nich stavíte, přečtěte si toto upozornění, než nasadíte cokoli, co chrání skutečnou hodnotu.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Důkaz nestačí {#the-proof-is-not-enough}
 
 Dokonce i dokonalý důkaz selže, pokud tok peněženky prozradí spojení. Zaregistrujte se z peněženky A a později jednejte z peněženky A, a kdokoli, kdo to sleduje, může tyto transakce propojit. Zafinancujte peněženku B z peněženky A těsně před jednáním a tato financující transakce vytvoří stejný problém.

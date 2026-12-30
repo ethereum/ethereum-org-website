@@ -36,7 +36,7 @@ lang: ja
 
 しかし、ドルを手に入れることができないとき、彼らはドルに似たものを探しました。
 
-![Screenshot from Google Search Trends showing Argentina as top country for searches of Ethereum DAI](./santiago2.jpeg)
+![イーサリアムのDAIの検索でアルゼンチンがトップであることを示すGoogleトレンドのスクリーンショット](./santiago2.jpeg)
 
 _[出典](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&q=ethereum%20dai&hl=en)_
 
@@ -52,7 +52,7 @@ _[出典](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&
 
 私はすっかり魅了されました。
 
-![Image of the Casa Voltaire coworking house](./santiago3.jpeg)
+![Casa Voltaireコワーキングハウスの画像](./santiago3.jpeg)
 
 _[Casa Voltaire - 出典](https://www.lanacion.com.ar/la-nacion-revista/casa-voltaire-como-era-el-lugar-de-reunion-de-quienes-iniciaron-empresas-que-hoy-valen-millones-nid05032022/#google_vignette)_
 
@@ -60,7 +60,7 @@ Voltaireは、[オープンツェッペリン](https://www.openzeppelin.com/)、
 
 しかし、これらはアルゼンチンで生まれ育った多くのプロジェクトのほんの一部にすぎません。
 
-![Collage of logos of Argentinian crypto projects](./santiago4.jpeg)
+![アルゼンチンの暗号資産プロジェクトのロゴのコラージュ](./santiago4.jpeg)
 
 そして、プロジェクトだけではありません。
 
@@ -68,13 +68,13 @@ Voltaireは、[オープンツェッペリン](https://www.openzeppelin.com/)、
 
 私たちは暗号資産を使うだけでなく、それを構築しているのです。
 
-![List of Argentinian crypto projects](./santiago5.jpeg)
+![アルゼンチンの暗号資産プロジェクトのリスト](./santiago5.jpeg)
 
 開発者の総数で正規化した場合、アルゼンチンには米国のアクティブなWeb3ビルダーの2.8倍の人数がいることをご存知ですか？
 
 しかも、それは自分の所在地を自己申告している人だけの数字です。
 
-![Web3 devs rate by country](./santiago6.jpeg)
+![国別のWeb3開発者の割合](./santiago6.jpeg)
 
 _出典: [Electric Capital Developer Report](https://www.developerreport.com/)、[GitHub Innovation Graph](https://innovationgraph.github.com/)_
 
@@ -84,7 +84,7 @@ _出典: [Electric Capital Developer Report](https://www.developerreport.com/)�
 
 スマート・コントラクト言語であり、Vyperの前身である言語が、アルゼンチンのある家で行われた監査に基づいて流通から撤回されたことを知る人はほとんどいません。
 
-![Screenshot of a Vitalik Buterin Tweet about Serpent language](./santiago7.jpeg)
+![Serpent言語に関するヴィタリック・ブテリンのツイートのスクリーンショット](./santiago7.jpeg)
 
 _[出典](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-solidity-migration-5d91e4ae90dd)_
 
@@ -102,7 +102,7 @@ _[出典](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-so
 
 （はい、下のTシャツには「Devcon BA 2020」と書かれています）
 
-![Picture of Argentinian builders wearing Devcon BA 2020 t-shirts](./santiago9.jpeg)
+![Devcon BA 2020のTシャツを着たアルゼンチンのビルダーたちの写真](./santiago9.jpeg)
 
 _[出典](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7thedevconba2020-campaign-trail)_
 
@@ -110,7 +110,7 @@ _[出典](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7th
 
 それは、イーサリアムの分散化へのコミットメントを示すだけでなく、私たちが何者であるかを世界に示すことができるからです。
 
-![Aerial view of Buenos Aires from Devconnect coverage](./santiago10.jpeg)
+![Devconnectの報道によるブエノスアイレスの空撮画像](./santiago10.jpeg)
 
 _[出典](https://www.forbes.com/sites/astanley/2025/09/30/devconnect-brings-an-ethereum-worlds-fair-to-buenos-aires/)_
 

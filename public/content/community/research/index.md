@@ -91,7 +91,7 @@ Most Ethereum blocks are currently assembled by a small number of specialised bu
 
 ### State growth and statelessness {#state-growth-and-statelessness}
 
-Every full node stores Ethereum's state, so the rate at which that state grows sets a floor on the cost of running one. In the short term, research focuses on repricing the operations that create state and on expiring history that nodes no longer need to keep. In the longer term, the plan is to replace Ethereum's hexary Merkle-Patricia trie with a binary tree that produces much smaller proofs, and to move towards statelessness, so that a node can verify blocks without holding the entire state. Earlier work in this area assumed Verkle trees; the current proposal is a partitioned binary tree ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), which leaves the gas schedule unchanged.
+Every full node stores Ethereum's state, so the rate at which that state grows sets a floor on the cost of running one. In the short term, research focuses on repricing the operations that create state and on expiring history that nodes no longer need to keep. In the longer term, the plan is to replace Ethereum's hexary Merkle Patricia Trie with a binary tree that produces much smaller proofs, and to move towards statelessness, so that a node can verify blocks without holding the entire state. Earlier work in this area assumed Verkle trees; the current proposal is a partitioned binary tree ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), which leaves the gas schedule unchanged.
 
 #### Background reading {#background-reading-22}
 
@@ -159,13 +159,13 @@ There are now several Layer 2 protocols that scale Ethereum using different tech
 #### Background reading {#background-reading-2}
 
 - [Introduction to layer 2](/layer-2/)
-- [L2BEAT: scaling summary](https://l2beat.com/scaling/summary)
+- [ETHBEAT: scaling summary](https://ethbeat.org/layer2s/summary)
 - [A rollup-centric ethereum roadmap](https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698)
 
 #### Recent research {#recent-research-2}
 
 - [Ethresear.ch Layer 2](https://ethresear.ch/c/layer-2/32)
-- [L2BEAT: onchain costs](https://l2beat.com/scaling/costs)
+- [ETHBEAT: onchain costs](https://ethbeat.org/layer2s/costs)
 - [Building on Ethereum in 2026: what has changed](/latest/building-on-ethereum-in-2026/)
 
 ### Interoperability {#interoperability}
@@ -248,7 +248,7 @@ Ethereum wallets can be browser extensions, desktop and mobile apps or smart con
 #### Background reading {#background-reading-7}
 
 - [Introduction to wallets](/wallets/)
-- [Introduction to wallet security](/security/)
+- [Introduction to wallet security](/security/ethereum/)
 - [Account abstraction](/roadmap/account-abstraction/)
 - [EIP-7702](/roadmap/pectra/7702/)
 - [Ethresear.ch Security](https://ethresear.ch/c/security/25)
@@ -387,7 +387,7 @@ There is a need for more data analysis tools and dashboards that give detailed i
 
 - [Robust Incentives Group Data Analysis](https://rig.ethereum.org/)
 - [ethPandaOps open data](https://ethpandaops.io/data/)
-- [L2BEAT: scaling summary](https://l2beat.com/scaling/summary)
+- [ETHBEAT: scaling summary](https://ethbeat.org/layer2s/summary)
 
 ## Apps and tooling {#apps-and-tooling}
 

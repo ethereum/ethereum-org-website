@@ -17,7 +17,7 @@ published: 2026-02-27
 
 本教學中的技術僅在您控制智能合約時才有效。還有其他技術，包括[帳戶抽象化](https://eips.ethereum.org/EIPS/eip-4337)，可以讓您贊助其他智能合約的交易，我希望在未來的教學中涵蓋這些內容。
 
-注意：這_不是_生產等級的程式碼。它容易受到重大攻擊且缺乏主要功能。請在[本指南的漏洞部分](#vulnerabilities)了解更多資訊。
+注意：這<em>不是</em>生產等級的程式碼。它容易受到重大攻擊且缺乏主要功能。請在[本指南的漏洞部分](#vulnerabilities)了解更多資訊。
 
 ### 先決條件 {#prerequisites}
 
@@ -310,9 +310,9 @@ React hook [`useCallback`](https://react.dev/reference/react/useCallback) 讓我
 
 ## 漏洞 {#vulnerabilities}
 
-這_不是_生產等級的程式碼。它容易受到重大攻擊且缺乏主要功能。以下列出一些漏洞，以及如何解決它們。
+這<em>不是</em>生產等級的程式碼。它容易受到重大攻擊且缺乏主要功能。以下列出一些漏洞，以及如何解決它們。
 
-要查看其中一些攻擊，請點擊_攻擊 (Attacks)_ 標題下的按鈕，看看會發生什麼事。對於 **Invalid signature (無效簽章)** 按鈕，請檢查伺服器主控台以查看交易回應。
+要查看其中一些攻擊，請點擊<em>攻擊 (Attacks)</em> 標題下的按鈕，看看會發生什麼事。對於 **Invalid signature (無效簽章)** 按鈕，請檢查伺服器主控台以查看交易回應。
 
 ### 伺服器上的阻斷服務攻擊 {#dos-on-server}
 
@@ -342,7 +342,7 @@ React hook [`useCallback`](https://react.dev/reference/react/useCallback) 讓我
 
 ### 來自其他伺服器的存取 {#other-servers}
 
-目前，我們允許任何地址提交 `sponsorSetGreeting`。為了去中心化的利益，這可能正是我們想要的。或者，我們可能希望確保贊助的交易透過_我們的_伺服器進行，在這種情況下，我們會在智能合約中檢查 `msg.sender`。
+目前，我們允許任何地址提交 `sponsorSetGreeting`。為了去中心化的利益，這可能正是我們想要的。或者，我們可能希望確保贊助的交易透過<em>我們的</em>伺服器進行，在這種情況下，我們會在智能合約中檢查 `msg.sender`。
 
 無論哪種方式，這都應該是一個有意識的設計決策，而不僅僅是沒有考慮到這個問題的結果。
 

@@ -50,7 +50,7 @@ Chi phí năng lượng của Ethereum rất thấp, nhưng không phải lúc n
 
 Ngay từ đầu, Ethereum đã lên kế hoạch triển khai một cơ chế đồng thuận dựa trên Bằng chứng cổ phần (PoS), nhưng việc thực hiện điều đó mà không hy sinh tính bảo mật và sự phi tập trung đã mất nhiều năm tập trung nghiên cứu và phát triển. Do đó, một cơ chế Bằng chứng công việc (PoW) đã được sử dụng để khởi động mạng lưới. Bằng chứng công việc (PoW) yêu cầu các thợ đào sử dụng phần cứng máy tính của họ để tính toán một giá trị, tiêu tốn năng lượng trong quá trình này.
 
-![Comparing Ethereum's energy consumption pre- and post-Merge, using the Eiffel Tower (330 meters tall) on the left to symbolize the high energy consumption before The Merge, and a small 4 cm tall Lego figure on the right to represent the dramatic reduction in energy usage after The Merge](energy_consumption_pre_post_merge.png)
+![So sánh mức tiêu thụ năng lượng của Ethereum trước và sau The Merge, sử dụng Tháp Eiffel (cao 330 mét) ở bên trái để tượng trưng cho mức tiêu thụ năng lượng cao trước The Merge, và một nhân vật Lego nhỏ cao 4 cm ở bên phải để thể hiện sự sụt giảm đáng kể về mức sử dụng năng lượng sau The Merge](energy_consumption_pre_post_merge.png)
 
 CCRI ước tính rằng The Merge đã giảm mức tiêu thụ điện năng hàng năm của Ethereum hơn **99,988%**. Tương tự như vậy, lượng khí thải carbon của Ethereum đã giảm khoảng **99,992%** (từ 11.016.000 xuống còn 870 tấn CO2e). Để dễ hình dung, việc giảm lượng khí thải giống như việc đi từ chiều cao của Tháp Eiffel xuống một mô hình đồ chơi bằng nhựa nhỏ, như được minh họa trong hình trên. Kết quả là, chi phí môi trường để bảo mật mạng lưới đã giảm đáng kể. Đồng thời, tính bảo mật của mạng lưới được cho là đã được cải thiện.
 

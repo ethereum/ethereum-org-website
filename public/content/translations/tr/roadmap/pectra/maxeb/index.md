@@ -30,11 +30,11 @@ Bir doğrulayıcı çalıştırdığınızda, bir dizi çekim kimlik bilgisine s
 
 1. **Tip 0** çekim kimlik bilgileri: Doğrulayıcınızın çekim kimlik bilgileri `0x00...` ile başlıyorsa, Şapella sert çatallanmasından önce yatırma işlemi yapmışsınızdır ve henüz ayarlanmış bir çekim adresiniz yoktur.
 
-![Type 0 withdrawal credential](./0x00-wd.png)
+![Tip 0 çekim kimlik bilgileri](./0x00-wd.png)
 
 2. **Tip 1** çekim kimlik bilgileri: Doğrulayıcınızın çekim kimlik bilgileri `0x01...` ile başlıyorsa, Şapella sert çatallanmasından sonra yatırma işlemi yapmışsınızdır veya **Tip 0** kimlik bilgilerinizi zaten **Tip 1** kimlik bilgilerine dönüştürmüşsünüzdür.
 
- ![Type 1 withdrawal credential](./0x01-wd.png)
+ ![Tip 1 çekim kimlik bilgileri](./0x01-wd.png)
 
 3. **Tip 2** çekim kimlik bilgileri: Bu yeni çekim kimlik bilgisi türü `0x02...` ile başlayacak ve Pectra'dan sonra etkinleştirilecektir. **Tip 2** çekim kimlik bilgilerine sahip doğrulayıcılar bazen "**bileşik doğrulayıcılar (compounding validators)**" olarak adlandırılır.
 
@@ -80,7 +80,7 @@ Doğrulayıcı şunları sağlamalıdır...
 - çıkış durumunda (veya ceza kesintisine uğramış) olmamalıdır
 - bekleyen manuel olarak tetiklenmiş çekim işlemleri olmamalıdır (otomatik aktarımlar/süpürmeler için geçerli değildir)
 
-![conversion illustration](./conversion.png)
+![dönüşüm illüstrasyonu](./conversion.png)
 
 ### Birleştirme gereksinimleri {#requirements-for-consolidating}
 
@@ -95,7 +95,7 @@ Hedef doğrulayıcı şunları sağlamalıdır:
 - **Tip 2** çekim kimlik bilgilerine sahip olmalıdır
 - çıkış durumunda olmamalıdır.
 
-![consolidation illustration](./consolidation.png)
+![konsolidasyon illüstrasyonu](./consolidation.png)
 
 ### Birleştirme talebi {#the-consolidation-request}
 

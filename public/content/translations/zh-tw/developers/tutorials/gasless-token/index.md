@@ -146,7 +146,7 @@ contract UserProxy {
     }
 ```
 
-如果我們被擁有者_直接_呼叫，則使用提供的呼叫資料呼叫目標。
+如果我們被擁有者<em>直接</em>呼叫，則使用提供的呼叫資料呼叫目標。
 
 ```solidity
     function signedAccess(
@@ -766,20 +766,20 @@ export {Token}
 
 此外，我們正在鼓勵不良的使用者行為。這是我們要求使用者簽署的內容：
 
-![Screen capture with opaque calldata](./fig-1-opaque-calldata.png)
+![帶有不透明呼叫資料的螢幕截圖](./fig-1-opaque-calldata.png)
 
 <em>我們</em>知道這是一筆合法的 ERC-20 轉帳，包含使用者想要轉帳的代幣、金額和目標地址。但大多數使用者不知道如何解讀呼叫資料，也不知道他們正在簽署什麼。這是一個糟糕的設計，原因有兩個：
 
 - 有些使用者不會使用我們的服務，因為他們不信任我們要求他們簽署的資料。
-- 其他使用者_會_信任我們，並學到他們應該直接簽署呼叫資料，而不需要理解它是什麼。這意味著如果攻擊者亞當成功將他們重新導向到他的網站，他可以讓他們簽署一筆交易，將使用者擁有的所有 USDC（或 DAI，或任何其他 ERC-20）授予他。
+- 其他使用者<em>會</em>信任我們，並學到他們應該直接簽署呼叫資料，而不需要理解它是什麼。這意味著如果攻擊者亞當成功將他們重新導向到他的網站，他可以讓他們簽署一筆交易，將使用者擁有的所有 USDC（或 DAI，或任何其他 ERC-20）授予他。
 
 解決方案是在 `UserProxy` 中為常用的函式（例如轉帳）提供獨立的函式。這樣使用者就可以簽署他們理解的內容。
 
-![Screen capture with transfer details](./fig-2-transparent-signature.png)
+![帶有轉帳詳細資訊的螢幕截圖](./fig-2-transparent-signature.png)
 
 <strong>注意：</strong>雖然使用者可以使用任何他們想要的錢包，但強烈建議使用 EIP-712 的應用程式鼓勵他們使用能[顯示完整簽章資料](https://rabby.io/)的錢包。有些錢包會截斷地址，這是不安全的。攻擊者可以建立一個開頭和結尾字元相同，但中間不同的地址。
 
-![Screen capture with truncated addresses](./fig-3-truncated-addresses.png)
+![帶有截斷地址的螢幕截圖](./fig-3-truncated-addresses.png)
 
 ## 結論 {#conclusion}
 

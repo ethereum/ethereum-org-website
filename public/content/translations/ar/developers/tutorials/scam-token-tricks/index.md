@@ -83,7 +83,7 @@ contract WrappedArbitrum is Context, IERC20 {
 
 ### الدالة `_transfer` المزيفة {#the-fake-transfer-function}
 
-من المعتاد أن تحدث التحويلات الفعلية باستخدام [دالة `_transfer` داخلية](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer).
+من المعتاد أن تحدث التحويلات الفعلية باستخدام [دالة `_transfer` داخلية](/developers/tutorials/erc20-annotated-code/#transfer).
 
 في `wARB` تبدو هذه الدالة شرعية تقريبًا:
 
@@ -235,7 +235,7 @@ modifier auth() {
 
 #### الدالة `mount` {#the-mount-function}
 
-بينما لم يتم تحديد ذلك في [المعيار](https://eips.ethereum.org/EIPS/eip-20)، بشكل عام تُسمى الدالة التي تنشئ رموزًا مميزة جديدة [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn).
+بينما لم يتم تحديد ذلك في [المعيار](https://eips.ethereum.org/EIPS/eip-20)، بشكل عام تُسمى الدالة التي تنشئ رموزًا مميزة جديدة [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn).
 
 إذا نظرنا في المُنشئ `wARB`، نرى أنه تمت إعادة تسمية دالة السك إلى `mount` لسبب ما، ويتم استدعاؤها خمس مرات بخُمس المعروض الأولي، بدلاً من مرة واحدة للمبلغ بالكامل من أجل الكفاءة.
 

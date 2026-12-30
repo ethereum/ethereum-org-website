@@ -63,7 +63,7 @@ Miamala kwenye Ethereum inaweza kukwama wakati ada ya gesi uliyoweka ilikuwa chi
 
 Zawadi za Ethereum ni utapeli ulioundwa kuiba ETH yako. Usishawishiwe na ofa zinazoonekana kuwa nzuri sana kuwa kweli. Ikiwa utatuma ETH kwenye anwani ya zawadi, hutapokea zawadi, na hutaweza kurejesha fedha zako.
 
-[Zaidi kuhusu kuzuia utapeli](/security/#common-scams)
+[Zaidi kuhusu kuzuia utapeli](/security/scams/)
 
 ## Ninawekaje dhamana ya ETH? {#how-to-stake}
 

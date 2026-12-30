@@ -77,8 +77,8 @@ Ethereum.org 提供多種語言版本，使用拉丁字母以外的書寫系統�
 
 你可以在下方找到這些字串對譯者來說是什麼樣子，以及如何識別它們的範例（文章連結通常可以在這些頁面的底部，「延伸閱讀」段落中找到）：
 
-![Article titles in sidebar.png](./article-titles-in-sidebar.png)
-![Article titles in editor.png](./article-titles-in-editor.png)
+![側邊欄中的文章標題.png](./article-titles-in-sidebar.png)
+![編輯器中的文章標題.png](./article-titles-in-editor.png)
 
 ## Crowdin 警告 {#crowdin-warnings}
 
@@ -88,7 +88,7 @@ Crowdin 內建了一項功能，會在譯者即將犯錯時發出警告。如果
 **絕對不要忽略這些警告，因為它們通常意味著有地方出錯了，或者翻譯遺漏了原文的關鍵部分。**
 
 當你忘記在翻譯中加入標籤時的 Crowdin 警告範例：
-![Example of a Crowdin warning](./crowdin-warning-example.png)
+![Crowdin 警告範例](./crowdin-warning-example.png)
 
 ## 處理標籤與程式碼片段 {#dealing-with-tags}
 
@@ -99,12 +99,12 @@ Crowdin 內建了一項功能，會在譯者即將犯錯時發出警告。如果
 為了更容易管理標籤並直接從原文複製它們，我們建議在 Crowdin 編輯器中更改你的設定。
 
 1. 開啟設定
-   ![How to open settings in the editor](./editor-settings.png)
+   ![如何在編輯器中開啟設定](./editor-settings.png)
 
 2. 向下捲動至「HTML tags displaying」段落
 
 3. 選擇「Hide」
-   ![Please select 'Hide'](./hide-tags.png)
+   ![請選擇「Hide」](./hide-tags.png)
 
 4. 點擊「Save」
 
@@ -119,7 +119,7 @@ Crowdin 內建了一項功能，會在譯者即將犯錯時發出警告。如果
 
 處理連結的最佳方式是直接從原文複製它們，可以透過點擊它們或使用「Copy Source」按鈕 (`Alt+C`)。
 
-![Example of link.png](./example-of-link.png)
+![連結範例.png](./example-of-link.png)
 
 連結也會以標籤的形式出現在原文中（例如 `<0>` `</0>`）。如果你將游標懸停在標籤上，編輯器將顯示其完整內容——有時這些標籤會代表連結。
 
@@ -127,7 +127,7 @@ Crowdin 內建了一項功能，會在譯者即將犯錯時發出警告。如果
 
 如果更改了標籤的順序，它們所代表的連結將會損壞。
 
-![Example of links inside tags.png](./example-of-links-inside-tags.png)
+![標籤內的連結範例.png](./example-of-links-inside-tags.png)
 
 **標籤與變數**
 
@@ -143,7 +143,7 @@ Crowdin 內建了一項功能，會在譯者即將犯錯時發出警告。如果
 
 `</strong>` - _結束標籤_
 
-![Example of 'strong' tags.png](./example-of-strong-tags.png)
+![「strong」標籤範例.png](./example-of-strong-tags.png)
 
 程式碼片段的處理方式應與其他標籤略有不同，因為它們包含不應翻譯的程式碼。
 
@@ -155,13 +155,13 @@ nonce - _不可翻譯文字_
 
 `</code>` - _結束標籤_
 
-![Example of code snippets.png](./example-of-code-snippets.png)
+![程式碼片段範例.png](./example-of-code-snippets.png)
 
 原文還包含縮短的標籤，這些標籤僅包含數字，這意味著它們的功能並非一目了然。你可以將游標懸停在這些標籤上，以確切查看它們的功能。
 
 在下方的範例中，你可以看到將游標懸停在 `<0>` 標籤上會顯示它代表 `<code>` 並包含一個程式碼片段，因此這些標籤內的內容不應被翻譯。
 
-![Example of ambiguous tags.png](./example-of-ambiguous-tags.png)
+![歧義標籤範例.png](./example-of-ambiguous-tags.png)
 
 ## 縮寫與全稱/簡稱 {#short-vs-full-forms}
 
@@ -193,7 +193,7 @@ nonce - _不可翻譯文字_
 
 按鈕的翻譯應盡可能簡短，以防止格式不符。此外，按鈕翻譯應使用祈使句，即表達命令或請求。
 
-![How to find a button.png](./how-to-find-a-button.png)
+![如何尋找按鈕.png](./how-to-find-a-button.png)
 
 ## 具包容性的翻譯 {#translating-for-inclusivity}
 

@@ -29,7 +29,7 @@ incomplete: true
 
 ### 개발 주기 단축 {#shorter-development-cycle}
 
-조합성은 개발자가 [dapp](/apps/#what-are-dapps)을 만들 때 해야 할 작업을 줄여줍니다. [나발 라비칸트(Naval Ravikant)가 말했듯이](https://twitter.com/naval/status/1444366754650656770), "오픈 소스란 모든 문제를 한 번만 해결하면 된다는 것을 의미합니다."
+조합성은 개발자가 [dapp](/what-are-apps/)을 만들 때 해야 할 작업을 줄여줍니다. [나발 라비칸트(Naval Ravikant)가 말했듯이](https://twitter.com/naval/status/1444366754650656770), "오픈 소스란 모든 문제를 한 번만 해결하면 된다는 것을 의미합니다."
 
 한 문제를 해결하는 스마트 컨트랙트가 있다면 다른 개발자가 이를 재사용할 수 있으므로 같은 문제를 다시 해결할 필요가 없습니다. 이런 방식으로 개발자는 기존 소프트웨어 라이브러리를 가져와 추가 기능을 더해 새로운 dapp을 만들 수 있습니다.
 
@@ -62,10 +62,6 @@ incomplete: true
 ### 신원 관리 {#identity-management}
 
 맞춤형 인증 시스템을 구축하거나 중앙화된 제공업체에 의존하는 대신, 탈중앙화 신원증명 (DID) 도구를 통합하여 사용자의 인증을 관리할 수 있습니다. 사용자가 이더리움 지갑으로 신원을 인증할 수 있는 "이더리움으로 로그인(Sign in with Ethereum)" 기능을 제공하는 오픈 소스 툴킷인 [SpruceID](https://www.spruceid.com/)가 그 예입니다.
-
-## 관련 튜토리얼 {#related-tutorials}
-
-- [create-eth-app으로 dapp 프론트엔드 개발 시작하기](/developers/tutorials/kickstart-your-dapp-frontend-development-with-create-eth-app/) _– create-eth-app을 사용하여 별도 설정 없이 인기 있는 스마트 컨트랙트가 포함된 앱을 만드는 방법에 대한 개요입니다._
 
 ## 더 읽을거리 {#further-reading}
 

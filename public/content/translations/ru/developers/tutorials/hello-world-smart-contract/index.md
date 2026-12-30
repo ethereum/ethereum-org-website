@@ -25,11 +25,11 @@ published: 2021-03-31
 
 1.  Перейдите на страницу «Create new app» (Создать новое приложение) на панели управления Alchemy, выбрав «Select an app» (Выбрать приложение) на панели навигации и нажав «Create new app».
 
-![Hello world create app](./hello-world-create-app.png)
+![Создание приложения Hello world](./hello-world-create-app.png)
 
 2. Назовите свое приложение «Hello World», добавьте краткое описание и выберите вариант использования, например, «Infra & Tooling» (Инфраструктура и инструменты). Затем найдите «Ethereum» и выберите сеть.
 
-![create app view hello world](./create-app-view-hello-world.png)
+![Экран создания приложения Hello world](./create-app-view-hello-world.png)
 
 3. Нажмите «Next» (Далее) для продолжения, затем «Create app» (Создать приложение), и все готово! Ваше приложение должно появиться в выпадающем меню на панели навигации, а ключ API будет доступен для копирования.
 
@@ -41,7 +41,7 @@ published: 2021-03-31
 
 Если вы не видите Sepolia в списке, откройте меню в правом верхнем углу, выберите «Networks» (Сети) и включите «Show test networks» (Показывать тестовые сети) внизу списка сетей (см. [руководство МетаМаск по просмотру тестовых сетей](https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/)). Затем выберите «Sepolia» в меню выбора сети.
 
-![metamask sepolia example](./metamask-sepolia-example.png)
+![Пример Sepolia в MetaMask](./metamask-sepolia-example.png)
 
 ## Шаг 4: Получение эфира из крана {#step-4}
 
@@ -200,7 +200,7 @@ contract HelloWorld {
 - Следуйте [этим инструкциям](https://support.metamask.io/configure/accounts/how-to-export-an-accounts-private-key/), чтобы экспортировать свой приватный ключ.
 - См. ниже, чтобы получить HTTP-адрес API Alchemy.
 
-![get alchemy api key](./get-alchemy-api-key.png)
+![Получение ключа API Alchemy](./get-alchemy-api-key.png)
 
 Скопируйте URL-адрес API Alchemy
 
@@ -333,11 +333,11 @@ Contract deployed to address: 0x6cd7d44516a20882cEa2DE9f205bF401c0d23570
 
 Если мы перейдем в [Etherscan для Sepolia](https://sepolia.etherscan.io/) и выполним поиск по адресу нашего контракта, мы сможем увидеть, что он был успешно развернут. Транзакция будет выглядеть примерно так:
 
-![etherscan contract](./etherscan-contract.png)
+![Контракт в Etherscan](./etherscan-contract.png)
 
 Адрес `From` должен совпадать с адресом вашего аккаунта МетаМаск, а в адресе `To` будет указано «Contract Creation», но если мы нажмем на транзакцию, мы увидим адрес нашего контракта в поле `To`:
 
-![etherscan transaction](./etherscan-transaction.png)
+![Транзакция в Etherscan](./etherscan-transaction.png)
 
 Поздравляем! Вы только что развернули смарт-контракт в цепи Эфириума 🎉
 

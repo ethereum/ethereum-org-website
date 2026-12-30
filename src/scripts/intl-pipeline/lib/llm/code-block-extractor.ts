@@ -9,11 +9,17 @@
 
 import { MAX_CHUNK_BYTES } from "../../constants"
 import {
+  DIRECTIVE_COMMENT_RE,
   FENCED_BLOCK_RE,
   fenceLanguage,
   FRONTMATTER_RE,
+  IMAGE_RE,
+  INLINE_CODE_RE,
   PROSE_FENCE_TAGS,
+  rebuildImage,
 } from "../shared-patterns"
+
+import type { SectionReference } from "./incremental-translate"
 
 /** A single extracted code block */
 export interface CodeBlock {
@@ -44,6 +50,12 @@ export interface CodeComment {
 
 const PLACEHOLDER_PREFIX = "<!-- CODE_BLOCK_"
 const PLACEHOLDER_SUFFIX = " -->"
+
+/** Any fence placeholder line a prose reply must keep exactly once. */
+export const CODE_BLOCK_MARKER_RE = /<!-- CODE_BLOCK_\d+ -->/g
+
+/** Code fence and kept-paragraph markers: each must come back exactly once */
+export const BLOCK_MARKER_RE = /<!-- (?:CODE|KEEP)_BLOCK_\d+ -->/g
 
 function makePlaceholder(index: number): string {
   return `${PLACEHOLDER_PREFIX}${index}${PLACEHOLDER_SUFFIX}`
@@ -123,6 +135,267 @@ export function extractCodeFencesOnly(markdown: string): ExtractionResult {
   }
 }
 
+export const inlineCodeTag = (i: number) => `<HTML-PLACEHOLDER-CODE-${i} />`
+const INLINE_CODE_TAG_RE = /<HTML-PLACEHOLDER-CODE-(\d+)\s*\/?>/g
+
+/**
+ * Swap each inline code span outside fences for a numbered placeholder, as the
+ * full path's normalizer does, so the model can't translate or reword code.
+ * `spans[i]` is what tag i stands for.
+ */
+export function liftInlineCode(markdown: string): {
+  prose: string
+  spans: string[]
+} {
+  const spans: string[] = []
+  const prose = outsideFences(markdown, (text) =>
+    text.replace(INLINE_CODE_RE, (span) => inlineCodeTag(spans.push(span) - 1))
+  )
+  return { prose, spans }
+}
+
+/** `markdown` with `lift` applied to the text between fences only. */
+function outsideFences(
+  markdown: string,
+  lift: (text: string) => string
+): string {
+  let out = ""
+  let last = 0
+  FENCED_BLOCK_RE.lastIndex = 0
+  for (const m of markdown.matchAll(FENCED_BLOCK_RE)) {
+    out += lift(markdown.slice(last, m.index)) + m[0]
+    last = m.index + m[0].length
+  }
+  return out + lift(markdown.slice(last))
+}
+
+const imageTag = (i: number, alt: string) =>
+  alt.trim()
+    ? `<HTML-PLACEHOLDER-IMAGE-${i}>${alt}</HTML-PLACEHOLDER-IMAGE-${i}>`
+    : `<HTML-PLACEHOLDER-IMAGE-${i} />`
+const IMAGE_TAG_RE =
+  /<HTML-PLACEHOLDER-IMAGE-(\d+)>([\s\S]*?)<\/HTML-PLACEHOLDER-IMAGE-\1>|<HTML-PLACEHOLDER-IMAGE-(\d+)\s*\/>/g
+
+/**
+ * Swap each image outside fences for a numbered wrapper around its alt text,
+ * as the full path's normalizer does: the model translates the alt and never
+ * sees the src. `images[i]` is the markdown tag i stands for. Like inline
+ * code, an image inside a prose fence (```md) stays raw on this path.
+ */
+export function liftImages(markdown: string): {
+  prose: string
+  images: string[]
+} {
+  const images: string[] = []
+  const prose = outsideFences(markdown, (text) =>
+    text.replace(IMAGE_RE, (image, alt: string) =>
+      imageTag(images.push(image) - 1, alt)
+    )
+  )
+  return { prose, images }
+}
+
+/** Rebuild lifted images around the reply's alt text; a tag the reply mangled stays for the checks to see. */
+export function restoreImages(text: string, images: string[]): string {
+  if (images.length === 0) return text
+  return text.replace(IMAGE_TAG_RE, (tag, i, alt, bare) => {
+    const original = images[Number(i ?? bare)]
+    if (original === undefined) return tag
+    return bare === undefined ? rebuildImage(original, alt) : original
+  })
+}
+
+const imagesIn = (text: string) =>
+  [...text.replace(INLINE_CODE_RE, "").matchAll(IMAGE_RE)].map((m) => ({
+    alt: m[1],
+    src: m[2],
+  }))
+
+/**
+ * Images the restored reply has that English doesn't, or lacks, compared by
+ * src as the gate does (dropped, repeated or invented), plus an alt English
+ * gives that came back empty. A raw `![alt](src)` the model wrote with the
+ * right src and an alt is fine. Details name tag indices, never the src, so a
+ * re-send isn't invited to paste raw images.
+ */
+export function imageLoss(
+  sent: string,
+  reply: string,
+  translated: string,
+  images: string[]
+): string[] {
+  const enAlts = new Map<string, string[]>()
+  for (const { alt, src } of imagesIn(sent))
+    enAlts.set(src, [...(enAlts.get(src) ?? []), alt])
+  const lifted = images.map((image) => imagesIn(image)[0]?.src)
+  const used = new Set(
+    [...reply.matchAll(IMAGE_TAG_RE)].map((m) => Number(m[1] ?? m[3]))
+  )
+  const named = (src: string, prefer: (i: number) => boolean) => {
+    const i = lifted.findIndex((s, j) => s === src && prefer(j))
+    const j = i < 0 ? lifted.indexOf(src) : i
+    return j < 0 ? "an image" : `image ${j}`
+  }
+  const out: string[] = []
+  for (const { alt, src } of imagesIn(translated)) {
+    const en = enAlts.get(src)?.shift()
+    if (en === undefined) {
+      out.push(
+        lifted.includes(src)
+          ? `repeated ${named(src, (i) => used.has(i))}`
+          : "an image that is not in the English"
+      )
+    } else if (en.trim() && !alt.trim()) {
+      out.push(`empty alt for ${named(src, () => true)}`)
+    }
+  }
+  for (const [src, alts] of enAlts) {
+    const unused = lifted.flatMap((s, i) =>
+      s === src && !used.has(i) ? [i] : []
+    )
+    alts.forEach((_, k) =>
+      out.push(
+        `missing ${unused[k] !== undefined ? `image ${unused[k]}` : named(src, () => true)}`
+      )
+    )
+  }
+  return out
+}
+
+/** Put lifted spans back; a tag the reply dropped stays lost for the checks to see. */
+export function restoreInlineCode(text: string, spans: string[]): string {
+  if (spans.length === 0) return text
+  return text.replace(INLINE_CODE_TAG_RE, (tag, i) => spans[Number(i)] ?? tag)
+}
+
+/**
+ * What the incremental path lifts out of a TRANSLATE section's prose: inline
+ * code first, then images, so a span inside an alt is already a tag.
+ */
+export function liftSectionProse(markdown: string): {
+  prose: string
+  spans: string[]
+  images: string[]
+} {
+  const code = liftInlineCode(markdown)
+  const { prose, images } = liftImages(code.prose)
+  return { prose, spans: code.spans, images }
+}
+
+/** Stands in a revise reference for what the TRANSLATE section does not carry; a reply that keeps it fails the residue check. */
+export const REFERENCE_ONLY_TAG = "<HTML-PLACEHOLDER-REFERENCE-ONLY />"
+
+/** Stands in a revise reference for an existing unit not fit to copy (still English, unproven order, lost numbers). */
+export const TRANSLATE_ANEW_TAG = "<HTML-PLACEHOLDER-TRANSLATE-ANEW />"
+
+/** A revise reference lifted as its section was; code and images the section lacks become REFERENCE_ONLY_TAG. */
+export function liftReference(
+  reference: SectionReference,
+  sent: string,
+  blocks: CodeBlock[],
+  spans: string[],
+  images: string[]
+): SectionReference {
+  const [en, loc] = [reference.english, reference.existing].map(
+    extractCodeFencesOnly
+  )
+  const unused = [...blocks]
+  // Locale fences pair with old English by order: translated comments keep them from matching by content
+  const targets = en.blocks.map((b) => {
+    const k = unused.findIndex(
+      (s) => s.language === b.language && s.content === b.content
+    )
+    return k < 0 ? undefined : unused.splice(k, 1)[0].index
+  })
+  const srcs = images.map((image) => imagesIn(image)[0]?.src)
+  const lift = ({ prose, blocks: own }: ExtractionResult) => {
+    const target = new Map(
+      own.map((b, k) => [
+        b.index,
+        own.length === en.blocks.length ? targets[k] : undefined,
+      ])
+    )
+    const fenced = prose.replace(/<!-- CODE_BLOCK_(\d+) -->/g, (_, n) => {
+      const t = target.get(Number(n))
+      return t === undefined ? REFERENCE_ONLY_TAG : makePlaceholder(t)
+    })
+    const code = outsideFences(fenced, (text) =>
+      text.replace(INLINE_CODE_RE, (span) => {
+        const i = spans.indexOf(span)
+        return i < 0 ? REFERENCE_ONLY_TAG : inlineCodeTag(i)
+      })
+    )
+    const used = new Set<number>()
+    return outsideFences(code, (text) =>
+      text.replace(IMAGE_RE, (_, alt: string, src: string) => {
+        const i = srcs.findIndex((s, k) => s === src && !used.has(k))
+        if (i < 0) return REFERENCE_ONLY_TAG
+        used.add(i)
+        return imageTag(i, alt)
+      })
+    )
+  }
+  return liftReferenceLinks({ english: lift(en), existing: lift(loc) }, sent)
+}
+
+// Link targets, hrefs and bare URLs (ASCII, trailing punctuation left out): links are not lifted on the incremental path
+const LINK_TARGET_RE =
+  /(\]\(<?)([^)\s>]+)|(\bhref=["'])([^"']+)|()(https?:\/\/[^\s)"'<>\]\u0080-\uffff]*[^\s)"'<>\]\u0080-\uffff.,;:!?])/g
+
+// Bare URLs left out: CJK text and trailing punctuation blur where they end
+const MARKUP_TARGET_RE = /\]\(<?([^)\s>]+)|\bhref=["']([^"']+)/g
+
+/** Link and href targets `reply` carries more often than `sent`: stale ones copied from a reference. */
+export function extraLinkTargets(sent: string, reply: string): string[] {
+  const targets = (text: string) =>
+    [...text.matchAll(MARKUP_TARGET_RE)].map((m) => m[1] ?? m[2])
+  const left = targets(sent)
+  return targets(reply).filter((t) => {
+    const k = left.indexOf(t)
+    if (k !== -1) left.splice(k, 1)
+    return k === -1
+  })
+}
+
+const TAG_RE = /<\/?([A-Za-z][\w.-]*)(?=[\s/>])(?:[^<>"']|"[^"]*"|'[^']*')*>/g
+
+/** A reference with elements and link targets the section lacks as REFERENCE_ONLY_TAG. */
+export function liftReferenceLinks(
+  reference: SectionReference,
+  sent: string
+): SectionReference {
+  const have = new Set(
+    [...sent.matchAll(LINK_TARGET_RE)].map((m) => m[2] ?? m[4] ?? m[6])
+  )
+  const tags = new Set([...sent.matchAll(TAG_RE)].map((m) => m[1]))
+  // Placeholders are the section's own; span is the RTL direction wrapper
+  const ownTag = (name: string) =>
+    tags.has(name) || name === "span" || name.startsWith("HTML-PLACEHOLDER")
+  const lift = (text: string) =>
+    text
+      .replace(TAG_RE, (whole, name: string) =>
+        ownTag(name) ? whole : REFERENCE_ONLY_TAG
+      )
+      .replace(LINK_TARGET_RE, (whole, ...m: Array<string | undefined>) => {
+        const target = m[1] ?? m[3] ?? m[5] ?? ""
+        if (have.has(target)) return whole
+        return (m[0] ?? m[2] ?? "") + REFERENCE_ONLY_TAG
+      })
+  return {
+    english: lift(reference.english),
+    existing: lift(reference.existing),
+  }
+}
+
+/** Undo {@link liftSectionProse} on a reply: images, then inline code. */
+export function restoreSectionProse(
+  text: string,
+  spans: string[] = [],
+  images: string[] = []
+): string {
+  return restoreInlineCode(restoreImages(text, images), spans)
+}
+
 /**
  * Restore code blocks, refusing to proceed when the model dropped a
  * placeholder. Restoring a partial set would leave bare
@@ -169,47 +442,61 @@ export function collectBlockComments(blocks: CodeBlock[]): BlockComment[] {
   return found
 }
 
+/** `found` split into what `reuse` translates (keys `c<i>` over `found`) and the comments left for the model. */
+export function reuseBlockComments(
+  found: BlockComment[],
+  reuse: ReadonlyMap<string, string>
+): { reused: Record<string, string>; pending: BlockComment[] } {
+  const reused: Record<string, string> = {}
+  const pending: BlockComment[] = []
+  found.forEach((f, i) => {
+    const text = reuse.get(f.comment.text)
+    if (text === undefined) pending.push(f)
+    else reused[`c${i}`] = text
+  })
+  return { reused, pending }
+}
+
 /**
  * Write translated comments back into their blocks, in place.
  *
- * Each translation is applied within its comment's own line span rather than
- * by a whole-block replace, so a comment whose text also appears in the code
- * cannot be swapped at the wrong place. Keys are `c<i>` over `found`, matching
- * the comment prompt's payload.
+ * Each translation replaces the text right after a comment marker within its
+ * comment's own line span, so code holding the same letters is never touched.
+ * Keys are `c<i>` over `found`, matching the comment prompt's payload.
  */
 export function applyBlockComments(
   found: BlockComment[],
   translations: Record<string, string>
 ): void {
-  found.forEach(({ block, comment }, i) => {
+  // Last first: a translation with more or fewer lines moves what follows it
+  for (let i = found.length - 1; i >= 0; i--) {
+    const { block, comment } = found[i]
     const translated = translations[`c${i}`]
     // The map came from JSON.parse, so a non-string value is possible; writing
     // one in would put `123` or `null` in the comment.
-    if (typeof translated !== "string") return
-    if (!translated || translated === comment.text) return
+    if (typeof translated !== "string") continue
+    if (!translated || translated === comment.text) continue
 
     const lines = block.content.split("\n")
-    const last = Math.min(comment.endLine ?? comment.line, lines.length - 1)
-    const swap = (text: string) => text.replace(comment.text, () => translated)
-
-    const hit = lines.findIndex(
-      (line, ln) =>
-        ln >= comment.line && ln <= last && line.includes(comment.text)
+    const count = (comment.endLine ?? comment.line) - comment.line + 1
+    const span = lines.slice(comment.line, comment.line + count).join("\n")
+    const text = comment.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    const marked =
+      comment.type === "single"
+        ? new RegExp(`(?:\\/\\/|#)\\s*(${text})\\s*$`, "dg")
+        : new RegExp(
+            `(?:\\/\\*|"""|''')\\s*(${text})\\s*(?:\\*\\/|"""|''')`,
+            "dg"
+          )
+    const at = [...span.matchAll(marked)].at(-1)?.indices?.[1]
+    if (!at) continue
+    lines.splice(
+      comment.line,
+      count,
+      ...(span.slice(0, at[0]) + translated + span.slice(at[1])).split("\n")
     )
-    if (hit !== -1) {
-      lines[hit] = swap(lines[hit])
-    } else {
-      // A multi-line comment's text spans lines, so no single line holds it
-      // all. Rewrite the span only -- a whole-block replace could land on an
-      // earlier copy of the same text.
-      lines.splice(
-        comment.line,
-        last - comment.line + 1,
-        ...swap(lines.slice(comment.line, last + 1).join("\n")).split("\n")
-      )
-    }
     block.content = lines.join("\n")
-  })
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -273,7 +560,9 @@ function getCommentSyntax(language: string): CommentSyntax {
  * is not a comment, '#fff' is not a comment).
  *
  * Returns the code with comments replaced by empty lines (preserving
- * line count for reinsertion) and a list of extracted comments.
+ * line count for reinsertion) and a list of extracted comments. Tool
+ * directives (`DIRECTIVE_COMMENT_RE`) count as code: every comment
+ * translation path and the fence-code gate start here.
  */
 export function extractComments(
   code: string,
@@ -304,16 +593,31 @@ export function extractComments(
       if (endIndex >= 0) {
         const endLen = syntax === "js" ? 2 : 3
         multiLineBuffer += "\n" + line.substring(0, endIndex)
-        comments.push({
-          blockIndex: -1, // filled in by caller
-          line: multiLineStart,
-          endLine: i,
-          type: "multi",
-          text: multiLineBuffer.trim(),
-        })
-        // Keep any code after the comment end
-        const rest = line.substring(endIndex + endLen).trim()
-        outputLines.push(rest)
+        const text = multiLineBuffer.trim()
+        // A directive on any line keeps the whole block English; output lines
+        // map 1:1 to input lines, so the span is restored in place
+        if (
+          text
+            .split("\n")
+            .some((l) => DIRECTIVE_COMMENT_RE.test(l.replace(/^\s*\*?/, "")))
+        ) {
+          outputLines.splice(
+            multiLineStart,
+            i - multiLineStart,
+            ...lines.slice(multiLineStart, i)
+          )
+          outputLines.push(line)
+        } else {
+          comments.push({
+            blockIndex: -1, // filled in by caller
+            line: multiLineStart,
+            endLine: i,
+            type: "multi",
+            text,
+          })
+          // Keep any code after the comment end
+          outputLines.push(line.substring(endIndex + endLen).trim())
+        }
         inMultiLineComment = false
         multiLineBuffer = ""
       } else {
@@ -385,6 +689,17 @@ export function extractComments(
         continue
       }
 
+      // A single-line directive stays in the code, comment marker and all
+      if (
+        ((syntax === "js" && ch === "/" && next === "/") ||
+          (syntax !== "js" && ch === "#")) &&
+        DIRECTIVE_COMMENT_RE.test(line.substring(j + (ch === "#" ? 1 : 2)))
+      ) {
+        outputLines.push(result + line.substring(j))
+        foundComment = true
+        break
+      }
+
       // JS-style single-line comment
       if (syntax === "js" && ch === "/" && next === "/") {
         const commentText = line.substring(j + 2).trim()
@@ -407,7 +722,9 @@ export function extractComments(
         if (endIdx >= 0) {
           // Inline multi-line comment
           const commentText = line.substring(j + 2, endIdx).trim()
-          if (commentText) {
+          if (DIRECTIVE_COMMENT_RE.test(commentText)) {
+            result += line.substring(j, endIdx + 2)
+          } else if (commentText) {
             comments.push({
               blockIndex: -1,
               line: i,
@@ -448,8 +765,9 @@ export function extractComments(
       j++
     }
 
+    // `result` is the line minus any inline `/* */` or one-line docstring it held
     if (!foundComment && !inMultiLineComment) {
-      outputLines.push(line)
+      outputLines.push(result)
     }
   }
 

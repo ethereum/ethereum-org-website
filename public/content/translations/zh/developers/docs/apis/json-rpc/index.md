@@ -699,7 +699,7 @@ curl -X POST --data '{"jsonrpc":"2.0", "method": "eth_getStorageAt", "params": [
 
 ### eth_getTransactionCount {#eth-gettransactioncount}
 
-返回从某个地址_发出_的交易数量。
+返回从某个地址<em>发出</em>的交易数量。
 
 <ButtonLink size="sm" variant="outline" href="https://ethereum-json-rpc.com/?method=eth_getTransactionCount">
   在演练场中尝试端点
@@ -1101,7 +1101,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_call","params":[{see above}]
 
 **参数**
 
-参见 [eth_call](#eth-call) 参数，但所有属性都是可选的。如果未指定 gas 上限，Geth 会将待处理区块的区块 gas 上限作为上限。因此，当 Gas 量高于待处理区块的 gas 上限时，返回的估算值可能不足以执行该调用/交易。
+参见 [eth_call](#eth-call) 参数，但所有属性都是可选的。如果未指定 gas 上限，则上限为所选区块的 gas 上限（未指定区块时为 `latest`），并进一步受到任何协议规定的单笔交易 gas 上限（例如自弗萨卡以来的 [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) 的 2^24）、节点的 RPC Gas 上限的限制，并且如果给定了 Gas 价格，还会受到发送方余额可支付金额的限制。因此，当调用/交易需要的 Gas 超过该上限时，返回的估算值可能不足以执行该调用/交易。
 
 **返回值**
 
@@ -1390,7 +1390,7 @@ params: ["0x85d995eba9763907fdf35cd2034144dd9d53ce32cbec21349d4b12823c6860c5"]
 - `logsBloom`: `DATA`，256 字节 - 供轻客户端快速检索相关日志的布隆过滤器。
 - `type`: `QUANTITY` - 交易类型的整数，`0x0` 表示传统交易，`0x1` 表示访问列表类型，`0x2` 表示动态费用。
 
-它还会返回以下_其中之一_：
+它还会返回以下<em>其中之一</em>：
 
 - `root` : `DATA` 32 字节的交易后状态根（拜占庭升级前）
 - `status`: `QUANTITY` `1`（成功）或 `0`（失败）
@@ -1658,7 +1658,7 @@ params: [
   - `blockNumber`: `QUANTITY` - 包含该日志的区块号。如果是待处理状态，则为 `null`。如果是待处理日志，则为 `null`。
   - `address`: `DATA`，20 字节 - 产生此日志的地址。
   - `data`: `DATA` - 可变长度的非索引日志数据。（在 _Solidity_ 中：零个或多个 32 字节的非索引日志参数。）
-  - `topics`: `Array of DATA` - 包含 0 到 4 个 32 字节 `DATA` 索引日志参数的数组。（在 _Solidity_ 中：第一个主题是事件签名的_哈希_（例如 `Deposit(address,bytes32,uint256)`），除非你使用 `anonymous` 说明符声明了该事件。）
+  - `topics`: `Array of DATA` - 包含 0 到 4 个 32 字节 `DATA` 索引日志参数的数组。（在 _Solidity_ 中：第一个主题是事件签名的<em>哈希</em>（例如 `Deposit(address,bytes32,uint256)`），除非你使用 `anonymous` 说明符声明了该事件。）
 
 - **示例**
 

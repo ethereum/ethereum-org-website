@@ -13,22 +13,22 @@ import { Section } from "@/components/ui/section"
 
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getLocaleYear } from "@/lib/utils/date"
+import { mapEventTranslations } from "@/lib/utils/events"
 import { getMetadata } from "@/lib/utils/metadata"
 
 import ContinentTabs from "../_components/continent-tabs"
 import EventCard from "../_components/event-card"
 import OrganizerCTA from "../_components/organizer-cta"
-import { mapEventTranslations } from "../utils"
 
 import PageJsonLD from "./page-jsonld"
 
-import { getEventsData } from "@/lib/data"
+import { getEvents } from "@/lib/events"
 
 const Page = async (props: { params: Promise<PageParams> }) => {
   const params = await props.params
   const { locale } = params
 
-  const _events = (await getEventsData()) ?? []
+  const _events = await getEvents()
 
   const t = await getTranslations("page-community-events")
 

@@ -9,17 +9,35 @@
  * arrived in, which are surgically placed back into the locale file.
  */
 
-import { MAX_PROMPT_BYTES } from "../../constants"
-import { TRANSLATABLE_ATTRIBUTES } from "../shared-patterns"
+import { MAX_PROMPT_BYTES, RETRY_NOTE_RESERVE_BYTES } from "../../constants"
+import {
+  inlineCodeDrift,
+  PLACEHOLDER_RESIDUE_RE,
+  TRANSLATABLE_ATTRIBUTES,
+} from "../shared-patterns"
 
+import {
+  BLOCK_MARKER_RE,
+  imageLoss,
+  inlineCodeTag,
+  restoreSectionProse,
+} from "./code-block-extractor"
+import { RunFuseExceededError } from "./cost-meter"
 import {
   FRONTMATTER_PREFIX,
   frontmatterFieldText,
   parseFrontmatterDoc,
 } from "./frontmatter"
 import { getLanguageGroup, getSiteSpecificNotes } from "./language-groups"
+import { formatGlossary, IMAGE_ALT_RULE } from "./prompt-builder"
 
 // Types for section-level translation
+/** A modified unit's previous English and existing translation, normalized as the section is */
+interface SectionReference {
+  english: string
+  existing: string
+}
+
 interface SectionForPrompt {
   /** Section heading ID */
   id: string
@@ -31,6 +49,8 @@ interface SectionForPrompt {
   headingText?: string
   /** Heading level */
   level?: number
+  /** TRANSLATE only: the model revises the existing translation instead of translating anew */
+  reference?: SectionReference
 }
 
 interface IncrementalTranslateOptions {
@@ -44,7 +64,7 @@ interface IncrementalTranslateOptions {
   languageName: string
   /** Sections in document order with action tags */
   sections: SectionForPrompt[]
-  /** Filtered glossary terms for this file */
+  /** Glossary terms for the whole file; each prompt keeps the ones it uses */
   glossaryTerms: Map<string, string>
 }
 
@@ -70,12 +90,27 @@ export function renderSectionBlock(s: {
   content: string
   headingText?: string
   level?: number
+  reference?: SectionReference
 }): string {
   const headingAttr = s.headingText
     ? ` heading="${(s.level ? "#".repeat(s.level) + " " : "") + s.headingText.replace(/"/g, "&quot;")}"`
     : ""
-  return `<SECTION id="${s.id}" action="${s.action}"${headingAttr}>\n${s.content}\n</SECTION>`
+  const reference = s.reference
+    ? `<REFERENCE id="${s.id}">\n<OLD_ENGLISH>\n${s.reference.english}\n</OLD_ENGLISH>\n<EXISTING_TRANSLATION>\n${s.reference.existing}\n</EXISTING_TRANSLATION>\n</REFERENCE>\n`
+    : ""
+  return `${reference}<SECTION id="${s.id}" action="${s.action}"${headingAttr}>\n${s.content}\n</SECTION>`
 }
+
+/** Rules for batches that carry a <REFERENCE>; absent otherwise, so other prompts are unchanged. */
+const REVISE_RULES = `
+REVISING EXISTING TRANSLATIONS:
+A <REFERENCE id="..."> block before a TRANSLATE section holds that section's previous English (<OLD_ENGLISH>) and its existing translation (<EXISTING_TRANSLATION>). The English was edited: revise the existing translation to match the TRANSLATE section instead of translating it anew.
+- Change only what the English edit requires. Copy every sentence, list item and table row whose English did not change from the existing translation exactly, character for character.
+- Translate new or changed English in the voice and terminology of the existing translation.
+- Where a sentence or item of the existing translation was left untranslated (entirely in English), translate it. Names and terms that stay in English stay as they are. <HTML-PLACEHOLDER-TRANSLATE-ANEW /> stands for an existing unit that must not be reused: translate that unit from the TRANSLATE section, and never output it.
+- The TRANSLATE section is the source of truth for structure: take every placeholder, marker, code span, link URL, number and name from it, never from the reference. <HTML-PLACEHOLDER-REFERENCE-ONLY /> marks content the TRANSLATE section does not carry; never output it.
+- Return nothing for REFERENCE blocks.
+`
 
 /**
  * Build a batched section-level translation prompt.
@@ -100,14 +135,24 @@ export function buildIncrementalPrompt(
   } = options
 
   const group = getLanguageGroup(targetLanguage)
-  const siteNotes = getSiteSpecificNotes(group, fileType)
-  const glossarySection = formatGlossary(glossaryTerms)
+  const siteNotes = getSiteSpecificNotes(group, fileType, targetLanguage)
+  const translateSections = sections.filter((s) => s.action === "TRANSLATE")
+  // A JSON section's heading is its key, not text to translate
+  const glossarySection = formatGlossary(
+    glossaryTerms,
+    translateSections
+      .map((s) =>
+        fileType === "json" ? s.content : `${s.headingText ?? ""}\n${s.content}`
+      )
+      .join("\n")
+  )
 
-  const translateIds = sections
-    .filter((s) => s.action === "TRANSLATE")
-    .map((s) => s.id)
+  const translateIds = translateSections.map((s) => s.id)
 
   const sectionBlocks = sections.map(renderSectionBlock).join("\n\n")
+  const reviseRules = translateSections.some((s) => s.reference)
+    ? REVISE_RULES
+    : ""
 
   return `You are updating an existing translation. Some sections of this file changed in English and need retranslation. Other sections are provided as CONTEXT ONLY -- they show the existing translation voice and terminology.
 
@@ -129,10 +174,12 @@ RULES:
 
 PLACEHOLDER RULES:
 HTML comment placeholders like \`<!-- CODE_BLOCK_0 -->\` are code block stand-ins managed by our pipeline. You MUST preserve them EXACTLY as-is -- same text, same position, same line. Do NOT remove, translate, modify, or replace them with code. They will be restored automatically after translation.
+A line holding only \`<!-- KEEP_BLOCK_0 -->\` stands for a paragraph or list item that is already translated and has not changed. Keep each one EXACTLY once, alone on its own line, in the same position relative to the text around it. Do not translate, merge, split, move or drop it.
 Self-closing placeholders (preserve exactly): <HTML-PLACEHOLDER-CODEBLOCK-****** />, <HTML-PLACEHOLDER-CODE-****** />, <HTML-PLACEHOLDER-IMAGE-****** />
 Wrapper placeholders (translate text between tags): <HTML-PLACEHOLDER-LINK-******>text</...>, <HTML-PLACEHOLDER-HTMLTAG-******>text</...>, <HTML-PLACEHOLDER-COMPONENT-******>text</...>
+<HTML-PLACEHOLDER-IMAGE-******>text</...> holds ${IMAGE_ALT_RULE}
 You MAY reorder wrapper placeholders to match natural ${targetLanguage} word order.
-
+${reviseRules}
 OUTPUT FORMAT:
 Return one <SECTION> block per section ID in the TRANSLATE list, with the opening and closing tags each on their own line. Carry the id attribute only -- do not repeat action or heading. Example:
 
@@ -254,6 +301,119 @@ function parserComplaint(error: Error): string {
   return error.message.split("\n")[0].slice(0, MAX_COMPLAINT_CHARS)
 }
 
+/** English code a section's reply lost. A lost fence marker fails the file, so it outranks any number of lost spans. */
+export interface CodeLoss {
+  markers: number
+  spans: number
+  detail: string
+}
+
+/** Whether `a` lost less code than `b`; no loss at all is null. */
+function lostLess(a: CodeLoss | null, b: CodeLoss | null): boolean {
+  const [am, as] = [a?.markers ?? 0, a?.spans ?? 0]
+  const [bm, bs] = [b?.markers ?? 0, b?.spans ?? 0]
+  return am < bm || (am === bm && as < bs)
+}
+
+const CODE_TAG_INDEX_RE = /<HTML-PLACEHOLDER-CODE-(\d+)\s*\/?>/g
+
+/**
+ * Code a section's reply lost, checked once `spans` (its lifted inline code)
+ * are restored: inline spans dropped, altered or tagged twice, fence markers
+ * not kept exactly once, placeholder tags left over, and images dropped,
+ * repeated, invented or emptied (see `imageLoss`). Leftover tags fail the gate
+ * as a lost marker fails the restore, and a lost image fails it unless the
+ * locale being replaced already had that finding (then the reply ships with a
+ * warning), so they rank alike. Backticks the model merely added are style, so
+ * they alone are no loss.
+ */
+export function sectionCodeLoss(
+  sent: string,
+  reply: string,
+  spans: string[] = [],
+  images: string[] = []
+): CodeLoss | null {
+  const translated = restoreSectionProse(reply, spans, images)
+  const lostImages = imageLoss(sent, reply, translated, images)
+  const { missing, extra } = inlineCodeDrift(sent, translated)
+  // Counted on the reply as returned: an inline code span may show a marker literally
+  const markers = [...new Set(sent.match(BLOCK_MARKER_RE) ?? [])].filter(
+    (m) => reply.split(m).length !== 2
+  )
+  const residue = translated.match(PLACEHOLDER_RESIDUE_RE) ?? []
+  const residueCount = Math.max(
+    0,
+    residue.length - (sent.match(PLACEHOLDER_RESIDUE_RE)?.length ?? 0)
+  )
+  // Per span text, tags beyond the number of slots that carry it: writing tag
+  // 0 twice for two identical spans restores the English exactly.
+  const tagged = new Map<string, number>()
+  for (const [, i] of reply.matchAll(CODE_TAG_INDEX_RE)) {
+    const span = spans[Number(i)]
+    if (span !== undefined) tagged.set(span, (tagged.get(span) ?? 0) + 1)
+  }
+  const repeated = [...tagged].flatMap(([span, n]) => {
+    const slots = spans.filter((s) => s === span).length
+    return n > slots ? [{ span, extra: n - slots }] : []
+  })
+  if (
+    !missing.length &&
+    !markers.length &&
+    !residueCount &&
+    !repeated.length &&
+    !lostImages.length
+  )
+    return null
+  const label = (span: string) => {
+    const i = spans.indexOf(span)
+    return i < 0 ? span : `${inlineCodeTag(i)} (${span})`
+  }
+  return {
+    // A lost image fails the gate (img-src, img-alt-count, img-alt-empty) unless
+    // the locale it replaces already had that finding, so it ranks as a marker.
+    markers: markers.length + residueCount + lostImages.length,
+    spans: missing.length + repeated.reduce((n, r) => n + r.extra, 0),
+    detail: [
+      ...lostImages,
+      ...missing.map((c) => `missing ${label(c)}`),
+      ...markers.map((m) => `${m} must appear exactly once`),
+      ...(residueCount
+        ? [`unknown placeholder ${[...new Set(residue)].join(" ")}`]
+        : []),
+      ...repeated.map((r) => `${label(r.span)} sent ${r.extra} extra time(s)`),
+      ...extra.map((c) => `not in the English ${c}`),
+    ].join(", "),
+  }
+}
+
+/** Sent back with the prompt when a response lost English code. */
+function codeInstruction(complaint: string): string {
+  return [
+    "",
+    "YOUR PREVIOUS RESPONSE LOST CODE.",
+    complaint,
+    "Send every translated section again. Keep every <HTML-PLACEHOLDER-CODE-n /> tag, every <HTML-PLACEHOLDER-IMAGE-n> tag pair and every <!-- CODE_BLOCK_n --> line exactly once, unchanged, and copy any `backticked` span byte for byte: never translate, drop, merge or repeat code.",
+    "Keep every <!-- KEEP_BLOCK_n --> line exactly once, alone on its own line, in the same place, and keep the section's paragraph breaks and list items exactly as sent: one translated paragraph or item for each one in the English.",
+  ].join("\n")
+}
+
+/** The complaint cut to what fits the note's reserve, on a character boundary. */
+function fitComplaint(complaint: string): string {
+  const room =
+    RETRY_NOTE_RESERVE_BYTES -
+    Buffer.byteLength(codeInstruction(""), "utf-8") -
+    1
+  if (Buffer.byteLength(complaint, "utf-8") <= room) return complaint
+  let out = ""
+  let bytes = 0
+  for (const ch of complaint) {
+    bytes += Buffer.byteLength(ch, "utf-8")
+    if (bytes > room - 4) break
+    out += ch
+  }
+  return `${out} ...`
+}
+
 /**
  * Sent back with the prompt after a response cannot be read.
  *
@@ -295,8 +455,8 @@ interface RetryableBatch {
  * the caller stops with the parse error instead. The planner reserves
  * RETRY_NOTE_RESERVE_BYTES to keep this from happening in the first place.
  */
-function retryPrompt(batch: RetryableBatch, error: Error): string | null {
-  const prompt = batch.prompt + "\n" + reparseInstruction(error)
+function retryPrompt(batch: RetryableBatch, note: string): string | null {
+  const prompt = batch.prompt + "\n" + note
   const fits =
     batch.irreducible || Buffer.byteLength(prompt, "utf-8") <= MAX_PROMPT_BYTES
   return fits ? prompt : null
@@ -316,35 +476,75 @@ function retryPrompt(batch: RetryableBatch, error: Error): string | null {
 export async function translateBatchWithParseRetry(
   batch: RetryableBatch,
   call: BatchCaller,
-  onRetry?: (attempt: number, error: Error) => void
+  onRetry?: (attempt: number, error: Error) => void,
+  check?: (id: string, translated: string) => CodeLoss | null
 ): Promise<{
   translations: Record<string, string>
   tokens: { input: number; output: number }
+  /** The code the shipped translations still lose, if re-sending never cleared it. */
+  complaint: string | null
 }> {
   const tokens = { input: 0, output: 0 }
   let prompt = batch.prompt
   let lastError: Error | undefined
+  // Per section, the reply that lost the least code so far. The check never
+  // fails a batch: what it can't clear ships for the translation review.
+  const best = new Map<string, { text: string; loss: CodeLoss | null }>()
+  const complaintOf = () =>
+    [...best]
+      .flatMap(([id, b]) =>
+        b.loss ? [`Section "${id}": ${b.loss.detail}`] : []
+      )
+      .join("\n") || null
+  const settle = () => {
+    const translations: Record<string, string> = Object.create(null)
+    for (const [id, b] of best) translations[id] = b.text
+    return { translations, tokens, complaint: complaintOf() }
+  }
 
   for (let attempt = 1; attempt <= PARSE_ATTEMPTS; attempt++) {
-    const result = await call(prompt)
+    let result: Awaited<ReturnType<BatchCaller>>
+    try {
+      result = await call(prompt)
+    } catch (error) {
+      // A reply in hand beats failing the file over a re-send; the run fuse
+      // still stops the run.
+      if (best.size === 0 || error instanceof RunFuseExceededError) throw error
+      return settle()
+    }
     tokens.input += result.tokensUsed.input
     tokens.output += result.tokensUsed.output
 
+    let translations: Record<string, string>
     try {
-      return {
-        translations: parseIncrementalResponse(result.text, batch.translateIds),
-        tokens,
-      }
+      translations = parseIncrementalResponse(result.text, batch.translateIds)
     } catch (error) {
       lastError = error instanceof Error ? error : new Error(String(error))
       if (attempt === PARSE_ATTEMPTS) break
-      const next = retryPrompt(batch, lastError)
+      const next = retryPrompt(batch, reparseInstruction(lastError))
       if (!next) break
       prompt = next
       onRetry?.(attempt, lastError)
+      continue
     }
+    if (!check) return { translations, tokens, complaint: null }
+
+    for (const [id, text] of Object.entries(translations)) {
+      const loss = check(id, text)
+      const prev = best.get(id)
+      if (!prev || lostLess(loss, prev.loss)) best.set(id, { text, loss })
+    }
+    const complaint = complaintOf()
+    const next =
+      complaint && attempt < PARSE_ATTEMPTS
+        ? retryPrompt(batch, codeInstruction(fitComplaint(complaint)))
+        : null
+    if (!next) return settle()
+    prompt = next
+    onRetry?.(attempt, new Error(complaint ?? ""))
   }
 
+  if (best.size) return settle()
   throw lastError
 }
 
@@ -563,7 +763,8 @@ export function extractSections(content: string): ExtractedSection[] {
 export function buildSectionList(
   englishSections: ExtractedSection[],
   localeSections: ExtractedSection[],
-  translateIds: string[]
+  translateIds: string[],
+  fileType: "markdown" | "json"
 ): SectionForPrompt[] {
   const localeMap = new Map<string, ExtractedSection>()
   for (const s of localeSections) {
@@ -575,12 +776,21 @@ export function buildSectionList(
 
   for (const section of englishSections) {
     if (translateSet.has(section.id)) {
-      // Changed section: send English content for translation
+      // Changed section: send English content for translation. A markdown
+      // section the locale doesn't have yet sends its heading as content too,
+      // so the reply carries a translated heading; nothing else would translate
+      // it. A JSON key has no heading: its reply is the value itself.
+      const isNew =
+        fileType === "markdown" &&
+        section.level > 0 &&
+        !localeMap.has(section.id)
       result.push({
         id: section.id,
         action: "TRANSLATE",
-        content: section.body,
-        headingText: section.headingText,
+        content: isNew
+          ? `${"#".repeat(section.level)} ${section.headingText} {#${section.id}}\n\n${section.body}`.trimEnd()
+          : section.body,
+        headingText: isNew ? undefined : section.headingText,
         level: section.level,
       })
     } else {
@@ -661,18 +871,6 @@ function findFrontmatterEnd(lines: string[]): number {
   return 0
 }
 
-function formatGlossary(terms: Map<string, string>): string {
-  if (terms.size === 0) return ""
-
-  const entries: string[] = []
-  terms.forEach((translated, en) => {
-    entries.push(`- "${en}" -> "${translated}"`)
-  })
-
-  return `Community-voted glossary (use these exact translations):
-${entries.join("\n")}`
-}
-
 // ---------------------------------------------------------------------------
 // JSON section extraction / replacement
 // ---------------------------------------------------------------------------
@@ -745,6 +943,7 @@ export type {
   IncrementalTranslateOptions,
   IncrementalTranslateResult,
   SectionForPrompt,
+  SectionReference,
 }
 
 // ---------------------------------------------------------------------------
@@ -760,6 +959,7 @@ type BatchSection = {
   /** Markdown only; feeds the heading="..." attribute and its wire cost */
   headingText?: string
   level?: number
+  reference?: SectionReference
 }
 
 /**
@@ -775,6 +975,7 @@ export function sectionWireBytes(section: {
   action?: "TRANSLATE" | "CONTEXT"
   headingText?: string
   level?: number
+  reference?: SectionReference
 }): number {
   // Measures the rendered block rather than approximating it, so the batcher
   // and the prompt builder cannot disagree about what a section costs. Both
@@ -788,6 +989,7 @@ export function sectionWireBytes(section: {
         action,
         headingText: section.headingText,
         level: section.level,
+        reference: section.reference,
       }),
       "utf-8"
     ) + 2

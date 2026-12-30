@@ -63,7 +63,7 @@ Transakcje w sieci Ethereum mogą utknąć, gdy ustawiona przez Ciebie opłata z
 
 Rozdawnictwa (giveaways) Ethereum to oszustwa mające na celu kradzież Twojego ETH. Nie daj się skusić ofertom, które wydają się zbyt piękne, aby mogły być prawdziwe. Jeśli wyślesz ETH na adres rozdawnictwa, nie otrzymasz żadnych darmowych środków i nie będziesz w stanie odzyskać swoich funduszy.
 
-[Więcej o zapobieganiu oszustwom](/security/#common-scams)
+[Więcej o zapobieganiu oszustwom](/security/scams/)
 
 ## Jak stakować ETH? {#how-to-stake}
 

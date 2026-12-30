@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/latest/next-great-wallet-private/index.md",
   "generatedAt": "2026-07-23T00:13:48.726Z",
-  "rootHash": "b732d3220314",
+  "rootHash": "21fe087e3231",
   "tree": {
-    "contentHash": "66a561153883",
-    "anchorHash": "e8d16cb9baed",
+    "contentHash": "db76e32f6192",
+    "anchorHash": "66c4e908fdf9",
     "children": {
       "frontmatter:title": {
         "contentHash": "7fecc4a016f5",
@@ -55,8 +55,8 @@
         "anchorHash": "8c907365a866"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "e1d9be56c2fe"
+        "contentHash": "e1d9be56c2fe",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

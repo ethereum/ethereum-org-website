@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/blockchain-eth-build/index.md",
   "generatedAt": "2026-09-30T18:34:21.522Z",
-  "rootHash": "6a36b67f28ec",
+  "rootHash": "b54b38f65df1",
   "tree": {
-    "contentHash": "0f83544904b7",
-    "anchorHash": "33e8e67810a2",
+    "contentHash": "aa1dad3241a9",
+    "anchorHash": "86370a9b267c",
     "children": {
       "frontmatter:title": {
         "contentHash": "df8223903c0d",
@@ -54,8 +54,8 @@
         "anchorHash": "e618f8f25b6b"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "dff879a10264"
+        "contentHash": "dff879a10264",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "3ce0647e9aca",

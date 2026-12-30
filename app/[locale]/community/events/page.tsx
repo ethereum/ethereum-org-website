@@ -28,6 +28,7 @@ import { Tag } from "@/components/ui/tag"
 import { cn } from "@/lib/utils/cn"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getLocaleYear } from "@/lib/utils/date"
+import { mapEventTranslations } from "@/lib/utils/events"
 import { getMetadata } from "@/lib/utils/metadata"
 import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
 
@@ -39,9 +40,8 @@ import FilterEvents from "./_components/filter-events"
 import { SECTION_IDS } from "./constants"
 import { getMeetupGroups } from "./meetup-groups"
 import PageJsonLD from "./page-jsonld"
-import { mapEventTranslations } from "./utils"
 
-import { getEventsData } from "@/lib/data"
+import { getEvents } from "@/lib/events"
 import geodeLabsLogo from "@/public/images/community/geode-labs-logo.png"
 import heroImage from "@/public/images/enterprise-eth.png"
 import organizerImage from "@/public/images/people-learning.png"
@@ -50,7 +50,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
   const params = await props.params
   const { locale } = params
 
-  const _events = (await getEventsData()) ?? []
+  const _events = await getEvents()
 
   const t = await getTranslations("page-community-events")
 

@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/ethereums-quantum-plan-justin-drake/index.md",
   "generatedAt": "2026-04-29T05:48:08.742Z",
-  "rootHash": "f9adfbb3beea",
+  "rootHash": "07232aca900f",
   "tree": {
-    "contentHash": "f6c4c9ca52ab",
-    "anchorHash": "a086586769a0",
+    "contentHash": "9f0034cf4e8b",
+    "anchorHash": "a8bef5a093e3",
     "children": {
       "frontmatter:title": {
         "contentHash": "d5312301fa50",
@@ -54,8 +54,8 @@
         "anchorHash": "0e9f99303017"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "c398896ff850"
+        "contentHash": "c398896ff850",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "31fc0bbfd95a",

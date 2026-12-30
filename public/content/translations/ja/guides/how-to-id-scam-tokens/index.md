@@ -53,7 +53,7 @@ contentPreview=''>
 
 - **正当な所有者**: 詐欺トークンはしばしば、本物のトークンの正当な保有者であると予想されるアドレスに、かなりの残高をエアドロップします。
 
-  たとえば、もう一度`wARB`を見てみましょう。[トークンの約16%](https://eth.blockscout.com/token/0xb047c8032b99841713b8e3872f06cf32beb27b82?tab=holders)は、パブリックタグが[Arbitrum Foundation: Deployer](https://eth.blockscout.com/address/0x1C8db745ABe3C8162119b9Ef2c13864Cd1FDD72F)であるアドレスによって保持されています。これは偽のアドレスでは_なく_、実際に[イーサリアム・メインネットに本物のARBコントラクトをデプロイした](https://eth.blockscout.com/tx/0x242b50ab4fe9896cb0439cfe6e2321d23feede7eeceb31aa2dbb46fc06ed2670)アドレスです。
+  たとえば、もう一度`wARB`を見てみましょう。[トークンの約16%](https://eth.blockscout.com/token/0xb047c8032b99841713b8e3872f06cf32beb27b82?tab=holders)は、パブリックタグが[Arbitrum Foundation: Deployer](https://eth.blockscout.com/address/0x1C8db745ABe3C8162119b9Ef2c13864Cd1FDD72F)であるアドレスによって保持されています。これは偽のアドレスでは<em>なく</em>、実際に[イーサリアム・メインネットに本物のARBコントラクトをデプロイした](https://eth.blockscout.com/tx/0x242b50ab4fe9896cb0439cfe6e2321d23feede7eeceb31aa2dbb46fc06ed2670)アドレスです。
 
   アドレスのERC-20残高はERC-20コントラクトのストレージの一部であるため、コントラクトの開発者が望む任意の値にコントラクトで指定することができます。また、正当なユーザーがそれらの詐欺トークンを処分できないように、コントラクトが送金を禁止することも可能です。
 
@@ -73,23 +73,23 @@ contentPreview=''>
 
 詐欺師は実際の資産を危険にさらしたくないため、詐欺トークンには通常、流動性プールがあったとしてもごくわずかです。たとえば、`ARB`/`ETH`のユニスワッププールには約100万ドルが保持されており（[最新の価値はこちらを参照](https://app.uniswap.org/explore#/pools/0x755e5a186f0469583bd2e80d1216e02ab88ec6ca)）、少額の売買で価格が変わることはありません。
 
-![Buying a legitimate token](./uniswap-real.png)
+![正規のトークンの購入](./uniswap-real.png)
 
 しかし、詐欺トークンである`wARB`を購入しようとすると、ごくわずかな購入でも価格が90%以上変動します。
 
-![Buying a scam token](./uniswap-scam.png)
+![詐欺トークンの購入](./uniswap-scam.png)
 
 これは、`wARB`が正当なトークンである可能性が低いことを示すもう1つの証拠です。
 
 3. **Etherscanで確認する**: 多くの詐欺トークンはすでにコミュニティによって特定され、報告されています。そのようなトークンは[Etherscanでマークされています](https://info.etherscan.com/etherscan-token-reputation/)。Etherscanは信頼できる唯一の情報源ではありませんが（正当性に対する権威ある情報源が存在し得ないのが分散型ネットワークの性質です）、Etherscanによって詐欺として特定されたトークンは詐欺である可能性が高いです。
 
-   ![Scam token in Etherscan](./etherscan-scam.png)
+   ![Etherscan上の詐欺トークン](./etherscan-scam.png)
 
 ## 結論 {#conclusion}
 
 世界に価値がある限り、それを自分のために盗もうとする詐欺師が存在し、分散型の世界では自分以外に自分を守ってくれる人はいません。正当なトークンと詐欺を見分けるために、以下のポイントを覚えておいてください。
 
 - 詐欺トークンは正当なトークンになりすまし、同じ名前やシンボルなどを使用する可能性があります。
-- 詐欺トークンは同じコントラクトアドレスを使用することは_できません_。
+- 詐欺トークンは同じコントラクトアドレスを使用することは<em>できません</em>。
 - 正当なトークンのアドレスの最良の情報源は、そのトークンを発行している組織です。
 - それができない場合は、[ユニスワップ](https://app.uniswap.org/#/swap)や[Blockscout](https://eth.blockscout.com/)などの人気のある信頼できるアプリケーションを使用できます。

@@ -2,22 +2,7 @@
   "page-upgrades-merge-infographic-el": "Состояние Эфириума: транзакции, приложения, контракты, балансы",
   "page-upgrades-merge-infographic-alt-text": "Инфографика, иллюстрирующая, как сигнальная цепочка объединяется с уровнем исполнения Эфириума во время перехода от доказательства выполнения работы (PoW) к доказательству доли владения.",
   "page-upgrades-beacon-date": "Запущено!",
-  "page-upgrades-merge-date": "Сентябрь 2022 г.",
-  "page-upgrades-shards-date": "~2023 г.",
-  "page-upgrades-pbs": "Не в ближайшее время — ожидается в 2024/25 г.",
-  "page-upgrades-post-merge-banner-tutorial-ood": "Это руководство устарело после Слияния и может не работать. Пожалуйста, создайте PR, если хотите внести свой вклад.",
   "page-upgrades-upgrades-guide": "Руководство по обновлениям Эфириума",
   "page-upgrades-upgrades-docking": "Слияние",
-  "page-upgrades-shard-title": "Шардинг",
-  "page-upgrades-upgrades-beacon-chain": "Сигнальная цепочка",
-  "consensus-beaconscan-title": "beaconscan",
-  "consensus-beaconscan-in-title": "beaconcha.in",
-  "consensus-beaconcha-in-desc": "Обозреватель сигнальной цепочки с открытым исходным кодом",
-  "consensus-beaconscan-desc": "Обозреватель сигнальной цепочки — Etherscan для уровня консенсуса",
-  "consensus-become-staker": "Стать стейкером",
-  "consensus-become-staker-desc": "Стейкинг запущен! Если вы хотите стейкать свои ETH, чтобы помочь обезопасить сеть, убедитесь, что вы осведомлены о рисках.",
-  "consensus-explore": "Изучить данные",
-  "consensus-run-beacon-chain": "Запустить клиент консенсуса",
-  "consensus-run-beacon-chain-desc": "Эфириуму нужно как можно больше работающих клиентов. Помогите с этим общественным благом Эфириума!",
-  "read-more": "Читать далее"
+  "page-upgrades-upgrades-beacon-chain": "Сигнальная цепочка"
 }

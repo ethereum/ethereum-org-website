@@ -50,7 +50,7 @@ summary: "イーサリアム上のアプリは無料でグローバルであり�
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![ブロックを構築するイーサリアム開発者のイラスト](./developers-eth-blocks.png)
 
 </div>
 

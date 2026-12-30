@@ -91,7 +91,7 @@ lang: zh-tw
 
 ### 狀態增長與無狀態性 {#state-growth-and-statelessness}
 
-每個全節點都儲存以太坊的狀態，因此該狀態增長的速度設定了運行全節點的成本下限。在短期內，研究重點是重新定價建立狀態的操作，以及讓節點不再需要保留的歷史記錄過期。從長遠來看，計畫是用產生更小證明的二元樹取代以太坊的十六進制默克爾-帕特里夏樹 (Merkle-Patricia trie)，並朝著無狀態性邁進，以便節點可以在不持有整個狀態的情況下驗證區塊。該領域早期的工作假設使用沃克爾樹 (Verkle trees)；目前的提案是統一的二元樹，它延續了為早期工作指定的見證燃料時間表。
+每個全節點都儲存以太坊的狀態，因此該狀態增長的速度設定了運行全節點的成本下限。在短期內，研究的重點是重新定價建立狀態的操作，以及讓節點不再需要保留的歷史記錄過期。從長遠來看，計畫是用能產生更小證明的二元樹來取代以太坊的十六進位默克爾帕特里夏樹，並朝著無狀態性邁進，這樣節點就可以在不持有整個狀態的情況下驗證區塊。該領域早期的工作假設使用沃克爾樹；目前的提案是分區二元樹（[EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)），這將保持 Gas 費用表不變。
 
 #### 背景閱讀 {#background-reading-22}
 
@@ -100,8 +100,8 @@ lang: zh-tw
 
 #### 近期研究 {#recent-research-22}
 
-- [EIP-7864：使用統一二元樹的以太坊狀態](https://eips.ethereum.org/EIPS/eip-7864)
-- [EIP-4762：無狀態性燃料成本變更](https://eips.ethereum.org/EIPS/eip-4762)
+- [EIP-8297：分區二元樹](https://eips.ethereum.org/EIPS/eip-8297)
+- [EIP-8347：向 PBT 的離線狀態遷移](https://eips.ethereum.org/EIPS/eip-8347)
 - [為什麼去中心化狀態對以太坊很重要](https://ethresear.ch/t/why-decentralized-state-is-important-for-ethereum/25622)
 
 ### 後量子密碼學 {#post-quantum-cryptography}
@@ -159,14 +159,14 @@ lang: zh-tw
 #### 背景閱讀 {#background-reading-2}
 
 - [第二層 (L2) 簡介](/layer-2/)
-- [L2BEAT：擴容摘要](https://l2beat.com/scaling/summary)
+- [ETHBEAT：擴容摘要](https://ethbeat.org/layer2s/summary)
 - [以匯總為中心的以太坊路線圖](https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698)
 
 #### 近期研究 {#recent-research-2}
 
 - [Ethresear.ch 第二層 (L2)](https://ethresear.ch/c/layer-2/32)
-- [L2BEAT：鏈上成本](https://l2beat.com/scaling/costs)
-- [2026 年在以太坊上建構：發生了什麼變化](/latest/building-on-ethereum-in-2026/)
+- [ETHBEAT：鏈上成本](https://ethbeat.org/layer2s/costs)
+- [2026 年在以太坊上建構：有什麼改變](/latest/building-on-ethereum-in-2026/)
 
 ### 互操作性 {#interoperability}
 
@@ -248,7 +248,7 @@ lang: zh-tw
 #### 背景閱讀 {#background-reading-7}
 
 - [錢包簡介](/wallets/)
-- [錢包安全性簡介](/security/)
+- [錢包安全性簡介](/security/ethereum/)
 - [帳戶抽象化](/roadmap/account-abstraction/)
 - [EIP-7702](/roadmap/pectra/7702/)
 - [Ethresear.ch 安全性](https://ethresear.ch/c/security/25)
@@ -385,9 +385,9 @@ lang: zh-tw
 
 #### 近期研究 {#recent-research-14}
 
-- [穩健誘因小組資料分析](https://rig.ethereum.org/)
+- [Robust Incentives Group 資料分析](https://rig.ethereum.org/)
 - [ethPandaOps 開放資料](https://ethpandaops.io/data/)
-- [L2BEAT：擴容摘要](https://l2beat.com/scaling/summary)
+- [ETHBEAT：擴容摘要](https://ethbeat.org/layer2s/summary)
 
 ## 應用程式與工具 {#apps-and-tooling}
 

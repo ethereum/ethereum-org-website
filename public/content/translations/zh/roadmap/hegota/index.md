@@ -1,47 +1,57 @@
 ---
 title: "Hegotá"
 metaTitle: "Heze-Bogotá (Hegotá)"
-description: "了解 Hegotá 协议升级"
+description: "Hegotá 是计划在格拉姆斯特丹之后进行的以太坊升级。探索计划对钱包、验证者和网络进行的更改，并跟踪升级的进度。"
 lang: zh
 template: upgrade
 ---
 
-Hegotá 是预计在 [格拉姆斯特丹](/roadmap/glamsterdam/) 之后的 [以太坊](/) 网络升级。它的名字由“Bogotá”（执行层升级，以之前的 Devcon 举办地命名）和“Heze”（共识层升级，以一颗恒星命名）组合而成。
+Hegotá 是预计在[格拉姆斯特丹](/roadmap/glamsterdam/)之后进行的[以太坊](/)网络升级。它的名字结合了“Bogotá”（执行层升级，以之前的 Devcon 举办地命名）和“Heze”（共识层升级，以一颗恒星命名）。
 
-Hegotá 目前处于早期规划阶段。其核心提案（headliner）已经确定，并且随后也安排了第二项变更，但其余范围仍在决定中，尚未设定具体日期。
+Hegotá 的重点是使账户能够过渡到抗量子身份验证，并为验证者以后更改其签名做好准备。框架交易（Frame transactions）是计划在此次升级中推出的主要功能。首个联合执行层和共识层开发网（hegota-devnet-0）[于 2026 年 12 月 14 日启动](https://forkcast.org/calls/acdt/107/)。测试正在进行中，规范和范围的某些部分仍在确定中。
 
-## 核心提案：FOCIL {#focil}
-
-<EipTag upgrade="hegota" id={7805} />
-
-分叉选择强制包含列表（Fork-choice enforced inclusion lists，简称 FOCIL，即 EIP-7805）与 [抗审查性](/roadmap/security/#censorship-resistance) 有关：确保有效的交易能够进入区块，即使构建区块的人更想将其排除在外。
-
-如今，每个区块由单个 [验证者](/glossary/#validator) 构建，并决定其中包含哪些交易。因此，任何能够影响足够多区块构建者的人都可以延迟一笔交易，而用户除了等待和祈祷之外，没有其他办法来强制解决这个问题。
-
-FOCIL 将这一决定权分散给许多验证者。一个委员会中的每个成员都会提出一个应该被包含的交易列表，而协议的规则强制区块构建者遵守这些列表。审查一笔交易不再是某一方可以单独做到的事情。
+Hegotá 尚未确定主网激活日期。在 [2026 年 12 月 8 日的更新](https://blog.ethereum.org/2026/12/08/pqai-2)中，以太坊基金会主张在 2027 年第一季度发布，以便为执行层带来后量子保护。[路线图](/roadmap/)显示了来自 [Forkcast](https://forkcast.org/upgrade/hegota/) 的当前工作预估，这可能与该目标有所不同。向后量子共识签名的转换正在单独设计。
 
 ## 框架交易 {#frame-transactions}
 
 <EipTag upgrade="hegota" id={8141} />
 
-框架交易（EIP-8141）允许 [账户](/glossary/#account) 自行决定什么才算作有效的交易，而不是由协议坚持使用一种固定的签名方案。
+框架交易（EIP-8141）引入了一种交易类型，将检查授权、批准 Gas 支付和执行请求操作的步骤分离开来。
 
-如今，每笔交易的授权方式都是相同的：来自一个密钥的一个签名。[智能合约账户](/roadmap/account-abstraction/) 通过将交易路由到额外的基础设施来绕过这一限制，但这会消耗 Gas，并增加可能发生故障的活动部件。
+如今，大多数以太坊账户依赖于单个私钥的签名来提交交易。[账户抽象](/roadmap/account-abstraction/)已经允许用户通过智能合约和其他工具采用更灵活的钱包规则。框架交易建立在这一工作基础之上，允许账户在协议内定义如何批准交易以及如何支付费用。
 
-框架交易将检查过程转移到账户本身。账户运行自己的验证逻辑，因此目前需要额外基础设施才能实现的功能——社交恢复、支出限制、需要多次批准、让其他人代付 Gas——都变成了协议直接支持的功能。
+这为钱包开发者提供了更大的灵活性，以支持密钥轮换、多重批准、批量处理操作以及代用户支付交易费等功能。它还为账户采用旨在抵御量子攻击的签名方案提供了一条途径。
 
-因为账户可以选择自己的规则，它也可以选择一种量子计算机无法破解的签名方案。这使其成为迈向 [抗量子计算](/roadmap/security/#quantum-resistance) 以及更好钱包的一步。
+当 Hegotá 激活时，现有的钱包和交易不会自动变得抗量子。钱包将需要支持新的交易类型和迁移机制，而依赖原始账户签名的应用程序可能需要进行更改。有关更广泛的网络过渡，请参阅[以太坊的后量子计划](https://pq.ethereum.org/plan/)。
+
+## 其他已安排的变更 {#other-scheduled-changes}
+
+- **后量子密钥注册（EIP-8483）**：允许具有执行层提款凭证的[验证者](/glossary/#validator)和区块构建者在未来的共识升级之前注册用于后量子身份验证的材料。注册密钥不会改变验证者或构建者当前的签名方式。
+- **不再有新的 0x00 验证者（EIP-8365）**：停止使用原始的 `0x00` [提款凭证](/staking/withdrawals/)创建新的验证者。在当前的规范下，为创建此类验证者而存入的 ETH 将无法恢复。现有的 `0x00` 验证者可以继续验证、接收充值并更新其凭证。
+- **信标链清理（EIP-8015）**：从信标链中移除旧的存款和 `eth1data` 字段，因为在[佩克特拉](/roadmap/pectra/)中存款已移入协议，这些字段不再需要。
+- **停用账户的原始密钥（[EIP-7851](https://eips.ethereum.org/EIPS/eip-7851)）**：允许使用委托钱包代码的账户永久关闭其原始密钥发送交易的权限，同时仍然能够更新该委托。
+- **限制旧签名恢复（[EIP-8151](https://eips.ethereum.org/EIPS/eip-8151)）**：更改协议的签名恢复功能（`ecrecover`）处理已迁移账户的方式，因此它们的旧密钥无法继续在应用程序中授权操作，除非该账户的代码接受该签名。某些依赖此功能的应用程序可能需要进行更改。
+- **保留 EVM 指令（[EIP-8163](https://eips.ethereum.org/EIPS/eip-8163)）**：为以太坊主网之外的 EVM 网络使用的扩展保留一个指令代码。它不会为主网添加任何新行为。
+
+[验证者签名如何保护网络](/roadmap/security/quantum-resistance/#protecting-the-network)
 
 ## Hegotá 中还有什么 {#scope}
 
-尚未决定。FOCIL 和框架交易是目前已安排的两项变更；还有数十项提案已被提出，但均未敲定。在范围确定之前，本页面将保持简短——有关讨论的当前状态，请参阅以下资源。
+在 [2026 年 12 月 17 日的核心开发者执行层会议](https://forkcast.org/calls/acde/251/)上，核心开发者安排了 EIP-7851、EIP-8151 和 EIP-8163，并拒绝了大多数其他候选提案，包括验证者清扫阈值提案（EIP-8148）以及来自格拉姆斯特丹安全审查的两个 EVM 更改（EIP-8455 和 EIP-8456）。其他签名验证者仍在讨论中，默认情况下不包括在内。
 
-目前考虑包含的提案包括 EIP-3298、EIP-7668、EIP-7906、EIP-7979、EIP-8015、EIP-8131、EIP-8163、EIP-8198、EIP-8250、EIP-8253、EIP-8272、EIP-8279 和 EIP-8365。被考虑意味着客户端团队正在评估一项提案，并不意味着它将在 Hegotá 中发布。
+首个 Hegotá 开发网测试了框架交易、后量子密钥注册、信标链清理、`0x00` 验证者更改、EIP-7851 和 EIP-8151。
+
+在 [Forkcast 上关注 Hegotá](https://forkcast.org/upgrade/hegota/)，了解最新的纳入状态和测试里程碑。计划的功能是当前的计划；在激活之前的测试期间，它们仍可能发生变化。
+
+## FOCIL {#focil}
+
+分叉选择强制包含列表（FOCIL，EIP-7805）此前曾被提议作为 Hegotá 的共识层主要功能，以提高[抗审查性](/roadmap/security/#censorship-resistance)。在其支持者撤回对将其纳入此次升级的支持后，核心开发者[于 2026 年 12 月 10 日拒绝将 FOCIL 纳入 Hegotá](https://forkcast.org/calls/acdc/193/)。
 
 ## 延伸阅读 {#further-reading}
 
-- [Forkcast：Hegotá](https://forkcast.org/upgrade/hegota) — 每项提案的实时状态
-- [Hegotá 元 EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081)
-- [EIP-7805 技术规范](https://eips.ethereum.org/EIPS/eip-7805)
-- [EIP-8141 技术规范](https://eips.ethereum.org/EIPS/eip-8141)
+- [Forkcast：Hegotá](https://forkcast.org/upgrade/hegota/) — 提案和测试里程碑的实时状态
+- [Hegotá 元 EIP（EIP-8081）](https://eips.ethereum.org/EIPS/eip-8081) — 升级的技术范围
+- [EIP-8141 技术规范](https://eips.ethereum.org/EIPS/eip-8141) — 框架交易
+- [EIP-8483 技术规范](https://eips.ethereum.org/EIPS/eip-8483) — 后量子材料注册
+- [以太坊的后量子过渡](https://pq.ethereum.org/transition/) — 计划在未来升级中进行的工作
 - [以太坊路线图](/roadmap/)

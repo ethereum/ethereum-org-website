@@ -1,0 +1,51 @@
+{
+  "version": 2,
+  "sourceFile": "src/intl/en/page-glossary.json",
+  "generatedAt": "2026-12-09T15:02:16.164Z",
+  "rootHash": "a3334dbe6df7",
+  "tree": {
+    "contentHash": "31c602fc29ed",
+    "anchorHash": "b9c764d38504",
+    "children": {
+      "page-glossary-description": {
+        "contentHash": "4be52c8bb7bd",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-glossary-sources-title": {
+        "contentHash": "caf85b0888d7",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-glossary-sources": {
+        "contentHash": "3e1ca090a3f1",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "b90bd83f4dc5",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-glossary-contribute-title": {
+        "contentHash": "7f62ce4c91e0",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-glossary-contribute-description": {
+        "contentHash": "c56cd9719784",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-glossary-contribute-link": {
+        "contentHash": "3fbcbfa4525d",
+        "anchorHash": "e3b0c44298fc"
+      }
+    },
+    "childrenOrder": [
+      "page-glossary-description",
+      "page-glossary-sources-title",
+      "page-glossary-sources",
+      "page-glossary-contribute-title",
+      "page-glossary-contribute-description",
+      "page-glossary-contribute-link"
+    ]
+  },
+  "sourceCommitSha": "64257b13ba32652d4f79673202c4ad7643b138de"
+}

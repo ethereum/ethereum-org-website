@@ -50,6 +50,7 @@ import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getMetadata } from "@/lib/utils/metadata"
 import { buildStablecoinRows } from "@/lib/utils/stablecoins"
 import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
+import { slugify } from "@/lib/utils/url"
 
 import PageJsonLD from "./page-jsonld"
 
@@ -504,7 +505,10 @@ async function Page(props: { params: Promise<PageParams> }) {
                       className="gap-8 rounded-base bg-background-highlight p-6 text-start md:p-10"
                     >
                       <div>
-                        <h3 className="mb-4 text-2xl font-black">
+                        <h3
+                          id={slugify(type.title, { unicode: true })}
+                          className="mb-4 text-2xl font-black"
+                        >
                           {type.title}
                         </h3>
                         <div className="mb-6 text-body-medium">
@@ -528,38 +532,36 @@ async function Page(props: { params: Promise<PageParams> }) {
                         )}
                       </div>
                       <div>
-                        {/* Shared header row — one continuous divider across both columns on desktop */}
-                        <div className="mb-3 hidden border-b border-border pb-2 sm:grid sm:grid-cols-2 sm:gap-x-6">
-                          <h4 className="text-success">{t("pros")}</h4>
-                          <h4 className="text-error">{t("cons")}</h4>
-                        </div>
-                        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                          <div>
-                            <h4 className="mb-3 border-b border-border pb-2 text-success sm:hidden">
-                              {t("pros")}
-                            </h4>
-                            <ul className="m-0 list-none space-y-3 ps-0">
-                              {type.pros.map((pro, idx) => (
-                                <li key={idx} className="flex gap-2">
-                                  <CheckCircle className="shrink-0" />
-                                  <span className="font-bold">{pro}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                          <div>
-                            <h4 className="mb-3 border-b border-border pb-2 text-error sm:hidden">
-                              {t("cons")}
-                            </h4>
-                            <ul className="m-0 list-none space-y-3 ps-0">
-                              {type.cons.map((con, idx) => (
-                                <li key={idx} className="flex gap-2">
-                                  <XCircle className="shrink-0" />
-                                  <span className="font-bold">{con}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
+                        {/* Each heading precedes its list in source order so search anchors stay visible; -me-6 bridges the gap for one continuous desktop divider */}
+                        <div className="grid grid-cols-1 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-[auto_1fr] sm:gap-x-6">
+                          <h4
+                            id={`${slugify(type.title, { unicode: true })}-pros`}
+                            className="mb-3 border-b border-border pb-2 text-success sm:-me-6 sm:pe-6"
+                          >
+                            {t("pros")}
+                          </h4>
+                          <ul className="m-0 list-none space-y-3 ps-0">
+                            {type.pros.map((pro, idx) => (
+                              <li key={idx} className="flex gap-2">
+                                <CheckCircle className="shrink-0" />
+                                <span className="font-bold">{pro}</span>
+                              </li>
+                            ))}
+                          </ul>
+                          <h4
+                            id={`${slugify(type.title, { unicode: true })}-cons`}
+                            className="mt-6 mb-3 border-b border-border pb-2 text-error sm:mt-0"
+                          >
+                            {t("cons")}
+                          </h4>
+                          <ul className="m-0 list-none space-y-3 ps-0">
+                            {type.cons.map((con, idx) => (
+                              <li key={idx} className="flex gap-2">
+                                <XCircle className="shrink-0" />
+                                <span className="font-bold">{con}</span>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
                       </div>
                     </Grid>

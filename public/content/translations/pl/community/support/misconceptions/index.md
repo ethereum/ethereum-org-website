@@ -29,8 +29,8 @@ Oznacza to, że:
 
 Dlatego ochrona frazy odzyskiwania jest kluczowa. To jedyny sposób na uzyskanie dostępu do portfela. Jeśli zostanie zgubiona lub skradziona, nie ma możliwości jej odzyskania.
 
-<DocLink href="/security/">
-  Bezpieczeństwo Ethereum i zapobieganie oszustwom
+<DocLink href="/security/ethereum/">
+  Jak dbać o bezpieczeństwo swojego krypto
 </DocLink>
 
 ## Czy nadal mogę kopać Ethereum? {#no-mining}
@@ -66,6 +66,6 @@ Mimo to, nikt z Ethereum ani ethereum.org nigdy:
 
 Jeśli potrzebujesz pomocy, prawdziwe społeczności, które mogą Ci pomóc, są wymienione na [stronie wsparcia](/community/support/). Są to otwarte społeczności prowadzone przez wolontariuszy — nie oficjalne kanały wsparcia.
 
-<DocLink href="/security/">
-  Bezpieczeństwo Ethereum i zapobieganie oszustwom
+<DocLink href="/security/scams/">
+  Jak rozpoznawać oszustwa krypto
 </DocLink>

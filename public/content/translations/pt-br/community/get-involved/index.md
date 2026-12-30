@@ -102,14 +102,12 @@ O ecossistema Ethereum tem a missão de financiar bens públicos e projetos de i
 
 - [Empregos no ethereum.org](/about/#open-jobs)
 - [Quadro de empregos da Fundação Ethereum](https://jobs.ashbyhq.com/ethereum-foundation)
-- [JobStash](https://jobstash.xyz)
 - [Quadro de Empregos do Ethereum](https://www.ethereumjobboard.com/)
 - [Empregos em Criptomoedas](https://cryptocurrencyjobs.co/ethereum/)
 - [Carreiras na ConsenSys](https://consensys.net/careers/)
 - [Lista de Empregos Cripto](https://cryptojobslist.com/ethereum-jobs)
 - [Quadro de empregos do Bankless](https://www.bankless.com/jobs)
 - [Empregos na Web3](https://web3.career)
-- [Web3 Army](https://web3army.xyz/)
 - [Empregos no Crypto Valley](https://cryptovalley.jobs/)
 - [Empregos no Ethereum](https://startup.jobs/ethereum-jobs)
 

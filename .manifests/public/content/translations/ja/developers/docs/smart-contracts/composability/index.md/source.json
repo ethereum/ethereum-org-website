@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/developers/docs/smart-contracts/composability/index.md",
-  "generatedAt": "2026-06-17T22:51:36.862Z",
-  "rootHash": "59ad22d4fa1f",
+  "generatedAt": "2026-12-01T04:32:49.085Z",
+  "rootHash": "19a835da0bfe",
   "tree": {
-    "contentHash": "39e81d0d2913",
-    "anchorHash": "fa9d1ea2a7a5",
+    "contentHash": "36903d11d526",
+    "anchorHash": "1d9d6f9ed00b",
     "children": {
       "frontmatter:title": {
         "contentHash": "190cdd12dad1",
@@ -112,7 +112,7 @@
       },
       "benefits-of-composability": {
         "contentHash": "5f579ff1609f",
-        "anchorHash": "49a802ffb0d3",
+        "anchorHash": "fc270bfcf463",
         "labelHash": "777434fe9124",
         "children": {
           "_label": {
@@ -121,7 +121,7 @@
           },
           "shorter-development-cycle": {
             "contentHash": "353431f740d5",
-            "anchorHash": "231ef50b39a4",
+            "anchorHash": "b83865acc259",
             "labelHash": "f9576fe286c8",
             "children": {
               "_label": {
@@ -134,7 +134,7 @@
               },
               "link:0": {
                 "contentHash": "c40cc25b38bd",
-                "anchorHash": "345082bd971c"
+                "anchorHash": "b5a59233a3bf"
               },
               "prose:3": {
                 "contentHash": "cdb4ee2aea69",
@@ -378,35 +378,6 @@
           "identity-management"
         ]
       },
-      "related-tutorials": {
-        "contentHash": "2e750ff46e91",
-        "anchorHash": "f9f5eef1b3d7",
-        "labelHash": "7f2933b822cc",
-        "children": {
-          "_label": {
-            "contentHash": "7f2933b822cc",
-            "anchorHash": "e3b0c44298fc"
-          },
-          "prose:1": {
-            "contentHash": "3973e022e932",
-            "anchorHash": "e3b0c44298fc"
-          },
-          "link:0": {
-            "contentHash": "7c015001fcbe",
-            "anchorHash": "01be9d11d1d6"
-          },
-          "prose:2": {
-            "contentHash": "412230789f60",
-            "anchorHash": "e3b0c44298fc"
-          }
-        },
-        "childrenOrder": [
-          "_label",
-          "prose:1",
-          "link:0",
-          "prose:2"
-        ]
-      },
       "further-reading": {
         "contentHash": "42c0cc35c949",
         "anchorHash": "d4cfaf24634a",
@@ -462,9 +433,8 @@
       "how-does-composability-work",
       "benefits-of-composability",
       "composability-in-ethereum",
-      "related-tutorials",
       "further-reading"
     ]
   },
-  "sourceCommitSha": "f26be930391cbd4b6e0fa6c38957c436ace60c17"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

@@ -90,7 +90,7 @@ Mencari pembaruan protokol di masa mendatang? [Pelajari tentang pembaruan mendat
 
 <NetworkUpgradeSummary name="pectra" />
 
-Pembaruan Prague-Electra ("Pectra") mencakup beberapa peningkatan pada protokol Ethereum yang bertujuan untuk meningkatkan pengalaman bagi semua pengguna, jaringan lapisan 2 (l2), staker, dan operator node.
+Pembaruan Prague-Electra ("Pectra") mencakup beberapa peningkatan pada protokol Ethereum yang bertujuan untuk meningkatkan pengalaman bagi semua pengguna, jaringan lapisan 2 (L2), staker, dan operator node.
 
 Staking mendapatkan pembaruan dengan akun validator yang dapat menggabungkan imbalan (compounding), dan peningkatan kendali atas dana yang di-stake menggunakan alamat penarikan eksekusi. EIP-7251 meningkatkan saldo efektif maksimum untuk satu validator menjadi 2048, yang meningkatkan efisiensi modal bagi para staker. EIP-7002 memungkinkan akun eksekusi untuk memicu tindakan validator secara aman, termasuk keluar, atau menarik sebagian dana, yang meningkatkan pengalaman bagi staker ETH, sekaligus membantu memperkuat akuntabilitas bagi operator node.
 
@@ -160,7 +160,7 @@ Khususnya, ini mencakup EIP-4844, yang dikenal sebagai **Proto-Danksharding**, y
 - [Rollup lapisan 2](/layer-2/)
 - [Proto-Danksharding](/roadmap/scaling/#proto-danksharding)
 - [Danksharding](/roadmap/danksharding/)
-- [Baca spesifikasi pembaruan Cancun](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [Baca spesifikasi pembaruan Cancun](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### Ringkasan Deneb {#deneb-summary}
 
@@ -209,7 +209,7 @@ Pembaruan Shanghai membawa penarikan staking ke lapisan eksekusi. Bersamaan deng
 
 </ExpandableCard>
 
-- [Baca spesifikasi pembaruan Shanghai](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [Baca spesifikasi pembaruan Shanghai](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### Ringkasan Capella {#capella-summary}
 
@@ -234,7 +234,7 @@ Pembaruan ini juga menyediakan fungsionalitas penyapuan akun otomatis, yang seca
 
 Pembaruan Paris dipicu oleh rantai blok Bukti Kerja (PoW) yang melewati [kesulitan total terminal](/glossary/#terminal-total-difficulty) sebesar 58750000000000000000000. Hal ini terjadi pada blok 15537393 pada tanggal 15 September 2022, yang memicu pembaruan Paris pada blok berikutnya. Paris adalah transisi [The Merge](/roadmap/merge/) - fitur utamanya adalah mematikan algoritma penambangan [Bukti Kerja (PoW)](/developers/docs/consensus-mechanisms/pow) dan logika konsensus yang terkait, lalu beralih dengan menyalakan [Bukti Kepemilikan (PoS)](/developers/docs/consensus-mechanisms/pos). Paris itu sendiri merupakan pembaruan pada [klien eksekusi](/developers/docs/nodes-and-clients/#execution-clients) (setara dengan Bellatrix pada lapisan konsensus) yang memungkinkan mereka untuk menerima instruksi dari [klien konsensus](/developers/docs/nodes-and-clients/#consensus-clients) yang terhubung dengannya. Hal ini mewajibkan serangkaian metode API internal baru, yang secara kolektif dikenal sebagai [Engine API](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md), untuk diaktifkan. Ini bisa dibilang merupakan pembaruan paling signifikan dalam sejarah Ethereum sejak [Homestead](#homestead)!
 
-- [Baca spesifikasi pembaruan Paris](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [Baca spesifikasi pembaruan Paris](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="EIP Paris" contentPreview="Peningkatan resmi yang disertakan dalam pembaruan ini.">
 
@@ -326,7 +326,7 @@ Altair adalah pembaruan jaringan besar pertama yang memiliki waktu peluncuran ya
 
 #### Ringkasan {#london-summary}
 
-Pembaruan London memperkenalkan [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559), yang mereformasi pasar biaya transaksi, bersama dengan perubahan pada cara pengembalian dana gas ditangani dan jadwal [Zaman Es (Ice Age)](/glossary/#ice-age).
+Pembaruan London memperkenalkan [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559), yang mereformasi pasar biaya transaksi, bersama dengan perubahan pada cara pengembalian dana gas ditangani dan jadwal [Zaman Es (Ice Age)](/glossary/#difficulty-bomb).
 
 #### Apa itu Pembaruan London / EIP-1559? {#eip-1559}
 
@@ -342,7 +342,7 @@ Implementasi [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) dalam Pembaruan
 
 Video ini menjelaskan EIP-1559 dan manfaat yang dibawanya: [Penjelasan EIP-1559](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [Apakah Anda seorang pengembang aplikasi terdesentralisasi (dapp)? Pastikan untuk memperbarui pustaka dan peralatan Anda.](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [Apakah Anda seorang pengembang aplikasi terdesentralisasi (dapp)? Pastikan untuk memperbarui pustaka dan peralatan Anda.](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [Baca pengumuman Yayasan Ethereum](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [Baca penjelasan Ethereum Cat Herders](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 
@@ -451,7 +451,7 @@ Percabangan Istanbul:
 
 - Mengoptimalkan biaya [gas](/glossary/#gas) untuk tindakan tertentu di [EVM](/developers/docs/ethereum-stack/#ethereum-virtual-machine).
 - Meningkatkan ketahanan terhadap serangan penolakan layanan (denial-of-service).
-- Membuat solusi [penskalaan lapisan 2 (l2)](/developers/docs/scaling/#layer-2-scaling) berbasis SNARK dan STARK menjadi lebih berkinerja.
+- Membuat solusi [penskalaan lapisan 2 (L2)](/developers/docs/scaling/#layer-2-scaling) berbasis SNARK dan STARK menjadi lebih berkinerja.
 - Memungkinkan Ethereum dan Zcash untuk saling beroperasi.
 - Memungkinkan kontrak untuk memperkenalkan fungsi yang lebih kreatif.
 
@@ -464,7 +464,7 @@ Percabangan Istanbul:
   <li><a href="https://eips.ethereum.org/EIPS/eip-1108">EIP-1108</a> – <em>kriptografi yang lebih murah untuk memperbaiki biaya [gas](/glossary/#gas).</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-1344">EIP-1344</a> – <em>melindungi Ethereum dari serangan replay dengan menambahkan [opcode](/developers/docs/ethereum-stack/#ethereum-virtual-machine) <code>CHAINID</code>.</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-1884">EIP-1884</a> – <em>mengoptimalkan harga gas opcode berdasarkan konsumsi.</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-2028">EIP-2028</a> – <em>mengurangi biaya data panggilan (CallData) untuk memungkinkan lebih banyak data di dalam blok – bagus untuk [penskalaan lapisan 2 (l2)](/developers/docs/scaling/#layer-2-scaling).</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-2028">EIP-2028</a> – <em>mengurangi biaya data panggilan (CallData) untuk memungkinkan lebih banyak data di dalam blok – bagus untuk [penskalaan lapisan 2 (L2)](/developers/docs/scaling/#layer-2-scaling).</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-2200">EIP-2200</a> – <em>perubahan harga gas opcode lainnya.</em></li>
 </ul>
 
@@ -513,7 +513,7 @@ Fork Bizantium:
 - Mengurangi imbalan [penambangan](/developers/docs/consensus-mechanisms/pow/mining/) blok dari 5 menjadi 3 ETH.
 - Menunda [bom kesulitan](/glossary/#difficulty-bomb) selama satu tahun.
 - Menambahkan kemampuan untuk melakukan panggilan yang tidak mengubah state ke kontrak lain.
-- Menambahkan metode kriptografi tertentu untuk memungkinkan [penskalaan lapisan 2 (l2)](/developers/docs/scaling/#layer-2-scaling).
+- Menambahkan metode kriptografi tertentu untuk memungkinkan [penskalaan lapisan 2 (L2)](/developers/docs/scaling/#layer-2-scaling).
 
 [Baca pengumuman Yayasan Ethereum](https://blog.ethereum.org/2017/10/12/byzantium-hf-announcement)
 

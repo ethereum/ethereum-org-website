@@ -6,6 +6,8 @@ import Reddit from "@/components/icons/reddit.svg"
 import { ButtonLink } from "@/components/ui/buttons/Button"
 import Callout from "@/components/ui/callout"
 
+import { STAKING_COMMUNITY_LINKS } from "@/data/staking"
+
 import image from "@/public/images/enterprise-eth.png"
 
 const StakingCommunityCallout = async (
@@ -22,7 +24,7 @@ const StakingCommunityCallout = async (
       {...props}
     >
       <ButtonLink
-        href="https://ethstaker.cc"
+        href={STAKING_COMMUNITY_LINKS.website}
         customEventOptions={{
           eventCategory: "StakingCommunityCallout",
           eventAction: "Clicked",
@@ -33,7 +35,7 @@ const StakingCommunityCallout = async (
       </ButtonLink>
       <div className="flex items-center justify-around gap-4 @max-sm/content:*:w-full">
         <ButtonLink
-          href="https://discord.gg/ethstaker"
+          href={STAKING_COMMUNITY_LINKS.discord}
           customEventOptions={{
             eventCategory: "StakingCommunityCallout",
             eventAction: "Clicked",
@@ -47,7 +49,7 @@ const StakingCommunityCallout = async (
           Discord
         </ButtonLink>
         <ButtonLink
-          href="https://reddit.com/r/ethstaker"
+          href={STAKING_COMMUNITY_LINKS.reddit}
           customEventOptions={{
             eventCategory: "StakingCommunityCallout",
             eventAction: "Clicked",

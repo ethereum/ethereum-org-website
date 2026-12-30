@@ -41,6 +41,8 @@ Abstraksi akun menyelesaikan ini dengan menggunakan kontrak pintar untuk menyimp
 
 Misalnya, kunci cadangan dapat ditambahkan ke dompet, memungkinkan penggantian kunci jika kunci utama disusupi. Setiap kunci dapat diamankan secara berbeda atau didistribusikan di antara individu yang tepercaya, yang secara signifikan meningkatkan keamanan. Aturan dompet tambahan dapat memitigasi kerusakan akibat paparan kunci, seperti mewajibkan beberapa tanda tangan untuk transaksi bernilai tinggi atau membatasi transaksi ke alamat yang tepercaya.
 
+Salah satu aturan yang dapat diubah oleh akun pintar adalah bagaimana ia memeriksa tanda tangan. Misalnya, sebuah akun dapat menerima metode penandatanganan baru sambil mempertahankan alamat yang sama. Kunci lama yang masih memiliki izin untuk memindahkan dana tetap menjadi jalan masuk. [Bagaimana Ethereum mempersiapkan akun untuk komputer kuantum](/roadmap/security/quantum-resistance/#protecting-accounts).
+
 ## Pengalaman pengguna yang lebih baik {#better-user-experience}
 
 Abstraksi akun sangat meningkatkan pengalaman pengguna dan keamanan dengan mendukung dompet kontrak pintar di tingkat protokol. Pengembang dapat berinovasi secara bebas, meningkatkan penggabungan transaksi untuk kecepatan dan efisiensi. Tukar sederhana dapat menjadi operasi satu klik, yang secara signifikan meningkatkan kemudahan penggunaan.
@@ -53,17 +55,20 @@ Saat ini, dompet kontrak pintar menantang untuk diimplementasikan karena bergant
 
 ### EIP-4337: Abstraksi akun tanpa perubahan protokol {#eip-4337-account-abstraction-without-protocol-changes}
 
-EIP-4337 memungkinkan dukungan dompet kontrak pintar bawaan tanpa memodifikasi protokol inti Ethereum. Ini memperkenalkan objek `UserOperation` yang dikumpulkan ke dalam bundel transaksi oleh validator, menyederhanakan pengembangan dompet. Kontrak EntryPoint EIP-4337 disebarkan ke Mainnet Ethereum pada 1 Maret 2023 dan telah memfasilitasi pembuatan lebih dari 26 juta dompet pintar dan 170 juta UserOperations.
+[ERC-4337](https://eips.ethereum.org/EIPS/eip-4337) memungkinkan dompet kontrak pintar tanpa mengubah protokol inti Ethereum. Pengguna mengirimkan objek `UserOperation`, yang dikemas oleh pemaket ke dalam transaksi untuk disertakan dalam sebuah blok. Kontrak EntryPoint ERC-4337 pertama kali diterapkan ke Mainnet Ethereum pada bulan Maret 2023.
 
 ## Kemajuan saat ini {#current-progress}
 
-Sebagai bagian dari peningkatan Pectra Ethereum, EIP-7702 dijadwalkan pada 7 Mei 2025. EIP-4337 telah diadopsi secara luas, [dengan lebih dari 26 juta akun pintar yang disebarkan dan lebih dari 170 juta UserOperations yang diproses](https://www.bundlebear.com/erc4337-overview/all).
+[EIP-7702](/roadmap/pectra/7702/) ditayangkan dengan peningkatan Pectra pada 7 Mei 2025, memungkinkan EOA yang ada menggunakan kode kontrak pintar. EIP-4337 telah diadopsi secara luas; [dasbor adopsi ERC-4337](https://www.bundlebear.com/erc4337-overview/all) melacak penggunaan saat ini.
+
+Langkah selanjutnya adalah [transaksi bingkai](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), yang memungkinkan sebuah akun memutuskan sendiri apa yang dihitung sebagai transaksi yang valid dan bagaimana gasnya dibayar. Transaksi bingkai saat ini dijadwalkan untuk peningkatan Hegotá, yang belum memiliki tanggal aktivasi.
 
 ## Bacaan lebih lanjut {#further-reading}
 
 - [erc4337.io](https://docs.erc4337.io/)
 - [Dokumentasi EIP-4337](https://eips.ethereum.org/EIPS/eip-4337)
 - [Dokumentasi EIP-7702](https://eips.ethereum.org/EIPS/eip-7702)
+- [Dokumentasi EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)
 - [Dasbor adopsi ERC-4337](https://www.bundlebear.com/erc4337-overview/all)
 - ["Jalan Menuju Abstraksi Akun" oleh Vitalik](https://notes.ethereum.org/@vbuterin/account_abstraction_roadmap#Transaction-inclusion-lists)
 - [Blog Vitalik tentang dompet pemulihan sosial](https://vitalik.eth.limo/general/2021/01/11/recovery.html)

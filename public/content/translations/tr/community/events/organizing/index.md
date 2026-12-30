@@ -113,7 +113,7 @@ Yerel destekten yararlandıktan sonra, erişiminizi Web3 alanındaki küresel oy
 
 #### Etkinliğinizi finanse etmenin alternatif yolları {#alternative-forms-of-funding-your-event}
 
-Hibeler, birçok organizatörün gözden kaçırdığı bir diğer potansiyel finansman kaynağıdır. Ethereum Vakfı'nın [Ekosistem Destek Programı](https://esp.ethereum.foundation/) (ESP) ve [diğer hibe girişimleri](https://ethereum.org/community/grants/#ethereum-grants) gibi programlar, topluluk odaklı etkinlikleri desteklemek için mevcuttur.
+Hibeler, birçok organizatörün gözden kaçırdığı bir diğer potansiyel finansman kaynağıdır. Ethereum Vakfı'nın [Ekosistem Destek Programı](https://esp.ethereum.foundation/) (ESP) ve [diğer hibe girişimleri](/community/grants/) gibi programlar, topluluk odaklı etkinlikleri desteklemek için mevcuttur.
 
 Finansal sponsorlukların ötesinde, özellikle yiyecek ve içecekler için ayni ortaklıkları (in-kind partnerships) düşünün. Yerel kültürle veya teknoloji topluluğuyla uyumlu markalar etkinliğiniz için harika ortaklar olabilir. Kahve markaları, içecek şirketleri ve hatta yerel pizzacılar, etkinlikte görünürlük karşılığında ürün sağlamaya istekli olabilirler. Bu iş birlikleri, katılımcı deneyimini geliştirirken maliyetleri düşürmeye yardımcı olabilir.
 
@@ -215,3 +215,5 @@ Twitter space:
 - [ETH Topluluğu AMA](https://x.com/NapulETH/status/1905732699094151623)
 
 Makaleler:
+
+

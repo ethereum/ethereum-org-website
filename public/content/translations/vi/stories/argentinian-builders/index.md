@@ -36,7 +36,7 @@ Giờ đây, người dân Argentina đã có thói quen gắn chặt với đ�
 
 Nhưng khi không thể sở hữu bất kỳ đồng đô la nào, họ đã tìm kiếm bất cứ thứ gì giống với chúng.
 
-![Screenshot from Google Search Trends showing Argentina as top country for searches of Ethereum DAI](./santiago2.jpeg)
+![Ảnh chụp màn hình từ Google Search Trends cho thấy Argentina là quốc gia hàng đầu về tìm kiếm Ethereum DAI](./santiago2.jpeg)
 
 _[Nguồn](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&q=ethereum%20dai&hl=en)._
 
@@ -52,7 +52,7 @@ Hành trình của riêng tôi bắt đầu với công nghệ, vào năm 2017. 
 
 Tôi đã hoàn toàn bị thuyết phục. 
 
-![Image of the Casa Voltaire coworking house](./santiago3.jpeg)
+![Hình ảnh không gian làm việc chung Casa Voltaire](./santiago3.jpeg)
 
 _[Casa Voltaire - Nguồn](https://www.lanacion.com.ar/la-nacion-revista/casa-voltaire-como-era-el-lugar-de-reunion-de-quienes-iniciaron-empresas-que-hoy-valen-millones-nid05032022/#google_vignette)._
 
@@ -60,7 +60,7 @@ Voltaire sẽ là cái nôi cho nhiều dự án tiền mã hóa, chẳng hạn 
 
 Nhưng đây chỉ là một vài trong số rất nhiều dự án được sinh ra và lớn lên tại Argentina.
 
-![Collage of logos of Argentinian crypto projects](./santiago4.jpeg)
+![Ảnh ghép logo của các dự án tiền mã hóa Argentina](./santiago4.jpeg)
 
 Và không chỉ là các dự án.
 
@@ -68,13 +68,13 @@ Những người xây dựng Argentina có thể được tìm thấy trên kh�
 
 Chúng tôi không chỉ sử dụng tiền mã hóa—chúng tôi xây dựng nó.
 
-![List of Argentinian crypto projects](./santiago5.jpeg)
+![Danh sách các dự án tiền mã hóa Argentina](./santiago5.jpeg)
 
 Bạn có biết rằng Argentina có số lượng người xây dựng Web3 đang hoạt động nhiều gấp 2,8 lần so với Hoa Kỳ, khi được chuẩn hóa theo tổng số nhà phát triển không?
 
 Và đó chỉ là những người tự báo cáo vị trí của họ.
 
-![Web3 devs rate by country](./santiago6.jpeg)
+![Tỷ lệ nhà phát triển Web3 theo quốc gia](./santiago6.jpeg)
 
 _Nguồn: [Báo cáo Nhà phát triển của Electric Capital](https://www.developerreport.com/), [Biểu đồ Đổi mới GitHub](https://innovationgraph.github.com/)._
 
@@ -84,7 +84,7 @@ Không có gì ngạc nhiên khi điều này dẫn đến nhiều sự kiện q
 
 Ít người biết rằng một ngôn ngữ hợp đồng thông minh, tiền thân của Vyper, đã bị rút khỏi lưu thông dựa trên một cuộc kiểm toán xuất phát từ một ngôi nhà ở Argentina.
 
-![Screenshot of a Vitalik Buterin Tweet about Serpent language](./santiago7.jpeg)
+![Ảnh chụp màn hình một Tweet của Vitalik Buterin về ngôn ngữ Serpent](./santiago7.jpeg)
 
 _[Nguồn](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-solidity-migration-5d91e4ae90dd)._
 
@@ -102,7 +102,7 @@ Nhiều đến mức chúng tôi đã thúc đẩy việc đưa Devcon(nect) đ�
 
 (đúng vậy, những chiếc áo phông bên dưới có dòng chữ “Devcon BA 2020”)
 
-![Picture of Argentinian builders wearing Devcon BA 2020 t-shirts](./santiago9.jpeg)
+![Hình ảnh các nhà phát triển Argentina mặc áo phông Devcon BA 2020](./santiago9.jpeg)
 
 _[Nguồn](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7thedevconba2020-campaign-trail)._
 
@@ -110,7 +110,7 @@ _[Nguồn](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7t
 
 Không chỉ vì nó cho thấy cam kết của Ethereum đối với sự phi tập trung, mà còn vì chúng tôi có thể cho thế giới thấy chúng tôi được tạo nên từ điều gì.
 
-![Aerial view of Buenos Aires from Devconnect coverage](./santiago10.jpeg)
+![Góc nhìn từ trên cao của Buenos Aires từ các bài đưa tin về Devconnect](./santiago10.jpeg)
 
 _[Nguồn](https://www.forbes.com/sites/astanley/2025/09/30/devconnect-brings-an-ethereum-worlds-fair-to-buenos-aires/)._
 

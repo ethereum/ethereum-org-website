@@ -6,7 +6,6 @@ import { expect, test } from "@playwright/test"
 type Mod = typeof import("../../.github/scripts/pr-gate.mjs")
 let evaluate: Mod["evaluate"],
   prType: Mod["prType"],
-  parseReview: Mod["parseReview"],
   bountyOwners: Mod["bountyOwners"],
   changesRequested: Mod["changesRequested"],
   checksProblem: Mod["checksProblem"],
@@ -17,7 +16,6 @@ test.beforeAll(async () => {
   ;({
     evaluate,
     prType,
-    parseReview,
     bountyOwners,
     changesRequested,
     checksProblem,
@@ -251,13 +249,6 @@ test("lane B: bounty files from a bounty code owner", () => {
 })
 
 test("helpers", () => {
-  const marker = (j: object) =>
-    `## 🔎 First-pass review\n\n<!-- ethorg-review: ${JSON.stringify(j)} -->`
-  expect(
-    parseReview(["no marker", marker({ risk: "R0" }), marker({ risk: "R1" })])
-      ?.risk
-  ).toBe("R1")
-  expect(parseReview(["<!-- ethorg-review: {broken -->"])).toBeNull()
   expect(
     bountyOwners("* @a\n/src/data/*-bounty-hunters.json @Fred @0xMushow\n")
   ).toEqual(["fred", "0xmushow"])

@@ -29,7 +29,7 @@ Ukabaila wa kidijitali: unaunda maudhui, unajenga jamii, unazalisha data. Wao wa
 
 Masharti yao yanabadilika. Kazi yako inatoweka. 
 
-![A video game explorer character standing at a blocked door](./tarrance-image-1.png)
+![Mhusika mpelelezi wa mchezo wa video amesimama kwenye mlango uliozuiwa](./tarrance-image-1.png)
 
 Hakuna mahali ambapo ukabaila wa kidijitali unaonekana wazi zaidi kuliko kwenye michezo.
 
@@ -37,13 +37,13 @@ Mchapishaji wa michezo Ubisoft alipofunga The Crew, pia walifuta leseni ya $60 y
 
 Harakati za ['Acha Kuua Michezo'](https://en.wikipedia.org/wiki/Stop_Killing_Games) zipo kwa sababu wachezaji wamechoka. 
 
-![Screenshot of video game with the user's access revoked](./tarrance-2.png)
+![Picha ya skrini ya mchezo wa video ambapo ufikiaji wa mtumiaji umebatilishwa](./tarrance-2.png)
 
 Ni sehemu ya hadithi maarufu ya asili ya Ethereum.
 
 Blizzard ilipodhoofisha mhusika wa World of Warcraft wa Vitalik Buterin (mwanzilishi mwenza wa Ethereum), aligundua hatari: udhibiti wa kati unamaanisha kila kitu unachojenga kinaweza kuharibiwa kwa matakwa ya mtu. 
 
-![A video game explorer character looking at runes](./tarrance-3.png) 
+![Mhusika mpelelezi wa mchezo wa video akiangalia runes](./tarrance-3.png) 
 
 Hata wakati michezo inaposalia, kila kitu unachojenga kiko hatarini.
 
@@ -59,7 +59,7 @@ Mchezo wa Star Wars Galaxies ulipofungwa, maelfu waliingia ili kutazama miaka 14
 
 Waliwasha fataki na kuaga. Ilikuwa mazishi ya ulimwengu walioujenga na kuupenda lakini hawakuwahi kuumiliki. 
 
-![Screenshot of the game landscape and community during the Star Wars Galaxies game shut down in-game event](./tarrance-4.png) 
+![Picha ya skrini ya mandhari ya mchezo na jamii wakati wa tukio la ndani ya mchezo la kufungwa kwa mchezo wa Star Wars Galaxies](./tarrance-4.png) 
 
 ## Nini kinatokea wachezaji wanapodhibiti ulimwengu wao {#what-happens-when-players-control-their-worlds}
 
@@ -69,7 +69,7 @@ Ni mwisho wa ukabaila wa kidijitali na mwanzo wa mkataba mpya wa kijamii.
 
 Azimio la Haki la kidijitali.
 
-![Illusration of the digital declaration of rights](./tarrance-5.png) 
+![Kielelezo cha azimio la haki la kidijitali](./tarrance-5.png) 
 
 Moyo wa [michezo ya mnyororoni](/gaming/) ni moyo wa programu huria.
 
@@ -77,13 +77,13 @@ Unity ilipowasaliti waendelezaji wa michezo kwa Ada za Wakati wa Kuendesha (Runt
 
 Sasa injini za mnyororoni kama [Dojo](https://dojoengine.org/) zinatoa studio za michezo mbadala wa kusambaza michezo kwenye seva kuu.
 
-![Screenshot of a campaign image with text 'The unity runtime fee is dead'](./tarrance-6.png) 
+![Picha ya skrini ya picha ya kampeni yenye maandishi 'The unity runtime fee is dead'](./tarrance-6.png) 
 
 Richard Garfield aliunda chapa ya kwanza ya dola bilioni ya Hasbro, *Magic: The Gathering*. 
 
 Sasa anaunda michezo ya mnyororoni ili wachezaji waweze "kuendelea kucheza michezo hii hata baada ya sisi kuacha kuiunga mkono rasmi."
 
-![Image of a deck of Magic: The Gathering cards](./tarrance-7.png) 
+![Picha ya staha ya kadi za Magic: The Gathering](./tarrance-7.png) 
 
 Ilianza na [mradi wa Loot](https://www.lootproject.com/) wa [Dom Hofmann](https://domhofmann.com/).
 
@@ -93,7 +93,7 @@ Orodha 8,000 za vifaa vya kufikirika zikiuliza: "Vipi ikiwa tungeunda Miliki Ubu
 - Wajenzi kama [Cartridge](https://cartridge.gg/) waliifanya kuwa kweli.
 - Injini kama [Dojo](https://dojoengine.org/) hufanya ulimwengu kuwa wazi kwa chaguo-msingi.
 
-![Loot NFT bag listing eight items: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
+![Mfuko wa Loot NFT unaoorodhesha vipengee nane: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
 
 Ikiwa unataka kujua jinsi kutoroka ukabaila wa kidijitali kunavyohisi, usitegemee maneno yangu tu.
 
@@ -101,7 +101,7 @@ Cheza [Loot Survivor](https://www.deathmountain.gg/lootsurvivor).
 
 Siku zijazo ninazozungumzia? Zipo tayari.
 
-![Screenshot of the Loot Survivor video game picturing a knight fighting a monster](./tarrance-9.png) 
+![Picha ya skrini ya mchezo wa video wa Loot Survivor inayoonyesha shujaa akipigana na mnyama mkali](./tarrance-9.png) 
 
 ## Kufanya kripto itoweke {#making-crypto-disappear}
 
@@ -149,7 +149,7 @@ Seva za michezo zinapofungwa, ulimwengu na utamaduni wa kipekee hutoweka.
 
 Moto ulikuwa hauepukiki. Udhibiti wa kati ulikuwa chaguo. 
 
-![Illustration of books burning](./tarrance-10.png) 
+![Kielelezo cha vitabu vikiteketea](./tarrance-10.png) 
 
 Kujenga michezo ya mnyororoni si kujenga hifadhi salama zaidi kwa ulimwengu wako.
 
@@ -157,7 +157,7 @@ Ni kuwapa mashine ya kuchapisha: uwezo wa kuwepo kila mahali kwa wakati mmoja.
 
 Kunakiliwa, kupanuliwa, kujengwa upya, kuhifadhiwa, si kufungiwa nyuma ya mlango mmoja. 
 
-![Illustration of a world map with glowing nodes connecting across the countries](./tarrance-11.png) 
+![Kielelezo cha ramani ya dunia yenye nodi zinazong'aa zinazounganisha nchi mbalimbali](./tarrance-11.png) 
 
 Msimbo unapokuwa mnyororoni:
 
@@ -179,7 +179,7 @@ Unapomiliki ulimwengu wako, thamani inapita kwako, si kutoka kwako.
 
 Hiyo si michezo bora tu. Ni uhuru. 
 
-![A video game explorer character looking out at the glowing earth in a night sky full of earth planets](./tarrance-12.png) 
+![Mhusika mpelelezi wa mchezo wa video akiangalia dunia inayong'aa katika anga la usiku lililojaa sayari za dunia](./tarrance-12.png) 
 
 <Divider />
 

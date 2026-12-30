@@ -91,7 +91,7 @@ lang: ar
 
 ### نمو الحالة وانعدام الحالة {#state-growth-and-statelessness}
 
-تخزن كل عقدة كاملة حالة إيثيريوم، لذا فإن المعدل الذي تنمو به هذه الحالة يضع حدًا أدنى لتكلفة تشغيل واحدة. على المدى القصير، يركز البحث على إعادة تسعير العمليات التي تنشئ الحالة وعلى انتهاء صلاحية السجل الذي لم تعد العقد بحاجة إلى الاحتفاظ به. على المدى الطويل، تتمثل الخطة في استبدال شجرة Merkle-Patricia السداسية في إيثيريوم بشجرة ثنائية تنتج إثباتات أصغر بكثير، والتحرك نحو انعدام الحالة، بحيث يمكن للعقدة التحقق من الكتل دون الاحتفاظ بالحالة بأكملها. افترض العمل السابق في هذا المجال أشجار فيركل؛ الاقتراح الحالي هو شجرة ثنائية موحدة، والتي تنقل جدول غاز الشاهد المحدد لخط العمل السابق هذا.
+تخزن كل عقدة كاملة حالة إيثيريوم، لذا فإن المعدل الذي تنمو به هذه الحالة يضع حدًا أدنى لتكلفة تشغيل واحدة. على المدى القصير، يركز البحث على إعادة تسعير العمليات التي تنشئ الحالة وعلى انتهاء صلاحية السجل الذي لم تعد العقد بحاجة إلى الاحتفاظ به. على المدى الطويل، تتمثل الخطة في استبدال شجرة ميركل باتريشيا السداسية العشرية في إيثيريوم بشجرة ثنائية تنتج إثباتات أصغر بكثير، والتحرك نحو انعدام الحالة، بحيث يمكن للعقدة التحقق من الكتل دون الاحتفاظ بالحالة بأكملها. افترض العمل السابق في هذا المجال أشجار فيركل؛ الاقتراح الحالي هو شجرة ثنائية مجزأة ([<span dir="ltr">EIP-8297</span>](https://eips.ethereum.org/EIPS/eip-8297))، والتي تترك جدول الغاز دون تغيير.
 
 #### قراءة في الخلفية {#background-reading-22}
 
@@ -100,8 +100,8 @@ lang: ar
 
 #### الأبحاث الحديثة {#recent-research-22}
 
-- [<span dir="ltr">EIP-7864</span>: حالة إيثيريوم باستخدام شجرة ثنائية موحدة](https://eips.ethereum.org/EIPS/eip-7864)
-- [<span dir="ltr">EIP-4762</span>: تغييرات تكلفة غاز انعدام الحالة](https://eips.ethereum.org/EIPS/eip-4762)
+- [<span dir="ltr">EIP-8297</span>: شجرة ثنائية مجزأة](https://eips.ethereum.org/EIPS/eip-8297)
+- [<span dir="ltr">EIP-8347</span>: ترحيل الحالة دون اتصال إلى PBT](https://eips.ethereum.org/EIPS/eip-8347)
 - [لماذا تعتبر الحالة اللامركزية مهمة لإيثيريوم](https://ethresear.ch/t/why-decentralized-state-is-important-for-ethereum/25622)
 
 ### علم التشفير ما بعد الكم {#post-quantum-cryptography}
@@ -159,14 +159,14 @@ lang: ar
 #### قراءة في الخلفية {#background-reading-2}
 
 - [مقدمة إلى طبقة 2 (L2)](/layer-2/)
-- [L2BEAT: ملخص التوسع](https://l2beat.com/scaling/summary)
-- [خارطة طريق إيثيريوم تتمحور حول التجميع](https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698)
+- [<span dir="ltr">ETHBEAT</span>: ملخص التوسع](https://ethbeat.org/layer2s/summary)
+- [خارطة طريق إيثيريوم تتمحور حول التجميعات](https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698)
 
 #### الأبحاث الحديثة {#recent-research-2}
 
-- [طبقة 2 (L2) في <span dir="ltr">Ethresear.ch</span>](https://ethresear.ch/c/layer-2/32)
-- [L2BEAT: التكاليف على السلسلة](https://l2beat.com/scaling/costs)
-- [البناء على إيثيريوم في عام <span dir="ltr">2026</span>: ما الذي تغير](/latest/building-on-ethereum-in-2026/)
+- [طبقة 2 (L2) على <span dir="ltr">Ethresear.ch</span>](https://ethresear.ch/c/layer-2/32)
+- [<span dir="ltr">ETHBEAT</span>: التكاليف على السلسلة](https://ethbeat.org/layer2s/costs)
+- [البناء على إيثيريوم في عام 2026: ما الذي تغير](/latest/building-on-ethereum-in-2026/)
 
 ### قابلية التشغيل البيني {#interoperability}
 
@@ -248,7 +248,7 @@ lang: ar
 #### قراءة في الخلفية {#background-reading-7}
 
 - [مقدمة إلى المحافظ](/wallets/)
-- [مقدمة إلى أمان المحفظة](/security/)
+- [مقدمة إلى أمان المحفظة](/security/ethereum/)
 - [تجريد الحساب](/roadmap/account-abstraction/)
 - [<span dir="ltr">EIP-7702</span>](/roadmap/pectra/7702/)
 - [الأمان في <span dir="ltr">Ethresear.ch</span>](https://ethresear.ch/c/security/25)
@@ -386,8 +386,8 @@ lang: ar
 #### الأبحاث الحديثة {#recent-research-14}
 
 - [تحليل بيانات Robust Incentives Group](https://rig.ethereum.org/)
-- [البيانات المفتوحة لـ ethPandaOps](https://ethpandaops.io/data/)
-- [L2BEAT: ملخص التوسع](https://l2beat.com/scaling/summary)
+- [البيانات المفتوحة لـ <span dir="ltr">ethPandaOps</span>](https://ethpandaops.io/data/)
+- [<span dir="ltr">ETHBEAT</span>: ملخص التوسع](https://ethbeat.org/layer2s/summary)
 
 ## التطبيقات والأدوات {#apps-and-tooling}
 

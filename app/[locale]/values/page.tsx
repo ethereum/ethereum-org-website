@@ -62,8 +62,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
       title: t("page-values-card-privacy-title"),
       description: t("page-values-card-privacy-description"),
       icon: <PrivacyIcon />,
-      // Privacy, Open Source and Open Access have live destinations; the
-      // Security deep-dive is WIP, so its CTA is intentionally omitted.
       cta: { label: t("page-values-card-privacy-cta"), href: "/privacy" },
     },
     {
@@ -91,6 +89,10 @@ const Page = async (props: { params: Promise<PageParams> }) => {
       title: t("page-values-card-security-title"),
       description: t("page-values-card-security-description"),
       icon: <ExtraSecurityIcon />,
+      cta: {
+        label: t("page-values-card-security-cta"),
+        href: "/security/",
+      },
     },
   ]
 

@@ -165,3 +165,11 @@ test("the source matcher agrees with path-to-regexp", () => {
     }
   }
 })
+
+test("no redirects.config.js destination is itself redirected", () => {
+  for (const [, destination] of legacyRedirects) {
+    if (!destination.startsWith("/")) continue
+    const path = destination.split(/[?#]/)[0]
+    expect(resolvePathRoute(path), destination).toBeNull()
+  }
+})

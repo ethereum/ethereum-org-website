@@ -1,22 +1,22 @@
 {
   "version": 2,
   "sourceFile": "public/content/ai-agents/index.md",
-  "generatedAt": "2026-07-22T22:43:36.443Z",
-  "rootHash": "ba9a9cb01dfb",
+  "generatedAt": "2026-11-27T10:02:20.330Z",
+  "rootHash": "be7163f954b0",
   "tree": {
-    "contentHash": "09af5530bb25",
-    "anchorHash": "06b6a73b317a",
+    "contentHash": "80ce1942d361",
+    "anchorHash": "8d32f3ed9ea4",
     "children": {
       "frontmatter:title": {
         "contentHash": "3d9e43485a12",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "6852c396935c"
+        "contentHash": "6852c396935c",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
-        "contentHash": "1e999aa950b8",
+        "contentHash": "6955dde6cd1a",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
@@ -627,5 +627,5 @@
       "you-can-build-your-own-ai-agent"
     ]
   },
-  "sourceCommitSha": "5b981c8a5bf1439902c9c764add8642d7f283824"
+  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
 }

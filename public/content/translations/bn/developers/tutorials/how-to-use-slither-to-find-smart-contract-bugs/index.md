@@ -12,7 +12,7 @@ skill: advanced
 breadcrumb: "স্লিদার"
 published: 2020-06-09
 source: Building secure contracts
-sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/program-analysis/slither
+sourceUrl: https://github.com/crytic/slither/tree/master/docs/src/tutorials
 ---
 
 ## কীভাবে স্লিদার ব্যবহার করবেন {#how-to-use-slither}
@@ -26,49 +26,63 @@ sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/progr
 
 ## ইন্সটলেশন {#installation}
 
-স্লিদার চালানোর জন্য Python >= 3.6 প্রয়োজন। এটি pip বা Docker ব্যবহার করে ইন্সটল করা যেতে পারে।
+Slither-এর জন্য Python 3.10 বা তার পরবর্তী সংস্করণ প্রয়োজন। এটি [uv](https://github.com/astral-sh/uv) দিয়ে, একটি ভার্চুয়াল এনভায়রনমেন্টের ভেতরে pip দিয়ে, অথবা Docker ব্যবহার করে ইন্সটল করা যেতে পারে।
 
-pip-এর মাধ্যমে স্লিদার:
+uv-এর মাধ্যমে Slither:
 
-```bash
-pip3 install --user slither-analyzer
+```sh
+uv tool install slither-analyzer
 ```
 
-Docker-এর মাধ্যমে স্লিদার:
+একটি ভার্চুয়াল এনভায়রনমেন্টের ভেতরে pip-এর মাধ্যমে Slither:
 
-```bash
-docker pull trailofbits/eth-security-toolbox
-docker run -it -v "$PWD":/home/trufflecon trailofbits/eth-security-toolbox
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install slither-analyzer
 ```
 
-_শেষ কমান্ডটি একটি Docker-এ eth-security-toolbox চালায় যার আপনার বর্তমান ডিরেক্টরিতে অ্যাক্সেস রয়েছে। আপনি আপনার হোস্ট থেকে ফাইলগুলো পরিবর্তন করতে পারেন এবং Docker থেকে ফাইলগুলোর উপর টুলগুলো চালাতে পারেন_
+যদি না আপনার প্রজেক্ট Foundry বা Hardhat-এর মতো কোনো [সমর্থিত কম্পাইলেশন ফ্রেমওয়ার্ক](https://github.com/crytic/crytic-compile) ব্যবহার করে, Slither-এর জন্য Solidity কম্পাইলার (`solc`) প্রয়োজন। [solc-select](https://github.com/crytic/solc-select) আপনাকে কম্পাইলার সংস্করণগুলো ইন্সটল করতে এবং সেগুলোর মধ্যে পরিবর্তন করতে দেয়। উপরের pip ইন্সটলটি এটিকে ভার্চুয়াল এনভায়রনমেন্টের অন্তর্ভুক্ত করে; uv-এর ক্ষেত্রে, এটি `uv tool install solc-select` দিয়ে ইন্সটল করুন। আপনার কন্ট্রাক্টগুলো যে সংস্করণটি ব্যবহার করে সেটি বেছে নিন, উদাহরণস্বরূপ:
 
-Docker-এর ভিতরে, রান করুন:
-
-```bash
-solc-select 0.5.11
-cd /home/trufflecon/
+```sh
+solc-select install 0.8.28
+solc-select use 0.8.28
 ```
 
-### স্ক্রিপ্ট রান করা {#running-a-script}
+Docker-এর মাধ্যমে Slither:
+
+```sh
+docker pull ghcr.io/trailofbits/eth-security-toolbox:nightly
+docker run -it -v "$PWD":/share ghcr.io/trailofbits/eth-security-toolbox:nightly
+```
+
+_শেষ কমান্ডটি একটি Docker-এ [eth-security-toolbox](https://github.com/trailofbits/eth-security-toolbox) চালায় যার আপনার বর্তমান ডিরেক্টরিতে অ্যাক্সেস রয়েছে। আপনি আপনার হোস্ট থেকে ফাইলগুলো পরিবর্তন করতে পারেন এবং Docker থেকে ফাইলগুলোর উপর টুলগুলো চালাতে পারেন_
+
+Docker-এর ভেতরে, রান করুন:
+
+```sh
+cd /share
+```
+
+ইমেজটিতে আগে থেকেই বেশ কয়েকটি `solc` সংস্করণ ইন্সটল করা থাকে। সেগুলোর তালিকা দেখতে `solc-select versions` ব্যবহার করুন এবং সংস্করণ পরিবর্তন করতে উপরে দেখানো অনুযায়ী `solc-select install` ও `solc-select use` ব্যবহার করুন।
+
+### একটি স্ক্রিপ্ট রান করা {#running-a-script}
 
 Python 3 দিয়ে একটি Python স্ক্রিপ্ট রান করতে:
 
-```bash
+```sh
 python3 script.py
 ```
 
 ### কমান্ড লাইন {#command-line}
 
-**কমান্ড লাইন বনাম ব্যবহারকারী-সংজ্ঞায়িত স্ক্রিপ্ট।** স্লিদার কিছু পূর্বনির্ধারিত ডিটেক্টরের (detectors) সাথে আসে যা অনেক সাধারণ বাগ খুঁজে বের করে। কমান্ড লাইন থেকে স্লিদার কল করলে সমস্ত ডিটেক্টর রান হবে, এর জন্য স্ট্যাটিক অ্যানালাইসিসের বিস্তারিত জ্ঞানের প্রয়োজন নেই:
+**কমান্ড লাইন বনাম ব্যবহারকারী-নির্ধারিত স্ক্রিপ্ট।** Slither-এ আগে থেকে সংজ্ঞায়িত ডিটেক্টরের একটি সেট থাকে যা অনেক সাধারণ বাগ খুঁজে বের করে। কমান্ড লাইন থেকে Slither কল করলে সমস্ত ডিটেক্টর রান হবে, এর জন্য স্ট্যাটিক অ্যানালাইসিস সম্পর্কে বিস্তারিত জ্ঞানের প্রয়োজন নেই:
 
-```bash
+```sh
 slither project_paths
 ```
 
-ডিটেক্টরগুলো ছাড়াও, স্লিদারে এর [প্রিন্টার](https://github.com/crytic/slither#printers) এবং [টুলগুলোর](https://github.com/crytic/slither#tools) মাধ্যমে কোড রিভিউ করার ক্ষমতা রয়েছে।
-
-প্রাইভেট ডিটেক্টর এবং GitHub ইন্টিগ্রেশনে অ্যাক্সেস পেতে [crytic.io](https://github.com/crytic) ব্যবহার করুন।
+ডিটেক্টরগুলো ছাড়াও, Slither-এর [printers](https://github.com/crytic/slither#printers) এবং [tools](https://github.com/crytic/slither#tools)-এর মাধ্যমে কোড রিভিউ করার ক্ষমতা রয়েছে।
 
 ## স্ট্যাটিক অ্যানালাইসিস {#static-analysis}
 
@@ -88,7 +102,7 @@ slither project_paths
 
 ### অ্যাবস্ট্রাক্ট সিনট্যাক্স ট্রি (AST) {#abstract-syntax-trees-ast}
 
-কম্পাইলার যখনই কোড পার্স করে তখনই AST ব্যবহার করা হয়। এটি সম্ভবত সবচেয়ে মৌলিক কাঠামো যার উপর স্ট্যাটিক অ্যানালাইসিস করা যেতে পারে।
+কম্পাইলার যখনই কোড পার্স করে তখনই AST ব্যবহার করা হয়। এটি সম্ভবত সবচেয়ে মৌলিক কাঠামো যার উপর ভিত্তি করে স্ট্যাটিক অ্যানালাইসিস করা যেতে পারে।
 
 সংক্ষেপে, একটি AST হলো একটি কাঠামোগত ট্রি যেখানে সাধারণত প্রতিটি লিফে (leaf) একটি ভেরিয়েবল বা কনস্ট্যান্ট থাকে এবং অভ্যন্তরীণ নোডগুলো হলো অপারেন্ড বা কন্ট্রোল ফ্লো অপারেশন। নিচের কোডটি বিবেচনা করুন:
 
@@ -105,9 +119,9 @@ function safeAdd(uint a, uint b) pure internal returns(uint){
 
 ![AST](./ast.png)
 
-স্লিদার solc দ্বারা এক্সপোর্ট করা AST ব্যবহার করে।
+Slither solc দ্বারা এক্সপোর্ট করা AST ব্যবহার করে।
 
-তৈরি করা সহজ হলেও, AST হলো একটি নেস্টেড কাঠামো। অনেক সময়, এটি বিশ্লেষণ করা সবচেয়ে সহজ কাজ নয়। উদাহরণস্বরূপ, `a + b <= a` এক্সপ্রেশন দ্বারা ব্যবহৃত অপারেশনগুলো শনাক্ত করতে, আপনাকে প্রথমে `<=` এবং তারপর `+` বিশ্লেষণ করতে হবে। একটি সাধারণ পদ্ধতি হলো তথাকথিত ভিজিটর প্যাটার্ন (visitor pattern) ব্যবহার করা, যা ট্রির মধ্য দিয়ে রিকার্সিভভাবে নেভিগেট করে। স্লিদারে [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py)-এ একটি জেনেরিক ভিজিটর রয়েছে।
+তৈরি করা সহজ হলেও, AST হলো একটি নেস্টেড কাঠামো। অনেক সময়, এটি অ্যানালাইজ করা সবচেয়ে সহজ কাজ নয়। উদাহরণস্বরূপ, `a + b <= a` এক্সপ্রেশন দ্বারা ব্যবহৃত অপারেশনগুলো শনাক্ত করতে, আপনাকে প্রথমে `<=` এবং তারপর `+` অ্যানালাইজ করতে হবে। একটি সাধারণ পদ্ধতি হলো তথাকথিত ভিজিটর প্যাটার্ন ব্যবহার করা, যা ট্রির মধ্য দিয়ে রিকার্সিভভাবে নেভিগেট করে। Slither-এ [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py)-এর মধ্যে একটি জেনেরিক ভিজিটর রয়েছে।
 
 নিচের কোডটি এক্সপ্রেশনে কোনো যোগ (addition) আছে কিনা তা শনাক্ত করতে `ExpressionVisitor` ব্যবহার করে:
 
@@ -117,6 +131,11 @@ from slither.core.expressions.binary_operation import BinaryOperationType
 
 class HasAddition(ExpressionVisitor):
 
+    def __init__(self, expression):
+        # super().__init__() এর আগে অবশ্যই সেট করতে হবে, যা expression পরিদর্শন করে
+        self._result = False
+        super().__init__(expression)
+
     def result(self):
         return self._result
 
@@ -124,7 +143,7 @@ class HasAddition(ExpressionVisitor):
         if expression.type == BinaryOperationType.ADDITION:
             self._result = True
 
-visitor = HasAddition(expression) # expression হলো সেই এক্সপ্রেশন যা পরীক্ষা করা হবে
+visitor = HasAddition(expression) # expression হলো সেই expression যা পরীক্ষা করতে হবে
 print(f'The expression {expression} has a addition: {visitor.result()}')
 ```
 
@@ -175,17 +194,17 @@ variable_a = variable_b + 1;
 
 #### ফিক্সড-পয়েন্ট কম্পিউটেশন {#fixed-point-computation-2}
 
-যদি আপনার অ্যানালাইসিস CFG-এর মধ্য দিয়ে নেভিগেট করে এবং এজগুলো অনুসরণ করে, তবে আপনি সম্ভবত ইতিমধ্যে ভিজিট করা নোডগুলো দেখতে পাবেন। উদাহরণস্বরূপ, যদি নিচে দেখানো লুপটি উপস্থিত থাকে:
+যদি আপনার অ্যানালাইসিস CFG-এর মধ্য দিয়ে নেভিগেট করে এবং এজগুলো (edges) অনুসরণ করে, তবে আপনি সম্ভবত আগে থেকেই ভিজিট করা নোডগুলো দেখতে পাবেন। উদাহরণস্বরূপ, যদি একটি লুপ নিচে দেখানো উপায়ে উপস্থাপন করা হয়:
 
 ```solidity
-for(uint i; i < range; ++){
-    variable_a += 1
+for(uint i; i < range; ++i){
+    variable_a += 1;
 }
 ```
 
-আপনার অ্যানালাইসিসকে জানতে হবে কখন থামতে হবে। এখানে দুটি প্রধান কৌশল রয়েছে: (1) প্রতিটি নোডে একটি নির্দিষ্ট সংখ্যক বার ইটারেট করা, (2) একটি তথাকথিত _ফিক্সপয়েন্ট (fixpoint)_ গণনা করা। একটি ফিক্সপয়েন্ট বলতে মূলত বোঝায় যে এই নোডটি বিশ্লেষণ করা কোনো অর্থপূর্ণ তথ্য প্রদান করে না।
+আপনার অ্যানালাইসিসকে জানতে হবে কখন থামতে হবে। এখানে দুটি প্রধান কৌশল রয়েছে: (1) প্রতিটি নোডে একটি নির্দিষ্ট সংখ্যক বার ইটারেট করা, (2) একটি তথাকথিত _ফিক্সপয়েন্ট (fixpoint)_ গণনা করা। একটি ফিক্সপয়েন্ট বলতে মূলত বোঝায় যে এই নোডটি অ্যানালাইজ করলে কোনো অর্থপূর্ণ তথ্য পাওয়া যাবে না।
 
-রিএন্ট্রান্সি ডিটেক্টরগুলোতে ফিক্সপয়েন্ট ব্যবহারের একটি উদাহরণ পাওয়া যেতে পারে: স্লিদার নোডগুলো এক্সপ্লোর করে এবং এক্সটার্নাল কল, স্টোরেজে রাইট এবং রিড খোঁজে। একবার এটি একটি ফিক্সপয়েন্টে পৌঁছালে ([reentrancy.py#L125-L131](https://github.com/crytic/slither/blob/master/slither/detectors/reentrancy/reentrancy.py#L125-L131)), এটি এক্সপ্লোরেশন থামিয়ে দেয় এবং বিভিন্ন রিএন্ট্রান্সি প্যাটার্নের মাধ্যমে ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)) কোনো রিএন্ট্রান্সি উপস্থিত আছে কিনা তা দেখতে ফলাফলগুলো বিশ্লেষণ করে।
+ফিক্সপয়েন্ট ব্যবহারের একটি উদাহরণ রিএন্ট্রান্সি ডিটেক্টরগুলোতে পাওয়া যেতে পারে: Slither নোডগুলো এক্সপ্লোর করে এবং এক্সটার্নাল কল, স্টোরেজে রাইট ও রিড খোঁজে। একবার এটি একটি ফিক্সপয়েন্টে পৌঁছালে ([reentrancy.py#L312-L319](https://github.com/crytic/slither/blob/eef5df948b8992eff85786b6b0bb4a193933e2c9/slither/detectors/reentrancy/reentrancy.py#L312-L319)), এটি এক্সপ্লোরেশন থামিয়ে দেয় এবং বিভিন্ন রিএন্ট্রান্সি প্যাটার্নের মাধ্যমে কোনো রিএন্ট্রান্সি উপস্থিত আছে কিনা তা দেখতে ফলাফলগুলো অ্যানালাইজ করে ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py))।
 
 দক্ষ ফিক্সড পয়েন্ট কম্পিউটেশন ব্যবহার করে অ্যানালাইসিস লেখার জন্য অ্যানালাইসিসটি কীভাবে এর তথ্য প্রচার করে সে সম্পর্কে ভালো ধারণা থাকা প্রয়োজন।
 
@@ -212,8 +231,8 @@ slither = Slither('/path/to/project')
 একটি `Slither` অবজেক্টে থাকে:
 
 - `contracts (list(Contract)`: কন্ট্রাক্টগুলোর তালিকা
-- `contracts_derived (list(Contract)`: এমন কন্ট্রাক্টগুলোর তালিকা যা অন্য কোনো কন্ট্রাক্ট দ্বারা ইনহেরিট করা হয়নি (কন্ট্রাক্টগুলোর সাবসেট)
-- `get_contract_from_name (str)`: এর নাম থেকে একটি কন্ট্রাক্ট রিটার্ন করে
+- `contracts_derived (list(Contract)`: অন্য কোনো কন্ট্রাক্ট দ্বারা ইনহেরিট করা হয়নি এমন কন্ট্রাক্টগুলোর তালিকা (কন্ট্রাক্টগুলোর সাবসেট)
+- `get_contract_from_name (str)`: সেই নামের কন্ট্রাক্টগুলোর একটি তালিকা রিটার্ন করে (প্রথমটির জন্য `[0]` ব্যবহার করুন)
 
 একটি `Contract` অবজেক্টে থাকে:
 
@@ -222,7 +241,7 @@ slither = Slither('/path/to/project')
 - `modifiers (list(Modifier))`: ফাংশনগুলোর তালিকা
 - `all_functions_called (list(Function/Modifier))`: কন্ট্রাক্ট দ্বারা পৌঁছানো যায় এমন সমস্ত ইন্টারনাল ফাংশনের তালিকা
 - `inheritance (list(Contract))`: ইনহেরিট করা কন্ট্রাক্টগুলোর তালিকা
-- `get_function_from_signature (str)`: এর স্বাক্ষর (signature) থেকে একটি ফাংশন রিটার্ন করে
+- `get_function_from_signature (str)`: এর স্বাক্ষর থেকে একটি ফাংশন রিটার্ন করে
 - `get_modifier_from_signature (str)`: এর স্বাক্ষর থেকে একটি মডিফায়ার রিটার্ন করে
 - `get_state_variable_from_name (str)`: এর নাম থেকে একটি স্টেট ভেরিয়েবল রিটার্ন করে
 

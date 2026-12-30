@@ -16,7 +16,9 @@ Vuoi iniziare il tuo viaggio su Ethereum? Le nostre guide pratiche ti guidano pa
 
 1. [Come revocare l'accesso degli smart contract ai tuoi fondi cripto](/guides/how-to-revoke-token-access/) - Se vedi improvvisamente una transazione nel tuo portafoglio che non hai avviato, questa guida ti insegnerà come evitare che accada di nuovo.
 
-2. [Come identificare i token truffa](/guides/how-to-id-scam-tokens/) - Cosa sono i token truffa? Come fanno a sembrare legittimi e come li identifichi per proteggerti ed evitare di essere truffato?
+2. [Come identificare i token truffa](/guides/how-to-id-scam-tokens/) - Cosa sono i token truffa? Come fanno a sembrare legittimi e come puoi identificarli per proteggerti ed evitare di essere truffato?
+
+3. [Come controllare e rimuovere una delega EIP-7702](/guides/how-to-check-and-remove-eip-7702-delegation/) - Se il tuo account è stato delegato a uno smart contract, questa guida ti mostra come individuarlo e disattivarlo.
 
 ## Usare Ethereum {#using-ethereum}
 

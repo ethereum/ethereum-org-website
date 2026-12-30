@@ -12,20 +12,31 @@ Penipuan mata uang kripto menargetkan orang-orang dari semua tingkat pengalaman,
 <AlertContent>
 <AlertDescription>
 
-**Tidak ada yang dapat membatalkan transaksi rantai blok.** Jika seseorang menghubungi Anda dan mengklaim bahwa mereka dapat memulihkan dana Anda dengan imbalan biaya, itu hampir pasti merupakan penipuan kedua. Lihat [penipuan pemulihan](#scam-types) di bawah ini.
+**Tidak ada yang dapat membatalkan transaksi rantai blok.** Jika seseorang menghubungi Anda dan mengklaim bahwa mereka dapat memulihkan dana Anda dengan imbalan biaya, itu hampir pasti merupakan penipuan kedua. Lihat [penipuan pemulihan](#recovery-scams) di bawah ini.
 
 </AlertDescription>
 </AlertContent>
 </Alert>
 
+## Apa yang terjadi? {#what-happened}
+
+- [Saya mengirim kripto ke penipu, atau menandatangani sesuatu yang seharusnya tidak saya lakukan](#secure-assets)
+- [Akun bursa saya diretas, atau saya tidak dapat menarik dana saya](#exchanges)
+- [Saya membeli token yang tidak berharga atau yang tidak dapat saya jual](#worthless-tokens)
+- [Saya membeli ETH atau token testnet](#testnet-tokens)
+- [Seseorang menawarkan untuk memulihkan dana saya](#recovery-scams)
+
 ## Amankan aset Anda yang tersisa {#secure-assets}
 
-Jika Anda berinteraksi dengan penipu atau curiga dompet Anda telah disusupi, segera ambil langkah-langkah berikut:
+Jika Anda berinteraksi dengan penipu atau mencurigai dompet Anda telah disusupi, segera ambil langkah-langkah ini. Jika akun Anda kosong, jangan kirim ETH ke akun tersebut untuk membayar biaya: akun yang disusupi dapat diatur untuk mengambil apa pun yang masuk secara instan.
 
-1. **Pindahkan dana yang tersisa** ke dompet baru yang aman dan tidak dapat diakses oleh penipu
-2. **Cabut persetujuan token.** Penipu sering kali mengelabui Anda agar menyetujui pengeluaran token tanpa batas. Mencabut izin ini mencegah pengurasan dompet Anda lebih lanjut
+1. **Pindahkan dana yang tersisa** ke dompet baru dengan **frasa pemulihan baru**, yang dibuat di perangkat yang Anda percayai. Akun baru di dalam dompet yang sama tidaklah aman
+2. **Cabut persetujuan token.** Penipu sering kali mengelabui Anda untuk menyetujui pembelanjaan token tanpa batas. Mencabut izin ini mencegah pengurasan dompet Anda lebih lanjut. Jika frasa pemulihan atau kunci privat Anda terekspos, lewati langkah ini: penipu dapat memindahkan token Anda secara langsung, jadi anggaplah akun tersebut telah hilang
 3. **Ubah kata sandi** pada akun bursa mana pun yang mungkin tertaut
 4. **Aktifkan autentikasi dua faktor (2FA)** pada semua akun yang terkait dengan kripto
+5. **Periksa apakah akun Anda tertaut ke kode orang lain.** Penipu dapat mengelabui Anda untuk menandatangani "pendelegasian akun" yang memungkinkan mereka mengontrol akun Anda. [Periksa dan hapus pendelegasian tersebut](/guides/how-to-check-and-remove-eip-7702-delegation/) jika Anda tidak mengaturnya sendiri. Seperti halnya mencabut persetujuan, ini hanya membantu jika frasa pemulihan Anda masih aman
+
+Jika dana sedang dikuras saat ini, [SEAL 911](https://securityalliance.org/our-work/seal-911) menghubungkan Anda dengan peneliti keamanan sukarela yang merespons peretasan aktif. Hubungi mereka hanya melalui situs web resmi mereka, karena penipu juga menyamar sebagai penolong pemulihan.
 
 ### Cara mencabut persetujuan token {#revoke-approvals}
 
@@ -41,6 +52,36 @@ Gunakan alat-alat ini untuk memeriksa dan mencabut persetujuan:
   Panduan langkah demi langkah: Cara mencabut akses token
 </DocLink>
 
+## Jika Anda menggunakan bursa terpusat {#exchanges}
+
+Bursa seperti Coinbase, Kraken, atau Binance menyimpan kripto atas nama Anda. Tidak seperti dompet yang Anda kontrol, mereka terkadang dapat membekukan atau memulihkan dana yang masih ada di dalam platform mereka, jadi hubungi mereka dengan cepat.
+
+- **Jika akun bursa Anda diretas,** segera hubungi tim dukungan bursa, tetapi hanya melalui situs web atau aplikasi resminya. Akun dukungan palsu di media sosial dan iklan pencarian menargetkan orang-orang yang berada dalam situasi ini. Kemudian ubah kata sandi Anda, atur kembali autentikasi dua faktor, dan periksa alamat penarikan, kunci API, atau perangkat yang tidak Anda kenali
+- **Jika Anda mengirim kripto dari bursa ke penipu,** bursa tidak dapat membatalkan penarikan tersebut. Tetap laporkan hal ini ke bursa dan penegak hukum. Jika dana tersebut mendarat di bursa lain, bursa tersebut mungkin dapat membekukannya
+- **Jika sebuah "platform" tidak mengizinkan Anda melakukan penarikan** kecuali Anda membayar biaya, pajak, atau deposit terlebih dahulu, itu adalah penipuan. Berhentilah mengirim uang. Bursa asli memotong biaya dari saldo Anda; mereka tidak pernah meminta Anda untuk mengirim lebih banyak uang terlebih dahulu
+- **Jika bursa ditutup atau membekukan penarikan,** mendapatkan uang kembali biasanya melalui proses hukum resmi, seperti klaim kebangkrutan. Penipu mengirim email "klaim dana Anda" palsu yang menampilkan nama bursa tetapi berasal dari alamat yang berbeda, jadi periksa alamat email lengkap pengirim, bukan hanya namanya, dan hanya ikuti tautan dari situs web resmi bursa atau administrator yang ditunjuk pengadilan
+
+## Jika Anda membeli token yang tidak berharga {#worthless-tokens}
+
+Siapa pun dapat membuat token, memberinya nama apa pun, dan membuatnya terlihat berharga, termasuk salinan dari token asli. Jika Anda membeli token yang nilainya anjlok menjadi nol, tidak dapat dijual, atau ternyata palsu:
+
+- **Jangan kirim lebih banyak uang** atau menyetujui apa pun untuk "membuka kunci" atau menjualnya. Token yang dibuat sedemikian rupa sehingga hanya pembuatnya yang dapat menjual adalah jebakan umum
+- **Abaikan token yang tidak Anda harapkan.** Jika ada token yang masuk ke dompet Anda, jangan kunjungi tautan atas namanya atau mencoba menjualnya
+- **Periksa alamat kontrak** dengan yang tercantum di situs web resmi proyek sebelum Anda membeli apa pun lagi
+- **Laporkan alamat kontrak token** di Chainabuse atau Etherscan untuk memperingatkan orang lain
+
+Kerugian dari token yang kehilangan nilai biasanya tidak dapat dipulihkan, dan pembuat anonim yang meninggalkan proyek dengan membawa uang investor ("rug pull") jarang tertangkap.
+
+<DocLink href="/guides/how-to-id-scam-tokens/">
+  Cara mengidentifikasi token penipuan
+</DocLink>
+
+## Jika Anda membeli ETH atau token testnet {#testnet-tokens}
+
+Testnet adalah jaringan latihan untuk pengembang. ETH dan token mereka, seperti Sepolia ETH, dimaksudkan untuk gratis dan **tidak memiliki nilai nyata**. Jika seseorang menjual token testnet kepada Anda seolah-olah itu asli, atau berjanji untuk mengubahnya menjadi ETH asli, itu adalah penipuan.
+
+Jika dompet Anda menunjukkan saldo yang tidak Anda harapkan, periksa di jaringan mana saldo tersebut berada. Pengembang yang membutuhkan ETH testnet bisa mendapatkannya secara gratis dari [faucet](/developers/docs/networks/#sepolia).
+
 ## Laporkan alamat dan situs web penipuan {#report}
 
 Pelaporan membantu memperingatkan pengguna lain dan dapat membantu penyelidikan penegak hukum. Dokumentasikan semuanya: hash transaksi, alamat dompet, tangkapan layar, dan komunikasi apa pun dengan penipu.
@@ -55,13 +96,13 @@ Pelaporan membantu memperingatkan pengguna lain dan dapat membantu penyelidikan 
 
 - [PhishTank](https://phishtank.org/): kirimkan dan verifikasi URL phishing
 - [Google Safe Browsing](https://safebrowsing.google.com/safebrowsing/report_phish/): laporkan situs phishing ke Google agar diblokir di Chrome dan peramban lainnya
-- [Netcraft](https://report.netcraft.com/report/mistake): laporkan situs web berbahaya dan curang
+- [Netcraft](https://report.netcraft.com/report): laporkan situs web berbahaya dan curang
 - Laporkan langsung di platform media sosial tempat penipuan terjadi (Twitter/X, Discord, Telegram semuanya memiliki fitur pelaporan)
 
 ### Laporkan ke penegak hukum {#report-law-enforcement}
 
 - **Amerika Serikat:** [Pusat Pengaduan Kejahatan Internet FBI (IC3)](https://www.ic3.gov/)
-- **Inggris Raya:** [Action Fraud](https://www.actionfraud.police.uk/)
+- **Inggris Raya:** [Laporkan Penipuan](https://www.reportfraud.police.uk/) (Inggris, Wales, dan Irlandia Utara; di Skotlandia, hubungi Kepolisian Skotlandia di 101)
 - **Uni Eropa:** [Europol](https://www.europol.europa.eu/report-a-crime)
 - **Negara lain:** ajukan laporan ke polisi setempat Anda. Penipuan mata uang kripto adalah kejahatan di sebagian besar yurisdiksi
 
@@ -82,47 +123,7 @@ Karena Ethereum terdesentralisasi, tidak ada otoritas pusat yang dapat membatalk
 
 Pelaporan tetap berharga. Laporan membantu penegak hukum melacak sindikat penipuan terorganisir, dan menandai alamat di Chainabuse dan Etherscan akan memperingatkan calon korban di masa mendatang.
 
-## Jenis penipuan yang harus diwaspadai {#scam-types}
-
-<ExpandableCard
-title="Penipuan giveaway dan airdrop"
-contentPreview="Tidak ada yang membagikan ETH gratis. Penawaran ini selalu merupakan penipuan."
-eventCategory="SupportScamPage"
-eventName="clicked giveaway scam"
->
-
-Penipu membuat undian berhadiah palsu yang menjanjikan untuk melipatgandakan ETH Anda atau memberi Anda token gratis. Mereka sering kali menyamar sebagai tokoh terkenal seperti Vitalik Buterin. Jika Anda mengirim ETH ke alamat "undian berhadiah", Anda tidak akan menerima apa pun kembali.
-
-**Ingat:** Vitalik dan tokoh terkemuka lainnya tidak akan pernah meminta Anda untuk mengirimi mereka ETH.
-
-[Lebih lanjut tentang penipuan umum](/security/#common-scams)
-
-</ExpandableCard>
-
-<ExpandableCard
-title="Peniruan identitas dan dukungan palsu"
-contentPreview="Tidak ada seorang pun dari Ethereum atau ethereum.org yang akan menghubungi Anda terlebih dahulu."
-eventCategory="SupportScamPage"
-eventName="clicked impersonation scam"
->
-
-Penipu menyamar sebagai anggota tim Ethereum, moderator, atau agen dukungan di Discord, Telegram, dan media sosial. Mereka mungkin mengirimi Anda pesan langsung yang menawarkan bantuan atau mengklaim ada masalah dengan akun Anda.
-
-**Ingat:**
-
-- Tidak ada "tim dukungan Ethereum"
-- Moderator asli tidak akan pernah mengirim DM kepada Anda terlebih dahulu
-- Jangan pernah membagikan frasa benih atau kunci privat Anda kepada siapa pun, untuk alasan apa pun
-- Jangan pernah mengeklik tautan yang dikirim dalam pesan yang tidak diminta
-
-</ExpandableCard>
-
-<ExpandableCard
-title="Penipuan pemulihan"
-contentPreview="Setelah ditipu, waspadalah terhadap 'pakar pemulihan kripto' palsu."
-eventCategory="SupportScamPage"
-eventName="clicked recovery scam"
->
+## Waspadai penipuan pemulihan {#recovery-scams}
 
 Penipuan pemulihan secara khusus menargetkan orang-orang yang telah kehilangan dana. Penipu memantau media sosial untuk mencari orang-orang yang berbicara tentang penipuan, lalu menghubungi mereka dengan menyamar sebagai "penyelidik rantai blok" atau "pakar pemulihan kripto."
 
@@ -130,30 +131,10 @@ Mereka berjanji untuk melacak dan memulihkan kripto Anda yang dicuri dengan imba
 
 **Tidak ada layanan sah yang dapat membatalkan transaksi rantai blok.** Siapa pun yang menjanjikan hal ini berbohong. Ini adalah salah satu penipuan lanjutan yang paling umum.
 
-</ExpandableCard>
+## Pelajari cara mengenali penipuan lainnya {#scam-types}
 
-<ExpandableCard
-title="Situs web phishing dan aplikasi palsu"
-contentPreview="Situs penipuan meniru dompet dan bursa asli untuk mencuri kredensial Anda."
-eventCategory="SupportScamPage"
-eventName="clicked phishing scam"
->
+Penipu menggunakan kembali beberapa trik yang sama, mulai dari giveaway palsu dan peniru identitas hingga jebakan tanda tangan. Mempelajarinya adalah cara terbaik untuk menghindari menjadi target lagi.
 
-Situs phishing terlihat identik dengan aplikasi dompet, bursa, atau platform keuangan terdesentralisasi (DeFi) yang asli. Mereka mengelabui Anda agar memasukkan frasa benih atau menghubungkan dompet Anda, lalu menguras dana Anda.
-
-**Lindungi diri Anda:**
-
-- Selalu verifikasi URL sebelum menghubungkan dompet Anda
-- Tandai situs resmi yang rutin Anda gunakan
-- Jangan pernah memasukkan frasa benih Anda di situs web mana pun. Aplikasi yang sah tidak pernah memintanya
-- Gunakan [PhishTank](https://phishtank.org/) untuk memeriksa URL yang mencurigakan
-
-<DocLink href="/guides/how-to-id-scam-tokens/">
-  Cara mengidentifikasi token penipuan
-</DocLink>
-
-</ExpandableCard>
-
-<DocLink href="/security/">
-  Panduan lengkap tentang keamanan Ethereum dan pencegahan penipuan
+<DocLink href="/security/scams/">
+  Cara mengenali penipuan kripto
 </DocLink>

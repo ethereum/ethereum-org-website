@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/restaking/index.md",
   "generatedAt": "2026-06-18T00:40:36.727Z",
-  "rootHash": "248c3059bc41",
+  "rootHash": "329e4ddfeb71",
   "tree": {
-    "contentHash": "3d53b5026cb6",
-    "anchorHash": "cc2bb972716c",
+    "contentHash": "15a62b870a0b",
+    "anchorHash": "645a0350df28",
     "children": {
       "frontmatter:title": {
         "contentHash": "fee35e745a2c",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "ea81fe120f54"
+        "contentHash": "ea81fe120f54",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "f460f2321adf",

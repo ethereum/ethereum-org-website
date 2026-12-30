@@ -1,6 +1,6 @@
 ---
-title: 在家质押你的 ETH
-description: 关于如何开始在家质押 ETH 的概述
+title: "在家质押你的 ETH"
+description: "如何在家质押你的 ETH：使用 32 个 ETH 运行你自己的以太坊验证者，直接从协议中赚取奖励并帮助保护网络安全。"
 lang: zh
 template: staking
 image: /images/staking/leslie-solo.png
@@ -60,7 +60,7 @@ summaryPoints:
 <ExpandableCard title="安全的密钥管理" eventCategory="SoloStaking" eventName="clicked secure key management">
 就像私钥保护你的以太坊地址一样，你需要专门为你的验证者生成密钥。你必须了解如何确保任何助记词或私钥的安全。{' '}
 
-[以太坊安全与防骗](/security/)
+[以太坊安全与防骗](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="维护" eventCategory="SoloStaking" eventName="clicked maintenance">
@@ -104,7 +104,7 @@ summaryPoints:
 
 ## 在质押启动板上开始 {#get-started-on-the-staking-launchpad}
 
-质押启动板 (Staking Launchpad) 是一个开源应用程序，将帮助你成为一名质押者。它将引导你选择客户端、生成密钥并将你的 ETH 存入质押存款合约。它提供了一份清单，以确保你已涵盖所有内容，从而安全地设置你的验证者。
+质押启动板 (Staking Launchpad) 是一个开源应用程序，将帮助你成为一名质押者。它将指导你选择客户端、生成密钥并将你的 ETH 存入[质押存款合约](/staking/deposit-contract/)。它还提供了一份清单，以确保你已完成所有步骤，从而安全地设置你的验证者。
 
 <StakingLaunchpadWidget />
 
@@ -175,7 +175,7 @@ summaryPoints:
 <ExpandableCard title="我可以存入超过 32 ETH 吗？">
 是的。具有_复利_ (0x02) 提款凭证的验证者可以持有高达 2048 个 ETH 的有效余额，而激活的最低要求仍为 32 个 ETH。复利验证者的奖励会自动添加到其质押中，并且它可以在超过 32 个 ETH 最低限额的每一个完整 ETH 上赚取奖励，因此你可以质押非 32 倍数的金额。请参阅[复利与 2048 ETH 上限](#compounding)。
 
-具有_常规提款_ (0x01) 凭证的验证者的有效余额上限仍为 32 个 ETH，任何超过该数额的余额每隔几天会自动转入提款地址。
+具有<em>常规提款</em> (0x01) 凭证的验证者的有效余额上限仍为 32 个 ETH，任何超过该数额的余额每隔几天会自动转入提款地址。
 
 对于复利验证者，只有超过 2048 个 ETH 上限的余额才会被自动转出。要提取低于该数额的任何金额，你需要从你的提款地址触发部分提款（这笔交易需要消耗 Gas），这可以提取超过 32 个 ETH 最低限额的任何余额。如果你运行多个验证者，你也可以在不退出网络的情况下将它们合并为一个单一的复利验证者。
 

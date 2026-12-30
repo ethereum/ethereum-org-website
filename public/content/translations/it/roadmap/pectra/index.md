@@ -1,7 +1,7 @@
 ---
 title: Pectra
 metaTitle: Prague-Electra (Pectra)
-description: Scopri l'aggiornamento del protocollo Pectra
+description: "Pectra è stato attivato il 7 maggio 2025. Scopri cosa ha cambiato questo aggiornamento di Ethereum, inclusi gli smart account dell'EIP-7702 e un saldo massimo del validatore di 2048 ETH."
 lang: it
 template: upgrade
 authors: ["Nixo", "Mario Havel"]
@@ -33,9 +33,9 @@ Leggi un approfondimento sull'EIP-7702 [qui](/roadmap/pectra/7702/)
 
 ### Aumento del saldo effettivo massimo {#7251}
 
-L'attuale saldo effettivo del validatore è esattamente di 32 ETH. È l'importo minimo necessario per partecipare al consenso ma allo stesso tempo il massimo che un singolo validatore può mettere in staking.
+Prima di Pectra, il saldo effettivo massimo di un validatore era di 32 ETH. Questo era l'importo minimo necessario per partecipare al consenso, ma allo stesso tempo il massimo che poteva contare per lo stake di un singolo validatore. Il saldo totale di un validatore poteva crescere oltre i 32 ETH tramite le ricompense, ma qualsiasi importo superiore a 32 ETH non contava per il suo saldo effettivo e non generava ricompense aggiuntive.
 
-L'[EIP-7251](https://eips.ethereum.org/EIPS/eip-7251) aumenta il saldo effettivo massimo possibile a 2048 ETH, il che significa che un singolo validatore può ora mettere in staking tra 32 e 2048 ETH. Invece di multipli di 32, gli staker possono ora scegliere un importo arbitrario di ETH da mettere in staking e ricevere ricompense su ogni singolo ETH al di sopra del minimo. Ad esempio, se il saldo di un validatore cresce con le sue ricompense fino a 33 ETH, l'ETH extra è anch'esso considerato parte del saldo effettivo e riceve ricompense.
+L'[EIP-7251](https://eips.ethereum.org/EIPS/eip-7251) innalza il saldo effettivo massimo possibile a 2048 ETH per i validatori con credenziali di prelievo `0x02` (composte), il che significa che un tale validatore può ora mettere in staking tra 32 e 2048 ETH. I validatori con credenziali `0x01` mantengono il massimo di 32 ETH. Invece di multipli di 32, gli staker possono ora scegliere un importo arbitrario di ETH da mettere in staking e ricevere ricompense su ogni 1 ETH al di sopra del minimo. Ad esempio, se il saldo di un validatore cresce con le sue ricompense fino a 33 ETH, l'1 ETH extra è considerato anch'esso parte del saldo effettivo e riceve ricompense.
 
 Ma il vantaggio di un sistema di ricompense migliore per i validatori è solo una parte di questo miglioramento. Gli [staker](/staking/) che gestiscono più validatori possono ora aggregarli in uno solo, il che consente operazioni più semplici e riduce il sovraccarico della rete. Poiché ogni validatore nella Beacon Chain invia una firma in ogni epoca, i requisiti di larghezza di banda crescono con più validatori e un gran numero di firme da propagare. L'aggregazione dei validatori alleggerirà il carico della rete e aprirà nuove opzioni di scalabilità mantenendo la stessa sicurezza economica.
 
@@ -55,13 +55,13 @@ Per risolvere questo problema, l'[EIP-7623](https://eips.ethereum.org/EIPS/eip-7
 
 ### Uscite attivabili dal livello di esecuzione {#7002}
 
-Attualmente, l'uscita di un validatore e il [prelievo degli ETH in staking](/staking/withdrawals/) è un'operazione del livello di consenso che richiede una chiave del validatore attiva, la stessa chiave BLS utilizzata dal validatore per eseguire compiti attivi come le attestazioni. Le credenziali di prelievo sono una chiave fredda separata che riceve lo stake in uscita ma non può attivare l'uscita. L'unico modo per gli staker di uscire è inviare un messaggio speciale alla rete della Beacon Chain firmato utilizzando la chiave del validatore attiva. Questo è limitante negli scenari in cui le credenziali di prelievo e la chiave del validatore sono detenute da entità diverse o quando la chiave del validatore viene persa.
+Prima di Pectra, l'uscita di un validatore e il [prelievo degli ETH in staking](/staking/withdrawals/) era un'operazione del livello di consenso che richiedeva una chiave del validatore attiva, la stessa chiave BLS utilizzata dal validatore per eseguire compiti attivi come le attestazioni. Le credenziali di prelievo sono una chiave fredda separata che riceve lo stake in uscita ma non può attivare l'uscita. L'unico modo per gli staker di uscire era inviare un messaggio speciale alla rete della Beacon Chain firmato utilizzando la chiave del validatore attiva. Questo era limitante negli scenari in cui le credenziali di prelievo e la chiave del validatore sono detenute da entità diverse o quando la chiave del validatore viene persa.
 
-L'[EIP-7002](https://eips.ethereum.org/EIPS/eip-7002) introduce un nuovo contratto che può essere utilizzato per attivare l'uscita utilizzando le credenziali di prelievo del livello di esecuzione. Gli staker saranno in grado di far uscire il proprio validatore chiamando una funzione in questo contratto speciale senza la necessità della loro chiave di firma del validatore o dell'accesso alla Beacon Chain. È importante sottolineare che l'abilitazione dei prelievi dei validatori onchain consente protocolli di staking con assunzioni di fiducia ridotte nei confronti degli operatori dei nodi.
+L'[EIP-7002](https://eips.ethereum.org/EIPS/eip-7002) introduce un nuovo contratto che può essere utilizzato per attivare l'uscita utilizzando le credenziali di prelievo del livello di esecuzione. Gli staker possono far uscire il proprio validatore chiamando una funzione in questo contratto speciale senza la necessità della loro chiave di firma del validatore o di alcun accesso alla Beacon Chain. È importante sottolineare che l'abilitazione dei prelievi dei validatori onchain consente protocolli di staking con assunzioni di fiducia ridotte nei confronti degli operatori dei nodi.
 
 ### Depositi dei validatori onchain {#6110}
 
-I depositi dei validatori sono attualmente elaborati da [eth1data poll](https://eth2book.info/capella/part2/deposits-withdrawals/deposit-processing/), che è una funzione sulla Beacon Chain che recupera i dati dal livello di esecuzione. È una sorta di debito tecnico dei tempi precedenti a The Merge, quando la Beacon Chain era una rete separata e doveva preoccuparsi delle riorganizzazioni della Prova di lavoro (PoW). 
+Prima di Pectra, i depositi dei validatori venivano elaborati da [eth1data poll](https://eth2book.info/capella/part2/deposits-withdrawals/deposit-processing/), che è una funzione sulla Beacon Chain che recupera i dati dal livello di esecuzione. Era una sorta di debito tecnico dei tempi precedenti a The Merge, quando la Beacon Chain era una rete separata e doveva preoccuparsi delle riorganizzazioni della Prova di lavoro. 
 
 L'[EIP-6110](https://eips.ethereum.org/EIPS/eip-6110) è un nuovo modo di consegnare i depositi dall'esecuzione al livello di consenso, che consente un'elaborazione istantanea con minore complessità di implementazione. È un modo più sicuro di gestire i depositi nativo dell'Ethereum unito. Aiuta anche a rendere il protocollo a prova di futuro perché non richiede depositi storici per avviare il nodo, il che è necessario per la scadenza della cronologia.
 
@@ -75,9 +75,9 @@ Il nuovo precompilato aggiunge la capacità per ogni sviluppatore di eseguire in
 
 ### Fornire gli hash dei blocchi storici dallo stato {#2935}
 
-L'EVM attualmente fornisce il codice operativo (opcode) `BLOCKHASH` che consente agli sviluppatori di contratti di recuperare l'hash di un blocco direttamente nel livello di esecuzione. Tuttavia, questo è limitato solo agli ultimi 256 blocchi e potrebbe diventare problematico per i client senza stato in futuro.
+La EVM attualmente fornisce l'opcode `BLOCKHASH` che consente agli sviluppatori di contratti di recuperare l'hash di un blocco direttamente nel livello di esecuzione. Tuttavia, questo è limitato solo agli ultimi 256 blocchi e potrebbe diventare problematico per i client stateless in futuro.
 
-L'[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) crea un nuovo contratto di sistema che può fornire gli ultimi 8192 hash dei blocchi come slot di archiviazione. Questo aiuta a rendere il protocollo a prova di futuro per l'esecuzione senza stato e diventa più efficiente quando verranno adottati i verkle trie. Tuttavia, a parte questo, i rollup possono trarne vantaggio fin da subito, poiché possono interrogare direttamente il contratto con una finestra storica più lunga.
+L'[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) crea un nuovo contratto di sistema che può fornire gli hash degli ultimi 8192 blocchi come slot di archiviazione. Questo aiuta a rendere il protocollo a prova di futuro per l'esecuzione stateless. Tuttavia, a parte questo, i rollup possono trarne vantaggio fin da subito, poiché possono interrogare il contratto direttamente con una finestra storica più lunga.
 
 ### Spostare l'indice del comitato fuori dall'Attestazione {#7549}
 
@@ -106,7 +106,7 @@ Sì, l'aggiornamento Pectra richiede aggiornamenti sia ai [client di esecuzione 
 - **Nessuna azione richiesta per i tuoi ETH**: A seguito dell'aggiornamento Pectra di Ethereum, non è necessario convertire o aggiornare i tuoi ETH. I saldi del tuo account rimarranno gli stessi e gli ETH che detieni attualmente rimarranno accessibili nella loro forma esistente dopo l'hard fork.
 - **Attenzione alle truffe!** <Emoji text="⚠️" /> **chiunque ti istruisca ad "aggiornare" i tuoi ETH sta cercando di truffarti.** Non c'è nulla che tu debba fare in relazione a questo aggiornamento. I tuoi asset rimarranno completamente inalterati. Ricorda, rimanere informati è la migliore difesa contro le truffe.
 
-[Maggiori informazioni su come riconoscere ed evitare le truffe](/security/)
+[Maggiori informazioni su come riconoscere ed evitare le truffe](/security/scams/)
 
 ## Preferisci imparare visivamente? {#visual-learner}
 

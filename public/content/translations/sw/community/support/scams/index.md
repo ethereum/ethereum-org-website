@@ -12,20 +12,31 @@ Utapeli wa sarafu-fiche unalenga watu wa viwango vyote vya uzoefu, ikiwa ni pamo
 <AlertContent>
 <AlertDescription>
 
-**Hakuna anayeweza kubatilisha miamala ya mnyororo wa vitalu.** Ikiwa mtu atawasiliana nawe akidai anaweza kurejesha fedha zako kwa malipo, karibu kila mara huo ni utapeli wa pili. Tazama [utapeli wa urejeshaji](#scam-types) hapa chini.
+**Hakuna anayeweza kubatilisha miamala ya mnyororo wa vitalu.** Ikiwa mtu atawasiliana nawe akidai anaweza kurejesha fedha zako kwa malipo, karibu kila mara huo ni utapeli wa pili. Tazama [utapeli wa urejeshaji](#recovery-scams) hapa chini.
 
 </AlertDescription>
 </AlertContent>
 </Alert>
 
+## Nini kilitokea? {#what-happened}
+
+- [Nilituma kripto kwa tapeli, au nilisaini kitu ambacho sikupaswa kusaini](#secure-assets)
+- [Akaunti yangu ya ubadilishaji ilidukuliwa, au siwezi kutoa fedha zangu](#exchanges)
+- [Nilinunua tokeni isiyo na thamani au ambayo siwezi kuiuza](#worthless-tokens)
+- [Nilinunua ETH au tokeni za mtandao wa majaribio](#testnet-tokens)
+- [Kuna mtu anajitolea kurejesha fedha zangu](#recovery-scams)
+
 ## Linda mali zako zilizosalia {#secure-assets}
 
-Ikiwa uliwasiliana na tapeli au unashuku mkoba wako umeingiliwa, chukua hatua hizi mara moja:
+Ikiwa uliwasiliana na tapeli au unashuku mkoba wako umeingiliwa, chukua hatua hizi mara moja. Ikiwa akaunti yako haina kitu, usitume ETH kwake ili kulipa ada: akaunti iliyoingiliwa inaweza kuwekwa ili kuchukua chochote kinachofika papo hapo.
 
-1. **Hamisha fedha zilizosalia** kwenye mkoba mpya, salama ambao tapeli hana ufikiaji nao
-2. **Batilisha idhini za tokeni.** Matapeli mara nyingi hukuhadaa ili uidhinishe matumizi ya tokeni yasiyo na kikomo. Kubatilisha ruhusa hizi kunazuia mkoba wako kuendelea kumalizwa
+1. **Hamisha fedha zilizosalia** kwenye mkoba mpya wenye **kirai kipya cha kurejesha**, ulioundwa kwenye kifaa unachokiamini. Akaunti mpya ndani ya mkoba huo huo si salama
+2. **Batilisha idhini za tokeni.** Matapeli mara nyingi hukuhadaa kuidhinisha matumizi ya tokeni bila kikomo. Kubatilisha ruhusa hizi huzuia mkoba wako kuendelea kumalizwa. Ikiwa kirai chako cha kurejesha au ufunguo wa siri ulifichuliwa, ruka hatua hii: tapeli anaweza kuhamisha tokeni zako moja kwa moja, kwa hivyo chukulia akaunti hiyo kama iliyopotea
 3. **Badilisha nywila** kwenye akaunti zozote za ubadilishaji ambazo zinaweza kuunganishwa
 4. **Washa uthibitishaji wa hatua mbili (2FA)** kwenye akaunti zote zinazohusiana na kripto
+5. **Angalia ikiwa akaunti yako imeunganishwa na msimbo wa mtu mwingine.** Matapeli wanaweza kukuhadaa kusaini "ukaimishaji wa akaunti" unaowaruhusu kudhibiti akaunti yako. [Angalia kama ipo na uiondoe](/guides/how-to-check-and-remove-eip-7702-delegation/) ikiwa hukuiweka wewe mwenyewe. Kama ilivyo kwa kubatilisha, hii inasaidia tu ikiwa kirai chako cha kurejesha bado kiko salama
+
+Ikiwa fedha zinamalizwa sasa hivi, [SEAL 911](https://securityalliance.org/our-work/seal-911) inakuunganisha na watafiti wa usalama wa kujitolea ambao hujibu udukuzi unaoendelea. Wafikie tu kupitia tovuti yao rasmi, kwani matapeli hujifanya kama wasaidizi wa urejeshaji pia.
 
 ### Jinsi ya kubatilisha idhini za tokeni {#revoke-approvals}
 
@@ -41,6 +52,36 @@ Tumia zana hizi kuangalia na kubatilisha idhini:
   Mwongozo wa hatua kwa hatua: Jinsi ya kubatilisha ufikiaji wa tokeni
 </DocLink>
 
+## Ikiwa unatumia ubadilishaji uliowekwa kati {#exchanges}
+
+Mabadilishano kama Coinbase, Kraken au Binance hushikilia kripto kwa niaba yako. Tofauti na mkoba unaoudhibiti, wakati mwingine wanaweza kufungia au kurejesha fedha ambazo bado ziko ndani ya jukwaa lao, kwa hivyo wasiliana nao haraka.
+
+- **Ikiwa akaunti yako ya ubadilishaji ilidukuliwa,** wasiliana na timu ya usaidizi ya ubadilishaji mara moja, lakini tu kupitia tovuti au programu yake rasmi. Akaunti feki za usaidizi kwenye mitandao ya kijamii na katika matangazo ya utafutaji hulenga watu walio katika hali hii haswa. Kisha badilisha nywila yako, weka uthibitishaji wa hatua mbili tena, na uangalie anwani za utoaji, funguo za API au vifaa usivyovitambua
+- **Ikiwa ulituma kripto kutoka kwenye ubadilishaji kwenda kwa tapeli,** ubadilishaji hauwezi kubatilisha utoaji. Ripoti kwa ubadilishaji na kwa vyombo vya sheria hata hivyo. Ikiwa fedha zilitua kwenye ubadilishaji mwingine, ubadilishaji huo unaweza kuzifungia
+- **Ikiwa "jukwaa" halikuruhusu kutoa** isipokuwa ulipe ada, kodi au amana kwanza, huo ni utapeli. Acha kutuma pesa. Mabadilishano halisi hukata ada kutoka kwenye salio lako; kamwe hawakuombi utume zaidi kwanza
+- **Ikiwa ubadilishaji utafungwa au kufungia utoaji,** kurudisha pesa kwa kawaida hupitia mchakato rasmi wa kisheria, kama vile dai la kufilisika. Matapeli hutuma barua pepe feki za "dai fedha zako" zinazoonyesha jina la ubadilishaji lakini zinatoka kwenye anwani tofauti, kwa hivyo angalia anwani kamili ya barua pepe ya mtumaji, sio jina tu, na ufuate tu viungo kutoka kwenye tovuti rasmi ya ubadilishaji au msimamizi aliyeteuliwa na mahakama
+
+## Ikiwa ulinunua tokeni isiyo na thamani {#worthless-tokens}
+
+Mtu yeyote anaweza kuunda tokeni, kuipa jina lolote na kuifanya ionekane ya thamani, ikiwa ni pamoja na nakala ya tokeni halisi. Ikiwa ulinunua moja ambayo ilishuka hadi sifuri, haiwezi kuuzwa au ikawa feki:
+
+- **Usitume pesa zaidi** au kuidhinisha chochote ili "kuifungua" au kuiuza. Tokeni zilizojengwa ili muundaji pekee ndiye anayeweza kuuza ni mtego wa kawaida
+- **Puuza tokeni ambazo hukutarajia.** Ikiwa moja ilifika kwenye mkoba wako, usitembelee viungo vilivyo katika jina lake au kujaribu kuiuza
+- **Angalia anwani ya mkataba** dhidi ya ile iliyoorodheshwa kwenye tovuti rasmi ya mradi kabla hujanunua chochote tena
+- **Ripoti anwani ya mkataba ya tokeni** kwenye Chainabuse au Etherscan ili kuonya wengine
+
+Hasara kutokana na tokeni kupoteza thamani kwa kawaida haziwezi kurejeshwa, na waundaji wasiojulikana ambao hutelekeza mradi na pesa za wawekezaji ("rug pull") mara chache hukamatwa.
+
+<DocLink href="/guides/how-to-id-scam-tokens/">
+  Jinsi ya kutambua tokeni za utapeli
+</DocLink>
+
+## Ikiwa ulinunua ETH au tokeni za mtandao wa majaribio {#testnet-tokens}
+
+Mitandao ya majaribio ni mitandao ya mazoezi kwa wasanidi programu. ETH na tokeni zao, kama vile Sepolia ETH, zinakusudiwa kuwa za bure na **hazina thamani halisi**. Ikiwa mtu alikuuzia tokeni za mtandao wa majaribio kana kwamba ni halisi, au aliahidi kuzibadilisha kuwa ETH halisi, huo ulikuwa utapeli.
+
+Ikiwa mkoba wako unaonyesha salio ambalo hukutarajia, angalia uko kwenye mtandao gani. Wasanidi programu wanaohitaji ETH ya mtandao wa majaribio wanaweza kuipata bure kutoka kwenye [faucets](/developers/docs/networks/#sepolia).
+
 ## Ripoti anwani na tovuti za utapeli {#report}
 
 Kuripoti husaidia kuonya watumiaji wengine na kunaweza kusaidia uchunguzi wa vyombo vya sheria. Andika kila kitu: heshi za muamala, anwani za mkoba, picha za skrini, na mawasiliano yoyote na tapeli.
@@ -55,13 +96,13 @@ Kuripoti husaidia kuonya watumiaji wengine na kunaweza kusaidia uchunguzi wa vyo
 
 - [PhishTank](https://phishtank.org/): wasilisha na uthibitishe URL za kuhadaa ili kupata maelezo ya kibinafsi (phishing)
 - [Kuvinjari Salama kwa Google](https://safebrowsing.google.com/safebrowsing/report_phish/): ripoti tovuti za kuhadaa kwa Google ili zizuiwe kwenye Chrome na vivinjari vingine
-- [Netcraft](https://report.netcraft.com/report/mistake): ripoti tovuti hasidi na za ulaghai
+- [Netcraft](https://report.netcraft.com/report): ripoti tovuti hasidi na za ulaghai
 - Ripoti moja kwa moja kwenye jukwaa la mitandao ya kijamii ambapo utapeli ulitokea (Twitter/X, Discord, Telegram zote zina vipengele vya kuripoti)
 
 ### Ripoti kwa vyombo vya sheria {#report-law-enforcement}
 
 - **Marekani:** [Kituo cha Malalamiko ya Uhalifu wa Mtandaoni cha FBI (IC3)](https://www.ic3.gov/)
-- **Uingereza:** [Action Fraud](https://www.actionfraud.police.uk/)
+- **Uingereza:** [Ripoti Ulaghai](https://www.reportfraud.police.uk/) (Uingereza, Wales na Ireland ya Kaskazini; huko Scotland, piga simu kwa Polisi wa Scotland kwa 101)
 - **Umoja wa Ulaya:** [Europol](https://www.europol.europa.eu/report-a-crime)
 - **Nchi nyingine:** wasilisha ripoti kwa polisi wa eneo lako. Ulaghai wa sarafu-fiche ni uhalifu katika mamlaka nyingi
 
@@ -82,47 +123,7 @@ Kwa sababu Ethereum imegatuliwa, hakuna mamlaka kuu inayoweza kubatilisha miamal
 
 Kuripoti bado ni muhimu. Ripoti husaidia vyombo vya sheria kufuatilia mitandao ya ulaghai iliyopangwa, na kuripoti anwani kwenye Chainabuse na Etherscan huonya waathiriwa watarajiwa wa baadaye.
 
-## Aina za utapeli za kuangalia {#scam-types}
-
-<ExpandableCard
-title="Ulaghai wa kugawa zawadi na airdrop"
-contentPreview="Hakuna mtu anayegawa ETH bure. Ofa hizi kila wakati ni ulaghai."
-eventCategory="SupportScamPage"
-eventName="clicked giveaway scam"
->
-
-Matapeli huunda zawadi feki wakiahidi kuzidisha ETH yako au kukupa tokeni za bure. Mara nyingi wao hujifanya kuwa watu mashuhuri kama Vitalik Buterin. Ikiwa utatuma ETH kwa anwani ya "zawadi", hutapokea chochote.
-
-**Kumbuka:** Vitalik na watu wengine mashuhuri hawatakuuliza kamwe uwatumie ETH.
-
-[Zaidi kuhusu utapeli wa kawaida](/security/#common-scams)
-
-</ExpandableCard>
-
-<ExpandableCard
-title="Uigaji na usaidizi feki"
-contentPreview="Hakuna mtu kutoka Ethereum au ethereum.org atakayewahi kuwasiliana nawe kwanza."
-eventCategory="SupportScamPage"
-eventName="clicked impersonation scam"
->
-
-Matapeli hujifanya kuwa wanachama wa timu ya Ethereum, wasimamizi, au mawakala wa usaidizi kwenye Discord, Telegram, na mitandao ya kijamii. Wanaweza kukutumia ujumbe wa moja kwa moja wakitoa msaada au kudai kuna tatizo na akaunti yako.
-
-**Kumbuka:**
-
-- Hakuna "timu ya usaidizi ya Ethereum"
-- Wasimamizi wa kweli hawatakutumia ujumbe wa moja kwa moja (DM) kwanza
-- Kamwe usishiriki kirai cha mbegu chako au funguo za kibinafsi na mtu yeyote, kwa sababu yoyote
-- Kamwe usibofye viungo vilivyotumwa katika jumbe ambazo hukuomba
-
-</ExpandableCard>
-
-<ExpandableCard
-title="Ulaghai wa urejeshaji"
-contentPreview="Baada ya kulaghaiwa, jihadhari na 'wataalamu feki wa kurejesha kripto.'"
-eventCategory="SupportScamPage"
-eventName="clicked recovery scam"
->
+## Jihadhari na utapeli wa urejeshaji {#recovery-scams}
 
 Utapeli wa urejeshaji unalenga hasa watu ambao tayari wamepoteza fedha. Matapeli hufuatilia mitandao ya kijamii kwa watu wanaozungumza kuhusu kutapeliwa, kisha huwafikia wakijifanya kama "wachunguzi wa mnyororo wa vitalu" au "wataalamu wa kurejesha kripto."
 
@@ -130,30 +131,10 @@ Wanaahidi kufuatilia na kurejesha kripto yako iliyoibiwa kwa ada ya mapema. Baad
 
 **Hakuna huduma halali inayoweza kubatilisha miamala ya mnyororo wa vitalu.** Yeyote anayeahidi hili anadanganya. Huu ni mojawapo ya utapeli wa ufuatiliaji wa kawaida sana.
 
-</ExpandableCard>
+## Jifunze kutambua utapeli mwingine {#scam-types}
 
-<ExpandableCard
-title="Tovuti za hadaa na programu feki"
-contentPreview="Tovuti za ulaghai huiga mikoba na masoko halisi ya ubadilishanaji ili kuiba vitambulisho vyako."
-eventCategory="SupportScamPage"
-eventName="clicked phishing scam"
->
+Matapeli hutumia tena mbinu zilezile chache, kuanzia zawadi feki na waigaji hadi mitego ya sahihi. Kujifunza kuzihusu ndiyo njia bora ya kuepuka kulengwa tena.
 
-Tovuti za kuhadaa ili kupata maelezo ya kibinafsi (phishing) zinaonekana sawa na programu halisi za mkoba, ubadilishaji, au majukwaa ya fedha zilizogatuliwa (DeFi). Zinakuhadaa ili uweke kirai cha mbegu chako au kuunganisha mkoba wako, kisha zinamaliza fedha zako.
-
-**Jilinde:**
-
-- Kila mara thibitisha URL kabla ya kuunganisha mkoba wako
-- Weka alama kwenye tovuti rasmi unazotumia mara kwa mara
-- Kamwe usiweke kirai cha mbegu chako kwenye tovuti yoyote. Programu halali haziulizi kamwe
-- Tumia [PhishTank](https://phishtank.org/) kuangalia URL zinazotiliwa shaka
-
-<DocLink href="/guides/how-to-id-scam-tokens/">
-  Jinsi ya kutambua tokeni za utapeli
-</DocLink>
-
-</ExpandableCard>
-
-<DocLink href="/security/">
-  Mwongozo kamili wa usalama wa Ethereum na kuzuia utapeli
+<DocLink href="/security/scams/">
+  Jinsi ya kutambua utapeli wa kripto
 </DocLink>

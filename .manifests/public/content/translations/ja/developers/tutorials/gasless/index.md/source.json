@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/developers/tutorials/gasless/index.md",
   "generatedAt": "2026-06-30T00:05:11.369Z",
-  "rootHash": "a2c953b7b7f5",
+  "rootHash": "afd18f3c733e",
   "tree": {
-    "contentHash": "c767bc6e858d",
-    "anchorHash": "a833c7e61b56",
+    "contentHash": "0440c133aae0",
+    "anchorHash": "d15f497d038c",
     "children": {
       "frontmatter:title": {
         "contentHash": "eaacfeb39efe",
@@ -52,8 +52,8 @@
         "anchorHash": "94e6f02a5aca"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "e08ccc6bcb8f"
+        "contentHash": "e08ccc6bcb8f",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",

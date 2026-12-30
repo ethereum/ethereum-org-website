@@ -1101,7 +1101,7 @@ Menghasilkan dan mengembalikan perkiraan berapa banyak gas yang diperlukan untuk
 
 **Parameter**
 
-Lihat parameter [eth_call](#eth-call), kecuali bahwa semua properti bersifat opsional. Jika tidak ada batas gas yang ditentukan, geth menggunakan batas gas blok dari blok yang tertunda sebagai batas atas. Akibatnya, perkiraan yang dikembalikan mungkin tidak cukup untuk mengeksekusi panggilan/transaksi ketika jumlah gas lebih tinggi dari batas gas blok yang tertunda.
+Lihat parameter [eth_call](#eth-call), kecuali bahwa semua properti bersifat opsional. Jika tidak ada batas gas yang ditentukan, batas atasnya adalah batas gas dari blok yang dipilih (`latest` ketika tidak ada blok yang diberikan), yang selanjutnya dibatasi oleh batas gas per transaksi protokol apa pun (seperti 2^24 dari [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) sejak Fusaka), batas gas RPC node, dan, jika harga gas diberikan, apa yang dapat dibayar oleh saldo pengirim. Akibatnya, estimasi yang dikembalikan mungkin tidak cukup untuk mengeksekusi panggilan/transaksi ketika membutuhkan lebih banyak gas daripada batas tersebut.
 
 **Mengembalikan**
 

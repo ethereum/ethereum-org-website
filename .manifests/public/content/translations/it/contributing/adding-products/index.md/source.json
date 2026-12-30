@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/contributing/adding-products/index.md",
   "generatedAt": "2026-06-08T07:48:51.012Z",
-  "rootHash": "a447e9d5923d",
+  "rootHash": "543b8f4afcb8",
   "tree": {
-    "contentHash": "b38b33a9cab9",
-    "anchorHash": "c805701262ba",
+    "contentHash": "fdaaaabc77a2",
+    "anchorHash": "82bf693a0c86",
     "children": {
       "frontmatter:title": {
         "contentHash": "1557c0c94091",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "2b0088c852a3"
+        "contentHash": "2b0088c852a3",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "00d603041632",

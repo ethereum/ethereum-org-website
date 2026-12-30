@@ -12,29 +12,31 @@ lang: fr
 published: 2024-06-29
 ---
 
-Vous avez écrit une nouvelle application décentralisée (dapp) incroyable. Vous avez même écrit une [interface utilisateur](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) pour celle-ci. Mais maintenant, vous craignez que quelqu'un tente de la censurer en mettant hors ligne votre interface utilisateur, qui n'est qu'un simple serveur dans le cloud. Dans ce tutoriel, vous apprendrez comment éviter la censure en hébergeant votre interface utilisateur sur le **[système de fichiers interplanétaire (IPFS)](https://docs.ipfs.tech/)** afin que toute personne intéressée puisse l'épingler sur un serveur pour un accès futur.
+Vous avez écrit une nouvelle dapp incroyable. Vous avez même écrit une [interface utilisateur](/developers/tutorials/creating-a-wagmi-ui-for-your-contract/) pour celle-ci. Mais maintenant, vous craignez que quelqu'un tente de la censurer en faisant tomber votre interface utilisateur, qui n'est qu'un serveur dans le cloud. Dans ce tutoriel, vous apprendrez comment éviter la censure en plaçant votre interface utilisateur sur le **[système de fichiers interplanétaire (IPFS)](https://docs.ipfs.tech/)** afin que toute personne intéressée puisse l'épingler sur un serveur pour un accès futur.
 
-Vous pourriez utiliser un service tiers tel que [Fleek](https://resources.fleek.xyz/docs/) pour faire tout le travail. Ce tutoriel s'adresse aux personnes qui souhaitent en faire suffisamment pour comprendre ce qu'elles font, même si cela demande plus de travail.
+Vous pourriez utiliser un service d'hébergement tiers pour faire tout le travail. Ce tutoriel s'adresse aux personnes qui veulent en faire assez pour comprendre ce qu'elles font, même si cela demande plus de travail.
 
 ## Commencer localement {#getting-started-locally}
 
-Il existe de multiples [fournisseurs IPFS tiers](https://docs.ipfs.tech/how-to/work-with-pinning-services/#use-a-third-party-pinning-service), mais il est préférable de commencer par exécuter IPFS localement pour faire des tests.
+Il existe plusieurs [fournisseurs IPFS tiers](https://docs.ipfs.tech/how-to/work-with-pinning-services/#use-a-third-party-pinning-service), mais il est préférable de commencer par exécuter IPFS localement pour les tests.
 
 1. Installez l'[interface utilisateur IPFS](https://docs.ipfs.tech/install/ipfs-desktop/#install-instructions).
 
-2. Créez un répertoire avec votre site web. Si vous utilisez [Vite](https://vite.dev/), utilisez cette commande :
+2. Créez un répertoire avec votre site web. Si vous utilisez [Vite](https://vite.dev/), compilez le site avec des chemins de ressources relatifs. Les passerelles servent votre site sous `/ipfs/<CID>/`, donc les chemins absolus par défaut (`/assets/...`) ne se chargeraient pas. Exécutez cette commande dans votre projet Vite :
 
    ```sh
-   pnpm vite build
+   pnpm vite build --base=./
    ```
 
-3. Dans IPFS Desktop, cliquez sur **Import > Folder** (Importer > Dossier) et sélectionnez le répertoire que vous avez créé à l'étape précédente.
+   La sortie se trouve dans le répertoire `dist`. Alternativement, définissez `base: './'` dans `vite.config.ts`.
 
-4. Sélectionnez le dossier que vous venez de téléverser et cliquez sur **Rename** (Renommer). Donnez-lui un nom plus significatif.
+3. Dans IPFS Desktop, cliquez sur **Import > Folder** et sélectionnez le répertoire que vous avez créé à l'étape précédente.
 
-5. Sélectionnez-le à nouveau et cliquez sur **Share link** (Partager le lien). Copiez l'URL dans le presse-papiers. Le lien sera similaire à `https://ipfs.io/ipfs/QmaCuQ7yN6iyBjLmLGe8YiFuCwnePoKfVu6ue8vLBsLJQJ`.
+4. Sélectionnez le dossier que vous venez de télécharger et cliquez sur **Rename**. Donnez-lui un nom plus significatif.
 
-6. Cliquez sur **Status** (Statut). Développez l'onglet **Advanced** (Avancé) pour voir l'adresse de la passerelle. Par exemple, sur mon système, l'adresse est `http://127.0.0.1:8080`.
+5. Sélectionnez-le à nouveau et cliquez sur **Share link**. Copiez l'URL dans le presse-papiers. Le lien sera similaire à `https://ipfs.io/ipfs/QmaCuQ7yN6iyBjLmLGe8YiFuCwnePoKfVu6ue8vLBsLJQJ`. Les passerelles publiques telles que `ipfs.io` sont limitées en débit et peuvent bloquer certains contenus, utilisez donc votre passerelle locale pour les tests.
+
+6. Cliquez sur **Status**. Développez l'onglet **Advanced** pour voir l'adresse de la passerelle. Par exemple, sur mon système, l'adresse est `http://127.0.0.1:8080`.
 
 7. Combinez le chemin de l'étape du lien avec l'adresse de la passerelle pour trouver votre adresse. Par exemple, pour l'exemple ci-dessus, l'URL est `http://127.0.0.1:8080/ipfs/QmaCuQ7yN6iyBjLmLGe8YiFuCwnePoKfVu6ue8vLBsLJQJ`. Ouvrez cette URL dans un navigateur pour voir votre site.
 
@@ -42,7 +44,7 @@ Il existe de multiples [fournisseurs IPFS tiers](https://docs.ipfs.tech/how-to/w
 
 Vous pouvez donc maintenant utiliser IPFS pour servir des fichiers localement, ce qui n'est pas très excitant. L'étape suivante consiste à les rendre disponibles pour le monde entier lorsque vous êtes hors ligne.
 
-Il existe un certain nombre de [services d'épinglage](https://docs.ipfs.tech/concepts/persistence/#pinning-services) bien connus. Choisissez-en un. Quel que soit le service que vous utilisez, vous devez créer un compte et lui fournir l'**identifiant de contenu (CID)** présent dans votre IPFS Desktop.
+Il existe un certain nombre de [services d'épinglage](https://docs.ipfs.tech/concepts/persistence/#pinning-services) bien connus. Choisissez-en un. Quel que soit le service que vous utilisez, vous devez créer un compte et lui fournir l'**identifiant de contenu (CID)** dans votre IPFS Desktop.
 
 Personnellement, j'ai trouvé que [4EVERLAND](https://docs.4everland.org/storage/4ever-pin/guides) était le plus facile à utiliser. Voici les instructions pour l'utiliser :
 
@@ -50,29 +52,29 @@ Personnellement, j'ai trouvé que [4EVERLAND](https://docs.4everland.org/storage
 
 2. Dans la barre latérale gauche, cliquez sur **Storage > 4EVER Pin**.
 
-3. Cliquez sur **Upload > Selected CID**. Donnez un nom à votre contenu et fournissez le CID provenant d'IPFS Desktop. Actuellement, un CID est une chaîne de caractères qui commence par `Qm` suivie de 44 lettres et chiffres qui représentent un hash [encodé en base-58](https://medium.com/bootdotdev/base64-vs-base58-encoding-c25553ff4524), tel que `QmaCuQ7yN6iyBjLmLGe8YiFuCwnePoKfVu6ue8vLBsLJQJ`, mais [cela est susceptible de changer](https://docs.ipfs.tech/concepts/content-addressing/#version-1-v1).
+3. Cliquez sur **Upload > Selected CID**. Donnez un nom à votre contenu et fournissez le CID depuis IPFS Desktop. Un CID est soit un CID de version 0, qui commence par `Qm` (par exemple, `QmaCuQ7yN6iyBjLmLGe8YiFuCwnePoKfVu6ue8vLBsLJQJ`), soit un [CID de version 1](https://docs.ipfs.tech/concepts/content-addressing/#version-1-v1), qui commence généralement par `bafy` (par exemple, `bafybeifqka2odrne5b6l5guthqvbxu4pujko2i6rx2zslvr3qxs6u5o7im`).
 
-4. Le statut initial est **Queued** (En file d'attente). Rechargez la page jusqu'à ce qu'il passe à **Pinned** (Épinglé).
+4. Le statut initial est **Queued**. Rechargez jusqu'à ce qu'il passe à **Pinned**.
 
 5. Cliquez sur votre CID pour obtenir le lien. Vous pouvez voir mon application [ici](https://bafybeifqka2odrne5b6l5guthqvbxu4pujko2i6rx2zslvr3qxs6u5o7im.ipfs.dweb.link/).
 
-6. Vous devrez peut-être activer votre compte pour qu'il reste épinglé pendant plus d'un mois. L'activation du compte coûte environ 1 $. Si vous l'avez fermé, déconnectez-vous puis reconnectez-vous pour qu'on vous demande de l'activer à nouveau.
+6. Les comptes gratuits ont un stockage et une durée d'épinglage limités. Consultez la [tarification de 4EVERLAND](https://docs.4everland.org/get-started/billing-and-pricing) pour connaître les conditions actuelles.
 
 ## Utilisation depuis IPFS {#using-from-ipfs}
 
 À ce stade, vous disposez d'un lien vers une passerelle centralisée qui sert votre contenu IPFS. En bref, votre interface utilisateur est peut-être un peu plus sûre, mais elle n'est toujours pas résistante à la censure. Pour une véritable résistance à la censure, les utilisateurs doivent utiliser IPFS [directement depuis un navigateur](https://docs.ipfs.tech/install/ipfs-companion/#prerequisites).
 
-Une fois que vous l'avez installé (et qu'IPFS Desktop fonctionne), vous pouvez aller sur [/ipfs/`<CID>`](https://any.site/ipfs/bafybeifqka2odrne5b6l5guthqvbxu4pujko2i6rx2zslvr3qxs6u5o7im) sur n'importe quel site et vous obtiendrez ce contenu, servi de manière décentralisée.
+Une fois que vous l'avez installé (et que l'IPFS de bureau fonctionne), vous pouvez aller sur `/ipfs/<CID>` sur n'importe quelle passerelle (par exemple, `http://127.0.0.1:8080/ipfs/<CID>`) et vous obtiendrez ce contenu, servi de manière décentralisée.
 
 ## Inconvénients {#drawbacks}
 
-Vous ne pouvez pas supprimer de manière fiable des fichiers IPFS, donc tant que vous modifiez votre interface utilisateur, il est probablement préférable de la laisser centralisée, ou d'utiliser le [système de noms interplanétaire (IPNS)](https://docs.ipfs.tech/concepts/ipns/#mutability-in-ipfs), un système qui offre de la mutabilité par-dessus IPFS. Bien sûr, tout ce qui est mutable peut être censuré, dans le cas d'IPNS en faisant pression sur la personne possédant la clé privée à laquelle il correspond.
+Vous ne pouvez pas supprimer de manière fiable les fichiers IPFS, donc tant que vous modifiez votre interface utilisateur, il est probablement préférable de la laisser centralisée, ou d'utiliser le [système de noms interplanétaire (IPNS)](https://docs.ipfs.tech/concepts/ipns/#mutability-in-ipfs), un système qui fournit une mutabilité par-dessus IPFS. Bien sûr, tout ce qui est mutable peut être censuré, dans le cas d'IPNS en faisant pression sur la personne possédant la clé privée à laquelle il correspond.
 
-De plus, certains paquets ont des problèmes avec IPFS, donc si votre site web est très complexe, ce n'est peut-être pas une bonne solution. Et bien sûr, tout ce qui repose sur une intégration serveur ne peut pas être décentralisé simplement en ayant le côté client sur IPFS.
+De plus, certains paquets ont un problème avec IPFS, donc si votre site web est très compliqué, ce n'est peut-être pas une bonne solution. Et bien sûr, tout ce qui repose sur l'intégration de serveurs ne peut pas être décentralisé simplement en ayant le côté client sur IPFS.
 
 ## Découvrabilité via ENS {#discoverability}
 
-Si vous faites pointer un nom ENS (comme vitalik.eth) vers votre site web, il sera considéré comme une page web entièrement décentralisée et sera automatiquement épinglé par le service [dweb3.wtf](https://dweb3.wtf), ainsi que rendu consultable via le moteur de recherche [web3compass.net](https://web3compass.net), un peu comme le font DuckDuckGo, Brave Search ou Google pour le web traditionnel.
+Vous pouvez définir le [hash de contenu](https://docs.ens.domains/ensip/7) d'un nom ENS (comme vitalik.eth) sur votre CID IPFS. Les utilisateurs peuvent ensuite accéder à votre site via une passerelle compatible ENS telle que [eth.limo](https://eth.limo/) (par exemple, `https://vitalik.eth.limo`), ou directement dans les navigateurs qui résolvent les noms ENS. N'oubliez pas que la mise à jour du hash de contenu est une transaction onchain, donc chaque nouvelle version de votre interface utilisateur en nécessite une.
 
 ## Conclusion {#conclusion}
 

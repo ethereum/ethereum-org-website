@@ -13,6 +13,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel"
+import InlineLink from "@/components/ui/Link"
 
 import { cn } from "@/lib/utils/cn"
 import {
@@ -319,6 +320,18 @@ const ReleaseCarousel = () => {
                         )}
                       </p>
                     ) : null}
+
+                    {release.note && (
+                      <p className="mt-3 text-sm">
+                        {t.rich(release.note.key, {
+                          a: (chunks) => (
+                            <InlineLink href={release.note!.href}>
+                              {chunks}
+                            </InlineLink>
+                          ),
+                        })}
+                      </p>
+                    )}
                   </div>
 
                   <h3 className="text-h4">

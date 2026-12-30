@@ -88,7 +88,7 @@ Unatafuta masasisho ya itifaki ya baadaye? [Jifunze kuhusu masasisho yajayo kwen
 
 <NetworkUpgradeSummary name="pectra" />
 
-Sasisho la Prague-Electra ("Pectra") lilijumuisha maboresho kadhaa kwenye itifaki ya Ethereum yaliyolenga kuboresha uzoefu kwa watumiaji wote, mitandao ya tabaka la 2 (l2), waweka dhamana na waendeshaji wa nodi.
+Sasisho la Prague-Electra ("Pectra") lilijumuisha maboresho kadhaa kwenye itifaki ya Ethereum yaliyolenga kuboresha uzoefu kwa watumiaji wote, mitandao ya tabaka la 2 (L2), waweka dhamana na waendeshaji wa nodi.
 
 Uwekaji dhamana ulipata sasisho kwa akaunti za mthibitishaji zinazojilimbikiza, na udhibiti ulioboreshwa wa fedha zilizowekwa dhamana kwa kutumia anwani ya utoaji ya utekelezaji. EIP-7251 iliongeza salio tendaji la juu zaidi kwa mthibitishaji mmoja hadi 2048, na kuboresha ufanisi wa mtaji kwa waweka dhamana. EIP-7002 iliwezesha akaunti ya utekelezaji kuanzisha kwa usalama vitendo vya mthibitishaji, ikiwa ni pamoja na kujitoa, au kutoa sehemu ya fedha, kuboresha uzoefu kwa waweka dhamana wa ETH, huku ikisaidia kuimarisha uwajibikaji kwa waendeshaji wa nodi.
 
@@ -140,7 +140,7 @@ Ufanisi wa itifaki na maboresho ya usalama:
 
 Sasisho la Cancun lina seti ya maboresho kwenye _utekelezaji_ wa Ethereum yanayolenga kuboresha uwezo wa kuongezeka, sambamba na masasisho ya mwafaka ya Deneb.
 
-Hasa hii inajumuisha EIP-4844, inayojulikana kama **Proto-Danksharding**, ambayo inapunguza kwa kiasi kikubwa gharama ya uhifadhi wa data kwa mikusanyiko ya tabaka la 2 (l2). Hili linafikiwa kupitia kuanzishwa kwa "mablobu" ya data ambayo inawezesha mikusanyiko kuchapisha data kwenye Mtandao Mkuu kwa muda mfupi. Hii inasababisha ada za muamala kuwa chini sana kwa watumiaji wa mikusanyiko ya tabaka la 2 (l2).
+Hasa hii inajumuisha EIP-4844, inayojulikana kama **Proto-Danksharding**, ambayo inapunguza kwa kiasi kikubwa gharama ya uhifadhi wa data kwa mikusanyiko ya tabaka la 2 (L2). Hili linafikiwa kupitia kuanzishwa kwa "mablobu" ya data ambayo inawezesha mikusanyiko kuchapisha data kwenye Mtandao Mkuu kwa muda mfupi. Hii inasababisha ada za muamala kuwa chini sana kwa watumiaji wa mikusanyiko ya tabaka la 2 (L2).
 
 <ExpandableCard title="EIP za Cancun" contentPreview="Maboresho rasmi yaliyojumuishwa kwenye sasisho hili.">
 
@@ -155,10 +155,10 @@ Hasa hii inajumuisha EIP-4844, inayojulikana kama **Proto-Danksharding**, ambayo
 
 </ExpandableCard>
 
-- [Mikusanyiko ya tabaka la 2 (l2)](/layer-2/)
+- [Mikusanyiko ya tabaka la 2 (L2)](/layer-2/)
 - [Proto-Danksharding](/roadmap/scaling/#proto-danksharding)
 - [danksharding](/roadmap/danksharding/)
-- [Soma vipimo vya sasisho la Cancun](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/cancun.md)
+- [Soma vipimo vya sasisho la Cancun](https://ethereum.github.io/execution-specs/src/ethereum/forks/cancun/index.html)
 
 #### Muhtasari wa Deneb {#deneb-summary}
 
@@ -207,7 +207,7 @@ Sasisho la Shanghai lilileta utoaji wa uwekaji dhamana kwenye tabaka la utekelez
 
 </ExpandableCard>
 
-- [Soma vipimo vya sasisho la Shanghai](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/shanghai.md)
+- [Soma vipimo vya sasisho la Shanghai](https://ethereum.github.io/execution-specs/src/ethereum/forks/shanghai/index.html)
 
 #### Muhtasari wa Capella {#capella-summary}
 
@@ -232,7 +232,7 @@ Sasisho hili pia lilitoa utendaji wa kufagia akaunti kiotomatiki, ambao huchakat
 
 Sasisho la Paris lilianzishwa na mnyororo wa vitalu wa Uthibitisho wa Kazi kupita [jumla ya ugumu wa mwisho](/glossary/#terminal-total-difficulty) wa 58750000000000000000000. Hili lilitokea kwenye kitalu cha 15537393 mnamo tarehe 15 Septemba 2022, na kuanzisha sasisho la Paris kwenye kitalu kilichofuata. Paris ilikuwa mpito wa [Unganisho](/roadmap/merge/) - kipengele chake kikuu kilikuwa kuzima algoriti ya uchimbaji ya [Uthibitisho wa Kazi](/developers/docs/consensus-mechanisms/pow) na mantiki ya mwafaka inayohusiana na badala yake kuwasha [Uthibitisho wa Dau](/developers/docs/consensus-mechanisms/pos). Paris yenyewe ilikuwa sasisho kwa [wateja wa utekelezaji](/developers/docs/nodes-and-clients/#execution-clients) (sawa na Bellatrix kwenye tabaka la mwafaka) ambalo liliwawezesha kupokea maagizo kutoka kwa [wateja wao wa mwafaka](/developers/docs/nodes-and-clients/#consensus-clients) waliounganishwa. Hili lilihitaji seti mpya ya mbinu za ndani za API, zinazojulikana kwa pamoja kama [API ya Injini](https://github.com/ethereum/execution-apis/blob/main/src/engine/common.md), kuwezeshwa. Hili bila shaka lilikuwa sasisho muhimu zaidi katika historia ya Ethereum tangu [Homstedi](#homestead)!
 
-- [Soma vipimo vya sasisho la Paris](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/mainnet-upgrades/paris.md)
+- [Soma vipimo vya sasisho la Paris](https://ethereum.github.io/execution-specs/src/ethereum/forks/paris/index.html)
 
 <ExpandableCard title="EIP za Paris" contentPreview="Maboresho rasmi yaliyojumuishwa kwenye sasisho hili.">
 
@@ -324,7 +324,7 @@ Altair lilikuwa sasisho kuu la kwanza la mtandao ambalo lilikuwa na muda kamili 
 
 #### Muhtasari {#london-summary}
 
-Sasisho la London lilianzisha [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559), ambalo lilifanyia mabadiliko soko la ada ya muamala, pamoja na mabadiliko ya jinsi marejesho ya gesi yanavyoshughulikiwa na ratiba ya [Enzi ya Barafu](/glossary/#ice-age).
+Sasisho la London lilianzisha [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559), ambalo lilifanyia mabadiliko soko la ada ya muamala, pamoja na mabadiliko ya jinsi marejesho ya gesi yanavyoshughulikiwa na ratiba ya [Enzi ya Barafu](/glossary/#difficulty-bomb).
 
 #### Sasisho la London / EIP-1559 lilikuwa nini? {#eip-1559}
 
@@ -340,7 +340,7 @@ Utekelezaji wa [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) katika Sasish
 
 Video hii inaelezea EIP-1559 na faida inazoleta: [EIP-1559 Imefafanuliwa](https://www.youtube.com/watch?v=MGemhK9t44Q)
 
-- [Je, wewe ni msanidi wa programu tumizi iliyogatuliwa (dapp)? Hakikisha unasasisha maktaba na zana zako.](https://github.com/ethereum/execution-specs/blob/master/network-upgrades/london-ecosystem-readiness.md)
+- [Je, wewe ni msanidi wa programu tumizi iliyogatuliwa (dapp)? Hakikisha unasasisha maktaba na zana zako.](https://github.com/ethereum/pm/blob/master/Network-Upgrade-Archive/London/london-ecosystem-readinesss.md)
 - [Soma tangazo la Taasisi ya Ethereum](https://blog.ethereum.org/2021/07/15/london-mainnet-announcement)
 - [Soma ufafanuzi wa Ethereum Cat Herders](https://medium.com/ethereum-cat-herders/london-upgrade-overview-8eccb0041b41)
 
@@ -449,7 +449,7 @@ Mchepuo wa Istanbuli:
 
 - Iliboresha gharama ya [gesi](/glossary/#gas) kwa baadhi ya vitendo katika [EVM](/developers/docs/ethereum-stack/#ethereum-virtual-machine).
 - Iliboresha ustahimilivu dhidi ya mashambulizi ya kunyima huduma.
-- Ilifanya suluhu za [upanuzi wa tabaka la 2 (l2)](/developers/docs/scaling/#layer-2-scaling) zinazotegemea SNARKs na STARKs kuwa na utendaji bora zaidi.
+- Ilifanya suluhu za [upanuzi wa tabaka la 2 (L2)](/developers/docs/scaling/#layer-2-scaling) zinazotegemea SNARKs na STARKs kuwa na utendaji bora zaidi.
 - Iliwezesha Ethereum na Zcash kufanya kazi pamoja.
 - Iliruhusu mikataba kuanzisha kazi za ubunifu zaidi.
 
@@ -462,7 +462,7 @@ Mchepuo wa Istanbuli:
   <li><a href="https://eips.ethereum.org/EIPS/eip-1108">EIP-1108</a> – <em>kriptografia ya bei nafuu ili kuboresha gharama za [gesi](/glossary/#gas).</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-1344">EIP-1344</a> – <em>inailinda Ethereum dhidi ya mashambulizi ya kurudiwa kwa kuongeza <code>CHAINID</code> [msimbo wa operesheni](/developers/docs/ethereum-stack/#ethereum-virtual-machine).</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-1884">EIP-1884</a> – <em>kuboresha bei za gesi za msimbo wa operesheni kulingana na matumizi.</em></li>
-  <li><a href="https://eips.ethereum.org/EIPS/eip-2028">EIP-2028</a> – <em>inapunguza gharama ya data za mwito kuruhusu data zaidi katika vitalu – nzuri kwa [upanuzi wa tabaka la 2 (l2)](/developers/docs/scaling/#layer-2-scaling).</em></li>
+  <li><a href="https://eips.ethereum.org/EIPS/eip-2028">EIP-2028</a> – <em>inapunguza gharama ya data za mwito kuruhusu data zaidi katika vitalu – nzuri kwa [upanuzi wa tabaka la 2 (L2)](/developers/docs/scaling/#layer-2-scaling).</em></li>
   <li><a href="https://eips.ethereum.org/EIPS/eip-2200">EIP-2200</a> – <em>mabadiliko mengine ya bei ya gesi ya msimbo wa operesheni.</em></li>
 </ul>
 

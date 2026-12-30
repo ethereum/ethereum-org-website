@@ -1,6 +1,6 @@
 ---
-title: Staker vos ETH à domicile
-description: Un aperçu de la façon de commencer à staker vos ETH à domicile
+title: "Staker vos ETH à domicile"
+description: "Comment staker vos ETH à domicile : exécutez votre propre validateur Ethereum avec 32 ETH, gagnez des récompenses directement du protocole et aidez à sécuriser le réseau."
 lang: fr
 template: staking
 image: /images/staking/leslie-solo.png
@@ -60,7 +60,7 @@ Depuis que la mise à jour Fusaka a introduit PeerDAS, un nœud de staking n'a b
 <ExpandableCard title="Gestion sécurisée des clés" eventCategory="SoloStaking" eventName="clicked secure key management">
 Tout comme les clés privées sécurisent votre adresse Ethereum, vous devrez générer des clés spécifiquement pour votre validateur. Vous devez comprendre comment conserver en toute sécurité toute phrase secrète ou clé privée.{' '}
 
-[Sécurité d'Ethereum et prévention des arnaques](/security/)
+[Sécurité d'Ethereum et prévention des arnaques](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="Maintenance" eventCategory="SoloStaking" eventName="clicked maintenance">
@@ -104,7 +104,7 @@ Si vous exécutez plusieurs validateurs, vous pouvez les consolider en un seul v
 
 ## Démarrer sur le Staking Launchpad {#get-started-on-the-staking-launchpad}
 
-Le Staking Launchpad est une application open source qui vous aidera à devenir un staker. Elle vous guidera dans le choix de vos clients, la génération de vos clés et le dépôt de vos ETH sur le contrat de dépôt de staking. Une liste de contrôle est fournie pour s'assurer que vous avez tout couvert afin de configurer votre validateur en toute sécurité.
+Le Staking Launchpad est une application open source qui vous aidera à devenir un staker. Il vous guidera dans le choix de vos clients, la génération de vos clés et le dépôt de vos ETH sur le [contrat de dépôt de staking](/staking/deposit-contract/). Une liste de contrôle est fournie pour s'assurer que vous avez tout prévu pour configurer votre validateur en toute sécurité.
 
 <StakingLaunchpadWidget />
 

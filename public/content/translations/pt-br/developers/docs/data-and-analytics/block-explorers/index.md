@@ -21,12 +21,13 @@ Você deve entender os conceitos básicos do Ethereum para poder compreender os 
 
 ## Serviços {#services}
 
-- [Blockchair](https://blockchair.com/ethereum) - Explorador privado do Ethereum. Também serve para classificar e filtrar dados (da mempool). Disponível em espanhol, francês, italiano, holandês, português, russo, chinês e farsi
+- [Blockchair](https://blockchair.com/ethereum) - Explorador privado do Ethereum. Também para classificar e filtrar dados (da mempool). Disponível em espanhol, francês, italiano, holandês, português, russo, chinês e persa
 - [Chainlens](https://www.chainlens.com/)
 - [DexGuru Block Explorer](https://ethereum.dex.guru/)
 - [Etherchain](https://www.etherchain.org/)
 - [Etherscan](https://etherscan.io/) - Também disponível em chinês, coreano, russo e japonês
 - [Ethplorer](https://ethplorer.io/) - Um explorador de blocos com foco em tokens. Também disponível em chinês, espanhol, francês, turco, russo, coreano e vietnamita
+- [Ethscanner](https://ethscanner.io/) - Por Routescan. Contribui com contratos verificados para o conjunto de dados aberto da Verifier Alliance e mostra transações cross-chain
 - [Ethseer](https://ethseer.io)
 - [EthVM](https://www.ethvm.com/)
 - [OKLink](https://www.oklink.com/eth)
@@ -79,21 +80,21 @@ Os exploradores de blocos se tornaram um lugar comum para as pessoas acompanhare
 **Dados padrão**
 
 - Hash da transação - Um hash gerado quando a transação é enviada
-- Status - Uma indicação de se a transação está pendente, falhou ou foi um sucesso
+- Status - Uma indicação de se a transação está pendente, falhou ou foi bem-sucedida
 - Bloco - O bloco no qual a transação foi incluída
-- Timestamp - O momento em que uma transação foi incluída em um bloco proposto por um validador
-- De (From) - O endereço da conta que enviou a transação
-- Para (To) - O endereço do destinatário ou contrato inteligente com o qual a transação interage
+- Timestamp (Carimbo de data/hora) - O momento em que uma transação foi incluída em um bloco proposto por um validador
+- De - O endereço da conta que enviou a transação
+- Para - O endereço do destinatário ou contrato inteligente com o qual a transação interage
 - Tokens transferidos - Uma lista de tokens que foram transferidos como parte da transação
 - Valor - O valor total de ETH sendo transferido
-- Taxa de transação - O valor pago ao validador para processar a transação (calculado pelo preço do gás \* gas usado)
+- Taxa de transação - A taxa total paga pela transação (calculada por preço do gás\*gas usado). A parte da taxa básica é queimada, e apenas a taxa de prioridade vai para o validador
 
 **Dados avançados**
 
 - Limite de gas - O número máximo de unidades de gas que esta transação pode consumir
 - Gas usado - A quantidade real de unidades de gas que a transação consumiu
 - Preço do gás - O preço definido por unidade de gas
-- Nonce - O número da transação para o endereço `from` (tenha em mente que isso começa em 0, então um nonce de `100` seria, na verdade, a 101ª transação enviada por esta conta)
+- Nonce - O número da transação para o endereço `from` (tenha em mente que isso começa em 0, então um nonce de `100` seria na verdade a 101ª transação enviada por esta conta)
 - Dados de entrada - Qualquer informação extra exigida pela transação
 
 ### Contas {#accounts}

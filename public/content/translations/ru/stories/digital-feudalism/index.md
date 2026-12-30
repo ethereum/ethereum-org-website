@@ -29,7 +29,7 @@ lang: ru
 
 Их условия меняются. Ваша работа исчезает. 
 
-![A video game explorer character standing at a blocked door](./tarrance-image-1.png)
+![Персонаж-исследователь из видеоигры, стоящий у заблокированной двери](./tarrance-image-1.png)
 
 Нигде цифровой феодализм не проявляется так очевидно, как в играх.
 
@@ -37,13 +37,13 @@ lang: ru
 
 Движение [«Stop Killing Games»](https://en.wikipedia.org/wiki/Stop_Killing_Games) существует, потому что игрокам это надоело. 
 
-![Screenshot of video game with the user's access revoked](./tarrance-2.png)
+![Скриншот видеоигры с аннулированным доступом пользователя](./tarrance-2.png)
 
 Это часть легендарной истории создания Эфириума.
 
 Когда Blizzard понерфили персонажа World of Warcraft Виталика Бутерина (сооснователя Эфириума), он осознал опасность: централизованный контроль означает, что все, что вы создаете, может быть уничтожено по чьей-то прихоти. 
 
-![A video game explorer character looking at runes](./tarrance-3.png) 
+![Персонаж-исследователь из видеоигры, смотрящий на руны](./tarrance-3.png) 
 
 Даже когда игры выживают, все, что вы создаете, находится под угрозой.
 
@@ -59,7 +59,7 @@ Valve изменили правила обмена в одночасье. Пол
 
 Они запускали фейерверки и прощались. Это были похороны мира, который они построили и любили, но которым никогда не владели. 
 
-![Screenshot of the game landscape and community during the Star Wars Galaxies game shut down in-game event](./tarrance-4.png) 
+![Скриншот игрового ландшафта и сообщества во время внутриигрового события по закрытию игры Star Wars Galaxies](./tarrance-4.png) 
 
 ## Что происходит, когда игроки контролируют свои миры {#what-happens-when-players-control-their-worlds}
 
@@ -69,7 +69,7 @@ Valve изменили правила обмена в одночасье. Пол
 
 Цифровая Декларация прав.
 
-![Illusration of the digital declaration of rights](./tarrance-5.png) 
+![Иллюстрация цифровой декларации прав](./tarrance-5.png) 
 
 Дух [ончейн-игр](/gaming/) — это дух открытого исходного кода.
 
@@ -77,13 +77,13 @@ Valve изменили правила обмена в одночасье. Пол
 
 Теперь ончейн-движки, такие как [Dojo](https://dojoengine.org/), предлагают игровым студиям альтернативу запуску игр на централизованных серверах.
 
-![Screenshot of a campaign image with text 'The unity runtime fee is dead'](./tarrance-6.png) 
+![Скриншот изображения кампании с текстом 'The unity runtime fee is dead'](./tarrance-6.png) 
 
 Ричард Гарфилд создал первый бренд Hasbro стоимостью в миллиард долларов — *Magic: The Gathering*. 
 
 Теперь он создает ончейн-игры, чтобы игроки могли «продолжать играть в эти игры даже после того, как мы перестанем их официально поддерживать».
 
-![Image of a deck of Magic: The Gathering cards](./tarrance-7.png) 
+![Изображение колоды карт Magic: The Gathering](./tarrance-7.png) 
 
 Все началось с [проекта Loot](https://www.lootproject.com/) [Дома Хофманна](https://domhofmann.com/).
 
@@ -93,7 +93,7 @@ Valve изменили правила обмена в одночасье. Пол
 - Разработчики, такие как [Cartridge](https://cartridge.gg/), воплотили это в реальность.
 - Движки, такие как [Dojo](https://dojoengine.org/), делают миры открытыми по умолчанию.
 
-![Loot NFT bag listing eight items: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
+![Сумка Loot NFT со списком из восьми предметов: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
 
 Если вы хотите узнать, каково это — вырваться из цифрового феодализма, не верьте мне на слово.
 
@@ -101,7 +101,7 @@ Valve изменили правила обмена в одночасье. Пол
 
 Будущее, о котором я говорю? Оно уже наступило.
 
-![Screenshot of the Loot Survivor video game picturing a knight fighting a monster](./tarrance-9.png) 
+![Скриншот видеоигры Loot Survivor, на котором изображен рыцарь, сражающийся с монстром](./tarrance-9.png) 
 
 ## Как сделать криптовалюту незаметной {#making-crypto-disappear}
 
@@ -149,7 +149,7 @@ DOTA была созданным сообществом модом для Warcra
 
 Пожар был неизбежен. Централизация была выбором. 
 
-![Illustration of books burning](./tarrance-10.png) 
+![Иллюстрация горящих книг](./tarrance-10.png) 
 
 Создание ончейн-игр — это не строительство более безопасного хранилища для ваших миров.
 
@@ -157,7 +157,7 @@ DOTA была созданным сообществом модом для Warcra
 
 Скопированные, расширенные, перестроенные, сохраненные, а не запертые за одной дверью. 
 
-![Illustration of a world map with glowing nodes connecting across the countries](./tarrance-11.png) 
+![Иллюстрация карты мира со светящимися узлами, соединяющими страны](./tarrance-11.png) 
 
 Когда код находится ончейн:
 
@@ -179,7 +179,7 @@ DOTA была созданным сообществом модом для Warcra
 
 Это не просто лучший игровой опыт. Это свобода. 
 
-![A video game explorer character looking out at the glowing earth in a night sky full of earth planets](./tarrance-12.png) 
+![Персонаж-исследователь из видеоигры, смотрящий на светящуюся Землю в ночном небе, полном планет земного типа](./tarrance-12.png) 
 
 <Divider />
 

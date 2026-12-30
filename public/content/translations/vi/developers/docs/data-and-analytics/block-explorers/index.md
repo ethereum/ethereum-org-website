@@ -19,14 +19,15 @@ Bạn nên hiểu các khái niệm cơ bản về Ethereum để có thể hi�
 - [lazy-etherscan](https://github.com/woxjro/lazy-etherscan)
 - [Otterscan](https://otterscan.io/)
 
-## Các dịch vụ {#services}
+## Dịch vụ {#services}
 
 - [Blockchair](https://blockchair.com/ethereum) - Trình khám phá Ethereum riêng tư. Cũng dùng để sắp xếp và lọc dữ liệu (mempool). Có sẵn bằng tiếng Tây Ban Nha, tiếng Pháp, tiếng Ý, tiếng Hà Lan, tiếng Bồ Đào Nha, tiếng Nga, tiếng Trung và tiếng Ba Tư
 - [Chainlens](https://www.chainlens.com/)
-- [Trình khám phá khối DexGuru](https://ethereum.dex.guru/)
+- [DexGuru Block Explorer](https://ethereum.dex.guru/)
 - [Etherchain](https://www.etherchain.org/)
 - [Etherscan](https://etherscan.io/) - Cũng có sẵn bằng tiếng Trung, tiếng Hàn, tiếng Nga và tiếng Nhật
-- [Ethplorer](https://ethplorer.io/) - Một trình khám phá khối tập trung vào các token. Cũng có sẵn bằng tiếng Trung, tiếng Tây Ban Nha, tiếng Pháp, tiếng Thổ Nhĩ Kỳ, tiếng Nga, tiếng Hàn và tiếng Việt
+- [Ethplorer](https://ethplorer.io/) - Một trình khám phá khối tập trung vào token. Cũng có sẵn bằng tiếng Trung, tiếng Tây Ban Nha, tiếng Pháp, tiếng Thổ Nhĩ Kỳ, tiếng Nga, tiếng Hàn và tiếng Việt
+- [Ethscanner](https://ethscanner.io/) - Bởi Routescan. Đóng góp các hợp đồng đã được xác minh cho tập dữ liệu mở của Verifier Alliance và hiển thị các giao dịch chuỗi chéo
 - [Ethseer](https://ethseer.io)
 - [EthVM](https://www.ethvm.com/)
 - [OKLink](https://www.oklink.com/eth)
@@ -74,26 +75,26 @@ Trình khám phá khối không chỉ cung cấp cho bạn dữ liệu về vi�
 
 ### Giao dịch {#transactions}
 
-Trình khám phá khối đã trở thành một nơi phổ biến để mọi người theo dõi tiến trình giao dịch của họ. Đó là bởi vì mức độ chi tiết mà bạn có thể nhận được mang lại sự chắc chắn hơn. Dữ liệu giao dịch bao gồm:
+Các trình khám phá khối đã trở thành một nơi phổ biến để mọi người theo dõi tiến trình giao dịch của họ. Đó là bởi vì mức độ chi tiết mà bạn có thể nhận được cung cấp thêm sự chắc chắn. Dữ liệu giao dịch bao gồm:
 
 **Dữ liệu tiêu chuẩn**
 
 - Mã băm giao dịch - Một mã băm được tạo ra khi giao dịch được gửi
-- Trạng thái - Dấu hiệu cho biết giao dịch đang chờ xử lý, thất bại hay thành công
+- Trạng thái - Một chỉ báo cho biết giao dịch đang chờ xử lý, thất bại hay thành công
 - Khối - Khối mà giao dịch đã được đưa vào
 - Dấu thời gian - Thời điểm mà một giao dịch được đưa vào một khối do một trình xác thực đề xuất
 - Từ - Địa chỉ của tài khoản đã gửi giao dịch
 - Đến - Địa chỉ của người nhận hoặc hợp đồng thông minh mà giao dịch tương tác
-- Token đã chuyển - Danh sách các token đã được chuyển như một phần của giao dịch
-- Giá trị - Tổng giá trị ETH đang được chuyển
-- Phí giao dịch - Số tiền trả cho trình xác thực để xử lý giao dịch (được tính bằng giá gas\*gas đã sử dụng)
+- Token được chuyển - Danh sách các token đã được chuyển như một phần của giao dịch
+- Giá trị - Tổng giá trị ETH được chuyển
+- Phí giao dịch - Tổng phí đã trả cho giao dịch (được tính bằng giá gas\*Gas đã sử dụng). Phần phí cơ sở bị đốt và chỉ có phí ưu tiên mới được chuyển cho trình xác thực
 
 **Dữ liệu nâng cao**
 
 - Giới hạn gas - Số lượng đơn vị Gas tối đa mà giao dịch này có thể tiêu thụ
 - Gas đã sử dụng - Số lượng đơn vị Gas thực tế mà giao dịch đã tiêu thụ
 - Giá gas - Giá được đặt cho mỗi đơn vị Gas
-- Nonce - Số thứ tự giao dịch cho địa chỉ `from` (hãy nhớ rằng số này bắt đầu từ 0 nên một nonce là `100` thực tế sẽ là giao dịch thứ 101 được gửi bởi tài khoản này)
+- Nonce - Số thứ tự giao dịch cho địa chỉ `from` (hãy nhớ rằng số này bắt đầu từ 0 nên một nonce bằng `100` thực tế sẽ là giao dịch thứ 101 được gửi bởi tài khoản này)
 - Dữ liệu đầu vào - Bất kỳ thông tin bổ sung nào mà giao dịch yêu cầu
 
 ### Tài khoản {#accounts}

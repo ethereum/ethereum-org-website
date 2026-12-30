@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-bug-bounty.json",
-  "generatedAt": "2026-10-21T21:35:35.540Z",
-  "rootHash": "290fab27f6fd",
+  "generatedAt": "2026-12-01T04:21:37.727Z",
+  "rootHash": "519fbb22f776",
   "tree": {
-    "contentHash": "4f8fbc717e76",
-    "anchorHash": "5427f291b811",
+    "contentHash": "2a2bc0d88573",
+    "anchorHash": "cdfeeec99534",
     "children": {
       "fcr-scope": {
         "contentHash": "a0146c54c371",
@@ -165,14 +165,6 @@
         "contentHash": "8c4d287da2dd",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-upgrades-bug-bounty-docking": {
-        "contentHash": "283128acef14",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-upgrades-bug-bounty-email-us": {
-        "contentHash": "5ac328e91681",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-upgrades-bug-bounty-help-links": {
         "contentHash": "2791cc22a0f5",
         "anchorHash": "e3b0c44298fc"
@@ -290,42 +282,6 @@
             "anchorHash": "e3b0c44298fc"
           }
         }
-      },
-      "page-upgrades-bug-bounty-owasp": {
-        "contentHash": "9663eccb3c5d",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-upgrades-bug-bounty-points-error": {
-        "contentHash": "804a85919530",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-upgrades-bug-bounty-points-exchange": {
-        "contentHash": "b23c893d2142",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-upgrades-bug-bounty-points-loading": {
-        "contentHash": "85c22ff132da",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-upgrades-bug-bounty-points-payout-desc": {
-        "contentHash": "468c2bfb3e2a",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-upgrades-bug-bounty-points-point": {
-        "contentHash": "863fa0f57870",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-upgrades-bug-bounty-points-rights-desc": {
-        "contentHash": "e737a77933d8",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-upgrades-bug-bounty-points-usd": {
-        "contentHash": "483c24cb69a2",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-upgrades-bug-bounty-questions": {
-        "contentHash": "3fc2334e5b29",
-        "anchorHash": "e3b0c44298fc"
       },
       "page-upgrades-bug-bounty-rules": {
         "contentHash": "2ceaba001003",
@@ -461,38 +417,6 @@
         "contentHash": "e86921e2e46f",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-upgrades-bug-bounty-card-li-1": {
-        "contentHash": "83a724e2bd05",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-upgrades-bug-bounty-card-li-2": {
-        "contentHash": "b228042e8ec9",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-upgrades-bug-bounty-card-li-3": {
-        "contentHash": "8b2d9f8ca0f6",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-upgrades-bug-bounty-card-li-4": {
-        "contentHash": "abf9c7283518",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-upgrades-bug-bounty-card-li-5": {
-        "contentHash": "fafb30868085",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-upgrades-bug-bounty-card-li-6": {
-        "contentHash": "b16b2c02c6db",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-upgrades-bug-bounty-card-li-7": {
-        "contentHash": "a728dfadb010",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-upgrades-bug-bounty-card-li-8": {
-        "contentHash": "ded0051e62fa",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-upgrades-bug-bounty-card-low": {
         "contentHash": "f793de205ead",
         "anchorHash": "e3b0c44298fc"
@@ -505,95 +429,9 @@
         "contentHash": "1c55231d5efb",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-upgrades-bug-bounty-card-subheader": {
-        "contentHash": "5e9f98120dbe",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "page-upgrades-bug-bounty-card-subheader-2": {
-        "contentHash": "d029f87e3d80",
-        "anchorHash": "e3b0c44298fc"
-      },
       "page-upgrades-question-title": {
         "contentHash": "e956a9404b46",
         "anchorHash": "e3b0c44298fc"
-      },
-      "bug-bounty-faq-q1-title": {
-        "contentHash": "c5240aab9bad",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "bug-bounty-faq-q1-contentPreview": {
-        "contentHash": "14158d1d6eb3",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "bug-bounty-faq-q1-content-1": {
-        "contentHash": "d82947fc2c89",
-        "anchorHash": "4b9f7d802648",
-        "children": {
-          "prose:0": {
-            "contentHash": "29bd3de577eb",
-            "anchorHash": "e3b0c44298fc"
-          }
-        }
-      },
-      "bug-bounty-faq-q1-content-2": {
-        "contentHash": "d8bf8886f0b9",
-        "anchorHash": "4b9f7d802648",
-        "children": {
-          "prose:0": {
-            "contentHash": "47c37b53b351",
-            "anchorHash": "e3b0c44298fc"
-          }
-        }
-      },
-      "bug-bounty-faq-q1-content-3": {
-        "contentHash": "c0c600ed7946",
-        "anchorHash": "4b9f7d802648",
-        "children": {
-          "prose:0": {
-            "contentHash": "0aab6fe72e0c",
-            "anchorHash": "e3b0c44298fc"
-          }
-        }
-      },
-      "bug-bounty-faq-q1-content-4": {
-        "contentHash": "cb56e754fec6",
-        "anchorHash": "4b9f7d802648",
-        "children": {
-          "prose:0": {
-            "contentHash": "cc11334c211b",
-            "anchorHash": "e3b0c44298fc"
-          }
-        }
-      },
-      "bug-bounty-faq-q1-content-5": {
-        "contentHash": "a6d89df66e73",
-        "anchorHash": "4b9f7d802648",
-        "children": {
-          "prose:0": {
-            "contentHash": "2e4b671a0364",
-            "anchorHash": "e3b0c44298fc"
-          }
-        }
-      },
-      "bug-bounty-faq-q1-content-6": {
-        "contentHash": "e4a10d57f5c8",
-        "anchorHash": "4b9f7d802648",
-        "children": {
-          "prose:0": {
-            "contentHash": "e189f8e3c3fa",
-            "anchorHash": "e3b0c44298fc"
-          }
-        }
-      },
-      "bug-bounty-faq-q1-content-7": {
-        "contentHash": "1a7160cc4f2d",
-        "anchorHash": "4b9f7d802648",
-        "children": {
-          "prose:0": {
-            "contentHash": "88fd6a90debf",
-            "anchorHash": "e3b0c44298fc"
-          }
-        }
       },
       "bug-bounty-faq-q2-title": {
         "contentHash": "c84c7195cd9f",
@@ -618,15 +456,15 @@
         "anchorHash": "e3b0c44298fc"
       },
       "bug-bounty-faq-q3-contentPreview": {
-        "contentHash": "1a16061a6382",
+        "contentHash": "d3c2b182b0f5",
         "anchorHash": "e3b0c44298fc"
       },
       "bug-bounty-faq-q3-content-1": {
-        "contentHash": "b166369b14b9",
+        "contentHash": "7b8979ecf594",
         "anchorHash": "4b9f7d802648",
         "children": {
           "prose:0": {
-            "contentHash": "c71c61c42d57",
+            "contentHash": "30d37960fb50",
             "anchorHash": "e3b0c44298fc"
           }
         }
@@ -664,7 +502,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "bug-bounty-faq-q6-content-1": {
-        "contentHash": "c2b25c473fb2",
+        "contentHash": "09408b47b5b7",
         "anchorHash": "e3b0c44298fc"
       },
       "bug-bounty-faq-q6-content-2": {
@@ -681,28 +519,6 @@
       },
       "bug-bounty-faq-q7-content-1": {
         "contentHash": "d37ea9c35d58",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "bug-bounty-faq-q8-title": {
-        "contentHash": "a4901456fee3",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "bug-bounty-faq-q8-contentPreview": {
-        "contentHash": "b4e32dd63dfc",
-        "anchorHash": "e3b0c44298fc"
-      },
-      "bug-bounty-faq-q8-content-1": {
-        "contentHash": "d979aef2967c",
-        "anchorHash": "4b9f7d802648",
-        "children": {
-          "prose:0": {
-            "contentHash": "ee3c3fc3be58",
-            "anchorHash": "e3b0c44298fc"
-          }
-        }
-      },
-      "bug-bounty-faq-q8-PGP-key": {
-        "contentHash": "c6b9e369e00e",
         "anchorHash": "e3b0c44298fc"
       },
       "page-upgrades-bug-bounty-severity-qualifications-title": {
@@ -957,8 +773,6 @@
       "page-upgrades-bug-bounty-deposit-contract-source",
       "page-upgrades-bug-bounty-dependency-bugs",
       "page-upgrades-bug-bounty-dependency-bugs-desc",
-      "page-upgrades-bug-bounty-docking",
-      "page-upgrades-bug-bounty-email-us",
       "page-upgrades-bug-bounty-help-links",
       "page-upgrades-bug-bounty-hunting",
       "page-upgrades-bug-bounty-hunting-desc",
@@ -981,15 +795,6 @@
       "page-upgrades-bug-bounty-meta-title",
       "page-upgrades-bug-bounty-not-included",
       "page-upgrades-bug-bounty-not-included-desc",
-      "page-upgrades-bug-bounty-owasp",
-      "page-upgrades-bug-bounty-points-error",
-      "page-upgrades-bug-bounty-points-exchange",
-      "page-upgrades-bug-bounty-points-loading",
-      "page-upgrades-bug-bounty-points-payout-desc",
-      "page-upgrades-bug-bounty-points-point",
-      "page-upgrades-bug-bounty-points-rights-desc",
-      "page-upgrades-bug-bounty-points-usd",
-      "page-upgrades-bug-bounty-questions",
       "page-upgrades-bug-bounty-rules",
       "page-upgrades-bug-bounty-slogan",
       "page-upgrades-bug-bounty-specs",
@@ -1022,29 +827,10 @@
       "page-upgrades-bug-bounty-card-label-6",
       "page-upgrades-bug-bounty-card-label-7",
       "page-upgrades-bug-bounty-card-label-8",
-      "page-upgrades-bug-bounty-card-li-1",
-      "page-upgrades-bug-bounty-card-li-2",
-      "page-upgrades-bug-bounty-card-li-3",
-      "page-upgrades-bug-bounty-card-li-4",
-      "page-upgrades-bug-bounty-card-li-5",
-      "page-upgrades-bug-bounty-card-li-6",
-      "page-upgrades-bug-bounty-card-li-7",
-      "page-upgrades-bug-bounty-card-li-8",
       "page-upgrades-bug-bounty-card-low",
       "page-upgrades-bug-bounty-card-low-risk",
       "page-upgrades-bug-bounty-card-medium-risk",
-      "page-upgrades-bug-bounty-card-subheader",
-      "page-upgrades-bug-bounty-card-subheader-2",
       "page-upgrades-question-title",
-      "bug-bounty-faq-q1-title",
-      "bug-bounty-faq-q1-contentPreview",
-      "bug-bounty-faq-q1-content-1",
-      "bug-bounty-faq-q1-content-2",
-      "bug-bounty-faq-q1-content-3",
-      "bug-bounty-faq-q1-content-4",
-      "bug-bounty-faq-q1-content-5",
-      "bug-bounty-faq-q1-content-6",
-      "bug-bounty-faq-q1-content-7",
       "bug-bounty-faq-q2-title",
       "bug-bounty-faq-q2-contentPreview",
       "bug-bounty-faq-q2-content-1",
@@ -1064,10 +850,6 @@
       "bug-bounty-faq-q7-title",
       "bug-bounty-faq-q7-contentPreview",
       "bug-bounty-faq-q7-content-1",
-      "bug-bounty-faq-q8-title",
-      "bug-bounty-faq-q8-contentPreview",
-      "bug-bounty-faq-q8-content-1",
-      "bug-bounty-faq-q8-PGP-key",
       "page-upgrades-bug-bounty-severity-qualifications-title",
       "page-upgrades-bug-bounty-severity-qualifications-desc",
       "page-upgrades-bug-bounty-severity-qualifications-hardware",
@@ -1102,5 +884,5 @@
       "page-upgrades-bug-bounty-not-included-li-10"
     ]
   },
-  "sourceCommitSha": "9c82bea6ad613e9a18800c759b53182ae5da2f03"
+  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
 }

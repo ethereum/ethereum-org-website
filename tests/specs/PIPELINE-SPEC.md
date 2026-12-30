@@ -287,6 +287,33 @@ For frontmatter translatable fields:
 
 ---
 
+## Alt backfill mode (`mode: alt_backfill`)
+
+**Input:** current English + the existing locale file, for markdown pairs whose `source.json` matches current English
+**Output:** the locale file with image alts it left in English translated; nothing else changes
+
+**Why a separate mode:** image alts are translated only in sections the pipeline retranslates, and manifests hash English, so a section whose English never moves keeps English alts in every locale that predates alt translation. `mode: full` would retranslate whole files that are otherwise fine.
+
+**What it does** (`lib/llm/alt-backfill.ts`):
+
+1. Pair English and locale images by src, in order per src, outside frontmatter, fences, HTML comments and inline code (CRLF files matched on an LF view, edited in place).
+2. Keep pairs whose locale alt is byte-identical to English and reads as words (`isProseAlt`: three letters, more than one word). Empty alts, bare names and acronyms are skipped. No candidates: no call.
+3. One call per pair through `callGeminiRaw`: each alt (inline code lifted to numbered tags) with up to 400 characters of the translated paragraph around its image, plus the glossary terms the alts use. Reply: a JSON object, key to alt.
+4. Apply each reply with `rebuildImage`, src and title from the locale file. A reply that lost or invented inline code or kept a placeholder is dropped.
+5. Gate with `runGates` (incremental, baseline = the locale file). When the gate fails with several alts applied, each alt is gated on its own and those that pass ship if the gate then passes. A prompt over `MAX_PROMPT_BYTES`, an unparsable reply, a reply that applied nothing while missing, emptying or breaking an alt, or a gate failure no subset clears throws (with at least one alt applied the pair ships and names the missing ones): the file stays unchanged and the pair is reported as a failure (never quarantined), so a run with failures and no file written aborts. A reply that keeps every alt in English is a skip.
+6. No sanitizer pass: it rewrites whole files, and the backfill must change only alts.
+
+**Manifest impact:** none. Neither manifest is written; the quarantine is neither consulted nor updated.
+
+**Test assertions** (`tests/unit/intl-pipeline/alt-backfill.spec.ts`):
+
+- Images are paired by src, not position; translated, empty, single-word, fenced and inline-code alts are not sent.
+- Only alt text changes; src and title stay byte-for-byte; inline code round-trips.
+- An unparsable reply, a reply that applied nothing while missing, emptying or breaking an alt, an oversized prompt, or a reply the gate rejects fails the pair and leaves the file unchanged; an alt the gate rejects alongside good ones is dropped and the rest ship; alts kept in English make the pair a skip. Braces and any `<` not starting a balanced, self-closing or placeholder tag are escaped by `rebuildImage`; an RTL `<span dir="ltr">` passes through and still compiles after the sanitizer.
+- main.ts and `estimate.ts` (`ESTIMATE_MODE=alt_backfill`) build the prompt through the same `planAltBackfill`.
+
+---
+
 ## Phase 5: Assembly
 
 **Input:** locale file with deterministic changes applied (from Phase 3), translated sections (from Phase 4), english-B (for section ordering reference)
@@ -465,4 +492,4 @@ Given a sequence of pipeline runs against the same base:
 - Multi-file batching (test is per-file)
 - Chunking for large files
 - Post-import sanitization
-- Image alt text translation (known gap; alt text in markdown images is not currently classified as translatable by the parser)
+- Image alt text translation (covered by `tests/unit/intl-pipeline/image-alt.spec.ts`)

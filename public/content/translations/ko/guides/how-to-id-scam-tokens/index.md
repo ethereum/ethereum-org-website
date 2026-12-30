@@ -73,17 +73,17 @@ contentPreview=''>
 
 스캐머들은 실제 자산을 위험에 빠뜨리고 싶어 하지 않기 때문에, 스캠 토큰은 유동성 풀이 아예 없거나 매우 작습니다. 예를 들어, `ARB`/`ETH` 유니스왑 풀은 약 100만 달러를 보유하고 있으며([최신 가치는 여기에서 확인하세요](https://app.uniswap.org/explore#/pools/0x755e5a186f0469583bd2e80d1216e02ab88ec6ca)), 소량을 매수하거나 매도한다고 해서 가격이 변하지는 않습니다:
 
-![Buying a legitimate token](./uniswap-real.png)
+![합법적인 토큰 구매](./uniswap-real.png)
 
 하지만 스캠 토큰인 `wARB`를 구매하려고 하면, 아주 적은 양을 구매하더라도 가격이 90% 이상 변동합니다:
 
-![Buying a scam token](./uniswap-scam.png)
+![스캠 토큰 구매](./uniswap-scam.png)
 
 이는 `wARB`가 합법적인 토큰이 아닐 가능성이 높다는 것을 보여주는 또 다른 증거입니다.
 
 3. **Etherscan에서 확인하기**. 많은 스캠 토큰이 이미 커뮤니티에 의해 식별되고 보고되었습니다. 이러한 토큰은 [Etherscan에 표시되어 있습니다](https://info.etherscan.com/etherscan-token-reputation/). Etherscan이 절대적인 진실의 출처는 아니지만(합법성에 대한 절대적인 출처가 있을 수 없다는 것이 탈중앙화된 네트워크의 본질입니다), Etherscan에서 스캠으로 식별된 토큰은 스캠일 가능성이 높습니다.
 
-   ![Scam token in Etherscan](./etherscan-scam.png)
+   ![Etherscan의 스캠 토큰](./etherscan-scam.png)
 
 ## 결론 {#conclusion}
 

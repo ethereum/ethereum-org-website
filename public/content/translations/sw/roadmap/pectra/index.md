@@ -1,7 +1,7 @@
 ---
 title: Pectra
 metaTitle: Prague-Electra (Pectra)
-description: Jifunze kuhusu sasisho la itifaki ya Pectra
+description: Pectra ilianza kutumika mnamo Mei 7, 2025. Jifunze kile ambacho sasisho hili la Ethereum lilibadilisha, ikiwa ni pamoja na akaunti mahiri za EIP-7702 na salio la juu zaidi la mthibitishaji la 2048 ETH.
 lang: sw
 template: upgrade
 authors: ["Nixo", "Mario Havel"]
@@ -33,9 +33,9 @@ Soma uchunguzi wa kina kuhusu 7702 [hapa](/roadmap/pectra/7702/)
 
 ### Kuongeza salio tendaji la juu zaidi {#7251}
 
-Salio tendaji la sasa la mthibitishaji ni ETH 32 kamili. Ni kiasi cha chini kinachohitajika kushiriki katika mwafaka lakini wakati huo huo ni kiasi cha juu zaidi ambacho mthibitishaji mmoja anaweza kuweka dhamana.
+Kabla ya Pectra, kiwango cha juu cha salio tendaji la mthibitishaji kilikuwa 32 ETH. Hicho kilikuwa kiasi cha chini kinachohitajika ili kushiriki katika mwafaka lakini wakati huo huo kiwango cha juu ambacho kingeweza kuhesabiwa kwenye dhamana ya mthibitishaji mmoja. Salio la jumla la mthibitishaji lingeweza kukua zaidi ya 32 ETH kupitia tuzo, lakini chochote zaidi ya 32 ETH hakikuhesabiwa kwenye salio tendaji lake na hakikupata tuzo za ziada.
 
-[EIP-7251](https://eips.ethereum.org/EIPS/eip-7251) inaongeza salio tendaji la juu zaidi linalowezekana hadi ETH 2048, ikimaanisha kuwa mthibitishaji mmoja sasa anaweza kuweka dhamana kati ya ETH 32 na 2048. Badala ya vigawe vya 32, waweka dhamana sasa wanaweza kuchagua kiasi chochote cha ETH kuweka dhamana na kupokea tuzo kwa kila ETH 1 iliyo juu ya kiasi cha chini. Kwa mfano, ikiwa salio la mthibitishaji linakua na tuzo zake hadi ETH 33, ETH 1 ya ziada pia inachukuliwa kuwa sehemu ya salio tendaji na inapokea tuzo.
+[EIP-7251](https://eips.ethereum.org/EIPS/eip-7251) inaongeza kiwango cha juu kinachowezekana cha salio tendaji hadi 2048 ETH kwa wathibitishaji wenye vitambulisho vya uondoaji vya `0x02` (vinavyojumuishwa), ikimaanisha kwamba mthibitishaji kama huyo sasa anaweza kuweka dhamana kati ya 32 na 2048 ETH. Wathibitishaji wenye vitambulisho vya `0x01` wanabaki na kiwango cha juu cha 32 ETH. Badala ya vigawe vya 32, waweka dhamana sasa wanaweza kuchagua kiasi chochote cha ETH kuweka dhamana na kupokea tuzo kwa kila ETH 1 iliyo juu ya kiasi cha chini. Kwa mfano, ikiwa salio la mthibitishaji linakua na tuzo zake hadi ETH 33, ETH 1 ya ziada pia inachukuliwa kuwa sehemu ya salio tendaji na inapokea tuzo.
 
 Lakini faida ya mfumo bora wa tuzo kwa wathibitishaji ni sehemu tu ya uboreshaji huu. [Waweka dhamana](/staking/) wanaoendesha wathibitishaji wengi sasa wanaweza kuwajumuisha kuwa mmoja, jambo ambalo linawezesha uendeshaji rahisi na kupunguza mzigo wa mtandao. Kwa sababu kila mthibitishaji katika Mnyororo wa Beacon anawasilisha sahihi katika kila kipindi, mahitaji ya kipimo data yanakua na wathibitishaji wengi na idadi kubwa ya sahihi za kusambaza. Kujumuisha wathibitishaji kutapunguza mzigo kwenye mtandao na kufungua chaguzi mpya za kuongeza ukubwa huku kudumisha usalama ule ule wa kiuchumi.
 
@@ -55,13 +55,13 @@ Ili kushughulikia hili, [EIP-7623](https://eips.ethereum.org/EIPS/eip-7623) inao
 
 ### Kujitoa kunakoweza kuanzishwa na tabaka la utekelezaji {#7002}
 
-Kwa sasa, kujitoa kwa mthibitishaji na [kuondoa ETH iliyowekwa dhamana](/staking/withdrawals/) ni operesheni ya tabaka la mwafaka inayohitaji ufunguo amilifu wa mthibitishaji, ufunguo ule ule wa BLS unaotumiwa na mthibitishaji kufanya majukumu amilifu kama vile uthibitisho. Vitambulisho vya uondoaji ni ufunguo baridi tofauti unaopokea dhamana iliyotolewa lakini hauwezi kuanzisha kujitoa. Njia pekee kwa waweka dhamana kujitoa ni kutuma ujumbe maalum kwenye mtandao wa Mnyororo wa Beacon uliosainiwa kwa kutumia ufunguo amilifu wa mthibitishaji. Hili linaweka kikomo katika matukio ambapo vitambulisho vya uondoaji na ufunguo wa mthibitishaji vinashikiliwa na vyombo tofauti au wakati ufunguo wa mthibitishaji unapopotea.
+Kabla ya Pectra, kujitoa kwa mthibitishaji na [kutoa ETH iliyowekwa dhamana](/staking/withdrawals/) ilikuwa operesheni ya tabaka la mwafaka iliyohitaji ufunguo amilifu wa mthibitishaji, ufunguo ule ule wa BLS unaotumiwa na mthibitishaji kufanya majukumu amilifu kama vile uthibitisho. Vitambulisho vya uondoaji ni ufunguo baridi tofauti unaopokea dhamana iliyotolewa lakini hauwezi kuanzisha kujitoa. Njia pekee kwa waweka dhamana kujitoa ilikuwa kutuma ujumbe maalum kwenye mtandao wa Mnyororo wa Beacon uliosainiwa kwa kutumia ufunguo amilifu wa mthibitishaji. Hili lilikuwa na kikomo katika hali ambapo vitambulisho vya uondoaji na ufunguo wa mthibitishaji vinashikiliwa na taasisi tofauti au wakati ufunguo wa mthibitishaji unapopotea.
 
-[EIP-7002](https://eips.ethereum.org/EIPS/eip-7002) inatambulisha mkataba mpya unaoweza kutumika kuanzisha kujitoa kwa kutumia vitambulisho vya uondoaji vya tabaka la utekelezaji. Waweka dhamana wataweza kujitoa kwa mthibitishaji wao kwa kuita utendakazi katika mkataba huu maalum bila hitaji la ufunguo wao wa kusaini wa mthibitishaji au ufikiaji wa Mnyororo wa Beacon kabisa. Muhimu zaidi, kuwezesha uondoaji wa mthibitishaji mnyororoni kunaruhusu itifaki za uwekaji dhamana zenye dhana za uaminifu zilizopunguzwa juu ya waendeshaji wa nodi.
+[EIP-7002](https://eips.ethereum.org/EIPS/eip-7002) inatambulisha mkataba mpya unaoweza kutumika kuanzisha kujitoa kwa kutumia vitambulisho vya uondoaji vya tabaka la utekelezaji. Waweka dhamana wanaweza kujitoa kwenye mthibitishaji wao kwa kuita kipengele katika mkataba huu maalum bila hitaji la ufunguo wao wa kusaini wa mthibitishaji au ufikiaji wa Mnyororo wa Beacon kabisa. Muhimu zaidi, kuwezesha uondoaji wa mthibitishaji mnyororoni kunaruhusu itifaki za uwekaji dhamana zenye dhana za uaminifu zilizopunguzwa juu ya waendeshaji wa nodi.
 
 ### Amana za mthibitishaji mnyororoni {#6110}
 
-Amana za mthibitishaji kwa sasa zinachakatwa na [kura ya eth1data](https://eth2book.info/capella/part2/deposits-withdrawals/deposit-processing/) ambayo ni utendakazi kwenye Mnyororo wa Beacon unaochukua data kutoka kwenye tabaka la utekelezaji. Ni aina ya deni la kiufundi kutoka nyakati za kabla ya Unganisho wakati Mnyororo wa Beacon ulikuwa mtandao tofauti na ulilazimika kujishughulisha na upangaji upya wa Uthibitisho wa Kazi (PoW). 
+Kabla ya Pectra, amana za mthibitishaji zilichakatwa na [eth1data poll](https://eth2book.info/capella/part2/deposits-withdrawals/deposit-processing/) ambayo ni kazi kwenye Mnyororo wa Beacon inayochukua data kutoka kwenye tabaka la utekelezaji. Ilikuwa kama deni la kiufundi kutoka nyakati za kabla ya Unganisho wakati Mnyororo wa Beacon ulikuwa mtandao tofauti na ulilazimika kujishughulisha na upangaji upya wa Uthibitisho wa Kazi.
 
 [EIP-6110](https://eips.ethereum.org/EIPS/eip-6110) ni njia mpya ya kuwasilisha amana kutoka kwenye tabaka la utekelezaji hadi kwenye tabaka la mwafaka, ambayo inaruhusu uchakataji wa papo hapo na utata mdogo wa utekelezaji. Ni njia salama zaidi ya kushughulikia amana asilia kwa Ethereum iliyounganishwa. Pia inasaidia kuandaa itifaki kwa ajili ya siku zijazo kwa sababu haihitaji amana za kihistoria kuanzisha nodi, jambo ambalo ni muhimu kwa ukomo wa historia.
 
@@ -73,11 +73,11 @@ Prikampaili ni seti maalum ya mikataba mahiri iliyojengwa moja kwa moja kwenye M
 
 Prikampaili mpya inaongeza uwezo kwa kila msanidi kufanya operesheni za kificho kwa urahisi, ufanisi, na usalama akitumia tao hili, kwa mfano, kuthibitisha sahihi. Programu za mnyororoni zinazotegemea tao hili zinaweza kuwa na ufanisi zaidi wa gesi na salama zikitegemea prikampaili badala ya mkataba fulani maalum. Hii inatumika zaidi kwa programu zinazotaka kufikiri kuhusu wathibitishaji ndani ya EVM, k.m., mabwawa ya uwekaji dhamana, [uwekaji dhamana upya](/restaking/), wateja wepesi, madaraja lakini pia sifuri-maarifa.
 
-### Kutoa heshi za kitalu za kihistoria kutoka kwenye hali {#2935}
+### Kutoa heshi za kihistoria za kitalu kutoka kwenye hali {#2935}
 
-EVM kwa sasa inatoa msimbo wa operesheni wa `BLOCKHASH` ambao unawezesha wasanidi wa mkataba kupata heshi ya kitalu moja kwa moja katika tabaka la utekelezaji. Hata hivyo, hii ina kikomo kwa vitalu 256 vya mwisho pekee na inaweza kuwa tatizo kwa wateja wasio na hali katika siku zijazo.
+Kwa sasa EVM inatoa msimbo wa operesheni wa `BLOCKHASH` ambao unawawezesha wasanidi wa mkataba kupata heshi ya kitalu moja kwa moja kwenye tabaka la utekelezaji. Hata hivyo, hii ina kikomo cha vitalu 256 pekee vya mwisho na inaweza kuwa tatizo kwa wateja wasio na hali katika siku zijazo.
 
-[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) inaunda mkataba mpya wa mfumo unaoweza kutoa heshi za kitalu 8192 za mwisho kama nafasi za kuhifadhi. Hii inasaidia kuandaa itifaki kwa ajili ya siku zijazo kwa utekelezaji usio na hali na inakuwa na ufanisi zaidi wakati miti ya verkle inapitishwa. Hata hivyo, mbali na hili, mikusanyiko inaweza kufaidika na hili mara moja, kwani inaweza kuhoji mkataba moja kwa moja na dirisha refu zaidi la kihistoria.
+[EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) inaunda mkataba mpya wa mfumo unaoweza kutoa heshi 8192 za mwisho za kitalu kama nafasi za hifadhi. Hili linasaidia kuandaa itifaki kwa ajili ya siku zijazo kwa utekelezaji usio na hali. Hata hivyo, mbali na hili, mikusanyiko inaweza kunufaika na hili mara moja, kwa kuwa inaweza kuhoji mkataba moja kwa moja kwa dirisha refu zaidi la kihistoria.
 
 ### Kuhamisha faharisi ya kamati nje ya Uthibitisho {#7549}
 
@@ -106,7 +106,7 @@ Ndiyo, sasisho la Pectra linahitaji masasisho kwa [wateja wa utekelezaji na wate
 - **Hakuna Hatua Inayohitajika kwa ETH Yako**: Kufuatia sasisho la Pectra la Ethereum, hakuna haja ya kubadilisha au kusasisha ETH yako. Salio la akaunti yako litabaki vile vile, na ETH unayoshikilia kwa sasa itaendelea kufikiwa katika muundo wake uliopo baada ya mchepuo mgumu.
 - **Jihadhari na Utapeli!** <Emoji text="⚠️" /> **mtu yeyote anayekuelekeza "kusasisha" ETH yako anajaribu kukutapeli.** Hakuna unachohitaji kufanya kuhusiana na sasisho hili. Rasilimali zako zitabaki bila kuathiriwa kabisa. Kumbuka, kuwa na taarifa ni ulinzi bora dhidi ya utapeli.
 
-[Zaidi kuhusu kutambua na kuepuka utapeli](/security/)
+[Zaidi kuhusu kutambua na kuepuka utapeli](/security/scams/)
 
 ## Je, unapendelea kujifunza kwa kuona? {#visual-learner}
 

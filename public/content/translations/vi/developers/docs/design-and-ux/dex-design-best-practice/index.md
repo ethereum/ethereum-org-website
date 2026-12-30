@@ -30,7 +30,7 @@ Giao diện người dùng (UI) thường bao gồm ba yếu tố:
 2. Nút bấm
 3. Bảng chi tiết
 
-![Generic DEX UI, showing the three main elements](./1.png)
+![UI DEX chung, hiển thị ba yếu tố chính](./1.png)
 
 
 ## Các biến thể {#variations}
@@ -49,13 +49,13 @@ Lưu ý: Modal “xem trước” là tùy chọn, nhưng nếu bạn hiển th�
 
 Các DEX thường hiển thị thêm chi tiết ở một hàng phía trên và một hàng phía dưới, mặc dù điều này có thể được cấu hình khác đi.
 
-![Input row, with a details row above and below](./2.png)
+![Hàng nhập liệu, với một hàng chi tiết ở trên và ở dưới](./2.png)
 
 ## Các biến thể {#variations2}
 
 Hai biến thể UI được hiển thị ở đây; một biến thể không có bất kỳ đường viền nào, tạo ra một thiết kế rất mở, và một biến thể nơi hàng nhập liệu có đường viền, tạo sự tập trung vào yếu tố đó.
 
-![Two UI variations of the main form](./3.png)
+![Hai biến thể UI của biểu mẫu chính](./3.png)
 
 Cấu trúc cơ bản này cho phép hiển thị **bốn thông tin chính** trong thiết kế: mỗi thông tin ở một góc. Nếu chỉ có một hàng trên/dưới, thì chỉ có hai vị trí.
 
@@ -78,7 +78,7 @@ Các chi tiết bổ sung có thể được hiển thị bên dưới biểu m�
 - giữ nó ở mức tối giản nhất có thể, hoặc;
 - ẩn nó trong một bảng accordion
 
-![Details shown in the corners of that main form](./4.png)
+![Các chi tiết được hiển thị ở các góc của biểu mẫu chính đó](./4.png)
 
 ## Thông tin bổ sung cần đưa vào {#extra-info-to-include}
 
@@ -103,13 +103,13 @@ Dù sao thì hầu hết người dùng sẽ để mức trượt giá mặc đ�
 
 Nhiều người dùng (đặc biệt là những người hoán đổi số lượng nhỏ) sẽ không quan tâm đến những chi tiết này; họ sẽ chỉ cần nhập một con số và nhấn hoán đổi.
 
-![Some details show the same thing](./5.png)
+![Một số chi tiết hiển thị cùng một thứ](./5.png)
 
 Chính xác những chi tiết nào được hiển thị sẽ phụ thuộc vào đối tượng của bạn và cảm giác mà bạn muốn ứng dụng mang lại.
 
 Nếu bạn đưa dung sai trượt giá vào bảng chi tiết, bạn cũng nên cho phép chỉnh sửa trực tiếp từ đây. Đây là một ví dụ điển hình về “phím tắt” (accelerator); một thủ thuật UX gọn gàng có thể tăng tốc luồng thao tác của những người dùng có kinh nghiệm, mà không ảnh hưởng đến khả năng sử dụng chung của ứng dụng.
 
-![Slippage can be controlled from the details panel](./6.png)
+![Trượt giá có thể được kiểm soát từ bảng chi tiết](./6.png)
 
 Bạn nên suy nghĩ cẩn thận không chỉ về một thông tin cụ thể trên một màn hình, mà về toàn bộ luồng thao tác:
 Nhập số vào Biểu mẫu chính → Quét qua các Chi tiết → Nhấp vào Màn hình xem trước (nếu bạn có màn hình xem trước). 
@@ -147,17 +147,17 @@ Bộ công cụ Figma đi kèm chứa các thành phần trống, có viền và
 
 Hãy xem các ví dụ dưới đây để thấy những cách khác nhau mà bạn có thể kết hợp tất cả lại với nhau:
 
-![3 rows in a filled style](./7.png)
+![3 hàng theo kiểu nền đặc](./7.png)
 
-![3 rows in a outlined style](./8.png)
+![3 hàng theo kiểu có đường viền](./8.png)
 
-![2 rows in an empty style](./9.png)
+![2 hàng theo kiểu trống](./9.png)
 
-![3 rows in an outlined style, with a details panel](./10.png)
+![3 hàng theo kiểu có đường viền, với một bảng chi tiết](./10.png)
 
-![3 rows with the input row in an outlined style](./11.png)
+![3 hàng với hàng nhập liệu theo kiểu có đường viền](./11.png)
 
-![2 rows in a filled style](./12.png)
+![2 hàng theo kiểu nền đặc](./12.png)
 
 ## Nhưng token nên nằm ở bên nào? {#but-which-side-should-the-token-go-on}
 
@@ -169,7 +169,7 @@ Quy ước tài chính theo truyền thống đặt ký hiệu tiền tệ trư�
 
 Đối với người dùng thông thường - đặc biệt là những người đọc từ trái sang phải, từ trên xuống dưới - token ở bên phải có lẽ mang lại cảm giác tự nhiên hơn.
 
-![A UI with tokens on the left](./13.png)
+![Một UI với các token ở bên trái](./13.png)
 
 Việc đặt token ở bên trái và tất cả các con số ở bên phải trông đối xứng một cách dễ chịu, đó là một điểm cộng, nhưng có một nhược điểm khác đối với bố cục này.
 
@@ -181,9 +181,9 @@ Cuối cùng, có những điểm cộng và điểm trừ cho cả hai tùy ch�
 
 Đừng có một nút riêng cho Chấp thuận. Cũng đừng yêu cầu một lần nhấp riêng cho Chấp thuận. Người dùng muốn Hoán đổi, vì vậy chỉ cần ghi “hoán đổi” trên nút và bắt đầu việc chấp thuận như bước đầu tiên. Một modal có thể hiển thị tiến trình bằng một thanh bước (stepper), hoặc một thông báo đơn giản “giao dịch 1/2 - đang chấp thuận”.
 
-![A UI with separate buttons for approve and swap](./14.png)
+![Một UI với các nút riêng biệt để chấp thuận và hoán đổi](./14.png)
 
-![A UI with one button that says approve](./15.png)
+![Một UI với một nút ghi là chấp thuận](./15.png)
 
 ### Nút bấm như một trợ giúp theo ngữ cảnh {#button-as-contextual-help}
 
@@ -199,9 +199,9 @@ Nếu hành động chính - HOÁN ĐỔI - không khả dụng do lỗi, lý do
 
 Nút bấm cũng có thể được **gắn với hành động** cần thực hiện. Ví dụ: nếu người dùng không thể hoán đổi vì họ đang ở sai mạng lưới, nút bấm nên ghi “chuyển sang Ethereum” và khi người dùng nhấp vào nút, nó sẽ chuyển mạng lưới sang Ethereum. Điều này tăng tốc đáng kể luồng thao tác của người dùng.
 
-![Key actions being initiated from the main CTA](./16.png)
+![Các hành động chính được bắt đầu từ CTA chính](./16.png)
 
-![Error message shown within the main CTA](./17.png)
+![Thông điệp lỗi được hiển thị bên trong CTA chính](./17.png)
 
 ## Tự xây dựng với tệp Figma này {#build-your-own-with-this-figma-file}
 

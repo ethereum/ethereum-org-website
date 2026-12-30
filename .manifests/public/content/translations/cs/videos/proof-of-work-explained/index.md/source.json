@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/proof-of-work-explained/index.md",
   "generatedAt": "2026-09-30T19:15:44.389Z",
-  "rootHash": "f6386a89234d",
+  "rootHash": "330cb7746fba",
   "tree": {
-    "contentHash": "9b71e6fd2377",
-    "anchorHash": "c1751fffc349",
+    "contentHash": "bea16e910f83",
+    "anchorHash": "3ff921d9f3fc",
     "children": {
       "frontmatter:title": {
         "contentHash": "9df0ea3e65c3",
@@ -54,8 +54,8 @@
         "anchorHash": "886c5fd21b40"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "56a1b099103c"
+        "contentHash": "56a1b099103c",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "6bc1d69e8224",

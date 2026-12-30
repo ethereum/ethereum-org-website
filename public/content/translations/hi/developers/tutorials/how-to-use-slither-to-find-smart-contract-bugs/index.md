@@ -12,7 +12,7 @@ skill: advanced
 breadcrumb: "स्लिथर"
 published: 2020-06-09
 source: Building secure contracts
-sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/program-analysis/slither
+sourceUrl: https://github.com/crytic/slither/tree/master/docs/src/tutorials
 ---
 
 ## स्लिथर का उपयोग कैसे करें {#how-to-use-slither}
@@ -26,49 +26,63 @@ sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/progr
 
 ## इंस्टॉलेशन {#installation}
 
-स्लिथर के लिए Python >= 3.6 की आवश्यकता होती है। इसे pip के माध्यम से या Docker का उपयोग करके इंस्टॉल किया जा सकता है।
+Slither के लिए Python 3.10 या उसके बाद के वर्ज़न की आवश्यकता होती है। इसे [uv](https://github.com/astral-sh/uv) के साथ, वर्चुअल एनवायरनमेंट के अंदर pip के साथ, या Docker का उपयोग करके इंस्टॉल किया जा सकता है।
 
-pip के माध्यम से स्लिथर:
+uv के माध्यम से Slither:
 
-```bash
-pip3 install --user slither-analyzer
+```sh
+uv tool install slither-analyzer
 ```
 
-Docker के माध्यम से स्लिथर:
+वर्चुअल एनवायरनमेंट के अंदर, pip के माध्यम से Slither:
 
-```bash
-docker pull trailofbits/eth-security-toolbox
-docker run -it -v "$PWD":/home/trufflecon trailofbits/eth-security-toolbox
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install slither-analyzer
 ```
 
-_अंतिम कमांड एक Docker में eth-security-toolbox चलाता है जिसकी आपकी वर्तमान डायरेक्टरी तक पहुंच होती है। आप अपने होस्ट से फ़ाइलें बदल सकते हैं, और Docker से फ़ाइलों पर टूल चला सकते हैं_
+जब तक आपका प्रोजेक्ट Foundry या Hardhat जैसे [समर्थित संकलन फ्रेमवर्क (supported compilation framework)](https://github.com/crytic/crytic-compile) का उपयोग नहीं करता है, Slither को Solidity कंपाइलर (`solc`) की आवश्यकता होती है। [solc-select](https://github.com/crytic/solc-select) आपको कंपाइलर वर्ज़न इंस्टॉल करने और उनके बीच स्विच करने की सुविधा देता है। ऊपर दिया गया pip इंस्टॉल इसे वर्चुअल एनवायरनमेंट में शामिल करता है; uv के साथ, इसे `uv tool install solc-select` के साथ इंस्टॉल करें। वह वर्ज़न चुनें जिसका उपयोग आपके अनुबंध करते हैं, उदाहरण के लिए:
+
+```sh
+solc-select install 0.8.28
+solc-select use 0.8.28
+```
+
+Docker के माध्यम से Slither:
+
+```sh
+docker pull ghcr.io/trailofbits/eth-security-toolbox:nightly
+docker run -it -v "$PWD":/share ghcr.io/trailofbits/eth-security-toolbox:nightly
+```
+
+_अंतिम कमांड एक Docker में [eth-security-toolbox](https://github.com/trailofbits/eth-security-toolbox) चलाता है जिसकी पहुंच आपकी वर्तमान डायरेक्टरी तक है। आप अपने होस्ट से फ़ाइलें बदल सकते हैं, और Docker से फ़ाइलों पर टूल चला सकते हैं_
 
 Docker के अंदर, चलाएं:
 
-```bash
-solc-select 0.5.11
-cd /home/trufflecon/
+```sh
+cd /share
 ```
+
+इमेज कई `solc` वर्ज़न के साथ पहले से इंस्टॉल आती है। उन्हें सूचीबद्ध करने के लिए `solc-select versions` का उपयोग करें, और वर्ज़न बदलने के लिए `solc-select install` और `solc-select use` का उपयोग करें जैसा कि ऊपर दिखाया गया है।
 
 ### स्क्रिप्ट चलाना {#running-a-script}
 
 Python 3 के साथ Python स्क्रिप्ट चलाने के लिए:
 
-```bash
+```sh
 python3 script.py
 ```
 
 ### कमांड लाइन {#command-line}
 
-**कमांड लाइन बनाम उपयोगकर्ता-परिभाषित स्क्रिप्ट।** स्लिथर पूर्वनिर्धारित डिटेक्टरों के एक सेट के साथ आता है जो कई सामान्य बग ढूंढते हैं। कमांड लाइन से स्लिथर को कॉल करने पर सभी डिटेक्टर चलेंगे, इसके लिए स्टेटिक विश्लेषण के विस्तृत ज्ञान की आवश्यकता नहीं है:
+**कमांड लाइन बनाम उपयोगकर्ता-परिभाषित स्क्रिप्ट।** Slither पूर्व-परिभाषित डिटेक्टरों के एक सेट के साथ आता है जो कई सामान्य बग ढूंढते हैं। कमांड लाइन से Slither को कॉल करने पर सभी डिटेक्टर चलेंगे, इसके लिए स्टेटिक विश्लेषण के विस्तृत ज्ञान की आवश्यकता नहीं है:
 
-```bash
+```sh
 slither project_paths
 ```
 
-डिटेक्टरों के अलावा, स्लिथर में इसके [प्रिंटर](https://github.com/crytic/slither#printers) और [टूल](https://github.com/crytic/slither#tools) के माध्यम से कोड समीक्षा क्षमताएं हैं।
-
-निजी डिटेक्टरों और GitHub एकीकरण तक पहुंच प्राप्त करने के लिए [crytic.io](https://github.com/crytic) का उपयोग करें।
+डिटेक्टरों के अलावा, Slither में इसके [प्रिंटर](https://github.com/crytic/slither#printers) और [टूल](https://github.com/crytic/slither#tools) के माध्यम से कोड समीक्षा क्षमताएं हैं।
 
 ## स्टेटिक विश्लेषण {#static-analysis}
 
@@ -88,9 +102,9 @@ slither project_paths
 
 ### एब्सट्रैक्ट सिंटैक्स ट्री (AST) {#abstract-syntax-trees-ast}
 
-हर बार जब कंपाइलर कोड को पार्स करता है तो AST का उपयोग किया जाता है। यह शायद सबसे बुनियादी संरचना है जिस पर स्टेटिक विश्लेषण किया जा सकता है।
+हर बार जब कंपाइलर कोड को पार्स करता है तो AST का उपयोग किया जाता है। यह संभवतः सबसे बुनियादी संरचना है जिस पर स्टेटिक विश्लेषण किया जा सकता है।
 
-संक्षेप में, एक AST एक संरचित ट्री है जहां, आमतौर पर, प्रत्येक लीफ में एक चर (variable) या एक स्थिरांक (constant) होता है और आंतरिक नोड ऑपरेंड या कंट्रोल फ्लो ऑपरेशन होते हैं। निम्नलिखित कोड पर विचार करें:
+संक्षेप में, एक AST एक संरचित ट्री है जहां, आमतौर पर, प्रत्येक लीफ (leaf) में एक चर (variable) या एक स्थिरांक (constant) होता है और आंतरिक नोड ऑपरेंड या कंट्रोल फ्लो ऑपरेशन होते हैं। निम्नलिखित कोड पर विचार करें:
 
 ```solidity
 function safeAdd(uint a, uint b) pure internal returns(uint){
@@ -105,17 +119,22 @@ function safeAdd(uint a, uint b) pure internal returns(uint){
 
 ![AST](./ast.png)
 
-स्लिथर solc द्वारा निर्यात किए गए AST का उपयोग करता है।
+Slither solc द्वारा निर्यात किए गए AST का उपयोग करता है।
 
-बनाने में सरल होने के बावजूद, AST एक नेस्टेड संरचना है। कभी-कभी, इसका विश्लेषण करना सबसे सीधा नहीं होता है। उदाहरण के लिए, `a + b <= a` अभिव्यक्ति द्वारा उपयोग किए जाने वाले ऑपरेशनों की पहचान करने के लिए, आपको पहले `<=` और फिर `+` का विश्लेषण करना होगा। एक सामान्य दृष्टिकोण तथाकथित विज़िटर पैटर्न का उपयोग करना है, जो ट्री के माध्यम से पुनरावर्ती (recursively) रूप से नेविगेट करता है। स्लिथर में [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py) में एक सामान्य विज़िटर होता है।
+हालांकि इसे बनाना सरल है, AST एक नेस्टेड संरचना है। कई बार, इसका विश्लेषण करना सबसे सीधा नहीं होता है। उदाहरण के लिए, `a + b <= a` एक्सप्रेशन द्वारा उपयोग किए जाने वाले ऑपरेशनों की पहचान करने के लिए, आपको पहले `<=` और फिर `+` का विश्लेषण करना होगा। एक सामान्य दृष्टिकोण तथाकथित विज़िटर पैटर्न (visitor pattern) का उपयोग करना है, जो ट्री के माध्यम से पुनरावर्ती (recursively) रूप से नेविगेट करता है। Slither में [`ExpressionVisitor`](https://github.com/crytic/slither/blob/master/slither/visitors/expression/expression.py) में एक सामान्य विज़िटर होता है।
 
-निम्नलिखित कोड यह पता लगाने के लिए `ExpressionVisitor` का उपयोग करता है कि क्या अभिव्यक्ति में कोई जोड़ (addition) शामिल है:
+निम्नलिखित कोड यह पता लगाने के लिए `ExpressionVisitor` का उपयोग करता है कि क्या एक्सप्रेशन में कोई जोड़ (addition) शामिल है:
 
 ```python
 from slither.visitors.expression.expression import ExpressionVisitor
 from slither.core.expressions.binary_operation import BinaryOperationType
 
 class HasAddition(ExpressionVisitor):
+
+    def __init__(self, expression):
+        # super().__init__() से पहले सेट किया जाना चाहिए, जो expression को विज़िट करता है
+        self._result = False
+        super().__init__(expression)
 
     def result(self):
         return self._result
@@ -124,7 +143,7 @@ class HasAddition(ExpressionVisitor):
         if expression.type == BinaryOperationType.ADDITION:
             self._result = True
 
-visitor = HasAddition(expression) # expression परीक्षण किया जाने वाला व्यंजक है
+visitor = HasAddition(expression) # expression वह एक्सप्रेशन है जिसका परीक्षण किया जाना है
 print(f'The expression {expression} has a addition: {visitor.result()}')
 ```
 
@@ -175,19 +194,19 @@ variable_a = variable_b + 1;
 
 #### फिक्स्ड-पॉइंट गणना {#fixed-point-computation-2}
 
-यदि आपका विश्लेषण CFG के माध्यम से नेविगेट करता है और किनारों का अनुसरण करता है, तो आपको पहले से देखे गए नोड दिखाई देने की संभावना है। उदाहरण के लिए, यदि कोई लूप नीचे दिखाए अनुसार प्रस्तुत किया गया है:
+यदि आपका विश्लेषण CFG के माध्यम से नेविगेट करता है और किनारों (edges) का अनुसरण करता है, तो आपको पहले से देखे गए नोड दिखाई देने की संभावना है। उदाहरण के लिए, यदि कोई लूप नीचे दिखाए अनुसार प्रस्तुत किया गया है:
 
 ```solidity
-for(uint i; i < range; ++){
-    variable_a += 1
+for(uint i; i < range; ++i){
+    variable_a += 1;
 }
 ```
 
-आपके विश्लेषण को यह जानना होगा कि कब रुकना है। यहां दो मुख्य रणनीतियां हैं: (1) प्रत्येक नोड पर एक सीमित संख्या में पुनरावृति करें, (2) एक तथाकथित _फिक्सपॉइंट (fixpoint)_ की गणना करें। फिक्सपॉइंट का मूल रूप से मतलब है कि इस नोड का विश्लेषण करने से कोई सार्थक जानकारी नहीं मिलती है।
+आपके विश्लेषण को यह जानना होगा कि कब रुकना है। यहां दो मुख्य रणनीतियां हैं: (1) प्रत्येक नोड पर एक सीमित संख्या में पुनरावृत्ति (iterate) करें, (2) एक तथाकथित _फिक्सपॉइंट (fixpoint)_ की गणना करें। फिक्सपॉइंट का मूल अर्थ यह है कि इस नोड का विश्लेषण करने से कोई सार्थक जानकारी नहीं मिलती है।
 
-उपयोग किए गए फिक्सपॉइंट का एक उदाहरण पुन:प्रवेश (reentrancy) डिटेक्टरों में पाया जा सकता है: स्लिथर नोड्स का अन्वेषण करता है, और बाहरी कॉल, स्टोरेज में लिखने और पढ़ने की तलाश करता है। एक बार जब यह एक फिक्सपॉइंट ([reentrancy.py#L125-L131](https://github.com/crytic/slither/blob/master/slither/detectors/reentrancy/reentrancy.py#L125-L131)) पर पहुंच जाता है, तो यह अन्वेषण को रोक देता है, और विभिन्न पुन:प्रवेश पैटर्न ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)) के माध्यम से यह देखने के लिए परिणामों का विश्लेषण करता है कि क्या कोई पुन:प्रवेश मौजूद है।
+उपयोग किए गए फिक्सपॉइंट का एक उदाहरण पुन:प्रवेश डिटेक्टरों में पाया जा सकता है: Slither नोड का अन्वेषण करता है, और बाहरी कॉल, स्टोरेज में लिखने और पढ़ने की तलाश करता है। एक बार जब यह एक फिक्सपॉइंट ([reentrancy.py#L312-L319](https://github.com/crytic/slither/blob/eef5df948b8992eff85786b6b0bb4a193933e2c9/slither/detectors/reentrancy/reentrancy.py#L312-L319)) पर पहुंच जाता है, तो यह अन्वेषण को रोक देता है, और विभिन्न पुन:प्रवेश पैटर्न ([reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py), [reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py), [reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)) के माध्यम से यह देखने के लिए परिणामों का विश्लेषण करता है कि क्या कोई पुन:प्रवेश मौजूद है।
 
-कुशल फिक्स्ड पॉइंट गणना का उपयोग करके विश्लेषण लिखने के लिए इस बात की अच्छी समझ की आवश्यकता होती है कि विश्लेषण अपनी जानकारी का प्रसार कैसे करता है।
+कुशल फिक्स्ड-पॉइंट गणना का उपयोग करके विश्लेषण लिखने के लिए इस बात की अच्छी समझ की आवश्यकता होती है कि विश्लेषण अपनी जानकारी को कैसे प्रसारित करता है।
 
 ### मध्यवर्ती प्रतिनिधित्व {#intermediate-representation}
 
@@ -207,32 +226,32 @@ slither = Slither('/path/to/project')
 
 ```
 
-### अनुबंधों और कार्यों की खोज {#exploring-contracts-and-functions}
+### अनुबंधों और फ़ंक्शनों का अन्वेषण {#exploring-contracts-and-functions}
 
 एक `Slither` ऑब्जेक्ट में होता है:
 
 - `contracts (list(Contract)`: अनुबंधों की सूची
-- `contracts_derived (list(Contract)`: उन अनुबंधों की सूची जो किसी अन्य अनुबंध द्वारा विरासत में नहीं मिले हैं (अनुबंधों का उपसमुच्चय)
-- `get_contract_from_name (str)`: इसके नाम से एक अनुबंध लौटाएं
+- `contracts_derived (list(Contract)`: उन अनुबंधों की सूची जो किसी अन्य अनुबंध द्वारा इनहेरिट (inherited) नहीं किए गए हैं (अनुबंधों का सबसेट)
+- `get_contract_from_name (str)`: उस नाम वाले अनुबंधों की सूची लौटाएं (पहले वाले के लिए `[0]` का उपयोग करें)
 
 एक `Contract` ऑब्जेक्ट में होता है:
 
 - `name (str)`: अनुबंध का नाम
-- `functions (list(Function))`: कार्यों की सूची
-- `modifiers (list(Modifier))`: कार्यों की सूची
-- `all_functions_called (list(Function/Modifier))`: अनुबंध द्वारा पहुंचने योग्य सभी आंतरिक कार्यों की सूची
-- `inheritance (list(Contract))`: विरासत में मिले अनुबंधों की सूची
+- `functions (list(Function))`: फ़ंक्शनों की सूची
+- `modifiers (list(Modifier))`: फ़ंक्शनों की सूची
+- `all_functions_called (list(Function/Modifier))`: अनुबंध द्वारा पहुंच योग्य सभी आंतरिक फ़ंक्शनों की सूची
+- `inheritance (list(Contract))`: इनहेरिट किए गए अनुबंधों की सूची
 - `get_function_from_signature (str)`: इसके हस्ताक्षर से एक फ़ंक्शन लौटाएं
-- `get_modifier_from_signature (str)`: इसके हस्ताक्षर से एक संशोधक (Modifier) लौटाएं
+- `get_modifier_from_signature (str)`: इसके हस्ताक्षर से एक मॉडिफायर (Modifier) लौटाएं
 - `get_state_variable_from_name (str)`: इसके नाम से एक स्थिति चर (StateVariable) लौटाएं
 
 एक `Function` या एक `Modifier` ऑब्जेक्ट में होता है:
 
 - `name (str)`: फ़ंक्शन का नाम
 - `contract (contract)`: वह अनुबंध जहां फ़ंक्शन घोषित किया गया है
-- `nodes (list(Node))`: फ़ंक्शन/संशोधक के CFG की रचना करने वाले नोड्स की सूची
-- `entry_point (Node)`: CFG का प्रवेश बिंदु
+- `nodes (list(Node))`: फ़ंक्शन/मॉडिफायर के CFG की रचना करने वाले नोड की सूची
+- `entry_point (Node)`: CFG का प्रवेश बिंदु (Entry point)
 - `variables_read (list(Variable))`: पढ़े गए चरों की सूची
 - `variables_written (list(Variable))`: लिखे गए चरों की सूची
-- `state_variables_read (list(StateVariable))`: पढ़े गए स्थिति चरों की सूची (पढ़े गए चरों का उपसमुच्चय)
-- `state_variables_written (list(StateVariable))`: लिखे गए स्थिति चरों की सूची (लिखे गए चरों का उपसमुच्चय)
+- `state_variables_read (list(StateVariable))`: पढ़े गए स्थिति चरों की सूची (`variables_read` का सबसेट)
+- `state_variables_written (list(StateVariable))`: लिखे गए स्थिति चरों की सूची (`variables_written` का सबसेट)

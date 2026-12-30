@@ -21,12 +21,12 @@ Twój adres jest jak adres domowy: musisz powiedzieć ludziom, jaki on jest, aby
 
 Musisz podać swój adres publiczny każdemu, kto chce wysłać Ci pieniądze. Wiele aplikacji portfeli pozwala skopiować adres lub wyświetlić kod QR do zeskanowania w celu ułatwienia obsługi. Unikaj ręcznego wpisywania jakiegokolwiek adresu Ethereum. Może to łatwo doprowadzić do błędów przy przepisywaniu i utraty środków.
 
-Różne aplikacje mogą się różnić lub używać innego języka, ale powinny przeprowadzić Cię przez podobny proces, jeśli próbujesz wykonać transfer środków.
+Różne aplikacje mogą się różnić lub używać innego języka, ale powinny przeprowadzić Cię przez podobny proces, jeśli próbujesz otrzymać krypto.
 
 1. Otwórz aplikację swojego portfela.
 2. Kliknij „Odbierz” (lub podobnie brzmiącą opcję).
 3. Skopiuj swój adres Ethereum do schowka.
-4. Podaj nadawcy swój adres odbiorczy Ethereum.
+4. Udostępnij nadawcy swój adres odbiorczy oraz nazwę sieci.
 
 ## Wysyłanie kryptowaluty {#send-cryptocurrency}
 
@@ -37,7 +37,7 @@ Chcesz wysłać ETH na inny portfel?
 3. Wprowadź adres odbiorczy lub zeskanuj kod QR za pomocą aparatu, aby nie musieć wpisywać adresu ręcznie.
 4. Kliknij przycisk „Wyślij” w swoim portfelu (lub podobnie brzmiącą alternatywę).
 
-![Send field for crypto address](./send.png)
+![Pole wysyłania dla adresu krypto](./send.png)
 <br/>
 
 5. Wiele aktywów, takich jak DAI lub USDC, istnieje w wielu sieciach. Podczas transferu tokenów krypto upewnij się, że odbiorca korzysta z tej samej sieci co Ty, ponieważ nie są one zamienne.
@@ -52,14 +52,14 @@ Twój adres będzie taki sam we wszystkich projektach Ethereum. Nie musisz rejes
 2. Jeśli strona docelowa projektu jest tylko statycznym opisem projektu, powinieneś móc kliknąć przycisk „Otwórz aplikację” w menu, który przeniesie Cię do właściwej aplikacji internetowej.
 3. Będąc w aplikacji, kliknij „Połącz”.
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![Przycisk umożliwiający użytkownikowi połączenie się ze stroną internetową za pomocą portfela](./connect1.png)
 
 4. Wybierz swój portfel z podanej listy opcji. Jeśli nie widzisz swojego portfela, może on być ukryty pod opcją „WalletConnect”.
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![Wybieranie z listy portfeli do połączenia](./connect2.png)
 
 5. Potwierdź żądanie podpisu w swoim portfelu, aby nawiązać połączenie. **Podpisywanie tej wiadomości nie powinno wymagać wydawania żadnego ETH**.
-6. To wszystko! Zacznij korzystać z aplikacji. Możesz znaleźć kilka interesujących projektów na naszej [stronie ze zdecentralizowanymi aplikacjami (dapps)](/apps/#explore).
+6. To wszystko! Zacznij korzystać z aplikacji. Możesz znaleźć kilka interesujących projektów na naszej [stronie ze zdecentralizowanymi aplikacjami (dapps)](/apps/).
    <br />
 
 <Alert variant="update">
@@ -73,6 +73,14 @@ Twój adres będzie taki sam we wszystkich projektach Ethereum. Nie musisz rejes
 </Alert>
 
 ## Często zadawane pytania {#frequently-asked-questions}
+
+### Czym jest fraza seed? {#what-is-a-seed-phrase}
+
+Fraza seed, nazywana również frazą odzyskiwania, to lista słów, która pozwala przywrócić dostęp do Twoich kont. Nigdy nie musisz jej udostępniać, aby otrzymać ETH lub połączyć się z aplikacją. [Dowiedz się, jak chronić swoją frazę odzyskiwania](/security/ethereum/#protect-your-recovery-phrase).
+
+### Co jeśli zgubię moją frazę odzyskiwania? {#lost-recovery-phrase}
+
+Jeśli nadal masz dostęp do swojego portfela, sprawdź jego opcje kopii zapasowej przed wylogowaniem się lub usunięciem aplikacji. Jeśli fraza była Twoją jedyną metodą odzyskiwania i nie masz już dostępu, pomoc techniczna nie może jej dla Ciebie zresetować. Aby uniknąć polegania na pojedynczej frazie, [zobacz portfele z innymi opcjami odzyskiwania](/security/ethereum/#go-beyond-a-single-key).
 
 ### Czy jeśli posiadam adres ETH, to posiadam ten sam adres na innych blockchainach? {#if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains}
 

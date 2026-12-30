@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/pos-reorgs-attack-defense/index.md",
   "generatedAt": "2026-09-30T19:13:19.039Z",
-  "rootHash": "a018162e57e9",
+  "rootHash": "674d23492947",
   "tree": {
-    "contentHash": "78cdb988481f",
-    "anchorHash": "e51ef8ada7f6",
+    "contentHash": "2717cfd65780",
+    "anchorHash": "b62853d0390b",
     "children": {
       "frontmatter:title": {
         "contentHash": "aa1a6be2ebe9",
@@ -62,8 +62,8 @@
         "anchorHash": "4633fda6ab45"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "7bc0b31308d7"
+        "contentHash": "7bc0b31308d7",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "8c5b133fe59c",

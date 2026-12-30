@@ -68,6 +68,14 @@ lang: zh
 
 对于匿名成员身份，在编写自己的电路之前，请先寻找现有的协议。Semaphore 将群组成员身份和基于无效化器的防双重使用机制打包到了合约和 JavaScript 库中。对于隐私投票和治理，MACI 是专门的途径，因为它增加了抗共谋的特性。成熟的协议通常比新电路更安全。
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+<strong>更新，2026 年 12 月：</strong>结合 snarkjs 的 Circom、结合 Barretenberg 的 Noir、Semaphore 和 MACI 的默认链上验证者，以及 RISC Zero 和 SP1 的 EVM 验证者，都在 BN254 上检查证明。以太坊基金会现在表示，BN254 [应被视为不安全，包括面对经典攻击者时](https://blog.ethereum.org/2026/12/06/bn254-security-warning)。如果你基于其中任何一项进行构建，请在部署任何保护真实价值的内容之前阅读该公告。
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## 仅有证明是不够的 {#the-proof-is-not-enough}
 
 如果钱包流程泄露了关联，即使是完美的证明也会失效。从钱包 A 注册，随后又从钱包 A 操作，任何观察者都能将这些交易联系起来。在操作之前直接从钱包 A 向钱包 B 提供资金，这笔资金交易也会产生同样的问题。

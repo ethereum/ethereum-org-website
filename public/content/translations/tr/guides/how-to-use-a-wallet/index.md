@@ -21,12 +21,12 @@ Adresiniz ev adresiniz gibidir: insanların sizi bulabilmesi için onlara ne old
 
 Size para göndermek isteyen kişiye açık adresinizi vermeniz gerekir. Birçok cüzdan uygulaması, daha kolay kullanım için adresinizi kopyalamanıza veya taranacak bir QR kodu göstermenize olanak tanır. Herhangi bir Ethereum adresini manuel olarak yazmaktan kaçının. Bu, kolayca yazım hatalarına ve fon kaybına yol açabilir.
 
-Farklı uygulamalar değişiklik gösterebilir veya farklı bir dil kullanabilir, ancak fon transferi yapmaya çalışıyorsanız sizi benzer bir süreçten geçirmelidirler.
+Farklı uygulamalar değişiklik gösterebilir veya farklı bir dil kullanabilir, ancak kripto almaya çalışıyorsanız sizi benzer bir süreçten geçirmelidirler.
 
 1. Cüzdan uygulamanızı açın.
 2. "Al" (veya benzer şekilde ifade edilen bir seçenek) üzerine tıklayın.
 3. Ethereum adresinizi panoya kopyalayın.
-4. Göndericiye alıcı Ethereum adresinizi verin.
+4. Alıcı adresinizi ve ağ adını göndericiyle paylaşın.
 
 ## Kripto para gönderme {#send-cryptocurrency}
 
@@ -37,7 +37,7 @@ Başka bir cüzdana ETH göndermek ister misiniz?
 3. Adresi manuel olarak yazmak zorunda kalmamak için alıcı adresini girin veya kameranızla bir QR kodu tarayın.
 4. Cüzdanınızdaki "Gönder" düğmesine (veya benzer şekilde ifade edilen bir alternatife) tıklayın.
 
-![Send field for crypto address](./send.png)
+![Kripto adresi için gönderim alanı](./send.png)
 <br/>
 
 5. DAI veya USDC gibi birçok varlık birden fazla ağda bulunur. Kripto token'ları transfer ederken, bunlar birbirinin yerine kullanılamayacağından alıcının sizinle aynı ağı kullandığından emin olun.
@@ -52,14 +52,14 @@ Adresiniz tüm Ethereum projelerinde aynı olacaktır. Herhangi bir projeye ayr�
 2. Projenin açılış sayfası yalnızca projenin statik bir açıklamasıysa, menüde sizi asıl web uygulamasına yönlendirecek olan "Uygulamayı Aç" düğmesine tıklayabilmelisiniz.
 3. Uygulamaya girdikten sonra "Bağlan"a tıklayın.
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![Kullanıcının web sitesine bir cüzdanla bağlanmasını sağlayan düğme](./connect1.png)
 
 4. Sunulan seçenekler listesinden cüzdanınızı seçin. Cüzdanınızı göremiyorsanız, "WalletConnect" seçeneğinin altına gizlenmiş olabilir.
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![Bağlanılacak cüzdanlar listesinden seçim yapma](./connect2.png)
 
 5. Bağlantıyı kurmak için cüzdanınızdaki imza isteğini onaylayın. **Bu mesajı imzalama herhangi bir ETH harcamayı gerektirmemelidir**.
-6. İşte bu kadar! Uygulamayı kullanmaya başlayın. [merkeziyetsiz uygulamalar (dapp'ler) sayfamızda](/apps/#explore) bazı ilginç projeler bulabilirsiniz.
+6. İşte bu kadar! Uygulamayı kullanmaya başlayın. [merkeziyetsiz uygulamalar (dapp'ler) sayfamızda](/apps/) bazı ilginç projeler bulabilirsiniz.
    <br />
 
 <Alert variant="update">
@@ -73,6 +73,14 @@ Adresiniz tüm Ethereum projelerinde aynı olacaktır. Herhangi bir projeye ayr�
 </Alert>
 
 ## Sıkça sorulan sorular {#frequently-asked-questions}
+
+### Tohum ifadesi nedir? {#what-is-a-seed-phrase}
+
+Kurtarma ifadesi olarak da adlandırılan tohum ifadesi, hesaplarınıza erişimi geri yükleyebilen bir kelime listesidir. ETH almak veya bir uygulamaya bağlanmak için bunu asla paylaşmanız gerekmez. [Kurtarma ifadenizi nasıl koruyacağınızı öğrenin](/security/ethereum/#protect-your-recovery-phrase).
+
+### Kurtarma ifademi kaybedersem ne olur? {#lost-recovery-phrase}
+
+Cüzdanınıza hâlâ erişiminiz varsa, oturumu kapatmadan veya uygulamayı kaldırmadan önce yedekleme seçeneklerini kontrol edin. İfade tek kurtarma yönteminizdiyse ve artık erişiminiz yoksa, destek ekibi bunu sizin için sıfırlayamaz. Tek bir ifadeye güvenmekten kaçınmak için, [diğer kurtarma seçeneklerine sahip cüzdanlara bakın](/security/ethereum/#go-beyond-a-single-key).
 
 ### Bir ETH adresine sahipsem, diğer blokzincirlerde de aynı adrese sahip olur muyum? {#if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains}
 

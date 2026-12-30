@@ -18,6 +18,7 @@ declare global {
       INFERENCE_URL: string
       INFERENCE_API_KEY: string
       INFERENCE_CHAT_MODEL: string
+      INFERENCE_FALLBACK_MODEL?: string
       ETHERSCAN_API_KEY: string
       CROWDIN_API_KEY: string
     }

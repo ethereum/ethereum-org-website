@@ -15,7 +15,7 @@ type TranslateFn = (key: string) => string
  * highlight and the breadcrumb IA in step; enforced by tests/unit/routing.
  */
 export const NAV_SECTION_ROOTS: Record<NavSectionKey, string[]> = {
-  learn: ["/learn/", "/values/", "/videos/", "/reports/"],
+  learn: ["/learn/", "/values/", "/videos/", "/reports/", "/courses/"],
   use: ["/start/", "/use-cases/", "/staking/"],
   build: ["/developers/"],
   roadmap: ["/roadmap/"],
@@ -77,7 +77,8 @@ export const NAV_UPGRADES: {
   {
     labelKey: "hegota",
     href: "/roadmap/hegota/",
-    slug: "hegota",
+    // Hegotá was split; the card follows its first fork and links to the explainer
+    slug: "heze",
     descriptionKey: "nav-hegota-description",
   },
 ]
@@ -114,10 +115,10 @@ export const buildNavigation = (
       href: "/learn/",
     },
     featured: {
-      eyebrow: t("nav-eyebrow-most-read"),
-      label: t("ethereum-whitepaper"),
-      description: t("nav-whitepaper-description"),
-      href: "/whitepaper/",
+      eyebrow: t("nav-eyebrow-new"),
+      label: t("nav-courses-label"),
+      description: t("nav-courses-description"),
+      href: "/courses/",
     },
     groups: [
       {
@@ -170,6 +171,7 @@ export const buildNavigation = (
         id: "learn/library",
         label: t("nav-library-label"),
         items: [
+          { label: t("ethereum-whitepaper"), href: "/whitepaper/" },
           { label: t("nav-stories-label"), href: "/stories/" },
           {
             label: t("nav-history-founders-label"),
@@ -335,6 +337,10 @@ export const buildNavigation = (
           {
             label: t("nav-roadmap-quantum-resistance"),
             href: "/roadmap/security/quantum-resistance/",
+          },
+          {
+            label: t("nav-roadmap-ai-resilience"),
+            href: "/roadmap/security/ai-resilience/",
           },
           {
             label: t("nav-roadmap-scaling-label"),

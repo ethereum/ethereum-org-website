@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/eip-7805-focil-explained/index.md",
   "generatedAt": "2026-07-27T19:26:06.234Z",
-  "rootHash": "fc3305b9f33f",
+  "rootHash": "e0add6891d14",
   "tree": {
-    "contentHash": "cb08c80a74a4",
-    "anchorHash": "19581ecee2c8",
+    "contentHash": "6cc59c32a865",
+    "anchorHash": "2d16c051c69a",
     "children": {
       "frontmatter:title": {
         "contentHash": "ed1b94546187",
@@ -67,8 +67,8 @@
         "anchorHash": "ce7e2ab7c48c"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "e9decf6640e1"
+        "contentHash": "e9decf6640e1",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:2": {
         "contentHash": "fa7482ba4846",

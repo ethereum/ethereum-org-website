@@ -34,9 +34,9 @@ incomplete: true
 - [Web3j చీట్ షీట్](<https://kauri.io/web3j-cheat-sheet-(java-ethereum)/5dfa1ea941ac3d0001ce1d90/c>)
 
 EVM-ఆధారిత బ్లాక్‌చైన్‌లతో ఇంటరాక్ట్ అవ్వడానికి అసమాన (async), అధిక-పనితీరు గల Kotlin లైబ్రరీ అయిన [ethers-kt](https://github.com/Kr1ptal/ethers-kt)ని ఎలా ఉపయోగించాలో తెలుసుకోండి. ఇది JVM మరియు Android ప్లాట్‌ఫారమ్‌లను లక్ష్యంగా చేసుకుంటుంది.
-- [ERC20 టోకెన్‌లను బదిలీ చేయండి](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/abi/TransferERC20.kt)
-- [ఈవెంట్ లిజనింగ్‌తో UniswapV2 మార్పిడి](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
-- [ETH / ERC20 బ్యాలెన్స్ ట్రాకర్](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/main/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
+- [ERC20 టోకెన్‌లను బదిలీ చేయండి](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/abi/TransferERC20.kt)
+- [ఈవెంట్ లిజనింగ్‌తో UniswapV2 మార్పిడి](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/tokenswapwitheventlistening/TokenSwapWithEventListening.kt)
+- [ETH / ERC20 బ్యాలెన్స్ ట్రాకర్](https://github.com/Kr1ptal/ethers-kt/blob/master/examples/src/jvmSharedMain/kotlin/io/ethers/examples/balancetracker/BalanceTracker.kt)
 
 ## ఇంటర్మీడియట్ కథనాలు {#intermediate-articles}
 

@@ -21,12 +21,12 @@ Tu dirección es como la dirección de tu casa: necesitas decirle a la gente cu�
 
 Necesitas proporcionar tu dirección pública a quien quiera enviarte dinero. Muchas aplicaciones de billetera te permiten copiar tu dirección o mostrar un código QR para escanear y facilitar su uso. Evita escribir cualquier dirección de Ethereum manualmente. Esto puede llevar fácilmente a errores tipográficos y a la pérdida de fondos.
 
-Diferentes aplicaciones pueden variar o usar un lenguaje diferente, pero deberían guiarte a través de un proceso similar si estás intentando transferir fondos.
+Diferentes aplicaciones pueden variar o usar un lenguaje diferente, pero deberían guiarte a través de un proceso similar si estás intentando recibir cripto.
 
 1. Abre tu aplicación de billetera.
 2. Haz clic en "Recibir" (o una opción con palabras similares).
 3. Copia tu dirección de Ethereum al portapapeles.
-4. Proporciona al remitente tu dirección de recepción de Ethereum.
+4. Comparte tu dirección de recepción y el nombre de la red con el remitente.
 
 ## Enviar criptomonedas {#send-cryptocurrency}
 
@@ -37,7 +37,7 @@ Diferentes aplicaciones pueden variar o usar un lenguaje diferente, pero deberí
 3. Ingresa la dirección de recepción o escanea un código QR con tu cámara para que no tengas que escribir la dirección manualmente.
 4. Haz clic en el botón "Enviar" en tu billetera (o una alternativa con palabras similares).
 
-![Send field for crypto address](./send.png)
+![Campo de envío para dirección cripto](./send.png)
 <br/>
 
 5. Muchos activos, como DAI o USDC, existen en múltiples redes. Al transferir tokens cripto, asegúrate de que el destinatario esté usando la misma red que tú, ya que estos no son intercambiables.
@@ -52,14 +52,14 @@ Tu dirección será la misma en todos los proyectos de Ethereum. No necesitas re
 2. Si la página de inicio del proyecto es solo una descripción estática del mismo, deberías poder hacer clic en un botón "Abrir la aplicación" en el menú, que te llevará a la aplicación web real.
 3. Una vez que estés en la aplicación, haz clic en "Conectar".
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![Botón que permite al usuario conectarse al sitio web con una billetera](./connect1.png)
 
 4. Selecciona tu billetera de la lista de opciones proporcionada. Si no puedes ver tu billetera, puede estar oculta bajo la opción "WalletConnect".
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![Seleccionando de una lista de billeteras para conectarse](./connect2.png)
 
 5. Confirma la solicitud de firma en tu billetera para establecer la conexión. **Firmar este mensaje no debería requerir gastar ningún ETH**.
-6. ¡Eso es todo! Comienza a usar la aplicación. Puedes encontrar algunos proyectos interesantes en nuestra [página de aplicaciones descentralizadas (dapps)](/apps/#explore).
+6. ¡Eso es todo! Comienza a usar la aplicación. Puedes encontrar algunos proyectos interesantes en nuestra [página de aplicaciones descentralizadas (dapps)](/apps/).
    <br />
 
 <Alert variant="update">
@@ -73,6 +73,14 @@ Tu dirección será la misma en todos los proyectos de Ethereum. No necesitas re
 </Alert>
 
 ## Preguntas frecuentes {#frequently-asked-questions}
+
+### ¿Qué es una frase semilla? {#what-is-a-seed-phrase}
+
+Una frase semilla, también llamada frase de recuperación, es una lista de palabras que puede restaurar el acceso a tus cuentas. Nunca necesitas compartirla para recibir ETH o conectarte a una aplicación. [Aprende cómo proteger tu frase de recuperación](/security/ethereum/#protect-your-recovery-phrase).
+
+### ¿Qué pasa si pierdo mi frase de recuperación? {#lost-recovery-phrase}
+
+Si aún tienes acceso a tu billetera, revisa sus opciones de respaldo antes de cerrar sesión o eliminar la aplicación. Si la frase era tu único método de recuperación y ya no tienes acceso, el soporte no puede restablecerla por ti. Para evitar depender de una sola frase, [consulta billeteras con otras opciones de recuperación](/security/ethereum/#go-beyond-a-single-key).
 
 ### Si poseo una dirección de ETH, ¿poseo la misma dirección en otras cadenas de bloques? {#if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains}
 

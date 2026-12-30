@@ -1102,7 +1102,7 @@ Generuje i zwraca szacunkową ilość gazu niezbędną do zakończenia transakcj
 
 **Parametry**
 
-Zobacz parametry [eth_call](#eth-call), z tą różnicą, że wszystkie właściwości są opcjonalne. Jeśli nie określono limitu gazu, Geth używa limitu gazu z oczekującego bloku jako górnej granicy. W rezultacie zwrócona szacunkowa wartość może nie wystarczyć do wykonania wywołania/transakcji, gdy ilość gazu jest wyższa niż limit gazu oczekującego bloku.
+Zobacz parametry [eth_call](#eth-call), z tą różnicą, że wszystkie właściwości są opcjonalne. Jeśli nie określono limitu gazu, górną granicą jest limit gazu wybranego bloku (`latest`, gdy nie podano bloku), dodatkowo ograniczony przez jakikolwiek limit gazu na transakcję w protokole (taki jak 2^24 z [EIP-7825](https://eips.ethereum.org/EIPS/eip-7825) od czasu Fusaka), limit gazu RPC węzła oraz, jeśli podano cenę gazu, kwotę, którą może pokryć saldo nadawcy. W rezultacie zwrócona szacowana wartość może nie wystarczyć do wykonania wywołania/transakcji, jeśli wymaga ona więcej gazu niż wynosi ta granica.
 
 **Zwraca**
 

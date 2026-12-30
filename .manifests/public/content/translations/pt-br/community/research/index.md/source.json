@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/community/research/index.md",
-  "generatedAt": "2026-08-20T22:10:11.683Z",
-  "rootHash": "848cab3b5e24",
+  "generatedAt": "2026-12-20T15:14:43.961Z",
+  "rootHash": "12bf14594ddf",
   "tree": {
-    "contentHash": "97747dafa627",
-    "anchorHash": "6528005fdcab",
+    "contentHash": "a6f885de56ea",
+    "anchorHash": "fee5ade703c8",
     "children": {
       "frontmatter:title": {
         "contentHash": "54144186c8d1",
@@ -181,8 +181,8 @@
         ]
       },
       "protocol-research": {
-        "contentHash": "a92fbdfd892c",
-        "anchorHash": "f54103f8c669",
+        "contentHash": "a9f4e8cfc357",
+        "anchorHash": "ab4a84d57ef9",
         "labelHash": "ee3df45a2d34",
         "children": {
           "_label": {
@@ -591,16 +591,24 @@
             ]
           },
           "state-growth-and-statelessness": {
-            "contentHash": "4140af001949",
-            "anchorHash": "dc0700a06423",
+            "contentHash": "e939b4d6f88f",
+            "anchorHash": "e1ddd91c0299",
             "labelHash": "086c7ed61ec6",
             "children": {
               "_label": {
                 "contentHash": "086c7ed61ec6",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:0": {
-                "contentHash": "60670c3a3b20",
+              "prose:1": {
+                "contentHash": "f98bf58608e7",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:0": {
+                "contentHash": "70de463e747e",
+                "anchorHash": "858a2069f2b6"
+              },
+              "prose:2": {
+                "contentHash": "7302335f6406",
                 "anchorHash": "e3b0c44298fc"
               },
               "background-reading-22": {
@@ -638,8 +646,8 @@
                 ]
               },
               "recent-research-22": {
-                "contentHash": "904785fb56aa",
-                "anchorHash": "a92a955364ea",
+                "contentHash": "12ad09f1994e",
+                "anchorHash": "086731c85624",
                 "labelHash": "0b74f62773b6",
                 "children": {
                   "_label": {
@@ -651,16 +659,16 @@
                     "anchorHash": "e3b0c44298fc"
                   },
                   "link:0": {
-                    "contentHash": "92ebecd6c2de",
-                    "anchorHash": "d95e7bf1ea74"
+                    "contentHash": "b788f6246a4b",
+                    "anchorHash": "858a2069f2b6"
                   },
                   "prose:4": {
                     "contentHash": "3973e022e932",
                     "anchorHash": "e3b0c44298fc"
                   },
                   "link:1": {
-                    "contentHash": "2b15c1135a46",
-                    "anchorHash": "dfbd710b1fb5"
+                    "contentHash": "f27931ce0803",
+                    "anchorHash": "bff1b6b7fb83"
                   },
                   "prose:5": {
                     "contentHash": "3973e022e932",
@@ -684,7 +692,9 @@
             },
             "childrenOrder": [
               "_label",
-              "prose:0",
+              "prose:1",
+              "link:0",
+              "prose:2",
               "background-reading-22",
               "recent-research-22"
             ]
@@ -954,8 +964,8 @@
         ]
       },
       "scaling-and-performance": {
-        "contentHash": "1a8a47bf8b46",
-        "anchorHash": "fb7583699b37",
+        "contentHash": "beacc60a8889",
+        "anchorHash": "d80131ce5cbf",
         "labelHash": "9fcb99eb8d08",
         "children": {
           "_label": {
@@ -983,8 +993,8 @@
             "anchorHash": "e3b0c44298fc"
           },
           "layer-2": {
-            "contentHash": "ce7b9e566ff2",
-            "anchorHash": "39c42bf8ab40",
+            "contentHash": "81cf7f28a39c",
+            "anchorHash": "99077ab3878e",
             "labelHash": "620558ceadc1",
             "children": {
               "_label": {
@@ -996,8 +1006,8 @@
                 "anchorHash": "e3b0c44298fc"
               },
               "background-reading-2": {
-                "contentHash": "11bd5ec4ecf2",
-                "anchorHash": "700d07530158",
+                "contentHash": "e57faaed6b4f",
+                "anchorHash": "38860a89b9ca",
                 "labelHash": "2d3a4fec94b0",
                 "children": {
                   "_label": {
@@ -1017,8 +1027,8 @@
                     "anchorHash": "e3b0c44298fc"
                   },
                   "link:1": {
-                    "contentHash": "59351055d49e",
-                    "anchorHash": "cdbcac4645a5"
+                    "contentHash": "5666753986bb",
+                    "anchorHash": "112763b8aaba"
                   },
                   "prose:5": {
                     "contentHash": "3973e022e932",
@@ -1040,8 +1050,8 @@
                 ]
               },
               "recent-research-2": {
-                "contentHash": "09fee3ac00ec",
-                "anchorHash": "21e05214e8b4",
+                "contentHash": "92f219c52b01",
+                "anchorHash": "f93416cccbec",
                 "labelHash": "0b74f62773b6",
                 "children": {
                   "_label": {
@@ -1061,8 +1071,8 @@
                     "anchorHash": "e3b0c44298fc"
                   },
                   "link:1": {
-                    "contentHash": "35596477a25d",
-                    "anchorHash": "729d718171f8"
+                    "contentHash": "7b084379d2f3",
+                    "anchorHash": "722ce9f662f3"
                   },
                   "prose:5": {
                     "contentHash": "3973e022e932",
@@ -1479,7 +1489,7 @@
       },
       "security": {
         "contentHash": "3c6276dcfee2",
-        "anchorHash": "cea8beec1148",
+        "anchorHash": "1a577924449b",
         "labelHash": "8f6fb4eb7f42",
         "children": {
           "_label": {
@@ -1619,7 +1629,7 @@
           },
           "wallets": {
             "contentHash": "f763ccbf00df",
-            "anchorHash": "a0c4566b1357",
+            "anchorHash": "ab7000451179",
             "labelHash": "e7fd629133a1",
             "children": {
               "_label": {
@@ -1632,7 +1642,7 @@
               },
               "background-reading-7": {
                 "contentHash": "24d1363dfecb",
-                "anchorHash": "c700628ce0ab",
+                "anchorHash": "6dd0ce37f2e8",
                 "labelHash": "2d3a4fec94b0",
                 "children": {
                   "_label": {
@@ -1653,7 +1663,7 @@
                   },
                   "link:1": {
                     "contentHash": "dca48a6456ca",
-                    "anchorHash": "a66cf66c9cba"
+                    "anchorHash": "ff8160a91cd2"
                   },
                   "prose:7": {
                     "contentHash": "3973e022e932",
@@ -2520,8 +2530,8 @@
         ]
       },
       "data-science-and-analytics": {
-        "contentHash": "7d79b3c73d98",
-        "anchorHash": "a8450b5210c8",
+        "contentHash": "879a363dc92b",
+        "anchorHash": "8bc94d173595",
         "labelHash": "2c44d77f4ef7",
         "children": {
           "_label": {
@@ -2533,8 +2543,8 @@
             "anchorHash": "e3b0c44298fc"
           },
           "background-reading-14": {
-            "contentHash": "a36288339429",
-            "anchorHash": "eb2a0db07962",
+            "contentHash": "bd424b15550f",
+            "anchorHash": "2355efd65bbe",
             "labelHash": "2d3a4fec94b0",
             "children": {
               "_label": {
@@ -2566,8 +2576,8 @@
                 "anchorHash": "479bb71ee459"
               },
               "recent-research-14": {
-                "contentHash": "592d1d83d55b",
-                "anchorHash": "c90ed8620a7d",
+                "contentHash": "c34d1bc8f737",
+                "anchorHash": "76ee31f68f29",
                 "labelHash": "0b74f62773b6",
                 "children": {
                   "_label": {
@@ -2595,8 +2605,8 @@
                     "anchorHash": "e3b0c44298fc"
                   },
                   "link:2": {
-                    "contentHash": "59351055d49e",
-                    "anchorHash": "cdbcac4645a5"
+                    "contentHash": "5666753986bb",
+                    "anchorHash": "112763b8aaba"
                   }
                 },
                 "childrenOrder": [
@@ -3216,5 +3226,5 @@
       "apps-and-tooling"
     ]
   },
-  "sourceCommitSha": "1988a451065e8d91e60a09d73935256ab102a52c"
+  "sourceCommitSha": "0434b3a79565a46319c2450e3db22968335b18ce"
 }

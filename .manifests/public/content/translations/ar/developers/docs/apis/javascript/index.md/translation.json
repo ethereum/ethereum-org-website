@@ -1,8 +1,8 @@
 {
-  "version": 1,
+  "version": 2,
   "locale": "ar",
-  "translatedAt": "2026-06-18T20:42:13.267Z",
-  "englishManifestHash": "0271d702959e",
+  "translatedAt": "2026-12-22T23:19:30.505Z",
+  "englishManifestHash": "e3e32df7cef9",
   "placeholderOrder": [
     "LINK-1291e8",
     "LINK-6d6811",
@@ -13,20 +13,20 @@
     "LINK-ebefaf",
     "LINK-ff4b6e",
     "LINK-62c6ac",
-    "CODEBLOCK-96d449",
+    "CODEBLOCK-72ea1b",
     "CODEBLOCK-fbf52d",
-    "CODEBLOCK-e4d962",
-    "LINK-d56420",
+    "CODEBLOCK-0404d7",
+    "LINK-a17333",
     "CODEBLOCK-d0696b",
     "CODEBLOCK-5fe2de",
     "CODE-c7db4e",
-    "CODEBLOCK-675283",
+    "CODEBLOCK-b80177",
     "LINK-63776d",
     "LINK-f390c0",
     "LINK-88c686",
     "LINK-e23c49",
     "LINK-4d968f",
-    "LINK-42f948",
+    "LINK-dcfd6b",
     "LINK-b71d28",
     "LINK-71a34a",
     "LINK-87ba57",
@@ -37,6 +37,10 @@
     "LINK-8297e9",
     "LINK-653d7d",
     "LINK-692024",
+    "LINK-07c3b9",
+    "LINK-8fe427",
+    "LINK-076241",
+    "LINK-b7d897",
     "LINK-873262",
     "LINK-68c380",
     "LINK-b11299",
@@ -45,13 +49,11 @@
     "LINK-457e76",
     "LINK-85eb8f",
     "LINK-ea9290",
-    "LINK-eec664",
-    "LINK-bab92b",
     "LINK-d2cf84",
     "LINK-fb335c"
   ],
   "placeholderMap": {
-    "CODEBLOCK-96d449": {
+    "CODEBLOCK-72ea1b": {
       "type": "code-fence",
       "values": {}
     },
@@ -59,7 +61,7 @@
       "type": "code-fence",
       "values": {}
     },
-    "CODEBLOCK-e4d962": {
+    "CODEBLOCK-0404d7": {
       "type": "code-fence",
       "values": {}
     },
@@ -71,7 +73,7 @@
       "type": "code-fence",
       "values": {}
     },
-    "CODEBLOCK-675283": {
+    "CODEBLOCK-b80177": {
       "type": "code-fence",
       "values": {}
     },
@@ -135,10 +137,10 @@
         "url": "https://viem.sh"
       }
     },
-    "LINK-d56420": {
+    "LINK-a17333": {
       "type": "link",
       "values": {
-        "url": "https://docs.ethers.io/v5/api/signer/#Wallet"
+        "url": "https://docs.ethers.org/v6/api/wallet/"
       }
     },
     "LINK-63776d": {
@@ -171,10 +173,10 @@
         "url": "https://ethers.org/"
       }
     },
-    "LINK-42f948": {
+    "LINK-dcfd6b": {
       "type": "link",
       "values": {
-        "url": "https://docs.ethers.io"
+        "url": "https://docs.ethers.org/v6/"
       }
     },
     "LINK-b71d28": {
@@ -237,6 +239,30 @@
         "url": "https://github.com/wagmi-dev/viem"
       }
     },
+    "LINK-07c3b9": {
+      "type": "link",
+      "values": {
+        "url": "https://wagmi.sh"
+      }
+    },
+    "LINK-8fe427": {
+      "type": "link",
+      "values": {
+        "url": "https://github.com/wevm/wagmi"
+      }
+    },
+    "LINK-076241": {
+      "type": "link",
+      "values": {
+        "url": "https://www.rainbowkit.com"
+      }
+    },
+    "LINK-b7d897": {
+      "type": "link",
+      "values": {
+        "url": "https://github.com/rainbow-me/rainbowkit"
+      }
+    },
     "LINK-873262": {
       "type": "link",
       "values": {
@@ -285,18 +311,6 @@
         "url": "/developers/docs/frameworks/"
       }
     },
-    "LINK-eec664": {
-      "type": "link",
-      "values": {
-        "url": "/developers/tutorials/set-up-web3js-to-use-ethereum-in-javascript/"
-      }
-    },
-    "LINK-bab92b": {
-      "type": "link",
-      "values": {
-        "url": "/developers/tutorials/calling-a-smart-contract-from-javascript/"
-      }
-    },
     "LINK-d2cf84": {
       "type": "link",
       "values": {
@@ -312,7 +326,7 @@
   },
   "sections": {
     "_all": {
-      "translatedAt": "2026-06-18T20:42:13.267Z",
+      "translatedAt": "2026-12-22T23:19:30.505Z",
       "status": "success"
     }
   }

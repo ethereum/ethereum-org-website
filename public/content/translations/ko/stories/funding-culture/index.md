@@ -23,7 +23,7 @@ lang: ko
 
 기존의 할리우드 시스템은 엉망이기 때문에 이를 혁신하고자 합니다. 
 
-![Animated reel of shots from pplpleasr's video work](./pplpleasr-intro.mp4)
+![pplpleasr의 비디오 작업 장면을 담은 애니메이션 릴](./pplpleasr-intro.mp4)
 
 저의 첫 번째 바이럴 순간은 2021년에 [유니스왑 v3 발표 영상](https://x.com/Uniswap/status/1374069664297406467?s=20)을 만들었을 때 찾아왔으며, 이 영상은 24시간 만에 50만 회 이상의 조회수를 기록했습니다.
 
@@ -39,7 +39,7 @@ lang: ko
 
 그 판매는 오늘날까지도 우리가 체감하고 있는 집단 자본 형성의 물결을 일으켰습니다. 
 
-![Collage of screenshots of media headlines covering the PleasrDAO launch and purchase](./pplpleasr-2.jpeg) 
+![PleasrDAO 출시 및 구매를 다룬 미디어 헤드라인 스크린샷 콜라주](./pplpleasr-2.jpeg) 
 
 이더리움에서의 집단 자본 조율이 단지 가능한 것을 넘어 강력하다는 것을 증명한 문화적 순간이었습니다. 이는 Juicebox 프로토콜, PartyDAO 등에 영감을 주었습니다.
 
@@ -49,7 +49,7 @@ lang: ko
 
 이 프로젝트는 전적으로 이더리움 커뮤니티의 자금 지원을 받아 48시간 만에 1,036 ETH를 모금했습니다. 
 
-![Screenshot of the Crowdfund raising ETH for Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
+![이더리움: 무한한 정원을 위해 ETH를 모금하는 크라우드펀드 스크린샷](./pplpleasr-3.jpeg) 
 
 이로 인해 저는 더 큰 질문을 던지게 되었습니다. 이더리움이 한 편의 영화에 자금을 지원할 수 있다면, 여러 편은 왜 안 될까?
 
@@ -64,13 +64,13 @@ lang: ko
 - 플레이어 내에서 줄거리 결정에 직접 투표하기 위해 스테이킹했습니다.
 - ERC-20(우리의 관심 토큰)을 획득했습니다. 
 
-![White Rabbit choose-your-own-adventure anime demo](./white-rabbit.mp4#800x400)
+![화이트 래빗 독자 선택형 어드벤처 애니메이션 데모](./white-rabbit.mp4#800x400)
 
 이 ERC-20은 본딩 커브(bonding curve)에 따라 발행되었습니다. 더 일찍, 더 많이 참여할수록 더 많은 수익을 얻었습니다. (주인공 이름을 미라이로 짓는 것과 같은) 투표는 Snapshot을 통해 이루어졌습니다. 
 
 참여는 단순히 보상받는 것에 그치지 않고, 이야기 자체를 형성하는 데 기여했습니다.
 
-![Screenshot of an onchain vote for tokenholders to decide the main character's name in the White Rabbit animme series ](./pplpleasr-5.jpeg) 
+![토큰 보유자가 화이트 래빗 애니메이션 시리즈의 주인공 이름을 결정하기 위한 온체인 투표 스크린샷](./pplpleasr-5.jpeg) 
 
 제가 가장 자랑스럽게 생각하는 부분 중 하나는 크레딧입니다. 크레딧은 정적이지 않고 실시간으로 업데이트되었습니다.
 
@@ -80,7 +80,7 @@ lang: ko
 - 공동 프로듀서 (Associate Producer)
 - 제작 보조 (Production Assistant, 꼴찌를 위한 자리입니다, 하하) 
 
-![Screenshot of the film credits on the White Rabbit anime series](./pplpleasr-6.jpeg) 
+![화이트 래빗 애니메이션 시리즈의 영화 크레딧 스크린샷](./pplpleasr-6.jpeg) 
 
 크레딧에 있는 모든 프로듀서는 ENS 또는 지갑 주소입니다. 순서는 원장처럼 실시간으로 업데이트됩니다.
 
@@ -94,7 +94,7 @@ lang: ko
 
 이것은 영향력을 좇는 것이 아니라, 이더리움의 이야기가 문화를 움직일 수 있다는 것을 보여줍니다. 
 
-![Combined image showing a picture from the Devcon premiere of White Rabbit and a screenshot of Mirai on the cover of Vogue Taiwan](./pplpleasr-7.png) 
+![화이트 래빗의 Devcon 프리미어 사진과 보그 타이완 표지에 실린 Mirai의 스크린샷을 보여주는 결합된 이미지](./pplpleasr-7.png) 
 
 우리는 방금 각기 다른 창작자가 만든 다양한 장르의 오리지널 파일럿 5편을 공개했습니다. 우리가 자금을 지원하고 공동 제작했습니다.
 
@@ -116,7 +116,7 @@ lang: ko
 
 우리는 함께 이 시스템이 작동한다는 것을 증명하여, 더 많은 창작자와 팬들이 Web3로 오고 싶게 만들 수 있습니다. 억지로가 아니라, 이것이 더 낫기 때문입니다.
 
-![Combined image showing two stills from Shibuya films](./pplpleasr-8.png) 
+![Shibuya 영화의 두 스틸 컷을 보여주는 결합된 이미지](./pplpleasr-8.png) 
 
 <Divider />
 

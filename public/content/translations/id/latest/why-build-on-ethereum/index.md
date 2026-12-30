@@ -47,7 +47,7 @@ Tornado Cash adalah kontrak pencampur privasi yang memutus tautan onchain antara
 
 Hal itu tampak mengkhawatirkan, dan memang demikian. Kemudian pangsanya turun. Relai baru diluncurkan secara eksplisit tanpa filter, termasuk Ultra Sound dan Agnostic, dan pengusul bebas menambahkannya ke pengaturan MEV-Boost mereka. Tidak ada yang bisa memaksa setiap pengusul ke relai pemfilteran, sehingga pangsanya tidak bisa bertahan di puncaknya. Pada awal 2023, angkanya berada di bawah 50%, dan sepanjang sisa tahun 2023 berkisar antara 27% dan 47%. OFAC menghapus Tornado Cash dari daftar sanksi pada bulan Maret 2025. Episode ini tetap menjadi uji stres ketahanan sensor Ethereum yang paling jelas.
 
-Ethereum juga memindahkan lebih banyak jaminan ini ke dalam protokol itu sendiri. Peningkatan yang direncanakan yang disebut FOCIL (EIP-7805) menambahkan daftar inklusi. Validator yang dipilih secara acak memublikasikan transaksi yang mereka lihat di mempool publik, dan blok berikutnya diharapkan memenuhi daftar tersebut. Jika sebuah blok mengabaikannya, sisa jaringan dapat menolaknya. Jadi tidak ada yang bisa menghentikan pengguna Anda untuk menggunakan aplikasi Anda.
+Ethereum juga sedang berupaya untuk memindahkan lebih banyak jaminan ini ke dalam protokol itu sendiri. Pembaruan yang diusulkan bernama FOCIL (EIP-7805) akan menambahkan daftar inklusi. Validator yang dipilih secara acak akan memublikasikan transaksi yang mereka lihat di mempool publik, dan blok berikutnya harus memenuhi daftar tersebut. Jika sebuah blok mengabaikannya, sisa jaringan dapat menolaknya, sehingga tidak ada yang dapat menghentikan pengguna Anda untuk menggunakan aplikasi Anda.
 
 ## Tanpa izin {#permissionless}
 

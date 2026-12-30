@@ -23,7 +23,7 @@ Esto reduce significativamente el costo de los rollup, limita el crecimiento de 
 - **No se requiere ninguna acción para su ETH**: Tras la actualización Dencun de Ethereum, no hay necesidad de convertir o actualizar su ETH. Los saldos de su cuenta seguirán siendo los mismos, y el ETH que posee actualmente seguirá siendo accesible en su forma actual después de la bifurcación dura.
 - **¡Cuidado con las estafas!** <Emoji text="⚠️" /> **cualquiera que le indique que "actualice" su ETH está intentando estafarle.** No hay nada que deba hacer en relación con esta actualización. Sus activos permanecerán completamente inalterados. Recuerde, mantenerse informado es la mejor defensa contra las estafas.
 
-[Más sobre cómo reconocer y evitar estafas](/security/)
+[Más sobre cómo reconocer y evitar estafas](/security/scams/)
 
 ## ¿Qué problema resuelve la actualización de la red Dencun? {#network-impact}
 
@@ -39,22 +39,21 @@ La introducción de Proto-Danksharding en la actualización Dencun añade un alm
 
 ## ¿Cómo se accede a los datos antiguos de los blobs? {#historical-access}
 
-Mientras que los nodos regulares de Ethereum siempre mantendrán el _estado actual_ de la red, los datos históricos de los blobs pueden descartarse aproximadamente 18 días después de su introducción. Antes de descartar estos datos, Ethereum se asegura de que se hayan puesto a disposición de todos los participantes de la red, dando tiempo para:
+Si bien los nodos regulares de Ethereum siempre mantendrán el _estado actual_ de la red, los datos históricos de los blobs pueden descartarse aproximadamente 18 días después de su introducción. Antes de descartar estos datos, Ethereum se asegura de que hayan estado disponibles para todos los participantes de la red, dando tiempo para:
 
 - Que las partes interesadas descarguen y almacenen los datos.
 - La finalización de todos los períodos de desafío de los rollup.
 - La finalización de las transacciones de los rollup.
 
-Los datos _históricos_ de los blobs pueden ser deseados por diversas razones y pueden almacenarse y accederse utilizando varios protocolos descentralizados:
+Los datos _históricos_ de los blobs pueden ser requeridos por diversas razones y se pueden almacenar y acceder a ellos utilizando varios protocolos descentralizados:
 
-- **Protocolos de índice de terceros**, como The Graph, almacenan estos datos a través de una red descentralizada de operadores de nodos incentivados por mecanismos criptoeconómicos.
+- **Protocolos de indexación de terceros**, como The Graph, almacenan estos datos a través de una red descentralizada de operadores de nodos incentivados por mecanismos criptoeconómicos.
 - **BitTorrent** es un protocolo descentralizado donde los voluntarios pueden guardar y distribuir estos datos a otros.
-- **[Portal Network de Ethereum](/developers/docs/networking-layer/portal-network/)** tiene como objetivo proporcionar acceso a todos los datos de Ethereum a través de una red descentralizada de operadores de nodos mediante la distribución de datos entre los participantes de manera similar a BitTorrent.
-- **Los usuarios individuales** siempre son libres de almacenar sus propias copias de cualquier dato que deseen para referencia histórica.
-- **Los proveedores de rollup** están incentivados a almacenar estos datos para mejorar la experiencia de usuario de su rollup.
-- **Los exploradores de bloques** suelen ejecutar nodos de archivo que indexan y almacenan toda esta información para facilitar la referencia histórica, accesible a los usuarios a través de una interfaz web.
+- Los **usuarios individuales** siempre son libres de almacenar sus propias copias de cualquier dato que deseen para referencia histórica.
+- Los **proveedores de rollup** están incentivados a almacenar estos datos para mejorar la experiencia de usuario de su rollup.
+- Los **exploradores de bloques** normalmente ejecutan nodos de archivo que indexan y almacenan toda esta información para facilitar la referencia histórica, accesible a los usuarios a través de una interfaz web.
 
-Es importante tener en cuenta que la recuperación del estado histórico opera en un **modelo de confianza 1 de N**. Esto significa que solo necesita datos de _una única fuente confiable_ para verificar su exactitud utilizando el estado actual de la red.
+Es importante tener en cuenta que la recuperación del estado histórico opera bajo un **modelo de confianza 1 de N**. Esto significa que solo necesita datos de _una única fuente confiable_ para verificar su exactitud utilizando el estado actual de la red.
 
 ## ¿Cómo contribuye esta actualización a la hoja de ruta más amplia de Ethereum? {#roadmap-impact}
 
@@ -70,8 +69,8 @@ Los clientes de consenso manejan el software del _validador_, el cual ha sido ac
 
 ## ¿Cómo afecta Cancún-Deneb (Dencun) a las redes de prueba de Ethereum? {#testnet-impact}
 
-- Las redes de desarrollo (devnets), Sepolia y Holesky han pasado por la actualización Dencun y tienen Proto-Danksharding funcionando completamente.
-- Los desarrolladores de rollup pueden usar estas redes para realizar pruebas de EIP-4844.
+- Las redes de desarrollo, Sepolia y Holesky pasaron por la actualización Dencun y ejecutaron Proto-Danksharding. Desde entonces, Holesky ha sido [cerrada](https://blog.ethereum.org/2025/09/01/holesky-shutdown-announcement)
+- Se recomienda Sepolia para pruebas de aplicaciones y herramientas, incluyendo EIP-4844. Hoodi también admite blobs y está destinada a pruebas de protocolo e infraestructura.
 - La mayoría de los usuarios no se verán afectados en absoluto por este cambio en cada red de prueba.
 
 ## ¿Todas las transacciones en las L2 usarán ahora espacio de blobs temporal, o se podrá elegir? {#calldata-vs-blobs}

@@ -14,7 +14,7 @@ summaryPoints:
 
 ## Apa itu Proto-Danksharding? {#what-is-protodanksharding}
 
-Proto-Danksharding, juga dikenal sebagai [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844), adalah cara bagi [rollup](/layer-2/#rollups) untuk menambahkan data yang lebih murah ke dalam blok. Nama ini berasal dari dua peneliti yang mengusulkan ide tersebut: Protolambda dan Dankrad Feist. Secara historis, rollup telah dibatasi dalam seberapa murah mereka dapat membuat transaksi pengguna oleh fakta bahwa mereka memposting transaksi mereka di `CALLDATA`.
+Proto-Danksharding, juga dikenal sebagai [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844), adalah cara bagi [rollup](/layer-2/learn/#how-does-layer-2-work) untuk menambahkan data yang lebih murah ke dalam blok. Nama ini berasal dari dua peneliti yang mengusulkan ide tersebut: Protolambda dan Dankrad Feist. Secara historis, rollup telah dibatasi dalam seberapa murah mereka dapat membuat transaksi pengguna oleh fakta bahwa mereka memposting transaksi mereka di `CALLDATA`.
 
 Ini mahal karena diproses oleh semua node Ethereum dan hidup onchain selamanya, meskipun rollup hanya membutuhkan data tersebut untuk waktu yang singkat. Proto-Danksharding memperkenalkan blob data yang dapat dikirim dan dilampirkan ke blok. Data dalam blob ini tidak dapat diakses oleh EVM dan secara otomatis dihapus setelah periode waktu tertentu (ditetapkan ke 4096 epoch pada saat penulisan, atau sekitar 18 hari). Ini berarti rollup dapat mengirim data mereka dengan jauh lebih murah dan meneruskan penghematan tersebut kepada pengguna akhir dalam bentuk transaksi yang lebih murah.
 
@@ -37,6 +37,8 @@ Rollup memposting transaksi yang mereka eksekusi dalam blob data. Mereka juga me
 ### Apa itu KZG? {#what-is-kzg}
 
 KZG adalah singkatan dari Kate-Zaverucha-Goldberg - nama dari tiga [penulis asli](https://link.springer.com/chapter/10.1007/978-3-642-17373-8_11) dari skema yang mereduksi blob data menjadi ["komitmen" kriptografi](https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html) kecil. Blob data yang dikirimkan oleh rollup harus diverifikasi untuk memastikan rollup tidak berperilaku buruk. Ini melibatkan pembukti yang mengeksekusi ulang transaksi dalam blob untuk memeriksa apakah komitmen tersebut valid. Secara konseptual, ini sama dengan cara klien eksekusi memeriksa validitas transaksi Ethereum di lapisan 1 menggunakan bukti Merkle. KZG adalah bukti alternatif yang menyesuaikan persamaan polinomial ke data. Komitmen mengevaluasi polinomial di beberapa titik data rahasia. Seorang pembukti akan menyesuaikan polinomial yang sama pada data dan mengevaluasinya pada nilai yang sama, memeriksa apakah hasilnya sama. Ini adalah cara untuk memverifikasi data yang kompatibel dengan teknik zero-knowledge yang digunakan oleh beberapa rollup dan pada akhirnya bagian lain dari protokol Ethereum.
+
+Komitmen KZG bergantung pada matematika yang dapat dipecahkan oleh komputer kuantum yang cukup kuat. Para peneliti Ethereum sedang mengeksplorasi [cara menjaga data blob agar tetap dapat diverifikasi](/roadmap/security/quantum-resistance/#protecting-scaling-networks) saat jaringan mengubah kriptografinya.
 
 ### Apa itu Upacara KZG? {#what-is-a-kzg-ceremony}
 
@@ -64,11 +66,11 @@ Jika seseorang mengetahui lokasi acak yang digunakan untuk komitmen, mudah bagi 
 
 Danksharding adalah realisasi penuh dari penskalaan rollup yang dimulai dengan Proto-Danksharding. Danksharding akan membawa ruang dalam jumlah besar di Ethereum bagi rollup untuk membuang data transaksi terkompresi mereka. Ini berarti Ethereum akan dapat mendukung ratusan rollup individu dengan mudah dan mewujudkan jutaan transaksi per detik.
 
-Cara kerjanya adalah dengan memperluas blob yang dilampirkan ke blok dari enam (6) di Proto-Danksharding, menjadi 64 di Danksharding penuh. Sisa perubahan yang diperlukan semuanya adalah pembaruan pada cara klien konsensus beroperasi untuk memungkinkan mereka menangani blob besar yang baru. Beberapa dari perubahan ini sudah ada di peta jalan untuk tujuan lain yang terlepas dari Danksharding. Misalnya, Danksharding mewajibkan pemisahan pengusul-pembangun (PBS) untuk diimplementasikan. Ini adalah pembaruan yang memisahkan tugas membangun blok dan mengusulkan blok di berbagai validator yang berbeda. Demikian pula, pengambilan sampel ketersediaan data diperlukan untuk Danksharding, tetapi juga diperlukan untuk pengembangan klien yang sangat ringan yang tidak menyimpan banyak data historis ("klien stateless").
+Danksharding penuh akan memungkinkan Ethereum menangani lebih banyak data blob per blok daripada Proto-Danksharding. Desain ini menggabungkan pencuplikan ketersediaan data, yang memungkinkan node memeriksa ketersediaan tanpa mengunduh semua data, dengan [pemisahan pengusul-pembangun](/roadmap/pbs/), yang memungkinkan pembangun khusus mengambil alih pekerjaan merakit blok. Pemisahan pengusul-pembangun yang tertanam (ePBS) dijadwalkan untuk [pembaruan Glamsterdam](/roadmap/glamsterdam/#epbs).
 
 <ExpandableCard title="Mengapa danksharding mensyaratkan pemisahan pengusul-pembangun?" eventCategory="/roadmap/danksharding" eventName="clicked why does danksharding require proposer-builder separation?">
 
-Pemisahan pengusul-pembangun diperlukan untuk mencegah validator individu agar tidak harus menghasilkan komitmen dan bukti yang mahal untuk 32MB data blob. Ini akan memberikan terlalu banyak tekanan pada staker rumahan dan mengharuskan mereka untuk berinvestasi pada perangkat keras yang lebih kuat, yang merugikan desentralisasi. Sebaliknya, pembangun blok khusus mengambil tanggung jawab untuk pekerjaan komputasi yang mahal ini. Kemudian, mereka membuat blok mereka tersedia bagi pengusul blok untuk disiarkan. Pengusul blok cukup memilih blok yang paling menguntungkan. Siapa pun dapat memverifikasi blob dengan murah dan cepat, yang berarti setiap validator normal dapat memeriksa bahwa pembangun blok berperilaku jujur. Ini memungkinkan blob besar diproses tanpa mengorbankan desentralisasi. Pembangun blok yang berperilaku buruk dapat dengan mudah dikeluarkan dari jaringan dan mengalami pemotongan - yang lain akan menggantikan tempat mereka karena membangun blok adalah aktivitas yang menguntungkan.
+Pembangun khusus dapat mengambil alih pekerjaan merakit dan mendistribusikan blok dengan lebih banyak data blob. Hal ini memungkinkan validator mengusulkan blok tanpa harus membangun blok tersebut sendiri. Validator tetap memeriksa blok terhadap aturan protokol.
 
 </ExpandableCard>
 
@@ -80,7 +82,11 @@ Pengambilan sampel ketersediaan data diperlukan bagi validator untuk memverifika
 
 ### Kemajuan saat ini {#current-progress}
 
-Danksharding penuh masih beberapa tahun lagi. Sementara itu, upacara KZG telah berakhir dengan lebih dari 140.000 kontribusi, dan [EIP](https://eips.ethereum.org/EIPS/eip-4844) untuk Proto-Danksharding telah matang. Proposal ini telah diimplementasikan sepenuhnya di semua testnet, dan ditayangkan di Mainnet dengan pembaruan jaringan Cancun-Deneb ("Dencun") pada bulan Maret 2024.
+Upacara KZG telah berakhir dengan lebih dari 140.000 kontribusi, dan [EIP](https://eips.ethereum.org/EIPS/eip-4844) untuk Proto-Danksharding diluncurkan di Mainnet bersama pembaruan jaringan Cancun-Deneb ("Dencun") pada bulan Maret 2024.
+
+Langkah selanjutnya, [PeerDAS](/roadmap/fusaka/peerdas/) (EIP-7594), diluncurkan bersama [pembaruan Fusaka](/roadmap/fusaka/) pada tanggal 3 Desember 2025. Dengan PeerDAS, node dapat memeriksa ketersediaan dengan menyimpan dan mencuplik subset data blob. Berapa banyak data yang mereka simpan bergantung pada kebutuhan penyimpanan mereka. Dua percabangan blob-parameter-only (BPO) kemudian meningkatkan kapasitas blob: BPO1 pada tanggal 9 Desember 2025 (target 10, maks 15) dan BPO2 pada tanggal 7 Januari 2026 (target 14, maks 21).
+
+Danksharding penuh tetap menjadi tujuan penelitian. PeerDAS menerapkan pengodean penghapusan ke setiap blob secara individual; Danksharding penuh akan memperluas data dalam dua dimensi di seluruh blob dalam sebuah blok ([FullDAS](https://ethresear.ch/t/fulldas-towards-massive-scalability-with-32mb-blocks-and-beyond/19529)), yang memungkinkan jauh lebih banyak data blob per blok.
 
 ### Bacaan lebih lanjut {#further-reading}
 

@@ -14640,7 +14640,8 @@
       "profile": "https://abdqoharr-portfolio.vercel.app",
       "contributions": [
         "maintenance",
-        "content"
+        "content",
+        "code"
       ]
     },
     {
@@ -14659,6 +14660,15 @@
       "profile": "https://github.com/Alike001",
       "contributions": [
         "bug"
+      ]
+    },
+    {
+      "login": "Lwa-of-Crypto",
+      "name": "CryptoLwa.io",
+      "avatar_url": "https://avatars.githubusercontent.com/u/275822270?v=4",
+      "profile": "http://www.cryptolwa.io",
+      "contributions": [
+        "content"
       ]
     }
   ],

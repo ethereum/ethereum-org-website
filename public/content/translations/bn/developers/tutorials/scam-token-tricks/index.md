@@ -83,7 +83,7 @@ contract WrappedArbitrum is Context, IERC20 {
 
 ### ভুয়া `_transfer` ফাংশন {#the-fake-transfer-function}
 
-প্রকৃত হস্তান্তরগুলো [একটি অভ্যন্তরীণ `_transfer` ফাংশন](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer) ব্যবহার করে সম্পন্ন হওয়াটাই স্ট্যান্ডার্ড।
+প্রকৃত হস্তান্তরগুলো [একটি অভ্যন্তরীণ `_transfer` ফাংশন](/developers/tutorials/erc20-annotated-code/#transfer) ব্যবহার করে সম্পন্ন হওয়াটাই স্ট্যান্ডার্ড।
 
 `wARB`-এ এই ফাংশনটি প্রায় বৈধ বলে মনে হয়:
 
@@ -235,7 +235,7 @@ ERC-20 কন্ট্রাক্টগুলোতে অ্যালাউন
 
 #### `mount` ফাংশন {#the-mount-function}
 
-যদিও এটি [স্ট্যান্ডার্ডে](https://eips.ethereum.org/EIPS/eip-20) নির্দিষ্ট করা নেই, তবে সাধারণভাবে বলতে গেলে যে ফাংশনটি নতুন টোকেন তৈরি করে তাকে [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn) বলা হয়।
+যদিও এটি [স্ট্যান্ডার্ডে](https://eips.ethereum.org/EIPS/eip-20) নির্দিষ্ট করা নেই, তবে সাধারণভাবে বলতে গেলে যে ফাংশনটি নতুন টোকেন তৈরি করে তাকে [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn) বলা হয়।
 
 আমরা যদি `wARB` কনস্ট্রাক্টর-এ দেখি, তবে দেখতে পাব যে কোনো কারণে মিন্ট ফাংশনটির নাম পরিবর্তন করে `mount` রাখা হয়েছে, এবং দক্ষতার জন্য সম্পূর্ণ পরিমাণের জন্য একবার কল করার পরিবর্তে প্রাথমিক সরবরাহের এক-পঞ্চমাংশ দিয়ে পাঁচবার কল করা হয়েছে।
 

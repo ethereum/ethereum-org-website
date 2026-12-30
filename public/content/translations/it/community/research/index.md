@@ -91,7 +91,7 @@ La maggior parte dei blocchi di Ethereum è attualmente assemblata da un piccolo
 
 ### Crescita dello stato e assenza di stato {#state-growth-and-statelessness}
 
-Ogni nodo completo archivia lo stato di Ethereum, quindi la velocità con cui tale stato cresce stabilisce un limite minimo al costo di gestione di un nodo. A breve termine, la ricerca si concentra sulla rivalutazione delle operazioni che creano stato e sulla scadenza della cronologia che i nodi non hanno più bisogno di conservare. A lungo termine, il piano è di sostituire il trie esadecimale Merkle-Patricia di Ethereum con un albero binario che produce prove molto più piccole, e di muoversi verso l'assenza di stato, in modo che un nodo possa verificare i blocchi senza mantenere l'intero stato. I lavori precedenti in quest'area presupponevano gli alberi di Verkle; la proposta attuale è un albero binario unificato, che riporta il programma del gas del testimone specificato per quella precedente linea di lavoro.
+Ogni nodo completo archivia lo stato di Ethereum, quindi la velocità con cui tale stato cresce stabilisce un limite minimo al costo di gestione di un nodo. A breve termine, la ricerca si concentra sulla rivalutazione delle operazioni che creano stato e sulla scadenza della cronologia che i nodi non hanno più bisogno di conservare. A lungo termine, il piano è di sostituire il Merkle Patricia Trie esadecimale di Ethereum con un albero binario che produce prove molto più piccole, e di muoversi verso l'assenza di stato, in modo che un nodo possa verificare i blocchi senza mantenere l'intero stato. I lavori precedenti in quest'area presupponevano gli alberi di Verkle; la proposta attuale è un albero binario partizionato ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), che lascia invariato il tariffario del gas.
 
 #### Letture di base {#background-reading-22}
 
@@ -100,8 +100,8 @@ Ogni nodo completo archivia lo stato di Ethereum, quindi la velocità con cui ta
 
 #### Ricerca recente {#recent-research-22}
 
-- [EIP-7864: Stato di Ethereum utilizzando un albero binario unificato](https://eips.ethereum.org/EIPS/eip-7864)
-- [EIP-4762: Modifiche al costo in gas per l'assenza di stato](https://eips.ethereum.org/EIPS/eip-4762)
+- [EIP-8297: Albero binario partizionato](https://eips.ethereum.org/EIPS/eip-8297)
+- [EIP-8347: Migrazione offline dello stato al PBT](https://eips.ethereum.org/EIPS/eip-8347)
 - [Perché lo stato decentralizzato è importante per Ethereum](https://ethresear.ch/t/why-decentralized-state-is-important-for-ethereum/25622)
 
 ### Crittografia post-quantistica {#post-quantum-cryptography}
@@ -154,18 +154,18 @@ Scalare Ethereum è un'ampia area di interesse per i ricercatori di Ethereum e p
 
 ### Layer 2 {#layer-2}
 
-Ora ci sono diversi protocolli layer 2 (l2) che scalano Ethereum utilizzando diverse tecniche per il batching delle transazioni e per metterle in sicurezza sul layer 1 di Ethereum. La ricerca aperta include la riduzione della latenza e del costo della dimostrazione, l'abbreviazione del tempo necessario affinché una transazione raggiunga la definitività trustless e l'offerta agli utenti di un'unica esperienza coerente attraverso molti rollup.
+Ora ci sono diversi protocolli layer 2 (L2) che scalano Ethereum utilizzando diverse tecniche per il batching delle transazioni e per metterle in sicurezza sul layer 1 di Ethereum. La ricerca aperta include la riduzione della latenza e del costo della dimostrazione, l'abbreviazione del tempo necessario affinché una transazione raggiunga la definitività trustless e l'offerta agli utenti di un'unica esperienza coerente attraverso molti rollup.
 
 #### Letture di base {#background-reading-2}
 
-- [Introduzione ai layer 2](/layer-2/)
-- [L2BEAT: riepilogo della scalabilità](https://l2beat.com/scaling/summary)
+- [Introduzione al layer 2](/layer-2/)
+- [ETHBEAT: riepilogo della scalabilità](https://ethbeat.org/layer2s/summary)
 - [Una roadmap di Ethereum incentrata sui rollup](https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698)
 
 #### Ricerca recente {#recent-research-2}
 
 - [Layer 2 su Ethresear.ch](https://ethresear.ch/c/layer-2/32)
-- [L2BEAT: costi onchain](https://l2beat.com/scaling/costs)
+- [ETHBEAT: costi onchain](https://ethbeat.org/layer2s/costs)
 - [Costruire su Ethereum nel 2026: cosa è cambiato](/latest/building-on-ethereum-in-2026/)
 
 ### Interoperabilità {#interoperability}
@@ -248,7 +248,7 @@ I portafogli di Ethereum possono essere estensioni del browser, app desktop e mo
 #### Letture di base {#background-reading-7}
 
 - [Introduzione ai portafogli](/wallets/)
-- [Introduzione alla sicurezza del portafoglio](/security/)
+- [Introduzione alla sicurezza del portafoglio](/security/ethereum/)
 - [Astrazione dell'account](/roadmap/account-abstraction/)
 - [EIP-7702](/roadmap/pectra/7702/)
 - [Sicurezza su Ethresear.ch](https://ethresear.ch/c/security/25)
@@ -387,7 +387,7 @@ C'è bisogno di più strumenti di analisi dei dati e dashboard che forniscano in
 
 - [Analisi dei dati del Robust Incentives Group](https://rig.ethereum.org/)
 - [Dati aperti di ethPandaOps](https://ethpandaops.io/data/)
-- [L2BEAT: riepilogo della scalabilità](https://l2beat.com/scaling/summary)
+- [ETHBEAT: riepilogo della scalabilità](https://ethbeat.org/layer2s/summary)
 
 ## App e strumenti {#apps-and-tooling}
 

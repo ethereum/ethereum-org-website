@@ -1,22 +1,22 @@
 {
   "version": 2,
   "sourceFile": "public/content/defi/index.md",
-  "generatedAt": "2026-09-30T18:20:27.841Z",
-  "rootHash": "2e6f2d552236",
+  "generatedAt": "2026-11-27T10:01:08.733Z",
+  "rootHash": "4e8843c4df68",
   "tree": {
-    "contentHash": "a3bc6eaf9287",
-    "anchorHash": "f8bd4e778d35",
+    "contentHash": "549f445d3df7",
+    "anchorHash": "17139fc237d4",
     "children": {
       "frontmatter:title": {
         "contentHash": "6143770ec287",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "05b917be4f8a"
+        "contentHash": "05b917be4f8a",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
-        "contentHash": "3b788ee64a0f",
+        "contentHash": "2fbe567d79d8",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
@@ -1562,5 +1562,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "8091512f99874c31008351459e68ffcbfef78b79"
+  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
 }

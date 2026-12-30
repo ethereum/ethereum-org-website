@@ -41,6 +41,8 @@ La abstracción de cuentas resuelve esto utilizando un contrato inteligente para
 
 Por ejemplo, se pueden agregar claves de respaldo a una billetera, lo que permite el reemplazo de claves si la clave principal se ve comprometida. Cada clave se puede asegurar de manera diferente o distribuir entre personas de confianza, lo que aumenta significativamente la seguridad. Las reglas adicionales de la billetera pueden mitigar el daño por la exposición de claves, como requerir múltiples firmas para transacciones de alto valor o restringir las transacciones a direcciones de confianza.
 
+Una regla que una cuenta inteligente puede cambiar es cómo verifica una firma. Por ejemplo, una cuenta podría aceptar un nuevo método de firma manteniendo la misma dirección. Una clave más antigua que todavía tiene permiso para mover fondos sigue siendo una vía de acceso. [Cómo Ethereum está preparando las cuentas para las computadoras cuánticas](/roadmap/security/quantum-resistance/#protecting-accounts).
+
 ## Mejor experiencia de usuario {#better-user-experience}
 
 La abstracción de cuentas mejora en gran medida la experiencia del usuario y la seguridad al admitir billeteras de contratos inteligentes a nivel de protocolo. Los desarrolladores pueden innovar libremente, mejorando la agrupación de transacciones para lograr mayor velocidad y eficiencia. Los intercambios simples pueden convertirse en operaciones de un solo clic, lo que mejora significativamente la facilidad de uso.
@@ -53,17 +55,20 @@ Actualmente, las billeteras de contratos inteligentes son difíciles de implemen
 
 ### EIP-4337: Abstracción de cuentas sin cambios en el protocolo {#eip-4337-account-abstraction-without-protocol-changes}
 
-EIP-4337 permite el soporte nativo de billeteras de contratos inteligentes sin modificar el protocolo central de Ethereum. Introduce objetos `UserOperation` recopilados en paquetes de transacciones por los validadores, lo que simplifica el desarrollo de billeteras. El contrato EntryPoint de EIP-4337 se implementó en la red principal de Ethereum el 1 de marzo de 2023 y ha facilitado la creación de más de 26 millones de billeteras inteligentes y 170 millones de UserOperations.
+[ERC-4337](https://eips.ethereum.org/EIPS/eip-4337) habilita las billeteras de contratos inteligentes sin cambiar el protocolo central de Ethereum. Los usuarios envían objetos `UserOperation`, que los empaquetadores agrupan en transacciones para su inclusión en un bloque. El contrato EntryPoint de ERC-4337 se implementó por primera vez en la red principal de Ethereum en marzo de 2023.
 
 ## Progreso actual {#current-progress}
 
-Como parte de la actualización Pectra de Ethereum, EIP-7702 está programada para el 7 de mayo de 2025. EIP-4337 ha sido ampliamente adoptada, [con más de 26 millones de cuentas inteligentes implementadas y más de 170 millones de UserOperations procesadas](https://www.bundlebear.com/erc4337-overview/all).
+[EIP-7702](/roadmap/pectra/7702/) se lanzó con la actualización Pectra el 7 de mayo de 2025, permitiendo a las EOA existentes usar código de contratos inteligentes. EIP-4337 ha sido ampliamente adoptado; el [panel de adopción de ERC-4337](https://www.bundlebear.com/erc4337-overview/all) rastrea el uso actual.
+
+El siguiente paso son las [transacciones marco](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), que permiten a una cuenta decidir por sí misma qué cuenta como una transacción válida y cómo se paga su gas. Las transacciones marco están programadas actualmente para la actualización Hegotá, que aún no tiene fecha de activación.
 
 ## Lecturas adicionales {#further-reading}
 
 - [erc4337.io](https://docs.erc4337.io/)
 - [Documentación de EIP-4337](https://eips.ethereum.org/EIPS/eip-4337)
 - [Documentación de EIP-7702](https://eips.ethereum.org/EIPS/eip-7702)
+- [Documentación de EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)
 - [Panel de adopción de ERC-4337](https://www.bundlebear.com/erc4337-overview/all)
 - ["El camino hacia la abstracción de cuentas" de Vitalik](https://notes.ethereum.org/@vbuterin/account_abstraction_roadmap#Transaction-inclusion-lists)
 - [Blog de Vitalik sobre billeteras de recuperación social](https://vitalik.eth.limo/general/2021/01/11/recovery.html)

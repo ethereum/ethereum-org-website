@@ -29,7 +29,7 @@ Ethereum-Smart-Contracts sind wie öffentliche APIs, sodass jeder mit dem Vertra
 
 ### Kürzerer Entwicklungszyklus {#shorter-development-cycle}
 
-Komponierbarkeit reduziert die Arbeit, die Entwickler bei der Erstellung von [Dapps](/apps/#what-are-dapps) leisten müssen. [Wie Naval Ravikant es ausdrückt:](https://twitter.com/naval/status/1444366754650656770) „Open Source bedeutet, dass jedes Problem nur einmal gelöst werden muss.“
+Komponierbarkeit reduziert die Arbeit, die Entwickler bei der Erstellung von [Dapps](/what-are-apps/) leisten müssen. [Wie Naval Ravikant es ausdrückt:](https://twitter.com/naval/status/1444366754650656770) „Open Source bedeutet, dass jedes Problem nur einmal gelöst werden muss.“
 
 Wenn es einen Smart Contract gibt, der ein Problem löst, können andere Entwickler ihn wiederverwenden, sodass sie nicht dasselbe Problem lösen müssen. Auf diese Weise können Entwickler bestehende Softwarebibliotheken nehmen und zusätzliche Funktionalität hinzufügen, um neue Dapps zu erstellen.
 
@@ -62,10 +62,6 @@ Der Aufbau maßgeschneiderter Governance-Systeme für eine [DAO](/dao/) kann teu
 ### Identitätsmanagement {#identity-management}
 
 Anstatt ein benutzerdefiniertes Authentifizierungssystem zu entwickeln oder sich auf zentralisierte Anbieter zu verlassen, kannst du Tools für dezentrale Identität (DID) integrieren, um die Authentifizierung für Benutzer zu verwalten. Ein Beispiel ist [SpruceID](https://www.spruceid.com/), ein Open-Source-Toolkit, das eine „Sign in with Ethereum“-Funktionalität bietet, mit der Benutzer Identitäten über eine Ethereum-Wallet authentifizieren können.
-
-## Verwandte Tutorials {#related-tutorials}
-
-- [Starte deine Dapp-Frontend-Entwicklung mit create-eth-app](/developers/tutorials/kickstart-your-dapp-frontend-development-with-create-eth-app/) _– Ein Überblick darüber, wie man create-eth-app verwendet, um Apps mit beliebten Smart Contracts von Haus aus zu erstellen._
 
 ## Weiterführende Literatur {#further-reading}
 

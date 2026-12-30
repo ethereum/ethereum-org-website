@@ -109,6 +109,14 @@ test.describe("upgrade stage labels", () => {
     expect(missing).toEqual([])
   })
 
+  test("every release note key exists in English", () => {
+    const keys = [...releasesSource.matchAll(/key: "([^"]+)",$/gm)].map(
+      ([, key]) => key
+    )
+    expect(keys.length).toBeGreaterThan(0)
+    expect(keys.filter((key) => !(key in messages))).toEqual([])
+  })
+
   test("the EIP-count keys exist in English", () => {
     for (const key of [
       "page-roadmap-upgrade-eips-scheduled",

@@ -21,12 +21,12 @@ Vaše adresa je jako adresa vašeho bydliště: musíte lidem říct, jaká je, 
 
 Tomu, kdo vám chce poslat peníze, musíte poskytnout svou veřejnou adresu. Mnoho aplikací peněženek vám umožňuje zkopírovat vaši adresu nebo zobrazit QR kód k naskenování pro snazší použití. Vyhněte se ručnímu přepisování jakékoli Ethereum adresy. To může snadno vést k překlepům a ztrátě prostředků.
 
-Různé aplikace se mohou lišit nebo používat jiný jazyk, ale pokud se snažíte o převod prostředků, měly by vás provést podobným procesem.
+Různé aplikace se mohou lišit nebo používat jiný jazyk, ale pokud se snažíte přijmout krypto, měly by vás provést podobným procesem.
 
 1. Otevřete aplikaci své peněženky.
 2. Klikněte na „Přijmout“ (nebo podobně formulovanou možnost).
 3. Zkopírujte svou Ethereum adresu do schránky.
-4. Poskytněte odesílateli svou přijímací Ethereum adresu.
+4. Sdílejte s odesílatelem svou přijímací adresu a název sítě.
 
 ## Odesílání kryptoměny {#send-cryptocurrency}
 
@@ -37,7 +37,7 @@ Chtěli byste odeslat ETH do jiné peněženky?
 3. Zadejte přijímací adresu nebo naskenujte QR kód pomocí fotoaparátu, abyste nemuseli adresu psát ručně.
 4. Klikněte na tlačítko „Odeslat“ ve své peněžence (nebo na podobně formulovanou alternativu).
 
-![Send field for crypto address](./send.png)
+![Pole pro odeslání na krypto adresu](./send.png)
 <br/>
 
 5. Mnoho aktiv, jako jsou DAI nebo USDC, existuje na více sítích. Při převodu krypto tokenů se ujistěte, že příjemce používá stejnou síť jako vy, protože tyto sítě nejsou zaměnitelné.
@@ -52,14 +52,14 @@ Vaše adresa bude ve všech Ethereum projektů stejná. Nemusíte se registrovat
 2. Pokud je vstupní stránka projektu pouze jeho statickým popisem, měli byste mít možnost kliknout v nabídce na tlačítko „Otevřít aplikaci“, které vás přesměruje do samotné webové aplikace.
 3. Jakmile jste v aplikaci, klikněte na „Připojit“.
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![Tlačítko umožňující uživateli připojit se k webu pomocí peněženky](./connect1.png)
 
 4. Vyberte svou peněženku z poskytnutého seznamu možností. Pokud svou peněženku nevidíte, může být skrytá pod možností „WalletConnect“.
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![Výběr ze seznamu peněženek pro připojení](./connect2.png)
 
 5. Potvrďte žádost o podpis ve své peněžence, abyste navázali spojení. **Podepisování této zprávy by nemělo vyžadovat utracení žádného ETH**.
-6. To je vše! Začněte aplikaci používat. Některé zajímavé projekty můžete najít na naší [stránce s decentralizovanými aplikacemi (dapps)](/apps/#explore).
+6. To je vše! Začněte aplikaci používat. Některé zajímavé projekty můžete najít na naší [stránce s decentralizovanými aplikacemi (dapps)](/apps/).
    <br />
 
 <Alert variant="update">
@@ -73,6 +73,14 @@ Vaše adresa bude ve všech Ethereum projektů stejná. Nemusíte se registrovat
 </Alert>
 
 ## Často kladené dotazy {#frequently-asked-questions}
+
+### Co je to seed fráze? {#what-is-a-seed-phrase}
+
+Seed fráze, nazývaná také obnovovací fráze, je seznam slov, který dokáže obnovit přístup k vašim účtům. Nikdy ji nemusíte sdílet, abyste mohli přijímat ETH nebo se připojit k aplikaci. [Přečtěte si, jak chránit svou obnovovací frázi](/security/ethereum/#protect-your-recovery-phrase).
+
+### Co když ztratím svou obnovovací frázi? {#lost-recovery-phrase}
+
+Pokud máte stále přístup ke své peněžence, zkontrolujte její možnosti zálohování, než se odhlásíte nebo aplikaci odstraníte. Pokud byla fráze vaší jedinou metodou obnovy a vy už nemáte přístup, podpora ji za vás nemůže resetovat. Abyste se nespoléhali pouze na jedinou frázi, [podívejte se na peněženky s jinými možnostmi obnovy](/security/ethereum/#go-beyond-a-single-key).
 
 ### Pokud vlastním ETH adresu, vlastním stejnou adresu i na jiných blockchainech? {#if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains}
 

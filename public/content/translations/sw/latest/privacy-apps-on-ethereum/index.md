@@ -68,6 +68,14 @@ Mkusanyiko sahihi wa teknolojia unategemea kazi. Circom pamoja na snarkjs ni nji
 
 Kwa uanachama usiojulikana, tumia itifaki iliyopo kabla ya kuandika saketi yako mwenyewe. Semaphore hufungasha uanachama wa kikundi na uzuiaji wa matumizi mara mbili unaotegemea kibatilishi kwenye mikataba na maktaba za JavaScript. Kwa upigaji kura wa faragha na utawala, MACI ni njia maalum kwa sababu inaongeza sifa za kuzuia njama. Itifaki zilizokomaa mara nyingi ni salama zaidi kuliko saketi mpya.
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Sasisho, Desemba 2026:** Wahakiki mnyororoni wa chaguo-msingi wa Circom na snarkjs, Noir na Barretenberg, Semaphore na MACI, na wahakiki wa EVM wa RISC Zero na SP1, wote hukagua uthibitisho kwenye BN254. Taasisi ya Ethereum sasa inasema BN254 [inapaswa kuchukuliwa kuwa si salama, ikiwa ni pamoja na dhidi ya washambuliaji wanaotumia kompyuta za kawaida](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Ikiwa unaunda kwenye mojawapo ya hizi, soma ushauri kabla ya kusambaza chochote kinacholinda thamani halisi.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Uthibitisho hautoshi {#the-proof-is-not-enough}
 
 Hata uthibitisho kamili hufeli ikiwa mtiririko wa mkoba unavujisha kiungo. Jisajili kutoka kwenye mkoba A na baadaye utende kutoka kwenye mkoba A, na yeyote anayetazama anaweza kuunganisha miamala. Fadhili mkoba B kutoka kwenye mkoba A kabla tu ya kutenda, na muamala huo wa ufadhili unaunda tatizo lile lile.

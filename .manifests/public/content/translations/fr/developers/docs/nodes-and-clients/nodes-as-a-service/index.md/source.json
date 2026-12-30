@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/developers/docs/nodes-and-clients/nodes-as-a-service/index.md",
-  "generatedAt": "2026-10-21T21:44:42.962Z",
-  "rootHash": "ca1ac2470e7d",
+  "generatedAt": "2026-12-22T23:17:23.219Z",
+  "rootHash": "92a99966272a",
   "tree": {
-    "contentHash": "8ccdc33627fe",
-    "anchorHash": "1d681c3f8e9f",
+    "contentHash": "f6b93d2ddd52",
+    "anchorHash": "04fc55ee01e4",
     "children": {
       "frontmatter:title": {
         "contentHash": "9ce1b5bd629a",
@@ -228,8 +228,8 @@
         ]
       },
       "popular-node-services": {
-        "contentHash": "600959e21339",
-        "anchorHash": "74d210a3c27c",
+        "contentHash": "fbd876bce040",
+        "anchorHash": "d423a06253ed",
         "labelHash": "6460fdda49a3",
         "children": {
           "_label": {
@@ -565,7 +565,7 @@
             "anchorHash": "fcab79e000ba"
           },
           "prose:105": {
-            "contentHash": "6865e2d49906",
+            "contentHash": "ebcc7cf9fd58",
             "anchorHash": "e3b0c44298fc"
           },
           "link:41": {
@@ -578,7 +578,7 @@
           },
           "link:42": {
             "contentHash": "21d3b0e184df",
-            "anchorHash": "8d28124ee319"
+            "anchorHash": "22dcdd704932"
           },
           "prose:107": {
             "contentHash": "3973e022e932",
@@ -586,18 +586,18 @@
           },
           "link:43": {
             "contentHash": "7af023c43013",
-            "anchorHash": "5138de6384d6"
+            "anchorHash": "1058810c0b65"
           },
           "prose:108": {
-            "contentHash": "939f52089e65",
+            "contentHash": "cffdc7d1319a",
             "anchorHash": "e3b0c44298fc"
           },
           "link:44": {
-            "contentHash": "3f5b1f8da034",
-            "anchorHash": "99eb499214c6"
+            "contentHash": "e00a5967ba11",
+            "anchorHash": "548bd8233eb5"
           },
           "prose:109": {
-            "contentHash": "2744b8ec8eaf",
+            "contentHash": "3973e022e932",
             "anchorHash": "e3b0c44298fc"
           },
           "link:45": {
@@ -935,37 +935,27 @@
         ]
       },
       "related-tutorials": {
-        "contentHash": "ae0a23955ba7",
-        "anchorHash": "9526bd7d1a9a",
+        "contentHash": "bf154135d8b2",
+        "anchorHash": "169fec8d9372",
         "labelHash": "7f2933b822cc",
         "children": {
           "_label": {
             "contentHash": "7f2933b822cc",
             "anchorHash": "e3b0c44298fc"
           },
-          "prose:2": {
+          "prose:1": {
             "contentHash": "3973e022e932",
             "anchorHash": "e3b0c44298fc"
           },
           "link:0": {
-            "contentHash": "ae344c1e520d",
-            "anchorHash": "1a7b6d77d701"
-          },
-          "prose:3": {
-            "contentHash": "3973e022e932",
-            "anchorHash": "e3b0c44298fc"
-          },
-          "link:1": {
             "contentHash": "63b2092a007f",
             "anchorHash": "a04fc4065212"
           }
         },
         "childrenOrder": [
           "_label",
-          "prose:2",
-          "link:0",
-          "prose:3",
-          "link:1"
+          "prose:1",
+          "link:0"
         ]
       }
     },
@@ -986,5 +976,5 @@
       "related-tutorials"
     ]
   },
-  "sourceCommitSha": "9c82bea6ad613e9a18800c759b53182ae5da2f03"
+  "sourceCommitSha": "1173265228c12d89c19a72c512b0a84b5cacdcc1"
 }

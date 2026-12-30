@@ -41,6 +41,8 @@ Abstrakcja konta rozwiązuje ten problem, wykorzystując inteligentny kontrakt d
 
 Na przykład do portfela można dodać klucze zapasowe, co umożliwia wymianę klucza w przypadku naruszenia bezpieczeństwa klucza głównego. Każdy klucz może być zabezpieczony w inny sposób lub rozdzielony między zaufane osoby, co znacznie zwiększa bezpieczeństwo. Dodatkowe reguły portfela mogą złagodzić szkody wynikające z ujawnienia klucza, na przykład wymagając wielu podpisów dla transakcji o dużej wartości lub ograniczając transakcje do zaufanych adresów.
 
+Jedną z zasad, którą inteligentne konto może zmienić, jest sposób sprawdzania podpisu. Na przykład konto mogłoby zaakceptować nową metodę podpisywania, zachowując ten sam adres. Starszy klucz, który nadal ma uprawnienia do przenoszenia środków, pozostaje sposobem dostępu. [Jak Ethereum przygotowuje konta na komputery kwantowe](/roadmap/security/quantum-resistance/#protecting-accounts).
+
 ## Lepsze doświadczenie użytkownika {#better-user-experience}
 
 Abstrakcja konta znacznie poprawia doświadczenie użytkownika i bezpieczeństwo, wspierając portfele oparte na inteligentnych kontraktach na poziomie protokołu. Deweloperzy mogą swobodnie wprowadzać innowacje, ulepszając grupowanie transakcji w celu zwiększenia szybkości i wydajności. Proste wymiany mogą stać się operacjami wykonywanymi jednym kliknięciem, co znacznie poprawia łatwość obsługi.
@@ -53,17 +55,20 @@ Obecnie portfele oparte na inteligentnych kontraktach są trudne do wdrożenia, 
 
 ### EIP-4337: Abstrakcja konta bez zmian w protokole {#eip-4337-account-abstraction-without-protocol-changes}
 
-EIP-4337 umożliwia natywną obsługę portfeli opartych na inteligentnych kontraktach bez modyfikowania głównego protokołu Ethereum. Wprowadza obiekty `UserOperation` zbierane w pakiety transakcji przez walidatorów, upraszczając rozwój portfeli. Kontrakt EntryPoint EIP-4337 został wdrożony w sieci głównej Ethereum 1 marca 2023 r. i ułatwił utworzenie ponad 26 milionów inteligentnych portfeli oraz 170 milionów operacji UserOperations.
+[ERC-4337](https://eips.ethereum.org/EIPS/eip-4337) umożliwia tworzenie portfeli opartych na inteligentnych kontraktach bez zmiany głównego protokołu Ethereum. Użytkownicy przesyłają obiekty `UserOperation`, które bundlery pakują w transakcje w celu włączenia ich do bloku. Kontrakt EntryPoint ERC-4337 został po raz pierwszy wdrożony w sieci głównej Ethereum w marcu 2023 roku.
 
 ## Obecny postęp {#current-progress}
 
-W ramach aktualizacji Pectra w Ethereum, wdrożenie EIP-7702 zaplanowano na 7 maja 2025 r. EIP-4337 został szeroko przyjęty, [z ponad 26 milionami wdrożonych inteligentnych kont i ponad 170 milionami przetworzonych operacji UserOperations](https://www.bundlebear.com/erc4337-overview/all).
+[EIP-7702](/roadmap/pectra/7702/) wszedł w życie wraz z aktualizacją Pectra 7 maja 2025 r., pozwalając istniejącym EOA na korzystanie z kodu inteligentnych kontraktów. EIP-4337 został szeroko zaadoptowany; [pulpit nawigacyjny adopcji ERC-4337](https://www.bundlebear.com/erc4337-overview/all) śledzi bieżące użycie.
+
+Kolejnym krokiem są [transakcje ramowe](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), które pozwalają kontu samodzielnie decydować, co liczy się jako ważna transakcja i jak opłacany jest jej gaz. Transakcje ramowe są obecnie zaplanowane dla aktualizacji Hegotá, która nie ma jeszcze daty aktywacji.
 
 ## Dalsza lektura {#further-reading}
 
 - [erc4337.io](https://docs.erc4337.io/)
 - [Dokumentacja EIP-4337](https://eips.ethereum.org/EIPS/eip-4337)
 - [Dokumentacja EIP-7702](https://eips.ethereum.org/EIPS/eip-7702)
+- [Dokumentacja EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)
 - [Pulpit nawigacyjny adopcji ERC-4337](https://www.bundlebear.com/erc4337-overview/all)
 - [„Droga do abstrakcji konta” według Vitalika](https://notes.ethereum.org/@vbuterin/account_abstraction_roadmap#Transaction-inclusion-lists)
 - [Blog Vitalika o portfelach z odzyskiwaniem społecznościowym](https://vitalik.eth.limo/general/2021/01/11/recovery.html)

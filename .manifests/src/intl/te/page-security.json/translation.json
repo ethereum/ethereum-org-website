@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "locale": "te",
+  "translatedAt": "2026-12-10T11:34:07.822Z",
+  "englishManifestHash": "590cd1f5462a",
+  "placeholderOrder": [
+    "ICU-VARIABLE-0"
+  ],
+  "placeholderMap": {
+    "ICU-VARIABLE-0": {
+      "type": "icu-variable",
+      "values": {
+        "value": "{value}"
+      }
+    }
+  },
+  "sections": {
+    "_all": {
+      "translatedAt": "2026-12-10T11:34:07.822Z",
+      "status": "success"
+    }
+  }
+}

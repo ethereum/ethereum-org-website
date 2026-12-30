@@ -30,7 +30,7 @@ on:
         default: "16"
         type: string
       stamp_only:
-        description: "Update manifests only, no translations"
+        description: "Update manifests only, no translations (also seeds manifests for locale files that have none)"
         required: false
         default: false
         type: boolean
@@ -58,7 +58,7 @@ on:
         default: "100"
         type: string
       mode:
-        description: "Translation mode: 'auto' (full for new files, incremental for existing), 'full' (retranslate everything), or 'estimate' (project cost, send nothing)"
+        description: "Translation mode: 'auto' (full for new files, incremental for existing), 'full' (retranslate everything), 'estimate' (project cost, send nothing), 'alt_backfill' (translate image alts left in English), 'estimate_alt_backfill' (project alt_backfill cost)"
         required: false
         default: "auto"
         type: choice
@@ -66,6 +66,8 @@ on:
           - auto
           - full
           - estimate
+          - alt_backfill
+          - estimate_alt_backfill
 
 concurrency:
   group: i18n-translation
@@ -95,14 +97,39 @@ jobs:
         run: pnpm install
 
       - name: Run translation pipeline
-        # estimate mode is a different entry point: it assembles every prompt,
-        # sends none, and never writes to GitHub.
+        # estimate modes are a different entry point: they assemble every
+        # prompt, send none, and never write to GitHub.
         run: |
-          if [ "${{ inputs.mode }}" = "estimate" ]; then
-            pnpm exec tsx ./src/scripts/intl-pipeline/estimate.ts
-          else
-            pnpm exec tsx ./src/scripts/intl-pipeline/main.ts
-          fi
+          # A translate run merges base into an existing pending branch and reads
+          # its manifests (main.ts); an estimate must see the same state, or it
+          # re-lists files already translated in the open PR.
+          case "${{ inputs.mode }}" in
+            estimate|estimate_alt_backfill)
+              base="${BASE_BRANCH:-dev}"
+              pending="origin/intl/pending-${base//\//-}"
+              if git rev-parse -q --verify "$pending" > /dev/null; then
+                rc=0
+                tree=$(git merge-tree --write-tree HEAD "$pending") || rc=$?
+                if [ "$rc" -eq 0 ]; then
+                  git checkout "$tree" -- .manifests public/content src/intl
+                  echo "[estimate] Estimating against $pending merged with $base"
+                elif [ "$rc" -eq 1 ]; then
+                  echo "::error::$base conflicts with $pending; a translate run would abort the same way. Resolve conflicts on the pending branch first."
+                  exit 1
+                else
+                  echo "::error::git merge-tree failed ($rc) merging $base into $pending"
+                  exit 1
+                fi
+              fi ;;
+          esac
+          case "${{ inputs.mode }}" in
+            estimate)
+              pnpm exec tsx ./src/scripts/intl-pipeline/estimate.ts ;;
+            estimate_alt_backfill)
+              MODE=estimate ESTIMATE_MODE=alt_backfill pnpm exec tsx ./src/scripts/intl-pipeline/estimate.ts ;;
+            *)
+              pnpm exec tsx ./src/scripts/intl-pipeline/main.ts ;;
+          esac
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

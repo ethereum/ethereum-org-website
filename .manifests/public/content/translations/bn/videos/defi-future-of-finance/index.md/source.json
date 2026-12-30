@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/defi-future-of-finance/index.md",
   "generatedAt": "2026-09-30T18:36:37.002Z",
-  "rootHash": "c4f66c624e60",
+  "rootHash": "47442731f718",
   "tree": {
-    "contentHash": "3dd56424bf66",
-    "anchorHash": "7e8c0bd1723b",
+    "contentHash": "8ad0dbf7677f",
+    "anchorHash": "6e5147034d95",
     "children": {
       "frontmatter:title": {
         "contentHash": "4fd214e896f5",
@@ -54,8 +54,8 @@
         "anchorHash": "4198f4149a33"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "25c63b8f1f5d"
+        "contentHash": "25c63b8f1f5d",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "374cd319aec4",

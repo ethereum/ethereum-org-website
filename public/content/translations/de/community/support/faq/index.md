@@ -63,7 +63,7 @@ Transaktionen auf Ethereum können stecken bleiben, wenn die von Ihnen festgeleg
 
 Ethereum-Giveaways sind Betrugsmaschen, die darauf abzielen, Ihre ETH zu stehlen. Lassen Sie sich nicht von Angeboten verleiten, die zu gut klingen, um wahr zu sein. Wenn Sie ETH an eine Giveaway-Adresse senden, erhalten Sie kein Giveaway und können Ihr Geld nicht wiederherstellen.
 
-[Mehr zur Betrugsprävention](/security/#common-scams)
+[Mehr zur Betrugsprävention](/security/scams/)
 
 ## Wie kann ich ETH staken? {#how-to-stake}
 

@@ -33,4 +33,21 @@ test.describe("takeAskAllowance", () => {
     const again = takeAskAllowance(start + 20).retryAfter
     expect(again).toBeLessThanOrEqual(first)
   })
+
+  test("storage that reads but refuses writes still holds the limit", () => {
+    const start = 4_000_000
+    const storage = globalThis as { localStorage?: unknown }
+    storage.localStorage = {
+      getItem: () => JSON.stringify([]),
+      setItem: () => {
+        throw new Error("QuotaExceededError")
+      },
+    }
+    try {
+      for (let ask = 0; ask < 5; ask += 1) takeAskAllowance(start + ask)
+      expect(takeAskAllowance(start + 5).allowed).toBe(false)
+    } finally {
+      delete storage.localStorage
+    }
+  })
 })

@@ -36,7 +36,7 @@ lang: ar
 
 ولكن عندما لم يتمكنوا من الحصول عليه، بحثوا عن أي شيء يشبهه.
 
-![Screenshot from Google Search Trends showing Argentina as top country for searches of Ethereum DAI](./santiago2.jpeg)
+![لقطة شاشة من Google Search Trends تظهر الأرجنتين كأعلى دولة في عمليات البحث عن إيثيريوم DAI](./santiago2.jpeg)
 
 _[المصدر](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&q=ethereum%20dai&hl=en)._
 
@@ -52,7 +52,7 @@ _[المصدر](https://trends.google.com/trends/explore?date=2018-01-01%202022-
 
 لقد اقتنعت تمامًا. 
 
-![Image of the Casa Voltaire coworking house](./santiago3.jpeg)
+![صورة لمنزل العمل المشترك Casa Voltaire](./santiago3.jpeg)
 
 _[كاسا فولتير - المصدر](https://www.lanacion.com.ar/la-nacion-revista/casa-voltaire-como-era-el-lugar-de-reunion-de-quienes-iniciaron-empresas-que-hoy-valen-millones-nid05032022/#google_vignette)._
 
@@ -60,7 +60,7 @@ _[كاسا فولتير - المصدر](https://www.lanacion.com.ar/la-nacion-re
 
 ولكن هذه لم تكن سوى عدد قليل من المشاريع العديدة التي ولدت ونشأت في الأرجنتين.
 
-![Collage of logos of Argentinian crypto projects](./santiago4.jpeg)
+![تجميعة لشعارات مشاريع كريبتو أرجنتينية](./santiago4.jpeg)
 
 وليس فقط المشاريع.
 
@@ -68,13 +68,13 @@ _[كاسا فولتير - المصدر](https://www.lanacion.com.ar/la-nacion-re
 
 نحن لا نستخدم الكريبتو فحسب—بل نبنيه.
 
-![List of Argentinian crypto projects](./santiago5.jpeg)
+![قائمة بمشاريع كريبتو أرجنتينية](./santiago5.jpeg)
 
 هل تعلم أن الأرجنتين لديها بناة <span dir="ltr">Web3</span> نشطين أكثر بـ <span dir="ltr">2.8x</span> من الولايات المتحدة، عند قياسها بإجمالي عدد المطورين؟
 
 وهذا فقط بالنسبة لأولئك الذين يفصحون عن موقعهم بأنفسهم.
 
-![Web3 devs rate by country](./santiago6.jpeg)
+![نسبة مطوري Web3 حسب الدولة](./santiago6.jpeg)
 
 _المصادر: [تقرير مطوري <span dir="ltr">Electric Capital</span>](https://www.developerreport.com/)، [الرسم البياني للابتكار من <span dir="ltr">GitHub</span>](https://innovationgraph.github.com/)._
 
@@ -84,7 +84,7 @@ _المصادر: [تقرير مطوري <span dir="ltr">Electric Capital</span>]
 
 قليل من الناس يعرفون أن لغة عقد ذكي، وهي سلف لغة <span dir="ltr">Vyper</span>، تم سحبها من التداول بناءً على تدقيق خرج من منزل في الأرجنتين.
 
-![Screenshot of a Vitalik Buterin Tweet about Serpent language](./santiago7.jpeg)
+![لقطة شاشة لتغريدة فيتاليك بوتيرين حول لغة Serpent](./santiago7.jpeg)
 
 _[المصدر](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-solidity-migration-5d91e4ae90dd)._
 
@@ -102,7 +102,7 @@ _[المصدر](https://medium.com/@AugurProject/serpent-compiler-vulnerability-
 
 (نعم، القمصان أدناه مكتوب عليها "<span dir="ltr">Devcon BA 2020</span>")
 
-![Picture of Argentinian builders wearing Devcon BA 2020 t-shirts](./santiago9.jpeg)
+![صورة لبناة أرجنتينيين يرتدون قمصان Devcon BA 2020](./santiago9.jpeg)
 
 _[المصدر](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7thedevconba2020-campaign-trail)._
 
@@ -110,7 +110,7 @@ _[المصدر](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C
 
 ليس فقط لأنه يظهر التزام إيثيريوم باللامركزية، ولكن أيضًا لأننا نستطيع أن نظهر للعالم معدننا الحقيقي.
 
-![Aerial view of Buenos Aires from Devconnect coverage](./santiago10.jpeg)
+![مشهد جوي لمدينة بوينس آيرس من تغطية Devconnect](./santiago10.jpeg)
 
 _[المصدر](https://www.forbes.com/sites/astanley/2025/09/30/devconnect-brings-an-ethereum-worlds-fair-to-buenos-aires/)._
 

@@ -2,18 +2,18 @@
   "version": 2,
   "sourceFile": "public/content/contributing/adding-exchanges/index.md",
   "generatedAt": "2026-06-08T07:40:55.900Z",
-  "rootHash": "cd570c438fb8",
+  "rootHash": "748dc7365e84",
   "tree": {
-    "contentHash": "d7aa56adc4a5",
-    "anchorHash": "2dae93d0f69c",
+    "contentHash": "f094fe657401",
+    "anchorHash": "66ac11e8b5af",
     "children": {
       "frontmatter:title": {
         "contentHash": "52b0dd711943",
         "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:metaTitle": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "1374aad8d5da"
+        "contentHash": "1374aad8d5da",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:description": {
         "contentHash": "f09fbb0c01d2",

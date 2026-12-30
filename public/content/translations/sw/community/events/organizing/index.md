@@ -113,7 +113,7 @@ Mara tu unapopata msaada wa ndani, panua ufikiaji wako kwa wahusika wa kimataifa
 
 #### Njia mbadala za kufadhili tukio lako {#alternative-forms-of-funding-your-event}
 
-Ruzuku ni chanzo kingine cha ufadhili kinachowezekana ambacho waandaaji wengi hupuuza. Programu kama vile [Programu ya Usaidizi wa Mfumo wa Ikolojia](https://esp.ethereum.foundation/) (ESP) ya Taasisi ya Ethereum na [mipango mingine ya ruzuku](https://ethereum.org/community/grants/#ethereum-grants) zipo kusaidia matukio yanayoendeshwa na jamii.
+Ruzuku ni chanzo kingine cha ufadhili kinachowezekana ambacho waandaaji wengi hupuuza. Programu kama vile [Programu ya Usaidizi wa Mfumo wa Ikolojia](https://esp.ethereum.foundation/) (ESP) ya Taasisi ya Ethereum na [mipango mingine ya ruzuku](/community/grants/) zipo kusaidia matukio yanayoendeshwa na jamii.
 
 Zaidi ya ufadhili wa kifedha, zingatia ushirikiano wa bidhaa (in-kind), haswa kwa chakula na vinywaji. Chapa zinazoendana na utamaduni wa ndani au jamii ya teknolojia zinaweza kuwa washirika wazuri kwa tukio lako. Chapa za kahawa, kampuni za vinywaji, au hata pizzerias za ndani zinaweza kuwa tayari kutoa bidhaa kwa kubadilishana na mwonekano kwenye tukio. Ushirikiano huu unaweza kusaidia kupunguza gharama huku ukiboresha uzoefu wa mhudhuriaji.
 
@@ -215,3 +215,5 @@ Twitter space:
 - [AMA ya Jamii ya ETH](https://x.com/NapulETH/status/1905732699094151623)
 
 Makala:
+
+

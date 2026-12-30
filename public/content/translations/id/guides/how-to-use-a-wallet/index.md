@@ -21,12 +21,12 @@ Alamat Anda seperti alamat rumah Anda: Anda perlu memberi tahu orang-orang apa a
 
 Anda perlu memberikan alamat publik Anda kepada siapa pun yang ingin mengirimi Anda uang. Banyak aplikasi dompet memungkinkan Anda menyalin alamat Anda atau menampilkan kode QR untuk dipindai agar lebih mudah digunakan. Hindari mengetik alamat Ethereum apa pun secara manual. Hal ini dapat dengan mudah menyebabkan kesalahan pengetikan dan hilangnya dana.
 
-Aplikasi yang berbeda mungkin bervariasi atau menggunakan bahasa yang berbeda, tetapi mereka akan membawa Anda melalui proses yang serupa jika Anda mencoba mentransfer dana.
+Aplikasi yang berbeda mungkin bervariasi atau menggunakan bahasa yang berbeda, tetapi mereka akan membawa Anda melalui proses yang serupa jika Anda mencoba menerima kripto.
 
 1. Buka aplikasi dompet Anda.
 2. Klik "Terima" (atau opsi dengan kata-kata serupa).
 3. Salin alamat Ethereum Anda ke papan klip.
-4. Berikan alamat penerima Ethereum Anda kepada pengirim.
+4. Bagikan alamat penerima Anda dan nama jaringan kepada pengirim.
 
 ## Mengirim mata uang kripto {#send-cryptocurrency}
 
@@ -37,7 +37,7 @@ Apakah Anda ingin mengirim ETH ke dompet lain?
 3. Masukkan alamat penerima atau pindai kode QR dengan kamera Anda sehingga Anda tidak perlu menulis alamat secara manual.
 4. Klik tombol "Kirim" di dompet Anda (atau alternatif dengan kata-kata serupa).
 
-![Send field for crypto address](./send.png)
+![Kolom kirim untuk alamat kripto](./send.png)
 <br/>
 
 5. Banyak aset, seperti DAI atau USDC, ada di berbagai jaringan. Saat mentransfer token kripto, pastikan penerima menggunakan jaringan yang sama dengan Anda, karena ini tidak dapat dipertukarkan.
@@ -52,14 +52,14 @@ Alamat Anda akan sama di semua proyek Ethereum. Anda tidak perlu mendaftar secar
 2. Jika halaman arahan proyek hanyalah deskripsi statis dari proyek tersebut, Anda seharusnya dapat mengeklik tombol "Buka Aplikasi" di menu yang akan mengarahkan Anda ke aplikasi web yang sebenarnya.
 3. Setelah Anda berada di aplikasi, klik "Hubungkan".
 
-![Button allowing user to connect to the website with a wallet](./connect1.png)
+![Tombol yang memungkinkan pengguna untuk terhubung ke situs web dengan dompet](./connect1.png)
 
 4. Pilih dompet Anda dari daftar opsi yang disediakan. Jika Anda tidak dapat melihat dompet Anda, itu mungkin tersembunyi di bawah opsi "WalletConnect".
 
-![Selecting from a list of wallets to connect with](./connect2.png)
+![Memilih dari daftar dompet untuk dihubungkan](./connect2.png)
 
 5. Konfirmasikan permintaan tanda tangan di dompet Anda untuk membuat koneksi. **Menandatangani pesan ini seharusnya tidak mewajibkan pengeluaran ETH apa pun**.
-6. Selesai! Mulai gunakan aplikasi. Anda dapat menemukan beberapa proyek menarik di [halaman aplikasi terdesentralisasi (dapp)](/apps/#explore) kami.
+6. Selesai! Mulai gunakan aplikasi. Anda dapat menemukan beberapa proyek menarik di [halaman aplikasi terdesentralisasi (dapp)](/apps/) kami.
    <br />
 
 <Alert variant="update">
@@ -73,6 +73,14 @@ Alamat Anda akan sama di semua proyek Ethereum. Anda tidak perlu mendaftar secar
 </Alert>
 
 ## Pertanyaan yang sering diajukan {#frequently-asked-questions}
+
+### Apa itu frasa benih? {#what-is-a-seed-phrase}
+
+Frasa benih, juga disebut frasa pemulihan, adalah daftar kata yang dapat memulihkan akses ke akun Anda. Anda tidak perlu membagikannya untuk menerima ETH atau terhubung ke aplikasi. [Pelajari cara melindungi frasa pemulihan Anda](/security/ethereum/#protect-your-recovery-phrase).
+
+### Bagaimana jika saya kehilangan frasa pemulihan saya? {#lost-recovery-phrase}
+
+Jika Anda masih memiliki akses ke dompet Anda, periksa opsi cadangannya sebelum keluar atau menghapus aplikasi. Jika frasa tersebut adalah satu-satunya metode pemulihan Anda dan Anda tidak lagi memiliki akses, dukungan tidak dapat mengatur ulangnya untuk Anda. Untuk menghindari ketergantungan pada satu frasa, [lihat dompet dengan opsi pemulihan lainnya](/security/ethereum/#go-beyond-a-single-key).
 
 ### Jika saya memiliki alamat ETH, apakah saya memiliki alamat yang sama di rantai blok lain? {#if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains}
 

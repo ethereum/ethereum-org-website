@@ -53,9 +53,10 @@ lang: ur
 
 ## پلگ انز اور ایکسٹینشنز {#plugins-extensions}
 
-- [<span dir="ltr">solidity</span>](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - <span dir="ltr">Visual Studio Code</span> کے لیے ایتھیریم Solidity زبان
-- [<span dir="ltr">Solidity + Hardhat for VS Code</span>](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Hardhat ٹیم کی جانب سے Solidity اور Hardhat سپورٹ
-- [<span dir="ltr">Prettier Solidity</span>](https://github.com/prettier-solidity/prettier-plugin-solidity) - پریٹئیر (prettier) کا استعمال کرتے ہوئے کوڈ فارمیٹر
+- [<span dir="ltr">solidity</span>](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - <span dir="ltr">Visual Studio Code</span> کے لیے ایتھیریم <span dir="ltr">Solidity</span> زبان
+- [<span dir="ltr">Solidity + Hardhat for VS Code</span>](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - <span dir="ltr">Hardhat</span> ٹیم کی جانب سے <span dir="ltr">Solidity</span> اور <span dir="ltr">Hardhat</span> کی سپورٹ
+- [<span dir="ltr">Prettier Solidity</span>](https://github.com/prettier-solidity/prettier-plugin-solidity) - <span dir="ltr">prettier</span> کا استعمال کرتے ہوئے کوڈ فارمیٹر
+- [<span dir="ltr">Solidity Language Server</span>](https://github.com/asyncswap/solidity-language-server) - <span dir="ltr">solc</span> اور <span dir="ltr">Foundry</span> سے چلنے والا تیز <span dir="ltr">Solidity</span> لینگویج سرور
 
 ## مزید مطالعہ {#further-reading}
 

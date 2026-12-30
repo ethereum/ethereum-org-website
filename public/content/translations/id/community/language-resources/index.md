@@ -16,9 +16,9 @@ Tahu tentang sumber daya pendidikan dalam bahasa Anda? [Buka sebuah isu](https:/
 
 Ethereum.org diterjemahkan secara asli ke dalam lebih dari 40 bahasa yang dapat Anda temukan menggunakan menu pemilih bahasa kami, yang terletak di bagian atas setiap halaman.
 
-![Language selector menu](./language-selector-menu.png)
+![Menu pemilih bahasa](./language-selector-menu.png)
 
-Jika Anda menguasai dua bahasa dan ingin membantu kami menjangkau lebih banyak orang, Anda juga dapat terlibat dengan [Program Terjemahan ethereum.org](/contributing/translation-program/#translation-program) dan membantu kami menerjemahkan situs web ini.
+Jika Anda menguasai dua bahasa dan ingin membantu kami menjangkau lebih banyak orang, Anda juga dapat terlibat dengan [Program Terjemahan ethereum.org](/contributing/translation-program/) dan membantu kami menerjemahkan situs web ini.
 
 ## Sumber daya komunitas {#community}
 
@@ -45,7 +45,7 @@ Jika Anda menguasai dua bahasa dan ingin membantu kami menjangkau lebih banyak o
 
 **Sumber daya umum**
 
-- [Ethereum.cn](https://www.ethereum.cn/) - konten yang dikelola komunitas, mencakup peningkatan lapisan konsensus, semua catatan pertemuan pengembang inti, lapisan 2 (l2), dll.
+- [Ethereum.cn](https://www.ethereum.cn/) - konten yang dikelola komunitas, mencakup peningkatan lapisan konsensus, semua catatan pertemuan pengembang inti, lapisan 2 (L2), dll.
 - [EthFans](https://github.com/editor-Ajian/EthFans.org-annual-collected-works/) - pelajari segalanya mulai dari dasar hingga topik Ethereum tingkat lanjut
 - [Unitimes](https://mp.weixin.qq.com/s/tvloZSDBSOQN9zDQj_91kA) - konten yang dikelola komunitas, mencakup pengetahuan terkait Ethereum, keuangan terdesentralisasi (DeFi), NFT, dan Web3
 - [123ETH](https://123eth.org/) - Portal ke ekosistem Ethereum

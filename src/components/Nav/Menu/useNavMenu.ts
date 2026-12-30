@@ -1,4 +1,5 @@
 import {
+  type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
   useEffect,
@@ -20,7 +21,7 @@ import { usePathname } from "@/i18n/navigation"
 // Hover intent: a closed menu opens only after the pointer rests on a trigger
 // (NN/g), but an open one switches sections at once and closes as soon as the
 // pointer leaves its hover zone. Radix's own hover handling is disabled.
-const OPEN_DELAY_MS = 400
+const OPEN_DELAY_MS = 250
 const CLOSE_DELAY_MS = 50
 // Cutting across another trigger on the way into the panel switches only after a pause
 const AIM_DELAY_MS = 120
@@ -213,6 +214,19 @@ export const useNavMenu = () => {
       const sinceHoverOpen = Date.now() - hoverOpenedAt.current
       if (value === key && sinceHoverOpen < HOVER_CLICK_GRACE_MS)
         event.preventDefault()
+    },
+    // Radix moves along the bar on Up/Down; Down opens a closed section instead
+    // (Radix enters an open one), and Up stays put
+    onKeyDown: (event: KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+        return
+      if (event.key === "ArrowUp") event.preventDefault()
+      if (event.key === "ArrowDown" && value !== key) {
+        event.preventDefault()
+        clearTimeout(openTimer.current)
+        hoverOpenedAt.current = 0
+        setSection(key)
+      }
     },
   })
 

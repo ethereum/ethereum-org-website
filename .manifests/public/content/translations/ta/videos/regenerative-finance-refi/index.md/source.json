@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/regenerative-finance-refi/index.md",
   "generatedAt": "2026-09-30T19:16:54.175Z",
-  "rootHash": "7dfba045d342",
+  "rootHash": "431af8ced443",
   "tree": {
-    "contentHash": "ecc6fde690ce",
-    "anchorHash": "3152fac57639",
+    "contentHash": "835314d9e56a",
+    "anchorHash": "314187c2726e",
     "children": {
       "frontmatter:title": {
         "contentHash": "4095a6872334",
@@ -54,8 +54,8 @@
         "anchorHash": "5e953584d588"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "15edd91db371"
+        "contentHash": "15edd91db371",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "78ab4da29739",

@@ -83,7 +83,7 @@ E, de fato, se olharmos no Etherscan, vemos que o golpista usou este contrato po
 
 ### A função `_transfer` falsa {#the-fake-transfer-function}
 
-É padrão que as transferências reais ocorram usando [uma função `_transfer` interna](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer).
+É padrão que as transferências reais ocorram usando [uma função `_transfer` interna](/developers/tutorials/erc20-annotated-code/#transfer).
 
 Em `wARB`, esta função parece quase legítima:
 
@@ -235,7 +235,7 @@ Esses problemas de qualidade de código não _provam_ que este código é um gol
 
 #### A função `mount` {#the-mount-function}
 
-Embora não seja especificado no [padrão](https://eips.ethereum.org/EIPS/eip-20), de modo geral, a função que cria novos tokens é chamada de [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn).
+Embora não seja especificado no [padrão](https://eips.ethereum.org/EIPS/eip-20), de modo geral, a função que cria novos tokens é chamada de [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn).
 
 Se olharmos no construtor `wARB`, vemos que a função de cunhagem foi renomeada para `mount` por algum motivo, e é chamada cinco vezes com um quinto do fornecimento inicial, em vez de uma vez para o valor total por eficiência.
 

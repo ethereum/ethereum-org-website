@@ -77,7 +77,7 @@ def get_full_size(block_number):
 
 ## 快取生成 {#cache-generation}
 
-現在，我們指定用於生成快取的函式：
+現在，我們指定用於產生快取的函式：
 
 ```python
 def mkcache(cache_size, seed):
@@ -88,7 +88,7 @@ def mkcache(cache_size, seed):
     for i in range(1, n):
         o.append(sha3_512(o[-1]))
 
-    # 使用低回合版本的 randmemohash
+    # 使用低輪數版本的 randmemohash
     for _ in range(CACHE_ROUNDS):
         for i in range(n):
             v = o[i][0] % n
@@ -97,7 +97,7 @@ def mkcache(cache_size, seed):
     return o
 ```
 
-快取生成過程包括首先依序填滿 32 MB 的記憶體，然後執行兩次 Sergio Demian Lerner 在 [_Strict Memory Hard Hashing Functions_ (2014)](http://www.hashcash.org/papers/memohash.pdf) 中提出的 _RandMemoHash_ 演算法。輸出是一組 524288 個 64 位元組的值。
+快取產生過程包括首先依序填滿 32 MB 的記憶體，然後對 Sergio Demian Lerner 在 [_Strict Memory Hard Hashing Functions_ (2014)](http://www.hashcash.org/papers/memohash.pdf) 中提出的 _RandMemoHash_ 演算法執行三次遍歷 (`CACHE_ROUNDS`)。輸出為一組 524288 個 64 位元組的值。
 
 ## 資料聚合函式 {#date-aggregation-function}
 
@@ -140,7 +140,7 @@ def calc_dataset(full_size, cache):
 
 ## 主迴圈 {#main-loop}
 
-現在，我們指定類似「hashimoto」的主迴圈，我們在其中聚合來自完整資料集的資料，以便為特定的區塊頭和隨機數產生最終值。在下方程式碼中，`header` 代表_截斷的_區塊頭（即排除 **mixHash** 和 **nonce** 欄位的區塊頭）的 RLP 表示形式的 SHA3-256 _雜湊_。`nonce` 是大端序中 64 位元無號整數的八個位元組。因此 `nonce[::-1]` 是該值的八位元組小端序表示形式：
+現在，我們指定類似「hashimoto」的主迴圈，我們在其中聚合來自完整資料集的資料，以便為特定的區塊頭和隨機數產生最終值。在下方程式碼中，`header` 代表<em>截斷的</em>區塊頭（即排除 **mixHash** 和 **nonce** 欄位的區塊頭）的 RLP 表示形式的 SHA3-256 _雜湊_。`nonce` 是大端序中 64 位元無號整數的八個位元組。因此 `nonce[::-1]` 是該值的八位元組小端序表示形式：
 
 ```python
 def hashimoto(header, nonce, full_size, dataset_lookup):
@@ -215,12 +215,12 @@ _知道有什麼社群資源對您有幫助嗎？編輯此頁面並加入它！_
 
 ## 附錄 {#appendix}
 
-如果您有興趣將上述 Python 規範作為程式碼執行，則應在前面加上以下程式碼。
+如果您有興趣將上述 Python 規範作為程式碼執行，應在開頭加入以下程式碼。
 
 ```python
 import sha3, copy
 
-# 假設為小端序位元排序（與 Intel 架構相同）
+# 假設為小端序位元順序 (與 Intel 架構相同)
 def decode_int(s):
     return int(s[::-1].encode('hex'), 16) if s else 0
 
@@ -259,7 +259,7 @@ def xor(a, b):
     return a ^ b
 
 def isprime(x):
-    for i in range(2, int(x**0.5)):
+    for i in range(2, int(x**0.5) + 1):
          if x % i == 0:
              return False
     return True

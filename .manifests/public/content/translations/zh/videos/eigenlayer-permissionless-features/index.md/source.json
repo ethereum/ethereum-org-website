@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/eigenlayer-permissionless-features/index.md",
   "generatedAt": "2026-09-30T18:37:47.944Z",
-  "rootHash": "cb66d7979878",
+  "rootHash": "c4e331e4a4c6",
   "tree": {
-    "contentHash": "4137892d0b9d",
-    "anchorHash": "c2d51983798f",
+    "contentHash": "b83dc2a4ac93",
+    "anchorHash": "7e2ca2c93942",
     "children": {
       "frontmatter:title": {
         "contentHash": "4d0fd2b0fa52",
@@ -54,8 +54,8 @@
         "anchorHash": "1cc60119ff8f"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "f194b4caa186"
+        "contentHash": "f194b4caa186",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "c218fa689415",

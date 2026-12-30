@@ -1,7 +1,7 @@
 ---
 title: Pectra
 metaTitle: Prague-Electra (Pectra)
-description: "Aprenda sobre a atualização do protocolo Pectra"
+description: "A Pectra foi ativada em 7 de maio de 2025. Saiba o que essa atualização do Ethereum mudou, incluindo as contas inteligentes da EIP-7702 e um saldo máximo de validador de 2048 ETH."
 lang: pt-br
 template: upgrade
 authors: ["Nixo", "Mario Havel"]
@@ -33,9 +33,9 @@ Leia uma exploração detalhada sobre a 7702 [aqui](/roadmap/pectra/7702/)
 
 ### Aumento do saldo efetivo máximo {#7251}
 
-O saldo efetivo atual do validador é de exatamente 32 ETH. É a quantia mínima necessária para participar do consenso, mas, ao mesmo tempo, o máximo que um único validador pode fazer stake.
+Antes da Pectra, o saldo efetivo máximo de um validador era de 32 ETH. Esse era o valor mínimo necessário para participar do consenso, mas, ao mesmo tempo, o máximo que poderia contar para o stake de um único validador. O saldo total de um validador poderia crescer acima de 32 ETH por meio de recompensas, mas qualquer valor acima de 32 ETH não contava para o seu saldo efetivo e não ganhava recompensas adicionais.
 
-A [EIP-7251](https://eips.ethereum.org/EIPS/eip-7251) eleva o saldo efetivo máximo possível para 2048 ETH, o que significa que um único validador agora pode fazer stake entre 32 e 2048 ETH. Em vez de múltiplos de 32, os stakers agora podem escolher uma quantia arbitrária de ETH para fazer stake e receber recompensas por cada 1 ETH acima do mínimo. Por exemplo, se o saldo de um validador crescer com suas recompensas para 33 ETH, o 1 ETH extra também é considerado parte do saldo efetivo e recebe recompensas.
+A [EIP-7251](https://eips.ethereum.org/EIPS/eip-7251) aumenta o saldo efetivo máximo possível para 2048 ETH para validadores com credenciais de saque `0x02` (compostas), o que significa que tal validador agora pode fazer stake entre 32 e 2048 ETH. Validadores com credenciais `0x01` mantêm o máximo de 32 ETH. Em vez de múltiplos de 32, os stakers agora podem escolher uma quantia arbitrária de ETH para fazer stake e receber recompensas sobre cada 1 ETH acima do mínimo. Por exemplo, se o saldo de um validador crescer com suas recompensas para 33 ETH, o 1 ETH extra também é considerado parte do saldo efetivo e recebe recompensas.
 
 Mas o benefício de um sistema de recompensas melhor para os validadores é apenas uma parte dessa melhoria. Os [stakers](/staking/) que executam vários validadores agora podem agregá-los em um único, o que facilita a operação e reduz a sobrecarga da rede. Como cada validador na Beacon Chain envia uma assinatura a cada época, os requisitos de largura de banda crescem com mais validadores e um grande número de assinaturas para propagar. A agregação de validadores aliviará a carga da rede e abrirá novas opções de escalabilidade, mantendo a mesma segurança econômica.
 
@@ -55,13 +55,13 @@ Para resolver isso, a [EIP-7623](https://eips.ethereum.org/EIPS/eip-7623) aument
 
 ### Saídas acionáveis pela camada de execução {#7002}
 
-Atualmente, a saída de um validador e o [saque do ETH em stake](/staking/withdrawals/) é uma operação da camada de consenso que exige uma chave de validador ativa, a mesma chave BLS usada pelo validador para realizar tarefas ativas, como atestações. As credenciais de saque são uma chave fria separada que recebe o stake da saída, mas não pode acionar a saída. A única maneira de os stakers saírem é enviar uma mensagem especial para a rede Beacon Chain assinada usando a chave de validador ativa. Isso é limitante em cenários onde as credenciais de saque e a chave do validador são mantidas por entidades diferentes ou quando a chave do validador é perdida.
+Antes da Pectra, a saída de um validador e o [saque de ETH em staking](/staking/withdrawals/) era uma operação da camada de consenso que exigia uma chave de validador ativa, a mesma chave BLS usada pelo validador para realizar tarefas ativas, como atestações. As credenciais de saque são uma chave fria separada que recebe o stake da saída, mas não pode acionar a saída. A única maneira de os stakers saírem era enviar uma mensagem especial para a rede Beacon Chain assinada usando a chave de validador ativa. Isso era limitante em cenários onde as credenciais de saque e a chave do validador são mantidas por entidades diferentes ou quando a chave do validador é perdida.
 
-A [EIP-7002](https://eips.ethereum.org/EIPS/eip-7002) introduz um novo contrato que pode ser usado para acionar a saída usando as credenciais de saque da camada de execução. Os stakers poderão sair de seu validador chamando uma função neste contrato especial sem a necessidade de sua chave de assinatura de validador ou acesso à Beacon Chain. É importante ressaltar que a ativação de saques de validadores onchain permite protocolos de staking com premissas de confiança reduzidas sobre os operadores de nós.
+A [EIP-7002](https://eips.ethereum.org/EIPS/eip-7002) introduz um novo contrato que pode ser usado para acionar a saída usando as credenciais de saque da camada de execução. Os stakers podem sair de seu validador chamando uma função neste contrato especial sem a necessidade de sua chave de assinatura de validador ou qualquer acesso à Beacon Chain. É importante ressaltar que a ativação de saques de validadores onchain permite protocolos de staking com premissas de confiança reduzidas sobre os operadores de nós.
 
 ### Depósitos de validadores onchain {#6110}
 
-Os depósitos de validadores são atualmente processados pela [pesquisa eth1data](https://eth2book.info/capella/part2/deposits-withdrawals/deposit-processing/), que é uma função na Beacon Chain que busca dados da camada de execução. É uma espécie de dívida técnica dos tempos anteriores ao The Merge, quando a Beacon Chain era uma rede separada e tinha que se preocupar com as reorganizações da Prova de Trabalho (PoW). 
+Antes da Pectra, os depósitos de validadores eram processados pelo [eth1data poll](https://eth2book.info/capella/part2/deposits-withdrawals/deposit-processing/), que é uma função na Beacon Chain que busca dados da camada de execução. Era uma espécie de dívida técnica dos tempos anteriores ao The Merge, quando a Beacon Chain era uma rede separada e tinha que se preocupar com as reorganizações da Prova de Trabalho. 
 
 A [EIP-6110](https://eips.ethereum.org/EIPS/eip-6110) é uma nova maneira de entregar depósitos da camada de execução para a camada de consenso, o que permite o processamento instantâneo com menos complexidade de implementação. É uma maneira mais segura de lidar com depósitos nativos do Ethereum fundido. Ela também ajuda a preparar o protocolo para o futuro, pois não exige depósitos históricos para inicializar o nó, o que é necessário para a expiração de histórico.
 
@@ -75,9 +75,9 @@ O novo pré-compilado adiciona a capacidade para que todo desenvolvedor realize 
 
 ### Fornecer hashes de blocos históricos a partir do estado {#2935}
 
-A EVM atualmente fornece o código de operação `BLOCKHASH`, que permite aos desenvolvedores de contratos recuperar o hash de um bloco diretamente na camada de execução. No entanto, isso é limitado apenas aos últimos 256 blocos e pode se tornar problemático para clientes sem estado no futuro.
+Atualmente, a EVM fornece o código de operação `BLOCKHASH` que permite aos desenvolvedores de contratos recuperar o hash de um bloco diretamente na camada de execução. No entanto, isso é limitado apenas aos últimos 256 blocos e pode se tornar problemático para clientes sem estado no futuro.
 
-A [EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) cria um novo contrato de sistema que pode fornecer os últimos 8192 hashes de blocos como slots de armazenamento. Isso ajuda a preparar o protocolo para o futuro para execução sem estado e se torna mais eficiente quando as árvores verkle (verkle tries) forem adotadas. No entanto, além disso, os rollups podem se beneficiar disso imediatamente, pois podem consultar o contrato diretamente com uma janela histórica mais longa.
+A [EIP-2935](https://eips.ethereum.org/EIPS/eip-2935) cria um novo contrato de sistema que pode fornecer os últimos 8192 hashes de blocos como slots de armazenamento. Isso ajuda a preparar o protocolo para o futuro da execução sem estado. No entanto, além disso, os rollups podem se beneficiar disso imediatamente, pois podem consultar o contrato diretamente com uma janela histórica mais longa.
 
 ### Mover o índice do comitê para fora da Atestação {#7549}
 
@@ -106,7 +106,7 @@ Sim, a atualização Pectra exige atualizações tanto para os [clientes de exec
 - **Nenhuma ação é necessária para o seu ETH**: Após a atualização Pectra do Ethereum, não há necessidade de converter ou atualizar o seu ETH. Os saldos da sua conta permanecerão os mesmos, e o ETH que você possui atualmente permanecerá acessível em sua forma existente após a bifurcação rígida.
 - **Cuidado com os golpes!** <Emoji text="⚠️" /> **qualquer pessoa instruindo você a "atualizar" o seu ETH está tentando aplicar um golpe.** Não há nada que você precise fazer em relação a esta atualização. Seus ativos permanecerão completamente inalterados. Lembre-se, manter-se informado é a melhor defesa contra golpes.
 
-[Mais sobre como reconhecer e evitar golpes](/security/)
+[Mais sobre como reconhecer e evitar golpes](/security/scams/)
 
 ## Prefere aprender visualmente? {#visual-learner}
 

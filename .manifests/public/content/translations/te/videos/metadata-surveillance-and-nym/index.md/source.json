@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/metadata-surveillance-and-nym/index.md",
   "generatedAt": "2026-07-23T00:29:08.783Z",
-  "rootHash": "974b206dc1a9",
+  "rootHash": "e616fd772a3d",
   "tree": {
-    "contentHash": "9d4c2795f021",
-    "anchorHash": "49e3a5939ff4",
+    "contentHash": "eef82ed9adf2",
+    "anchorHash": "ca8499bdca8b",
     "children": {
       "frontmatter:title": {
         "contentHash": "839c231fffeb",
@@ -54,8 +54,8 @@
         "anchorHash": "cb76da4fb487"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "54a57c3147c4"
+        "contentHash": "54a57c3147c4",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "aebe937c3f0b",

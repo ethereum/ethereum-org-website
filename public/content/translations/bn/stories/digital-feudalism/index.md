@@ -29,7 +29,7 @@ lang: bn
 
 তাদের শর্তাবলি বদলে যায়। আর আপনার কাজ হারিয়ে যায়। 
 
-![A video game explorer character standing at a blocked door](./tarrance-image-1.png)
+![একটি বন্ধ দরজার সামনে দাঁড়িয়ে থাকা একটি ভিডিও গেম এক্সপ্লোরার চরিত্র](./tarrance-image-1.png)
 
 গেমিংয়ের চেয়ে ডিজিটাল সামন্তবাদ আর কোথাও এত বেশি স্পষ্ট নয়।
 
@@ -37,13 +37,13 @@ lang: bn
 
 ['Stop Killing Games' আন্দোলনটি](https://en.wikipedia.org/wiki/Stop_Killing_Games) শুরু হয়েছে কারণ খেলোয়াড়রা আর সহ্য করতে পারছে না। 
 
-![Screenshot of video game with the user's access revoked](./tarrance-2.png)
+![ব্যবহারকারীর অ্যাক্সেস বাতিল করা হয়েছে এমন একটি ভিডিও গেমের স্ক্রিনশট](./tarrance-2.png)
 
 এটি ইথেরিয়াম-এর বিখ্যাত উৎপত্তির গল্পের একটি অংশ।
 
 Blizzard যখন ভিটালিক বুটেরিন-এর (ইথেরিয়াম-এর সহ-প্রতিষ্ঠাতা) World of Warcraft চরিত্রটিকে দুর্বল (nerf) করে দেয়, তখন তিনি এর বিপদটি বুঝতে পারেন: কেন্দ্রীভূত নিয়ন্ত্রণের মানে হলো আপনার তৈরি করা সবকিছুই তাদের খেয়ালখুশিমতো ধ্বংস করে দেওয়া যেতে পারে। 
 
-![A video game explorer character looking at runes](./tarrance-3.png) 
+![রুনগুলোর দিকে তাকিয়ে থাকা একটি ভিডিও গেম এক্সপ্লোরার চরিত্র](./tarrance-3.png) 
 
 এমনকি গেমগুলো টিকে থাকলেও, আপনার তৈরি করা সবকিছুই ঝুঁকির মধ্যে থাকে।
 
@@ -59,7 +59,7 @@ Star Wars Galaxies গেমটি যখন বন্ধ হয়ে যায
 
 তারা আতশবাজি জ্বালিয়ে বিদায় জানিয়েছিল। এটি ছিল এমন একটি জগতের শেষকৃত্য, যা তারা নিজেরা তৈরি করেছিল এবং ভালোবেসেছিল, কিন্তু কখনোই এর মালিক হতে পারেনি। 
 
-![Screenshot of the game landscape and community during the Star Wars Galaxies game shut down in-game event](./tarrance-4.png) 
+![Star Wars Galaxies গেমটি বন্ধ হওয়ার ইন-গেম ইভেন্ট চলাকালীন গেমের ল্যান্ডস্কেপ এবং কমিউনিটির স্ক্রিনশট](./tarrance-4.png) 
 
 ## খেলোয়াড়রা যখন তাদের জগতের নিয়ন্ত্রণ নেয় তখন কী হয় {#what-happens-when-players-control-their-worlds}
 
@@ -69,7 +69,7 @@ Star Wars Galaxies গেমটি যখন বন্ধ হয়ে যায
 
 একটি ডিজিটাল অধিকারের ঘোষণাপত্র।
 
-![Illusration of the digital declaration of rights](./tarrance-5.png) 
+![ডিজিটাল অধিকারের ঘোষণাপত্রের ইলাস্ট্রেশন](./tarrance-5.png) 
 
 [অনচেইন গেমিংয়ের](/gaming/) মূল চেতনা হলো ওপেন-সোর্সের চেতনা।
 
@@ -77,13 +77,13 @@ Unity যখন রানটাইম ফি (Runtime Fees) দিয়ে গ�
 
 এখন [Dojo](https://dojoengine.org/)-এর মতো অনচেইন ইঞ্জিনগুলো গেম স্টুডিওগুলোকে কেন্দ্রীভূত সার্ভারে গেম রিলিজ করার একটি বিকল্প অফার করে।
 
-![Screenshot of a campaign image with text 'The unity runtime fee is dead'](./tarrance-6.png) 
+!['The unity runtime fee is dead' লেখা সম্বলিত একটি ক্যাম্পেইন ইমেজের স্ক্রিনশট](./tarrance-6.png) 
 
 রিচার্ড গারফিল্ড Hasbro-এর প্রথম বিলিয়ন-ডলার ব্র্যান্ড, *Magic: The Gathering* তৈরি করেছিলেন। 
 
 এখন তিনি অনচেইন গেম তৈরি করছেন যাতে খেলোয়াড়রা "আমরা আনুষ্ঠানিকভাবে সাপোর্ট দেওয়া বন্ধ করার পরও এই গেমগুলো খেলা চালিয়ে যেতে পারে।"
 
-![Image of a deck of Magic: The Gathering cards](./tarrance-7.png) 
+![Magic: The Gathering কার্ডের একটি ডেকের ছবি](./tarrance-7.png) 
 
 এটি শুরু হয়েছিল [ডম হফম্যানের](https://domhofmann.com/) [Loot প্রজেক্টের](https://www.lootproject.com/) মাধ্যমে।
 
@@ -93,7 +93,7 @@ Unity যখন রানটাইম ফি (Runtime Fees) দিয়ে গ�
 - [Cartridge](https://cartridge.gg/)-এর মতো বিল্ডাররা এটিকে বাস্তবে রূপ দেয়।
 - [Dojo](https://dojoengine.org/)-এর মতো ইঞ্জিনগুলো ডিফল্টভাবেই জগতগুলোকে উন্মুক্ত করে দেয়।
 
-![Loot NFT bag listing eight items: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
+![আটটি আইটেমের তালিকাসহ Loot NFT ব্যাগ: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
 
 ডিজিটাল সামন্তবাদ থেকে পালানোর অনুভূতি কেমন, তা জানতে চাইলে শুধু আমার কথায় বিশ্বাস করবেন না।
 
@@ -101,7 +101,7 @@ Unity যখন রানটাইম ফি (Runtime Fees) দিয়ে গ�
 
 আমি যে ভবিষ্যতের কথা বলছি? তা এখনই লাইভ আছে।
 
-![Screenshot of the Loot Survivor video game picturing a knight fighting a monster](./tarrance-9.png) 
+![একটি দানবের সাথে লড়াইরত একজন নাইটের ছবি সম্বলিত Loot Survivor ভিডিও গেমের স্ক্রিনশট](./tarrance-9.png) 
 
 ## ক্রিপ্টোকে অদৃশ্য করে দেওয়া {#making-crypto-disappear}
 
@@ -149,7 +149,7 @@ Warcraft III-এর মূল নির্মাতারা (Blizzard) সে�
 
 আগুন লাগাটা অনিবার্য ছিল। কিন্তু কেন্দ্রীকরণ ছিল একটি পছন্দ। 
 
-![Illustration of books burning](./tarrance-10.png) 
+![বই পোড়ানোর ইলাস্ট্রেশন](./tarrance-10.png) 
 
 অনচেইন গেম তৈরি করা মানে আপনার জগতের জন্য একটি নিরাপদ ভল্ট তৈরি করা নয়।
 
@@ -157,7 +157,7 @@ Warcraft III-এর মূল নির্মাতারা (Blizzard) সে�
 
 কপি করা, প্রসারিত করা, পুনর্নির্মাণ করা, সংরক্ষিত করা যায়, একটিমাত্র দরজার পেছনে আটকে রাখা যায় না। 
 
-![Illustration of a world map with glowing nodes connecting across the countries](./tarrance-11.png) 
+![দেশজুড়ে সংযুক্ত থাকা উজ্জ্বল নোডসহ একটি বিশ্ব মানচিত্রের ইলাস্ট্রেশন](./tarrance-11.png) 
 
 কোড যখন অনচেইন-এ থাকে:
 
@@ -179,7 +179,7 @@ Warcraft III-এর মূল নির্মাতারা (Blizzard) সে�
 
 এটি শুধু উন্নত গেমিং নয়। এটি হলো স্বাধীনতা। 
 
-![A video game explorer character looking out at the glowing earth in a night sky full of earth planets](./tarrance-12.png) 
+![পৃথিবী গ্রহে ভরা রাতের আকাশে উজ্জ্বল পৃথিবীর দিকে তাকিয়ে থাকা একটি ভিডিও গেম এক্সপ্লোরার চরিত্র](./tarrance-12.png) 
 
 <Divider />
 

@@ -18,7 +18,9 @@ import {
   collectBlockComments,
   extractCodeBlocks,
   extractCodeFencesOnly,
+  liftInlineCode,
   restoreCodeBlocksStrict,
+  restoreInlineCode,
 } from "../../../src/scripts/intl-pipeline/lib/llm/code-block-extractor"
 import { normalizeContent } from "../../../src/scripts/intl-pipeline/lib/llm/content-normalizer"
 import { planIncrementalBatches } from "../../../src/scripts/intl-pipeline/lib/llm/plan"
@@ -29,6 +31,14 @@ import {
   PROSE_FENCE_TAGS,
 } from "../../../src/scripts/intl-pipeline/lib/shared-patterns"
 import { verifyMarkdown } from "../../../src/scripts/intl-pipeline/lib/verify-structure"
+
+// Side-effect import: config.ts throws on a missing GITHUB_API_TOKEN at import time.
+import "./env-shim"
+
+import {
+  _testOnly,
+  translateFenceComments,
+} from "@/scripts/intl-pipeline/lib/llm/gemini"
 
 /** The real shape of the defect: an untagged `clef` console transcript. */
 const UNTAGGED = `$ clef newaccount --keystore <path>
@@ -112,6 +122,17 @@ test("planner reports the blocks it lifted, per section", () => {
     "",
     "solidity",
   ])
+})
+
+test("planner checks a reply against what the section sent, fences lifted", () => {
+  const { codeLoss, batches } = plan(EN)!
+  const sent = batches[0].prompt
+  const body = sent.slice(sent.indexOf("Prose before."))
+  const kept = body.slice(0, body.indexOf("</SECTION>")).trim()
+  expect(codeLoss!("heading", kept)).toBeNull()
+  expect(
+    codeLoss!("heading", kept.replace("<!-- CODE_BLOCK_0 -->", ""))
+  ).toMatchObject({ markers: 1 })
 })
 
 test("planner leaves JSON sections alone", () => {
@@ -255,6 +276,21 @@ test("a non-string from the model is skipped, not written in", () => {
   expect(blocks.map((b) => b.content)).toEqual(before)
 })
 
+test("a null reply keeps the comments and still counts its tokens", async () => {
+  const { blocks } = extractCodeFencesOnly(EN)
+  const before = blocks.map((b) => b.content)
+  const tokensUsed = { input: 10, output: 1 }
+  const tokens = await translateFenceComments({
+    blocks,
+    targetLanguage: "de",
+    glossaryTerms: new Map(),
+    filePath: "x.md",
+    raw: async () => ({ text: "null", tokensUsed }),
+  })
+  expect(tokens).toEqual(tokensUsed)
+  expect(blocks.map((b) => b.content)).toEqual(before)
+})
+
 test("comment translation leaves the code untouched", () => {
   const { prose, blocks } = extractCodeFencesOnly(EN)
   applyBlockComments(collectBlockComments(blocks), { c0: "geaendert" })
@@ -289,6 +325,7 @@ test("gate flags a translated untagged fence", () => {
       check: "code-fence-content",
       detail: "fence 1 (`untagged`) body differs from English",
       severity: "error",
+      key: expect.any(String),
     },
   ])
 })
@@ -401,4 +438,154 @@ test("a flowchart that moves an edge label or loses its list fails", () => {
   expect(flowFindings(moved).map((f) => f.check)).toEqual(["flowchart-shape"])
   const flat = FLOW.replace(/^ +/gm, "")
   expect(flowFindings(flat).map((f) => f.check)).toEqual(["flowchart-shape"])
+})
+
+// --- inline code ------------------------------------------------------------
+
+test("lost or altered inline code is a warning, not a gate failure", () => {
+  const en = "Call `transfer()` with `amount`.\n\n```js\nlet `fenced`\n```\n"
+  const tr = "Llama a `transferir()` con.\n\n```js\nlet `fenced`\n```\n"
+  const found = verifyMarkdown(en, tr, "x.md").filter(
+    (f) => f.check === "inline-code"
+  )
+  expect(found).toEqual([
+    expect.objectContaining({
+      severity: "warn",
+      detail:
+        "missing `transfer()`, missing `amount`, unexpected `transferir()`",
+    }),
+  ])
+})
+
+test("an inline-code warning counts the spans it doesn't list", () => {
+  const spans = Array.from({ length: 7 }, (_, i) => `\`v${i}\``)
+  const [found] = verifyMarkdown(`${spans.join(" ")}\n`, "nichts\n", "x.md")
+  expect(found.detail).toBe(
+    "missing `v0`, missing `v1`, missing `v2`, missing `v3`, missing `v4`, (+2 more missing)"
+  )
+})
+
+// --- inline code placeholders (incremental path) ----------------------------
+
+test("inline code is lifted outside fences and restored exactly", () => {
+  const md =
+    "Pay the `base fee` plus `tip`.\n\n```js\nconst `x` = 1\n```\n\nAgain `base fee`.\n"
+  const { prose, spans } = liftInlineCode(md)
+  expect(spans).toEqual(["`base fee`", "`tip`", "`base fee`"])
+  expect(prose).not.toContain("`base fee`")
+  expect(prose).toContain("const `x` = 1")
+  expect(restoreInlineCode(prose, spans)).toBe(md)
+})
+
+test("a reply keeps code English however the prose is translated", () => {
+  const { prose, spans } = liftInlineCode("Pay the `base fee`.")
+  const reply = prose.replace("Pay the", "Zahle die")
+  expect(restoreInlineCode(reply, spans)).toBe("Zahle die `base fee`.")
+  // a slightly mangled tag still restores
+  expect(restoreInlineCode(reply.replace(" />", "/>"), spans)).toBe(
+    "Zahle die `base fee`."
+  )
+})
+
+test("planner sends placeholders but checks against the spans", () => {
+  const p = plan("## Heading {#heading}\n\nPay the `base fee`.\n")!
+  expect(p.batches[0].prompt).toContain("<HTML-PLACEHOLDER-CODE-0 />")
+  expect(p.batches[0].prompt).not.toContain("`base fee`")
+  expect(p.inlineCode.get("heading")).toEqual(["`base fee`"])
+  expect(
+    p.codeLoss!("heading", "Zahle die <HTML-PLACEHOLDER-CODE-0 />.")
+  ).toBeNull()
+  expect(p.codeLoss!("heading", "Zahle die Grundgebuehr.")).toEqual({
+    markers: 0,
+    spans: 1,
+    detail: "missing <HTML-PLACEHOLDER-CODE-0 /> (`base fee`)",
+  })
+  expect(
+    plan(JSON.stringify({ heading: "some `inline` value" }), "json")!.codeLoss
+  ).toBeNull()
+})
+
+// --- code comments -----------------------------------------------------------
+
+test("a full translation puts comments only in their own fences", async () => {
+  const english = `## Libraries {#libraries}
+
+For more, see [the docs](https://docs.ethers.org/v6).
+
+\`\`\`js
+import x from "https://ethers.org" // or
+// or
+\`\`\`
+
+  ~~~js copy
+  const y = 1 // or
+  ~~~
+`
+  const usage = { input: 10, output: 5 }
+  const { translatedContent, tokensUsed } =
+    await _testOnly.translateNormalizedMarkdown(
+      {
+        filePath: "x.md",
+        fileContent: english,
+        fileType: "markdown",
+        targetLanguage: "tr",
+        glossaryTerms: new Map(),
+      },
+      async (prompt, metadata) => {
+        if (metadata?.label === "code-comments")
+          return {
+            text: '{"c0": "veya", "c1": "veya", "c2": "veya"}',
+            tokensUsed: { input: 3, output: 2 },
+          }
+        const page = normalizeContent(english).normalized
+        expect(prompt).toContain(page.trim())
+        return { text: page, tokensUsed: usage }
+      }
+    )
+  expect(translatedContent.trimEnd()).toBe(
+    english.replaceAll("// or", "// veya").trimEnd()
+  )
+  expect(tokensUsed).toEqual({ input: 13, output: 7 })
+})
+
+const applyAll = (language: string, content: string, translated: string[]) => {
+  const block = { index: 0, language, content, indent: "" }
+  applyBlockComments(
+    collectBlockComments([block]),
+    Object.fromEntries(translated.map((t, i) => [`c${i}`, t]))
+  )
+  return block.content
+}
+
+test("a comment is written after its marker, not over the same letters in code", () => {
+  expect(applyAll("js", "for (x of xs) y() // or", ["veya"])).toBe(
+    "for (x of xs) y() // veya"
+  )
+  expect(applyAll("py", "color = 1  # or", ["veya"])).toBe("color = 1  # veya")
+  expect(
+    applyAll("js", "f(or /* or */, order /* order */)", ["veya", "sıra"])
+  ).toBe("f(or /* veya */, order /* sıra */)")
+})
+
+test("a comment that changes length does not displace the ones after it", () => {
+  expect(
+    applyAll("js", "/*\n * one\n * two\n */\na() // or\nb() // and", [
+      "* uno dos",
+      "o",
+      "y",
+    ])
+  ).toBe("/*\n * uno dos\n */\na() // o\nb() // y")
+})
+
+// --- gate --------------------------------------------------------------------
+
+test("a fence the parser no longer pairs fails the gate", () => {
+  const english = "```js\na()\n```\n\n```js\nb()\n```\n"
+  const translated = "```js\nx()\n```\n\n```js\ny()\n ```\n"
+  expect(verifyMarkdown(english, translated, "x.md")).toMatchObject([
+    { check: "code-fence-count", severity: "error" },
+  ])
+  expect(verifyMarkdown("~~~js\na()\n~~~\n", "a()\n", "x.md")).toMatchObject([
+    { check: "code-fence-count" },
+  ])
 })

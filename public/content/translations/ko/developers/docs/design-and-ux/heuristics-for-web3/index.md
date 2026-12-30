@@ -35,7 +35,7 @@ lang: ko
 **예시:**
 트랜잭션에 포함된 각 단계를 보여주면 사용자가 프로세스의 어느 단계에 있는지 아는 데 도움이 됩니다. 적절한 아이콘은 사용자에게 작업 상태를 알려줍니다.
 
-![Informing the user about each step when swapping tokens](./Image1.png)
+![토큰 스왑 시 각 단계에 대해 사용자에게 알림](./Image1.png)
 
 ### 2. 내장된 보안과 신뢰 {#security-and-trust-are-backed-in}
 
@@ -53,7 +53,7 @@ lang: ko
 **예시:** 
 푸터에 눈에 띄는 크기로 감사 내역을 포함하세요.
 
-![Audits referenced in the website footer](./Image2.png)
+![웹사이트 푸터에 표시된 감사 내역](./Image2.png)
 
 ### 3. 가장 중요한 정보의 명확성 {#the-most-important-info-is-obvious}
 
@@ -67,7 +67,7 @@ lang: ko
 
 **예시:** 풀 컬러로 된 큰 토큰은 훑어볼 때 찾기 쉽습니다. APR은 크고 강조 색상으로 눈에 띄게 표시됩니다.
 
-![The token and APR are easy to find](./Image3.png)
+![토큰과 APR을 쉽게 찾을 수 있음](./Image3.png)
 
 ### 4. 명확한 용어 {#clear-terminology}
 
@@ -85,7 +85,7 @@ lang: ko
 **예시:**
 "내 보상(Your rewards)"은 이 프로젝트를 위해 만들어진 새로운 단어가 아니라 널리 이해되는 중립적인 용어입니다. 보상 자체가 다른 토큰으로 제공되더라도 현실 세계의 멘탈 모델과 일치하도록 보상은 USD로 표시됩니다.
 
-![Token rewards, displayed in U.S. dollars](./Image4.png)
+![미국 달러로 표시된 토큰 보상](./Image4.png)
 
 ### 5. 가능한 한 짧은 작업 단계 {#actions-are-as-short-as-possible}
 
@@ -98,7 +98,7 @@ lang: ko
 
 **예시:** "유동성 추가"와 "스테이킹"을 결합하는 것은 사용자의 시간과 가스를 모두 절약하는 액셀러레이터의 간단한 예입니다.
 
-![Modal showing a switch to combine the deposit and stake actions](./Image5.png)
+![예치와 스테이크 작업을 결합하는 스위치를 보여주는 모달](./Image5.png)
 
 ### 6. 가시적이고 유연한 네트워크 연결 {#network-connections-are-visible-and-flexible}
 
@@ -114,7 +114,7 @@ lang: ko
 
 **예시:** 앱바(appbar)에서 사용자가 어떤 네트워크에 연결되어 있는지 보여주고, 이를 변경할 수 있도록 하세요.
 
-![Dropdown button showing the connected network](./Image6.png)
+![연결된 네트워크를 보여주는 드롭다운 버튼](./Image6.png)
 
 ### 7. 지갑이 아닌 앱에서의 제어 {#control-from-the-app-not-the-wallet}
 
@@ -129,4 +129,4 @@ Web3에서는 UI에서 수행하는 작업과 지갑에서 수행하는 작업�
 
 **예시:** 미묘한 컨테이너는 사용자가 지갑에 어떤 관련 토큰을 가지고 있는지 보여주며, 기본 CTA는 네트워크를 변경할 수 있는 단축키를 제공합니다.
 
-![Main CTA is prompting the user to switch network](./Image7.png)
+![사용자에게 네트워크 전환을 유도하는 메인 CTA](./Image7.png)

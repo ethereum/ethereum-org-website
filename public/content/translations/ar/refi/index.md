@@ -1,6 +1,6 @@
 ---
 title: "التمويل المتجدد (⁦ReFi⁩)"
-description: "نظرة عامة على التمويل المتجدد (⁦ReFi⁩) وحالات استخدامه الحالية."
+description: "ما هو التمويل المتجدد (⁦ReFi⁩)؟ تعرف على كيفية تمويل أدوات إيثيريوم للمنافع العامة، والعمل المناخي، والمشاريع المجتمعية التي تخلق تأثيرًا إيجابيًا دائمًا."
 lang: ar
 template: use-cases
 sidebarDepth: 2
@@ -20,7 +20,7 @@ summaryPoints:
 
 أحد أسس التمويل المتجدد (<span dir="ltr">ReFi</span>) هو مفهوم الاقتصاد المتجدد الذي ابتكره جون فوليرتون (John Fullerton) من معهد كابيتال (Capital Institute). وقد اقترح [ثمانية مبادئ مترابطة](https://capitalinstitute.org/8-principles-regenerative-economy/) تكمن وراء الصحة النظامية:
 
-![Eight interconnected principles](refi-regenerative-economy-diagram.png)
+![ثمانية مبادئ مترابطة](refi-regenerative-economy-diagram.png)
 
 تحقق مشاريع التمويل المتجدد (<span dir="ltr">ReFi</span>) هذه المبادئ باستخدام [العقود الذكية](/glossary/#smart-contract) وتطبيقات [التمويل اللامركزي (<span dir="ltr">DeFi</span>)](/glossary/#defi) لتحفيز السلوكيات المتجددة، على سبيل المثال، استعادة النظم البيئية المتدهورة، وتسهيل التعاون واسع النطاق في القضايا العالمية مثل تغير المناخ وفقدان التنوع البيولوجي.
 

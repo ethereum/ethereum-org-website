@@ -29,7 +29,7 @@ Les contrats intelligents Ethereum sont comme des API publiques, de sorte que n'
 
 ### Cycle de développement plus court {#shorter-development-cycle}
 
-La composabilité réduit le travail que les développeurs doivent accomplir lors de la création de [dapps](/apps/#what-are-dapps). [Comme le dit Naval Ravikant :](https://twitter.com/naval/status/1444366754650656770) « L'open source signifie que chaque problème ne doit être résolu qu'une seule fois. »
+La composabilité réduit le travail que les développeurs doivent accomplir lors de la création de [dapps](/what-are-apps/). [Comme le dit Naval Ravikant :](https://twitter.com/naval/status/1444366754650656770) « L'open source signifie que chaque problème ne doit être résolu qu'une seule fois. »
 
 S'il existe un contrat intelligent qui résout un problème, d'autres développeurs peuvent le réutiliser, de sorte qu'ils n'ont pas à résoudre le même problème. De cette façon, les développeurs peuvent prendre des bibliothèques logicielles existantes et ajouter des fonctionnalités supplémentaires pour créer de nouvelles dapps.
 
@@ -62,10 +62,6 @@ Construire des systèmes de gouvernance sur mesure pour une [DAO](/dao/) peut ê
 ### Gestion de l'identité {#identity-management}
 
 Au lieu de créer un système d'authentification personnalisé ou de vous fier à des fournisseurs centralisés, vous pouvez intégrer des outils d'identité décentralisée (DID) pour gérer l'authentification des utilisateurs. Un exemple est [SpruceID](https://www.spruceid.com/), une boîte à outils open-source qui offre une fonctionnalité « Se connecter avec Ethereum » (Sign in with Ethereum) permettant aux utilisateurs d'authentifier leurs identités avec un portefeuille Ethereum.
-
-## Tutoriels connexes {#related-tutorials}
-
-- [Démarrez le développement frontend de votre dapp avec create-eth-app](/developers/tutorials/kickstart-your-dapp-frontend-development-with-create-eth-app/) _– Un aperçu de la façon d'utiliser create-eth-app pour créer des applications avec des contrats intelligents populaires prêts à l'emploi._
 
 ## Complément d'information {#further-reading}
 

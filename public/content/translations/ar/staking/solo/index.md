@@ -1,6 +1,6 @@
 ---
 title: "تخزين ⁦ETH⁩ من المنزل"
-description: "نظرة عامة حول كيفية البدء في تخزين ⁦ETH⁩ من المنزل"
+description: "كيفية تخزين ⁦ETH⁩ الخاص بك من المنزل: قم بتشغيل مُدَقِّق إيثيريوم الخاص بك باستخدام ⁦32 ETH⁩، واكسب مكافآت مباشرة من البروتوكول وساعد في تأمين الشبكة."
 lang: ar
 template: staking
 image: /images/staking/leslie-solo.png
@@ -60,7 +60,7 @@ summaryPoints:
 <ExpandableCard title="الإدارة الآمنة للمفاتيح" eventCategory="SoloStaking" eventName="clicked secure key management">
 تمامًا كما تؤمن المفاتيح الخاصة عنوان إيثيريوم الخاص بك، ستحتاج إلى إنشاء مفاتيح خصيصًا للمُدَقِّق الخاص بك. يجب أن تفهم كيفية الحفاظ على أي عبارات استرداد أو مفاتيح خاصة آمنة ومحمية.{' '}
 
-[أمان إيثيريوم والوقاية من الاحتيال](/security/)
+[أمان إيثيريوم والوقاية من الاحتيال](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="الصيانة" eventCategory="SoloStaking" eventName="clicked maintenance">
@@ -102,9 +102,9 @@ summaryPoints:
 
 [المزيد عن عمليات سحب التخزين](/staking/withdrawals/)
 
-## ابدأ على منصة إطلاق التخزين (Staking Launchpad) {#get-started-on-the-staking-launchpad}
+## البدء على منصة إطلاق التخزين {#get-started-on-the-staking-launchpad}
 
-منصة إطلاق التخزين هي تطبيق مفتوح المصدر سيساعدك على أن تصبح مخزنًا. سترشدك خلال اختيار عملائك، وإنشاء مفاتيحك وإيداع <span dir="ltr">ETH</span> الخاص بك في عقد وديعة التخزين. يتم توفير قائمة تحقق للتأكد من أنك قمت بتغطية كل شيء لإعداد المُدَقِّق الخاص بك بأمان.
+منصة إطلاق التخزين هي تطبيق مفتوح المصدر سيساعدك على أن تصبح مخزنًا. سترشدك خلال اختيار عملائك، وإنشاء مفاتيحك، وإيداع <span dir="ltr">ETH</span> الخاص بك في [عقد وديعة التخزين](/staking/deposit-contract/). يتم توفير قائمة تحقق للتأكد من أنك قمت بتغطية كل شيء لإعداد المُدَقِّق الخاص بك بأمان.
 
 <StakingLaunchpadWidget />
 

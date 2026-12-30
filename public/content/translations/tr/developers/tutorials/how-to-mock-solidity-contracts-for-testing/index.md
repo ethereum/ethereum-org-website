@@ -13,28 +13,41 @@ sourceUrl: https://soliditydeveloper.com/mocking-contracts
 
 [Mock (taklit) nesneleri](https://wikipedia.org/wiki/Mock_object), nesne yönelimli programlamada yaygın bir tasarım desenidir. 'Dalga geçmek' anlamına gelen eski Fransızca 'mocquer' kelimesinden gelerek, aslında programlamada yaptığımız şey olan 'gerçek bir şeyi taklit etme' anlamını kazanmıştır. Lütfen sadece isterseniz akıllı sözleşmelerinizle dalga geçin, ancak yapabildiğiniz her zaman onları mock'layın (taklit edin). Bu, hayatınızı kolaylaştırır.
 
-## Sözleşmeleri mock'lar ile birim testine tabi tutmak {#unit-testing-contracts-with-mocks}
+## Mock'lar ile sözleşmelerin birim testi {#unit-testing-contracts-with-mocks}
 
-Bir sözleşmeyi mock'lamak, temel olarak o sözleşmenin orijinaline çok benzer davranan, ancak geliştirici tarafından kolayca kontrol edilebilecek şekilde ikinci bir versiyonunu oluşturmak anlamına gelir. Genellikle sadece [sözleşmenin küçük parçalarını birim testine tabi tutmak](/developers/docs/smart-contracts/testing/) istediğiniz karmaşık sözleşmelerle karşılaşırsınız. Sorun şu ki, ya bu küçük parçayı test etmek, ulaşılması zor olan çok spesifik bir sözleşme durumu gerektiriyorsa?
+Bir sözleşmeyi mock'lamak (taklit etmek), temelde o sözleşmenin orijinaline çok benzer davranan, ancak geliştirici tarafından kolayca kontrol edilebilecek şekilde ikinci bir versiyonunu oluşturmak anlamına gelir. Genellikle, yalnızca [sözleşmenin küçük parçalarını birim testinden geçirmek](/developers/docs/smart-contracts/testing/) istediğiniz karmaşık sözleşmelerle karşılaşırsınız. Sorun şu ki, bu küçük parçayı test etmek, ulaşılması zor olan çok spesifik bir sözleşme durumu gerektiriyorsa ne olacak?
 
-Sözleşmeyi her seferinde gerekli duruma getiren karmaşık bir test kurulum mantığı yazabilirsiniz veya bir mock yazabilirsiniz. Bir sözleşmeyi mock'lamak kalıtım (inheritance) ile kolaydır. Sadece orijinalinden kalıtım alan ikinci bir mock sözleşmesi oluşturun. Artık mock'unuzdaki işlevleri geçersiz kılabilirsiniz (override). Bunu bir örnekle görelim.
+Sözleşmeyi istenen duruma getiren karmaşık test kurulum mantığını her seferinde yazabilirsiniz veya bir mock yazabilirsiniz. Kalıtım (inheritance) ile bir sözleşmeyi mock'lamak kolaydır. Orijinalinden miras alan ikinci bir mock sözleşmesi oluşturmanız yeterlidir. Artık mock'unuzdaki fonksiyonları geçersiz kılabilirsiniz (override). Bunu bir örnekle görelim.
 
-## Örnek: Özel ERC-20 {#example-private-erc20}
+Aşağıdaki örnekler [Foundry](https://www.getfoundry.sh/introduction/installation) ve OpenZeppelin Contracts 5.x kullanmaktadır. Takip etmek için bir proje oluşturun ve OpenZeppelin'i kurun:
 
-Başlangıçta özel bir süresi olan örnek bir ERC-20 sözleşmesi kullanıyoruz. Sahibi özel kullanıcıları yönetebilir ve başlangıçta yalnızca bu kullanıcıların token almasına izin verilir. Belirli bir süre geçtikten sonra, herkesin token'ları kullanmasına izin verilecektir. Merak ediyorsanız, yeni OpenZeppelin sözleşmeleri v3'teki [`_beforeTokenTransfer`](https://docs.openzeppelin.com/contracts/5.x/extending-contracts#using-hooks) kancasını (hook) kullanıyoruz.
+```sh
+forge init private-erc20
+cd private-erc20
+forge install OpenZeppelin/openzeppelin-contracts
+```
+
+Foundry, kurulan kütüphaneden `@openzeppelin/contracts/` içe aktarma yeniden eşlemesini (import remapping) otomatik olarak algılar.
+
+## Örnek: Özel ERC20 {#example-private-erc20}
+
+Başlangıçta özel bir süresi olan örnek bir ERC-20 sözleşmesi kullanıyoruz. Sahibi (owner) özel kullanıcıları yönetebilir ve başlangıçta yalnızca bu kullanıcıların token almasına izin verilir. Belirli bir süre geçtikten sonra, herkesin token'ları kullanmasına izin verilecektir. Merak ediyorsanız, her basma, yakım ve transfer işleminin üzerinden geçtiği OpenZeppelin Contracts 5.x'in [`_update`](https://docs.openzeppelin.com/contracts/5.x/api/token/erc20#ERC20-_update-address-address-uint256-) fonksiyonunu geçersiz kılıyoruz.
+
+Bunu `src/PrivateERC20.sol` olarak kaydedin:
 
 ```solidity
-pragma solidity ^0.6.0;
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
 
-import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
-import "@openzeppelin/contracts/access/Ownable.sol";
+import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 
 contract PrivateERC20 is ERC20, Ownable {
     mapping (address => bool) public isPrivateUser;
     uint256 private publicAfterTime;
 
-    constructor(uint256 privateERC20timeInSec) ERC20("PrivateERC20", "PRIV") public {
-        publicAfterTime = now + privateERC20timeInSec;
+    constructor(uint256 privateERC20timeInSec) ERC20("PrivateERC20", "PRIV") Ownable(msg.sender) {
+        publicAfterTime = block.timestamp + privateERC20timeInSec;
     }
 
     function addUser(address user) external onlyOwner {
@@ -42,13 +55,13 @@ contract PrivateERC20 is ERC20, Ownable {
     }
 
     function isPublic() public view returns (bool) {
-        return now >= publicAfterTime;
+        return block.timestamp >= publicAfterTime;
     }
 
-    function _beforeTokenTransfer(address from, address to, uint256 amount) internal virtual override {
-        super._beforeTokenTransfer(from, to, amount);
-
+    function _update(address from, address to, uint256 value) internal virtual override {
         require(_validRecipient(to), "PrivateERC20: invalid recipient");
+
+        super._update(from, to, value);
     }
 
     function _validRecipient(address to) private view returns (bool) {
@@ -61,43 +74,132 @@ contract PrivateERC20 is ERC20, Ownable {
 }
 ```
 
-Ve şimdi onu mock'layalım.
+Ve şimdi onu mock'layalım. Bunu `src/mocks/PrivateERC20Mock.sol` olarak kaydedin:
 
 ```solidity
-pragma solidity ^0.6.0;
-import "../PrivateERC20.sol";
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import {PrivateERC20} from "../PrivateERC20.sol";
 
 contract PrivateERC20Mock is PrivateERC20 {
     bool isPublicConfig;
 
-    constructor() public PrivateERC20(0) {}
+    constructor() PrivateERC20(0) {}
 
-    function setIsPublic(bool isPublic) external {
-        isPublicConfig = isPublic;
+    function setIsPublic(bool isPublic_) external {
+        isPublicConfig = isPublic_;
     }
 
     function isPublic() public view returns (bool) {
         return isPublicConfig;
     }
+
+    function mint(address to, uint256 amount) external {
+        _mint(to, amount);
+    }
 }
 ```
 
-Aşağıdaki hata mesajlarından birini alacaksınız:
+`forge build` komutunu çalıştırdığınızda, aşağıdaki hata mesajlarını alacaksınız:
 
-- `PrivateERC20Mock.sol: TypeError: Overriding function is missing "override" specifier.`
-- `PrivateERC20.sol: TypeError: Trying to override non-virtual function. Did you forget to add "virtual"?.`
+- `Error (9456): Overriding function is missing "override" specifier.`
+- `Error (4334): Trying to override non-virtual function. Did you forget to add "virtual"?`
 
-Yeni 0.6 Solidity sürümünü kullandığımız için, geçersiz kılınabilen işlevler için `virtual` anahtar kelimesini ve geçersiz kılan işlev için override anahtar kelimesini eklemeliyiz. Öyleyse bunları her iki `isPublic` işlevine de ekleyelim.
+Solidity 0.6'dan beri, geçersiz kılınabilen fonksiyonlar için `virtual` anahtar kelimesini ve geçersiz kılan fonksiyon için `override` anahtar kelimesini eklemeniz gerekir. O halde bunları her iki `isPublic` fonksiyonuna da ekleyelim:
 
-Artık birim testlerinizde bunun yerine `PrivateERC20Mock` kullanabilirsiniz. Özel kullanım süresi boyunca davranışı test etmek istediğinizde `setIsPublic(false)` ve benzer şekilde genel kullanım süresini test etmek için `setIsPublic(true)` kullanın. Elbette örneğimizde, zamanları buna göre değiştirmek için sadece [zaman yardımcılarını (time helpers)](https://docs.openzeppelin.com/test-helpers/0.5/api#increase) da kullanabilirdik. Ancak mock'lama fikri artık netleşmiş olmalı ve zamanı basitçe ileri sarmak kadar kolay olmayan senaryoları hayal edebilirsiniz.
+```solidity
+// PrivateERC20.sol içinde
+function isPublic() public view virtual returns (bool) {
+
+// PrivateERC20Mock.sol içinde
+function isPublic() public view override returns (bool) {
+```
+
+Artık birim testlerinizde bunun yerine `PrivateERC20Mock` kullanabilirsiniz. Özel kullanım süresi sırasındaki davranışı test etmek istediğinizde `setIsPublic(false)` ve benzer şekilde genel kullanım süresini test etmek için `setIsPublic(true)` kullanın. Mock ayrıca bir `mint` fonksiyonuna sahiptir, böylece testler herhangi bir ekstra kurulum olmadan bakiyeler oluşturabilir. Bunu `test/PrivateERC20.t.sol` olarak kaydedin ve `forge test` komutunu çalıştırın:
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import {Test} from "forge-std/Test.sol";
+import {PrivateERC20} from "../src/PrivateERC20.sol";
+import {PrivateERC20Mock} from "../src/mocks/PrivateERC20Mock.sol";
+
+contract PrivateERC20Test is Test {
+    PrivateERC20Mock token;
+    address alice = makeAddr("alice");
+
+    function setUp() public {
+        token = new PrivateERC20Mock();
+    }
+
+    function test_PrivatePhaseRejectsUnknownRecipient() public {
+        token.setIsPublic(false);
+
+        vm.expectRevert("PrivateERC20: invalid recipient");
+        token.mint(alice, 1 ether);
+    }
+
+    function test_PrivatePhaseAcceptsPrivateUser() public {
+        token.setIsPublic(false);
+        token.addUser(alice);
+
+        token.mint(alice, 1 ether);
+        assertEq(token.balanceOf(alice), 1 ether);
+    }
+
+    function test_PublicPhaseAcceptsAnyRecipient() public {
+        token.setIsPublic(true);
+
+        token.mint(alice, 1 ether);
+        assertEq(token.balanceOf(alice), 1 ether);
+    }
+
+    function test_BecomesPublicAfterTime() public {
+        PrivateERC20 realToken = new PrivateERC20(1 days);
+        assertFalse(realToken.isPublic());
+
+        vm.warp(block.timestamp + 1 days);
+        assertTrue(realToken.isPublic());
+    }
+}
+```
+
+Elbette örneğimizde, son testin Foundry'nin [`vm.warp`](https://www.getfoundry.sh/reference/cheatcodes/warp) hile koduyla (cheatcode) yaptığı gibi, bunun yerine sadece blok süresini değiştirebilirdik (Hardhat'te, [`time` ağ yardımcılarını](https://hardhat.org/docs/plugins/hardhat-network-helpers#increase) kullanın). Ancak mock'lama fikri artık netleşmiş olmalı ve sadece zamanı ileri almak kadar kolay olmadığı senaryoları hayal edebilirsiniz.
 
 ## Birçok sözleşmeyi mock'lamak {#mocking-many-contracts}
 
-Her bir mock için başka bir sözleşme oluşturmanız gerekirse işler karışabilir. Eğer bu sizi rahatsız ediyorsa, [MockContract](https://github.com/gnosis/mock-contract) kütüphanesine göz atabilirsiniz. Sözleşmelerin davranışlarını anında (on-the-fly) geçersiz kılmanıza ve değiştirmenize olanak tanır. Ancak, yalnızca başka bir sözleşmeye yapılan çağrıları mock'lamak için çalışır, bu nedenle örneğimiz için işe yaramayacaktır.
+Her bir mock için başka bir sözleşme oluşturmanız gerekirse işler karışabilir. Bu sizi rahatsız ediyorsa, Foundry'nin [`vm.mockCall`](https://www.getfoundry.sh/reference/cheatcodes/mock-call) ve [`vm.mockCallRevert`](https://www.getfoundry.sh/reference/cheatcodes/mock-call-revert) hile kodları, hiç kodu olmayan bir adres için bile bir sözleşmenin ne döndüreceğini anında değiştirmenize olanak tanır:
 
-## Mock'lamak daha da güçlü olabilir {#mocking-can-be-even-more-powerful}
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
 
-Mock'lamanın gücü bununla sınırlı değildir.
+import {Test} from "forge-std/Test.sol";
+import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 
-- İşlevler eklemek: Sadece belirli bir işlevi geçersiz kılmak değil, aynı zamanda ek işlevler eklemek de faydalıdır. Token'lar için iyi bir örnek, herhangi bir kullanıcının ücretsiz olarak yeni token'lar almasına izin veren ek bir `mint` işlevine sahip olmaktır.
-- Test ağlarında kullanım: Sözleşmelerinizi merkeziyetsiz uygulamanız (dapp) ile birlikte test ağlarında dağıttığınızda ve test ettiğinizde, mock'lanmış bir sürüm kullanmayı düşünün. Gerçekten zorunda kalmadıkça işlevleri geçersiz kılmaktan kaçının. Sonuçta gerçek mantığı test etmek istersiniz. Ancak örneğin, sözleşme durumunu başlangıca sıfırlayan ve yeni bir dağıtım gerektirmeyen bir sıfırlama işlevi eklemek faydalı olabilir. Açıkçası bunu bir Ana Ağ sözleşmesinde bulundurmak istemezsiniz.
+contract MockCallTest is Test {
+    function test_MockedBalance() public {
+        address someToken = makeAddr("someToken");
+        address alice = makeAddr("alice");
+
+        vm.mockCall(
+            someToken,
+            abi.encodeCall(IERC20.balanceOf, (alice)),
+            abi.encode(100 ether)
+        );
+
+        assertEq(IERC20(someToken).balanceOf(alice), 100 ether);
+    }
+}
+```
+
+Ancak bu, yalnızca başka bir sözleşmeye yapılan çağrıları mock'lamak için çalışır. `PrivateERC20`, hiçbir zaman harici bir çağrıdan geçmeyen `isPublic()` fonksiyonunu dahili olarak çağırır, bu nedenle örneğimiz için işe yaramaz.
+
+## Mock'lama çok daha güçlü olabilir {#mocking-can-be-even-more-powerful}
+
+Mock'lamanın güçleri bununla bitmiyor.
+
+- Fonksiyon ekleme: Sadece belirli bir fonksiyonu geçersiz kılmak değil, aynı zamanda ek fonksiyonlar eklemek de faydalıdır. Token'lar için iyi bir örnek, yukarıdaki `PrivateERC20Mock` içindeki gibi, herhangi bir kullanıcının ücretsiz olarak yeni token'lar almasına izin veren ek bir `mint` fonksiyonuna sahip olmaktır.
+- Test ağlarında kullanım: Sözleşmelerinizi dapp'inizle birlikte test ağlarında dağıtıp test ederken, mock'lanmış bir versiyon kullanmayı düşünün. Gerçekten zorunda kalmadıkça fonksiyonları geçersiz kılmaktan kaçının. Sonuçta gerçek mantığı test etmek istersiniz. Ancak örneğin, yeni bir dağıtım gerektirmeden sözleşme durumunu başlangıca sıfırlayan bir sıfırlama fonksiyonu eklemek faydalı olabilir. Açıkçası bunu bir Ana Ağ sözleşmesinde bulundurmak istemezsiniz.

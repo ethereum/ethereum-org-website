@@ -36,7 +36,7 @@ Sasa, Waajentina wamezoea sana dola.
 
 Lakini waliposhindwa kuzipata, walitafuta chochote kilichofanana nazo.
 
-![Screenshot from Google Search Trends showing Argentina as top country for searches of Ethereum DAI](./santiago2.jpeg)
+![Picha ya skrini kutoka Google Search Trends inayoonyesha Ajentina kama nchi inayoongoza kwa utafutaji wa Ethereum DAI](./santiago2.jpeg)
 
 _[Chanzo](https://trends.google.com/trends/explore?date=2018-01-01%202022-01-01&q=ethereum%20dai&hl=en)._
 
@@ -52,7 +52,7 @@ Safari yangu mwenyewe ilianza na teknolojia, mnamo 2017. Nilitembelea Voltaire H
 
 Nilihamasika kabisa. 
 
-![Image of the Casa Voltaire coworking house](./santiago3.jpeg)
+![Picha ya nyumba ya kufanyia kazi ya pamoja ya Casa Voltaire](./santiago3.jpeg)
 
 _[Casa Voltaire - Chanzo](https://www.lanacion.com.ar/la-nacion-revista/casa-voltaire-como-era-el-lugar-de-reunion-de-quienes-iniciaron-empresas-que-hoy-valen-millones-nid05032022/#google_vignette)._
 
@@ -60,7 +60,7 @@ Voltaire ingekuwa kitalu cha miradi mingi ya kripto, kama vile [OpenZeppelin](ht
 
 Lakini hii ingekuwa tu michache kati ya miradi mingi iliyozaliwa na kukuzwa nchini Ajentina.
 
-![Collage of logos of Argentinian crypto projects](./santiago4.jpeg)
+![Mkusanyiko wa nembo za miradi ya kripto ya Ajentina](./santiago4.jpeg)
 
 Na sio miradi tu.
 
@@ -68,13 +68,13 @@ Wajenzi wa Kiajentina wanaweza kupatikana kote kwenye Web3. Ikiwa unafanya kazi 
 
 Sisi hatutumii tu kripto—tunaijenga.
 
-![List of Argentinian crypto projects](./santiago5.jpeg)
+![Orodha ya miradi ya kripto ya Ajentina](./santiago5.jpeg)
 
 Je, ulijua kwamba Ajentina ina wajenzi wa Web3 wanaofanya kazi mara 2.8 zaidi ya Marekani, inapolinganishwa na jumla ya wasanidi programu?
 
 Na hao ni wale tu wanaoripoti maeneo yao wenyewe.
 
-![Web3 devs rate by country](./santiago6.jpeg)
+![Kiwango cha wasanidi programu wa Web3 kwa kila nchi](./santiago6.jpeg)
 
 _Vyanzo: [Ripoti ya Wasanidi Programu ya Electric Capital](https://www.developerreport.com/), [Grafu ya Ubunifu ya GitHub](https://innovationgraph.github.com/)._
 
@@ -84,7 +84,7 @@ Haishangazi hii ilisababisha matukio mengi muhimu katika historia ya Ethereum ku
 
 Watu wachache wanajua kwamba lugha ya mkataba mahiri, mtangulizi wa Vyper, iliondolewa kwenye mzunguko kulingana na ukaguzi uliotoka kwenye nyumba moja nchini Ajentina.
 
-![Screenshot of a Vitalik Buterin Tweet about Serpent language](./santiago7.jpeg)
+![Picha ya skrini ya Tweet ya Vitalik Buterin kuhusu lugha ya Serpent](./santiago7.jpeg)
 
 _[Chanzo](https://medium.com/@AugurProject/serpent-compiler-vulnerability-rep-solidity-migration-5d91e4ae90dd)._
 
@@ -102,7 +102,7 @@ Kiasi kwamba tumekuwa tukishinikiza kuleta Devcon(nect) hapa kwa zaidi ya miaka 
 
 (ndiyo, fulana zilizo hapa chini zinasomeka “Devcon BA 2020”)
 
-![Picture of Argentinian builders wearing Devcon BA 2020 t-shirts](./santiago9.jpeg)
+![Picha ya wajenzi wa Ajentina waliovaa fulana za Devcon BA 2020](./santiago9.jpeg)
 
 _[Chanzo](https://ethereumba.substack.com/p/ethereum-ba-recap-2018-2020#%C2%A7thedevconba2020-campaign-trail)._
 
@@ -110,7 +110,7 @@ Kwangu mimi na wajenzi wengine wengi kuwa na Devconnect hapa ni ndoto iliyotimia
 
 Sio tu kwa sababu inaonyesha ufungamanisho wa Ethereum kwa ugatuzi, bali pia kwa sababu tunaweza kuonyesha ulimwengu kile tunachoweza kufanya.
 
-![Aerial view of Buenos Aires from Devconnect coverage](./santiago10.jpeg)
+![Mwonekano wa angani wa Buenos Aires kutoka kwenye matangazo ya Devconnect](./santiago10.jpeg)
 
 _[Chanzo](https://www.forbes.com/sites/astanley/2025/09/30/devconnect-brings-an-ethereum-worlds-fair-to-buenos-aires/)._
 

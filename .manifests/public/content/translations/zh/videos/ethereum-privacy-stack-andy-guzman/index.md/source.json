@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/ethereum-privacy-stack-andy-guzman/index.md",
   "generatedAt": "2026-07-27T19:28:05.667Z",
-  "rootHash": "d4bea916359f",
+  "rootHash": "ed71d01ffdfc",
   "tree": {
-    "contentHash": "470aff72abbc",
-    "anchorHash": "5c45cd6cce5c",
+    "contentHash": "3830faa78920",
+    "anchorHash": "ee5823bac7c8",
     "children": {
       "frontmatter:title": {
         "contentHash": "67e038231bd5",
@@ -62,8 +62,8 @@
         "anchorHash": "0038b8b17ecb"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "5875e8d22e28"
+        "contentHash": "5875e8d22e28",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "bc2eadaadad1",

@@ -11,9 +11,6 @@
   "page-collectibles-code-content-developer-5pr": "Lencana 5 PR digabungkan",
   "page-collectibles-code-content-developer-desc": "Setiap peningkatan yang digabungkan ke situs web.",
   "page-collectibles-code-content-developer-title": "Pengembang",
-  "page-collectibles-code-content-gitpoap-1pr": "Lencana PR digabungkan",
-  "page-collectibles-code-content-gitpoap-desc": "Dapat diklaim secara otomatis setelah PR Anda digabungkan.",
-  "page-collectibles-code-content-gitpoap-title": "GitPOAP",
   "page-collectibles-code-content-instructions-1": "Buka <a href=\"https://github.com/ethereum/ethereum-org-website\">repositori GitHub</a> kami",
   "page-collectibles-code-content-instructions-2": "Pilih masalah untuk dikerjakan",
   "page-collectibles-code-content-instructions-3": "Komit perbaikan atau peningkatan",
@@ -26,10 +23,11 @@
   "page-collectibles-contributor-img-alt": "Dua kontributor sedang mengobrol",
   "page-collectibles-contributor-progress-label": "Terklaim",
   "page-collectibles-current-year-title": "Tahun ini",
+  "page-collectibles-design-badge-alt": "Lencana desain dan pengujian pengguna",
+  "page-collectibles-developer-badge-alt": "Lencana pengembang",
   "page-collectibles-get-started": "Mulai",
   "page-collectibles-hero-description": "Buktikan bahwa Anda bekerja di ethereum.org, onchain.",
   "page-collectibles-hero-header": "Koleksi Ethereum.org",
-  "page-collectibles-hero-title": "Lencana",
   "page-collectibles-how-step1-desc": "ke situs web",
   "page-collectibles-how-step1-title": "Berkontribusi",
   "page-collectibles-how-step2-desc": "di Discord",
@@ -58,7 +56,9 @@
   "page-collectibles-translations-10000": "Lencana 10.000 kata",
   "page-collectibles-translations-250": "Lencana 250 kata",
   "page-collectibles-translations-50000": "Lencana 50.000 kata",
+  "page-collectibles-translations-badge-alt": "Lencana terjemahan",
   "page-collectibles-translations-badge-desc": "Ke bahasa apa pun.",
   "page-collectibles-translations-desc": "Lencana ini mengakui kontribusi masa lalu pada Program Terjemahan ethereum.org, yang sedang dihentikan dan tidak lagi melakukan orientasi penerjemah baru.",
-  "page-collectibles-translations-title": "Terjemahan"
+  "page-collectibles-translations-title": "Terjemahan",
+  "page-collectibles-writing-badge-alt": "Lencana penulis"
 }

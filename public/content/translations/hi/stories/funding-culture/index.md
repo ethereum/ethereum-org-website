@@ -23,7 +23,7 @@ lang: hi
 
 पुरानी हॉलीवुड प्रणाली को बदलने की कोशिश कर रही हूँ क्योंकि यह बहुत खराब है। 
 
-![Animated reel of shots from pplpleasr's video work](./pplpleasr-intro.mp4)
+![pplpleasr के वीडियो वर्क के शॉट्स की एनिमेटेड रील](./pplpleasr-intro.mp4)
 
 मेरा पहला वायरल क्षण तब आया जब मैंने 2021 में [यूनिस्वैप v3 घोषणा वीडियो](https://x.com/Uniswap/status/1374069664297406467?s=20) बनाया, जिसे 24 घंटों में 500,000 से अधिक बार देखा गया।
 
@@ -39,7 +39,7 @@ lang: hi
 
 उस बिक्री ने सामूहिक पूंजी निर्माण की एक ऐसी लहर शुरू की जिसे हम आज भी महसूस करते हैं। 
 
-![Collage of screenshots of media headlines covering the PleasrDAO launch and purchase](./pplpleasr-2.jpeg) 
+![PleasrDAO के लॉन्च और खरीदारी को कवर करने वाली मीडिया हेडलाइंस के स्क्रीनशॉट्स का कोलाज](./pplpleasr-2.jpeg) 
 
 यह एक सांस्कृतिक क्षण था जिसने साबित कर दिया कि इथेरियम पर सामूहिक पूंजी समन्वय न केवल संभव था, बल्कि शक्तिशाली भी था। इसने Juicebox प्रोटोकॉल, PartyDAO और अन्य को प्रेरित करने में मदद की।
 
@@ -49,7 +49,7 @@ lang: hi
 
 इसने 48 घंटों में 1,036 ETH जुटाए, जिसे पूरी तरह से इथेरियम समुदाय द्वारा फंड किया गया था। 
 
-![Screenshot of the Crowdfund raising ETH for Ethereum: The Infinite Garden](./pplpleasr-3.jpeg) 
+![इथेरियम: द इनफिनिट गार्डन के लिए ETH जुटाने वाले क्राउडफंड का स्क्रीनशॉट](./pplpleasr-3.jpeg) 
 
 इसने मुझे एक बड़ा सवाल पूछने पर मजबूर कर दिया: यदि इथेरियम एक फिल्म को फंड कर सकता है, तो कई फिल्मों को क्यों नहीं?
 
@@ -64,13 +64,13 @@ lang: hi
 - सीधे प्लेयर में कहानी के निर्णयों पर वोट करने के लिए स्टेक किया
 - एक ERC-20 (हमारा अटेंशन टोकन) कमाया 
 
-![White Rabbit choose-your-own-adventure anime demo](./white-rabbit.mp4#800x400)
+![White Rabbit अपना-रोमांच-खुद-चुनें एनीमे डेमो](./white-rabbit.mp4#800x400)
 
 ERC-20 को एक बॉन्डिंग कर्व पर जारी किया गया था। आप जितने पहले और जितने अधिक जुड़े हुए थे, आपने उतना ही अधिक कमाया। वोट (जैसे मुख्य पात्र का नाम Mirai रखना) Snapshot के माध्यम से हुए। 
 
 भागीदारी को केवल पुरस्कृत ही नहीं किया गया, बल्कि इसने कहानी को आकार देने में भी मदद की।
 
-![Screenshot of an onchain vote for tokenholders to decide the main character's name in the White Rabbit animme series ](./pplpleasr-5.jpeg) 
+![White Rabbit एनीमे सीरीज़ में मुख्य पात्र का नाम तय करने के लिए टोकन होल्डर्स के एक ऑनचेन वोट का स्क्रीनशॉट](./pplpleasr-5.jpeg) 
 
 जिन हिस्सों पर मुझे सबसे ज्यादा गर्व है, उनमें से एक है: क्रेडिट। वे स्थिर नहीं थे, बल्कि रीयल-टाइम में अपडेट होते थे।
 
@@ -80,7 +80,7 @@ ERC-20 को एक बॉन्डिंग कर्व पर जारी �
 - सह-निर्माता (Associate Producer)
 - प्रोडक्शन असिस्टेंट (आखिरी स्थान के लिए, हाहा) 
 
-![Screenshot of the film credits on the White Rabbit anime series](./pplpleasr-6.jpeg) 
+![White Rabbit एनीमे सीरीज़ के फिल्म क्रेडिट्स का स्क्रीनशॉट](./pplpleasr-6.jpeg) 
 
 क्रेडिट में प्रत्येक निर्माता एक ENS या वॉलेट पता है। क्रम एक लेज़र की तरह लाइव अपडेट होता है।
 
@@ -94,7 +94,7 @@ ERC-20 को एक बॉन्डिंग कर्व पर जारी �
 
 यह प्रसिद्धि के पीछे भागने के बारे में नहीं है, बल्कि इस बारे में है कि इथेरियम की कहानियाँ संस्कृति को आगे बढ़ा सकती हैं। 
 
-![Combined image showing a picture from the Devcon premiere of White Rabbit and a screenshot of Mirai on the cover of Vogue Taiwan](./pplpleasr-7.png) 
+![White Rabbit के Devcon प्रीमियर की एक तस्वीर और Vogue Taiwan के कवर पर Mirai का स्क्रीनशॉट दिखाती हुई संयुक्त छवि](./pplpleasr-7.png) 
 
 हमने हाल ही में विभिन्न शैलियों में 5 मूल पायलट (pilots) जारी किए हैं, जिनमें से प्रत्येक एक अलग रचनाकार द्वारा बनाया गया है। इन्हें हमारे द्वारा फंड और सह-निर्मित किया गया है।
 
@@ -116,7 +116,7 @@ ERC-20 को एक बॉन्डिंग कर्व पर जारी �
 
 हम सब मिलकर यह साबित कर सकते हैं कि यह प्रणाली काम करती है, ताकि अधिक रचनाकार और प्रशंसक Web3 में आना चाहें। इसलिए नहीं कि उन्हें आना ही है, बल्कि इसलिए क्योंकि यह बेहतर है।
 
-![Combined image showing two stills from Shibuya films](./pplpleasr-8.png) 
+![Shibuya फिल्म्स के दो स्टिल्स दिखाती हुई संयुक्त छवि](./pplpleasr-8.png) 
 
 <Divider />
 

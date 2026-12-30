@@ -68,6 +68,14 @@ La bonne pile technologique dépend de la tâche. Circom avec snarkjs est une vo
 
 Pour l'adhésion anonyme, tournez-vous vers un protocole existant avant d'écrire votre propre circuit. Semaphore regroupe l'adhésion à un groupe et la prévention de la double utilisation basée sur un annulateur dans des contrats et des bibliothèques JavaScript. Pour le vote privé et la gouvernance, MACI est la voie spécialisée car elle ajoute des propriétés anti-collusion. Les protocoles matures sont souvent plus sûrs que les nouveaux circuits.
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Mise à jour, décembre 2026 :** Les vérificateurs onchain par défaut pour Circom avec snarkjs, Noir avec Barretenberg, Semaphore et MACI, ainsi que les vérificateurs EVM pour RISC Zero et SP1, vérifient tous les preuves sur BN254. La Fondation Ethereum indique désormais que BN254 [doit être considéré comme non sécurisé, y compris contre les attaquants classiques](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Si vous construisez sur l'un de ces outils, lisez l'avis de sécurité avant de déployer quoi que ce soit qui protège une valeur réelle.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## La preuve ne suffit pas {#the-proof-is-not-enough}
 
 Même une preuve parfaite échoue si le flux du portefeuille divulgue le lien. Inscrivez-vous depuis le portefeuille A et agissez plus tard depuis le portefeuille A, et quiconque observe peut relier les transactions. Financez le portefeuille B depuis le portefeuille A juste avant d'agir, et cette transaction de financement crée le même problème.

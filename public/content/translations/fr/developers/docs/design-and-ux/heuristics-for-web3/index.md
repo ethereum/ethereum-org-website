@@ -35,7 +35,7 @@ Les utilisateurs décident de leurs prochaines étapes en fonction du résultat 
 **Exemple :**
 Afficher chaque étape impliquée dans une transaction aide les utilisateurs à savoir où ils en sont dans le processus. Des icônes appropriées permettent à l'utilisateur de connaître l'état de ses actions.
 
-![Informing the user about each step when swapping tokens](./Image1.png)
+![Informer l'utilisateur de chaque étape lors de l'échange de jetons](./Image1.png)
 
 ### 2. La sécurité et la confiance sont intégrées {#security-and-trust-are-backed-in}
 
@@ -53,7 +53,7 @@ Les gens se soucient profondément de leurs données. La sécurité est souvent 
 **Exemple :** 
 Incluez vos audits dans le pied de page, dans une taille bien visible.
 
-![Audits referenced in the website footer](./Image2.png)
+![Audits référencés dans le pied de page du site Web](./Image2.png)
 
 ### 3. Les informations les plus importantes sont évidentes {#the-most-important-info-is-obvious}
 
@@ -67,7 +67,7 @@ Trop d'informations est accablant et les utilisateurs s'ancrent généralement s
 
 **Exemple :** Les gros jetons en couleur sont faciles à trouver lors du parcours visuel. L'APR est grand et mis en évidence avec une couleur d'accentuation.
 
-![The token and APR are easy to find](./Image3.png)
+![Le jeton et l'APR sont faciles à trouver](./Image3.png)
 
 ### 4. Terminologie claire {#clear-terminology}
 
@@ -85,7 +85,7 @@ Essayez d'utiliser des termes simples qui seront compris par le plus grand nombr
 **Exemple :**
 « Vos récompenses » est un terme neutre et largement compris ; ce n'est pas un nouveau mot inventé pour ce projet. Les récompenses sont libellées en USD pour correspondre aux modèles mentaux du monde réel, même si les récompenses elles-mêmes sont dans un autre jeton.
 
-![Token rewards, displayed in U.S. dollars](./Image4.png)
+![Récompenses en jetons, affichées en dollars américains](./Image4.png)
 
 ### 5. Les actions sont aussi courtes que possible {#actions-are-as-short-as-possible}
 
@@ -98,7 +98,7 @@ Cela peut être fait au niveau du contrat intelligent, ainsi que dans l'interfac
 
 **Exemple :** Combiner « ajouter de la liquidité » et « staker » est un exemple simple d'accélérateur qui fait gagner à l'utilisateur à la fois du temps et du gaz.
 
-![Modal showing a switch to combine the deposit and stake actions](./Image5.png)
+![Fenêtre modale montrant un commutateur pour combiner les actions de dépôt et de mise](./Image5.png)
 
 ### 6. Les connexions réseau sont visibles et flexibles {#network-connections-are-visible-and-flexible}
 
@@ -114,7 +114,7 @@ C'est particulièrement important sur les applications multi-chaînes. Les fonct
 
 **Exemple :** Montrez à l'utilisateur à quel réseau il est connecté et permettez-lui de le changer dans la barre d'application.
 
-![Dropdown button showing the connected network](./Image6.png)
+![Bouton déroulant montrant le réseau connecté](./Image6.png)
 
 ### 7. Contrôle depuis l'application, pas depuis le portefeuille {#control-from-the-app-not-the-wallet}
 
@@ -129,4 +129,4 @@ Dans le Web3, il y a des actions que vous effectuez dans l'interface utilisateur
 
 **Exemple :** Un conteneur subtil montre à l'utilisateur quels jetons pertinents il a dans son portefeuille, et l'appel à l'action (CTA) principal fournit un raccourci pour changer de réseau.
 
-![Main CTA is prompting the user to switch network](./Image7.png)
+![Le CTA principal invite l'utilisateur à changer de réseau](./Image7.png)

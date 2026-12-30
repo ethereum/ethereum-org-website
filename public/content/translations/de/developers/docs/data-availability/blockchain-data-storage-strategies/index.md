@@ -63,7 +63,7 @@ Calldata bezieht sich auf die Bytes, die als Teil der Transaktion gesendet werde
 
 Dies ist die günstigste Methode, um Daten dauerhaft in der Blockchain abzulegen. Die Kosten pro Byte betragen entweder 4 Ausführungs-Gas (wenn das Byte null ist) oder 16 Gas (jeder andere Wert). Wenn die Daten komprimiert sind, was gängige Praxis ist, ist jeder Bytewert gleich wahrscheinlich, sodass die durchschnittlichen Kosten bei etwa 15,95 Gas pro Byte liegen.
 
-Zum Zeitpunkt des Schreibens liegen die Preise bei 12 Gwei/Gas und 2300 $/ETH, was bedeutet, dass die Kosten etwa 45 Cent pro Kilobyte betragen. Da dies vor EIP-4844 die günstigste Methode war, ist dies die Methode, die Rollups verwendeten, um Transaktionsinformationen zu speichern, welche für [Fehleranfechtungen (Fault Challenges)](https://docs.optimism.io/stack/protocol/overview#fault-proofs) verfügbar sein müssen, aber nicht direkt Onchain zugänglich sein müssen.
+Zum Zeitpunkt des Schreibens liegen die Preise bei 12 Gwei/Gas und 2300 $/ETH, was bedeutet, dass die Kosten etwa 45 Cent pro Kilobyte betragen. Da dies vor EIP-4844 die günstigste Methode war, ist dies die Methode, die Rollups verwendeten, um Transaktionsinformationen zu speichern, welche für [Fehleranfechtungen (Fault Challenges)](https://docs.optimism.io/op-stack/fault-proofs/explainer) verfügbar sein müssen, aber nicht direkt Onchain zugänglich sein müssen.
 
 Hier sind die Adressen, um die von einigen bekannten Rollups geposteten Transaktionen zu sehen.
 

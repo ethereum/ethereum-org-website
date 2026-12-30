@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/latest/why-build-on-ethereum/index.md",
-  "generatedAt": "2026-06-03T07:05:22.689Z",
-  "rootHash": "e18c62ec2060",
+  "generatedAt": "2026-12-13T15:01:55.025Z",
+  "rootHash": "da4966288eb7",
   "tree": {
-    "contentHash": "6f6bd1954667",
-    "anchorHash": "1cea8c51b846",
+    "contentHash": "6dcb72d935ec",
+    "anchorHash": "518d83bc204d",
     "children": {
       "frontmatter:title": {
         "contentHash": "477cfb910177",
@@ -55,8 +55,8 @@
         "anchorHash": "8c907365a866"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "477cfb910177"
+        "contentHash": "477cfb910177",
+        "anchorHash": "e3b0c44298fc"
       },
       "frontmatter:lang": {
         "contentHash": "e3b0c44298fc",
@@ -86,7 +86,7 @@
         ]
       },
       "censorship-resistance": {
-        "contentHash": "a6b7df499030",
+        "contentHash": "473027325d6b",
         "anchorHash": "4b9f7d802648",
         "labelHash": "cae4d9818fc9",
         "children": {
@@ -95,7 +95,7 @@
             "anchorHash": "e3b0c44298fc"
           },
           "prose:0": {
-            "contentHash": "7a77acd245bd",
+            "contentHash": "12fb0fc0401f",
             "anchorHash": "e3b0c44298fc"
           }
         },
@@ -375,5 +375,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "3d9ccec5aac63a907c96f18f2699f8c05f31816d"
+  "sourceCommitSha": "a4041674193115e31a95e62e8590ddf556ef0e62"
 }

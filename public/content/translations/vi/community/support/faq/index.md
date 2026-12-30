@@ -63,7 +63,7 @@ Các giao dịch trên Ethereum có thể bị kẹt khi phí gas bạn đặt t
 
 Các chương trình tặng thưởng Ethereum là những trò lừa đảo được thiết kế để đánh cắp ETH của bạn. Đừng bị cám dỗ bởi những lời đề nghị có vẻ quá tốt để có thể là sự thật. Nếu bạn gửi ETH đến một địa chỉ tặng thưởng, bạn sẽ không nhận được phần thưởng nào và bạn sẽ không thể lấy lại tiền của mình.
 
-[Tìm hiểu thêm về cách phòng chống lừa đảo](/security/#common-scams)
+[Tìm hiểu thêm về cách phòng chống lừa đảo](/security/scams/)
 
 ## Làm cách nào để tôi đặt cọc ETH? {#how-to-stake}
 

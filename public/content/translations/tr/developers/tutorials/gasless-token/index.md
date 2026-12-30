@@ -766,7 +766,7 @@ Sunucumuz hizmet reddi saldırılarına karşı savunmasızdır. Bu saldırı [s
 
 Ek olarak, kötü kullanıcı davranışını teşvik ediyoruz. Kullanıcıdan imzalamasını istediğimiz şey şudur:
 
-![Screen capture with opaque calldata](./fig-1-opaque-calldata.png)
+![Opak çağrı verisi içeren ekran görüntüsü](./fig-1-opaque-calldata.png)
 
 Bunun, kullanıcının transfer etmek istediği token, miktar ve hedef adres için meşru bir ERC-20 transferi olduğunu _biz_ biliyoruz. Ancak çoğu kullanıcı çağrı verisini nasıl yorumlayacağını bilmez ve ne imzaladıkları hakkında hiçbir fikirleri yoktur. Bu, iki nedenden dolayı kötü bir tasarımdır:
 
@@ -775,11 +775,11 @@ Bunun, kullanıcının transfer etmek istediği token, miktar ve hedef adres iç
 
 Çözüm, `UserProxy` içinde transfer gibi yaygın olarak kullanılan işlevler için ayrı işlevlere sahip olmaktır. O zaman kullanıcılar anladıkları bir şeyi imzalayabilirler.
 
-![Screen capture with transfer details](./fig-2-transparent-signature.png)
+![Transfer detayları içeren ekran görüntüsü](./fig-2-transparent-signature.png)
 
 **Not:** Kullanıcılar istedikleri herhangi bir cüzdanı kullanabilseler de, EIP-712 kullanan uygulamaların onları [tüm imza verilerini gösteren](https://rabby.io/) bir cüzdan kullanmaya teşvik etmesi şiddetle tavsiye edilir. Bazı cüzdanlar adresi keser, bu da güvensizdir. Bir saldırgan, aynı başlangıç ve bitiş karakterlerine sahip olan ancak ortası farklı olan bir adres oluşturabilir.
 
-![Screen capture with truncated addresses](./fig-3-truncated-addresses.png)
+![Kesilmiş adresler içeren ekran görüntüsü](./fig-3-truncated-addresses.png)
 
 ## Sonuç {#conclusion}
 

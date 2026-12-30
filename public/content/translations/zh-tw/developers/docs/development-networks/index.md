@@ -18,7 +18,7 @@ lang: zh-tw
 
 **為什麼不直接在本地執行標準的以太坊節點？**
 
-您_可以_[執行節點](/developers/docs/nodes-and-clients/#running-your-own-node)，但由於開發網路是專為開發而建置的，它們通常包含許多便利的功能，例如：
+您<em>可以</em>[執行節點](/developers/docs/nodes-and-clients/#running-your-own-node)，但由於開發網路是專為開發而建置的，它們通常包含許多便利的功能，例如：
 
 - 確定性地將資料植入您的本地區塊鏈（例如，具有 ETH 餘額的帳戶）
 - 接收到每筆交易時立即產生區塊，按順序且無延遲

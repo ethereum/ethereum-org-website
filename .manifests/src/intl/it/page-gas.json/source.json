@@ -1,18 +1,18 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-gas.json",
-  "generatedAt": "2026-06-29T23:48:27.142Z",
-  "rootHash": "618848cb7122",
+  "generatedAt": "2026-12-22T15:08:50.306Z",
+  "rootHash": "0cf9496223a3",
   "tree": {
-    "contentHash": "a2565b17c769",
-    "anchorHash": "8773b9ed5da7",
+    "contentHash": "e3d8ba90e5cf",
+    "anchorHash": "d1859a981af9",
     "children": {
       "page-gas-meta-title": {
         "contentHash": "fc52df68ce0e",
         "anchorHash": "e3b0c44298fc"
       },
       "page-gas-meta-description": {
-        "contentHash": "0a3fb7442104",
+        "contentHash": "8ac9488e3b06",
         "anchorHash": "e3b0c44298fc"
       },
       "page-gas-hero-title": {
@@ -28,11 +28,11 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-gas-hero-subtitle-1": {
-        "contentHash": "41846eeaa3b4",
+        "contentHash": "d495c995b35e",
         "anchorHash": "e3b0c44298fc"
       },
       "page-gas-hero-subtitle-2": {
-        "contentHash": "5eb203ebc345",
+        "contentHash": "8240a07f3675",
         "anchorHash": "e3b0c44298fc"
       },
       "page-gas-summary-title": {
@@ -40,15 +40,15 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-gas-summary-item-1": {
-        "contentHash": "1092798aee84",
+        "contentHash": "c9dee3f6834e",
         "anchorHash": "e3b0c44298fc"
       },
       "page-gas-summary-item-2": {
-        "contentHash": "adc02fb3853b",
+        "contentHash": "abff7dacff7f",
         "anchorHash": "e3b0c44298fc"
       },
       "page-gas-summary-item-3": {
-        "contentHash": "6c08c1d4875d",
+        "contentHash": "feeb79291c2a",
         "anchorHash": "e3b0c44298fc"
       },
       "page-gas-what-are-gas-fees-header": {
@@ -111,7 +111,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-gas-how-do-i-pay-less-gas-card-3-description": {
-        "contentHash": "bb15c7533e0f",
+        "contentHash": "e36830d5f9b4",
         "anchorHash": "e3b0c44298fc"
       },
       "page-gas-try-layer-2": {
@@ -271,7 +271,7 @@
         }
       },
       "page-gas-how-is-gas-calculated-text-2": {
-        "contentHash": "6c64bc6abb91",
+        "contentHash": "5952f7ece137",
         "anchorHash": "e3b0c44298fc"
       },
       "page-gas-table-figure": {
@@ -317,7 +317,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-gas-faq-question-1-a-1": {
-        "contentHash": "13e2f597114c",
+        "contentHash": "140d0f24eee3",
         "anchorHash": "e3b0c44298fc"
       },
       "page-gas-faq-question-1-a-2": {
@@ -359,7 +359,19 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-gas-faq-question-3-a-2": {
-        "contentHash": "a9773fff4d3a",
+        "contentHash": "bd1002d10ff4",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-gas-fee-example": {
+        "contentHash": "1e326f8492db",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-gas-faq-question-4-q": {
+        "contentHash": "68f6f85ab24a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-gas-faq-question-4-a": {
+        "contentHash": "1aca85a936ee",
         "anchorHash": "e3b0c44298fc"
       },
       "page-gas-use-layer-2": {
@@ -429,8 +441,11 @@
       "page-gas-faq-question-3-q",
       "page-gas-faq-question-3-a-1",
       "page-gas-faq-question-3-a-2",
+      "page-gas-fee-example",
+      "page-gas-faq-question-4-q",
+      "page-gas-faq-question-4-a",
       "page-gas-use-layer-2"
     ]
   },
-  "sourceCommitSha": "ba63911ff40cf440ccba7536fab2f94ce336ec57"
+  "sourceCommitSha": "c1b381c89dc2311d9a64201a8a8501264fc9bca1"
 }

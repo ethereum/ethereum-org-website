@@ -1,6 +1,6 @@
 ---
-title: Faça staking do seu ETH em casa
-description: Uma visão geral de como começar a fazer staking do seu ETH em casa
+title: "Faça staking do seu ETH em casa"
+description: "Como fazer staking do seu ETH em casa: execute seu próprio validador Ethereum com 32 ETH, receba recompensas diretamente do protocolo e ajude a proteger a rede."
 lang: pt-br
 template: staking
 image: /images/staking/leslie-solo.png
@@ -60,7 +60,7 @@ Como a atualização Fusaka introduziu o PeerDAS, um nó de staking só precisa 
 <ExpandableCard title="Gerenciamento seguro de chaves" eventCategory="SoloStaking" eventName="clicked secure key management">
 Assim como as chaves privadas protegem seu endereço Ethereum, você precisará gerar chaves especificamente para o seu validador. Você deve entender como manter quaisquer frases semente ou chaves privadas seguras e protegidas.{' '}
 
-[Segurança do Ethereum e prevenção de golpes](/security/)
+[Segurança do Ethereum e prevenção de golpes](/security/ethereum/)
 </ExpandableCard>
 
 <ExpandableCard title="Manutenção" eventCategory="SoloStaking" eventName="clicked maintenance">
@@ -104,7 +104,7 @@ Se você executar vários validadores, poderá consolidá-los em um único valid
 
 ## Comece no Staking Launchpad {#get-started-on-the-staking-launchpad}
 
-O Staking Launchpad é um aplicativo de código aberto que o ajudará a se tornar um staker. Ele o guiará na escolha de seus clientes, na geração de suas chaves e no depósito de seu ETH no contrato de depósito de staking. Uma lista de verificação é fornecida para garantir que você cobriu tudo para configurar seu validador com segurança.
+O Staking Launchpad é um aplicativo de código aberto que ajudará você a se tornar um staker. Ele guiará você na escolha dos seus clientes, na geração das suas chaves e no depósito do seu ETH no [contrato de depósito de staking](/staking/deposit-contract/). Uma lista de verificação é fornecida para garantir que você tenha coberto tudo para configurar seu validador com segurança.
 
 <StakingLaunchpadWidget />
 

@@ -54,8 +54,9 @@ Bir [entegre geliştirme ortamı (IDE)](https://wikipedia.org/wiki/Integrated_de
 ## Eklentiler ve uzantılar {#plugins-extensions}
 
 - [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Visual Studio Code için Ethereum Solidity Dili
-- [VS Code için Solidity + Hardhat](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Hardhat ekibi tarafından Solidity ve Hardhat desteği
+- [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Hardhat ekibi tarafından sağlanan Solidity ve Hardhat desteği
 - [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - Prettier kullanan kod biçimlendirici
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) - Solc ve Foundry tarafından desteklenen hızlı Solidity dil sunucusu
 
 ## Daha fazla bilgi {#further-reading}
 

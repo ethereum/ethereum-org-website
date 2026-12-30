@@ -28,7 +28,7 @@ SAML adalah protokol terpusat. Penyedia layanan (SP) hanya menerima asersi (sepe
 
 Sebagai contoh, SP dapat berupa agen perjalanan yang menyediakan layanan perjalanan untuk perusahaan, dan IdP dapat berupa situs web internal perusahaan. Ketika karyawan perlu memesan perjalanan bisnis, agen perjalanan mengirim mereka untuk diautentikasi oleh perusahaan sebelum membiarkan mereka benar-benar memesan perjalanan.
 
-![Step by step SAML process](./fig-01-saml.png)
+![Proses SAML langkah demi langkah](./fig-01-saml.png)
 
 Ini adalah cara ketiga entitas, yaitu peramban, SP, dan IdP, bernegosiasi untuk mendapatkan akses. SP tidak perlu mengetahui apa pun tentang pengguna yang menggunakan peramban sebelumnya, cukup memercayai IdP.
 
@@ -36,11 +36,11 @@ Ini adalah cara ketiga entitas, yaitu peramban, SP, dan IdP, bernegosiasi untuk 
 
 Ethereum adalah sistem yang terdesentralisasi. 
 
-![Ethereum logon](./fig-02-eth-logon.png)
+![Log masuk Ethereum](./fig-02-eth-logon.png)
 
 Pengguna memiliki kunci privat (biasanya disimpan dalam ekstensi peramban). Dari kunci privat, Anda dapat memperoleh kunci publik, dan dari situ diperoleh alamat 20-byte. Ketika pengguna perlu masuk ke suatu sistem, mereka diminta untuk menandatangani pesan dengan nonce (nilai sekali pakai). Server dapat memverifikasi bahwa tanda tangan tersebut dibuat oleh alamat tersebut.
 
-![Getting extra data from attestations](./fig-03-eas-data.png)
+![Mendapatkan data tambahan dari atestasi](./fig-03-eas-data.png)
 
 Tanda tangan hanya memverifikasi alamat Ethereum. Untuk mendapatkan atribut pengguna lainnya, Anda biasanya menggunakan [atestasi](https://attest.org/). Sebuah atestasi biasanya memiliki bidang-bidang berikut:
 
@@ -87,7 +87,7 @@ Langkah pertama adalah membuat SAML SP dan SAML IdP saling berkomunikasi.
 
 Inilah yang terjadi, langkah demi langkah:
 
-![Normal SAML logon without Ethereum](./fig-04-saml-no-eth.png)
+![Log masuk SAML normal tanpa Ethereum](./fig-04-saml-no-eth.png)
 
 #### src/config.mts {#srcconfigmts}
 
@@ -494,7 +494,7 @@ Perhatikan bahwa pada titik ini kita tidak tahu cara mendapatkan alamat email da
 
 Perubahannya ada pada langkah 4-5 dalam diagram sebelumnya.
 
-![SAML with an Ethereum signature](./fig-05-saml-w-signature.png)
+![SAML dengan tanda tangan Ethereum](./fig-05-saml-w-signature.png)
 
 Satu-satunya berkas yang kita ubah adalah `idp.mts`. Berikut adalah bagian-bagian yang diubah.
 
@@ -759,7 +759,7 @@ Apa pun caranya, setelah Anda melakukan ini, buka [http://localhost:3000](http:/
 
 ### Penjelasan terperinci {#detailed-explanation-3}
 
-![Getting from Ethereum address to e-mail](./fig-06-saml-sig-n-email.png)
+![Mendapatkan surel dari alamat Ethereum](./fig-06-saml-sig-n-email.png)
 
 Langkah-langkah baru ini adalah komunikasi GraphQL, langkah 5.6 dan 5.7.
 

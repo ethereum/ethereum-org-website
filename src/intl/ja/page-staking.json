@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "ステーキング・ローンチパッドにアクセス",
   "comp-withdrawal-credentials-placeholder": "バリデータのインデックス",
   "comp-withdrawal-credentials-verify": "{network}で確認",
-  "page-staking-withdrawals-when": "実装済み！",
   "page-staking-image-alt": "ステーキング・ローンチパッドのマスコットであるサイの画像。",
   "page-staking-benefits-1-title": "報酬を獲得する",
   "page-staking-benefits-1-description": "ネットワークが<a>コンセンサス</a>に達するのを助けるアクションに対して報酬が与えられます。トランザクションを新しいブロックに適切にバッチ処理し、他のバリデータの作業をチェックするソフトウェアを実行することで報酬を得られます。これがチェーンを安全に稼働させ続けるためです。",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "ETHをステークする方法",
   "page-staking-toc-comparison-of-options": "ステーキングのオプションの比較",
   "page-staking-toc-further": "参考文献",
-  "page-staking-dom-info-title": "イーサリアムでのステーキング",
   "page-staking-join-community": "ステーカーコミュニティに参加する",
   "page-staking-join-community-desc": "EthStakerは、誰もがイーサリアムのステーキングについて議論し、学ぶためのコミュニティです。世界中の何万人ものメンバーに参加して、アドバイスやサポートを受けたり、ステーキングに関するあらゆることを話し合ったりしましょう。",
   "page-staking-meta-description": "イーサリアムのステーキングの概要：リスク、報酬、要件、およびステーキングを行う場所。",
   "page-staking-meta-title": "イーサリアムのステーキング：その仕組みとは？",
-  "page-staking-withdrawals-important-notices": "重要な注意事項",
-  "page-staking-withdrawals-important-notices-desc": "引き出しはまだ利用できません。詳細については、<a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">Eth2のマージおよびマージ後のFAQ</a>をお読みください。",
   "page-upgrades-merge-btn": "マージの詳細",
-  "subscribe-to-ef-blog": "最新のプロトコルに関する発表をメールで受け取るには、<a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">EFブログを購読</a>してください。",
   "page-staking-any-amount": "任意の金額",
   "page-staking-network-testnet": "{network} テストネット"
 }

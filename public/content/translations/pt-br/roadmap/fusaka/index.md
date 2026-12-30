@@ -1,7 +1,7 @@
 ---
 title: "Fusaka 🦓"
 metaTitle: Fulu-Osaka (Fusaka)
-description: "Aprenda sobre a atualização do protocolo Fusaka"
+description: "A Fusaka foi lançada em 3 de dezembro de 2025. Saiba o que essa atualização da Ethereum mudou, incluindo o PeerDAS, que escala os blobs para transações da camada 2 mais baratas."
 lang: pt-br
 template: upgrade
 authors: ["Nixo", "Mario Havel"]
@@ -27,11 +27,11 @@ A atualização Fusaka é apenas um único passo nos objetivos de desenvolviment
 
 #### PeerDAS {#peerdas}
 
-Esta é a _atração principal_ da bifurcação Fusaka, o principal recurso adicionado nesta atualização. As camadas 2 (l2) atualmente publicam seus dados na Ethereum em blobs, o tipo de dados efêmero criado especificamente para as camadas 2 (l2). Antes da Fusaka, cada nó completo tinha que armazenar cada blob para garantir que os dados existissem. À medida que a vazão de blobs aumenta, ter que baixar todos esses dados torna-se insustentavelmente intensivo em recursos.
+Esta é a _atração principal_ da bifurcação Fusaka, o principal recurso adicionado nesta atualização. As camadas 2 (L2) atualmente publicam seus dados na Ethereum em blobs, o tipo de dados efêmero criado especificamente para as camadas 2 (L2). Antes da Fusaka, cada nó completo tinha que armazenar cada blob para garantir que os dados existissem. À medida que a vazão de blobs aumenta, ter que baixar todos esses dados se tornaria insustentavelmente intensivo em recursos.
 
-Com a [amostragem de disponibilidade de dados (DAS)](https://notes.ethereum.org/@fradamt/das-fork-choice), em vez de ter que armazenar todos os dados do blob, cada nó será responsável por um subconjunto dos dados do blob. Os blobs são distribuídos de forma uniformemente aleatória entre os nós na rede, com cada nó completo mantendo apenas 1/8 dos dados, permitindo, portanto, uma escala teórica de até 8x. Para garantir a disponibilidade dos dados, qualquer parte dos dados pode ser reconstruída a partir de qualquer 50% existente do todo com métodos que reduzem a probabilidade de dados incorretos ou ausentes a um nível criptograficamente insignificante (\~um em 10<sup>20</sup> a um em 10<sup>24</sup>).
+Com o [PeerDAS](https://eips.ethereum.org/EIPS/eip-7594), os dados estendidos de blob são divididos em colunas. Os nós armazenam as colunas que lhes são atribuídas e amostram colunas adicionais de pares para verificar a disponibilidade. Os requisitos de custódia variam por nó, e qualquer metade das colunas é suficiente para reconstruir os dados completos.
 
-Isso mantém os requisitos de hardware e largura de banda para os nós sustentáveis, ao mesmo tempo em que permite a escalabilidade de blobs, resultando em mais escala com taxas menores para as camadas 2 (l2).
+Isso mantém os requisitos de hardware e largura de banda para os nós sustentáveis, ao mesmo tempo em que permite a escalabilidade de blobs, resultando em mais escala com taxas menores para as camadas 2 (L2).
 
 [Saiba mais sobre o PeerDAS](/roadmap/fusaka/peerdas/)
 
@@ -43,17 +43,17 @@ Isso mantém os requisitos de hardware e largura de banda para os nós sustentá
 
 #### Bifurcações apenas de parâmetros de blob {#blob-parameter-only-forks}
 
-As camadas 2 (l2) escalam a Ethereum - à medida que suas redes crescem, elas precisam publicar mais dados na Ethereum. Isso significa que a Ethereum precisará aumentar o número de blobs disponíveis para elas com o passar do tempo. Embora o PeerDAS permita escalar os dados de blob, isso precisa ser feito de forma gradual e segura.
+As camadas 2 (L2) escalam a Ethereum - à medida que suas redes crescem, elas precisam publicar mais dados na Ethereum. Isso significa que a Ethereum precisará aumentar o número de blobs disponíveis para elas com o passar do tempo. Embora o PeerDAS permita escalar os dados de blob, isso precisa ser feito de forma gradual e segura.
 
 Como a Ethereum é um código executado em milhares de nós independentes que exigem acordo sobre as mesmas regras, não podemos simplesmente introduzir mudanças como aumentar a contagem de blobs da mesma forma que você implanta uma atualização de site. Qualquer mudança de regra deve ser uma atualização coordenada onde cada nó, cliente e software validador é atualizado antes do mesmo bloco predeterminado.
 
-Essas atualizações coordenadas geralmente incluem muitas mudanças, exigem muitos testes e isso leva tempo. Para se adaptar mais rapidamente às mudanças nas necessidades de blobs da camada 2 (l2), as bifurcações apenas de parâmetros de blob introduzem um mecanismo para aumentar os blobs sem ter que esperar por esse cronograma de atualização.
+Essas atualizações coordenadas geralmente incluem muitas mudanças, exigem muitos testes e isso leva tempo. Para se adaptar mais rapidamente às mudanças nas necessidades de blobs da camada 2 (L2), as bifurcações apenas de parâmetros de blob introduzem um mecanismo para aumentar os blobs sem ter que esperar por esse cronograma de atualização.
 
 As bifurcações apenas de parâmetros de blob podem ser definidas pelos clientes, de forma semelhante a outras configurações como o limite de gas. Entre as principais atualizações da Ethereum, os clientes podem concordar em aumentar os blobs `target` e `max` para, por exemplo, 9 e 12 e, em seguida, os operadores de nós atualizarão para participar dessa pequena bifurcação. Essas bifurcações apenas de parâmetros de blob podem ser configuradas a qualquer momento.
 
-Quando os blobs foram adicionados pela primeira vez à rede na atualização Dencun, a meta era 3. Isso foi aumentado para 6 na Pectra e, após a Fusaka, isso agora pode ser aumentado a uma taxa sustentável independentemente dessas grandes atualizações da rede.
+Quando os blobs foram adicionados pela primeira vez à rede na atualização Dencun, a meta era 3. Isso foi aumentado para 6 na Pectra. Desde a Fusaka, isso pode ser aumentado a uma taxa sustentável independentemente dessas grandes atualizações de rede: BPO1 em 9 de dezembro de 2025 (meta 10, máximo 15) e BPO2 em 7 de janeiro de 2026 (meta 14, máximo 21).
 
-![Chart showing average blob count per block and increasing targets with upgrades](./average-blob-count-per-block.webp)
+![Gráfico mostrando a contagem média de blobs por bloco e o aumento das metas com as atualizações](./average-blob-count-per-block.webp)
 
 Fonte do gráfico: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com/hildobby/blobs)
 
@@ -61,12 +61,12 @@ Fonte do gráfico: [Ethereum Blobs - @hildobby, Dune Analytics](https://dune.com
 
 #### Taxa básica de blob limitada pelos custos de execução {#blob-base-fee-bounded-by-execution-costs}
 
-As camadas 2 (l2) pagam duas contas quando publicam dados: a taxa de blob e o gás de execução necessário para verificar esses blobs. Se o gás de execução dominar, o leilão da taxa de blob pode cair para 1 Wei e deixar de ser um sinal de preço.
+As camadas 2 (L2) pagam duas contas quando publicam dados: a taxa de blob e o gás de execução necessário para verificar esses blobs. Se o gás de execução dominar, o leilão da taxa de blob pode cair para 1 Wei e deixar de ser um sinal de preço.
 
 A EIP-7918 fixa um preço de reserva proporcional sob cada blob. Quando a reserva é maior que a taxa básica nominal do blob, o algoritmo de ajuste de taxa trata o bloco como acima da meta e para de empurrar a taxa para baixo, permitindo que ela aumente normalmente. Como resultado:
 
 - o mercado de taxa de blob sempre reage ao congestionamento
-- as camadas 2 (l2) pagam pelo menos uma fatia significativa da computação que forçam nos nós
+- as camadas 2 (L2) pagam pelo menos uma fatia significativa da computação que forçam nos nós
 - picos de taxa básica na camada de execução (EL) não podem mais prender a taxa de blob em 1 Wei
 
 **Recursos**:
@@ -74,7 +74,7 @@ A EIP-7918 fixa um preço de reserva proporcional sob cada blob. Quando a reserv
 - [Especificação técnica da EIP-7918](https://eips.ethereum.org/EIPS/eip-7918)
 - [Explicação no Storybook](https://notes.ethereum.org/@anderselowsson/AIG)
 
-### Escalar a camada 1 (l1) {#scale-l1}
+### Escalar a camada 1 (L1) {#scale-l1}
 
 #### Expiração de histórico e recibos mais simples {#history-expiry}
 
@@ -161,11 +161,11 @@ Este recurso adiciona uma pequena instrução EVM, **contagem de zeros à esquer
 
 #### Pré-compilado para suporte à curva secp256r1 {#secp256r1-precompile}
 
-Introduz um verificador de assinatura secp256r1 (P-256) embutido, no estilo chave de acesso, no endereço fixo `0x100` usando o mesmo formato de chamada já adotado por muitas camadas 2 (l2) e corrigindo casos extremos, para que os contratos escritos para esses ambientes funcionem na camada 1 (l1) sem alterações.
+Introduz um verificador de assinatura secp256r1 (P-256) embutido, no estilo chave de acesso, no endereço fixo `0x100` usando o mesmo formato de chamada já adotado por muitas camadas 2 (L2) e corrigindo casos extremos, para que os contratos escritos para esses ambientes funcionem na camada 1 (L1) sem alterações.
 
 Atualização de UX! Para os usuários, isso desbloqueia a assinatura nativa do dispositivo e chaves de acesso. As carteiras podem acessar o Apple Secure Enclave, o Android Keystore, módulos de segurança de hardware (HSMs) e FIDO2/WebAuthn diretamente - sem frase semente, integração mais suave e fluxos multifatoriais que parecem aplicativos modernos. Isso resulta em melhor UX, recuperação mais fácil e padrões de abstração de conta que correspondem ao que bilhões de dispositivos já fazem.
 
-Para os desenvolvedores, ele recebe uma entrada de 160 bytes e retorna uma saída de 32 bytes, facilitando a portabilidade de bibliotecas existentes e contratos de camada 2 (l2). Internamente, ele inclui verificações de ponto no infinito e comparação modular para eliminar casos extremos complicados sem quebrar chamadores válidos.
+Para os desenvolvedores, ele recebe uma entrada de 160 bytes e retorna uma saída de 32 bytes, facilitando a portabilidade de bibliotecas existentes e contratos de camada 2 (L2). Internamente, ele inclui verificações de ponto no infinito e comparação modular para eliminar casos extremos complicados sem quebrar chamadores válidos.
 
 **Recursos**:
 
@@ -197,7 +197,7 @@ Sim, a atualização Fusaka exige atualizações tanto para [clientes de execuç
 - **Nenhuma ação é necessária para o seu ETH**: Após a atualização Fusaka da Ethereum, não há necessidade de converter ou atualizar o seu ETH. Os saldos da sua conta permanecerão os mesmos e o ETH que você possui atualmente permanecerá acessível em sua forma existente após a bifurcação rígida.
 - **Cuidado com golpes!** <Emoji text="⚠️" /> **qualquer pessoa instruindo você a "atualizar" o seu ETH está tentando aplicar um golpe em você.** Não há nada que você precise fazer em relação a esta atualização. Seus ativos permanecerão completamente inalterados. Lembre-se, manter-se informado é a melhor defesa contra golpes.
 
-[Mais sobre como reconhecer e evitar golpes](/security/)
+[Mais sobre como reconhecer e evitar golpes](/security/scams/)
 
 ### Qual é a das zebras? <Emoji text="🦓" /> {#whats-with-the-zebras}
 
@@ -205,9 +205,9 @@ Uma zebra é o "mascote" escolhido pelos desenvolvedores para a Fusaka porque su
 
 The Merge em 2022 [usou um panda](https://x.com/hwwonx/status/1431970802040127498) como seu mascote para sinalizar a união das camadas de execução e consenso. Desde então, mascotes têm sido escolhidos informalmente para cada bifurcação e aparecem como arte ASCII nos logs do cliente no momento da atualização. É apenas uma maneira divertida de comemorar.
 
-### Quais melhorias estão incluídas para a escalabilidade da camada 2 (l2)? {#what-improvements-are-included-for-l2-scaling}
+### Quais melhorias estão incluídas para a escalabilidade da camada 2 (L2)? {#what-improvements-are-included-for-l2-scaling}
 
-O [PeerDAS](/roadmap/fusaka/peerdas) é o principal recurso da bifurcação. Ele implementa a amostragem de disponibilidade de dados (DAS) que desbloqueia mais escalabilidade para rollups, escalando teoricamente o espaço de blob em até 8 vezes o tamanho atual. O mercado de taxa de blob também será melhorado para reagir eficientemente ao congestionamento e garantir que as camadas 2 (l2) paguem uma taxa significativa pela computação e espaço que os blobs impõem aos nós.
+O [PeerDAS](/roadmap/fusaka/peerdas) é o principal recurso da bifurcação. Ele implementa a amostragem de disponibilidade de dados (DAS) que desbloqueia mais escalabilidade para rollups, escalando teoricamente o espaço de blob em até 8 vezes o tamanho atual. O mercado de taxa de blob também será melhorado para reagir eficientemente ao congestionamento e garantir que as camadas 2 (L2) paguem uma taxa significativa pela computação e espaço que os blobs impõem aos nós.
 
 ### Como as bifurcações BPO são diferentes? {#how-are-bpo-forks-different}
 
@@ -217,18 +217,18 @@ Como usuário ou validador, você não precisa atualizar seus clientes para cada
 
 ### Qual é o cronograma de BPO? {#what-is-the-bpo-schedule}
 
-O cronograma exato das atualizações de BPO será determinado com os lançamentos da Fusaka. Siga os [Anúncios do protocolo](https://blog.ethereum.org/category/protocol) e as notas de lançamento de seus clientes.
-
-Exemplo de como pode ser:
+A Fusaka foi lançada com duas bifurcações BPO planejadas, ambas agora ativas na Mainnet:
 
 - Antes da Fusaka: meta 6, máximo 9
-- Na ativação da Fusaka: meta 6, máximo 9
-- BPO1, algumas semanas após a ativação da Fusaka: meta 10, máximo 15, aumentando em dois terços
-- BPO2, algumas semanas após o BPO1: meta 14, máximo 21
+- Na ativação da Fusaka (3 de dezembro de 2025): meta 6, máximo 9
+- BPO1 (9 de dezembro de 2025): meta 10, máximo 15
+- BPO2 (7 de janeiro de 2026): meta 14, máximo 21
 
-### Isso reduzirá as taxas na Ethereum (camada 1 (l1)) {#will-this-lower-gas}
+Nenhuma outra bifurcação BPO na Mainnet está programada. Qualquer aumento futuro será anunciado nos [Anúncios do Protocolo](https://blog.ethereum.org/category/protocol) e nas notas de lançamento dos seus clientes.
 
-Esta atualização não reduz as taxas de gás na camada 1 (l1), pelo menos não diretamente. O foco principal é mais espaço de blob para dados de rollup, reduzindo assim as taxas na camada 2 (l2). Isso pode ter alguns efeitos colaterais no mercado de taxas da camada 1 (l1), mas nenhuma mudança significativa é esperada.
+### Isso reduzirá as taxas na Ethereum (camada 1 (L1)) {#will-this-lower-gas}
+
+Esta atualização não reduz as taxas de gás na camada 1 (L1), pelo menos não diretamente. O foco principal é mais espaço de blob para dados de rollup, reduzindo assim as taxas na camada 2 (L2). Isso pode ter alguns efeitos colaterais no mercado de taxas da camada 1 (L1), mas nenhuma mudança significativa é esperada.
 
 ### Como um staker, o que preciso fazer para a atualização? {#as-a-staker-what-do-i-need-to-do-for-the-upgrade}
 
@@ -241,27 +241,27 @@ Essa mudança não altera o funcionamento do seu cliente validador, no entanto, 
 
 ### Como a Fusaka afeta os requisitos de largura de banda para nós e validadores? {#how-does-fusaka-affect-bandwidth-requirements-for-nodes-and-validators}
 
-O PeerDAS faz uma mudança significativa na forma como os nós transmitem dados de blob. Todos os dados são divididos em pedaços chamados colunas em 128 sub-redes, com os nós se inscrevendo em apenas algumas delas. A quantidade de colunas de sub-rede que os nós precisam custodiar depende de sua configuração e do número de validadores conectados. Os requisitos reais de largura de banda dependerão da quantidade de blobs permitidos na rede e do tipo de nó. No momento da ativação da Fusaka, a meta de blob permanece a mesma de antes, mas com o PeerDAS, os operadores de nós podem ver uma diminuição no uso do disco de blobs e no tráfego de rede. À medida que os BPOs configuram números maiores de blobs na rede, a largura de banda necessária aumentará com cada BPO.
+O PeerDAS muda a forma como os nós recebem dados de blob. Os nós se inscrevem em um subconjunto de 128 sub-redes de colunas, dependendo de sua configuração e dos validadores que atendem. A Fusaka manteve a meta de blobs em 6 quando o PeerDAS entrou no ar. O BPO1 e o BPO2 posteriormente aumentaram a meta para 10 e 14, respectivamente, com um máximo de 21 blobs por bloco após o BPO2. A largura de banda real depende do uso de blobs, dos requisitos de custódia e se o operador constrói blocos localmente.
 
-Os requisitos dos nós ainda estão dentro das [margens recomendadas](https://eips.ethereum.org/EIPS/eip-7870) mesmo após os BPOs da Fusaka.
+Consulte as [recomendações de hardware](https://eips.ethereum.org/EIPS/eip-7870) para obter orientações sobre o provisionamento de um nó.
 
 #### Nós completos {#full-nodes}
 
-Nós regulares sem nenhum validador se inscreverão em apenas 4 sub-redes, fornecendo custódia para 1/8 dos dados originais. Isso significa que, com a mesma quantidade de dados de blob, a largura de banda do nó para baixá-los seria menor por um fator de oito (8). O uso do disco e a largura de banda de download de blobs para um nó completo normal podem diminuir cerca de 80%, para apenas alguns Mb.
+Um nó completo sem validadores custodia 4 das 128 colunas e pode verificar a disponibilidade de blobs sem baixar todas as colunas. Ele também pode optar por armazenar mais do que o mínimo.
 
 #### Stakers solo {#solo-stakers}
 
-Se o nó for usado para um cliente validador, ele terá que custodiar mais colunas e, portanto, processar mais dados. Com um validador adicionado, o nó se inscreve em pelo menos 8 sub-redes de colunas e, portanto, processa o dobro de dados que um nó regular, mas ainda menos do que antes da Fusaka. Se o saldo do validador for superior a 287 ETH, ele se inscreverá em cada vez mais sub-redes.
+Um nó que atende validadores custodia pelo menos 8 colunas. Acima de 256 ETH de saldo efetivo total, ele custodia mais uma coluna para cada 32 ETH adicionais.
 
-Para um staker solo, isso significa que o uso do disco e a largura de banda de download diminuirão cerca de 50%. No entanto, para construir blocos localmente e fazer o upload de todos os blobs para a rede, é necessária mais largura de banda de upload. Os construtores locais precisarão de uma largura de banda de upload 2 a 3 vezes maior do que antes no momento da Fusaka e, com a meta BPO2 de 15/21 blobs, a largura de banda de upload final necessária terá que ser cerca de 5 vezes maior, em 100 Mbps.
+Os operadores que constroem blocos localmente também precisam de largura de banda de upload suficiente para distribuir os blobs em seus blocos.
 
 #### Grandes validadores {#large-validators}
 
-O número de sub-redes inscritas cresce com mais saldo e validadores adicionados ao nó. Por exemplo, com cerca de 800 ETH de saldo, o nó custodia 25 colunas e precisará de cerca de 30% a mais de largura de banda de download do que antes. O upload necessário aumenta de forma semelhante aos nós regulares e pelo menos 100 Mbps são necessários.
+À medida que o saldo efetivo total atendido por um nó cresce, ele deve armazenar mais colunas e precisa de mais largura de banda e espaço em disco.
 
-Com 4096 ETH, 2 validadores de saldo máximo, o nó se torna um 'supernó' que custodia todas as colunas, portanto, baixa e armazena tudo. Esses nós curam ativamente a rede contribuindo com os dados ausentes de volta, mas também exigem muito mais largura de banda e armazenamento. Com a meta final de blob sendo 6 vezes maior do que antes, os supernós terão que armazenar cerca de 600 GB de dados de blob extras e ter uma largura de banda de download sustentada mais rápida em cerca de 20 Mbps.
+Com 4096 ETH de saldo efetivo total, o nó se torna um supernó que armazena todas as 128 colunas. Os supernós podem ajudar os pares a recuperar dados ausentes, mas precisam de mais largura de banda e armazenamento do que os nós que armazenam um subconjunto.
 
-[Leia mais detalhes sobre os requisitos esperados.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
+[Leia as estimativas de largura de banda de pré-lançamento.](https://ethpandaops.io/posts/fusaka-bandwidth-estimation/#theoretical-requirements)
 
 ### Quais mudanças na EVM são implementadas? {#what-evm-changes-are-implemented}
 

@@ -50,7 +50,7 @@ Aplikacje są napędzane przez inteligentne kontrakty — fragmenty kodu, które
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Ilustracja programisty Ethereum budującego blok](./developers-eth-blocks.png)
 
 </div>
 

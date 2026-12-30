@@ -25,7 +25,7 @@ Le mécanisme derrière la preuve de travail (PoW) a été une percée dans le d
 
 ### Bitcoin en tant que système de transition d'état {#bitcoin-as-a-state-transition-system}
 
-![Ethereum state transition](./ethereum-state-transition.png)
+![Transition d'état d'Ethereum](./ethereum-state-transition.png)
 
 D'un point de vue technique, le registre d'une cryptomonnaie telle que Bitcoin peut être considéré comme un système de transition d'état, où il y a un « état » constitué du statut de propriété de tous les bitcoins existants et une « fonction de transition d'état » qui prend un état et une transaction et produit un nouvel état qui en est le résultat. Dans un système bancaire standard, par exemple, l'état est un bilan, une transaction est une demande de transfert de X $ de A vers B, et la fonction de transition d'état réduit la valeur du compte de A de X $ et augmente la valeur du compte de B de X $. Si le compte de A a moins de X $ au départ, la fonction de transition d'état renvoie une erreur. Par conséquent, on peut définir formellement :
 
@@ -73,7 +73,7 @@ La première moitié de la première étape empêche les expéditeurs de transac
 
 ### Minage {#mining}
 
-![Ethereum blocks](./ethereum-blocks.png)
+![Blocs d'Ethereum](./ethereum-blocks.png)
 
 Si nous avions accès à un service centralisé digne de confiance, ce système serait trivial à mettre en œuvre ; il pourrait simplement être codé exactement comme décrit, en utilisant le disque dur d'un serveur centralisé pour garder une trace de l'état. Cependant, avec Bitcoin, nous essayons de construire un système de monnaie décentralisé, nous devrons donc combiner le système de transaction d'état avec un système de consensus afin de nous assurer que tout le monde est d'accord sur l'ordre des transactions. Le processus de consensus décentralisé de Bitcoin exige que les nœuds du réseau tentent continuellement de produire des paquets de transactions appelés « blocs ». Le réseau est conçu pour produire environ un bloc toutes les dix minutes, chaque bloc contenant un horodatage, un nonce, une référence (c'est-à-dire le hash) au bloc précédent et une liste de toutes les transactions qui ont eu lieu depuis le bloc précédent. Au fil du temps, cela crée une « chaîne de blocs » persistante et en croissance constante qui se met à jour en permanence pour représenter le dernier état du registre Bitcoin.
 
@@ -103,7 +103,7 @@ Une fois l'étape (1) effectuée, après quelques minutes, un mineur inclura la 
 
 ### Arbres de Merkle {#merkle-trees}
 
-![SPV in Bitcoin](./spv-bitcoin.png)
+![SPV dans Bitcoin](./spv-bitcoin.png)
 
 _À gauche : il suffit de présenter seulement un petit nombre de nœuds dans un arbre de Merkle pour donner une preuve de la validité d'une branche._
 
@@ -186,7 +186,7 @@ Notez que l'allocation de gaz attribuée par une transaction ou un contrat s'app
 
 ### Fonction de transition d'état d'Ethereum {#ethereum-state-transition-function}
 
-![Ether state transition](./ether-state-transition.png)
+![Transition d'état de l'ether](./ether-state-transition.png)
 
 La fonction de transition d'état d'Ethereum, `APPLY(S,TX) -> S'`, peut être définie comme suit :
 
@@ -231,7 +231,7 @@ Le modèle d'exécution formel du code EVM est étonnamment simple. Pendant que 
 
 ### Chaîne de blocs et minage {#blockchain-and-mining}
 
-![Ethereum apply block diagram](./ethereum-apply-block-diagram.png)
+![Diagramme d'application d'un bloc Ethereum](./ethereum-apply-block-diagram.png)
 
 La chaîne de blocs Ethereum est à bien des égards similaire à la chaîne de blocs Bitcoin, bien qu'elle présente quelques différences. La principale différence entre Ethereum et Bitcoin en ce qui concerne l'architecture de la chaîne de blocs est que, contrairement à Bitcoin, les blocs Ethereum contiennent une copie à la fois de la liste des transactions et de l'état le plus récent. En dehors de cela, deux autres valeurs, le numéro de bloc et la difficulté, sont également stockées dans le bloc. L'algorithme de base de validation de bloc dans Ethereum est le suivant :
 
@@ -446,7 +446,7 @@ Le modèle d'émission sera le suivant :
 
 #### Taux de croissance de l'offre à long terme (en pourcentage) {#long-term-supply-growth-rate-percent}
 
-![Ethereum inflation](./ethereum-inflation.png)
+![Inflation d'Ethereum](./ethereum-inflation.png)
 
 _Malgré l'émission monétaire linéaire, tout comme avec Bitcoin au fil du temps, le taux de croissance de l'offre tend néanmoins vers zéro._
 

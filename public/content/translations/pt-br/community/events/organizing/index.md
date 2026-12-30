@@ -113,7 +113,7 @@ Depois de aproveitar o apoio local, expanda seu alcance para players globais no 
 
 #### Formas alternativas de financiar seu evento {#alternative-forms-of-funding-your-event}
 
-Subsídios (grants) são outra fonte potencial de financiamento que muitos organizadores ignoram. Programas como o [Ecosystem Support Program](https://esp.ethereum.foundation/) (ESP) da Fundação Ethereum e [outras iniciativas de subsídios](https://ethereum.org/community/grants/#ethereum-grants) existem para apoiar eventos voltados para a comunidade.
+Subsídios (grants) são outra fonte potencial de financiamento que muitos organizadores ignoram. Programas como o [Ecosystem Support Program](https://esp.ethereum.foundation/) (ESP) da Fundação Ethereum e [outras iniciativas de subsídios](/community/grants/) existem para apoiar eventos voltados para a comunidade.
 
 Além de patrocínios financeiros, considere parcerias em permuta, especialmente para alimentos e bebidas. Marcas que se alinham com a cultura local ou a comunidade de tecnologia podem ser ótimas parceiras para o seu evento. Marcas de café, empresas de bebidas ou até mesmo pizzarias locais podem estar dispostas a fornecer produtos em troca de visibilidade no evento. Essas colaborações podem ajudar a reduzir custos enquanto melhoram a experiência do participante.
 
@@ -215,3 +215,5 @@ Twitter Space:
 - [AMA da comunidade ETH](https://x.com/NapulETH/status/1905732699094151623)
 
 Artigos:
+
+

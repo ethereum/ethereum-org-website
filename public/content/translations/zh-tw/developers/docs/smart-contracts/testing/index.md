@@ -4,7 +4,7 @@ description: "測試以太坊智能合約的技術與注意事項概覽。"
 lang: zh-tw
 ---
 
-像以太坊這樣的公共區塊鏈是不可變的，這使得在部署後很難更改智能合約的程式碼。用於執行「虛擬升級」的[合約升級模式](/developers/docs/smart-contracts/upgrading/)確實存在，但這些模式難以實作且需要社會共識。此外，升級只能在發現錯誤_之後_進行修復——如果攻擊者先發現了漏洞，你的智能合約就有被利用的風險。
+像以太坊這樣的公共區塊鏈是不可變的，這使得在部署後很難更改智能合約的程式碼。用於執行「虛擬升級」的[合約升級模式](/developers/docs/smart-contracts/upgrading/)確實存在，但這些模式難以實作且需要社會共識。此外，升級只能在發現錯誤<em>之後</em>進行修復——如果攻擊者先發現了漏洞，你的智能合約就有被利用的風險。
 
 基於這些原因，在[部署](/developers/docs/smart-contracts/deploying/)到主網之前測試智能合約是[安全性](/developers/docs/smart-contracts/security/)的最低要求。有許多技術可用於測試合約和評估程式碼的正確性；你的選擇取決於你的需求。儘管如此，由不同工具和方法組成的測試套件是捕捉合約程式碼中大小安全漏洞的理想選擇。
 
@@ -165,7 +165,7 @@ Solidity 智能合約的單元測試框架有不同的語言版本（主要是 J
 
 靜態分析器將智能合約的原始碼作為輸入，並輸出宣告合約是否滿足屬性的結果。與動態分析不同，靜態分析不涉及執行合約來分析其正確性。相反，靜態分析會推論智能合約在執行期間可能採取的所有路徑（即透過檢查原始碼的結構來確定它在執行時對合約運作的意義）。
 
-[Linting](https://www.perforce.com/blog/qac/what-is-linting) 和[靜態測試](https://www.techtarget.com/whatis/definition/static-analysis-static-code-analysis)是對合約執行靜態分析的常見方法。兩者都需要分析合約執行的低階表示，例如編譯器輸出的[抽象語法樹](https://en.m.wikipedia.org/wiki/Abstract_syntax_tree)和[控制流程圖](https://www.geeksforgeeks.org/software-engineering-control-flow-graph-cfg/amp/)。
+[Linting](https://www.perforce.com/blog/qac/what-is-linting) 和[靜態測試](https://www.techtarget.com/whatis/definition/static-analysis-static-code-analysis)是對合約執行靜態分析的常見方法。兩者都需要分析合約執行的低階表示，例如編譯器輸出的[抽象語法樹](https://en.m.wikipedia.org/wiki/Abstract_syntax_tree)和[控制流程圖](https://www.geeksforgeeks.org/software-engineering/software-engineering-control-flow-graph-cfg/)。
 
 在大多數情況下，靜態分析有助於檢測安全問題，例如在合約程式碼中使用不安全的結構、語法錯誤或違反編碼標準。然而，眾所周知，靜態分析器在檢測更深層次的漏洞時通常不夠完善，並且可能會產生過多的偽陽性。
 
@@ -224,13 +224,13 @@ Solidity 智能合約的單元測試框架有不同的語言版本（主要是 J
 
 ## 測試與形式化驗證 {#testing-vs-formal-verification}
 
-雖然測試有助於確認合約對某些資料輸入回傳預期結果，但它無法最終證明對測試期間未使用的輸入也是如此。因此，測試智能合約不能保證「功能正確性」（即它不能證明程式對_所有_輸入值集合的行為都符合要求）。
+雖然測試有助於確認合約對某些資料輸入回傳預期結果，但它無法最終證明對測試期間未使用的輸入也是如此。因此，測試智能合約不能保證「功能正確性」（即它不能證明程式對<em>所有</em>輸入值集合的行為都符合要求）。
 
 形式化驗證是一種透過檢查程式的形式化模型是否與形式化規範相符來評估軟體正確性的方法。形式化模型是程式的抽象數學表示，而形式化規範定義了程式的屬性（即關於程式執行的邏輯斷言）。
 
 由於屬性是用數學術語編寫的，因此可以使用邏輯推論規則來驗證系統的形式化（數學）模型是否滿足規範。因此，形式化驗證工具被認為可以產生系統正確性的「數學證明」。
 
-與測試不同，形式化驗證可用於驗證智能合約的執行是否滿足_所有_執行的形式化規範（即它沒有錯誤），而無需使用樣本資料來執行它。這不僅減少了執行數十個單元測試所花費的時間，而且在捕捉隱藏漏洞方面也更有效。話雖如此，形式化驗證技術根據其實作難度和實用性而處於一個光譜上。
+與測試不同，形式化驗證可用於驗證智能合約的執行是否滿足<em>所有</em>執行的形式化規範（即它沒有錯誤），而無需使用樣本資料來執行它。這不僅減少了執行數十個單元測試所花費的時間，而且在捕捉隱藏漏洞方面也更有效。話雖如此，形式化驗證技術根據其實作難度和實用性而處於一個光譜上。
 
 [更多關於智能合約形式化驗證的資訊。](/developers/docs/smart-contracts/formal-verification)
 
@@ -238,7 +238,7 @@ Solidity 智能合約的單元測試框架有不同的語言版本（主要是 J
 
 如前所述，嚴格的測試很少能保證合約中沒有錯誤；形式化驗證方法可以提供更強的正確性保證，但目前難以使用且會產生可觀的成本。
 
-儘管如此，你可以透過獲得獨立的程式碼審查來進一步增加捕捉合約漏洞的可能性。[智能合約稽核](https://www.immunebytes.com/blog/what-is-a-smart-contract-audit/)和[漏洞賞金](https://medium.com/immunefi/a-defi-security-standard-the-scaling-bug-bounty-9b83dfdc1ba7)是讓其他人分析你的合約的兩種方法。
+儘管如此，你可以透過獲得獨立的程式碼審查來進一步增加捕捉合約漏洞的可能性。[智能合約稽核](https://web.archive.org/web/20260410153159/https://immunebytes.com/blog/what-is-a-smart-contract-audit/)和[漏洞賞金](https://medium.com/immunefi/a-defi-security-standard-the-scaling-bug-bounty-9b83dfdc1ba7)是讓其他人分析你的合約的兩種方法。
 
 稽核由在尋找智能合約安全漏洞和不良開發實踐案例方面經驗豐富的稽核員執行。稽核通常包括測試（可能還有形式化驗證）以及對整個程式碼庫的手動審查。
 
@@ -276,7 +276,7 @@ Solidity 智能合約的單元測試框架有不同的語言版本（主要是 J
 
 - **[Ethlint](https://ethlint.readthedocs.io/en/latest/)** - _用於強制執行 Solidity 智能合約程式語言的樣式和安全最佳實踐的 Linter。_
 
-- **[Cyfrin Aderyn](https://cyfrin.io/tools/aderyn)** - _專為 Web3 智能合約安全和開發設計的基於 Rust 的靜態分析器。_
+- **[Cyfrin Aderyn](https://aderyn.cyfrin.io/overview)** - _專為 Web3 智能合約安全和開發設計的基於 Rust 的靜態分析器。_
 
 - **[Wake](https://ackeeblockchain.com/wake/docs/latest/static-analysis/using-detectors/)** - _基於 Python 的靜態分析框架，具有漏洞和程式碼品質檢測器、用於從程式碼中提取有用資訊的印表機，並支援編寫自訂子模組。_
 
@@ -296,9 +296,8 @@ Solidity 智能合約的單元測試框架有不同的語言版本（主要是 J
 
 ## 相關教學 {#related-tutorials}
 
-- [不同測試產品的概覽與比較](/developers/tutorials/guide-to-smart-contract-security-tools/) \_
+- [不同測試產品的概述與比較](/developers/tutorials/guide-to-smart-contract-security-tools/) \_
 - [如何使用埃奇德納 (Echidna) 測試智能合約](/developers/tutorials/how-to-use-echidna-to-test-smart-contracts/)
-- [如何使用曼蒂科爾 (Manticore) 尋找智能合約錯誤](/developers/tutorials/how-to-use-manticore-to-find-smart-contract-bugs/)
 - [如何使用斯立瑟 (Slither) 尋找智能合約錯誤](/developers/tutorials/how-to-use-slither-to-find-smart-contract-bugs/)
 - [如何模擬 Solidity 合約進行測試](/developers/tutorials/how-to-mock-solidity-contracts-for-testing/)
 - [如何使用 Foundry 在 Solidity 中執行單元測試](https://www.rareskills.io/post/foundry-testing-solidity)

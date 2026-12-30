@@ -29,7 +29,7 @@ Ethereum akıllı sözleşmeleri açık API'ler gibidir, bu nedenle herkes sözl
 
 ### Daha kısa geliştirme döngüsü {#shorter-development-cycle}
 
-Birleştirilebilirlik, geliştiricilerin [dapp'ler](/apps/#what-are-dapps) oluştururken yapması gereken işi azaltır. [Naval Ravikant'ın dediği gibi:](https://twitter.com/naval/status/1444366754650656770) "Açık kaynak, her sorunun yalnızca bir kez çözülmesi gerektiği anlamına gelir."
+Birleştirilebilirlik, geliştiricilerin [dapp'ler](/what-are-apps/) oluştururken yapması gereken işi azaltır. [Naval Ravikant'ın dediği gibi:](https://twitter.com/naval/status/1444366754650656770) "Açık kaynak, her sorunun yalnızca bir kez çözülmesi gerektiği anlamına gelir."
 
 Bir sorunu çözen bir akıllı sözleşme varsa, diğer geliştiriciler bunu yeniden kullanabilir, böylece aynı sorunu çözmek zorunda kalmazlar. Bu şekilde geliştiriciler, mevcut yazılım kütüphanelerini alıp yeni dapp'ler oluşturmak için ekstra işlevsellik ekleyebilirler.
 
@@ -62,10 +62,6 @@ Bir [DAO](/dao/) için özel yönetişim sistemleri oluşturmak pahalı ve zaman
 ### Kimlik yönetimi {#identity-management}
 
 Özel bir kimlik doğrulama sistemi oluşturmak veya merkezi sağlayıcılara güvenmek yerine, kullanıcıların kimlik doğrulamasını yönetmek için merkeziyetsiz kimlik (DID) araçlarını entegre edebilirsiniz. Buna bir örnek, kullanıcıların bir Ethereum cüzdanı ile kimliklerini doğrulamasına olanak tanıyan "Ethereum ile Giriş Yap" işlevselliği sunan açık kaynaklı bir araç kiti olan [SpruceID](https://www.spruceid.com/)'dir.
-
-## İlgili eğitimler {#related-tutorials}
-
-- [create-eth-app ile dapp ön yüz geliştirmenize hızlı bir başlangıç yapın](/developers/tutorials/kickstart-your-dapp-frontend-development-with-create-eth-app/) _– Popüler akıllı sözleşmelerle kullanıma hazır uygulamalar oluşturmak için create-eth-app'in nasıl kullanılacağına dair bir genel bakış._
 
 ## İleri okuma {#further-reading}
 

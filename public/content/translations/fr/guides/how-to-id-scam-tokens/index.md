@@ -73,17 +73,17 @@ La meilleure pratique pour éviter cela est de vérifier attentivement l'URL des
 
 Les jetons frauduleux ont généralement de minuscules réserves de liquidité, voire aucune, car les escrocs ne veulent pas risquer de vrais actifs. Par exemple, la réserve Uniswap `ARB`/`ETH` détient environ un million de dollars ([voir ici pour la valeur actualisée](https://app.uniswap.org/explore#/pools/0x755e5a186f0469583bd2e80d1216e02ab88ec6ca)) et l'achat ou la vente d'une petite quantité ne va pas modifier le prix :
 
-![Buying a legitimate token](./uniswap-real.png)
+![Achat d'un jeton légitime](./uniswap-real.png)
 
 Mais lorsque vous essayez d'acheter le jeton frauduleux `wARB`, même un achat infime modifierait le prix de plus de 90 % :
 
-![Buying a scam token](./uniswap-scam.png)
+![Achat d'un jeton frauduleux](./uniswap-scam.png)
 
 C'est une autre preuve qui nous montre que `wARB` n'est probablement pas un jeton légitime.
 
 3. **Regardez sur Etherscan**. De nombreux jetons frauduleux ont déjà été identifiés et signalés par la communauté. Ces jetons sont [marqués dans Etherscan](https://info.etherscan.com/etherscan-token-reputation/). Bien qu'Etherscan ne soit pas une source de vérité absolue (c'est la nature des réseaux décentralisés qu'il ne puisse y avoir de source faisant autorité en matière de légitimité), les jetons identifiés par Etherscan comme des arnaques sont très probablement des arnaques.
 
-   ![Scam token in Etherscan](./etherscan-scam.png)
+   ![Jeton frauduleux sur Etherscan](./etherscan-scam.png)
 
 ## Conclusion {#conclusion}
 

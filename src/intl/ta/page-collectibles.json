@@ -11,9 +11,6 @@
   "page-collectibles-code-content-developer-5pr": "5 PR-கள் இணைக்கப்பட்ட பேட்ஜ்",
   "page-collectibles-code-content-developer-desc": "இணையதளத்தில் இணைக்கப்பட்ட எந்தவொரு மேம்பாடும்.",
   "page-collectibles-code-content-developer-title": "டெவலப்பர்",
-  "page-collectibles-code-content-gitpoap-1pr": "PR இணைக்கப்பட்ட பேட்ஜ்",
-  "page-collectibles-code-content-gitpoap-desc": "உங்கள் PR இணைக்கப்பட்ட பிறகு தானாகவே உரிமைக்கோரலாம்.",
-  "page-collectibles-code-content-gitpoap-title": "GitPOAP",
   "page-collectibles-code-content-instructions-1": "எங்கள் <a href=\"https://github.com/ethereum/ethereum-org-website\">GitHub களஞ்சியத்திற்குச்</a> செல்லவும்",
   "page-collectibles-code-content-instructions-2": "வேலை செய்ய ஒரு சிக்கலைத் தேர்ந்தெடுக்கவும்",
   "page-collectibles-code-content-instructions-3": "ஒரு திருத்தம் அல்லது மேம்பாட்டைச் சமர்ப்பிக்கவும்",
@@ -26,10 +23,11 @@
   "page-collectibles-contributor-img-alt": "இரண்டு பங்களிப்பாளர்கள் உரையாடுகிறார்கள்",
   "page-collectibles-contributor-progress-label": "உரிமைக்கோரப்பட்டது",
   "page-collectibles-current-year-title": "நடப்பு ஆண்டு",
+  "page-collectibles-design-badge-alt": "வடிவமைப்பு மற்றும் பயனர் சோதனை பேட்ஜ்",
+  "page-collectibles-developer-badge-alt": "டெவலப்பர் பேட்ஜ்",
   "page-collectibles-get-started": "தொடங்குங்கள்",
   "page-collectibles-hero-description": "நீங்கள் ethereum.org-இல் வேலை செய்தீர்கள் என்பதைச் சங்கிலிசார் முறையில் நிரூபிக்கவும்.",
   "page-collectibles-hero-header": "Ethereum.org சேகரிப்புகள்",
-  "page-collectibles-hero-title": "பேட்ஜ்கள்",
   "page-collectibles-how-step1-desc": "இணையதளத்திற்கு",
   "page-collectibles-how-step1-title": "பங்களிக்கவும்",
   "page-collectibles-how-step2-desc": "டிஸ்கார்ட்டில்",
@@ -58,7 +56,9 @@
   "page-collectibles-translations-10000": "10,000 சொற்கள் பேட்ஜ்",
   "page-collectibles-translations-250": "250 சொற்கள் பேட்ஜ்",
   "page-collectibles-translations-50000": "50,000 சொற்கள் பேட்ஜ்",
+  "page-collectibles-translations-badge-alt": "மொழிபெயர்ப்புகள் பேட்ஜ்",
   "page-collectibles-translations-badge-desc": "எந்த மொழிக்கும்.",
   "page-collectibles-translations-desc": "இந்தப் பேட்ஜ்கள் ethereum.org மொழிபெயர்ப்புத் திட்டத்திற்கான கடந்தகாலப் பங்களிப்புகளை அங்கீகரிக்கின்றன, இத்திட்டம் முடிவடையும் தருவாயில் உள்ளது மற்றும் இனி புதிய மொழிபெயர்ப்பாளர்களைப் பயனர் இணைவு செய்வதில்லை.",
-  "page-collectibles-translations-title": "மொழிபெயர்ப்புகள்"
+  "page-collectibles-translations-title": "மொழிபெயர்ப்புகள்",
+  "page-collectibles-writing-badge-alt": "எழுத்தாளர் பேட்ஜ்"
 }

@@ -10,7 +10,6 @@
   "comp-withdrawal-comparison-new-link": "造訪 Staking Launchpad",
   "comp-withdrawal-credentials-placeholder": "驗證者索引",
   "comp-withdrawal-credentials-verify": "在 {network} 上驗證",
-  "page-staking-withdrawals-when": "已上線！",
   "page-staking-image-alt": "Staking Launchpad 的犀牛吉祥物圖片。",
   "page-staking-benefits-1-title": "賺取獎勵",
   "page-staking-benefits-1-description": "獎勵會發放給幫助網路達成<a>共識</a>的行為。您將因為執行正確地將交易批次處理到新區塊中並檢查其他驗證者工作的軟體而獲得獎勵，因為這正是保持鏈安全運作的原因。",
@@ -267,15 +266,11 @@
   "page-staking-toc-how-to-stake-your-eth": "如何質押你的 ETH",
   "page-staking-toc-comparison-of-options": "質押選項比較",
   "page-staking-toc-further": "進階閱讀",
-  "page-staking-dom-info-title": "在以太坊上質押",
   "page-staking-join-community": "加入質押者社群",
   "page-staking-join-community-desc": "EthStaker 是一個供所有人討論和學習以太坊質押的社群。加入來自全球的數萬名成員，獲取建議、支援並討論所有與質押相關的事務。",
   "page-staking-meta-description": "以太坊質押概覽：風險、獎勵、要求以及在哪裡進行質押。",
   "page-staking-meta-title": "以太坊質押：它是如何運作的？",
-  "page-staking-withdrawals-important-notices": "重要通知",
-  "page-staking-withdrawals-important-notices-desc": "提款尚未開放。請閱讀 <a href=\"https://blog.ethereum.org/2021/12/01/eth2-merge-and-post-merge-faq/\" target=\"_blank\">Eth2 合併與合併後常見問題</a> 以了解更多資訊。",
   "page-upgrades-merge-btn": "更多關於合併的資訊",
-  "subscribe-to-ef-blog": "<a href=\"https://blog.ethereum.org/category/protocol/#subscribe\" target=\"_blank\">訂閱 EF 部落格</a>以接收最新協定公告的電子郵件通知。",
   "page-staking-any-amount": "任意金額",
   "page-staking-network-testnet": "{network} 測試網"
 }

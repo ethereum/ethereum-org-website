@@ -83,7 +83,7 @@ Y de hecho, si miramos en Etherscan vemos que el estafador solo usó este contra
 
 ### La función `_transfer` falsa {#the-fake-transfer-function}
 
-Es estándar que las transferencias reales ocurran utilizando [una función `_transfer` interna](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer).
+Es estándar que las transferencias reales ocurran utilizando [una función `_transfer` interna](/developers/tutorials/erc20-annotated-code/#transfer).
 
 En `wARB` esta función parece casi legítima:
 
@@ -235,7 +235,7 @@ Estos problemas de calidad del código no _prueban_ que este código sea una est
 
 #### La función `mount` {#the-mount-function}
 
-Si bien no se especifica en [el estándar](https://eips.ethereum.org/EIPS/eip-20), en términos generales, la función que crea nuevos tokens se llama [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn).
+Si bien no se especifica en [el estándar](https://eips.ethereum.org/EIPS/eip-20), en términos generales, la función que crea nuevos tokens se llama [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn).
 
 Si miramos en el constructor `wARB`, vemos que la función de acuñación se ha renombrado a `mount` por alguna razón, y se llama cinco veces con una quinta parte del suministro inicial, en lugar de una vez por la cantidad total por eficiencia.
 

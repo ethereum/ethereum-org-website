@@ -1,7 +1,7 @@
 ---
 title: Introduction aux contrats intelligents
 metaTitle: "Contrats intelligents : Que sont-ils et quels sont leurs avantages"
-description: Une introduction non technique aux contrats intelligents
+description: "Que sont les contrats intelligents ? Une introduction non technique aux programmes qui s'exécutent sur Ethereum et alimentent des applications comme la DeFi, les NFT et les DAO sans intermédiaires."
 lang: fr
 ---
 
@@ -35,7 +35,9 @@ Une métaphore simple pour un contrat intelligent est un distributeur automatiqu
 - Le distributeur automatique vérifie que vous avez payé le bon montant
 - Le distributeur automatique vous donne votre article
 
-Le distributeur automatique ne distribuera le produit souhaité qu'une fois toutes les exigences remplies. Si vous ne sélectionnez pas de produit ou n'insérez pas assez d'argent, le distributeur automatique ne vous donnera pas votre produit.
+Le distributeur automatique ne distribuera le produit souhaité qu'une fois toutes les conditions remplies. Si vous ne sélectionnez pas de produit ou n'insérez pas assez d'argent, le distributeur automatique ne vous donnera pas votre produit.
+
+<VendingMachineDiagram />
 
 ## Exécution automatique {#automation}
 

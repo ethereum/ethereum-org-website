@@ -30,7 +30,7 @@ Die Benutzeroberfläche (UI) enthält im Allgemeinen drei Elemente:
 2. Schaltfläche (Button)
 3. Detailbereich
 
-![Generic DEX UI, showing the three main elements](./1.png)
+![Generische DEX-UI, die die drei Hauptelemente zeigt](./1.png)
 
 
 ## Variationen {#variations}
@@ -49,13 +49,13 @@ Dies ist das Feld, in dem Sie tatsächlich auswählen, welchen Token Sie tausche
 
 DEXes zeigen typischerweise zusätzliche Details in einer Reihe darüber und einer Reihe darunter an, obwohl dies auch anders konfiguriert werden kann.
 
-![Input row, with a details row above and below](./2.png)
+![Eingabereihe mit einer Detailreihe darüber und darunter](./2.png)
 
 ## Variationen {#variations2}
 
 Hier werden zwei UI-Variationen gezeigt; eine ohne jegliche Rahmen, was ein sehr offenes Design schafft, und eine, bei der die Eingabereihe einen Rahmen hat, was den Fokus auf dieses Element lenkt.
 
-![Two UI variations of the main form](./3.png)
+![Zwei UI-Variationen des Hauptformulars](./3.png)
 
 Diese Grundstruktur ermöglicht es, **vier wichtige Informationen** im Design anzuzeigen: eine in jeder Ecke. Wenn es nur eine obere/untere Reihe gibt, dann gibt es nur zwei Plätze.
 
@@ -78,7 +78,7 @@ Zusätzliche Details können unter dem Hauptformular angezeigt werden. Da diese 
 - so minimal wie möglich zu halten, oder;
 - in einem Akkordeon-Panel zu verstecken
 
-![Details shown in the corners of that main form](./4.png)
+![Details, die in den Ecken dieses Hauptformulars angezeigt werden](./4.png)
 
 ## Zusätzliche Informationen, die enthalten sein sollten {#extra-info-to-include}
 
@@ -103,13 +103,13 @@ Die „Preisauswirkung“ wird oft in Klammern neben dem Fiat-Gegenwert im „An
 
 Viele Benutzer (insbesondere diejenigen, die kleine Beträge tauschen) werden sich nicht für diese Details interessieren; sie werden einfach eine Zahl eingeben und auf Tauschen klicken.
 
-![Some details show the same thing](./5.png)
+![Einige Details zeigen dasselbe](./5.png)
 
 Welche Details genau angezeigt werden, hängt von Ihrer Zielgruppe ab und davon, welches Gefühl die App vermitteln soll.
 
 Wenn Sie die Slippage-Toleranz in den Detailbereich aufnehmen, sollten Sie sie auch direkt von hier aus bearbeitbar machen. Dies ist ein gutes Beispiel für einen „Beschleuniger“; ein raffinierter UX-Trick, der die Abläufe erfahrener Benutzer beschleunigen kann, ohne die allgemeine Benutzerfreundlichkeit der App zu beeinträchtigen.
 
-![Slippage can be controlled from the details panel](./6.png)
+![Slippage kann über den Detailbereich gesteuert werden](./6.png)
 
 Es ist eine gute Idee, nicht nur über eine bestimmte Information auf einem Bildschirm sorgfältig nachzudenken, sondern über den gesamten Ablauf:
 Eingabe von Zahlen im Hauptformular → Überfliegen der Details → Klicken auf den Vorschaubildschirm (falls Sie einen Vorschaubildschirm haben). 
@@ -147,17 +147,17 @@ Das enthaltene Figma-Kit enthält leere, umrandete und gefüllte Komponenten.
 
 Sehen Sie sich die folgenden Beispiele an, um verschiedene Möglichkeiten zu sehen, wie Sie alles zusammensetzen können:
 
-![3 rows in a filled style](./7.png)
+![3 Reihen in einem ausgefüllten Stil](./7.png)
 
-![3 rows in a outlined style](./8.png)
+![3 Reihen in einem umrandeten Stil](./8.png)
 
-![2 rows in an empty style](./9.png)
+![2 Reihen in einem leeren Stil](./9.png)
 
-![3 rows in an outlined style, with a details panel](./10.png)
+![3 Reihen in einem umrandeten Stil, mit einem Detailbereich](./10.png)
 
-![3 rows with the input row in an outlined style](./11.png)
+![3 Reihen mit der Eingabereihe in einem umrandeten Stil](./11.png)
 
-![2 rows in a filled style](./12.png)
+![2 Reihen in einem ausgefüllten Stil](./12.png)
 
 ## Aber auf welche Seite sollte der Token kommen? {#but-which-side-should-the-token-go-on}
 
@@ -169,7 +169,7 @@ Finanzielle Konventionen setzen das Währungssymbol traditionell vor die Zahl, z
 
 Für den allgemeinen Benutzer – insbesondere für jemanden, der von links nach rechts und von oben nach unten liest – fühlt sich der Token auf der rechten Seite wahrscheinlich natürlicher an.
 
-![A UI with tokens on the left](./13.png)
+![Eine UI mit Token auf der linken Seite](./13.png)
 
 Den Token auf die linke Seite und alle Zahlen auf die rechte Seite zu setzen, sieht angenehm symmetrisch aus, was ein Pluspunkt ist, aber es gibt einen weiteren Nachteil bei diesem Layout.
 
@@ -181,9 +181,9 @@ Letztendlich gibt es für beide Optionen Vor- und Nachteile, aber es ist interes
 
 Verwenden Sie keine separate Schaltfläche für „Genehmigen“ (Approve). Erfordern Sie auch keinen separaten Klick für das Genehmigen. Der Benutzer möchte tauschen, also schreiben Sie einfach „Tauschen“ auf die Schaltfläche und initiieren Sie die Genehmigung als ersten Schritt. Ein Modal kann den Fortschritt mit einem Stepper oder einer einfachen Benachrichtigung wie „Transaktion 1 von 2 - wird genehmigt“ anzeigen.
 
-![A UI with separate buttons for approve and swap](./14.png)
+![Eine UI mit separaten Schaltflächen für Genehmigen und Tausch](./14.png)
 
-![A UI with one button that says approve](./15.png)
+![Eine UI mit einer Schaltfläche, auf der Genehmigen steht](./15.png)
 
 ### Schaltfläche als kontextbezogene Hilfe {#button-as-contextual-help}
 
@@ -199,9 +199,9 @@ Wenn die Hauptaktion – TAUSCHEN – aufgrund eines Fehlers nicht verfügbar is
 
 Die Schaltfläche kann auch **mit der Aktion verknüpft werden**, die ausgeführt werden muss. Wenn der Benutzer beispielsweise nicht tauschen kann, weil er sich im falschen Netzwerk befindet, sollte auf der Schaltfläche „Zu Ethereum wechseln“ stehen, und wenn der Benutzer auf die Schaltfläche klickt, sollte das Netzwerk zu Ethereum gewechselt werden. Dies beschleunigt den Benutzerfluss erheblich.
 
-![Key actions being initiated from the main CTA](./16.png)
+![Schlüsselaktionen, die vom Haupt-CTA initiiert werden](./16.png)
 
-![Error message shown within the main CTA](./17.png)
+![Fehlernachricht, die innerhalb des Haupt-CTAs angezeigt wird](./17.png)
 
 ## Erstellen Sie Ihre eigene mit dieser Figma-Datei {#build-your-own-with-this-figma-file}
 

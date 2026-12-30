@@ -41,6 +41,8 @@ summaryPoints:
 
 على سبيل المثال، يمكن إضافة مفاتيح احتياطية إلى المحفظة، مما يتيح استبدال المفتاح إذا تم اختراق المفتاح الأساسي. يمكن تأمين كل مفتاح بشكل مختلف أو توزيعه بين أفراد موثوق بهم، مما يزيد من الأمان بشكل كبير. يمكن لقواعد المحفظة الإضافية التخفيف من الأضرار الناجمة عن كشف المفتاح، مثل طلب توقيعات متعددة للمعاملات ذات القيمة العالية أو تقييد المعاملات على العناوين الموثوقة.
 
+إحدى القواعد التي يمكن أن يغيرها الحساب الذكي هي كيفية تحققه من التوقيع. على سبيل المثال، يمكن للحساب قبول طريقة توقيع جديدة مع الاحتفاظ بنفس العنوان. يظل المفتاح الأقدم الذي لا يزال لديه إذن لنقل الأموال وسيلة للدخول. [كيف تقوم إيثيريوم بإعداد الحسابات لأجهزة الكمبيوتر الكمومية](/roadmap/security/quantum-resistance/#protecting-accounts).
+
 ## تجربة مستخدم أفضل {#better-user-experience}
 
 يعزز تجريد الحساب تجربة المستخدم والأمان بشكل كبير من خلال دعم محافظ العقود الذكية على مستوى البروتوكول. يمكن للمطورين الابتكار بحرية، وتحسين تجميع المعاملات من أجل السرعة والكفاءة. يمكن أن تصبح المبادلات البسيطة عمليات بنقرة واحدة، مما يحسن سهولة الاستخدام بشكل كبير.
@@ -53,18 +55,21 @@ summaryPoints:
 
 ### <span dir="ltr">EIP-4337</span>: تجريد الحساب بدون تغييرات في البروتوكول {#eip-4337-account-abstraction-without-protocol-changes}
 
-يُمكّن <span dir="ltr">EIP-4337</span> الدعم الأصلي لمحفظة العقد الذكي دون تعديل بروتوكول إيثيريوم الأساسي. يقدم كائنات `UserOperation` يتم جمعها في حزم معاملات بواسطة المدققين، مما يبسط تطوير المحفظة. تم نشر عقد <span dir="ltr">EntryPoint</span> الخاص بـ <span dir="ltr">EIP-4337</span> على شبكة إيثيريوم الرئيسية في 1 مارس 2023 وسهل إنشاء أكثر من 26 مليون محفظة ذكية و170 مليون عملية مستخدم (<span dir="ltr">UserOperations</span>).
+يُمكّن [<span dir="ltr">ERC-4337</span>](https://eips.ethereum.org/EIPS/eip-4337) محافظ العقود الذكية دون تغيير بروتوكول إيثيريوم الأساسي. يقدم المستخدمون كائنات `UserOperation`، والتي يقوم المُجمِّعون بتعبئتها في معاملات لإدراجها في كتلة. تم نشر عقد <span dir="ltr">EntryPoint</span> الخاص بـ <span dir="ltr">ERC-4337</span> لأول مرة على شبكة إيثيريوم الرئيسية في مارس 2023.
 
 ## التقدم الحالي {#current-progress}
 
-كجزء من ترقية بيكترا الخاصة بإيثيريوم، تمت جدولة <span dir="ltr">EIP-7702</span> في 7 مايو 2025. تم اعتماد <span dir="ltr">EIP-4337</span> على نطاق واسع، [مع نشر أكثر من 26 مليون حساب ذكي ومعالجة أكثر من 170 مليون عملية مستخدم (<span dir="ltr">UserOperations</span>)](https://www.bundlebear.com/erc4337-overview/all).
+تم إطلاق [<span dir="ltr">EIP-7702</span>](/roadmap/pectra/7702/) مع ترقية بيكترا في 7 مايو 2025، مما يسمح للحسابات المملوكة خارجيًا (<span dir="ltr">EOAs</span>) الحالية باستخدام كود العقد الذكي. تم اعتماد <span dir="ltr">EIP-4337</span> على نطاق واسع؛ وتتتبع [لوحة معلومات اعتماد <span dir="ltr">ERC-4337</span>](https://www.bundlebear.com/erc4337-overview/all) الاستخدام الحالي.
+
+الخطوة التالية هي [معاملات الإطار](/roadmap/hegota/#frame-transactions) ([<span dir="ltr">EIP-8141</span>](https://eips.ethereum.org/EIPS/eip-8141))، والتي تتيح للحساب أن يقرر بنفسه ما يُعتبر معاملة صالحة وكيفية دفع الغاز الخاص به. من المقرر حاليًا إدراج معاملات الإطار في ترقية <span dir="ltr">Hegotá</span>، والتي ليس لها تاريخ تفعيل بعد.
 
 ## قراءة إضافية {#further-reading}
 
 - [<span dir="ltr">erc4337.io</span>](https://docs.erc4337.io/)
 - [وثائق <span dir="ltr">EIP-4337</span>](https://eips.ethereum.org/EIPS/eip-4337)
 - [وثائق <span dir="ltr">EIP-7702</span>](https://eips.ethereum.org/EIPS/eip-7702)
+- [وثائق <span dir="ltr">EIP-8141</span>](https://eips.ethereum.org/EIPS/eip-8141)
 - [لوحة معلومات اعتماد <span dir="ltr">ERC-4337</span>](https://www.bundlebear.com/erc4337-overview/all)
 - ["الطريق إلى تجريد الحساب" بقلم فيتاليك](https://notes.ethereum.org/@vbuterin/account_abstraction_roadmap#Transaction-inclusion-lists)
 - [مدونة فيتاليك حول محافظ الاسترداد الاجتماعي](https://vitalik.eth.limo/general/2021/01/11/recovery.html)
-- [تجريد الحساب الرائع (<span dir="ltr">Awesome Account Abstraction</span>)](https://github.com/4337Mafia/awesome-account-abstraction)
+- [<span dir="ltr">Awesome Account Abstraction</span>](https://github.com/4337Mafia/awesome-account-abstraction)

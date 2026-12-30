@@ -29,7 +29,7 @@ lang: ja
 
 彼らの規約が変われば、あなたの作品は消え去ります。 
 
-![A video game explorer character standing at a blocked door](./tarrance-image-1.png)
+![塞がれたドアの前に立つビデオゲームの探検家キャラクター](./tarrance-image-1.png)
 
 デジタル封建主義がゲームほど顕著に表れている場所はありません。
 
@@ -37,13 +37,13 @@ lang: ja
 
 プレイヤーたちがもううんざりしているからこそ、[「Stop Killing Games（ゲームを殺すな）」運動](https://en.wikipedia.org/wiki/Stop_Killing_Games)が存在するのです。 
 
-![Screenshot of video game with the user's access revoked](./tarrance-2.png)
+![ユーザーのアクセスが取り消されたビデオゲームのスクリーンショット](./tarrance-2.png)
 
 これは、イーサリアムの伝説的な誕生秘話の一部でもあります。
 
 Blizzardがヴィタリック・ブテリン（イーサリアムの共同創設者）のWorld of Warcraftのキャラクターを弱体化（ナーフ）したとき、彼はその危険性に気づきました。中央集権的な管理とは、自分が築き上げたすべてが気まぐれで破壊される可能性があることを意味するのです。 
 
-![A video game explorer character looking at runes](./tarrance-3.png) 
+![ルーン文字を見つめるビデオゲームの探検家キャラクター](./tarrance-3.png) 
 
 ゲーム自体が存続している場合でも、あなたが築き上げたすべては危険にさらされています。
 
@@ -59,7 +59,7 @@ Counter-Strikeのプレイヤーたちは、60億ドル規模のデジタル武�
 
 彼らは花火を打ち上げ、別れを告げました。それは、彼らが築き上げ、愛したにもかかわらず、決して所有することのなかった世界のお葬式でした。 
 
-![Screenshot of the game landscape and community during the Star Wars Galaxies game shut down in-game event](./tarrance-4.png) 
+![Star Wars Galaxiesのゲーム終了のゲーム内イベント中のゲームの風景とコミュニティのスクリーンショット](./tarrance-4.png) 
 
 ## プレイヤーが自分の世界をコントロールするとどうなるか {#what-happens-when-players-control-their-worlds}
 
@@ -69,7 +69,7 @@ Counter-Strikeのプレイヤーたちは、60億ドル規模のデジタル武�
 
 デジタルの権利宣言なのです。
 
-![Illusration of the digital declaration of rights](./tarrance-5.png) 
+![デジタルの権利宣言のイラスト](./tarrance-5.png) 
 
 [オンチェーンゲーム](/gaming/)の精神は、オープンソースの精神と同じです。
 
@@ -77,13 +77,13 @@ Unityがランタイム料金の導入でゲーム開発者を裏切ったとき
 
 現在、[Dojo](https://dojoengine.org/)のようなオンチェーンエンジンは、中央集権的なサーバーでゲームを配信する代わりの選択肢をゲームスタジオに提供しています。
 
-![Screenshot of a campaign image with text 'The unity runtime fee is dead'](./tarrance-6.png) 
+![「The unity runtime fee is dead」というテキストが書かれたキャンペーン画像のスクリーンショット](./tarrance-6.png) 
 
 リチャード・ガーフィールドは、Hasbro初の10億ドル規模のブランドである『*マジック：ザ・ギャザリング*』を生み出しました。 
 
 現在、彼は「私たちが公式サポートを終了した後でも、プレイヤーがこれらのゲームをプレイし続けられるように」オンチェーンゲームを開発しています。
 
-![Image of a deck of Magic: The Gathering cards](./tarrance-7.png) 
+![Magic: The Gatheringのカードデッキの画像](./tarrance-7.png) 
 
 それは、[ドム・ホフマン](https://domhofmann.com/)の[Lootプロジェクト](https://www.lootproject.com/)から始まりました。
 
@@ -93,7 +93,7 @@ Unityがランタイム料金の導入でゲーム開発者を裏切ったとき
 - [Cartridge](https://cartridge.gg/)のようなビルダーがそれを現実にしました。
 - [Dojo](https://dojoengine.org/)のようなエンジンが、デフォルトで開かれた世界を作ります。
 
-![Loot NFT bag listing eight items: "Grim Shout" Grave Wand of Skill +1, Hard Leather Armor, Divine Hood, Hard Leather Belt, "Death Root" Ornate Greaves of Skill, Studded Leather Gloves, Necklace of Enlightenment, Gold Ring](./tarrance-8.png)
+![8つのアイテムが記載されたLoot NFTバッグ：「Grim Shout」Grave Wand of Skill +1、Hard Leather Armor、Divine Hood、Hard Leather Belt、「Death Root」Ornate Greaves of Skill、Studded Leather Gloves、Necklace of Enlightenment、Gold Ring](./tarrance-8.png)
 
 デジタル封建主義から逃れることがどのような感覚か知りたいなら、私の言葉を鵜呑みにしないでください。
 
@@ -101,7 +101,7 @@ Unityがランタイム料金の導入でゲーム開発者を裏切ったとき
 
 私が話している未来は？すでに実現しています。
 
-![Screenshot of the Loot Survivor video game picturing a knight fighting a monster](./tarrance-9.png) 
+![モンスターと戦う騎士が描かれたビデオゲームLoot Survivorのスクリーンショット](./tarrance-9.png) 
 
 ## 暗号資産の存在を意識させない {#making-crypto-disappear}
 
@@ -149,7 +149,7 @@ DOTAは、Warcraft III内のコミュニティが作成したMODでした。そ�
 
 火災は避けられないものでした。しかし、中央集権化は選択の結果だったのです。 
 
-![Illustration of books burning](./tarrance-10.png) 
+![バーンしている本のイラスト](./tarrance-10.png) 
 
 オンチェーンゲームを構築することは、あなたの世界のために、より安全なヴォールトを構築することではありません。
 
@@ -157,7 +157,7 @@ DOTAは、Warcraft III内のコミュニティが作成したMODでした。そ�
 
 コピーされ、拡張され、再構築され、保存され、一つの扉の奥に閉じ込められることはありません。 
 
-![Illustration of a world map with glowing nodes connecting across the countries](./tarrance-11.png) 
+![国々を越えて接続する光るノードを持つ世界地図のイラスト](./tarrance-11.png) 
 
 コードがオンチェーンにある場合：
 
@@ -179,7 +179,7 @@ DOTAは、Warcraft III内のコミュニティが作成したMODでした。そ�
 
 それは単なる「より良いゲーム」ではありません。自由なのです。 
 
-![A video game explorer character looking out at the glowing earth in a night sky full of earth planets](./tarrance-12.png) 
+![地球のような惑星でいっぱいの夜空の中で光る地球を見つめるビデオゲームの探検家キャラクター](./tarrance-12.png) 
 
 <Divider />
 

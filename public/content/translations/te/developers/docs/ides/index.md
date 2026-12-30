@@ -54,8 +54,9 @@ lang: te
 ## ప్లగిన్‌లు మరియు ఎక్స్‌టెన్షన్‌లు {#plugins-extensions}
 
 - [solidity](https://marketplace.visualstudio.com/items?itemName=JuanBlanco.solidity) - Visual Studio Code కోసం ఎథీరియం Solidity భాష
-- [VS Code కోసం Solidity + Hardhat](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Hardhat బృందం ద్వారా Solidity మరియు Hardhat మద్దతు
-- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - prettier ఉపయోగించి కోడ్ ఫార్మాటర్
+- [Solidity + Hardhat for VS Code](https://marketplace.visualstudio.com/items?itemName=NomicFoundation.hardhat-solidity) - Hardhat బృందం ద్వారా Solidity మరియు Hardhat మద్దతు
+- [Prettier Solidity](https://github.com/prettier-solidity/prettier-plugin-solidity) - prettier ఉపయోగించే కోడ్ ఫార్మాటర్
+- [Solidity Language Server](https://github.com/asyncswap/solidity-language-server) - solc మరియు Foundry ద్వారా ఆధారితమైన వేగవంతమైన Solidity లాంగ్వేజ్ సర్వర్
 
 ## మరింత చదవడానికి {#further-reading}
 

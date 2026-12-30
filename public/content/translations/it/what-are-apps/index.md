@@ -50,7 +50,7 @@ Le app sono alimentate da smart contract: frammenti di codice che risiedono sull
 
 <div className="w-full md:w-1/2 mx-auto md:mx-0">
 
-![Illustration of Ethereum developer block building](./developers-eth-blocks.png)
+![Illustrazione di uno sviluppatore Ethereum che costruisce un blocco](./developers-eth-blocks.png)
 
 </div>
 

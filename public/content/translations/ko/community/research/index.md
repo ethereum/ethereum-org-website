@@ -57,7 +57,7 @@ lang: ko
 - 노드가 더 이상 제공할 필요가 없는 기록 만료
 - 트랜잭션을 병렬로 검증할 수 있게 해주는 블록 수준 액세스 목록
 - 상태, 데이터 및 연산의 가격을 별도로 책정하는 다차원 수수료 시장
-- 그리고 zkEVM을 사용하여 레이어 1 (l1) 블록의 실행 증명
+- 그리고 zkEVM을 사용하여 레이어 1 (L1) 블록의 실행 증명
 
 #### 배경 지식 읽기 {#background-reading-1}
 
@@ -72,7 +72,7 @@ lang: ko
 - [EIP-8037: 상태 생성 가스 비용 증가](https://eips.ethereum.org/EIPS/eip-8037)
 - [EIP-7999: 통합 다차원 수수료 시장](https://eips.ethereum.org/EIPS/eip-7999)
 - [EIP-7642: eth/69, 기록 만료 및 더 단순한 영수증](https://eips.ethereum.org/EIPS/eip-7642)
-- [레이어 1 (l1) zkEVM 출시: 실시간 증명](https://blog.ethereum.org/2025/07/10/realtime-proving)
+- [레이어 1 (L1) zkEVM 출시: 실시간 증명](https://blog.ethereum.org/2025/07/10/realtime-proving)
 
 ### 검열 저항성 및 블록 생성 {#censorship-resistance-and-block-building}
 
@@ -91,7 +91,7 @@ lang: ko
 
 ### 상태 증가 및 무상태성 {#state-growth-and-statelessness}
 
-모든 풀 노드는 이더리움의 상태를 저장하므로, 해당 상태가 증가하는 속도는 노드 운영 비용의 하한선을 설정합니다. 단기적으로 연구는 상태를 생성하는 작업의 가격을 재조정하고 노드가 더 이상 유지할 필요가 없는 기록 만료에 중점을 둡니다. 장기적인 계획은 이더리움의 16진수 머클-패트리샤 트라이(hexary Merkle-Patricia trie)를 훨씬 더 작은 증거를 생성하는 이진 트리로 교체하고, 노드가 전체 상태를 보유하지 않고도 블록을 검증할 수 있도록 무상태성으로 나아가는 것입니다. 이 분야의 초기 작업은 버클 트리를 가정했습니다. 현재 제안은 통합 이진 트리(unified binary tree)이며, 이는 초기 작업 라인에 지정된 증거 가스 일정을 이어받습니다.
+모든 풀 노드는 이더리움의 상태를 저장하므로, 상태가 증가하는 속도는 노드 운영 비용의 하한선을 설정합니다. 단기적으로 연구는 상태를 생성하는 작업의 가스 비용을 재조정하고 노드가 더 이상 유지할 필요가 없는 기록을 만료시키는 데 중점을 둡니다. 장기적인 계획은 이더리움의 16진수 머클 패트리샤 트라이를 훨씬 더 작은 증명을 생성하는 이진 트리로 교체하고, 노드가 전체 상태를 보유하지 않고도 블록을 검증할 수 있도록 무상태성으로 나아가는 것입니다. 이 분야의 초기 연구는 버클 트리를 가정했지만, 현재 제안은 가스 스케줄을 변경하지 않고 유지하는 분할된 이진 트리([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297))입니다.
 
 #### 배경 지식 읽기 {#background-reading-22}
 
@@ -100,8 +100,8 @@ lang: ko
 
 #### 최근 연구 {#recent-research-22}
 
-- [EIP-7864: 통합 이진 트리를 사용하는 이더리움 상태](https://eips.ethereum.org/EIPS/eip-7864)
-- [EIP-4762: 무상태성 가스 비용 변경](https://eips.ethereum.org/EIPS/eip-4762)
+- [EIP-8297: 분할된 이진 트리](https://eips.ethereum.org/EIPS/eip-8297)
+- [EIP-8347: PBT로의 오프라인 상태 마이그레이션](https://eips.ethereum.org/EIPS/eip-8347)
 - [이더리움에서 탈중앙화된 상태가 중요한 이유](https://ethresear.ch/t/why-decentralized-state-is-important-for-ethereum/25622)
 
 ### 양자 내성 암호학 {#post-quantum-cryptography}
@@ -128,7 +128,7 @@ lang: ko
 1. 블록체인의 헤드를 추적하고, 블록을 가십(gossip)하며, 합의 로직을 처리하는 합의 클라이언트
 2. 이더리움 가상 머신을 지원하고 트랜잭션 및 스마트 컨트랙트를 실행하는 실행 클라이언트
 
-이 두 가지와 함께 레이어 1 (l1) 블록의 실행을 증명하는 클라이언트와 양자 내성 서명을 중심으로 구축된 린 합의 클라이언트를 포함하여 새로운 클래스의 클라이언트가 프로토타입으로 제작되고 있습니다.
+이 두 가지와 함께 레이어 1 (L1) 블록의 실행을 증명하는 클라이언트와 양자 내성 서명을 중심으로 구축된 린 합의 클라이언트를 포함하여 새로운 클래스의 클라이언트가 프로토타입으로 제작되고 있습니다.
 
 노드 및 클라이언트에 대한 자세한 내용과 현재 모든 클라이언트 구현체 목록은 [노드 및 클라이언트 페이지](/developers/docs/nodes-and-clients/)를 참조하세요. 또한 [기록 페이지](/ethereum-forks/)에서 모든 이더리움 업그레이드 기록을 확인할 수 있습니다.
 
@@ -146,31 +146,31 @@ lang: ko
 
 - [zkEVM](/roadmap/zkevm/)
 - [Ethproofs](https://ethproofs.org/)
-- [레이어 1 (l1) zkEVM 출시: 보안 기반](https://blog.ethereum.org/2025/12/18/zkevm-security-foundations)
+- [레이어 1 (L1) zkEVM 출시: 보안 기반](https://blog.ethereum.org/2025/12/18/zkevm-security-foundations)
 
 ## 확장성 및 성능 {#scaling-and-performance}
 
-이더리움 확장은 이더리움 연구자들의 주요 관심 분야이며, 레이어 1 (l1) 자체의 처리량을 높이는 것과 데이터를 이더리움에 게시하는 롤업으로 실행을 이동하는 두 가지 트랙으로 동시에 진행됩니다. 현재 작업에는 블록 가스 한도 증가, 상태 증가 가격 재조정, 롤업 데이터를 위한 블롭 용량 확장, 노드가 저장하고 검증해야 하는 항목 축소 등이 포함됩니다. 이더리움 확장에 대한 소개 정보는 [확장성 페이지](/developers/docs/scaling/)와 [확장성 로드맵](/roadmap/scaling/)에서 확인할 수 있습니다.
+이더리움 확장은 이더리움 연구자들의 주요 관심 분야이며, 레이어 1 (L1) 자체의 처리량을 높이는 것과 데이터를 이더리움에 게시하는 롤업으로 실행을 이동하는 두 가지 트랙으로 동시에 진행됩니다. 현재 작업에는 블록 가스 한도 증가, 상태 증가 가격 재조정, 롤업 데이터를 위한 블롭 용량 확장, 노드가 저장하고 검증해야 하는 항목 축소 등이 포함됩니다. 이더리움 확장에 대한 소개 정보는 [확장성 페이지](/developers/docs/scaling/)와 [확장성 로드맵](/roadmap/scaling/)에서 확인할 수 있습니다.
 
-### 레이어 2 (l2) {#layer-2}
+### 레이어 2 (L2) {#layer-2}
 
-현재 트랜잭션을 일괄 처리하고 이더리움 레이어 1 (l1)에서 이를 보호하기 위해 다양한 기술을 사용하여 이더리움을 확장하는 여러 레이어 2 (l2) 프로토콜이 있습니다. 공개 연구에는 증명 지연 시간 및 비용 감소, 트랜잭션이 무신뢰 완결성에 도달하는 데 걸리는 시간 단축, 여러 롤업에 걸쳐 사용자에게 일관된 단일 경험 제공 등이 포함됩니다.
+현재 트랜잭션을 일괄 처리하고 이더리움 레이어 1 (L1)에서 이를 보호하기 위해 다양한 기술을 사용하여 이더리움을 확장하는 여러 레이어 2 (L2) 프로토콜이 있습니다. 공개 연구에는 증명 지연 시간 및 비용 감소, 트랜잭션이 무신뢰 완결성에 도달하는 데 걸리는 시간 단축, 여러 롤업에 걸쳐 사용자에게 일관된 단일 경험 제공 등이 포함됩니다.
 
 #### 배경 지식 읽기 {#background-reading-2}
 
-- [레이어 2 (l2) 소개](/layer-2/)
-- [L2BEAT: 확장성 요약](https://l2beat.com/scaling/summary)
+- [레이어 2 (L2) 소개](/layer-2/)
+- [ETHBEAT: 확장성 요약](https://ethbeat.org/layer2s/summary)
 - [롤업 중심의 이더리움 로드맵](https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698)
 
 #### 최근 연구 {#recent-research-2}
 
-- [Ethresear.ch 레이어 2 (l2)](https://ethresear.ch/c/layer-2/32)
-- [L2BEAT: 온체인 비용](https://l2beat.com/scaling/costs)
-- [2026년 이더리움 기반 구축: 무엇이 바뀌었나](/latest/building-on-ethereum-in-2026/)
+- [Ethresear.ch 레이어 2 (L2)](https://ethresear.ch/c/layer-2/32)
+- [ETHBEAT: 온체인 비용](https://ethbeat.org/layer2s/costs)
+- [2026년 이더리움 기반 구축: 변경된 사항](/latest/building-on-ethereum-in-2026/)
 
 ### 상호운용성 {#interoperability}
 
-사용자와 자산은 이더리움 레이어 1 (l1)과 여러 레이어 2 (l2)에 분산되어 있으며, 연구 과제는 중개자를 신뢰하지 않고도 이러한 체인 간에 이동하고 활동할 수 있도록 하는 것입니다. 이 작업은 인텐트 기반 전송, 표준화된 크로스체인 주소 지정 및 이름 지정, 일반 메시지 전달, 지갑 수준의 체인 추상화를 다룹니다. 이는 수탁형 브리지가 자산을 보유하던 모델을 대체합니다. 브리지는 역사적으로 생태계에서 가장 큰 손실 원인 중 하나였으므로, 모든 크로스체인 메커니즘의 보안은 여전히 주요 관심사입니다.
+사용자와 자산은 이더리움 레이어 1 (L1)과 여러 레이어 2 (L2)에 분산되어 있으며, 연구 과제는 중개자를 신뢰하지 않고도 이러한 체인 간에 이동하고 활동할 수 있도록 하는 것입니다. 이 작업은 인텐트 기반 전송, 표준화된 크로스체인 주소 지정 및 이름 지정, 일반 메시지 전달, 지갑 수준의 체인 추상화를 다룹니다. 이는 수탁형 브리지가 자산을 보유하던 모델을 대체합니다. 브리지는 역사적으로 생태계에서 가장 큰 손실 원인 중 하나였으므로, 모든 크로스체인 메커니즘의 보안은 여전히 주요 관심사입니다.
 
 #### 배경 지식 읽기 {#background-reading-3}
 
@@ -226,7 +226,7 @@ lang: ko
 
 ### 암호학 및 ZKP {#cryptography--zkp}
 
-영지식 증명(ZKP)과 암호학은 이더리움과 그 애플리케이션에 프라이버시와 보안을 구축하는 데 매우 중요합니다. 영지식 증명은 연구 단계에서 프로덕션 인프라로 이동했습니다. 실제 이더리움 블록을 증명하는 증명자(prover)는 이제 지연 시간, 비용 및 건전성(soundness)에 대해 공개적으로 벤치마킹됩니다. 이에 따라 미해결 문제도 실시간으로 수행할 수 있을 만큼 빠르게 레이어 1 (l1) 블록을 증명하고, 사용 중인 증명 시스템의 보안을 엄격하게 설명하며, 양자 내성 암호학을 준비하는 방향으로 전환되었습니다.
+영지식 증명(ZKP)과 암호학은 이더리움과 그 애플리케이션에 프라이버시와 보안을 구축하는 데 매우 중요합니다. 영지식 증명은 연구 단계에서 프로덕션 인프라로 이동했습니다. 실제 이더리움 블록을 증명하는 증명자(prover)는 이제 지연 시간, 비용 및 건전성(soundness)에 대해 공개적으로 벤치마킹됩니다. 이에 따라 미해결 문제도 실시간으로 수행할 수 있을 만큼 빠르게 레이어 1 (L1) 블록을 증명하고, 사용 중인 증명 시스템의 보안을 엄격하게 설명하며, 양자 내성 암호학을 준비하는 방향으로 전환되었습니다.
 
 #### 배경 지식 읽기 {#background-reading-6}
 
@@ -239,7 +239,7 @@ lang: ko
 - [Ethresear.ch ZK](https://ethresear.ch/c/zk-s-nt-arks/13)
 - [Ethresear.ch 암호학](https://ethresear.ch/c/cryptography/28)
 - [해시 기반 zkEVM 증명 시스템을 위한 건전성 계산기](https://github.com/ethereum/soundcalc)
-- [레이어 1 (l1) zkEVM 출시: 보안 기반](https://blog.ethereum.org/2025/12/18/zkevm-security-foundations)
+- [레이어 1 (L1) zkEVM 출시: 보안 기반](https://blog.ethereum.org/2025/12/18/zkevm-security-foundations)
 
 ### 지갑 {#wallets}
 
@@ -248,7 +248,7 @@ lang: ko
 #### 배경 지식 읽기 {#background-reading-7}
 
 - [지갑 소개](/wallets/)
-- [지갑 보안 소개](/security/)
+- [지갑 보안 소개](/security/ethereum/)
 - [계정 추상화](/roadmap/account-abstraction/)
 - [EIP-7702](/roadmap/pectra/7702/)
 - [Ethresear.ch 보안](https://ethresear.ch/c/security/25)
@@ -298,7 +298,7 @@ lang: ko
 
 ### 블록 공간 및 수수료 시장 {#blockspace-fee-markets}
 
-블록 공간 시장은 이더리움(레이어 1 (l1))에 직접 또는 브리지된 네트워크(예: 롤업(레이어 2 (l2)))에서 최종 사용자 트랜잭션의 포함을 관리합니다. 이더리움에서 트랜잭션은 EIP-1559로 프로토콜 내에 배포된 수수료 시장에 제출되어 스팸으로부터 체인을 보호하고 혼잡에 대한 가격을 책정합니다. 두 레이어 모두에서 트랜잭션은 최대 추출 가능 가치(MEV)로 알려진 외부 효과를 생성할 수 있으며, 이는 이러한 외부 효과를 포착하거나 관리하기 위한 새로운 시장 구조를 유도합니다. 현재 작업은 상태, 데이터 및 연산이 독립적으로 혼잡해지기 때문에 여러 리소스의 가격을 한 번에 책정하는 것과, 블록을 조립하는 주체 및 조건을 변경하는 것으로 확장됩니다.
+블록 공간 시장은 이더리움(레이어 1 (L1))에 직접 또는 브리지된 네트워크(예: 롤업(레이어 2 (L2)))에서 최종 사용자 트랜잭션의 포함을 관리합니다. 이더리움에서 트랜잭션은 EIP-1559로 프로토콜 내에 배포된 수수료 시장에 제출되어 스팸으로부터 체인을 보호하고 혼잡에 대한 가격을 책정합니다. 두 레이어 모두에서 트랜잭션은 최대 추출 가능 가치(MEV)로 알려진 외부 효과를 생성할 수 있으며, 이는 이러한 외부 효과를 포착하거나 관리하기 위한 새로운 시장 구조를 유도합니다. 현재 작업은 상태, 데이터 및 연산이 독립적으로 혼잡해지기 때문에 여러 리소스의 가격을 한 번에 책정하는 것과, 블록을 조립하는 주체 및 조건을 변경하는 것으로 확장됩니다.
 
 #### 배경 지식 읽기 {#background-reading-10}
 
@@ -385,9 +385,9 @@ lang: ko
 
 #### 최근 연구 {#recent-research-14}
 
-- [강력한 인센티브 그룹 데이터 분석](https://rig.ethereum.org/)
+- [Robust Incentives Group 데이터 분석](https://rig.ethereum.org/)
 - [ethPandaOps 오픈 데이터](https://ethpandaops.io/data/)
-- [L2BEAT: 확장성 요약](https://l2beat.com/scaling/summary)
+- [ETHBEAT: 확장성 요약](https://ethbeat.org/layer2s/summary)
 
 ## 앱 및 도구 {#apps-and-tooling}
 
@@ -476,4 +476,4 @@ lang: ko
 #### 최근 연구 {#recent-research-20}
 
 - [스마트 컨트랙트 조합성](/developers/docs/smart-contracts/composability/)
-- [코인베이스: Web3 스택 소개](https://www.coinbase.com/blog/a-simple-guide-to-the-web3-stack)
+- [Coinbase: Web3 스택 소개](https://www.coinbase.com/blog/a-simple-guide-to-the-web3-stack)

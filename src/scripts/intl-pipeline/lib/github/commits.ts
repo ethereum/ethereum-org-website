@@ -26,6 +26,9 @@ interface TreeItem {
  */
 export const CHECKPOINT_EVERY = 50
 
+export const SQUASH_ATTEMPTS = 3
+export const SQUASH_RETRY_MS = 45_000
+
 /**
  * Shared committer for parallel language translation.
  *
@@ -60,7 +63,10 @@ export class SharedCommitter {
    */
   private refLock: Promise<void> = Promise.resolve()
 
-  constructor(private branch: string) {}
+  constructor(
+    private branch: string,
+    private squashRetryMs = SQUASH_RETRY_MS
+  ) {}
 
   /** Snapshot the base commit the checkpoints/squash build on top of. */
   async init(): Promise<void> {
@@ -180,7 +186,20 @@ export class SharedCommitter {
   async squashByLanguage(): Promise<void> {
     // Wait for any in-flight checkpoint so it can't race this final ref update.
     await this.flushCheckpoints()
-    await this._squashNow("Squash")
+    // Rebuilding from the recorded blob SHAs is idempotent, so a fresh attempt
+    // outlasts git-object lag longer than one request's retries cover.
+    for (let attempt = 1; ; attempt++) {
+      try {
+        await this._squashNow("Squash")
+        return
+      } catch (err) {
+        if (attempt >= SQUASH_ATTEMPTS) throw err
+        console.warn(
+          `[SharedCommitter] Squash attempt ${attempt}/${SQUASH_ATTEMPTS} failed, rebuilding in ${this.squashRetryMs / 1000}s: ${err instanceof Error ? err.message : String(err)}`
+        )
+        await delay(this.squashRetryMs)
+      }
+    }
   }
 
   /**

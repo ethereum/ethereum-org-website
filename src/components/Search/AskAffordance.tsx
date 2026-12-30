@@ -19,16 +19,16 @@ const AskAffordance = () => {
   const [dropdown, setDropdown] = useState<HTMLElement | null>(null)
   const [query, setQuery] = useState("")
   const [asked, setAsked] = useState("")
-  /** Bumped per ask, so the same question can be asked again after a throttle. */
+  /** Bumped per ask, so the same question can be asked again after a failure. */
   const [attempt, setAttempt] = useState(0)
-  /** A throttled ask never reached the model, so the same text may be asked again. */
+  /** The last ask went unanswered, so the same text may be asked again. */
   const [retryable, setRetryable] = useState(false)
   const [targets, setTargets] = useState<AskTarget[]>([])
   /** Index into `targets` while the highlight is in the answer, else null. */
   const [activeSource, setActiveSource] = useState<number | null>(null)
   /** Whether the library holds a highlighted row; if so, Enter is the library's. */
   const [resultHighlighted, setResultHighlighted] = useState(false)
-  const throttleTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const retryTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   useEffect(() => {
     // The modal renders in the same commit, so one frame is enough to find it.
@@ -56,10 +56,10 @@ const AskAffordance = () => {
 
   useEffect(() => () => host?.remove(), [host])
 
-  useEffect(() => () => clearTimeout(throttleTimer.current), [])
+  useEffect(() => () => clearTimeout(retryTimer.current), [])
 
   const ask = (value: string) => {
-    clearTimeout(throttleTimer.current)
+    clearTimeout(retryTimer.current)
     setTargets([])
     setActiveSource(null)
     setRetryable(false)
@@ -67,12 +67,9 @@ const AskAffordance = () => {
     setAsked(value)
   }
 
-  const handleThrottled = (retryAfter: number) => {
-    clearTimeout(throttleTimer.current)
-    throttleTimer.current = setTimeout(
-      () => setRetryable(true),
-      retryAfter * 1000
-    )
+  const handleRetryable = (seconds: number) => {
+    clearTimeout(retryTimer.current)
+    retryTimer.current = setTimeout(() => setRetryable(true), seconds * 1000)
   }
 
   const handleTargets = (next: AskTarget[]) => {
@@ -81,7 +78,7 @@ const AskAffordance = () => {
   }
 
   const clear = () => {
-    clearTimeout(throttleTimer.current)
+    clearTimeout(retryTimer.current)
     setRetryable(false)
     setQuery("")
     setTargets([])
@@ -226,7 +223,7 @@ const AskAffordance = () => {
             key={`${attempt}:${asked}`}
             query={asked}
             onDismiss={() => setAsked("")}
-            onThrottled={handleThrottled}
+            onRetryable={handleRetryable}
             onTargets={handleTargets}
             activeTarget={activeSource}
             onHoverTarget={setActiveSource}

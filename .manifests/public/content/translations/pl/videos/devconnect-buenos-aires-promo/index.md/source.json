@@ -2,10 +2,10 @@
   "version": 2,
   "sourceFile": "public/content/videos/devconnect-buenos-aires-promo/index.md",
   "generatedAt": "2026-09-30T18:37:45.723Z",
-  "rootHash": "e868cd5ecbe0",
+  "rootHash": "6a0225b2e653",
   "tree": {
-    "contentHash": "bdda2437a0ed",
-    "anchorHash": "950aa0da8366",
+    "contentHash": "9609f50d8524",
+    "anchorHash": "2fcbf6454b2d",
     "children": {
       "frontmatter:title": {
         "contentHash": "087241b2175f",
@@ -54,8 +54,8 @@
         "anchorHash": "b1cc2e711844"
       },
       "frontmatter:breadcrumb": {
-        "contentHash": "e3b0c44298fc",
-        "anchorHash": "7418fd5cb9a3"
+        "contentHash": "7418fd5cb9a3",
+        "anchorHash": "e3b0c44298fc"
       },
       "prose:1": {
         "contentHash": "c495159727c1",

@@ -68,6 +68,14 @@ Der richtige Stack hängt von der Aufgabe ab. Circom mit snarkjs ist ein lang et
 
 Greifen Sie für anonyme Mitgliedschaften auf ein bestehendes Protokoll zurück, bevor Sie Ihren eigenen Schaltkreis schreiben. Semaphore verpackt Gruppenmitgliedschaft und Nullifier-basierte Verhinderung von Doppelnutzung in Verträge und JavaScript-Bibliotheken. Für private Abstimmungen und Governance ist MACI der spezialisierte Weg, da es Anti-Kollusions-Eigenschaften hinzufügt. Ausgereifte Protokolle sind oft sicherer als neue Schaltkreise.
 
+<Alert variant="warning">
+<AlertContent>
+<AlertDescription>
+**Update, Dezember 2026:** Die standardmäßigen Onchain-Verifizierer für Circom mit snarkjs, Noir mit Barretenberg, Semaphore und MACI sowie die EVM-Verifizierer für RISC Zero und SP1 prüfen alle Beweise über BN254. Die Ethereum Foundation sagt nun, dass BN254 [als unsicher behandelt werden sollte, auch gegenüber klassischen Angreifern](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Wenn Sie auf einem dieser Systeme aufbauen, lesen Sie den Sicherheitshinweis, bevor Sie etwas bereitstellen, das echte Werte schützt.
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Der Beweis reicht nicht aus {#the-proof-is-not-enough}
 
 Selbst ein perfekter Beweis schlägt fehl, wenn der Wallet-Ablauf die Verbindung preisgibt. Registrieren Sie sich mit Wallet A und agieren Sie später mit Wallet A, und jeder Beobachter kann die Transaktionen miteinander verknüpfen. Finanziere Wallet B von Wallet A aus direkt vor dem Agieren, und diese Finanzierungstransaktion schafft dasselbe Problem.

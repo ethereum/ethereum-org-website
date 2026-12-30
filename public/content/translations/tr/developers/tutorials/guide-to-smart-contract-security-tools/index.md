@@ -13,36 +13,36 @@ sourceUrl: https://github.com/crytic/building-secure-contracts/tree/master/progr
 
 Üç farklı test ve program analizi tekniği kullanacağız:
 
-- **[Slither](/developers/tutorials/how-to-use-slither-to-find-smart-contract-bugs/) ile statik analiz.** Programın tüm yolları, farklı program sunumları (örn. kontrol akış grafiği) aracılığıyla aynı anda tahmin edilir ve analiz edilir.
-- **[Echidna](/developers/tutorials/how-to-use-echidna-to-test-smart-contracts/) ile bulanıklaştırma (fuzzing).** Kod, sözde rastgele işlemler üretilerek çalıştırılır. Bulanıklaştırıcı (fuzzer), belirli bir özelliği ihlal edecek bir işlem dizisi bulmaya çalışacaktır.
-- **[Manticore](/developers/tutorials/how-to-use-manticore-to-find-smart-contract-bugs/) ile sembolik yürütme.** Her yürütme yolunu, üzerinde kısıtlamaların kontrol edilebileceği matematiksel bir formüle dönüştüren bir biçimsel doğrulama tekniğidir.
+- **[Slither](/developers/tutorials/how-to-use-slither-to-find-smart-contract-bugs/) ile statik analiz.** Programın tüm yolları, farklı program sunumları (ör. kontrol akış grafiği) aracılığıyla aynı anda yaklaşık olarak hesaplanır ve analiz edilir.
+- **[Echidna](/developers/tutorials/how-to-use-echidna-to-test-smart-contracts/)** (veya aynı ekipten daha yeni bir fuzzer olan [Medusa](https://github.com/crytic/medusa)) **ile fuzzing.** Kod, sözde rastgele işlem üretimi ile yürütülür. Fuzzer, belirli bir özelliği ihlal edecek bir işlem dizisi bulmaya çalışacaktır.
+- **[hevm](https://hevm.dev/) ile sembolik yürütme.** Her yürütme yolunu, üzerinde kısıtlamaların kontrol edilebileceği matematiksel bir formüle çeviren bir biçimsel doğrulama tekniğidir. hevm, Foundry testlerini sembolik olarak çalıştırabilir ve Echidna bunu `verification` [test modu](https://github.com/crytic/echidna#testing-modes) için kullanır.
 
 Her tekniğin avantajları ve dezavantajları vardır ve [belirli durumlarda](#determining-security-properties) faydalı olacaktır:
 
 | Teknik | Araç | Kullanım | Hız | Gözden kaçan hatalar | Yanlış Alarmlar |
 | ------------------ | --------- | ----------------------------- | ------- | ----------- | ------------ |
 | Statik Analiz | Slither | CLI ve betikler | saniyeler | orta | düşük |
-| Bulanıklaştırma | Echidna | Solidity özellikleri | dakikalar | düşük | hiç |
-| Sembolik Yürütme | Manticore | Solidity özellikleri ve betikler | saatler | hiç\* | hiç |
+| Fuzzing | Echidna | Solidity özellikleri | dakikalar | düşük | hiç |
+| Sembolik Yürütme | hevm | Solidity özellikleri ve testleri | saatler | hiç\* | hiç |
 
-\* tüm yollar zaman aşımına uğramadan keşfedilirse
+\* tüm yollar zaman aşımı olmadan keşfedilirse
 
-**Slither**, sözleşmeleri saniyeler içinde analiz eder, ancak statik analiz yanlış alarmlara yol açabilir ve karmaşık kontroller (örn. aritmetik kontroller) için daha az uygun olacaktır. Yerleşik dedektörlere tek tıkla erişim sağlamak için veya kullanıcı tanımlı kontroller için Slither'ı API üzerinden çalıştırın.
+**Slither**, sözleşmeleri saniyeler içinde analiz eder, ancak statik analiz yanlış alarmlara yol açabilir ve karmaşık kontroller (ör. aritmetik kontroller) için daha az uygun olacaktır. Yerleşik dedektörlere tek tuşla erişim için Slither'ı CLI üzerinden veya kullanıcı tanımlı kontroller için API üzerinden çalıştırın.
 
 **Echidna**'nın birkaç dakika çalışması gerekir ve yalnızca gerçek pozitifler üretecektir. Echidna, Solidity ile yazılmış, kullanıcı tarafından sağlanan güvenlik özelliklerini kontrol eder. Rastgele keşfe dayandığı için hataları gözden kaçırabilir.
 
-**Manticore** "en ağır" analizi gerçekleştirir. Echidna gibi, Manticore da kullanıcı tarafından sağlanan özellikleri doğrular. Çalışması için daha fazla zamana ihtiyacı olacaktır, ancak bir özelliğin geçerliliğini kanıtlayabilir ve yanlış alarmlar bildirmez.
+hevm ile **sembolik yürütme**, "en ağır" analizi gerçekleştirir. Echidna gibi, kullanıcı tarafından sağlanan özellikleri kontrol eder. Çalışması için daha fazla zamana ihtiyaç duyacaktır ve karmaşık kod, zaman aşımına uğramasına veya sonuçsuz bir sonuç döndürmesine neden olabilir, ancak tamamlandığında bir özelliğin geçerliliğini kanıtlayabilir ve yanlış alarmlar bildirmez. Solidity derleyicisinin yerleşik [SMTChecker](https://docs.soliditylang.org/en/latest/smtchecker.html)'ı, `assert` ifadelerini kontrol etmek için başka bir biçimsel doğrulama seçeneğidir.
 
 ## Önerilen iş akışı {#suggested-workflow}
 
-Şu anda hiçbir basit hatanın bulunmadığından veya daha sonra ortaya çıkmayacağından emin olmak için Slither'ın yerleşik dedektörleriyle başlayın. Kalıtım, değişken bağımlılıkları ve yapısal sorunlarla ilgili özellikleri kontrol etmek için Slither'ı kullanın. Kod tabanı büyüdükçe, durum makinesinin daha karmaşık özelliklerini test etmek için Echidna'yı kullanın. Bir işlevin geçersiz kılınmasına karşı koruma gibi Solidity'de bulunmayan korumalar için özel kontroller geliştirmek üzere Slither'ı tekrar ziyaret edin. Son olarak, aritmetik işlemler gibi kritik güvenlik özelliklerinin hedeflenmiş doğrulamasını gerçekleştirmek için Manticore'u kullanın.
+Şu anda basit hataların bulunmadığından veya daha sonra ortaya çıkmayacağından emin olmak için Slither'ın yerleşik dedektörleriyle başlayın. Kalıtım, değişken bağımlılıkları ve yapısal sorunlarla ilgili özellikleri kontrol etmek için Slither'ı kullanın. Kod tabanı büyüdükçe, durum makinesinin daha karmaşık özelliklerini test etmek için Echidna'yı kullanın. Bir işlevin geçersiz kılınmasına karşı koruma gibi Solidity'de bulunmayan korumalar için özel kontroller geliştirmek üzere Slither'ı tekrar ziyaret edin. Son olarak, kritik güvenlik özelliklerinin (ör. aritmetik işlemler) hedeflenen doğrulamasını gerçekleştirmek için sembolik yürütmeyi kullanın.
 
 - Yaygın sorunları yakalamak için Slither'ın CLI'ını kullanın
 - Sözleşmenizin üst düzey güvenlik özelliklerini test etmek için Echidna'yı kullanın
 - Özel statik kontroller yazmak için Slither'ı kullanın
-- Kritik güvenlik özelliklerinin derinlemesine güvencesini istediğinizde Manticore'u kullanın
+- Kritik güvenlik özellikleri hakkında derinlemesine güvence istediğinizde hevm kullanın
 
-**Birim testleri üzerine bir not**. Birim testleri, yüksek kaliteli yazılımlar oluşturmak için gereklidir. Ancak bu teknikler, güvenlik açıklarını bulmak için en uygun olanlar değildir. Genellikle kodun olumlu davranışlarını test etmek için kullanılırlar (yani kod normal bağlamda beklendiği gibi çalışır), güvenlik açıkları ise genellikle geliştiricilerin dikkate almadığı uç durumlarda bulunma eğilimindedir. Düzinelerce akıllı sözleşme güvenlik incelemesi üzerine yaptığımız çalışmada, müşterimizin kodunda bulduğumuz [güvenlik açıklarının sayısı veya ciddiyeti üzerinde birim test kapsamının hiçbir etkisi olmadığını](https://blog.trailofbits.com/2019/08/08/246-findings-from-our-smart-contract-audits-an-executive-summary/) gördük.
+**Birim testleri hakkında bir not**. Yüksek kaliteli yazılımlar oluşturmak için birim testleri gereklidir. Ancak bu teknikler, güvenlik açıklarını bulmak için en uygun olanlar değildir. Genellikle kodun olumlu davranışlarını test etmek için kullanılırlar (yani kod normal bağlamda beklendiği gibi çalışır), güvenlik açıkları ise geliştiricilerin dikkate almadığı uç durumlarda bulunma eğilimindedir. Düzinelerce akıllı sözleşme güvenlik incelemesi üzerine yaptığımız çalışmada, müşterimizin kodunda bulduğumuz [güvenlik açıklarının sayısı veya ciddiyeti üzerinde birim test kapsamının hiçbir etkisi olmadığını](https://blog.trailofbits.com/2019/08/08/246-findings-from-our-smart-contract-audits-an-executive-summary/) gördük.
 
 ## Güvenlik Özelliklerini Belirleme {#determining-security-properties}
 
@@ -61,43 +61,43 @@ Neyi kontrol etmek istediğinizi bilmek, doğru aracı seçmenize de yardımcı 
 
 Akıllı sözleşmeler için sıklıkla geçerli olan geniş alanlar şunları içerir:
 
-- **Durum makinesi.** Çoğu sözleşme bir durum makinesi olarak temsil edilebilir. Şunları kontrol etmeyi düşünün: (1) Geçersiz hiçbir duruma ulaşılamaz, (2) bir durum geçerliyse ona ulaşılabilir ve (3) hiçbir durum sözleşmeyi tuzağa düşürmez.
+- **Durum makinesi.** Çoğu sözleşme bir durum makinesi olarak temsil edilebilir. (1) Geçersiz hiçbir duruma ulaşılamadığını, (2) bir durum geçerliyse ona ulaşılabildiğini ve (3) hiçbir durumun sözleşmeyi tuzağa düşürmediğini kontrol etmeyi düşünün.
 
-  - Echidna ve Manticore, durum makinesi spesifikasyonlarını test etmek için tercih edilecek araçlardır.
+  - Echidna (veya Medusa), durum makinesi spesifikasyonlarını test etmek için tercih edilecek araçtır. hevm daha sonra en kritik geçişleri doğrulayabilir.
 
-- **Erişim kontrolleri.** Sisteminizde ayrıcalıklı kullanıcılar (örn. bir sahip, denetleyiciler, ...) varsa, (1) her kullanıcının yalnızca yetkili eylemleri gerçekleştirebildiğinden ve (2) hiçbir kullanıcının daha ayrıcalıklı bir kullanıcının eylemlerini engelleyemediğinden emin olmalısınız.
+- **Erişim kontrolleri.** Sisteminizde ayrıcalıklı kullanıcılar (ör. bir sahip, denetleyiciler, ...) varsa, (1) her kullanıcının yalnızca yetkili eylemleri gerçekleştirebildiğinden ve (2) hiçbir kullanıcının daha ayrıcalıklı bir kullanıcının eylemlerini engelleyemediğinden emin olmalısınız.
 
-  - Slither, Echidna ve Manticore doğru erişim kontrollerini denetleyebilir. Örneğin Slither, yalnızca beyaz listedeki işlevlerin onlyOwner değiştiricisinden yoksun olduğunu kontrol edebilir. Echidna ve Manticore, yalnızca sözleşme belirli bir duruma ulaştığında verilen bir izin gibi daha karmaşık erişim kontrolleri için kullanışlıdır.
+  - Slither, Echidna ve hevm doğru erişim kontrollerini kontrol edebilir. Örneğin Slither, yalnızca beyaz listedeki işlevlerin onlyOwner değiştiricisinden yoksun olduğunu kontrol edebilir. Echidna ve hevm, yalnızca sözleşme belirli bir duruma ulaştığında verilen bir izin gibi daha karmaşık erişim kontrolleri için kullanışlıdır.
 
-- **Aritmetik işlemler.** Aritmetik işlemlerin sağlamlığını kontrol etmek kritiktir. Her yerde `SafeMath` kullanmak taşma/alt taşmayı önlemek için iyi bir adımdır, ancak yine de yuvarlama sorunları ve sözleşmeyi tuzağa düşüren kusurlar dahil olmak üzere diğer aritmetik kusurları göz önünde bulundurmalısınız.
+- **Aritmetik işlemler.** Aritmetik işlemlerin sağlamlığını kontrol etmek kritiktir. Solidity 0.8.0'dan bu yana, aritmetik [varsayılan olarak kontrol edilir](https://docs.soliditylang.org/en/latest/control-structures.html#checked-or-unchecked-arithmetic) ve taşma/alt taşma durumunda geri döner, ancak yine de her `unchecked` bloğunu gözden geçirmeli ve yuvarlama sorunları, hassasiyet kaybı ve sözleşmeyi tuzağa düşüren kusurlar dahil olmak üzere diğer aritmetik kusurları göz önünde bulundurmalısınız.
 
-  - Manticore buradaki en iyi seçimdir. Aritmetik, SMT çözücü kapsamı dışındaysa Echidna kullanılabilir.
+  - hevm ile sembolik yürütme buradaki en iyi seçimdir. Aritmetik, SMT çözücü kapsamı dışındaysa Echidna kullanılabilir.
 
 - **Kalıtım doğruluğu.** Solidity sözleşmeleri büyük ölçüde çoklu kalıtıma dayanır. `super` çağrısı eksik olan bir gölgeleme işlevi ve yanlış yorumlanmış c3 doğrusallaştırma sırası gibi hatalar kolayca ortaya çıkabilir.
 
   - Slither, bu sorunların tespit edilmesini sağlayan araçtır.
 
-- **Dış etkileşimler.** Sözleşmeler birbirleriyle etkileşime girer ve bazı dış sözleşmelere güvenilmemelidir. Örneğin, sözleşmeniz dış kâhinlere (oracles) dayanıyorsa, mevcut kâhinlerin yarısı ele geçirilirse güvende kalacak mı?
+- **Dış etkileşimler.** Sözleşmeler birbirleriyle etkileşime girer ve bazı dış sözleşmelere güvenilmemelidir. Örneğin, sözleşmeniz dış oracle'lara dayanıyorsa, mevcut oracle'ların yarısı tehlikeye girerse güvende kalır mı?
 
-  - Manticore ve Echidna, sözleşmelerinizle olan dış etkileşimleri test etmek için en iyi seçimdir. Manticore, dış sözleşmeleri taklit etmek (stub) için yerleşik bir mekanizmaya sahiptir.
+  - Echidna ve hevm, sözleşmelerinizle dış etkileşimleri test etmek için en iyi seçimdir. Güvenmediğiniz dış sözleşmelerin yerine geçmesi için sahte (mock) sözleşmeler kullanın.
 
-- **Standartlara uygunluk.** Ethereum standartları (örn. ERC-20), tasarımlarında kusur geçmişine sahiptir. Üzerine inşa ettiğiniz standardın sınırlamalarının farkında olun.
-  - Slither, Echidna ve Manticore, belirli bir standarttan sapmaları tespit etmenize yardımcı olacaktır.
+- **Standartlara uygunluk.** Ethereum standartları (ör. ERC-20), tasarımlarında kusur geçmişine sahiptir. Üzerine inşa ettiğiniz standardın sınırlamalarının farkında olun.
+  - Slither, Echidna ve hevm, belirli bir standarttan sapmaları tespit etmenize yardımcı olacaktır.
 
 ### Araç seçimi kopya kağıdı {#tool-selection-cheatsheet}
 
 | Bileşen | Araçlar | Örnekler |
-| ----------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Durum makinesi | Echidna, Manticore |
-| Erişim kontrolü | Slither, Echidna, Manticore | [Slither alıştırması 2](https://github.com/crytic/slither/blob/7f54c8b948c34fb35e1d61adaa1bd568ca733253/docs/src/tutorials/exercise2.md), [Echidna alıştırması 2](https://github.com/crytic/building-secure-contracts/blob/master/program-analysis/echidna/exercises/Exercise-2.md) |
-| Aritmetik işlemler | Manticore, Echidna | [Echidna alıştırması 1](https://github.com/crytic/building-secure-contracts/blob/master/program-analysis/echidna/exercises/Exercise-1.md), [Manticore alıştırmaları 1 - 3](https://github.com/crytic/building-secure-contracts/tree/master/program-analysis/manticore/exercises) |
-| Kalıtım doğruluğu | Slither | [Slither alıştırması 1](https://github.com/crytic/slither/blob/7f54c8b948c34fb35e1d61adaa1bd568ca733253/docs/src/tutorials/exercise1.md) |
-| Dış etkileşimler | Manticore, Echidna |
-| Standartlara uygunluk | Slither, Echidna, Manticore | [`slither-erc`](https://github.com/crytic/slither/wiki/ERC-Conformance) |
+| ----------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Durum makinesi | Echidna, hevm | |
+| Erişim kontrolü | Slither, Echidna, hevm | [Slither alıştırması 2](https://github.com/crytic/slither/blob/master/docs/src/tutorials/exercise2.md), [Echidna alıştırması 2](https://github.com/crytic/building-secure-contracts/blob/master/program-analysis/echidna/exercises/Exercise-2.md) |
+| Aritmetik işlemler | hevm, Echidna | [Echidna alıştırması 1](https://github.com/crytic/building-secure-contracts/blob/master/program-analysis/echidna/exercises/Exercise-1.md), [hevm Forge test öğreticisi](https://hevm.dev/std-test-tutorial.html) |
+| Kalıtım doğruluğu | Slither | [Slither alıştırması 1](https://github.com/crytic/slither/blob/master/docs/src/tutorials/exercise1.md) |
+| Dış etkileşimler | Echidna, hevm | |
+| Standartlara uygunluk | Slither, Echidna, hevm | [`slither-erc`](https://github.com/crytic/slither/wiki/ERC-Conformance) |
 
-Hedeflerinize bağlı olarak diğer alanların da kontrol edilmesi gerekecektir, ancak bu kaba taneli odak alanları herhangi bir akıllı sözleşme sistemi için iyi bir başlangıçtır.
+Hedeflerinize bağlı olarak diğer alanların da kontrol edilmesi gerekecektir, ancak bu kaba odak alanları herhangi bir akıllı sözleşme sistemi için iyi bir başlangıçtır.
 
-Herkese açık denetimlerimiz, doğrulanmış veya test edilmiş özelliklerin örneklerini içerir. Gerçek dünyadaki güvenlik özelliklerini incelemek için aşağıdaki raporların `Automated Testing and Verification` bölümlerini okumayı düşünün:
+Halka açık denetimlerimiz, doğrulanmış veya test edilmiş özelliklerin örneklerini içerir. Gerçek dünyadaki güvenlik özelliklerini incelemek için aşağıdaki raporların `Automated Testing and Verification` bölümlerini okumayı düşünün:
 
 - [0x](https://github.com/trailofbits/publications/blob/master/reviews/0x-protocol.pdf)
 - [Balancer](https://github.com/trailofbits/publications/blob/master/reviews/BalancerCore.pdf)

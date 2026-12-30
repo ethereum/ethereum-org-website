@@ -11,9 +11,6 @@
   "page-collectibles-code-content-developer-5pr": "5 PR मर्ज किए गए बैज",
   "page-collectibles-code-content-developer-desc": "वेबसाइट में मर्ज किया गया कोई भी सुधार।",
   "page-collectibles-code-content-developer-title": "डेवलपर",
-  "page-collectibles-code-content-gitpoap-1pr": "PR मर्ज किया गया बैज",
-  "page-collectibles-code-content-gitpoap-desc": "आपके PR के मर्ज होने के बाद स्वचालित रूप से दावा करने योग्य।",
-  "page-collectibles-code-content-gitpoap-title": "GitPOAP",
   "page-collectibles-code-content-instructions-1": "हमारी <a href=\"https://github.com/ethereum/ethereum-org-website\">GitHub रिपॉजिटरी</a> पर जाएं",
   "page-collectibles-code-content-instructions-2": "काम करने के लिए एक समस्या चुनें",
   "page-collectibles-code-content-instructions-3": "कोई सुधार या फिक्स कमिट करें",
@@ -26,10 +23,11 @@
   "page-collectibles-contributor-img-alt": "दो योगदानकर्ता बातचीत कर रहे हैं",
   "page-collectibles-contributor-progress-label": "दावा किया गया",
   "page-collectibles-current-year-title": "वर्तमान वर्ष",
+  "page-collectibles-design-badge-alt": "डिज़ाइन और उपयोगकर्ता परीक्षण बैज",
+  "page-collectibles-developer-badge-alt": "डेवलपर बैज",
   "page-collectibles-get-started": "शुरू करें",
   "page-collectibles-hero-description": "साबित करें कि आपने ethereum.org पर ऑनचेन काम किया है।",
   "page-collectibles-hero-header": "Ethereum.org कलेक्टिबल्स",
-  "page-collectibles-hero-title": "बैज",
   "page-collectibles-how-step1-desc": "वेबसाइट में",
   "page-collectibles-how-step1-title": "योगदान दें",
   "page-collectibles-how-step2-desc": "डिस्कॉर्ड पर",
@@ -58,7 +56,9 @@
   "page-collectibles-translations-10000": "10,000 शब्दों का बैज",
   "page-collectibles-translations-250": "250 शब्दों का बैज",
   "page-collectibles-translations-50000": "50,000 शब्दों का बैज",
+  "page-collectibles-translations-badge-alt": "अनुवाद बैज",
   "page-collectibles-translations-badge-desc": "किसी भी भाषा में।",
   "page-collectibles-translations-desc": "ये बैज ethereum.org अनुवाद कार्यक्रम में पिछले योगदानों को मान्यता देते हैं, जो अब बंद हो रहा है और नए अनुवादकों की ऑनबोर्डिंग नहीं कर रहा है।",
-  "page-collectibles-translations-title": "अनुवाद"
+  "page-collectibles-translations-title": "अनुवाद",
+  "page-collectibles-writing-badge-alt": "लेखक बैज"
 }

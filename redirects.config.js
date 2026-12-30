@@ -14,6 +14,7 @@ module.exports = [
   ["/crowdsale", "/developers/"],
   ["/cli", "/developers/"],
   ["/greeter", "/developers/"],
+  ["/roadmap/quantum-resistance", "/roadmap/security/quantum-resistance/"],
   ["/roadmap/vision", "/roadmap/"],
   ["/roadmap/future-proofing", "/roadmap/security/"],
   [
@@ -234,7 +235,7 @@ module.exports = [
     "/developers/docs/consensus-mechanisms/pos/slashing",
     "/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/",
   ],
-  ["/wallets/security", "/security/"],
+  ["/wallets/security", "/security/ethereum/"],
   ["/developers/docs/sharding", "/developers/docs/data-availability/"],
   ["/layer-2-scaling", "/layer-2/"],
   ["/layer-2-scaling/rollups", "/developers/docs/scaling/"],

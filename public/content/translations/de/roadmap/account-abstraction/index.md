@@ -41,6 +41,8 @@ Kontoabstraktion löst dies, indem ein Smart Contract verwendet wird, um Vermög
 
 Zum Beispiel können einer Wallet Backup-Schlüssel hinzugefügt werden, was den Austausch von Schlüsseln ermöglicht, falls der primäre Schlüssel kompromittiert wird. Jeder Schlüssel kann unterschiedlich gesichert oder auf vertrauenswürdige Personen verteilt werden, was die Sicherheit erheblich erhöht. Zusätzliche Wallet-Regeln können den Schaden durch kompromittierte Schlüssel mindern, wie z. B. die Anforderung mehrerer Signaturen für Transaktionen mit hohem Wert oder die Beschränkung von Transaktionen auf vertrauenswürdige Adressen.
 
+Eine Regel, die ein Smart Account ändern kann, ist, wie er eine Signatur prüft. Zum Beispiel könnte ein Konto eine neue Methode zum Signieren akzeptieren und dabei dieselbe Adresse behalten. Ein älterer Schlüssel, der noch die Berechtigung hat, Gelder zu bewegen, bleibt ein Zugangsweg. [Wie Ethereum Konten auf Quantencomputer vorbereitet](/roadmap/security/quantum-resistance/#protecting-accounts).
+
 ## Bessere Benutzererfahrung {#better-user-experience}
 
 Kontoabstraktion verbessert die Benutzererfahrung und Sicherheit erheblich, indem sie Smart-Contract-Wallets auf Protokollebene unterstützt. Entwickler können frei innovieren und die Bündelung von Transaktionen für mehr Geschwindigkeit und Effizienz verbessern. Einfache Swaps können zu Ein-Klick-Operationen werden, was die Benutzerfreundlichkeit deutlich erhöht.
@@ -53,17 +55,20 @@ Derzeit sind Smart-Contract-Wallets schwer zu implementieren, da sie auf komplex
 
 ### EIP-4337: Kontoabstraktion ohne Protokolländerungen {#eip-4337-account-abstraction-without-protocol-changes}
 
-EIP-4337 ermöglicht native Unterstützung für Smart-Contract-Wallets, ohne das Kernprotokoll von Ethereum zu ändern. Es führt `UserOperation`-Objekte ein, die von Validatoren in Transaktionsbündeln gesammelt werden, was die Wallet-Entwicklung vereinfacht. Der EIP-4337 EntryPoint-Vertrag wurde am 1. März 2023 im Ethereum Mainnet bereitgestellt und hat die Erstellung von über 26 Millionen Smart-Wallets und 170 Millionen UserOperations ermöglicht.
+[ERC-4337](https://eips.ethereum.org/EIPS/eip-4337) ermöglicht Smart-Contract-Wallets, ohne das Kernprotokoll von Ethereum zu ändern. Benutzer reichen `UserOperation`-Objekte ein, die Bündler in Transaktionen verpacken, um sie in einen Block aufzunehmen. Der ERC-4337-EntryPoint-Vertrag wurde erstmals im März 2023 im Ethereum Mainnet bereitgestellt.
 
 ## Aktueller Fortschritt {#current-progress}
 
-Als Teil des Pectra-Upgrades von Ethereum ist EIP-7702 für den 7. Mai 2025 geplant. EIP-4337 wurde weithin angenommen, [mit über 26 Millionen bereitgestellten Smart-Accounts und mehr als 170 Millionen verarbeiteten UserOperations](https://www.bundlebear.com/erc4337-overview/all).
+[EIP-7702](/roadmap/pectra/7702/) ging am 7. Mai 2025 mit dem Pectra-Upgrade live und ermöglicht es bestehenden EOAs, Smart-Contract-Code zu verwenden. EIP-4337 hat weite Verbreitung gefunden; das [ERC-4337-Adoptions-Dashboard](https://www.bundlebear.com/erc4337-overview/all) verfolgt die aktuelle Nutzung.
+
+Der nächste Schritt sind [Frame-Transaktionen](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), die es einem Konto ermöglichen, selbst zu entscheiden, was als gültige Transaktion zählt und wie sein Gas bezahlt wird. Frame-Transaktionen sind derzeit für das Hegotá-Upgrade geplant, das noch kein Aktivierungsdatum hat.
 
 ## Weiterführende Literatur {#further-reading}
 
 - [erc4337.io](https://docs.erc4337.io/)
 - [EIP-4337-Dokumentation](https://eips.ethereum.org/EIPS/eip-4337)
 - [EIP-7702-Dokumentation](https://eips.ethereum.org/EIPS/eip-7702)
+- [EIP-8141-Dokumentation](https://eips.ethereum.org/EIPS/eip-8141)
 - [ERC-4337-Adoptions-Dashboard](https://www.bundlebear.com/erc4337-overview/all)
 - [Vitaliks „Road to Account Abstraction“](https://notes.ethereum.org/@vbuterin/account_abstraction_roadmap#Transaction-inclusion-lists)
 - [Vitaliks Blog über Wallets mit sozialer Wiederherstellung](https://vitalik.eth.limo/general/2021/01/11/recovery.html)

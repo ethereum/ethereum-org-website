@@ -1,6 +1,6 @@
 ---
 title: "컨트랙트를 위한 사용자 인터페이스 구축하기"
-description: "TypeScript, React, Vite, Wagmi와 같은 최신 구성 요소를 사용하여 현대적이면서도 최소한의 사용자 인터페이스를 살펴보고, 지갑을 사용자 인터페이스에 연결하는 방법, 스마트 컨트랙트를 호출하여 정보를 읽는 방법, 스마트 컨트랙트에 트랜잭션을 전송하는 방법, 스마트 컨트랙트의 이벤트를 모니터링하여 변경 사항을 식별하는 방법을 알아봅니다."
+description: "TypeScript, React, Vite, Wagmi와 같은 최신 컴포넌트를 사용하여 현대적이면서도 미니멀한 사용자 인터페이스를 살펴보고, 지갑을 사용자 인터페이스에 연결하는 방법, 스마트 컨트랙트를 호출하여 정보를 읽는 방법, 스마트 컨트랙트에 트랜잭션을 전송하는 방법, 스마트 컨트랙트의 이벤트를 모니터링하여 변경 사항을 식별하는 방법을 알아봅니다."
 author: "오리 포메란츠"
 tags: ["TypeScript", "React", "Vite", "Wagmi", "프론트엔드"]
 skill: beginner
@@ -10,7 +10,7 @@ lang: ko
 sidebarDepth: 3
 ---
 
-이더리움 생태계에 필요한 기능을 발견했습니다. 이를 구현하기 위해 스마트 컨트랙트를 작성했고, 오프체인에서 실행되는 관련 코드도 작성했을 수 있습니다. 아주 훌륭합니다! 안타깝게도 사용자 인터페이스가 없다면 사용자를 확보할 수 없을 것이며, 마지막으로 웹사이트를 만들었을 때는 사람들이 전화 접속 모뎀을 사용하고 JavaScript가 새로운 기술이었을지도 모릅니다.
+이더리움 생태계에 필요한 기능을 발견했습니다. 이를 구현하기 위해 스마트 컨트랙트를 작성했고, 오프체인에서 실행되는 관련 코드도 작성했을 수 있습니다. 아주 훌륭합니다! 안타깝게도 사용자 인터페이스가 없다면 사용자를 확보할 수 없으며, 여러분이 마지막으로 웹사이트를 만들었을 때는 사람들이 전화 모뎀을 사용하고 JavaScript가 막 등장했을 때였을지도 모릅니다.
 
 이 글은 바로 여러분을 위한 것입니다. 프로그래밍을 알고 있고 JavaScript와 HTML에 대해서도 조금 알고 있지만, 사용자 인터페이스 기술이 녹슬고 구식이라고 가정하겠습니다. 요즘에는 어떻게 개발하는지 알아보기 위해 간단한 최신 애플리케이션을 함께 살펴보겠습니다.
 
@@ -20,7 +20,7 @@ sidebarDepth: 3
 
 ## Greeter 애플리케이션 {#greeter-app}
 
-최신 UI가 작동하는 방식에 대한 많은 이론이 있으며, [이를 설명하는](https://wagmi.sh/core/getting-started) [좋은 사이트도 많습니다](https://react.dev/learn/thinking-in-react). 이러한 사이트에서 이미 잘 설명한 내용을 반복하는 대신, 여러분이 직접 해보면서 배우는 것을 선호한다고 가정하고 직접 다뤄볼 수 있는 애플리케이션부터 시작하겠습니다. 작업을 완료하려면 여전히 이론이 필요하며, 소스 파일을 하나씩 살펴보면서 필요한 내용을 논의할 것입니다.
+최신 UI가 작동하는 방식 뒤에는 많은 이론이 있으며, [이를 설명하는](https://wagmi.sh/core/getting-started) [좋은 사이트가 많이 있습니다](https://react.dev/learn/thinking-in-react). 이러한 사이트에서 이미 훌륭하게 수행한 작업을 반복하는 대신, 여러분이 직접 해보면서 배우는 것을 선호한다고 가정하고 직접 다뤄볼 수 있는 애플리케이션부터 시작하겠습니다. 작업을 완료하려면 여전히 이론이 필요하며, 소스 파일을 하나씩 살펴보면서 필요한 내용이 나올 때마다 논의할 것입니다.
 
 ### 설치 {#installation}
 
@@ -44,13 +44,19 @@ sidebarDepth: 3
 
 5. 애플리케이션에 표시된 URL로 이동합니다. 대부분의 경우 [http://localhost:5173/](http://localhost:5173/)입니다.
 
-6. Hardhat의 Greeter를 수정한 버전인 컨트랙트 소스 코드를 [블록체인 탐색기에서](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code) 확인할 수 있습니다.
+   리포지토리의 `package.json`는 각 패키지의 `latest` 버전을 요청하므로, `npm install`는 현재 버전을 가져옵니다. 이 튜토리얼은 Wagmi 3.7.9, Viem 2.57.8, React 19.3.1, Vite 8.3.5, TypeScript 7.0.2(Vite 8은 Node.js 20.19 또는 22.12 이상 필요)에서 테스트되었습니다. 이 버전들에서는 `npm run dev`가 작동하지만, `npm run build`(`tsc`를 먼저 실행함)는 리포지토리 코드에서 타입 오류를 보고합니다. 이 튜토리얼의 코드에는 이미 수정 사항이 포함되어 있습니다. 클론한 코드에 이를 적용하려면 다음을 수행하세요.
+
+   - `src/App.tsx`에서 `onClick={disconnect}`를 `onClick={() => disconnect()}`로 변경합니다.
+   - `src/Greeter.tsx`에서 [`Greeter.tsx` 살펴보기](#greeter-tsx)에 표시된 변경 사항을 적용합니다. `useAccount`를 `useConnection`으로 교체하고, `abitype`의 `AddressType` 대신 `viem`에서 `Address`를 임포트하며, ABI 뒤에 `as const`를 추가하고, `greeterAddr`, `onLogs`, `greetingChange`, `simulation.data!.request`에 변경 사항을 적용합니다.
+   - `src/wagmi.ts`에서 사용하지 않는 `webSocket` 및 `fallback` 임포트를 제거합니다.
+
+6. Hardhat의 Greeter를 수정한 버전인 컨트랙트 소스 코드는 [블록체인 탐색기에서](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract_code) 확인할 수 있습니다.
 
 ### 파일 살펴보기 {#file-walk-through}
 
 #### `index.html` {#index-html}
 
-이 파일은 스크립트 파일을 가져오는 다음 줄을 제외하고는 표준 HTML 보일러플레이트입니다.
+이 파일은 스크립트 파일을 가져오는 이 줄을 제외하고는 표준 HTML 보일러플레이트입니다.
 
 ```html
 <script type="module" src="/src/main.tsx"></script>
@@ -60,7 +66,7 @@ sidebarDepth: 3
 
 파일 확장자는 이것이 [타입 검사](https://en.wikipedia.org/wiki/Type_system#Type_checking)를 지원하는 JavaScript의 확장인 [TypeScript](https://www.typescriptlang.org/)로 작성된 [React 컴포넌트](https://www.w3schools.com/react/react_components.asp)임을 나타냅니다. TypeScript는 JavaScript로 컴파일되므로 클라이언트 측에서 사용할 수 있습니다.
 
-이 파일은 관심 있는 분들을 위해 주로 설명되어 있습니다. 일반적으로 이 파일은 수정하지 않으며, [`src/App.tsx`](#app-tsx)와 이 파일이 가져오는 파일들을 수정합니다.
+이 파일은 주로 관심 있는 분들을 위해 설명합니다. 일반적으로 이 파일은 수정하지 않으며, [`src/App.tsx`](#app-tsx)와 이 파일이 가져오는 파일들을 수정합니다.
 
 ```tsx
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
@@ -99,7 +105,7 @@ Wagmi v3는 내부적으로 React Query를 사용하므로 캐시 관리자가 �
 ReactDOM.createRoot(document.getElementById('root')!).render(
 ```
 
-루트 React 컴포넌트를 생성합니다. `render`의 매개변수는 HTML과 JavaScript/TypeScript를 모두 사용하는 확장 언어인 [JSX](https://www.w3schools.com/react/react_jsx.asp)입니다. 여기서 느낌표는 TypeScript 컴포넌트에게 다음과 같이 알려줍니다. "`document.getElementById('root')`가 `ReactDOM.createRoot`에 유효한 매개변수가 될지 알 수 없겠지만, 걱정하지 마세요. 제가 개발자이고 유효할 것이라고 알려주는 것입니다."
+루트 React 컴포넌트를 생성합니다. `render`의 매개변수는 HTML과 JavaScript/TypeScript를 모두 사용하는 확장 언어인 [JSX](https://www.w3schools.com/react/react_jsx.asp)입니다. 여기서 느낌표는 TypeScript 컴포넌트에게 "`document.getElementById('root')`가 `ReactDOM.createRoot`의 유효한 매개변수가 될지 알 수 없겠지만, 걱정하지 마세요. 제가 개발자이고 유효할 것이라고 알려주는 것입니다"라고 말하는 것과 같습니다.
 
 ```tsx
   <React.StrictMode>
@@ -111,13 +117,13 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <WagmiProvider config={config}>
 ```
 
-애플리케이션은 또한 [`WagmiProvider` 컴포넌트](https://wagmi.sh/react/api/WagmiProvider) 안에 있습니다. [Wagmi(우리가 만들 예정인) 라이브러리](https://wagmi.sh/)는 이더리움 탈중앙화 애플리케이션(dapp)을 작성하기 위해 React UI 정의를 [Viem 라이브러리](https://viem.sh/)와 연결합니다.
+애플리케이션은 또한 [`WagmiProvider` 컴포넌트](https://wagmi.sh/react/api/WagmiProvider) 안에 있습니다. [Wagmi(우리가 만들 예정인) 라이브러리](https://wagmi.sh/)는 이더리움 탈중앙화 애플리케이션(dapp) 작성을 위해 React UI 정의를 [Viem 라이브러리](https://viem.sh/)와 연결합니다.
 
 ```tsx
       <QueryClientProvider client={queryClient}>
 ```
 
-마지막으로, 모든 애플리케이션 컴포넌트가 캐시된 쿼리를 사용할 수 있도록 React Query 공급자를 추가합니다.
+마지막으로, 모든 애플리케이션 컴포넌트가 캐시된 쿼리를 사용할 수 있도록 React Query 프로바이더를 추가합니다.
 
 ```tsx
         <App />
@@ -166,9 +172,9 @@ function App() {
   const connection = useConnection()
 ```
 
-[`useConnection`](https://wagmi.sh/react/api/hooks/useConnection)을 사용하여 주소 및 `chainId`와 같은 현재 연결과 관련된 정보를 가져옵니다.
+[`useConnection`](https://wagmi.sh/react/api/hooks/useConnection)를 사용하여 주소 및 `chainId`와 같은 현재 연결과 관련된 정보를 가져옵니다.
 
-관례상 React에서 `use...`로 불리는 함수는 [훅(hook)](https://www.w3schools.com/react/react_hooks.asp)입니다. 이러한 함수는 단순히 컴포넌트에 데이터를 반환하는 것뿐만 아니라, 해당 데이터가 변경될 때 컴포넌트가 다시 렌더링되도록(컴포넌트 함수가 다시 실행되고 그 출력이 HTML의 이전 출력을 대체하도록) 보장합니다.
+관례상 React에서 `use...`라고 불리는 함수는 [훅(hook)](https://www.w3schools.com/react/react_hooks.asp)입니다. 이러한 함수는 단순히 컴포넌트에 데이터를 반환하는 것뿐만 아니라, 해당 데이터가 변경될 때 컴포넌트가 다시 렌더링되도록(컴포넌트 함수가 다시 실행되고 그 출력이 HTML의 이전 출력을 대체하도록) 보장합니다.
 
 ```tsx
   const { connectors, connect, status, error } = useConnect()
@@ -202,7 +208,7 @@ React 훅인 [`useEffect`](https://react.dev/reference/react/useEffect)를 사�
     }
 ```
 
-연결되어 있지만 Sepolia 블록체인에 연결되어 있지 않은 경우, Sepolia로 전환합니다.
+연결되어 있지만 Sepolia 블록체인에 연결되어 있지 않은 경우 Sepolia로 전환합니다.
 
 ```tsx
   }, [connection.status, connection.chainId])
@@ -225,17 +231,16 @@ React 컴포넌트의 JSX는 _반드시_ 단일 HTML 컴포넌트를 반환해�
         addresses: {JSON.stringify(connection.addresses)}
         <br />
         chainId: {connection.chainId}
- 
-</div>
+      </div>
 ```
 
-현재 연결에 대한 정보를 제공합니다. JSX 내에서 `{<expression>}`은 표현식을 JavaScript로 평가하라는 의미입니다.
+현재 연결에 대한 정보를 제공합니다. JSX 내에서 `{<expression>}`는 표현식을 JavaScript로 평가함을 의미합니다.
 
 ```tsx
       {connection.status === 'connected' && (
 ```
 
-`{<condition> && <value>}` 구문은 "조건이 `true`이면 값으로 평가하고, 그렇지 않으면 `false`로 평가하라"는 의미입니다.
+`{<condition> && <value>}` 구문은 "조건이 `true`이면 해당 값으로 평가하고, 그렇지 않으면 `false`로 평가하라"는 의미입니다.
 
 이것은 JSX 내부에 if 문을 넣는 표준 방법입니다.
 
@@ -247,18 +252,17 @@ React 컴포넌트의 JSX는 _반드시_ 단일 HTML 컴포넌트를 반환해�
 
 JSX는 HTML보다 엄격한 XML 표준을 따릅니다. 태그에 해당하는 종료 태그가 없는 경우, 태그를 종료하기 위해 끝에 _반드시_ 슬래시(`/`)가 있어야 합니다.
 
-여기에는 두 개의 이러한 태그가 있습니다. (실제로 컨트랙트와 통신하는 HTML 코드를 포함하는) `<Greeter />`와 [수평선을 위한 `<hr />`](https://www.w3schools.com/tags/tag_hr.asp)입니다.
+여기에는 두 개의 이러한 태그가 있습니다. 하나는 `<Greeter />`(실제로 컨트랙트와 통신하는 HTML 코드를 포함함)이고, 다른 하나는 [수평선을 위한 `<hr />`](https://www.w3schools.com/tags/tag_hr.asp)입니다.
 
 ```tsx
-          <button type="button" onClick={disconnect}>
+          <button type="button" onClick={() => disconnect()}>
             Disconnect
           </button>
- 
-</div>
+        </div>
       )}
 ```
 
-사용자가 이 버튼을 클릭하면 `disconnect` 함수를 호출합니다.
+사용자가 이 버튼을 클릭하면 `disconnect` 함수를 호출합니다. 화살표 함수로 감싸는 이유는, 그렇게 하지 않으면 `onClick`이 클릭 이벤트를 `disconnect`의 매개변수로 전달하기 때문입니다.
 
 ```tsx
       {connection.status !== 'connected' && (
@@ -295,18 +299,17 @@ JSX에서는 "형제" 태그(동일한 부모에서 파생된 태그)가 서로 
 ```tsx
           <div>{status}</div>
           <div>{error?.message}</div>
- 
-</div>
+        </div>
       )}
 ```
 
-추가 정보를 제공합니다. `<variable>?.<field>` 표현식 구문은 JavaScript에게 변수가 정의되어 있으면 해당 필드로 평가하라고 지시합니다. 변수가 정의되어 있지 않으면 이 표현식은 `undefined`로 평가됩니다.
+추가 정보를 제공합니다. 표현식 구문 `<variable>?.<field>`는 변수가 정의되어 있으면 해당 필드로 평가하도록 JavaScript에 지시합니다. 변수가 정의되어 있지 않으면 이 표현식은 `undefined`로 평가됩니다.
 
 오류가 없을 때 `error.message` 표현식은 예외를 발생시킵니다. `error?.message`를 사용하면 이 문제를 피할 수 있습니다.
 
 #### `src/Greeter.tsx` {#greeter-tsx}
 
-이 파일에는 대부분의 UI 기능이 포함되어 있습니다. 일반적으로 여러 파일에 분산되어 있을 정의들이 포함되어 있지만, 튜토리얼의 목적상 성능이나 유지보수의 용이성보다는 처음 이해하기 쉽도록 프로그램이 최적화되어 있습니다.
+이 파일에는 대부분의 UI 기능이 포함되어 있습니다. 일반적으로 여러 파일에 분산되어 있을 정의들이 포함되어 있지만, 튜토리얼의 특성상 성능이나 유지보수의 용이성보다는 처음 이해하기 쉽도록 프로그램이 최적화되어 있습니다.
 
 ```tsx
 import {
@@ -314,7 +317,7 @@ import {
           useEffect,
        } from 'react'
 import {  useChainId,
-          useAccount,
+          useConnection,
           useReadContract,
           useWriteContract,
           useWatchContractEvent,
@@ -322,13 +325,13 @@ import {  useChainId,
        } from 'wagmi'
 ```
 
-이러한 라이브러리 함수를 사용합니다. 다시 말하지만, 이 함수들은 사용되는 곳 아래에 설명되어 있습니다.
+이러한 라이브러리 함수를 사용합니다. 다시 말하지만, 이 함수들은 사용되는 곳 아래에서 설명합니다.
 
 ```tsx
-import { AddressType } from 'abitype'
+import type { Address } from 'viem'
 ```
 
-[`abitype` 라이브러리](https://abitype.dev/)는 [`AddressType`](https://abitype.dev/config#addresstype)와 같은 다양한 이더리움 데이터 유형에 대한 TypeScript 정의를 제공합니다.
+[Viem 라이브러리](https://viem.sh/)는 [`Address`](https://viem.sh/docs/glossary/types#address)와 같은 다양한 이더리움 데이터 타입에 대한 TypeScript 정의를 제공합니다.
 
 ```tsx
 let greeterABI = [
@@ -339,17 +342,17 @@ let greeterABI = [
 ```
 
 `Greeter` 컨트랙트의 ABI입니다.
-컨트랙트와 UI를 동시에 개발하는 경우, 일반적으로 동일한 리포지토리에 넣고 Solidity 컴파일러가 생성한 ABI를 애플리케이션의 파일로 사용합니다. 하지만 여기서는 컨트랙트가 이미 개발되었고 변경되지 않으므로 이 작업이 필요하지 않습니다.
+컨트랙트와 UI를 동시에 개발하는 경우, 일반적으로 동일한 리포지토리에 넣고 Solidity 컴파일러가 생성한 ABI를 애플리케이션의 파일로 사용합니다. 하지만 여기서는 컨트랙트가 이미 개발되었고 변경되지 않으므로 그럴 필요가 없습니다.
 
-[`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions)를 사용하여 TypeScript에 이것이 _진짜_ 상수임을 알려줍니다. 일반적으로 JavaScript에서 `const x = {"a": 1}`를 지정하면 `x`의 값을 변경할 수 있으며, 단지 할당만 할 수 없을 뿐입니다.
+[`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions)를 사용하여 TypeScript에 이것이 _진짜_ 상수임을 알려줍니다. 일반적으로 JavaScript에서 `const x = {"a": 1}`를 지정하면 `x`의 값을 변경할 수 있으며, 단지 재할당만 불가능할 뿐입니다.
 
 ```tsx
 type AddressPerBlockchainType = {
-  [key: number]: AddressType
+  [key: number]: Address
 }
 ```
 
-TypeScript는 강력한 타입 언어입니다. 이 정의를 사용하여 여러 체인에 배포된 `Greeter` 컨트랙트의 주소를 지정합니다. 키는 숫자(chainId)이고 값은 `AddressType`(주소)입니다.
+TypeScript는 강력한 타입 언어입니다. 이 정의를 사용하여 여러 체인에 배포된 `Greeter` 컨트랙트의 주소를 지정합니다. 키는 숫자(chainId)이고 값은 `Address`입니다.
 
 ```tsx
 const contractAddrs : AddressPerBlockchainType = {
@@ -360,9 +363,9 @@ const contractAddrs : AddressPerBlockchainType = {
 
 [Sepolia](https://eth-sepolia.blockscout.com/address/0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA?tab=contract)에 있는 컨트랙트의 주소입니다.
 
-##### ``Timer`` 컴포넌트 {#timer-component}
+##### `Timer` 컴포넌트 {#timer-component}
 
-`Timer` 컴포넌트는 주어진 시간 이후의 초 수를 보여줍니다. 이는 사용성 측면에서 중요합니다. 사용자는 무언가를 할 때 즉각적인 반응을 기대합니다. 블록체인에서는 트랜잭션이 블록에 포함될 때까지 아무 일도 일어나지 않기 때문에 이것이 불가능한 경우가 많습니다. 한 가지 해결책은 사용자가 작업을 수행한 지 얼마나 지났는지 보여주어, 사용자가 소요되는 시간이 합리적인지 판단할 수 있게 하는 것입니다.
+`Timer` 컴포넌트는 주어진 시간 이후 경과된 초를 보여줍니다. 이는 사용성 측면에서 중요합니다. 사용자는 무언가를 할 때 즉각적인 반응을 기대합니다. 블록체인에서는 트랜잭션이 블록에 포함될 때까지 아무 일도 일어나지 않기 때문에 이것이 불가능한 경우가 많습니다. 한 가지 해결책은 사용자가 작업을 수행한 후 얼마나 시간이 지났는지 보여주어, 사용자가 소요되는 시간이 합리적인지 판단할 수 있게 하는 것입니다.
 
 ```tsx
 type TimerProps = {
@@ -370,7 +373,7 @@ type TimerProps = {
 }
 ```
 
-`Timer` 컴포넌트는 마지막 작업 시간인 `lastUpdate`라는 하나의 매개변수를 사용합니다.
+`Timer` 컴포넌트는 마지막 작업 시간인 `lastUpdate`라는 하나의 매개변수를 받습니다.
 
 ```tsx
 const Timer = ({ lastUpdate }: TimerProps) => {
@@ -386,7 +389,7 @@ const Timer = ({ lastUpdate }: TimerProps) => {
   }, [])
 ```
 
-[`setInterval`](https://www.w3schools.com/jsref/met_win_setinterval.asp) 함수를 사용하면 함수가 주기적으로 실행되도록 예약할 수 있습니다. 이 경우에는 매초 실행됩니다. 이 함수는 상태를 업데이트하기 위해 `setNow`를 호출하므로 `Timer` 컴포넌트가 다시 렌더링됩니다. 컴포넌트가 렌더링될 때마다 실행되는 것이 아니라 한 번만 실행되도록 빈 종속성 목록과 함께 [`useEffect`](https://react.dev/reference/react/useEffect) 안에 이를 래핑합니다.
+[`setInterval`](https://www.w3schools.com/jsref/met_win_setinterval.asp) 함수를 사용하면 함수가 주기적으로 실행되도록 예약할 수 있습니다. 이 경우에는 매초 실행됩니다. 이 함수는 상태를 업데이트하기 위해 `setNow`를 호출하므로 `Timer` 컴포넌트가 다시 렌더링됩니다. 컴포넌트가 렌더링될 때마다 실행되는 것이 아니라 한 번만 실행되도록 빈 의존성 목록과 함께 [`useEffect`](https://react.dev/reference/react/useEffect) 안에 이를 감쌉니다.
 
 ```tsx
   const secondsSinceUpdate = Math.floor(
@@ -399,34 +402,34 @@ const Timer = ({ lastUpdate }: TimerProps) => {
 }
 ```
 
-마지막 업데이트 이후의 초 수를 계산하여 반환합니다.
+마지막 업데이트 이후 경과된 초를 계산하여 반환합니다.
 
-##### ``Greeter`` 컴포넌트 {#greeter-component}
+##### `Greeter` 컴포넌트 {#greeter-component}
 
 ```tsx
 const Greeter = () => {
 ```
 
-마지막으로 컴포넌트를 정의합니다.
+마침내 컴포넌트를 정의하게 되었습니다.
 
 ```tsx
   const chainId = useChainId()
-  const account = useAccount()
+  const account = useConnection()
 ```
 
-[Wagmi](https://wagmi.sh/)에서 제공하는, 우리가 사용 중인 체인과 계정에 대한 정보입니다. 이것은 훅(`use...`)이므로 이 정보가 변경될 때마다 컴포넌트가 다시 렌더링됩니다.
+[Wagmi](https://wagmi.sh/)([`useChainId`](https://wagmi.sh/react/api/hooks/useChainId) 및 [`useConnection`](https://wagmi.sh/react/api/hooks/useConnection))에서 제공하는, 우리가 사용 중인 체인 및 계정에 대한 정보입니다. 이것은 훅(`use...`)이므로 이 정보가 변경될 때마다 컴포넌트가 다시 렌더링됩니다.
 
 ```tsx
-  const greeterAddr = chainId && contractAddrs[chainId] 
+  const greeterAddr: Address | undefined = contractAddrs[chainId]
 ```
 
-Greeter 컨트랙트의 주소입니다. 체인 정보가 없거나 해당 컨트랙트가 없는 체인에 있는 경우 `undefined`가 됩니다.
+Greeter 컨트랙트의 주소이며, 해당 컨트랙트가 없는 체인에 있는 경우 `undefined`가 됩니다.
 
 ```tsx
   const readResults = useReadContract({
     address: greeterAddr,
     abi: greeterABI,
-    functionName: "greet", // 인자 없음
+    functionName: "greet", // 인수 없음
   })
 ```
 
@@ -445,13 +448,13 @@ React의 [`useState` 훅](https://www.w3schools.com/react/react_usestate.asp)을
 1. 상태 변수의 현재 값.
 2. 필요할 때 상태 변수를 수정하는 함수. 이것은 훅이므로 호출될 때마다 컴포넌트가 다시 렌더링됩니다.
 
-이 경우 사용자가 설정하려는 새로운 인사말에 상태 변수를 사용하고 있습니다.
+이 경우, 사용자가 설정하려는 새로운 인사말을 위해 상태 변수를 사용하고 있습니다.
 
 ```tsx
   const [ lastSetterAddress, setLastSetterAddress ] = useState("")
 ```
 
-여러 사용자가 동시에 동일한 컨트랙트를 사용하는 경우 서로의 인사말을 덮어쓸 수 있습니다. 이는 사용자에게 애플리케이션이 오작동하는 것처럼 보일 수 있습니다. 애플리케이션이 마지막으로 인사말을 설정한 사람을 보여준다면, 사용자는 다른 사람이 설정했음을 알게 되고 애플리케이션이 올바르게 작동하고 있음을 이해할 것입니다.
+여러 사용자가 동시에 동일한 컨트랙트를 사용하는 경우 서로의 인사말을 덮어쓸 수 있습니다. 이는 사용자에게 애플리케이션이 오작동하는 것처럼 보일 수 있습니다. 애플리케이션이 마지막으로 인사말을 설정한 사람을 보여준다면, 사용자는 다른 사람이 설정했다는 것을 알게 되고 애플리케이션이 올바르게 작동하고 있음을 이해할 것입니다.
 
 ```tsx
   const [ status, setStatus ] = useState("")
@@ -485,19 +488,21 @@ React의 [`useState` 훅](https://www.w3schools.com/react/react_usestate.asp)을
     enabled: !!greeterAddr,
 ```
 
-`!!<value>`는 값이 `false`이거나 `undefined`, `0`, 빈 문자열과 같이 거짓으로 평가되는 값인 경우 전체 표현식이 `false`가 됨을 의미합니다. 다른 모든 값에 대해서는 `true`입니다. 이는 값을 부울(boolean)로 변환하는 방법입니다. 왜냐하면 `greeterAddr`가 없으면 이벤트를 수신하고 싶지 않기 때문입니다.
+`!!<value>`는 값이 `false`이거나 `undefined`, `0`, 빈 문자열과 같이 거짓으로 평가되는 값인 경우 전체 표현식이 `false`가 됨을 의미합니다. 다른 모든 값에 대해서는 `true`입니다. 이는 값을 불리언으로 변환하는 방법인데, `greeterAddr`가 없으면 이벤트를 수신하고 싶지 않기 때문입니다.
 
 ```tsx
     onLogs: logs => {
-      const greetingFromContract = logs[0].args.greeting
+      const greetingFromContract = logs[0].args.greeting ?? ""
       setCurrentGreeting(greetingFromContract)
-      setLastSetterAddress(logs[0].args.sender)
+      setLastSetterAddress(logs[0].args.sender ?? "")
       updateStatus("Greeting updated by event")
     },
   })
 ```
 
-로그가 보이면(새 이벤트가 발생할 때 나타남) 인사말이 수정되었음을 의미합니다. 이 경우 `currentGreeting` 및 `lastSetterAddress`를 새 값으로 업데이트할 수 있습니다. 또한 상태 표시도 업데이트하고자 합니다.
+로그를 볼 때(새 이벤트를 볼 때 발생함) 인사말이 수정되었음을 의미합니다. 이 경우 `currentGreeting` 및 `lastSetterAddress`를 새 값으로 업데이트할 수 있습니다. 또한 상태 표시도 업데이트하고자 합니다.
+
+ABI가 `as const`로 선언되었기 때문에 Wagmi는 이벤트 필드의 타입을 알고 있습니다. 또한 로그에 해당 필드가 포함되지 않을 수도 있다는 것을 알고 있으므로 그 타입은 `string | undefined`입니다. `??` 연산자([널 병합(nullish coalescing)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing))는 `undefined`를 빈 문자열로 대체합니다.
 
 ```tsx
   const updateStatus = (newStatus: string) => {
@@ -512,17 +517,17 @@ React의 [`useState` 훅](https://www.w3schools.com/react/react_usestate.asp)을
 2. 마지막 상태 업데이트 시간(`statusTime`)을 현재로 업데이트.
 
 ```tsx
-  const greetingChange = (evt) =>
+  const greetingChange = (evt: React.ChangeEvent<HTMLInputElement>) =>
     setNewGreeting(evt.target.value)
 ```
 
-이것은 새 인사말 입력 필드의 변경 사항에 대한 이벤트 핸들러입니다. `evt` 매개변수의 타입을 지정할 수도 있지만, TypeScript는 타입 선택적 언어입니다. 이 함수는 HTML 이벤트 핸들러에서 한 번만 호출되므로 굳이 필요하지 않다고 생각합니다.
+이것은 새 인사말 입력 필드의 변경 사항에 대한 이벤트 핸들러입니다. `evt` 매개변수는 `<input>` 요소의 [변경 이벤트](https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable)입니다. 프로젝트의 `tsconfig.json`가 엄격 모드를 활성화하므로 TypeScript는 타입을 지정하도록 요구합니다.
 
 ```tsx
   const { writeContractAsync } = useWriteContract()
 ```
 
-컨트랙트에 쓰는 함수입니다. [`writeContracts`](https://wagmi.sh/core/api/actions/writeContracts#writecontracts)와 유사하지만 더 나은 상태 업데이트를 가능하게 합니다.
+[`useWriteContract` 훅](https://wagmi.sh/react/api/hooks/useWriteContract)에서 가져온, 컨트랙트에 쓰는 함수입니다. `writeContract`와 달리 `writeContractAsync`는 프로미스를 반환하므로, 이를 `await`하고 트랜잭션이 전송될 때 상태를 업데이트할 수 있습니다. (Wagmi 3에서는 동일한 함수를 `mutateAsync`로도 사용할 수 있습니다.)
 
 ```tsx
   const simulation = useSimulateContract({
@@ -536,15 +541,15 @@ React의 [`useState` 훅](https://www.w3schools.com/react/react_usestate.asp)을
 
 클라이언트 관점에서 블록체인 트랜잭션을 제출하는 과정은 다음과 같습니다.
 
-1. [`eth_estimateGas`](https://docs.alchemy.com/reference/eth-estimategas)를 사용하여 블록체인의 노드에 트랜잭션을 전송합니다.
+1. [`eth_estimateGas`](/developers/docs/apis/json-rpc/#eth-estimategas)를 사용하여 블록체인의 노드에 트랜잭션을 전송합니다.
 2. 노드의 응답을 기다립니다.
-3. 응답을 받으면 사용자에게 지갑을 통해 트랜잭션에 서명하도록 요청합니다. 사용자가 서명하기 전에 트랜잭션의 가스 비용을 확인해야 하므로 이 단계는 _반드시_ 노드 응답을 받은 후에 이루어져야 합니다.
-4. 사용자의 승인을 기다립니다.
-5. 이번에는 [`eth_sendRawTransaction`](https://docs.alchemy.com/reference/eth-sendrawtransaction)를 사용하여 트랜잭션을 다시 전송합니다.
+3. 응답을 받으면 사용자에게 지갑을 통해 트랜잭션에 서명하기를 요청합니다. 이 단계는 노드 응답을 받은 후에 _반드시_ 이루어져야 하는데, 사용자가 서명하기 전에 트랜잭션의 가스 비용을 확인해야 하기 때문입니다.
+4. 사용자가 승인하기를 기다립니다.
+5. 이번에는 [`eth_sendRawTransaction`](/developers/docs/apis/json-rpc/#eth-sendrawtransaction)를 사용하여 트랜잭션을 다시 전송합니다.
 
-2단계는 인지할 수 있을 정도의 시간이 걸릴 가능성이 높으며, 이 시간 동안 사용자는 자신의 명령이 사용자 인터페이스에 제대로 접수되었는지, 왜 아직 트랜잭션 서명 요청이 오지 않는지 궁금해할 수 있습니다. 이는 좋지 않은 사용자 경험(UX)을 초래합니다.
+2단계는 인지할 수 있을 정도의 시간이 걸릴 가능성이 높으며, 이 동안 사용자는 자신의 명령이 사용자 인터페이스에 수신되었는지, 왜 아직 트랜잭션에 서명하기를 요청받지 않는지 궁금해할 수 있습니다. 이는 좋지 않은 사용자 경험(UX)을 만듭니다.
 
-한 가지 해결책은 매개변수가 변경될 때마다 `eth_estimateGas`를 전송하는 것입니다. 그러면 사용자가 실제로 트랜잭션을 전송하고자 할 때(이 경우 **Update greeting**을 누름으로써) 가스 비용을 이미 알고 있으므로 사용자는 즉시 지갑 페이지를 볼 수 있습니다.
+한 가지 해결책은 매개변수가 변경될 때마다 `eth_estimateGas`를 보내는 것입니다. 그러면 사용자가 실제로 트랜잭션을 전송하고자 할 때(이 경우 <strong>Update greeting</strong>을 누름으로써) 가스 비용이 이미 알려져 있으므로 사용자는 즉시 지갑 페이지를 볼 수 있습니다.
 
 ```tsx
   return (
@@ -568,7 +573,7 @@ React의 [`useState` 훅](https://www.w3schools.com/react/react_usestate.asp)을
       )}
 ```
 
-마지막으로 인사말을 설정한 사람을 알고 있다면 해당 정보를 표시합니다. `Greeter`는 이 정보를 추적하지 않으며, `SetGreeting` 이벤트를 되돌아보고 싶지 않으므로 애플리케이션이 실행되는 동안 인사말이 변경될 때만 이 정보를 가져옵니다.
+마지막으로 인사말을 설정한 사람을 알고 있다면 해당 정보를 표시합니다. `Greeter`는 이 정보를 추적하지 않으며, `SetGreeting` 이벤트를 되돌아보고 싶지 않으므로 실행 중에 인사말이 변경될 때만 이 정보를 가져옵니다.
 
 ```tsx
       <hr />      
@@ -579,10 +584,10 @@ React의 [`useState` 훅](https://www.w3schools.com/react/react_usestate.asp)을
       <br />
 ```
 
-사용자가 새 인사말을 설정할 수 있는 입력 텍스트 필드입니다. 사용자가 키를 누를 때마다 `greetingChange`를 호출하고, 이는 다시 `setNewGreeting`를 호출합니다. `setNewGreeting`는 `useState`에서 오기 때문에 `Greeter` 컴포넌트가 다시 렌더링됩니다. 이는 다음을 의미합니다.
+사용자가 새 인사말을 설정할 수 있는 입력 텍스트 필드입니다. 사용자가 키를 누를 때마다 `greetingChange`를 호출하고, 이는 `setNewGreeting`를 호출합니다. `setNewGreeting`는 `useState`에서 왔으므로 `Greeter` 컴포넌트가 다시 렌더링됩니다. 이는 다음을 의미합니다.
 
 - 새 인사말의 값을 유지하려면 `value`를 지정해야 합니다. 그렇지 않으면 기본값인 빈 문자열로 되돌아가기 때문입니다.
-- `simulation` 또한 `newGreeting`가 변경될 때마다 업데이트되므로 올바른 인사말로 시뮬레이션을 얻을 수 있습니다. 가스 비용은 콜 데이터의 크기에 따라 달라지고, 이는 문자열의 길이에 따라 달라지므로 이 부분은 중요할 수 있습니다.
+- `simulation` 역시 `newGreeting`가 변경될 때마다 업데이트되며, 이는 올바른 인사말로 시뮬레이션을 얻게 됨을 의미합니다. 가스 비용은 콜 데이터의 크기에 따라 달라지고, 이는 문자열의 길이에 따라 달라지므로 이 점이 중요할 수 있습니다.
 
 ```tsx
       <button disabled={!simulation.data}
@@ -598,7 +603,7 @@ React의 [`useState` 훅](https://www.w3schools.com/react/react_usestate.asp)을
 상태를 업데이트합니다. 이 시점에서 사용자는 지갑에서 확인해야 합니다.
 
 ```tsx
-          await writeContractAsync(simulation.data.request)
+          await writeContractAsync(simulation.data!.request)
           updateStatus("Transaction sent, waiting for greeting to change...")
         }}
       >
@@ -607,7 +612,9 @@ React의 [`useState` 훅](https://www.w3schools.com/react/react_usestate.asp)을
 
 ```
 
-`writeContractAsync`는 트랜잭션이 실제로 전송된 후에만 반환됩니다. 이를 통해 트랜잭션이 블록체인에 포함되기 위해 얼마나 기다렸는지 사용자에게 보여줄 수 있습니다.
+버튼은 `simulation.data`가 존재할 때만 활성화되지만 TypeScript는 이를 알 수 없습니다. 느낌표는 TypeScript에 `simulation.data`가 여기에 정의되어 있음을 알려줍니다.
+
+`writeContractAsync`는 트랜잭션이 실제로 전송된 후에만 반환됩니다. 이를 통해 트랜잭션이 블록체인에 포함되기 위해 얼마나 오래 대기하고 있는지 사용자에게 보여줄 수 있습니다.
 
 ```tsx
       <h4>Status: {status}</h4>
@@ -630,7 +637,7 @@ export {Greeter}
 마지막으로 Wagmi와 관련된 다양한 정의가 `src/wagmi.ts`에 있습니다. 대부분 변경할 필요가 없는 보일러플레이트이므로 여기서 모든 것을 설명하지는 않겠습니다.
 
 ```ts
-import { http, webSocket, createConfig, fallback } from 'wagmi'
+import { http, createConfig } from 'wagmi'
 import { sepolia } from 'wagmi/chains'
 import { injected } from 'wagmi/connectors'
 
@@ -712,7 +719,7 @@ Viem과 함께 제공되는 기본 HTTP 엔드포인트로 충분합니다. 다�
           })
           ```
 
-2.  `src/App.tsx`를 편집하여 Sepolia로의 자동 전환을 주석 처리합니다. 프로덕션 시스템에서는 지원하는 각 블록체인에 대한 링크가 있는 버튼을 표시하는 것이 좋습니다.
+2.  `src/App.tsx`를 편집하여 Sepolia로의 자동 전환을 주석 처리합니다. 프로덕션 시스템에서는 지원하는 각 블록체인에 대한 링크가 있는 버튼을 표시할 것입니다.
 
     ```ts
     /*
@@ -734,7 +741,7 @@ Viem과 함께 제공되는 기본 HTTP 엔드포인트로 충분합니다. 다�
       11155420: "0x4dd85791923E9294E934271522f63875EAe5806f",
 
       // Sepolia
-      11155111: "0x7143d5c190F048C8d19fe325b748b081903E3BF0",
+      11155111: "0xC87506C66c7896366b9E988FE0aA5B6dDE77CFfA",
     }
     ```
 
@@ -742,11 +749,11 @@ Viem과 함께 제공되는 기본 HTTP 엔드포인트로 충분합니다. 다�
 
     A. [ChainList](https://chainlist.org/chain/11155420?testnets=true)로 이동하여 표 오른쪽에 있는 버튼 중 하나를 클릭하여 지갑에 체인을 추가합니다.
 
-    B. 애플리케이션에서 **Disconnect**를 클릭한 다음 다시 연결하여 블록체인을 변경합니다. 이를 처리하는 더 좋은 방법이 있지만 애플리케이션을 변경해야 합니다.
+    B. 애플리케이션에서 <strong>Disconnect</strong>를 클릭한 다음 다시 연결하여 블록체인을 변경합니다. 이를 처리하는 더 좋은 방법이 있지만 애플리케이션을 변경해야 합니다.
 
 ## 결론 {#conclusion}
 
-물론 여러분은 `Greeter`를 위한 사용자 인터페이스를 제공하는 데는 큰 관심이 없을 것입니다. 여러분은 자신의 컨트랙트를 위한 사용자 인터페이스를 만들고 싶을 것입니다. 자신만의 애플리케이션을 만들려면 다음 단계를 실행하세요.
+물론 여러분은 `Greeter`를 위한 사용자 인터페이스를 제공하는 데는 별로 관심이 없을 것입니다. 여러분은 자신의 컨트랙트를 위한 사용자 인터페이스를 만들고 싶을 것입니다. 자신만의 애플리케이션을 만들려면 다음 단계를 실행하세요.
 
 1. Wagmi 애플리케이션을 생성하도록 지정합니다.
 
@@ -762,6 +769,6 @@ Viem과 함께 제공되는 기본 HTTP 엔드포인트로 충분합니다. 다�
 
 5. **Vite** 변형을 선택합니다.
 
-이제 여러분의 컨트랙트를 전 세계에서 사용할 수 있도록 만들어 보세요.
+이제 전 세계 사람들이 여러분의 컨트랙트를 사용할 수 있도록 만들어 보세요.
 
-[제 작업물은 여기에서 더 볼 수 있습니다](https://cryptodocguy.pro/).
+[제 다른 작업물은 여기에서 확인하세요](https://cryptodocguy.pro/).

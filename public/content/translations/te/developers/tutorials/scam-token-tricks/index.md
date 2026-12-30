@@ -88,7 +88,7 @@ contract WrappedArbitrum is Context, IERC20 {
 
 ### నకిలీ `_transfer` ఫంక్షన్ {#the-fake-transfer-function}
 
-[అంతర్గత `_transfer` ఫంక్షన్‌ను](/developers/tutorials/erc20-annotated-code/#the-_transfer-function-_transfer) ఉపయోగించి వాస్తవ బదిలీలు జరగడం ప్రామాణికం.
+[అంతర్గత `_transfer` ఫంక్షన్‌ను](/developers/tutorials/erc20-annotated-code/#transfer) ఉపయోగించి వాస్తవ బదిలీలు జరగడం ప్రామాణికం.
 
 `wARB`లో ఈ ఫంక్షన్ దాదాపు చట్టబద్ధమైనదిగా కనిపిస్తుంది:
 
@@ -240,7 +240,7 @@ ERC-20 కాంట్రాక్ట్‌లు అనుమతి మొత�
 
 #### `mount` ఫంక్షన్ {#the-mount-function}
 
-ఇది [ప్రామాణికంలో](https://eips.ethereum.org/EIPS/eip-20) పేర్కొనబడనప్పటికీ, సాధారణంగా కొత్త టోకెన్‌లను సృష్టించే ఫంక్షన్‌ను [`mint`](/developers/tutorials/erc20-annotated-code/#the-_mint-and-_burn-functions-_mint-and-_burn) అని పిలుస్తారు.
+ఇది [ప్రామాణికంలో](https://eips.ethereum.org/EIPS/eip-20) పేర్కొనబడనప్పటికీ, సాధారణంగా కొత్త టోకెన్‌లను సృష్టించే ఫంక్షన్‌ను [`mint`](/developers/tutorials/erc20-annotated-code/#mint-and-burn) అని పిలుస్తారు.
 
 మనం `wARB` కన్స్ట్రక్టర్‌లో చూస్తే, టైమ్ మింట్ ఫంక్షన్ ఏదో కారణం చేత `mount`గా పేరు మార్చబడిందని మనం చూస్తాము మరియు సామర్థ్యం కోసం మొత్తం మొత్తానికి ఒకసారి కాకుండా, ప్రారంభ సరఫరాలో ఐదవ వంతుతో ఐదుసార్లు పిలువబడుతుంది.
 

@@ -30,7 +30,7 @@ lang: zh-tw
 2. 按鈕
 3. 詳細資訊面板
 
-![Generic DEX UI, showing the three main elements](./1.png)
+![通用的 DEX UI，顯示三個主要元素](./1.png)
 
 
 ## 變化形式 {#variations}
@@ -49,13 +49,13 @@ lang: zh-tw
 
 去中心化交易所通常會在上方一列和下方一列顯示額外的詳細資訊，儘管這可以有不同的配置。
 
-![Input row, with a details row above and below](./2.png)
+![輸入列，上方和下方各有一個詳細資訊列](./2.png)
 
 ## 變化形式 {#variations2}
 
 這裡顯示了兩種 UI 變化形式；一種沒有任何邊框，創造了非常開放的設計，另一種輸入列有邊框，將焦點集中在該元素上。
 
-![Two UI variations of the main form](./3.png)
+![主表單的兩種 UI 變化形式](./3.png)
 
 這個基本結構允許在設計中顯示**四個關鍵資訊**：每個角落一個。如果只有一個頂部/底部列，那麼就只有兩個位置。
 
@@ -78,7 +78,7 @@ lang: zh-tw
 - 盡可能保持極簡，或者；
 - 將其隱藏在手風琴式折疊面板中
 
-![Details shown in the corners of that main form](./4.png)
+![顯示在該主表單角落的詳細資訊](./4.png)
 
 ## 應包含的額外資訊 {#extra-info-to-include}
 
@@ -103,13 +103,13 @@ lang: zh-tw
 
 許多使用者（尤其是兌換小額的使用者）不會在意這些細節；他們只會輸入一個數字並點擊兌換。
 
-![Some details show the same thing](./5.png)
+![某些詳細資訊顯示相同的內容](./5.png)
 
 確切顯示哪些詳細資訊將取決於你的受眾以及你希望應用程式呈現的感覺。
 
 如果你確實在詳細資訊面板中包含了滑價容忍度，你也應該讓它可以直接從這裡編輯。這是一個「加速器」的好例子；這是一個巧妙的 UX 技巧，可以加快有經驗使用者的流程，而不會影響應用程式的整體易用性。
 
-![Slippage can be controlled from the details panel](./6.png)
+![可以從詳細資訊面板控制滑價](./6.png)
 
 仔細思考的不應只是一個畫面上的特定資訊，而是整個流程，這是一個好主意：
 在主表單中輸入數字 → 瀏覽詳細資訊 → 點擊進入預覽畫面（如果你有預覽畫面的話）。 
@@ -147,17 +147,17 @@ lang: zh-tw
 
 看看下面的範例，了解你可以用哪些不同的方式將它們組合在一起：
 
-![3 rows in a filled style](./7.png)
+![填滿樣式的 3 列](./7.png)
 
-![3 rows in a outlined style](./8.png)
+![外框樣式的 3 列](./8.png)
 
-![2 rows in an empty style](./9.png)
+![空白樣式的 2 列](./9.png)
 
-![3 rows in an outlined style, with a details panel](./10.png)
+![外框樣式的 3 列，帶有詳細資訊面板](./10.png)
 
-![3 rows with the input row in an outlined style](./11.png)
+![3 列，其中輸入列為外框樣式](./11.png)
 
-![2 rows in a filled style](./12.png)
+![填滿樣式的 2 列](./12.png)
 
 ## 但是代幣應該放在哪一側？ {#but-which-side-should-the-token-go-on}
 
@@ -169,7 +169,7 @@ lang: zh-tw
 
 對一般使用者來說——尤其是從左到右、從上到下閱讀的人——代幣在右側可能感覺更自然。
 
-![A UI with tokens on the left](./13.png)
+![代幣在左側的 UI](./13.png)
 
 將代幣放在左側，所有數字放在右側，看起來具有令人愉悅的對稱性，這是一個優點，但這種佈局還有另一個缺點。
 
@@ -181,9 +181,9 @@ lang: zh-tw
 
 不要為授權設置獨立的按鈕。也不要為授權設置獨立的點擊動作。使用者想要兌換，所以只需在按鈕上寫「兌換」，並將授權作為第一步啟動。互動視窗可以使用步驟指示器顯示進度，或者顯示簡單的「交易 1/2 - 授權中」通知。
 
-![A UI with separate buttons for approve and swap](./14.png)
+![具有獨立授權和兌換按鈕的 UI](./14.png)
 
-![A UI with one button that says approve](./15.png)
+![只有一個顯示授權按鈕的 UI](./15.png)
 
 ### 作為情境說明的按鈕 {#button-as-contextual-help}
 
@@ -199,9 +199,9 @@ lang: zh-tw
 
 按鈕也可以**對應到需要執行的動作**。例如，如果使用者因為在錯誤的網路上而無法兌換，按鈕應該顯示「切換到以太坊」，當使用者點擊按鈕時，它應該將網路切換到以太坊。這顯著加快了使用者流程。
 
-![Key actions being initiated from the main CTA](./16.png)
+![從主要 CTA 啟動的關鍵動作](./16.png)
 
-![Error message shown within the main CTA](./17.png)
+![在主要 CTA 中顯示的錯誤訊息](./17.png)
 
 ## 使用這個 Figma 檔案建立你自己的設計 {#build-your-own-with-this-figma-file}
 

@@ -31,7 +31,7 @@ SAML là một Giao thức tập trung. Một nhà cung cấp dịch vụ (SP) c
 
 Ví dụ: SP có thể là một đại lý du lịch cung cấp dịch vụ du lịch cho các công ty và IdP có thể là trang web nội bộ của một công ty. Khi nhân viên cần đặt chuyến công tác, đại lý du lịch sẽ gửi họ đi xác thực bởi công ty trước khi thực sự cho phép họ đặt chuyến đi.
 
-![Step by step SAML process](./fig-01-saml.png)
+![Quy trình SAML từng bước](./fig-01-saml.png)
 
 Đây là cách ba thực thể: trình duyệt, SP và IdP, đàm phán để cấp quyền truy cập. SP không cần biết trước bất kỳ điều gì về người dùng đang sử dụng trình duyệt, chỉ cần tin tưởng IdP.
 
@@ -39,11 +39,11 @@ Ví dụ: SP có thể là một đại lý du lịch cung cấp dịch vụ du 
 
 Ethereum là một hệ thống phi tập trung. 
 
-![Ethereum logon](./fig-02-eth-logon.png)
+![Đăng nhập Ethereum](./fig-02-eth-logon.png)
 
 Người dùng có một khóa riêng tư (thường được lưu giữ trong một tiện ích mở rộng trình duyệt). Từ khóa riêng tư, bạn có thể tạo ra một khóa công khai và từ đó tạo ra một Địa chỉ 20 byte. Khi người dùng cần đăng nhập vào một hệ thống, họ được yêu cầu ký một thông điệp với một nonce (một giá trị sử dụng một lần). Máy chủ có thể xác minh chữ ký đã được tạo bởi Địa chỉ đó.
 
-![Getting extra data from attestations](./fig-03-eas-data.png)
+![Lấy dữ liệu bổ sung từ các chứng thực](./fig-03-eas-data.png)
 
 chữ ký chỉ xác minh Địa chỉ Ethereum. Để lấy các thuộc tính người dùng khác, bạn thường sử dụng các [chứng thực](https://attest.org/). Một chứng thực thường có các trường sau:
 
@@ -90,7 +90,7 @@ Bước đầu tiên là để một SAML SP và một SAML IdP giao tiếp vớ
 
 Dưới đây là những gì diễn ra, theo từng bước:
 
-![Normal SAML logon without Ethereum](./fig-04-saml-no-eth.png)
+![Đăng nhập SAML thông thường không có Ethereum](./fig-04-saml-no-eth.png)
 
 #### src/config.mts {#srcconfigmts}
 
@@ -497,7 +497,7 @@ Lưu ý rằng tại thời điểm này, chúng ta chưa biết cách lấy đ�
 
 Các thay đổi nằm ở các bước 4-5 trong biểu đồ trước đó.
 
-![SAML with an Ethereum signature](./fig-05-saml-w-signature.png)
+![SAML với chữ ký Ethereum](./fig-05-saml-w-signature.png)
 
 Tệp duy nhất chúng ta đã thay đổi là `idp.mts`. Dưới đây là các phần đã thay đổi.
 
@@ -762,7 +762,7 @@ Dù bằng cách nào, sau khi bạn thực hiện việc này, hãy duyệt đ�
 
 ### Giải thích chi tiết {#detailed-explanation-3}
 
-![Getting from Ethereum address to e-mail](./fig-06-saml-sig-n-email.png)
+![Chuyển từ Địa chỉ Ethereum sang email](./fig-06-saml-sig-n-email.png)
 
 Các bước mới là giao tiếp GraphQL, các bước 5.6 và 5.7.
 

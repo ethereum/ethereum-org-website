@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/merge/issuance/index.md",
-  "generatedAt": "2026-10-21T22:19:16.084Z",
-  "rootHash": "1ca42cf45882",
+  "generatedAt": "2026-12-20T15:23:52.468Z",
+  "rootHash": "e20a5566de7b",
   "tree": {
-    "contentHash": "bd3a08b9828c",
-    "anchorHash": "d87a23753b82",
+    "contentHash": "9658c0154523",
+    "anchorHash": "0d1aeecc9c43",
     "children": {
       "frontmatter:title": {
         "contentHash": "53b7490818a9",
@@ -240,8 +240,8 @@
         ]
       },
       "post-merge": {
-        "contentHash": "b7ee08293cd1",
-        "anchorHash": "2e0b4ba6d836",
+        "contentHash": "4152834af97e",
+        "anchorHash": "26d09eaf2332",
         "labelHash": "d99f7639a8f7",
         "children": {
           "_label": {
@@ -268,22 +268,62 @@
             ]
           },
           "cl-issuance-post-merge": {
-            "contentHash": "9aa6fcbb4106",
-            "anchorHash": "4b9f7d802648",
+            "contentHash": "ac25f4c82e72",
+            "anchorHash": "ec99fb4b65bb",
             "labelHash": "374f5150db65",
             "children": {
               "_label": {
                 "contentHash": "374f5150db65",
                 "anchorHash": "e3b0c44298fc"
               },
-              "prose:0": {
-                "contentHash": "b65d87f64e7f",
+              "prose:4": {
+                "contentHash": "eb1a4e0ae4cf",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "inline-code:0": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "b51c80e50d66"
+              },
+              "prose:5": {
+                "contentHash": "4e9b5330939b",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:1": {
+                "contentHash": "00f384b17c1b",
+                "anchorHash": "384f05f55011"
+              },
+              "prose:6": {
+                "contentHash": "df710a75ad78",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "inline-code:2": {
+                "contentHash": "e3b0c44298fc",
+                "anchorHash": "e6bdd4a65e4b"
+              },
+              "prose:7": {
+                "contentHash": "d962e91686b6",
+                "anchorHash": "e3b0c44298fc"
+              },
+              "link:3": {
+                "contentHash": "aeed35f9b942",
+                "anchorHash": "1ed3f3a8538b"
+              },
+              "prose:8": {
+                "contentHash": "78d41d44f3fb",
                 "anchorHash": "e3b0c44298fc"
               }
             },
             "childrenOrder": [
               "_label",
-              "prose:0"
+              "prose:4",
+              "inline-code:0",
+              "prose:5",
+              "link:1",
+              "prose:6",
+              "inline-code:2",
+              "prose:7",
+              "link:3",
+              "prose:8"
             ]
           },
           "post-merge-inflation-breakdown": {
@@ -702,5 +742,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "9c82bea6ad613e9a18800c759b53182ae5da2f03"
+  "sourceCommitSha": "0434b3a79565a46319c2450e3db22968335b18ce"
 }

@@ -47,7 +47,7 @@ O Tornado Cash é um contrato de mixagem de privacidade que quebra o vínculo on
 
 Isso parecia alarmante, e era. Então a proporção caiu. Novos retransmissores foram lançados explicitamente sem filtros, incluindo Ultra Sound e Agnostic, e os proponentes estavam livres para adicioná-los à sua configuração do MEV-Boost. Ninguém poderia forçar todos os proponentes a usar um retransmissor com filtro, então a proporção não poderia permanecer em seu pico. No início de 2023, estava abaixo de 50% e, durante o resto de 2023, variou entre 27% e 47%. A OFAC removeu o Tornado Cash da lista de sanções em março de 2025. O episódio continua sendo o teste de estresse de resistência à censura mais claro do Ethereum.
 
-O Ethereum também está movendo mais dessa garantia para o próprio protocolo. Uma atualização planejada chamada FOCIL (EIP-7805) adiciona listas de inclusão. Validadores selecionados aleatoriamente publicam transações que veem na mempool pública, e espera-se que o próximo bloco satisfaça essas listas. Se um bloco as ignorar, o resto da rede pode rejeitá-lo. Portanto, ninguém pode impedir seus usuários de usar seu aplicativo.
+O Ethereum também está trabalhando para mover mais dessa garantia para o próprio protocolo. Uma atualização proposta chamada FOCIL (EIP-7805) adicionaria listas de inclusão. Validadores selecionados aleatoriamente publicariam as transações que veem na mempool pública, e o próximo bloco teria que satisfazer essas listas. Se um bloco as ignorasse, o resto da rede poderia rejeitá-lo, para que ninguém pudesse impedir seus usuários de usar seu aplicativo.
 
 ## Não permissionado {#permissionless}
 

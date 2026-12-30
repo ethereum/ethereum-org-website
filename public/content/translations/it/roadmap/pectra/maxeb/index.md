@@ -30,11 +30,11 @@ Quando gestisci un validatore, hai un set di credenziali di prelievo. Queste pos
 
 1. Credenziali di prelievo di **Tipo 0**: se le credenziali di prelievo del tuo validatore iniziano con `0x00...`, hai depositato prima dell'hard fork Shapella e non hai ancora impostato un indirizzo di prelievo.
 
-![Type 0 withdrawal credential](./0x00-wd.png)
+![Credenziale di prelievo di Tipo 0](./0x00-wd.png)
 
 2. Credenziali di prelievo di **Tipo 1**: se le credenziali di prelievo del tuo validatore iniziano con `0x01...`, hai depositato dopo l'hard fork Shapella o hai già convertito le tue credenziali di **Tipo 0** in credenziali di **Tipo 1**.
 
- ![Type 1 withdrawal credential](./0x01-wd.png)
+ ![Credenziale di prelievo di Tipo 1](./0x01-wd.png)
 
 3. Credenziali di prelievo di **Tipo 2**: questo nuovo tipo di credenziale di prelievo inizierà con `0x02...` e sarà abilitato dopo Pectra. I validatori con credenziali di prelievo di **Tipo 2** sono talvolta chiamati "**validatori a capitalizzazione**" (compounding validators).
 
@@ -80,7 +80,7 @@ Il validatore deve...
 - non essere in uno stato di uscita (o aver subito slashing)
 - non avere prelievi attivati manualmente in sospeso (non si applica agli sweep automatici)
 
-![conversion illustration](./conversion.png)
+![Illustrazione della conversione](./conversion.png)
 
 ### Requisiti per il consolidamento {#requirements-for-consolidating}
 
@@ -95,7 +95,7 @@ Il validatore di destinazione deve
 - avere credenziali di prelievo di **Tipo 2**
 - non essere in uno stato di uscita.
 
-![consolidation illustration](./consolidation.png)
+![Illustrazione del consolidamento](./consolidation.png)
 
 ### La richiesta di consolidamento {#the-consolidation-request}
 

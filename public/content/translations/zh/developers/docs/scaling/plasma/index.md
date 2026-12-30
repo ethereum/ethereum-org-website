@@ -42,7 +42,7 @@ Plasma 假设以太坊主网不需要验证所有交易。相反，我们可以�
 
 默克尔根是能够压缩大量信息的密码学原语。默克尔根（在这种情况下也称为“区块根”）可以代表一个区块中的所有交易。默克尔根还使得验证一小段数据是否属于较大数据集变得更加容易。例如，用户可以生成一个[默克尔证明](/developers/tutorials/merkle-proofs-for-offline-data-integrity/#main-content)，以证明某笔交易包含在特定区块中。
 
-默克尔根对于向以太坊提供有关链下状态的信息非常重要。你可以将默克尔根视为“保存点”：运营商在说，“这是 Plasma 链在 x 时间点的状态，这是作为证明的默克尔根。”运营商使用默克尔根对 Plasma 链的_当前状态_做出承诺，这就是为什么它被称为“状态承诺”。
+默克尔根对于向以太坊提供有关链下状态的信息非常重要。你可以将默克尔根视为“保存点”：运营商在说，“这是 Plasma 链在 x 时间点的状态，这是作为证明的默克尔根。”运营商使用默克尔根对 Plasma 链的<em>当前状态</em>做出承诺，这就是为什么它被称为“状态承诺”。
 
 ### 进入和退出 {#entries-and-exits}
 
@@ -123,7 +123,7 @@ Plasma 链主要将交易数据存储在运营商处，并且**不在主网上�
 
 Plasma 框架的另一个问题是[无法支持以太坊智能合约的执行](https://ethresear.ch/t/why-smart-contracts-are-not-feasible-on-plasma/2598/4)。因此，Plasma 的大多数实现主要是为简单支付或 ERC-20 代币的交换而构建的。
 
-相反，乐观汇总兼容[以太坊虚拟机 (EVM)](/developers/docs/evm/)，并且可以运行以太坊原生的[智能合约](/developers/docs/smart-contracts/)，使其成为扩容[去中心化应用 (dapp)](/developers/docs/dapps/) 的有用且_安全_的解决方案。同样，目前正在计划[创建 EVM 的零知识实现 (zkEVM)](https://ethresear.ch/t/a-zk-evm-specification/11549)，这将允许 ZK 汇总处理任意逻辑并执行智能合约。
+相反，乐观汇总兼容[以太坊虚拟机 (EVM)](/developers/docs/evm/)，并且可以运行以太坊原生的[智能合约](/developers/docs/smart-contracts/)，使其成为扩容[去中心化应用 (dapp)](/developers/docs/dapps/) 的有用且<em>安全</em>的解决方案。同样，目前正在计划[创建 EVM 的零知识实现 (zkEVM)](https://ethresear.ch/t/a-zk-evm-specification/11549)，这将允许 ZK 汇总处理任意逻辑并执行智能合约。
 
 ### 数据不可用 {#data-unavailability}
 

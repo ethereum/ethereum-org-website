@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test"
 
-import { truncateDescription } from "@/lib/utils/metadata"
+import {
+  truncateDescription,
+  withMarkdownAlternate,
+} from "@/lib/utils/metadata"
 
 test.describe("truncateDescription", () => {
   test("keeps short text as is", () => {
@@ -22,4 +25,28 @@ test.describe("truncateDescription", () => {
     const text = "以".repeat(200)
     expect(truncateDescription(text)).toBe(`${"以".repeat(160)}...`)
   })
+})
+
+test("Markdown discovery preserves canonical and language links", () => {
+  const languages = {
+    "x-default": "https://ethereum.org/nft/",
+    es: "https://ethereum.org/es/nft/",
+  }
+  for (const [canonical, markdown] of [
+    [languages["x-default"], "https://ethereum.org/nft.md"],
+    [languages.es, "https://ethereum.org/es/nft.md"],
+  ]) {
+    const metadata = withMarkdownAlternate({
+      alternates: { canonical, languages },
+    })
+    expect(metadata.alternates).toEqual({
+      canonical,
+      languages,
+      types: { "text/markdown": markdown },
+    })
+  }
+})
+
+test("pages without a canonical get no guessed Markdown URL", () => {
+  expect(withMarkdownAlternate({ title: "Page" })).toEqual({ title: "Page" })
 })
