@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/latest/building-on-ethereum-in-2026/index.md",
-  "generatedAt": "2026-12-11T10:12:53.035Z",
-  "rootHash": "68688e21d714",
+  "generatedAt": "2026-12-30T14:46:41.130Z",
+  "rootHash": "3ee341773312",
   "tree": {
-    "contentHash": "53057516ff15",
-    "anchorHash": "33aaf303ec14",
+    "contentHash": "7375ae7435db",
+    "anchorHash": "c23519eff262",
     "children": {
       "frontmatter:title": {
         "contentHash": "32e25300411b",
@@ -218,8 +218,8 @@
         ]
       },
       "whats-next": {
-        "contentHash": "201e9cb5d4e5",
-        "anchorHash": "07bc8f07c0b3",
+        "contentHash": "b1d8932dfa71",
+        "anchorHash": "d62fb8fa0bec",
         "labelHash": "8cfb34cea155",
         "children": {
           "_label": {
@@ -227,23 +227,23 @@
             "anchorHash": "e3b0c44298fc"
           },
           "prose:3": {
-            "contentHash": "f893709013ae",
+            "contentHash": "d2fd96d6dd48",
             "anchorHash": "e3b0c44298fc"
           },
           "link:0": {
-            "contentHash": "71e362a11627",
-            "anchorHash": "cb9501741aff"
+            "contentHash": "58efa6858e5c",
+            "anchorHash": "932587649fdb"
           },
           "prose:4": {
-            "contentHash": "535fb14308d0",
+            "contentHash": "98dba7626e48",
             "anchorHash": "e3b0c44298fc"
           },
           "link:1": {
-            "contentHash": "72bdb517afef",
-            "anchorHash": "54e7ad503c0f"
+            "contentHash": "c7344399d2f7",
+            "anchorHash": "46437e7becb8"
           },
           "prose:5": {
-            "contentHash": "0a4b37ef22bb",
+            "contentHash": "796102682748",
             "anchorHash": "e3b0c44298fc"
           },
           "link:2": {
@@ -251,7 +251,7 @@
             "anchorHash": "fcf744d2d284"
           },
           "prose:6": {
-            "contentHash": "dc452b701cff",
+            "contentHash": "6e740dc940e6",
             "anchorHash": "e3b0c44298fc"
           }
         },
@@ -286,8 +286,8 @@
         ]
       },
       "further-reading": {
-        "contentHash": "0f85d30f0f7f",
-        "anchorHash": "cf258d4afa89",
+        "contentHash": "8ccd26ddea10",
+        "anchorHash": "32a2cf56c1d2",
         "labelHash": "4082f515b2f4",
         "children": {
           "_label": {
@@ -371,8 +371,8 @@
             "anchorHash": "e3b0c44298fc"
           },
           "link:9": {
-            "contentHash": "076187459e42",
-            "anchorHash": "54e7ad503c0f"
+            "contentHash": "7b94a3a5402e",
+            "anchorHash": "b1010733cd17"
           },
           "prose:23": {
             "contentHash": "3973e022e932",
@@ -455,5 +455,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "8e9801f42c2acf67a55a23547e1bc88fd4fd05c3"
+  "sourceCommitSha": "20e8450d9adf21c429993ad2aae9a67c24741bf1"
 }

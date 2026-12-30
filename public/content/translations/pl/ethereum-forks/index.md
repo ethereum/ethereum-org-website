@@ -29,7 +29,7 @@ Od 2021 roku aktualizacje **warstwy wykonawczej** są nazywane od nazw miast [po
 | Nazwa aktualizacji | Rok Devcon(nect) | Numer Devcon | Data aktualizacji |
 | -------------- | ----------------- | ------------- | ------------ |
 | Berlin         | 2014              | 0             | 15 kwi 2021 |
-| London         | 2015              | I             | 5 sie 2021  |
+| Londyn         | 2015              | I             | 5 sie 2021  |
 | Szanghaj       | 2016              | II            | 12 kwi 2023 |
 | Cancun         | 2017              | III           | 13 mar 2024 |
 | Praga          | 2018              | IV            | 7 maj 2025  |
@@ -56,8 +56,9 @@ Od uruchomienia [Beacon Chain](/glossary/#beacon-chain), aktualizacje **warstwy 
 | [Fulu](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | 3 gru 2025  |
 | [**Gloas**](https://en.wikipedia.org/wiki/WASP-13)        | Do ustalenia - Następna |
 | [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | Do ustalenia |
+| [_Izar_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | Do ustalenia |
 
-**Nazewnictwo łączone**
+**Nazewnictwo połączone**
 
 Aktualizacje warstwy wykonawczej i konsensusu były początkowo wprowadzane w różnym czasie, ale po [The Merge](/roadmap/merge/) w 2022 roku są wdrażane jednocześnie. W związku z tym pojawiły się potoczne określenia, które upraszczają odwoływanie się do tych aktualizacji za pomocą jednego połączonego terminu. Zaczęło się to od aktualizacji _Szanghaj-Capella_, powszechnie określanej jako „**Shapella**”, i jest kontynuowane w kolejnych aktualizacjach.
 
@@ -68,7 +69,9 @@ Aktualizacje warstwy wykonawczej i konsensusu były początkowo wprowadzane w r�
 | Praga             | Electra           | "Pectra"      |
 | Osaka             | Fulu              | "Fusaka"      |
 | Amsterdam         | Gloas             | "Glamsterdam" |
-| Bogotá            | Heze              | "Hegotá"      |
+| Bogotá            | Heze              | "Hegotá" (pierwotny plan) |
+
+Bogotá i Heze pierwotnie miały zostać aktywowane razem jako „Hegotá”. 29 grudnia 2026 r. główni deweloperzy [rozdzielili je](/roadmap/hegota/#stages). Heze jest teraz planowane z towarzyszącą aktualizacją warstwy wykonawczej, która nie ma jeszcze nazwy, a po niej nastąpi Izar. Bogotá pojawi się później.
 
 </ExpandableCard>
 

@@ -11,6 +11,25 @@ summaryPoints:
   - Ondoa hitaji la kuamini wengine, na usiwahi kuachia udhibiti wa funguo za fedha zako
 ---
 
+<Alert variant="warning" id="validator-notice">
+<AlertContent>
+<AlertTitle size="lg">Waendeshaji wa nodi na wathibitishaji: sasisha viteja vyenu mnamo Januari 2027</AlertTitle>
+<AlertDescription>
+
+- **Kabla ya Januari 7, 2027 saa 06:27:35 UTC (Mtandao Mkuu):** sasisha mteja wako wa mwafaka kwenye toleo linaloauni [kusitishwa kwa ukataji wa mtoa uthibitisho](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727). Ikiwa unaendesha wathibitishaji, sasisha nodi yako ya kinara na kiteja cha mthibitishaji. Weka ulinzi wa ukataji ukiwa umewashwa. Kiteja chako cha utekelezaji hakihitaji sasisho kwa hili, isipokuwa kama kinajumuisha utendaji wa mwafaka, kama vile Erigon yenye Caplin. [Tazama matoleo na hatua za Januari 7](https://pq.ethereum.org/for-you/#operators-7-jan).
+- **Kabla ya Januari 26, 2027 saa 14:40:23 UTC (Mtandao Mkuu):** sasisha kiteja chako cha utekelezaji na mteja wako wa mwafaka kwenye matoleo yanayoauni [Glamsterdam](/roadmap/glamsterdam/). [Tazama matoleo na hatua za Januari 26](https://pq.ethereum.org/for-you/#operators-26-jan).
+- **Usajili wa ufunguo wa baada ya kwanta bado haujaanza.** Hakuna cha kusajili leo. Usisajili funguo au kutuma ETH popote hadi timu yako ya kiteja au mwongozo rasmi wa uwekaji dhamana utakapochapisha maagizo. [Fuata mwongozo kwa waweka dhamana wa nyumbani](https://pq.ethereum.org/for-you/#stakers).
+- **Kagua vitambulisho vyako vya uondoaji.** Wathibitishaji wenye vitambulisho vya `0x01` au `0x02` wataweza kusajili. Wathibitishaji wenye vitambulisho vya `0x00` wanaweza kuendelea kufanya kazi, lakini lazima [wabadilishe kwenda kwenye vitambulisho vya uondoaji vya utekelezaji](/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/) kabla ya kuweza kusajili. Chini ya rasimu ya sasa ya uboreshaji wa baadaye wa Izar, mthibitishaji wa `0x00` ambaye hajasajiliwa atalazimishwa kujitoa na fedha zake zitabaki zimefungwa. Sheria hizi si za mwisho, na hakuna tarehe ya mwisho iliyowekwa.
+- **Usiwahi kuendesha ufunguo mmoja wa kusaini kwenye mashine mbili.**
+- **Hakuna mtu kutoka Taasisi ya Ethereum au timu ya kiteja atakayetuma ujumbe kwako kuhusu hili.** Usiwahi kushiriki funguo zako au kirai cha mbegu.
+- **Ikiwa unashikilia ETH pekee au unatumia programu,** huhitaji kufanya chochote kwa ajili ya mabadiliko ya Januari 7.
+
+[Tazama mwongozo wa hivi punde kwa wathibitishaji](https://pq.ethereum.org/for-you/#run)
+
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Kuweka dhamana ukiwa nyumbani ni nini? {#what-is-solo-staking}
 
 Kuweka dhamana ukiwa nyumbani ni kitendo cha [kuendesha nodi ya Ethereum](/run-a-node/) iliyounganishwa kwenye intaneti na kuweka amana ya angalau ETH 32 ili kuanzisha [mthibitishaji](#faq), na kukupa uwezo wa kushiriki moja kwa moja kwenye mwafaka wa mtandao.

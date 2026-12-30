@@ -22,7 +22,7 @@ Essas mudanças de regras podem criar uma divisão temporária na rede. Novos bl
 
 O software que serve de base para o Ethereum é composto por duas metades, conhecidas como [camada de execução](/glossary/#execution-layer) e [camada de consenso](/glossary/#consensus-layer).
 
-**Nomenclatura das atualizações de execução**
+**Nomenclatura de atualizações de execução**
 
 Desde 2021, as atualizações da **camada de execução** são nomeadas de acordo com os nomes das cidades dos [locais anteriores da Devcon e Devconnect](https://devcon.org/en/past-events/) em ordem cronológica:
 
@@ -41,7 +41,7 @@ Desde 2021, as atualizações da **camada de execução** são nomeadas de acord
 | _Buenos Aires_      | 2025                | Devconnect       | A definir           |
 | _Mumbai_            | 2026                | VIII             | A definir           |
 
-**Nomenclatura das atualizações de consenso**
+**Nomenclatura de atualizações de consenso**
 
 Desde o lançamento da [Beacon Chain](/glossary/#beacon-chain), as atualizações da **camada de consenso** recebem nomes de estrelas celestes começando com letras que seguem em ordem alfabética:
 
@@ -56,19 +56,22 @@ Desde o lançamento da [Beacon Chain](/glossary/#beacon-chain), as atualizaçõe
 | [Fulu](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | 3 de dez. de 2025   |
 | [**Gloas**](https://en.wikipedia.org/wiki/WASP-13)        | A definir - Próxima |
 | [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | A definir           |
+| [_Izar_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | A definir           |
 
 **Nomenclatura combinada**
 
 As atualizações de execução e consenso foram inicialmente lançadas em momentos diferentes, mas após o [The Merge](/roadmap/merge/) em 2022, elas passaram a ser implantadas simultaneamente. Sendo assim, termos coloquiais surgiram para simplificar as referências a essas atualizações usando um único termo conjunto. Isso começou com a atualização _Shanghai-Capella_, comumente chamada de "**Shapella**", e continua com as atualizações subsequentes.
 
-| Atualização de execução | Atualização de consenso | Nome curto    |
-| ----------------------- | ----------------------- | ------------- |
-| Shanghai                | Capella                 | "Shapella"    |
-| Cancun                  | Deneb                   | "Dencun"      |
-| Praga                   | Electra                 | "Pectra"      |
-| Osaka                   | Fulu                    | "Fusaka"      |
-| Amsterdã                | Gloas                   | "Glamsterdam" |
-| Bogotá                  | Heze                    | "Hegotá"      |
+| Atualização de execução | Atualização de consenso | Nome curto                |
+| ----------------------- | ----------------------- | ------------------------- |
+| Shanghai                | Capella                 | "Shapella"                |
+| Cancun                  | Deneb                   | "Dencun"                  |
+| Prague                  | Electra                 | "Pectra"                  |
+| Osaka                   | Fulu                    | "Fusaka"                  |
+| Amsterdam               | Gloas                   | "Glamsterdam"             |
+| Bogotá                  | Heze                    | "Hegotá" (plano original) |
+
+Bogotá e Heze foram originalmente planejadas para serem ativadas juntas como "Hegotá". Em 29 de dezembro de 2026, os desenvolvedores principais [as separaram](/roadmap/hegota/#stages). Heze agora está planejada com uma companheira na camada de execução que ainda não tem nome, seguida por Izar. Bogotá virá depois.
 
 </ExpandableCard>
 

@@ -11,6 +11,25 @@ summaryPoints:
   - Elimina la necesidad de confianza y nunca cedas el control de las claves de tus fondos
 ---
 
+<Alert variant="warning" id="validator-notice">
+<AlertContent>
+<AlertTitle size="lg">Operadores de nodos y validadores: actualicen sus clientes en enero de 2027</AlertTitle>
+<AlertDescription>
+
+- **Antes del 7 de enero de 2027 a las 06:27:35 UTC (Red principal):** actualiza tu cliente de consenso a una versión que admita la [pausa de recortes de atestadores](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727). Si ejecutas validadores, actualiza tanto tu nodo baliza como tu cliente de validador. Mantén habilitada la protección contra recortes. Tu cliente de ejecución no necesita una actualización para esto, a menos que incluya funcionalidad de consenso, como Erigon con Caplin. [Consulta las versiones y los pasos para el 7 de enero](https://pq.ethereum.org/for-you/#operators-7-jan).
+- **Antes del 26 de enero de 2027 a las 14:40:23 UTC (Red principal):** actualiza tanto tu cliente de ejecución como tu cliente de consenso a versiones que admitan [Glamsterdam](/roadmap/glamsterdam/). [Consulta las versiones y los pasos para el 26 de enero](https://pq.ethereum.org/for-you/#operators-26-jan).
+- **El registro de claves poscuánticas aún no está activo.** No hay nada que registrar hoy. No registres claves ni envíes ETH a ninguna parte hasta que el equipo de tu cliente o la guía oficial de staking publiquen instrucciones. [Sigue la guía para quienes hacen staking desde casa](https://pq.ethereum.org/for-you/#stakers).
+- **Comprueba tus credenciales de retiro.** Los validadores con credenciales `0x01` o `0x02` podrán registrarse. Los validadores con credenciales `0x00` pueden seguir funcionando, pero deben [cambiar a credenciales de retiro de ejecución](/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/) antes de poder registrarse. Según el borrador actual de la posterior actualización Izar, se forzaría la salida de un validador `0x00` no registrado y sus fondos permanecerían bloqueados. Estas reglas no son definitivas y no se ha establecido una fecha límite.
+- **Nunca ejecutes una clave de firma en dos máquinas.**
+- **Nadie de la Fundación Ethereum ni de un equipo de clientes te enviará un mensaje sobre esto.** Nunca compartas tus claves ni tu frase semilla.
+- **Si solo tienes ETH o usas aplicaciones,** no necesitas hacer nada para el cambio del 7 de enero.
+
+[Consulta la guía más reciente para validadores](https://pq.ethereum.org/for-you/#run)
+
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## ¿Qué es el staking desde casa? {#what-is-solo-staking}
 
 El staking desde casa es el acto de [ejecutar un nodo de Ethereum](/run-a-node/) conectado a internet y depositar al menos 32 ETH para activar un [validador](#faq), lo que te da la capacidad de participar directamente en el consenso de la red.

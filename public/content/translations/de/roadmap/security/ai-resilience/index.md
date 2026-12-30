@@ -8,7 +8,7 @@ template: roadmap
 summaryPoints:
   - KI-Tools finden Softwarefehler mittlerweile schneller, als Menschen sie überprüfen können, und sie helfen Angreifern wie Verteidigern gleichermaßen
   - Ethereums Antwort ist Härtung durch konservative Kryptographie, formale Verifikation und viele unabhängige Teams
-  - Ihre ETH sind heute sicher und Sie müssen nichts tun
+  - KI und Quantencomputing erfordern heute von den meisten ETH-Haltern kein Handeln
 ---
 
 In nur wenigen Jahren haben sich KI-Modelle davon entwickelt, kaum eine Codezeile beenden zu können, bis hin zum Finden echter Schwachstellen in einigen der am intensivsten überprüften Softwares der Welt. Für ein Netzwerk, das darauf ausgelegt ist, Werte über Jahrzehnte hinweg zu schützen, verändert das die Sicherheitslage. Diese Seite erklärt, was KI für Ethereum ändert, was nicht, und wie das Protokoll als Reaktion darauf gehärtet wird.
@@ -61,7 +61,7 @@ Ethereums Forscher wollen, dass Kernkomponenten formal verifiziert werden. EthLi
 
 ### Sicherheit vor Features {#security-before-features}
 
-Die Ethereum Foundation hat die Größe ihres Protokoll-Sicherheitsteams verdoppelt und einen ihrer eigenen Vorschläge aus dem [Hegotá-Upgrade](/roadmap/hegota/) zurückgezogen, um Entwicklungszeit für die Härtung freizumachen.&#x2060;<sup>[[1]](#further-reading)</sup> Im Dezember 2026 machte sie Post-Quanten- und KI-Sicherheit zur obersten Priorität für alle ihre Mitarbeiter, „selbst auf Kosten des Fortschritts bei anderen Roadmaps.“&#x2060;<sup>[[7]](#further-reading)</sup>
+Die Ethereum Foundation hat die Größe ihres Protokoll-Sicherheitsteams verdoppelt und einen ihrer eigenen Vorschläge aus dem ursprünglich geplanten [Hegotá-Upgrade](/roadmap/hegota/) zurückgezogen, um Entwicklungszeit für die Härtung freizumachen.&#x2060;<sup>[[1]](#further-reading)</sup> Im Dezember 2026 machte sie Post-Quanten- und KI-Sicherheit zur obersten Priorität für alle ihre Mitarbeiter, „selbst auf Kosten des Fortschritts bei anderen Roadmaps.“&#x2060;<sup>[[7]](#further-reading)</sup>
 
 Ein einfacheres Protokoll bietet Angreifern auch weniger Angriffsfläche. [Ethereum zu vereinfachen](/roadmap/security/#simpler-and-more-efficient-protocol) und technische Schulden abzubauen, ist Teil derselben Bemühungen.
 
@@ -71,7 +71,7 @@ Ethereum läuft auf [mehreren unabhängig entwickelten Clients](/developers/docs
 
 ## Was das für Sie bedeutet {#what-this-means-for-you}
 
-- **Wenn Sie ETH halten:** müssen Sie heute nichts tun. Wenn ein Upgrade etwas von Ihnen erfordert, wird Ihre Wallet Sie durch den Prozess führen. **Kein Upgrade wird jemals von Ihnen verlangen, Ihre ETH an jemanden zu senden oder Ihre Wiederherstellungsphrase zu teilen.** Gehen Sie davon aus, dass Betrüger Schlagzeilen über KI und geknackte Kryptographie nutzen werden, um Panik zu schüren.
+- **Wenn Sie ETH halten:** müssen Sie heute wegen dieser Bedrohungen nichts tun. Wenn ein späteres Upgrade Ihnen neue Möglichkeiten bietet, Ihr Konto zu sichern, wird die Unterstützung je nach Wallet variieren. Verfolgen Sie daher die offiziellen Ankündigungen Ihrer Wallet. **Kein Upgrade wird jemals von Ihnen verlangen, Ihre ETH an jemanden zu senden oder Ihre Wiederherstellungsphrase zu teilen.** Gehen Sie davon aus, dass Betrüger Schlagzeilen über KI und geknackte Kryptographie nutzen werden, um Panik zu schüren.
 - **KI hat auch Betrugsmaschen verändert.** Deepfake-Videos, geklonte Stimmen und KI-Chatbots, die auf gefälschte Websites verweisen, sind heute alle im Einsatz. [Erfahren Sie, wie Sie Krypto-Betrug erkennen](/security/scams/).
 - **Wenn Sie KI-Agenten Ihre Wallet nutzen lassen:** Geben Sie ihnen ein separates Konto mit nur den Mitteln, die sie benötigen, und legen Sie Ausgabelimits fest. [Erfahren Sie, wie Sie Freigaben und Delegationen verwalten](/security/ethereum/#manage-approvals-permits-and-delegations).
 - **Wenn Sie auf Ethereum entwickeln:** Gehen Sie davon aus, dass Angreifer KI-Tools haben, die Ihren Code schneller lesen können als jeder Mensch. Nutzen Sie Audits, formale Methoden und Bug Bounties und verwenden Sie dieselben KI-Tools, um nach Problemen zu suchen, bevor Angreifer es tun. Wenn Ihre App, Ihr Rollup oder Ihre Brücke auf BN254-Beweisen beruht, überprüfen Sie jetzt deren Schutzmaßnahmen.
@@ -80,8 +80,9 @@ Ethereum läuft auf [mehreren unabhängig entwickelten Clients](/developers/docs
 
 Die KI-Resilienz teilt ihren Zeitplan mit dem [Wechsel zu quantensicherer Kryptographie](/roadmap/security/quantum-resistance/#timeline). Dies sind Ziele für das Netzwerk, keine Zusagen oder Fristen für Wallet-Nutzer, und sie können sich verschieben.
 
-- **Erstes Quartal 2027 (geplant):** Die Ethereum Foundation favorisiert die Veröffentlichung des Hegotá-Upgrades, das es Konten ermöglichen würde, sich für quantensichere Signaturen zu entscheiden&#x2060;<sup>[[7]](#further-reading)</sup>
-- **Erste Hälfte 2027 (Ziel):** Eine post-quanten, gegenüber KI resiliente Ethereum-Basisschicht, das Ziel, das Ethlabs am 8. Dezember 2026 festgelegt hat. Wie und in welchem Upgrade Validatoren zu quantensicheren Signaturen wechseln, wurde noch nicht entschieden&#x2060;<sup>[[8]](#further-reading)</sup>
+- **Heze, dann Izar (Termine offen):** Heze und ein Begleiter auf der Ausführungsschicht ermöglichen es Validatoren, quantenresistente Schlüssel zu registrieren. Izar soll Validatoren auf diese umstellen&#x2060;<sup>[[11]](#further-reading)</sup>
+- **Bogotá (Arbeitsziel: spätes erstes Quartal oder frühes zweites Quartal 2027):** Dieses Upgrade soll es Konten ermöglichen, sich für quantenresistente Signaturen zu entscheiden. Die Kernentwickler haben dieses Ziel am 29. Dezember 2026 beibehalten, aber es ist kein bestätigtes Datum&#x2060;<sup>[[11]](#further-reading)</sup>
+- **Erste Hälfte 2027 (Ziel von Ethlabs):** Das Ziel, das Ethlabs am 8. Dezember 2026 für eine post-quanten, gegenüber KI resiliente Ethereum-Basisschicht festgelegt hat. Das bedeutet nicht, dass jede Wallet, App und jedes Layer-2-Netzwerk bis dahin umgestellt sein wird&#x2060;<sup>[[8]](#further-reading)</sup>
 
 <LinkWithArrow href="https://pq.ethereum.org/plan/">Sehen Sie das Neueste zu Ethereums Post-Quanten-Plan</LinkWithArrow>
 
@@ -109,7 +110,7 @@ Nein. „Post-KI“ ist ein Ziel, keine Garantie. Die Ethlabs-Forscher hinter de
 
 1. [PQAI #0: Preparing Ethereum for a post-quantum, post-AI world](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_
 2. [A security warning about the BN254 curve](https://blog.ethereum.org/2026/12/06/bn254-security-warning) - _Ethereum Foundation_
-3. [Joint statement on recent advances in cryptographic and cybersecurity capabilities](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) - _CISA, NSA und ONCD_
+3. [Joint statement on recent advances in cryptographic and cybersecurity capabilities](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) - _CISA, NSA and ONCD_
 4. [PQAI #1: One hash to rule them all: Keccak-256 for Ethereum's post-quantum, post-AI era](https://blog.ethereum.org/2026/11/24/pqai-1) - _Ethereum Foundation_
 5. [EthLib: formally verified Ethereum primitives](https://github.com/ethereum/EthLib) - _GitHub_
 6. [Verified zkEVM project](https://verified-zkevm.org/) - _Ethereum Foundation_
@@ -117,6 +118,7 @@ Nein. „Post-KI“ ist ein Ziel, keine Garantie. Die Ethlabs-Forscher hinter de
 8. [Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) - _Ethereum Foundation_
 9. [Initial thoughts on pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [An Ethlabs view on post-quantum and post-AI timelines](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
+11. [All Core Devs Execution call #252, 29 December 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
 
 - [Ethereum auf Quantencomputer vorbereiten](/roadmap/security/quantum-resistance/)
 - [Warum Sicherheit wichtig ist](/security/)

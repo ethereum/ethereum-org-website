@@ -8,7 +8,7 @@ template: roadmap
 summaryPoints:
   - AI 工具現在發現軟體錯誤的速度比人工審查還要快，且對攻擊者和防禦者都有幫助
   - 以太坊的應對方式是透過保守的密碼學、形式化驗證以及許多獨立團隊來進行強化
-  - 您的 ETH 目前是安全的，您不需要採取任何行動
+  - AI 和量子運算目前不要求大多數 ETH 持有者採取任何行動
 ---
 
 僅在短短幾年內，AI 模型已經從勉強寫完一行程式碼，發展到能在世界上一些經過最嚴格審查的軟體中發現真正的漏洞。對於一個旨在保護價值數十年的網路來說，這改變了安全局勢。本頁面將解釋 AI 對以太坊帶來了哪些改變、哪些沒有改變，以及協定如何因應並進行強化。
@@ -61,7 +61,7 @@ AI 模型在正式環境軟體中發現錯誤的速度已經超過了人工審�
 
 ### 安全優先於功能 {#security-before-features}
 
-以太坊基金會已將其協定安全團隊的規模擴大了一倍，並從 [Hegotá 升級](/roadmap/hegota/)中撤回了自己的一項提案，以騰出工程時間進行強化。&#x2060;<sup>[[1]](#further-reading)</sup> 在 2026 年 12 月，它將後量子和 AI 安全列為全體員工的首要任務，「甚至不惜犧牲其他路線圖的進度。」&#x2060;<sup>[[7]](#further-reading)</sup>
+以太坊基金會已將其協定安全團隊的規模擴大了一倍，並從原定計畫的 [Hegotá 升級](/roadmap/hegota/)中撤回了自己的一項提案，以騰出工程時間進行強化。&#x2060;<sup>[[1]](#further-reading)</sup> 在 2026 年 12 月，它將後量子和 AI 安全列為全體員工的首要任務，「甚至不惜犧牲其他路線圖的進度。」&#x2060;<sup>[[7]](#further-reading)</sup>
 
 更簡單的協定也讓攻擊者可利用的漏洞變少。[簡化以太坊](/roadmap/security/#simpler-and-more-efficient-protocol)和消除技術債也是這項努力的一部分。
 
@@ -71,17 +71,18 @@ AI 模型在正式環境軟體中發現錯誤的速度已經超過了人工審�
 
 ## 這對您意味著什麼 {#what-this-means-for-you}
 
-- **如果您持有 ETH：** 您目前不需要採取任何行動。當升級需要您進行任何操作時，您的錢包會引導您完成。**任何升級都不會要求您將 ETH 傳送給任何人或分享您的助記詞。** 請預期詐騙者會利用關於 AI 和密碼學被破解的標題來製造恐慌。
+- **如果您持有 ETH：** 由於這些威脅，您目前不需要採取任何行動。如果後續的升級為您提供了保護帳戶的新方法，各個錢包的支援情況會有所不同，因此請關注您錢包的官方公告。**任何升級都不會要求您將 ETH 傳送給任何人或分享您的恢復詞。** 請預期詐騙者會利用關於 AI 和密碼學被破解的標題來製造恐慌。
 - **AI 也改變了詐騙手法。** 深度偽造影片、複製聲音以及指向假網站的 AI 聊天機器人如今都已被使用。[了解如何辨識加密貨幣詐騙](/security/scams/)。
 - **如果您讓 AI 代理使用您的錢包：** 請給它們一個獨立的帳戶，裡面只放它們需要的資金，並設定支出上限。[了解如何管理核准和委託](/security/ethereum/#manage-approvals-permits-and-delegations)。
 - **如果您在以太坊上進行開發：** 請假設攻擊者擁有能比任何人類更快讀取您程式碼的 AI 工具。使用稽核、形式化方法和錯誤賞金，並使用相同的 AI 工具在攻擊者之前尋找問題。如果您的應用程式、匯總或跨鏈橋依賴於 BN254 證明，請立即重新檢查其防禦措施。
 
 ## 時間表 {#timeline}
 
-抗 AI 韌性與[轉向量子安全密碼學](/roadmap/security/quantum-resistance/#timeline)共用相同的時間表。這些是網路的目標，而不是對錢包使用者的承諾或截止日期，且可能會有所變動。
+抗 AI 韌性與[轉向抗量子密碼學](/roadmap/security/quantum-resistance/#timeline)共用其時間表。這些是網路的目標，而不是對錢包使用者的承諾或截止日期，且它們可能會變動。
 
-- <strong>2027 年第一季（計畫中）：</strong>以太坊基金會傾向於發布 Hegotá 升級，這將允許帳戶選擇加入量子安全簽章&#x2060;<sup>[[7]](#further-reading)</sup>
-- <strong>2027 年上半年（目標）：</strong>一個後量子、具備抗 AI 韌性的以太坊基礎層，這是 Ethlabs 在 2026 年 12 月 8 日設定的目標。驗證者將如何以及在哪次升級中切換到量子安全簽章尚未決定&#x2060;<sup>[[8]](#further-reading)</sup>
+- **Heze，然後是 Izar（日期未定）：** Heze 和一個執行層的配套升級讓驗證者註冊抗量子金鑰。Izar 計畫將驗證者切換至這些金鑰&#x2060;<sup>[[11]](#further-reading)</sup>
+- **Bogotá（工作目標：2027 年第一季末或第二季初）：** 此升級計畫讓帳戶選擇啟用抗量子簽章。核心開發者在 2026 年 12 月 29 日維持了這個目標，但這不是一個確認的日期&#x2060;<sup>[[11]](#further-reading)</sup>
+- **2027 年上半年（Ethlabs 的目標）：** Ethlabs 在 2026 年 12 月 8 日為後量子、具備抗 AI 韌性的以太坊基礎層設定的目標。這並不代表每個錢包、應用程式和第二層網路到那時都已經完成轉移&#x2060;<sup>[[8]](#further-reading)</sup>
 
 <LinkWithArrow href="https://pq.ethereum.org/plan/">查看以太坊後量子計畫的最新資訊</LinkWithArrow>
 
@@ -117,6 +118,7 @@ AI 模型在正式環境軟體中發現錯誤的速度已經超過了人工審�
 8. [以太坊的後量子計畫](https://pq.ethereum.org/plan/) - _以太坊基金會_
 9. [關於 pqai27 的初步想法](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Ethlabs 對後量子和後 AI 時間表的看法](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
+11. [All Core Devs Execution 會議 #252，2026 年 12 月 29 日](https://forkcast.org/calls/acde/252/) - _Forkcast_
 
 - [為量子電腦準備以太坊](/roadmap/security/quantum-resistance/)
 - [為什麼安全性很重要](/security/)

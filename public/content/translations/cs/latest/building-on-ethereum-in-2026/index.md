@@ -63,7 +63,7 @@ Mění se i předpoklady ohledně účtů. Nenavrhujte nové aplikace tak, jako 
 
 ## Co bude dál {#whats-next}
 
-Dalším pojmenovaným upgradem Etherea je Glamsterdam, jehož hlavními body jsou seznamy přístupů na úrovni bloku (BALs) a zakotvené oddělení navrhovatele a tvůrce (ePBS). Společně pokládají základy pro bezpečné zvýšení kapacity vrstvy 1. Glamsterdam běží na síti Sepolia a [Nadace Ethereum oznámila](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule), že Hoodi se aktivuje 15. prosince 2026 v 19:12:24 UTC s limitem plynu bloku 200 milionů. Hlavní vývojáři předběžně stanovili aktivaci na Mainnetu na 26. ledna 2027 a jeho limit plynu zatím nebyl oznámen. Po Glamsterdamu má následovat [Hegotá](https://forkcast.org/upgrade/hegota/), jejíž hlavní funkcí budou rámcové transakce (EIP-8141). Seznamy zahrnutí vynucené volbou forku (FOCIL) byly původně vybrány jako hlavní tahák pro Hegotá, ale hlavní vývojáři [v prosinci 2026 FOCIL pro Hegotá odmítli](https://forkcast.org/calls/acdc/193/).
+Dalším pojmenovaným upgradem Etherea je Glamsterdam, jehož hlavními body jsou seznamy přístupů na úrovni bloku (BALs) a zakotvené oddělení navrhovatele a tvůrce (ePBS). Společně pokládají základy pro bezpečné zvýšení kapacity vrstvy 1. Glamsterdam běží na testnetech Sepolia a Hoodi a [aktivace na Mainnetu je naplánována na 26. ledna 2027](/roadmap/glamsterdam/). Rámcové transakce (EIP-8141) jsou naplánovány pro [plánovaný upgrade Bogotá](/roadmap/hegota/), který byl původně součástí kombinovaného upgradu s názvem Hegotá. Seznamy zahrnutí vynucené volbou forku (FOCIL) byly původně vybrány jako hlavní tahák pro Hegotá, ale hlavní vývojáři [v prosinci 2026 FOCIL pro Hegotá odmítli](https://forkcast.org/calls/acdc/193/).
 
 Pro tvůrce jsou položkami, které stojí za to sledovat, větší kapacita L1 (BALs) a cesta k nativní abstrakci účtu. ePBS, další hlavní bod Glamsterdamu, je převážně infrastrukturní změna, která odstraňuje závislost na důvěře při zahrnování transakcí na L1. Přímá změna na úrovni aplikací je malá.
 
@@ -71,11 +71,11 @@ Cílem BALs je udržet vrstvu 1 (l1) levnou i při rostoucím používání. Jed
 
 FOCIL se týká dostávání platných transakcí do bloků i v případě, že by je jeden producent bloku raději vynechal. Dnes, pokud strana vytvářející blok ignoruje transakci, má zbytek protokolu omezené možnosti, jak si její zahrnutí vynutit. S EIP-7805 by několik validátorů v podstatě řeklo: „Viděli jsme tyto platné transakce čekat ve veřejném mempoolu.“ Další blok je pak musí zahrnout, jinak mohou validátoři odmítnout tento blok podpořit. Pro tvůrce je to důležité, když je spolehlivý přístup k L1 součástí produktu, včetně nástrojů pro soukromí, regulovaných vstupních bran nebo aplikací sloužících uživatelům, kteří mohou být filtrováni některými poskytovateli infrastruktury. FOCIL nebude součástí Hegotá, ale problém, na který se zaměřuje, přetrvává.
 
-Pro tvůrce aplikací je v rámci Hegotá nejdůležitější sledovat abstrakci účtu. EIP-8141, Frame Transactions (Rámcové transakce), by přidal typ transakce, kde jsou validace, provádění a platba za gas rozděleny do rámců. V praxi to znamená, že chytrý účet by mohl sám ověřit transakci, definovat svá vlastní pravidla pro podpis, schválit, kdo platí gas, a provést jednu nebo více akcí bez závislosti na EntryPointu ERC-4337, bundlerech nebo relayerech provozovaných aplikací.
+Pro tvůrce aplikací je v rámci Bogotá nejdůležitější sledovat abstrakci účtu. EIP-8141, Frame Transactions (Rámcové transakce), by přidal typ transakce, kde jsou validace, provádění a platba za gas rozděleny do rámců. V praxi to znamená, že chytrý účet by mohl sám ověřit transakci, definovat svá vlastní pravidla pro podpis, schválit, kdo platí gas, a provést jednu nebo více akcí bez závislosti na EntryPointu ERC-4337, bundlerech nebo relayerech provozovaných aplikací.
 
 To mění předpoklady o produktech. Sponzorování gasu se stává nativním vzorem účtu namísto infrastruktury, kterou si každá aplikace musí zařizovat zvlášť. Alternativní schémata podpisů se snáze podporují, včetně dnešních přístupových klíčů a cesty od ECDSA, pokud bude nutná postkvantová migrace. Pokud bude EIP-8141 nebo podobný návrh nativní abstrakce účtu přijat, model tvůrce se přesune od „EOA podepisuje transakci“ k „účet definuje, jak validuje, platí a provádí transakci“.
 
-To je směr, nikoli slib. EIP-8141 je ve fázi návrhu (Draft) a od května 2026 se pouze „zvažuje jeho zahrnutí“ do Hegotá, což znamená, že klientské týmy o něm diskutují, ale nezavázaly se k jeho dodání v tomto upgradu. Praktickou cestou pro budování uživatelského prostředí účtů v roce 2026 jsou stále toky peněženek EIP-7702 plus ERC-4337, ale tvůrci by měli navrhovat tak, jako by se programovatelné účty stávaly výchozím modelem účtu.
+To je směr, nikoli slib. EIP-8141 je stále ve fázi návrhu (Draft). Od prosince 2026 je naplánován pro Bogotá, ale upgrade nemá potvrzené datum a jeho specifikace se může ještě změnit. Praktickou cestou pro budování uživatelského prostředí účtů v roce 2026 jsou stále toky peněženek EIP-7702 plus ERC-4337, ale tvůrci by měli navrhovat tak, jako by se programovatelné účty stávaly výchozím modelem účtu.
 
 ## Co nyní budovat jinak {#what-to-build-differently-now}
 
@@ -98,7 +98,7 @@ Přestaňte považovat Ethereum Mainnet za drahou vrstvu pro vypořádání, kte
 - [EIP-7928 Seznamy přístupů na úrovni bloku](https://eips.ethereum.org/EIPS/eip-7928)
 - [EIP-7805 Seznamy zahrnutí vynucené volbou forku (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)
 - [EIP-8141 Rámcová transakce](https://eips.ethereum.org/EIPS/eip-8141)
-- [Forkcast Upgrade Hegotá](https://forkcast.org/upgrade/hegota/)
+- [Forkcast Bogotá Upgrade](https://forkcast.org/upgrade/bogota/)
 - [Sledovač gasu Etherscan](https://etherscan.io/gastracker)
-- [EIP-7773 Meta hard forku Glamsterdam](https://eips.ethereum.org/EIPS/eip-7773)
+- [EIP-7773 Glamsterdam Hardfork Meta](https://eips.ethereum.org/EIPS/eip-7773)
 - [Plán Glamsterdamu na ethereum.org](https://ethereum.org/roadmap/glamsterdam/)

@@ -47,7 +47,7 @@ Maboresho mawili ya kiwango cha itifaki yanashughulikia tatizo hili kwa pamoja:
 
 [**EIP-8141 (Miamala ya Fremu)**](https://eips.ethereum.org/EIPS/eip-8141) inaleta aina mpya ya muamala inayotenganisha miamala katika sehemu kwa ajili ya uthibitishaji wa sahihi na uidhinishaji wa ada, na kwa ajili ya maagizo halisi ya muamala. Miamala ya fremu inaruhusu [akaunti mahiri](/roadmap/account-abstraction/) kufafanua mifumo yao wenyewe ya sahihi na kutumia mikataba ya nje kulipia ada za gesi. Sheria kali za kutenga (sandboxing) kwenye mempool huzuia miamala hii kufungua mtandao kwa mashambulizi ya kunyima huduma (denial-of-service).
 
-Miamala ya fremu imepangwa kwa ajili ya [boresho la Hegotá](https://forkcast.org/upgrade/hegota/) la Ethereum kama mojawapo ya vipengele vyake vikuu, boresho linalofuata la mtandao baada ya [boresho la Glamsterdam](/roadmap/glamsterdam/) linalokuja. Miamala ya fremu pia inaweza kuruhusu akaunti kuthibitisha [sahihi zinazokinza kwanta](/roadmap/security/quantum-resistance/#protecting-accounts). Kubadilisha jinsi malipo yanavyoidhinishwa pekee hakufichi mtumaji au kiasi.
+Miamala ya fremu imepangwa kwa ajili ya [boresho la Bogotá lililopangwa](/roadmap/hegota/#frame-transactions), baada ya [boresho la Glamsterdam](/roadmap/glamsterdam/) linalokuja. Miamala ya fremu pia inaweza kuruhusu akaunti kuthibitisha [sahihi zinazokinza kwanta](/roadmap/security/quantum-resistance/#protecting-accounts). Kubadilisha jinsi malipo yanavyoidhinishwa pekee hakufichi mtumaji au kiasi.
 
 <ExpandableCard title="Je, miamala ya fremu (EIP-8141) inawezeshaje faragha?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 
@@ -55,7 +55,7 @@ Miamala ya fremu inaruhusu akaunti kuchagua mbinu yao wenyewe ya kuthibitisha sa
 
 </ExpandableCard>
 
-[**EIP-7805 (Fork-Choice Enforced Inclusion Lists, au FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) inatoa utaratibu wa utekelezaji kwa uandishi wa faragha. Wapendekezaji wa kitalu wanahitajika na sheria za mwafaka kujumuisha miamala kwenye vitalu vyao kutoka kwenye orodha za ujumuishaji za ndani zilizokusanywa, ambazo hukusanya miamala kutoka vyanzo mbalimbali. Ikiwa mjenga kizuizi atajaribu kudhibiti muamala ulioonekana kwenye orodha za ujumuishaji, nodi zinazothibitisha hukataa kitalu kilichopendekezwa kabisa. FOCIL ilipendekezwa kwa [sasisho la Hegotá](https://forkcast.org/upgrade/hegota/), lakini wasanidi wakuu [waliikataa kwa Hegotá mnamo Desemba 2026](https://forkcast.org/calls/acdc/193/).
+[**EIP-7805 (Fork-Choice Enforced Inclusion Lists, au FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) inatoa utaratibu wa utekelezaji kwa uandishi wa faragha. Wapendekezaji wa kitalu wanahitajika na sheria za mwafaka kujumuisha miamala kwenye vitalu vyao kutoka kwenye orodha za ujumuishaji za ndani zilizokusanywa, ambazo hukusanya miamala kutoka vyanzo mbalimbali. Ikiwa mjenga kizuizi atajaribu kudhibiti muamala ulioonekana kwenye orodha za ujumuishaji, nodi zinazothibitisha hukataa kitalu kilichopendekezwa kabisa. FOCIL ilipendekezwa kwa [sasisho la Hegotá](/roadmap/hegota/#focil), lakini wasanidi wakuu [waliikataa kwa Hegotá mnamo Desemba 2026](https://forkcast.org/calls/acdc/193/).
 
 Miamala ya fremu inawapa watumiaji unyumbufu wa kujenga miamala inayohifadhi faragha kwa kutumia mifumo maalum ya sahihi, huku FOCIL ingehakikisha miamala hiyo haiwezi kudhibitiwa kwa kuchagua pindi inapoingia kwenye mempool. Pamoja zingeshughulikia pointi mbili tofauti za kutofaulu: moja inawezesha muundo wa miamala ya faragha, nyingine inahakikisha ujumuishaji wake. Hakuna mhusika mkuu anayeweza kuzuia hamisho halali la faragha.
 
@@ -63,7 +63,7 @@ Miamala ya fremu inawapa watumiaji unyumbufu wa kujenga miamala inayohifadhi far
 
 Pointi ya pili iliyo hatarini kwa faragha ya mtumiaji ni jinsi Ethereum inavyofuatilia mpangilio wa miamala, unaoitwa mfumo wa nonsi unaofuatana. Katika muundo wa kawaida wa akaunti ya Ethereum, kila akaunti inatumia kihesabio kimoja kinachoongezeka kwa mstari. Ikiwa muamala mmoja wa faragha utacheleweshwa kwenye mempool, miamala yote inayofuata kutoka kwenye akaunti hiyo inakwama nyuma yake. Mfuatano wa nonsi pia unaruhusu watazamaji wa mtandao kuhusisha miamala mingi kurudi kwenye akaunti ileile iliyoanzisha, na hivyo kudhoofisha faragha.
 
-[**EIP-8250 (Nonsi Zenye Funguo kwa Miamala ya Fremu)**](https://eips.ethereum.org/EIPS/eip-8250), ambayo kwa sasa inafikiriwa kwa ajili ya Hegotá, inatatua hili kwa kuruhusu akaunti moja kudhibiti mifuatano mingi ya miamala sambamba kwa wakati mmoja. Watumiaji wanaweza kutekeleza miamala mingi ya faragha katika miktadha tofauti kwa wakati mmoja, na watazamaji hawawezi tena kuhusisha kwa uhakika shughuli tofauti kurudi kwenye akaunti kuu ileile.
+[**EIP-8250 (Nonsi Zenye Funguo kwa Miamala ya Fremu)**](https://eips.ethereum.org/EIPS/eip-8250), ambayo wasanidi wakuu [waliikataa kwa Hegotá mnamo Desemba 2026](https://forkcast.org/calls/acde/251/), ingetatua hili kwa kuruhusu akaunti moja kudhibiti mifuatano mingi ya miamala sambamba kwa wakati mmoja. Watumiaji wangeweza kutekeleza miamala mingi ya faragha katika miktadha tofauti kwa wakati mmoja, na watazamaji hawangeweza tena kuhusisha kwa uhakika shughuli tofauti kurudi kwenye akaunti kuu ileile.
 
 ### Malipo ya faragha na hamisho la thamani {#private-payments}
 
@@ -113,7 +113,7 @@ Mwelekeo wa maendeleo ya faragha kwenye Ethereum unaundwa na upatanishi wa mfumo
 
 Utafiti na maendeleo kuhusu faragha kwenye Ethereum unahusisha makumi ya timu kote kwenye mfumo wa ikolojia. Kazi inaendelea kwenye maboresho ya itifaki, suluhu za tabaka la ufikiaji, miundombinu ya utambulisho, na zana zinazozingatia utiifu.
 
-**Masasisho ya itifaki**: EIP-8141 (Miamala ya Fremu) imepangwa kwa [sasisho la Hegotá](https://forkcast.org/upgrade/hegota/), sasisho linalofuata la mtandao baada ya [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) ilikataliwa kwa Hegotá mnamo Desemba 2026. EIP-8250 (Nonsi Zenye Ufunguo) iko katika uendelezaji amilifu, na EIP-8182 (Mabwawa Yaliyolindwa ya Kiwango cha Itifaki) ni pendekezo wazi. Sambamba na hilo, utafiti unakomaa kuhusu vichakataji saidizi vya FHE ili kuwezesha mikataba mahiri iliyosimbwa kwa njia fiche ya wahusika wengi.
+**Masasisho ya itifaki**: EIP-8141 (Miamala ya Fremu) imepangwa kwa [boresho la Bogotá lililopangwa](/roadmap/hegota/#frame-transactions), baada ya [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) ilikataliwa kwa Hegotá mnamo Desemba 2026. EIP-8250 (Nonsi Zenye Ufunguo) iko katika uendelezaji amilifu, na EIP-8182 (Mabwawa Yaliyolindwa ya Kiwango cha Itifaki) ni pendekezo wazi. Sambamba na hilo, utafiti unakomaa kuhusu vichakataji saidizi vya FHE ili kuwezesha mikataba mahiri iliyosimbwa kwa njia fiche ya wahusika wengi.
 
 **Tabaka la ufikiaji**: Utafiti wa PIR unaendelea na utekelezaji amilifu kama vile [Raven](https://github.com/hisoka-io/raven) unaojaribiwa na timu za miundombinu. SDK ya mkoba wa Kohaku iko chini ya maendeleo kama rejeleo la chanzo wazi kwa ajili ya mikoba inayolinda faragha.
 

@@ -56,6 +56,7 @@ Ethereum'un temelini oluşturan yazılım, [yürütme katmanı](/glossary/#execu
 | [Fulu](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | 3 Ara 2025        |
 | [**Gloas**](https://en.wikipedia.org/wiki/WASP-13)        | Belirlenecek - Sonraki |
 | [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | Belirlenecek      |
+| [_Izar_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | Belirlenecek      |
 
 **Birleşik isimlendirme**
 
@@ -68,7 +69,9 @@ Yürütme ve mutabakat güncellemeleri başlangıçta farklı zamanlarda kullan�
 | Prag                 | Electra                | "Pectra"      |
 | Osaka                | Fulu                   | "Fusaka"      |
 | Amsterdam            | Gloas                  | "Glamsterdam" |
-| Bogotá               | Heze                   | "Hegotá"      |
+| Bogotá               | Heze                   | "Hegotá" (orijinal plan) |
+
+Bogotá ve Heze'nin başlangıçta "Hegotá" olarak birlikte etkinleştirilmesi planlanmıştı. 29 Aralık 2026'da çekirdek geliştiriciler [bunları ayırdı](/roadmap/hegota/#stages). Heze şu anda henüz bir adı olmayan bir yürütme katmanı eşlikçisiyle planlanıyor ve onu Izar takip edecek. Bogotá daha sonra gelecek.
 
 </ExpandableCard>
 

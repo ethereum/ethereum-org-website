@@ -8,7 +8,7 @@ template: roadmap
 summaryPoints:
   - Yapay zeka araçları artık yazılım hatalarını insanların inceleyebileceğinden daha hızlı buluyor ve hem saldıranlara hem de savunanlara yardımcı oluyor
   - Ethereum'un buna yanıtı; muhafazakar kriptografi, biçimsel doğrulama ve birçok bağımsız ekip aracılığıyla güçlendirmedir
-  - ETH'niz bugün güvende ve hiçbir şey yapmanıza gerek yok
+  - Yapay zeka ve kuantum hesaplama, bugün çoğu ETH sahibinin herhangi bir şey yapmasını gerektirmiyor
 ---
 
 Sadece birkaç yıl içinde yapay zeka modelleri, bir satır kodu zar zor bitirmekten, dünyadaki en çok incelenen yazılımların bazılarında gerçek güvenlik açıkları bulmaya kadar ilerledi. Onlarca yıl boyunca değeri korumak için inşa edilmiş bir ağ için bu durum güvenlik tablosunu değiştiriyor. Bu sayfa, yapay zekanın Ethereum için neleri değiştirdiğini, neleri değiştirmediğini ve buna yanıt olarak protokolün nasıl güçlendirildiğini açıklamaktadır.
@@ -61,7 +61,7 @@ Ethereum araştırmacıları, temel bileşenlerin biçimsel olarak doğrulanmas�
 
 ### Özelliklerden önce güvenlik {#security-before-features}
 
-Ethereum Vakfı, protokol güvenlik ekibinin boyutunu iki katına çıkardı ve güçlendirme için mühendislik zamanı açmak amacıyla kendi tekliflerinden birini [Hegotá yükseltmesinden](/roadmap/hegota/) çıkardı.&#x2060;<sup>[[1]](#further-reading)</sup> Aralık 2026'da, "diğer yol haritalarındaki ilerleme pahasına bile olsa" kuantum sonrası ve yapay zeka güvenliğini tüm personeli için en önemli öncelik haline getirdi.&#x2060;<sup>[[7]](#further-reading)</sup>
+Ethereum Vakfı, protokol güvenlik ekibinin boyutunu iki katına çıkardı ve güçlendirme için mühendislik zamanı açmak amacıyla kendi tekliflerinden birini başlangıçta planlanan [Hegotá yükseltmesinden](/roadmap/hegota/) çıkardı.&#x2060;<sup>[[1]](#further-reading)</sup> Aralık 2026'da, "diğer yol haritalarındaki ilerleme pahasına bile olsa" kuantum sonrası ve yapay zeka güvenliğini tüm personeli için en önemli öncelik haline getirdi.&#x2060;<sup>[[7]](#further-reading)</sup>
 
 Daha basit bir protokol aynı zamanda saldırganlara üzerinde çalışacakları daha az şey verir. [Ethereum'u basitleştirmek](/roadmap/security/#simpler-and-more-efficient-protocol) ve teknik borcu ortadan kaldırmak da aynı çabanın bir parçasıdır.
 
@@ -71,7 +71,7 @@ Ethereum, herhangi birindeki bir hatanın verebileceği zararı sınırlamaya ya
 
 ## Bu sizin için ne anlama geliyor {#what-this-means-for-you}
 
-- **Eğer ETH tutuyorsanız:** bugün yapmanız gereken hiçbir şey yok. Bir yükseltme sizden herhangi bir şey gerektirdiğinde, cüzdanınız size rehberlik edecektir. **Hiçbir yükseltme, ETH'nizi kimseye göndermenizi veya kurtarma ifadenizi paylaşmanızı gerektirmeyecektir.** Dolandırıcıların panik yaratmak için yapay zeka ve kırık kriptografi hakkındaki manşetleri kullanmasını bekleyin.
+- **Eğer ETH tutuyorsanız:** bu tehditler nedeniyle bugün yapmanız gereken hiçbir şey yok. Daha sonraki bir yükseltme size hesabınızı güvence altına almanın yeni yollarını sunarsa, destek cüzdandan cüzdana değişecektir, bu nedenle cüzdanınızın resmi duyurularını takip edin. **Hiçbir yükseltme, ETH'nizi kimseye göndermenizi veya kurtarma ifadenizi paylaşmanızı gerektirmeyecektir.** Dolandırıcıların panik yaratmak için yapay zeka ve kırık kriptografi hakkındaki manşetleri kullanmasını bekleyin.
 - **Yapay zeka dolandırıcılıkları da değiştirdi.** Deepfake videolar, klonlanmış sesler ve sahte web sitelerine yönlendiren yapay zeka sohbet robotlarının tümü bugün kullanımdadır. [Kripto dolandırıcılıklarını nasıl tespit edeceğinizi öğrenin](/security/scams/).
 - **Yapay zeka aracılarının cüzdanınızı kullanmasına izin verirseniz:** onlara yalnızca ihtiyaç duydukları fonların bulunduğu ayrı bir hesap verin ve harcama limitleri belirleyin. [Onayları ve yetkilendirmeleri nasıl yöneteceğinizi öğrenin](/security/ethereum/#manage-approvals-permits-and-delegations).
 - **Ethereum üzerinde geliştirme yapıyorsanız:** saldırganların kodunuzu herhangi bir insandan daha hızlı okuyabilen yapay zeka araçlarına sahip olduğunu varsayın. Denetimleri, biçimsel yöntemleri ve hata ödüllerini kullanın ve saldırganlardan önce sorunları aramak için aynı yapay zeka araçlarını kullanın. Uygulamanız, rollup'ınız veya köprünüz BN254 ispatlarına dayanıyorsa, savunmasını şimdi yeniden inceleyin.
@@ -80,8 +80,9 @@ Ethereum, herhangi birindeki bir hatanın verebileceği zararı sınırlamaya ya
 
 Yapay zeka dayanıklılığı, zaman çizelgesini [kuantum güvenli kriptografiye geçiş](/roadmap/security/quantum-resistance/#timeline) ile paylaşır. Bunlar ağ için hedeflerdir, cüzdan kullanıcıları için taahhütler veya son tarihler değildir ve değişebilirler.
 
-- **2027'nin ilk çeyreği (planlanan):** Ethereum Vakfı, hesapların kuantum güvenli imzalara geçmesine olanak tanıyacak olan Hegotá yükseltmesini kullanıma sunmayı destekliyor&#x2060;<sup>[[7]](#further-reading)</sup>
-- **2027'nin ilk yarısı (hedef):** Ethlabs'in 8 Aralık 2026'da belirlediği hedef olan post-kuantum, yapay zeka dirençli bir Ethereum temel katmanı. Doğrulayıcıların kuantum güvenli imzalara nasıl ve hangi yükseltmede geçeceği henüz seçilmedi&#x2060;<sup>[[8]](#further-reading)</sup>
+- **Heze, ardından Izar (tarihler belirsiz):** Heze ve bir yürütme katmanı eşlikçisi, doğrulayıcıların kuantum dirençli anahtarlar kaydetmesine olanak tanır. Izar'ın doğrulayıcıları bunlara geçirmesi planlanıyor&#x2060;<sup>[[11]](#further-reading)</sup>
+- **Bogotá (çalışma hedefi: 2027'nin ilk çeyreğinin sonu veya ikinci çeyreğinin başı):** bu yükseltmenin hesapların kuantum dirençli imzalara geçmesine olanak tanıması planlanıyor. Çekirdek geliştiriciler bu hedefi 29 Aralık 2026'da korudu, ancak bu onaylanmış bir tarih değil&#x2060;<sup>[[11]](#further-reading)</sup>
+- **2027'nin ilk yarısı (Ethlabs'in hedefi):** Ethlabs'in 8 Aralık 2026'da post-kuantum, yapay zeka dirençli bir Ethereum temel katmanı için belirlediği hedef. Bu, o zamana kadar her cüzdanın, uygulamanın ve katman 2 ağının geçmiş olacağı anlamına gelmez&#x2060;<sup>[[8]](#further-reading)</sup>
 
 <LinkWithArrow href="https://pq.ethereum.org/plan/">Ethereum'un post-kuantum planı hakkındaki en son gelişmeleri görün</LinkWithArrow>
 
@@ -117,6 +118,7 @@ Hayır. "Yapay zeka sonrası" bir hedeftir, bir garanti değildir. 2027 planın�
 8. [Ethereum'un post-kuantum planı](https://pq.ethereum.org/plan/) - _Ethereum Vakfı_
 9. [pqai27 üzerine ilk düşünceler](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Kuantum sonrası ve yapay zeka sonrası zaman çizelgelerine Ethlabs bakışı](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
+11. [All Core Devs Execution call #252, 29 Aralık 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
 
 - [Ethereum'u kuantum bilgisayarlara hazırlamak](/roadmap/security/quantum-resistance/)
 - [Güvenlik neden önemlidir](/security/)
