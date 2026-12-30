@@ -11,8 +11,6 @@ summaryPoints:
   - Remove trust, and never give up control of the keys to your funds
 ---
 
-{/* TODO: review after January 26, 2027 (client deadlines passed), after Izar activation, and when the stakers' guide ships */}
-
 <Alert variant="warning" id="validator-notice">
 <AlertContent>
 <AlertTitle size="lg">Node operators and validators: update your clients in January 2027</AlertTitle>

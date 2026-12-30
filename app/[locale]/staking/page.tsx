@@ -52,6 +52,7 @@ import { Tag } from "@/components/ui/tag"
 
 import { cn } from "@/lib/utils/cn"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
+import { formatDateTime } from "@/lib/utils/date"
 import { getMetadata } from "@/lib/utils/metadata"
 import { computeStakingApr } from "@/lib/utils/staking"
 import { buildTopicDropdown } from "@/lib/utils/topicDropdown"
@@ -67,6 +68,9 @@ import saasImg from "@/public/images/staking/leslie-saas.png"
 import soloImg from "@/public/images/staking/leslie-solo.png"
 import cexImg from "@/public/images/staking/leslie-withdrawal.png"
 import heroImg from "@/public/images/upgrades/upgrade_rhino.png"
+
+const SLASHING_PAUSE_AT = new Date("2027-01-07T06:27:35Z")
+const GLAMSTERDAM_MAINNET_AT = new Date("2027-01-26T14:40:23Z")
 
 type IndicatorLevel = "good" | "meh" | "poor"
 
@@ -106,6 +110,15 @@ const Page = async (props: { params: Promise<PageParams> }) => {
     await getAppPageContributorInfo("staking", locale as Lang)
 
   const t = await getTranslations("page-staking")
+
+  const formatDeadline = (date: Date) =>
+    formatDateTime(locale, date, {
+      dateStyle: "long",
+      timeStyle: "long",
+      hourCycle: "h23",
+    })
+  const formatDay = (date: Date) =>
+    formatDateTime(locale, date, { month: "long", day: "numeric" })
 
   // Glossary tooltips mount client-side, so their namespace has to reach the
   // client; the root layout only provides `common`. A nested provider replaces
@@ -500,16 +513,23 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         }
       >
         <I18nProvider locale={locale} messages={clientMessages}>
-          {/* TODO: review after January 26, 2027 (client deadlines passed), after Izar activation, and when the stakers' guide ships */}
+          {/* TODO: review this alert and its copy in public/content/staking/solo/index.md after January 26, 2027 (client deadlines passed), after Izar activation, and when the stakers' guide ships */}
           <Alert variant="warning" id="validator-notice">
             <AlertContent>
               <AlertTitle size="lg">
-                {t("page-staking-validator-notice-title")}
+                {t("page-staking-validator-notice-title", {
+                  month: formatDateTime(locale, SLASHING_PAUSE_AT, {
+                    month: "long",
+                    year: "numeric",
+                  }),
+                })}
               </AlertTitle>
               <AlertDescription>
                 <UnorderedList>
                   <ListItem>
                     {t.rich("page-staking-validator-notice-slashing-pause", {
+                      deadline: formatDeadline(SLASHING_PAUSE_AT),
+                      day: formatDay(SLASHING_PAUSE_AT),
                       strong: Strong,
                       a: (chunks) => (
                         <InlineLink href="https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727">
@@ -525,6 +545,8 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                   </ListItem>
                   <ListItem>
                     {t.rich("page-staking-validator-notice-glamsterdam", {
+                      deadline: formatDeadline(GLAMSTERDAM_MAINNET_AT),
+                      day: formatDay(GLAMSTERDAM_MAINNET_AT),
                       strong: Strong,
                       a: (chunks) => (
                         <InlineLink href="/roadmap/glamsterdam/">
@@ -570,6 +592,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                   </ListItem>
                   <ListItem>
                     {t.rich("page-staking-validator-notice-holders", {
+                      day: formatDay(SLASHING_PAUSE_AT),
                       strong: Strong,
                     })}
                   </ListItem>

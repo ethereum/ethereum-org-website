@@ -31,7 +31,7 @@ Most Ethereum blocks today are assembled through a division of labor: specialize
 
 A censorship-resistant network means nobody can stop a valid transaction from reaching the chain. **Fork-choice enforced inclusion lists (FOCIL, or EIP-7805)** give many validators a say in what a block must include: they publish lists of pending transactions that the block builder is required to include. No single actor can quietly leave your transaction out.
 
-FOCIL was proposed for [Hegotá](/roadmap/hegota/#focil), the upgrade planned after Glamsterdam, but core developers [declined it for Hegotá on December 10, 2026](https://forkcast.org/calls/acdc/193/). Research into encrypted mempools, which would hide the contents of waiting transactions until they are safely included in a block, continues.
+FOCIL was proposed for [Hegotá](/roadmap/hegota/#focil), the combined upgrade originally planned after Glamsterdam, but core developers [declined it for Hegotá on December 10, 2026](https://forkcast.org/calls/acdc/193/). Research into encrypted mempools, which would hide the contents of waiting transactions until they are safely included in a block, continues.
 
 ## Faster finality {#faster-finality}
 
