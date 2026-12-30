@@ -30,9 +30,11 @@ test.describe("validateTranslatedJson", () => {
   })
 
   test("invalid JSON fails", () => {
-    const result = validateTranslatedJson("{broken", english)
-    expect(result.valid).toBe(false)
-    expect(result.error).toContain("Invalid JSON")
+    for (const reply of ["{broken", "null"]) {
+      const result = validateTranslatedJson(reply, english)
+      expect(result.valid).toBe(false)
+      expect(result.error).toContain("Invalid JSON")
+    }
   })
 
   test("missing key fails with diagnostic of which key is missing", () => {

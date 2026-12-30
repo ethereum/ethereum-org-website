@@ -50,7 +50,7 @@ export const postPullRequest = async (
 
 /**
  * Find an open PR for a given head -> base branch pair.
- * Returns the PR object if found, null otherwise.
+ * Returns the PR object if found, null if there is none. Throws on an API error.
  */
 export const findOpenPR = async (
   head: string,
@@ -64,7 +64,10 @@ export const findOpenPR = async (
     headers: gitHubBearerHeaders,
   })
 
-  if (!res.ok) return null
+  if (!res.ok) {
+    const text = await res.text().catch(() => "")
+    throw new Error(`Failed to look up open PRs (${res.status}): ${text}`)
+  }
 
   const prs = (await res.json()) as Array<{
     number: number

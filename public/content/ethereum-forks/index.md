@@ -56,6 +56,7 @@ Since the launch of the [Beacon Chain](/glossary/#beacon-chain), upgrades to the
 | [Fulu](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | Dec 3, 2025  |
 | [**Gloas**](https://en.wikipedia.org/wiki/WASP-13)        | TBD - Next   |
 | [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | TBD          |
+| [_Izar_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | TBD          |
 
 **Combined naming**
 
@@ -68,7 +69,9 @@ The execution and consensus upgrades were initially rolled out at different time
 | Prague            | Electra           | "Pectra"      |
 | Osaka             | Fulu              | "Fusaka"      |
 | Amsterdam         | Gloas             | "Glamsterdam" |
-| Bogotá            | Heze              | "Hegotá"      |
+| Bogotá            | Heze              | "Hegotá" (original plan) |
+
+Bogotá and Heze were originally planned to activate together as "Hegotá". On December 29, 2026, core developers [separated them](/roadmap/hegota/#stages). Heze is now planned with an execution-layer companion that does not have a name yet, followed by Izar. Bogotá comes later.
 
 </ExpandableCard>
 

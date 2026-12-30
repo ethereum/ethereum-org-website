@@ -51,6 +51,22 @@ export async function loadMessages(locale: string) {
   return messages
 }
 
+/**
+ * The locale a key renders in: `locale` once it is translated, otherwise the
+ * default-locale fallback. Format a message's arguments in it, so an
+ * untranslated sentence does not mix two languages.
+ */
+export async function getMessageLocale(
+  locale: string,
+  namespace: string,
+  key: string
+) {
+  const messages = await loadMessages(locale)
+  return typeof messages[namespace]?.[key] === "string"
+    ? locale
+    : DEFAULT_LOCALE
+}
+
 const readEthereumName = async (locale: string) => {
   const filePath = path.join(
     process.cwd(),

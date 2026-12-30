@@ -31,7 +31,7 @@ Most Ethereum blocks today are assembled through a division of labor: specialize
 
 A censorship-resistant network means nobody can stop a valid transaction from reaching the chain. **Fork-choice enforced inclusion lists (FOCIL, or EIP-7805)** give many validators a say in what a block must include: they publish lists of pending transactions that the block builder is required to include. No single actor can quietly leave your transaction out.
 
-FOCIL was proposed for [Hegotá](/roadmap/hegota/#focil), the upgrade planned after Glamsterdam, but core developers [declined it for Hegotá on December 10, 2026](https://forkcast.org/calls/acdc/193/). Research into encrypted mempools, which would hide the contents of waiting transactions until they are safely included in a block, continues.
+FOCIL was proposed for [Hegotá](/roadmap/hegota/#focil), the combined upgrade originally planned after Glamsterdam, but core developers [declined it for Hegotá on December 10, 2026](https://forkcast.org/calls/acdc/193/). Research into encrypted mempools, which would hide the contents of waiting transactions until they are safely included in a block, continues.
 
 ## Faster finality {#faster-finality}
 
@@ -57,15 +57,17 @@ Ethereum uses [cryptography](/glossary/#cryptography) to keep the network secure
 
 Cryptographic transitions take years to plan and execute safely, so preparation is happening now, long before the hardware exists. Four areas have been identified as requiring post-quantum upgrades: validator consensus signatures (BLS), the commitment schemes used for data availability (KZG), account signatures (ECDSA), and the ZK-proof systems used by [rollups](/glossary/#rollups).
 
-The Ethereum Foundation formed a dedicated **Post-Quantum Security team** in January 2026, and its work is tracked publicly at [pq.ethereum.org](https://pq.ethereum.org). Active work includes hash-based validator signatures (leanXMSS) paired with a minimal zkVM (leanVM) that aggregates the larger quantum-safe signatures efficiently, and, as of December 2026, three post-quantum test networks.
+The Ethereum Foundation formed a dedicated **Post-Quantum Security team** in January 2026, and its work is tracked publicly at [pq.ethereum.org](https://pq.ethereum.org). Active work includes hash-based validator signatures (leanXMSS) paired with a minimal zkVM (leanVM) that aggregates the larger quantum-safe signatures efficiently, and, as of December 2026, several post-quantum test networks.
 
-[Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) are [scheduled for inclusion in Hegotá](https://eips.ethereum.org/EIPS/eip-8081). They would let accounts choose how to verify transactions through native [account abstraction](/roadmap/account-abstraction/), giving wallets a path to adopt quantum-safe signatures. That is one step, not a network-wide migration.
+[Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) are [scheduled for the planned Bogotá upgrade](/roadmap/hegota/#frame-transactions). They would let accounts choose how to verify transactions through native [account abstraction](/roadmap/account-abstraction/), giving wallets a path to adopt quantum-safe signatures. That is one step, not a network-wide migration.
 
-As of December 2026, the [target in Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) is the first half of 2027 for a post-quantum Ethereum base layer, starting with opt-in quantum-safe accounts in Hegotá. How validators will switch to quantum-safe signatures, and in which upgrade, has not been chosen yet. These are targets, not confirmed upgrade dates or deadlines for wallet users.
+Validators are planned to go first. With Heze and an execution-layer companion, they can register new keys. In Izar, they would switch to quantum-resistant signatures. Neither upgrade has a confirmed date. Opt-in changes for accounts follow in Bogotá, which core developers are working toward for late in the first quarter or early in the second quarter of 2027. That is not a confirmed date either. [See the full post-quantum timeline](/roadmap/security/quantum-resistance/#timeline).
+
+Ethlabs has set a [target of the first half of 2027](https://pq.ethereum.org/plan/) for the wider transition. It is not a deadline for wallet users, and wallets, apps and [layer 2](/layer-2/) networks will adopt the new methods at their own pace.
 
 <ExpandableCard title="Can quantum computers steal my ETH today?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-No. No quantum computer today can break Ethereum's cryptography. No one knows when a capable machine will exist, so Ethereum is preparing well in advance. When post-quantum wallets become available, wallet software will guide you through the migration. For now, most holders don't need to do anything. If you hold a significant amount of ETH or hold keys for others, [check the latest post-quantum guidance for what to do now](https://pq.ethereum.org/for-you/).
+No. No quantum computer today can break Ethereum's cryptography. No one knows when a capable machine will exist, so Ethereum is preparing well in advance. For now, most ETH holders do not need to do anything because of quantum computing. New ways to secure accounts are planned, but support will vary by wallet, so follow your wallet's official announcements. If you hold a significant amount of ETH or hold keys for others, [check the latest post-quantum guidance for what to do now](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
@@ -93,18 +95,18 @@ Delivered so far:
 
 In progress:
 
-- **Glamsterdam (live on Sepolia)**: The upgrade includes ePBS (EIP-7732), block-level access lists (EIP-7928), and changes to gas pricing. Hoodi activation is scheduled for December 15, 2026, and Mainnet is tentatively set for January 26, 2027.
-- **Hegotá (in planning)**: Frame transactions (EIP-8141) and post-quantum key registration for validators (EIP-8483) are among the changes scheduled for inclusion. FOCIL (EIP-7805) was declined for Hegotá in December 2026.
+- **[Glamsterdam](/roadmap/glamsterdam/) (live on Sepolia and Hoodi)**: The upgrade includes ePBS (EIP-7732), block-level access lists (EIP-7928), and changes to gas pricing. Mainnet activation is scheduled for January 26, 2027.
+- **[Heze, Izar and Bogotá](/roadmap/hegota/#stages) (in planning)**: Heze and an execution-layer companion bring post-quantum key registration (EIP-8483). Izar moves validators to post-quantum signatures. Frame transactions (EIP-8141) follow in Bogotá. This work was originally planned as one upgrade called Hegotá. FOCIL (EIP-7805) was declined for Hegotá in December 2026.
 - **Ongoing**: Efforts to simplify the [EVM](/developers/docs/evm/), harmonize client implementations, and phase out deprecated features continue across client teams. Work on [statelessness](/roadmap/statelessness/) (letting participants verify the chain without storing all of its data) is being redesigned around quantum-safe binary hash trees, which would replace the earlier [Verkle tree](/roadmap/verkle-trees/) design. The final approach is yet to be confirmed.
 
 ## Current progress {#current-progress}
 
 As of December 2026:
 
-- **Block building and censorship resistance**: ePBS and block-level access lists are live on Sepolia as part of Glamsterdam. FOCIL was declined for Hegotá in December 2026.
+- **Block building and censorship resistance**: ePBS and block-level access lists are live on the Sepolia and Hoodi testnets as part of Glamsterdam. FOCIL was declined for Hegotá in December 2026.
 - **Finality**: Minimmit and the wider Lean Ethereum consensus work remain in active research with no fork assignment yet.
 - **Quantum resistance**: Work on post-quantum validator signatures and consensus proofs continues. See [when the post-quantum changes are expected to arrive](/roadmap/security/quantum-resistance/#timeline).
-- **Simplification**: Pectra and Fusaka shipped; Glamsterdam and Hegotá carry the next round of cleanups.
+- **Simplification**: Pectra and Fusaka shipped; Glamsterdam and Heze carry the next round of cleanups.
 
 No part of this work is finished, and all timelines are estimates that may shift.
 

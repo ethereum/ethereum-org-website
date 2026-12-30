@@ -77,7 +77,7 @@ async function run(englishA: string, englishB: string, locale: string) {
     glossaryTerms: new Map(),
     filePath: "x.md",
     reuse: plan.commentReuse,
-    call: async (prompt) => {
+    raw: async (prompt) => {
       prompts.push(prompt)
       const payload: Record<string, string> = JSON.parse(
         prompt.slice(prompt.lastIndexOf("\n\n{") + 2)

@@ -65,7 +65,11 @@ function literalDrift(english: string, output: string): string[] {
     if (n) left.set(l, n - 1)
     else extra.push(l)
   }
-  return extra.slice(0, 3).map((l) => `link or code altered: ${l}`)
+  const lost = [...left].filter(([, n]) => n > 0).map(([l]) => l)
+  return [
+    ...extra.slice(0, 3).map((l) => `link or code altered: ${l}`),
+    ...lost.slice(0, 3).map((l) => `link or code lost: ${l}`),
+  ]
 }
 
 async function quiet<T>(fn: () => T | Promise<T>): Promise<T> {
