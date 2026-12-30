@@ -1,5 +1,5 @@
 import { generated } from "./generated"
-import { staticUpgrades } from "./static"
+import { RETIRED_UPGRADES, staticUpgrades } from "./static"
 import type { EipStatus, PartialDate, UpgradeData, UpgradeStore } from "./types"
 
 export * from "./types"
@@ -48,6 +48,18 @@ export const upgrades: UpgradeStore = {
       withAnnouncedDate(upgrade),
     ])
   ),
+}
+
+/**
+ * One EIP's entry on an upgrade, searching a retired upgrade's successors.
+ * `null` means the upgrade key itself is unknown.
+ */
+export const findUpgradeEip = (upgrade: string, id: number) => {
+  const slugs = upgrades[upgrade] ? [upgrade] : RETIRED_UPGRADES[upgrade]
+  if (!slugs) return null
+  return slugs
+    .flatMap((slug) => upgrades[slug]?.eips ?? [])
+    .find((eip) => eip.id === id)
 }
 
 /** True only for upgrades Forkcast tracks, not the static pre-Forkcast ones. */

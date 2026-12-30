@@ -55,7 +55,7 @@ Two dates are scheduled:
 - **7 January 2027**: A temporary pause on attester slashings ([EIP-8560](https://eips.ethereum.org/EIPS/eip-8560)) takes effect on Mainnet at 06:27:35 UTC. It is a precaution that stops forged validator signatures from being used to penalize many validators at once. Node operators and validators need to [update their clients](/staking/#validator-notice) before then.
 - **26 January 2027**: The [Glamsterdam upgrade](/roadmap/glamsterdam/) is scheduled for Mainnet.
 
-The upgrades after Glamsterdam do not have confirmed dates. As of the [core developer call on 29 December 2026](https://forkcast.org/calls/acde/252/), the planned order is:
+The upgrades after Glamsterdam do not have confirmed dates. Forkcast projects the first quarter of 2027 for Heze and Izar, but that is a working estimate, not a decision. As of the [core developer call on 29 December 2026](https://forkcast.org/calls/acde/252/), the planned order is:
 
 - **Heze, with an execution-layer companion (date open)**: Validators and block builders can register quantum-resistant keys, known as leanXMSS keys ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). This prepares for the switch, but does not change how anyone signs. The companion fork does not have a name yet.
 - **Izar (date open)**: Validators switch to quantum-resistant signatures. Core developers [scheduled PQ Orbit for Izar](https://forkcast.org/calls/acdc/194/) on 22 December 2026. PQ Orbit ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)) is an interim design, and it is still a draft. Under that draft:

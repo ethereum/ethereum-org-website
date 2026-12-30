@@ -27,3 +27,13 @@ export const staticUpgrades = {
     sourceUrl: null,
   },
 } satisfies UpgradeStore
+
+/**
+ * Upgrades Forkcast retired, with the upgrades that replaced them. The sync
+ * drops devnet launches still filed under a retired key, and EIP lookups search
+ * the successors, because translated pages keep the old key until the Intl
+ * Pipeline re-translates them.
+ */
+export const RETIRED_UPGRADES: Partial<Record<string, string[]>> = {
+  hegota: ["heze", "bogota"],
+}

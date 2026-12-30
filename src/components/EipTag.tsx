@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server"
 
 import { Tag } from "@/components/ui/tag"
 
-import { EIP_STATUS_LABELS, upgrades } from "@/data/upgrades"
+import { EIP_STATUS_LABELS, findUpgradeEip } from "@/data/upgrades"
 
 export type EipTagProps = {
   /** Key into `src/data/upgrades`, e.g. "glamsterdam". */
@@ -21,7 +21,7 @@ export type EipTagProps = {
  * page, not labelled.
  */
 const EipTag = async ({ upgrade, id }: EipTagProps) => {
-  const eip = upgrades[upgrade]?.eips.find((e) => e.id === id)
+  const eip = findUpgradeEip(upgrade, id)
   if (!eip) return null
 
   const label = EIP_STATUS_LABELS[eip.status]

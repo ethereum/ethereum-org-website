@@ -12,8 +12,8 @@ The name "Hegotá" combined "Heze" (the consensus layer upgrade, named after a s
 
 ## The revised plan {#stages}
 
-1. **Heze, with an execution-layer companion**: lets validators and block builders [register post-quantum keys](#heze). The companion fork does not have a name yet. The Mainnet date is open.
-2. **Izar**: [moves validators to post-quantum signatures](/roadmap/security/quantum-resistance/#timeline) with an interim design called PQ Orbit. It is likely to change only the consensus layer. The Mainnet date is open.
+1. **Heze, with an execution-layer companion**: lets validators and block builders [register post-quantum keys](#heze). The companion fork does not have a name yet. No Mainnet date is set: [Forkcast](https://forkcast.org/upgrade/heze/) projects the first quarter of 2027 as a working estimate, not a decision.
+2. **Izar**: [moves validators to post-quantum signatures](/roadmap/security/quantum-resistance/#timeline) with an interim design called PQ Orbit. It is likely to change only the consensus layer. No Mainnet date is set: [Forkcast](https://forkcast.org/upgrade/izar/) also projects the first quarter of 2027, after Heze, as a working estimate.
 3. **Bogotá**: brings [frame transactions](#frame-transactions) and related account changes to the execution layer. At the December 29 call, core developers kept a working target of late in the first quarter or early in the second quarter of 2027. That is not a confirmed date. A matching consensus layer upgrade is expected, but its name and contents are not settled.
 
 ## Changes planned for Heze and its companion {#heze}

@@ -9,6 +9,7 @@
 
 import { expect, test } from "@playwright/test"
 
+import { RETIRED_UPGRADES } from "../../../src/data/upgrades/static"
 import type { ForkcastSource } from "../../../src/scripts/sync-upgrades/forkcast"
 import {
   parsePhases,
@@ -17,7 +18,6 @@ import {
 import {
   normalize,
   parsePartialDate,
-  RETIRED_FORK_KEYS,
 } from "../../../src/scripts/sync-upgrades/normalize"
 
 const source: ForkcastSource = {
@@ -387,7 +387,7 @@ test("a devnet launches key with no matching upgrade id fails loudly", () => {
 })
 
 test("devnet launches under a retired fork key are dropped, not credited", () => {
-  const retired = [...RETIRED_FORK_KEYS][0]
+  const [retired] = Object.keys(RETIRED_UPGRADES)
   const withRetired: ForkcastSource = {
     ...source,
     devnetLaunches: {
