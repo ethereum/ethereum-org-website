@@ -80,8 +80,9 @@ Ethereum runs on [several independently built clients](/developers/docs/nodes-an
 
 AI resilience shares its timeline with the [move to quantum-safe cryptography](/roadmap/security/quantum-resistance/#timeline). These are targets for the network, not commitments or deadlines for wallet users, and they may shift.
 
-- **First quarter of 2027 (planned):** the Ethereum Foundation favors shipping the Hegotá upgrade, which would let accounts opt in to quantum-safe signatures&#x2060;<sup>[[7]](#further-reading)</sup>
-- **First half of 2027 (target):** a post-quantum, AI-resilient Ethereum base layer, the target Ethlabs set on 8 December 2026. How and in which upgrade validators switch to quantum-safe signatures has not been chosen yet&#x2060;<sup>[[8]](#further-reading)</sup>
+- **Heze, then Izar (no confirmed dates):** validators register quantum-safe keys with Heze and a small execution-layer fork alongside it, then switch to them in Izar&#x2060;<sup>[[8]](#further-reading)</sup>
+- **Bogotá (target):** this upgrade is set to let accounts opt in to quantum-safe signatures. Bogotá is targeted for the end of the first quarter or early second quarter of 2027, with no confirmed date.&#x2060;<sup>[[11]](#further-reading)</sup>
+- **First half of 2027 (target):** a post-quantum, AI-resilient Ethereum base layer, the target Ethlabs set on 8 December 2026&#x2060;<sup>[[8]](#further-reading)</sup>
 
 <LinkWithArrow href="https://pq.ethereum.org/plan/">See the latest on Ethereum's post-quantum plan</LinkWithArrow>
 
@@ -117,6 +118,7 @@ No. "Post-AI" is a goal, not a guarantee. The Ethlabs researchers behind the 202
 8. [Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) - _Ethereum Foundation_
 9. [Initial thoughts on pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [An Ethlabs view on post-quantum and post-AI timelines](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
+11. [All Core Devs Execution call #252, 29 December 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
 
 - [Preparing Ethereum for quantum computers](/roadmap/security/quantum-resistance/)
 - [Why security matters](/security/)

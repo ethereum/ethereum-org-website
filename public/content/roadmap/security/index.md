@@ -57,11 +57,11 @@ Ethereum uses [cryptography](/glossary/#cryptography) to keep the network secure
 
 Cryptographic transitions take years to plan and execute safely, so preparation is happening now, long before the hardware exists. Four areas have been identified as requiring post-quantum upgrades: validator consensus signatures (BLS), the commitment schemes used for data availability (KZG), account signatures (ECDSA), and the ZK-proof systems used by [rollups](/glossary/#rollups).
 
-The Ethereum Foundation formed a dedicated **Post-Quantum Security team** in January 2026, and its work is tracked publicly at [pq.ethereum.org](https://pq.ethereum.org). Active work includes hash-based validator signatures (leanXMSS) paired with a minimal zkVM (leanVM) that aggregates the larger quantum-safe signatures efficiently, and, as of December 2026, three post-quantum test networks.
+The Ethereum Foundation formed a dedicated **Post-Quantum Security team** in January 2026, and its work is tracked publicly at [pq.ethereum.org](https://pq.ethereum.org). Active work includes hash-based validator signatures (leanXMSS) paired with a minimal zkVM (leanVM) that aggregates the larger quantum-safe signatures efficiently, and, as of December 2026, several post-quantum test networks.
 
-[Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) are [scheduled for inclusion in Hegotá](https://eips.ethereum.org/EIPS/eip-8081). They would let accounts choose how to verify transactions through native [account abstraction](/roadmap/account-abstraction/), giving wallets a path to adopt quantum-safe signatures. That is one step, not a network-wide migration.
+[Frame Transactions (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) are [scheduled for Bogotá](/roadmap/hegota/#frame-transactions), the execution-layer part of Hegotá. They would let accounts choose how to verify transactions through native [account abstraction](/roadmap/account-abstraction/), giving wallets a path to adopt quantum-safe signatures. That is one step, not a network-wide migration.
 
-As of December 2026, the [target in Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) is the first half of 2027 for a post-quantum Ethereum base layer, starting with opt-in quantum-safe accounts in Hegotá. How validators will switch to quantum-safe signatures, and in which upgrade, has not been chosen yet. These are targets, not confirmed upgrade dates or deadlines for wallet users.
+As of December 2026, the [target in Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) is the first half of 2027 for a post-quantum Ethereum base layer. Validators go first: they register new keys with Heze and a small execution-layer fork alongside it, then switch to quantum-safe signatures in Izar. Opt-in quantum-safe accounts follow in Bogotá. Bogotá is targeted for the end of the first quarter or early second quarter of 2027, with no confirmed date. [See the full post-quantum timeline](/roadmap/security/quantum-resistance/#timeline). These are targets, not confirmed upgrade dates or deadlines for wallet users.
 
 <ExpandableCard title="Can quantum computers steal my ETH today?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
@@ -94,7 +94,7 @@ Delivered so far:
 In progress:
 
 - **Glamsterdam (live on Sepolia)**: The upgrade includes ePBS (EIP-7732), block-level access lists (EIP-7928), and changes to gas pricing. Hoodi activation is scheduled for December 15, 2026, and Mainnet is tentatively set for January 26, 2027.
-- **Hegotá (in planning)**: Frame transactions (EIP-8141) and post-quantum key registration for validators (EIP-8483) are among the changes scheduled for inclusion. FOCIL (EIP-7805) was declined for Hegotá in December 2026.
+- **[Hegotá](/roadmap/hegota/) (in planning)**: Now planned to ship in stages. Post-quantum key registration for validators (EIP-8483) comes first, with Heze and a small execution-layer fork alongside it. Frame transactions (EIP-8141) follow in Bogotá. FOCIL (EIP-7805) was declined for Hegotá in December 2026.
 - **Ongoing**: Efforts to simplify the [EVM](/developers/docs/evm/), harmonize client implementations, and phase out deprecated features continue across client teams. Work on [statelessness](/roadmap/statelessness/) (letting participants verify the chain without storing all of its data) is being redesigned around quantum-safe binary hash trees, which would replace the earlier [Verkle tree](/roadmap/verkle-trees/) design. The final approach is yet to be confirmed.
 
 ## Current progress {#current-progress}

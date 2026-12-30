@@ -61,7 +61,7 @@ Currently, smart contract wallets are challenging to implement as they rely on c
 
 [EIP-7702](/roadmap/pectra/7702/) went live with the Pectra upgrade on May 7, 2025, letting existing EOAs use smart contract code. EIP-4337 has been widely adopted; the [ERC-4337 adoption dashboard](https://www.bundlebear.com/erc4337-overview/all) tracks current usage.
 
-The next step is [frame transactions](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), which let an account decide for itself what counts as a valid transaction and how its gas is paid. Frame transactions are currently scheduled for the Hegotá upgrade, which has no activation date yet.
+The next step is [frame transactions](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), which let an account decide for itself what counts as a valid transaction and how its gas is paid. Frame transactions are currently scheduled for Bogotá, the execution-layer part of the Hegotá upgrade, which has no activation date yet.
 
 ## Further reading {#further-reading}
 

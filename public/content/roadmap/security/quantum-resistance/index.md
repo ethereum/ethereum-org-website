@@ -34,11 +34,11 @@ Ethereum plans to replace the parts at risk with methods based on hash functions
 
 ### Protecting accounts {#protecting-accounts}
 
-A planned upgrade will let wallets add new types of signatures, including quantum-resistant ones. The aim is that you keep your existing account and switch how it is secured, instead of moving every token to a new address. Adding a new signature type is not enough on its own: the account's original key also has to be retired so it cannot bypass the new one. Changes [scheduled for the Hegotá upgrade](/roadmap/hegota/#other-scheduled-changes) are designed to make that possible. Some apps, such as DeFi protocols and bridges, may also need their own security updates.
+A planned upgrade will let wallets add new types of signatures, including quantum-resistant ones. The aim is that you keep your existing account and switch how it is secured, instead of moving every token to a new address. Adding a new signature type is not enough on its own: the account's original key also has to be retired so it cannot bypass the new one. Changes [scheduled for the Bogotá upgrade](/roadmap/hegota/#other-scheduled-changes) are designed to make that possible. Some apps, such as DeFi protocols and bridges, may also need their own security updates.
 
 ### Protecting the network {#protecting-the-network}
 
-Validators will move to quantum-resistant signatures. These are much larger than today's, and validators sign votes constantly. To keep the network running smoothly, researchers are building a way to combine many signatures into one small proof that anyone can check.
+Validators will move to quantum-resistant signatures. These are much larger than today's, and validators sign votes constantly. To keep the network running smoothly, researchers are building a way to combine many signatures into one small proof that anyone can check. Until that is ready, the plan is for [fewer validators to vote at a time](#timeline).
 
 ### Protecting scaling networks {#protecting-scaling-networks}
 
@@ -48,15 +48,22 @@ Validators will move to quantum-resistant signatures. These are much larger than
 
 The changes will arrive step by step, through several network upgrades. Planned upgrades can still change before they go live.
 
-As of December 2026, [Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) sets out these steps:
+As of December 2026, [Ethereum's post-quantum plan](https://pq.ethereum.org/plan/) and recent core developer decisions set out these steps:
 
-- **Now**: Research and client teams are testing the new methods on test networks.
-- **First quarter of 2027 (favored)**: The [Hegotá network upgrade](/roadmap/hegota/) is set to let accounts opt in to quantum-safe signatures. The Ethereum Foundation favors shipping it in this quarter, but core developers have not set a date. Wallets will need to support the new methods before people can use them.
-- **Validator signatures (not chosen yet)**: Hegotá is set to let validators register quantum-resistant keys alongside their current ones ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Registering a key changes nothing on its own, but every validator will need to register one before the switch. How validators then switch over, and whether that happens in Izar or a later upgrade, is still being decided.
+- **Now (December 2026)**: Research and client teams are testing the new methods on several post-quantum test networks, including one that runs the validator design planned for Izar.
+- **7 January 2027**: A temporary pause on attester slashings ([EIP-8560](https://eips.ethereum.org/EIPS/eip-8560)) takes effect. It is a precaution that stops forged validator signatures from being used to penalize many validators at once. Validators need to [update their clients](/staking/#validator-notice) before then.
+- **26 January 2027**: The [Glamsterdam upgrade](/roadmap/glamsterdam/) is scheduled for Mainnet.
+- **Heze, with a small execution-layer fork alongside it (after Glamsterdam, no confirmed date)**: Validators can register quantum-resistant keys, known as leanXMSS keys ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). On 29 December 2026, core developers [moved this step ahead of Izar and Bogotá](https://forkcast.org/calls/acde/252/). The contract that accepts registrations may be deployed earlier. Registering is required before Izar, not optional.
+- **Izar (no confirmed date)**: On 22 December 2026, core developers [scheduled PQ Orbit for Izar](https://forkcast.org/calls/acdc/194/). PQ Orbit ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)) is an interim design that moves validators to quantum-resistant signatures. The earliest target discussed is late January or early February 2027, which some staking operators say is too soon. The design is still a draft, and its final parameters are not set. Under the current plan:
+  - Validators sign with hash-based leanXMSS signatures, which are not combined into a single proof. To keep blocks manageable, only the largest validators and a rotating sample of the rest vote in each [epoch](/glossary/#epoch).
+  - Today's validator keys (BLS) are switched off, and validators without a registered quantum-resistant key are exited. Registration may close a few days before Izar; the cutoff is still being discussed.
+  - The sync committee, which light clients rely on today, is removed. Its replacement has not been decided.
+- **Bogotá (target)**: Frame transactions ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)) let accounts opt in to quantum-safe signatures without changing address. Wallets must support them first. Bogotá is targeted for the end of the first quarter or early second quarter of 2027, with no confirmed date.
+- **A later upgrade (not named yet)**: Once leanVM, the software that combines many signatures into one proof, is ready, the plan is for all validators to vote in every epoch again. Hash-based data sampling (leanDA) would replace KZG commitments, and user signatures would be combined too. The target for leanVM is the end of July 2027, after formal verification and audits.
 - **First half of 2027 (target)**: A post-quantum Ethereum base layer, the target Ethlabs set on 8 December 2026.
 - **After that**: Wallets, apps and users move to the new methods. This will take time, and there is no fixed date.
 
-None of these upgrades has a confirmed date yet, and none is a deadline for wallet users.
+Every date after Glamsterdam is a target that may change, and none of these upgrades is a deadline for wallet users.
 
 ## Do I need to do anything? {#what-users-need-to-do}
 
@@ -67,6 +74,18 @@ If you hold a significant amount of ETH, or hold keys for others, check the late
 **Never share your recovery phrase** with anyone who says they can make your wallet quantum-safe. That is a scam. Ignore anyone asking you to "migrate" or "register" your wallet keys, or to send your ETH somewhere to upgrade it.
 
 <Card size="lg" title="Follow Ethereum's post-quantum work" description="pq.ethereum.org tracks the plan, progress and research, with guides for holders, developers, stakers and infrastructure teams." ctaLabel="See what it means for you" href="https://pq.ethereum.org/for-you/" />
+
+### If you run a validator {#validators}
+
+**Every validator must register a post-quantum key before Izar, or it will be exited.** Registration is not live yet. There are client updates to install in January 2027: [check the notice for validators](/staking/#validator-notice).
+
+### If you build on Ethereum {#developers}
+
+- **Audit every place your contracts verify signatures**, including `ecrecover`, permits and custom verifiers. [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151), scheduled for Bogotá, changes how `ecrecover` treats migrated accounts and what it costs, so don't forward a fixed 3,000 gas.
+- **Test token permits (EIP-2612) and transfer authorizations (EIP-3009)** against migrated accounts.
+- **If your contracts use `SELFDESTRUCT`**, check the [rule planned for Bogotá](/roadmap/hegota/#selfdestruct). It changes what happens when the account sending a frame transaction destroys itself. Other uses, such as sweeping deposits, keep working as they do today.
+
+[Full guidance for developers and infrastructure teams](https://pq.ethereum.org/for-you/)
 
 ## Common misconceptions {#misconceptions}
 
