@@ -500,7 +500,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         }
       >
         <I18nProvider locale={locale} messages={clientMessages}>
-          {/* TODO: review after Izar activation; update when stakers' guide ships */}
+          {/* TODO: review after January 26, 2027 (client deadlines passed), after Izar activation, and when the stakers' guide ships */}
           <Alert variant="warning" id="validator-notice">
             <AlertContent>
               <AlertTitle size="lg">
@@ -512,7 +512,12 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                     {t.rich("page-staking-validator-notice-slashing-pause", {
                       strong: Strong,
                       a: (chunks) => (
-                        <InlineLink href="https://eips.ethereum.org/EIPS/eip-8560">
+                        <InlineLink href="https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727">
+                          {chunks}
+                        </InlineLink>
+                      ),
+                      guide: (chunks) => (
+                        <InlineLink href="https://pq.ethereum.org/for-you/#operators-7-jan">
                           {chunks}
                         </InlineLink>
                       ),
@@ -526,11 +531,21 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                           {chunks}
                         </InlineLink>
                       ),
+                      guide: (chunks) => (
+                        <InlineLink href="https://pq.ethereum.org/for-you/#operators-26-jan">
+                          {chunks}
+                        </InlineLink>
+                      ),
                     })}
                   </ListItem>
                   <ListItem>
-                    {t.rich("page-staking-validator-notice-coming-soon", {
+                    {t.rich("page-staking-validator-notice-not-live", {
                       strong: Strong,
+                      guide: (chunks) => (
+                        <InlineLink href="https://pq.ethereum.org/for-you/#stakers">
+                          {chunks}
+                        </InlineLink>
+                      ),
                     })}
                   </ListItem>
                   <ListItem>
@@ -544,11 +559,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                     })}
                   </ListItem>
                   <ListItem>
-                    {t.rich("page-staking-validator-notice-not-live", {
-                      strong: Strong,
-                    })}
-                  </ListItem>
-                  <ListItem>
                     {t.rich("page-staking-validator-notice-one-machine", {
                       strong: Strong,
                     })}
@@ -558,9 +568,14 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                       strong: Strong,
                     })}
                   </ListItem>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-holders", {
+                      strong: Strong,
+                    })}
+                  </ListItem>
                 </UnorderedList>
                 <p>
-                  <InlineLink href="https://pq.ethereum.org/for-you/">
+                  <InlineLink href="https://pq.ethereum.org/for-you/#run">
                     {t("page-staking-validator-notice-link")}
                   </InlineLink>
                 </p>

@@ -13,6 +13,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel"
+import InlineLink from "@/components/ui/Link"
 
 import { cn } from "@/lib/utils/cn"
 import {
@@ -29,7 +30,7 @@ import {
 } from "@/lib/utils/upgrades"
 
 import { getReleasesData } from "@/data/roadmap/releases"
-import { upgrades } from "@/data/upgrades"
+import { REPLANNED_UPGRADES, upgrades } from "@/data/upgrades"
 
 /**
  * Colour says how much the date can be relied on, not which stage the upgrade
@@ -86,6 +87,7 @@ const ReleaseCarousel = () => {
               })
             : null,
           eipCount: getUpgradeEipCount(upgrade),
+          replanned: REPLANNED_UPGRADES[release.upgradeSlug],
         }
       }),
     [t, locale]
@@ -215,6 +217,11 @@ const ReleaseCarousel = () => {
                   <p className="font-mono text-sm text-body-medium">
                     {targetDate}
                   </p>
+                  {REPLANNED_UPGRADES[release.upgradeSlug] && (
+                    <p className="text-sm text-body-medium">
+                      {t("page-roadmap-upgrade-original-plan")}
+                    </p>
+                  )}
                 </div>
               </div>
             </CarouselItem>
@@ -247,6 +254,7 @@ const ReleaseCarousel = () => {
               targetConfirmed,
               nextMilestone,
               eipCount,
+              replanned,
             }) => (
               <CarouselItem
                 key={release.releaseName}
@@ -279,7 +287,9 @@ const ReleaseCarousel = () => {
                             {t(
                               shipped
                                 ? "page-roadmap-upgrade-status-activated"
-                                : "page-roadmap-upgrade-status-target"
+                                : replanned
+                                  ? "page-roadmap-upgrade-original-plan-target"
+                                  : "page-roadmap-upgrade-status-target"
                             )}
                           </dt>
                           <dd className="text-base">
@@ -319,6 +329,18 @@ const ReleaseCarousel = () => {
                         )}
                       </p>
                     ) : null}
+
+                    {replanned && (
+                      <p className="mt-3 text-sm">
+                        {t.rich(replanned.noteKey, {
+                          a: (chunks) => (
+                            <InlineLink href={replanned.href}>
+                              {chunks}
+                            </InlineLink>
+                          ),
+                        })}
+                      </p>
+                    )}
                   </div>
 
                   <h3 className="text-h4">

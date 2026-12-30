@@ -8,7 +8,7 @@ template: roadmap
 summaryPoints:
   - AI tools now find software bugs faster than people can review them, and they help attackers and defenders alike
   - Ethereum's response is hardening, through conservative cryptography, formal verification and many independent teams
-  - Your ETH is safe today, and you don't need to do anything
+  - AI and quantum computing do not require most ETH holders to do anything today
 ---
 
 In just a few years, AI models have gone from barely finishing a line of code to finding real vulnerabilities in some of the most heavily reviewed software in the world. For a network built to protect value for decades, that changes the security picture. This page explains what AI changes for Ethereum, what it doesn't, and how the protocol is being hardened in response.
@@ -61,7 +61,7 @@ Ethereum's researchers want core components to be formally verified. EthLib is o
 
 ### Security before features {#security-before-features}
 
-The Ethereum Foundation has doubled the size of its protocol security team, and has pulled one of its own proposals out of the [Hegotá upgrade](/roadmap/hegota/) to free up engineering time for hardening.&#x2060;<sup>[[1]](#further-reading)</sup> In December 2026, it made post-quantum and AI security the top priority for everyone on its staff, "even at the expense of progress on other roadmaps."&#x2060;<sup>[[7]](#further-reading)</sup>
+The Ethereum Foundation has doubled the size of its protocol security team, and has pulled one of its own proposals out of the originally planned [Hegotá upgrade](/roadmap/hegota/) to free up engineering time for hardening.&#x2060;<sup>[[1]](#further-reading)</sup> In December 2026, it made post-quantum and AI security the top priority for everyone on its staff, "even at the expense of progress on other roadmaps."&#x2060;<sup>[[7]](#further-reading)</sup>
 
 A simpler protocol also gives attackers less to work with. [Simplifying Ethereum](/roadmap/security/#simpler-and-more-efficient-protocol) and removing technical debt is part of the same effort.
 
@@ -71,7 +71,7 @@ Ethereum runs on [several independently built clients](/developers/docs/nodes-an
 
 ## What this means for you {#what-this-means-for-you}
 
-- **If you hold ETH:** there is nothing you need to do today. When an upgrade needs anything from you, your wallet will guide you through it. **No upgrade will ever require you to send your ETH to anyone or share your recovery phrase.** Expect scammers to use headlines about AI and broken cryptography to create panic.
+- **If you hold ETH:** there is nothing you need to do today because of these threats. If a later upgrade gives you new ways to secure your account, support will vary by wallet, so follow your wallet's official announcements. **No upgrade will ever require you to send your ETH to anyone or share your recovery phrase.** Expect scammers to use headlines about AI and broken cryptography to create panic.
 - **AI has also changed scams.** Deepfake videos, cloned voices and AI chatbots that point to fake websites are all in use today. [Learn how to spot crypto scams](/security/scams/).
 - **If you let AI agents use your wallet:** give them a separate account with only the funds they need, and set spending limits. [Learn how to manage approvals and delegations](/security/ethereum/#manage-approvals-permits-and-delegations).
 - **If you build on Ethereum:** assume attackers have AI tools that can read your code faster than any human. Use audits, formal methods and bug bounties, and use the same AI tools to look for problems before attackers do. If your app, rollup or bridge relies on BN254 proofs, re-examine its defenses now.
@@ -80,9 +80,9 @@ Ethereum runs on [several independently built clients](/developers/docs/nodes-an
 
 AI resilience shares its timeline with the [move to quantum-safe cryptography](/roadmap/security/quantum-resistance/#timeline). These are targets for the network, not commitments or deadlines for wallet users, and they may shift.
 
-- **Heze, then Izar (no confirmed dates):** validators register quantum-safe keys with Heze and a small execution-layer fork alongside it, then switch to them in Izar&#x2060;<sup>[[8]](#further-reading)</sup>
-- **Bogotá (target):** this upgrade is set to let accounts opt in to quantum-safe signatures. Bogotá is targeted for the end of the first quarter or early second quarter of 2027, with no confirmed date.&#x2060;<sup>[[11]](#further-reading)</sup>
-- **First half of 2027 (target):** a post-quantum, AI-resilient Ethereum base layer, the target Ethlabs set on 8 December 2026&#x2060;<sup>[[8]](#further-reading)</sup>
+- **Heze, then Izar (dates open):** Heze and an execution-layer companion let validators register quantum-resistant keys. Izar is planned to switch validators to them&#x2060;<sup>[[11]](#further-reading)</sup>
+- **Bogotá (working target: late first quarter or early second quarter of 2027):** this upgrade is planned to let accounts opt in to quantum-resistant signatures. Core developers kept this target on 29 December 2026, but it is not a confirmed date&#x2060;<sup>[[11]](#further-reading)</sup>
+- **First half of 2027 (Ethlabs' target):** the target Ethlabs set on 8 December 2026 for a post-quantum, AI-resilient Ethereum base layer. It does not mean that every wallet, app and layer 2 network will have moved by then&#x2060;<sup>[[8]](#further-reading)</sup>
 
 <LinkWithArrow href="https://pq.ethereum.org/plan/">See the latest on Ethereum's post-quantum plan</LinkWithArrow>
 

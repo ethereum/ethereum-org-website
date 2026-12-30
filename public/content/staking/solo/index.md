@@ -11,22 +11,22 @@ summaryPoints:
   - Remove trust, and never give up control of the keys to your funds
 ---
 
-{/* TODO: review after Izar activation; update when stakers' guide ships */}
+{/* TODO: review after January 26, 2027 (client deadlines passed), after Izar activation, and when the stakers' guide ships */}
 
 <Alert variant="warning" id="validator-notice">
 <AlertContent>
-<AlertTitle size="lg">Validators: update your clients in January 2027</AlertTitle>
+<AlertTitle size="lg">Node operators and validators: update your clients in January 2027</AlertTitle>
 <AlertDescription>
 
-- **Before January 7, 2027:** update your consensus client to a release that includes the attester slashing pause ([EIP-8560](https://eips.ethereum.org/EIPS/eip-8560)). If you use Lighthouse, Lodestar or Prysm, update your validator client too. Keep slashing protection on.
-- **Before January 26, 2027:** run execution and consensus client releases that support [Glamsterdam](/roadmap/glamsterdam/) on Mainnet.
-- **Coming soon:** every validator will need to register a post-quantum key before the Izar upgrade, or it will be exited. Generating these keys (XMSS) is slow, so large operators should start planning now. Consolidating validators reduces the number of keys you need.
-- **Check your withdrawal credentials.** Validators that still have `0x00` credentials can't register a post-quantum key. Under the current draft, the ETH of any that haven't switched before Izar would stay locked. [See how to update them](/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/).
-- **Registration is not live yet.** Don't register keys or send ETH anywhere until your client team or the official staking guide publishes instructions.
+- **Before January 7, 2027 at 06:27:35 UTC (Mainnet):** update your consensus client to a release that supports the [attester-slashing pause](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727). If you run validators, update both your beacon node and validator client. Keep slashing protection enabled. Your execution client does not need an update for this, unless it includes consensus functionality, such as Erigon with Caplin. [See releases and steps for January 7](https://pq.ethereum.org/for-you/#operators-7-jan).
+- **Before January 26, 2027 at 14:40:23 UTC (Mainnet):** update both your execution client and your consensus client to releases that support [Glamsterdam](/roadmap/glamsterdam/). [See releases and steps for January 26](https://pq.ethereum.org/for-you/#operators-26-jan).
+- **Post-quantum key registration is not live yet.** There is nothing to register today. Don't register keys or send ETH anywhere until your client team or the official staking guide publishes instructions. [Follow the guidance for solo stakers](https://pq.ethereum.org/for-you/#stakers).
+- **Check your withdrawal credentials.** Validators with `0x01` or `0x02` credentials will be able to register. Validators with `0x00` credentials can keep running, but must [switch to execution withdrawal credentials](/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/) before they can register. Under the current draft of the later Izar upgrade, an unregistered `0x00` validator would be exited and its funds would stay locked. These rules are not final, and no deadline is set.
 - **Never run one signing key on two machines.**
 - **Nobody from the Ethereum Foundation or a client team will message you about this.** Never share your keys or seed phrase.
+- **If you only hold ETH or use apps,** you don't need to do anything for the January 7 change.
 
-[See the latest guidance for validators](https://pq.ethereum.org/for-you/)
+[See the latest guidance for validators](https://pq.ethereum.org/for-you/#run)
 
 </AlertDescription>
 </AlertContent>

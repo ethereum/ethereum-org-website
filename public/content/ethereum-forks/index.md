@@ -69,9 +69,9 @@ The execution and consensus upgrades were initially rolled out at different time
 | Prague            | Electra           | "Pectra"      |
 | Osaka             | Fulu              | "Fusaka"      |
 | Amsterdam         | Gloas             | "Glamsterdam" |
-| Bogotá            | Heze              | "Hegotá"      |
+| Bogotá            | Heze              | "Hegotá" (original plan) |
 
-Hegotá is planned to [ship in stages](/roadmap/hegota/#stages): Heze first, with a small execution-layer fork alongside it that does not have a name yet, and Bogotá later.
+Bogotá and Heze were originally planned to activate together as "Hegotá". On December 29, 2026, core developers [separated them](/roadmap/hegota/#stages). Heze is now planned with an execution-layer companion that does not have a name yet, followed by Izar. Bogotá comes later.
 
 </ExpandableCard>
 
