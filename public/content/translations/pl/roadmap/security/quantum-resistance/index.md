@@ -40,7 +40,7 @@ Planowana aktualizacja pozwoli portfelom na dodawanie nowych typów podpisów, w
 
 ### Ochrona sieci {#protecting-the-network}
 
-Walidatorzy przejdą na podpisy odporne na ataki kwantowe. Są one znacznie większe niż dzisiejsze, a walidatorzy nieustannie podpisują głosy. Aby utrzymać płynne działanie sieci, badacze opracowują sposób na połączenie wielu podpisów w jeden mały dowód, który każdy może sprawdzić. Zanim to będzie gotowe, plan zakłada, że [jednocześnie będzie głosować mniej walidatorów](#timeline).
+Walidatorzy przejdą na podpisy odporne na komputery kwantowe. Są one znacznie większe niż dzisiejsze, a walidatorzy nieustannie podpisują głosy. Aby utrzymać płynne działanie sieci, badacze opracowują sposób na połączenie wielu podpisów w jeden mały dowód, który każdy może sprawdzić. Zanim to będzie gotowe, plan zakłada, że [jednocześnie będzie głosować mniej walidatorów](#timeline).
 
 ### Ochrona sieci skalujących {#protecting-scaling-networks}
 
@@ -58,7 +58,7 @@ Zaplanowano dwie daty:
 Aktualizacje po Glamsterdam nie mają potwierdzonych dat. Forkcast przewiduje pierwszy kwartał 2027 r. dla Heze i Izar, ale jest to szacunek roboczy, a nie decyzja. Według stanu z [rozmowy głównych deweloperów z 29 grudnia 2026 r.](https://forkcast.org/calls/acde/252/), planowana kolejność to:
 
 - **Heze, z towarzyszącą aktualizacją warstwy wykonawczej (data otwarta)**: Walidatorzy i budowniczowie bloków mogą rejestrować klucze odporne na ataki kwantowe, znane jako klucze leanXMSS ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Przygotowuje to do przełączenia, ale nie zmienia sposobu, w jaki ktokolwiek podpisuje. Towarzyszące rozwidlenie nie ma jeszcze nazwy.
-- **Izar (data otwarta)**: Walidatorzy przechodzą na podpisy odporne na ataki kwantowe. Główni deweloperzy [zaplanowali PQ Orbit dla Izar](https://forkcast.org/calls/acdc/194/) na 22 grudnia 2026 r. PQ Orbit ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)) to projekt tymczasowy i nadal jest to wersja robocza. Zgodnie z tą wersją roboczą:
+- **Izar (data otwarta)**: Walidatorzy przechodzą na podpisy odporne na ataki kwantowe. Główni deweloperzy 22 grudnia 2026 r. [włączyli PQ Orbit do planu aktualizacji Izar](https://forkcast.org/calls/acdc/194/). PQ Orbit ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)) to projekt tymczasowy i nadal jest to wersja robocza. Zgodnie z tą wersją roboczą:
   - Walidatorzy podpisują za pomocą opartych na hashach podpisów leanXMSS, które nie są łączone w jeden dowód. Aby utrzymać bloki w rozsądnych rozmiarach, w każdej [epoce](/glossary/#epoch) głosują tylko najwięksi walidatorzy i rotacyjna próba pozostałych.
   - Dzisiejsze klucze walidatorów (BLS) zostają wyłączone. Aby pozostać aktywnym, walidator potrzebuje sfinalizowanej rejestracji klucza lub ważnej konsolidacji z innym walidatorem. Pozostali są wyłączani. Termin rejestracji i zasady późnej rejestracji są nadal otwarte.
   - Komitet synchronizacyjny, na którym dziś polegają lekkie klienty, zostaje usunięty. Jego zastępstwo nie zostało jeszcze ustalone.

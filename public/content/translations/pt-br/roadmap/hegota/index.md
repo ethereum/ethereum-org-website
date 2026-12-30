@@ -37,7 +37,7 @@ O que acontece com os validadores que não se registram é decidido pela Izar, n
 
 O registro ainda não está ativo. [Verifique o aviso para validadores](/staking/#validator-notice).
 
-## Transações de quadro {#frame-transactions}
+## Transações de quadro, planejadas para a Bogotá {#frame-transactions}
 
 <EipTag upgrade="bogota" id={8141} />
 
@@ -49,7 +49,7 @@ Isso dá aos desenvolvedores de carteiras mais flexibilidade para suportar recur
 
 As carteiras e transações existentes não se tornam automaticamente resistentes a computadores quânticos quando a Bogotá é ativada. As contas precisam aderir, as carteiras precisarão suportar o novo tipo de transação e os mecanismos de migração, e os aplicativos que dependem da assinatura original da conta podem precisar de alterações. Para a transição mais ampla da rede, consulte o [plano pós-quântico do Ethereum](https://pq.ethereum.org/plan/).
 
-## Outras mudanças programadas {#other-scheduled-changes}
+## Outras mudanças planejadas para a Bogotá {#other-scheduled-changes}
 
 Adotar um novo tipo de assinatura e aposentar a chave antiga são etapas separadas. A chave original de uma conta pode ser usada em transações e em contratos que verificam assinaturas, e cada caminho tem sua própria proposta.
 
@@ -63,7 +63,7 @@ Uma proposta adicional, VOUCH ([EIP-8565](https://eips.ethereum.org/EIPS/eip-856
 
 Esta mudança não remove a `SELFDESTRUCT`. Os desenvolvedores principais [abandonaram um plano para desativá-la](https://forkcast.org/calls/acde/252/) (EIP-4758) desta atualização. Em vez disso, o [rascunho da EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) adiciona uma regra mais restrita, que não está ativa: se a conta que envia uma transação de quadro chamar a `SELFDESTRUCT`, ela manteria seu nonce, código e armazenamento, enquanto seu saldo ainda iria para o beneficiário. Todas as outras contas se comportariam como fazem hoje.
 
-## O que mais há na Hegotá {#scope}
+## Decisões sobre o escopo e testes {#scope}
 
 Fontes mais antigas ainda descrevem a Hegotá como uma única atualização, incluindo a [Meta EIP da Hegotá (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081), que antecede a decisão de 29 de dezembro. Onde elas diferem do [plano revisado](#stages), a chamada dos desenvolvedores principais é mais recente. O Forkcast agora rastreia a [Heze](https://forkcast.org/upgrade/heze/), a [Izar](https://forkcast.org/upgrade/izar/) e a [Bogotá](https://forkcast.org/upgrade/bogota/) como atualizações separadas.
 

@@ -40,7 +40,7 @@ Plánovaný upgrade umožní peněženkám přidat nové typy podpisů, včetně
 
 ### Ochrana sítě {#protecting-the-network}
 
-Validátoři přejdou na kvantově odolné podpisy. Ty jsou mnohem větší než ty dnešní a validátoři podepisují hlasy neustále. Aby síť běžela hladce, výzkumníci vytvářejí způsob, jak spojit mnoho podpisů do jednoho malého důkazu, který může kdokoli zkontrolovat. Než to bude připraveno, plánuje se, že [bude hlasovat méně validátorů najednou](#timeline).
+Validátoři přejdou na podpisy odolné vůči kvantovým počítačům. Ty jsou mnohem větší než ty dnešní a validátoři podepisují hlasy neustále. Aby síť běžela hladce, výzkumníci vytvářejí způsob, jak spojit mnoho podpisů do jednoho malého důkazu, který může kdokoli zkontrolovat. Než to bude připraveno, plánuje se, že [bude hlasovat méně validátorů najednou](#timeline).
 
 ### Ochrana škálovacích sítí {#protecting-scaling-networks}
 
@@ -58,7 +58,7 @@ Jsou naplánována dvě data:
 Upgrady po Glamsterdamu nemají potvrzená data. Forkcast odhaduje první čtvrtletí roku 2027 pro Heze a Izar, ale to je pracovní odhad, nikoli rozhodnutí. Podle [hovoru hlavních vývojářů z 29. prosince 2026](https://forkcast.org/calls/acde/252/) je plánované pořadí následující:
 
 - **Heze, s doprovodným forkem exekuční vrstvy (datum otevřené)**: Validátoři a tvůrci bloků mohou registrovat kvantově odolné klíče, známé jako klíče leanXMSS ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). To připravuje půdu pro přechod, ale nemění to způsob, jakým kdokoli podepisuje. Doprovodný fork zatím nemá jméno.
-- **Izar (datum otevřené)**: Validátoři přejdou na kvantově odolné podpisy. Hlavní vývojáři [naplánovali PQ Orbit pro Izar](https://forkcast.org/calls/acdc/194/) na 22. prosince 2026. PQ Orbit ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)) je prozatímní návrh a stále se jedná o koncept. Podle tohoto konceptu:
+- **Izar (datum otevřené)**: Validátoři přejdou na kvantově odolné podpisy. Hlavní vývojáři 22. prosince 2026 [zařadili PQ Orbit do upgradu Izar](https://forkcast.org/calls/acdc/194/). PQ Orbit ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)) je prozatímní návrh a stále se jedná o koncept. Podle tohoto konceptu:
   - Validátoři podepisují pomocí podpisů leanXMSS založených na hashi, které nejsou spojeny do jednoho důkazu. Aby byly bloky zvládnutelné, v každé [epoše](/glossary/#epoch) hlasují pouze největší validátoři a rotující vzorek ostatních.
   - Dnešní klíče validátorů (BLS) jsou vypnuty. Aby validátor zůstal aktivní, potřebuje finalizovanou registraci klíče nebo platnou konsolidaci do jiného validátora. Ostatní jsou ukončeni. Uzávěrka registrace a pravidla pro pozdní registraci jsou stále otevřené.
   - Synchronizační komise, na kterou se dnes spoléhají lehcí klienti, je odstraněna. O její náhradě zatím nebylo rozhodnuto.
@@ -143,6 +143,6 @@ Přepnutí vašeho účtu chrání to, co tento účet ovládá. Aplikace, mosty
 
 - [pq.ethereum.org](https://pq.ethereum.org) - _Ethereum Foundation_: plány, pokrok a výzkum týkající se postkvantové práce Etherea
 - [Sledování přechodu PQAI](https://forkcast.org/pqai/) - _Forkcast_: stav upgradů a návrhů
-- [PQAI #0: Preparing Ethereum for a post-quantum, post-AI world](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_: proč tyto práce probíhají právě teď
+- [PQAI #0: Preparing Ethereum for a post-quantum, post-AI world](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_: proč tato práce probíhá právě teď
 - [Příprava Etherea na pokročilou umělou inteligenci](/roadmap/security/ai-resilience/): jak Ethereum posiluje svůj software a kryptografii proti pokrokům v umělé inteligenci
 - [Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) - _Google Quantum AI_: odhady kvantového počítače potřebného k prolomení dnešních podpisů

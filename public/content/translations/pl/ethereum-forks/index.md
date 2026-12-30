@@ -29,7 +29,7 @@ Od 2021 roku aktualizacje **warstwy wykonawczej** są nazywane od nazw miast [po
 | Nazwa aktualizacji | Rok Devcon(nect) | Numer Devcon | Data aktualizacji |
 | -------------- | ----------------- | ------------- | ------------ |
 | Berlin         | 2014              | 0             | 15 kwi 2021 |
-| Londyn         | 2015              | I             | 5 sie 2021  |
+| London         | 2015              | I             | 5 sie 2021  |
 | Szanghaj       | 2016              | II            | 12 kwi 2023 |
 | Cancun         | 2017              | III           | 13 mar 2024 |
 | Praga          | 2018              | IV            | 7 maj 2025  |
@@ -58,7 +58,7 @@ Od uruchomienia [Beacon Chain](/glossary/#beacon-chain), aktualizacje **warstwy 
 | [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | Do ustalenia |
 | [_Izar_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | Do ustalenia |
 
-**Nazewnictwo połączone**
+**Nazewnictwo łączone**
 
 Aktualizacje warstwy wykonawczej i konsensusu były początkowo wprowadzane w różnym czasie, ale po [The Merge](/roadmap/merge/) w 2022 roku są wdrażane jednocześnie. W związku z tym pojawiły się potoczne określenia, które upraszczają odwoływanie się do tych aktualizacji za pomocą jednego połączonego terminu. Zaczęło się to od aktualizacji _Szanghaj-Capella_, powszechnie określanej jako „**Shapella**”, i jest kontynuowane w kolejnych aktualizacjach.
 

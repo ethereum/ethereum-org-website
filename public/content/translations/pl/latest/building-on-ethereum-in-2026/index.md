@@ -100,5 +100,5 @@ Przestań traktować sieć główną Ethereum jako drogą warstwę rozrachunku, 
 - [EIP-8141 Transakcja ramowa](https://eips.ethereum.org/EIPS/eip-8141)
 - [Forkcast Aktualizacja Bogotá](https://forkcast.org/upgrade/bogota/)
 - [Monitor gazu Etherscan](https://etherscan.io/gastracker)
-- [EIP-7773 Glamsterdam Hardfork Meta](https://eips.ethereum.org/EIPS/eip-7773)
+- [EIP-7773 Meta hardforka Glamsterdam](https://eips.ethereum.org/EIPS/eip-7773)
 - [Mapa drogowa Glamsterdam na ethereum.org](https://ethereum.org/roadmap/glamsterdam/)

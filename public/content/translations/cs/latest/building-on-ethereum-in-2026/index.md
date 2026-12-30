@@ -100,5 +100,5 @@ Přestaňte považovat Ethereum Mainnet za drahou vrstvu pro vypořádání, kte
 - [EIP-8141 Rámcová transakce](https://eips.ethereum.org/EIPS/eip-8141)
 - [Forkcast Bogotá Upgrade](https://forkcast.org/upgrade/bogota/)
 - [Sledovač gasu Etherscan](https://etherscan.io/gastracker)
-- [EIP-7773 Glamsterdam Hardfork Meta](https://eips.ethereum.org/EIPS/eip-7773)
+- [EIP-7773 Meta hard forku Glamsterdam](https://eips.ethereum.org/EIPS/eip-7773)
 - [Plán Glamsterdamu na ethereum.org](https://ethereum.org/roadmap/glamsterdam/)

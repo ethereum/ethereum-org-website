@@ -35,7 +35,7 @@
   "page-staking-more-on-pools": "Więcej o płynnym stakingu i stakingu grupowym",
   "page-staking-more-on-cex": "Więcej o scentralizowanych giełdach",
   "page-staking-learn-more-pools": "Dowiedz się więcej o stakingu grupowym",
-  "page-staking-validator-notice-title": "Operatorzy węzłów i walidatorzy: zaktualizujcie swoje klienty w {month}",
+  "page-staking-validator-notice-title": "Operatorzy węzłów i walidatorzy: zaktualizujcie swoje klienty ({month})",
   "page-staking-validator-notice-slashing-pause": "<strong>Przed {deadline} (Sieć główna):</strong> zaktualizuj swojego klienta konsensusu do wersji, która obsługuje <a>pauzę cięcia poświadczających</a>. Jeśli uruchamiasz walidatory, zaktualizuj zarówno swój węzeł Beacon, jak i klienta walidatora. Pozostaw włączoną ochronę przed cięciem. Twój klient warstwy wykonawczej nie wymaga aktualizacji w tym celu, chyba że zawiera funkcje konsensusu, takie jak Erigon z Caplin. <guide>Zobacz wersje i kroki dla {day}</guide>.",
   "page-staking-validator-notice-glamsterdam": "<strong>Przed {deadline} (Sieć główna):</strong> zaktualizuj zarówno swojego klienta warstwy wykonawczej, jak i klienta konsensusu do wersji, które obsługują <a>Glamsterdam</a>. <guide>Zobacz wersje i kroki dla {day}</guide>.",
   "page-staking-validator-notice-not-live": "<strong>Rejestracja kluczy postkwantowych nie jest jeszcze dostępna.</strong> Dzisiaj nie ma nic do zarejestrowania. Nie rejestruj kluczy ani nie wysyłaj nigdzie ETH, dopóki zespół Twojego klienta lub oficjalny przewodnik po stakingu nie opublikuje instrukcji. <guide>Postępuj zgodnie ze wskazówkami dla stakujących solo</guide>.",
