@@ -31,7 +31,7 @@ Większość bloków Ethereum jest dziś tworzona dzięki podziałowi pracy: wys
 
 Sieć odporna na cenzurę oznacza, że nikt nie może powstrzymać prawidłowej transakcji przed dotarciem do łańcucha. **Listy włączeń wymuszane przez wybór rozwidlenia (FOCIL, lub EIP-7805)** dają wielu walidatorom głos w sprawie tego, co musi zawierać blok: publikują oni listy oczekujących transakcji, które budowniczy bloków ma obowiązek uwzględnić. Żaden pojedynczy podmiot nie może po cichu pominąć Twojej transakcji.
 
-FOCIL został zaproponowany dla [Hegotá](/roadmap/hegota/#focil), aktualizacji planowanej po Glamsterdam, ale główni programiści [odrzucili go dla Hegotá 10 grudnia 2026 r.](https://forkcast.org/calls/acdc/193/). Badania nad zaszyfrowanymi mempoolami, które ukrywałyby zawartość oczekujących transakcji, dopóki nie zostaną one bezpiecznie włączone do bloku, są kontynuowane.
+FOCIL został zaproponowany dla [Hegotá](/roadmap/hegota/#focil), połączonej aktualizacji pierwotnie planowanej po Glamsterdam, ale główni programiści [odrzucili go dla Hegotá 10 grudnia 2026 r.](https://forkcast.org/calls/acdc/193/). Badania nad zaszyfrowanymi mempoolami, które ukrywałyby zawartość oczekujących transakcji, dopóki nie zostaną one bezpiecznie włączone do bloku, są kontynuowane.
 
 ## Szybsza ostateczność {#faster-finality}
 
@@ -53,19 +53,21 @@ Dwa wcześniejsze pomysły badawcze, view-merge i [tajny wybór lidera](/roadmap
 
 Ethereum wykorzystuje [kryptografię](/glossary/#cryptography), aby zapewnić bezpieczeństwo sieci i chronić środki użytkowników. Z czasem niektóre z tych metod kryptograficznych staną się **podatne na ataki komputerów kwantowych**, które potrafią rozwiązywać określone problemy matematyczne wykładniczo szybciej niż klasyczne maszyny.
 
-**Obecnie żaden komputer kwantowy nie jest w stanie złamać kryptografii Ethereum.** Wymagany do tego sprzęt jeszcze nie istnieje na odpowiednią skalę. Jednak najnowsze badania sugerują, że ta luka zmniejsza się szybciej, niż wcześniej oczekiwano. W marcu 2026 roku Google Quantum AI opublikowało artykuł, w którym oszacowano, że złamanie 256-bitowej kryptografii opartej na krzywych eliptycznych (typu używanego przez Ethereum do podpisów kont) może wymagać około 1200 logicznych kubitów, czyli około 20 razy mniej niż we wcześniejszych szacunkach.
+**Żaden komputer kwantowy nie jest dziś w stanie złamać kryptografii Ethereum.** Wymagany sprzęt jeszcze nie istnieje na odpowiednią skalę. Jednak najnowsze badania sugerują, że ta luka zmniejsza się szybciej, niż wcześniej oczekiwano. W marcu 2026 r. Google Quantum AI opublikowało artykuł, w którym szacuje się, że złamanie 256-bitowej kryptografii krzywych eliptycznych (typu, którego Ethereum używa do podpisów kont) może wymagać około 1200 logicznych kubitów, czyli około 20 razy mniej niż we wcześniejszych szacunkach.
 
 Przejścia kryptograficzne wymagają lat planowania i bezpiecznego wykonania, dlatego przygotowania trwają już teraz, na długo przed powstaniem odpowiedniego sprzętu. Zidentyfikowano cztery obszary wymagające aktualizacji postkwantowych: podpisy konsensusu walidatorów (BLS), schematy zobowiązań używane do dostępności danych (KZG), podpisy kont (ECDSA) oraz systemy dowodów z wiedzą zerową używane przez [rollupy](/glossary/#rollups).
 
-Fundacja Ethereum utworzyła dedykowany **zespół ds. bezpieczeństwa postkwantowego** w styczniu 2026 r., a jego prace można śledzić publicznie na stronie [pq.ethereum.org](https://pq.ethereum.org). Aktywne prace obejmują oparte na hashu podpisy walidatorów (leanXMSS) w połączeniu z minimalną maszyną zkVM (leanVM), która wydajnie agreguje większe podpisy bezpieczne kwantowo, a od grudnia 2026 r. także trzy postkwantowe sieci testowe.
+Fundacja Ethereum utworzyła dedykowany **zespół ds. bezpieczeństwa postkwantowego** w styczniu 2026 r., a jego prace można śledzić publicznie na stronie [pq.ethereum.org](https://pq.ethereum.org). Aktywne prace obejmują oparte na hashu podpisy walidatorów (leanXMSS) w połączeniu z minimalną maszyną zkVM (leanVM), która wydajnie agreguje większe podpisy bezpieczne kwantowo, a od grudnia 2026 r. także kilka postkwantowych sieci testowych.
 
-[Transakcje ramowe (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) są [zaplanowane do włączenia w aktualizacji Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Pozwoliłyby one kontom na wybór sposobu weryfikacji transakcji poprzez natywną [abstrakcję konta](/roadmap/account-abstraction/), dając portfelom ścieżkę do przyjęcia podpisów bezpiecznych kwantowo. To tylko jeden krok, a nie migracja całej sieci.
+[Transakcje ramowe (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) są [zaplanowane dla planowanej aktualizacji Bogotá](/roadmap/hegota/#frame-transactions). Pozwoliłyby one kontom na wybór sposobu weryfikacji transakcji poprzez natywną [abstrakcję konta](/roadmap/account-abstraction/), dając portfelom ścieżkę do przyjęcia podpisów bezpiecznych kwantowo. To tylko jeden krok, a nie migracja całej sieci.
 
-Według stanu na grudzień 2026 r. [celem w postkwantowym planie Ethereum](https://pq.ethereum.org/plan/) jest pierwsza połowa 2027 r. dla postkwantowej warstwy bazowej Ethereum, zaczynając od opcjonalnych kont bezpiecznych kwantowo w Hegotá. Sposób, w jaki walidatorzy przejdą na bezpieczne kwantowo podpisy i w której aktualizacji, nie został jeszcze wybrany. Są to cele, a nie potwierdzone daty aktualizacji czy terminy dla użytkowników portfeli.
+Planuje się, że walidatorzy będą pierwsi. Wraz z Heze i towarzyszącą aktualizacją warstwy wykonawczej będą mogli rejestrować nowe klucze. W Izar przeszliby na podpisy odporne na ataki kwantowe. Żadna z tych aktualizacji nie ma potwierdzonej daty. Opcjonalne zmiany dla kont pojawią się w Bogotá, nad którą główni programiści pracują z myślą o końcu pierwszego lub początku drugiego kwartału 2027 r. To również nie jest potwierdzona data. [Zobacz pełny harmonogram postkwantowy](/roadmap/security/quantum-resistance/#timeline).
+
+Ethlabs wyznaczyło [cel na pierwszą połowę 2027 r.](https://pq.ethereum.org/plan/) dla szerszego przejścia. Nie jest to ostateczny termin dla użytkowników portfeli, a portfele, aplikacje i sieci [warstwy 2](/layer-2/) będą wdrażać nowe metody we własnym tempie.
 
 <ExpandableCard title="Czy komputery kwantowe mogą dzisiaj ukraść moje ETH?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Nie. Żaden komputer kwantowy nie jest dziś w stanie złamać kryptografii Ethereum. Nikt nie wie, kiedy powstanie odpowiednia maszyna, dlatego Ethereum przygotowuje się z dużym wyprzedzeniem. Kiedy dostępne staną się portfele postkwantowe, oprogramowanie portfela przeprowadzi Cię przez proces migracji. Na razie większość posiadaczy nie musi nic robić. Jeśli posiadasz znaczną ilość ETH lub przechowujesz klucze dla innych, [sprawdź najnowsze wytyczne postkwantowe, aby dowiedzieć się, co zrobić teraz](https://pq.ethereum.org/for-you/).
+Nie. Żaden komputer kwantowy nie jest dziś w stanie złamać kryptografii Ethereum. Nikt nie wie, kiedy powstanie odpowiednia maszyna, dlatego Ethereum przygotowuje się z dużym wyprzedzeniem. Na razie większość posiadaczy ETH nie musi nic robić z powodu obliczeń kwantowych. Planowane są nowe sposoby zabezpieczania kont, ale wsparcie będzie się różnić w zależności od portfela, dlatego śledź oficjalne ogłoszenia swojego portfela. Jeśli posiadasz znaczną ilość ETH lub przechowujesz klucze dla innych, [sprawdź najnowsze wytyczne postkwantowe, aby dowiedzieć się, co zrobić teraz](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
@@ -93,18 +95,18 @@ Dostarczone do tej pory:
 
 W toku:
 
-- **Glamsterdam (działa w Sepolia)**: Aktualizacja obejmuje ePBS (EIP-7732), listy dostępu na poziomie bloku (EIP-7928) oraz zmiany w wycenie gazu. Aktywacja w Hoodi jest zaplanowana na 15 grudnia 2026 r., a dla Sieci głównej wstępnie wyznaczono 26 stycznia 2027 r.
-- **Hegotá (w planach)**: Transakcje ramowe (EIP-8141) i rejestracja kluczy postkwantowych dla walidatorów (EIP-8483) to jedne ze zmian zaplanowanych do włączenia. FOCIL (EIP-7805) został odrzucony dla Hegotá w grudniu 2026 r.
+- **[Glamsterdam](/roadmap/glamsterdam/) (działa w Sepolia i Hoodi)**: Aktualizacja obejmuje ePBS (EIP-7732), listy dostępu na poziomie bloku (EIP-7928) oraz zmiany w wycenie gazu. Aktywacja w Sieci głównej jest zaplanowana na 26 stycznia 2027 r.
+- **[Heze, Izar i Bogotá](/roadmap/hegota/#stages) (w planach)**: Heze i towarzysząca aktualizacja warstwy wykonawczej wprowadzają rejestrację kluczy postkwantowych (EIP-8483). Izar przenosi walidatorów na podpisy postkwantowe. Transakcje ramowe (EIP-8141) pojawią się w Bogotá. Prace te były pierwotnie planowane jako jedna aktualizacja o nazwie Hegotá. FOCIL (EIP-7805) został odrzucony dla Hegotá w grudniu 2026 r.
 - **Bieżące**: Wysiłki mające na celu uproszczenie [EVM](/developers/docs/evm/), harmonizację implementacji klientów i wycofywanie przestarzałych funkcji są kontynuowane przez zespoły klientów. Prace nad [bezstanowością](/roadmap/statelessness/) (pozwalającą uczestnikom na weryfikację łańcucha bez przechowywania wszystkich jego danych) są przeprojektowywane w oparciu o bezpieczne kwantowo binarne drzewa hashów, które zastąpiłyby wcześniejszy projekt [drzewa Verkle](/roadmap/verkle-trees/). Ostateczne podejście nie zostało jeszcze potwierdzone.
 
 ## Obecny postęp {#current-progress}
 
 Stan na połowę 2026 roku:
 
-- **Budowanie bloków i odporność na cenzurę**: ePBS i listy dostępu na poziomie bloku działają w sieci Sepolia jako część Glamsterdam. FOCIL został odrzucony dla Hegotá w grudniu 2026 r.
+- **Budowanie bloków i odporność na cenzurę**: ePBS i listy dostępu na poziomie bloku działają w sieciach testowych Sepolia i Hoodi jako część Glamsterdam. FOCIL został odrzucony dla Hegotá w grudniu 2026 r.
 - **Ostateczność**: Minimmit i szersze prace nad konsensusem Lean Ethereum pozostają w fazie aktywnych badań, bez przypisania do konkretnego rozwidlenia.
 - **Odporność kwantowa**: Trwają prace nad postkwantowymi podpisami walidatorów i dowodami konsensusu. Zobacz, [kiedy spodziewane jest wprowadzenie zmian postkwantowych](/roadmap/security/quantum-resistance/#timeline).
-- **Uproszczenie**: Pectra i Fusaka zostały wdrożone; Glamsterdam i Hegotá przyniosą kolejną rundę porządków.
+- **Uproszczenie**: Pectra i Fusaka zostały wdrożone; Glamsterdam i Heze przyniosą kolejną rundę porządków.
 
 Żadna część tych prac nie jest jeszcze zakończona, a wszystkie ramy czasowe są szacunkowe i mogą ulec zmianie.
 
