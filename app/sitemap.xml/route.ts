@@ -7,17 +7,6 @@ import { LOCALES_CODES, SITE_URL } from "@/lib/constants"
 // 404ing, and crawlers discover every shard from one canonical entry point.
 export const dynamic = "force-static"
 
-const XML_ESCAPE: Record<string, string> = {
-  "&": "&amp;",
-  "<": "&lt;",
-  ">": "&gt;",
-  '"': "&quot;",
-  "'": "&apos;",
-}
-
-const escapeXml = (value: string): string =>
-  value.replace(/[&<>"']/g, (c) => XML_ESCAPE[c])
-
 export function GET() {
   // Always enumerate every shard, mirroring the shards themselves (which emit on
   // all deploy contexts, using the context's SITE_URL). robots.txt -- not an
@@ -29,7 +18,7 @@ export function GET() {
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...shards.map((loc) => `<sitemap><loc>${escapeXml(loc)}</loc></sitemap>`),
+    ...shards.map((loc) => `<sitemap><loc>${loc}</loc></sitemap>`),
     "</sitemapindex>",
   ].join("")
 

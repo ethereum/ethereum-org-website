@@ -274,7 +274,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                   </p>
 
                   <HorizontalCard
-                    key="0"
                     emoji=":white_check_mark:"
                     title={t("page-wallets-take-responsibility")}
                     description={t("page-wallets-take-responsibility-desc")}
@@ -282,7 +281,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                     className="items-start"
                   />
                   <HorizontalCard
-                    key="1"
                     emoji=":white_check_mark:"
                     title={
                       <Translation id="page-wallets:page-wallets-seed-phrase" />
@@ -302,7 +300,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                     </p>
                   </HorizontalCard>
                   <HorizontalCard
-                    key="2"
                     emoji=":white_check_mark:"
                     title={t("page-wallets-bookmarking")}
                     description={t("page-wallets-bookmarking-desc")}
@@ -310,7 +307,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                     className="items-start"
                   />
                   <HorizontalCard
-                    key="3"
                     emoji=":white_check_mark:"
                     title={t("page-wallets-triple-check")}
                     description={t("page-wallets-triple-check-desc")}

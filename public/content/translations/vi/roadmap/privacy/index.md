@@ -47,7 +47,7 @@ Hai bản nâng cấp cấp độ giao thức cùng nhau giải quyết vấn đ
 
 [**EIP-8141 (Giao dịch Khung - Frame Transactions)**](https://eips.ethereum.org/EIPS/eip-8141) giới thiệu một loại giao dịch mới chia các giao dịch thành các phân đoạn để xác thực chữ ký và ủy quyền phí, và cho các lệnh giao dịch thực tế. Các giao dịch khung cho phép các [tài khoản thông minh](/roadmap/account-abstraction/) xác định các lược đồ chữ ký của riêng chúng và sử dụng các hợp đồng bên ngoài để trang trải phí gas. Các quy tắc hộp cát (sandboxing) nghiêm ngặt trong mempool ngăn chặn các giao dịch này mở ra mạng lưới cho các cuộc tấn công từ chối dịch vụ.
 
-Các giao dịch khung được lên lịch cho [bản nâng cấp Hegotá](https://forkcast.org/upgrade/hegota/) của Ethereum như một trong những tính năng nổi bật của nó, bản nâng cấp mạng lưới tiếp theo sau [bản nâng cấp Glamsterdam](/roadmap/glamsterdam/) sắp tới. Các giao dịch khung cũng có thể cho phép các tài khoản xác minh [chữ ký kháng lượng tử](/roadmap/security/quantum-resistance/#protecting-accounts). Việc thay đổi cách ủy quyền một khoản thanh toán tự nó không che giấu được người gửi hoặc số tiền.
+Các giao dịch khung được lên lịch cho [bản nâng cấp Bogotá theo kế hoạch](/roadmap/hegota/#frame-transactions), sau [bản nâng cấp Glamsterdam](/roadmap/glamsterdam/) sắp tới. Các giao dịch khung cũng có thể cho phép các tài khoản xác minh [chữ ký kháng lượng tử](/roadmap/security/quantum-resistance/#protecting-accounts). Việc thay đổi cách ủy quyền một khoản thanh toán tự nó không che giấu được người gửi hoặc số tiền.
 
 <ExpandableCard title="Làm thế nào các giao dịch khung (EIP-8141) kích hoạt quyền riêng tư?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 
@@ -55,7 +55,7 @@ Các giao dịch khung cho phép các tài khoản chọn phương pháp xác mi
 
 </ExpandableCard>
 
-[**EIP-7805 (Danh sách đưa vào bắt buộc theo lựa chọn phân nhánh, hay FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) cung cấp cơ chế thực thi cho việc ghi riêng tư. Các bên đề xuất khối được yêu cầu bởi các quy tắc đồng thuận phải đưa các giao dịch vào khối của họ từ các danh sách đưa vào cục bộ được tổng hợp, thu thập các giao dịch từ nhiều nguồn. Nếu một trình tạo block cố gắng kiểm duyệt một giao dịch đã xuất hiện trên các danh sách đưa vào, các nút chứng thực sẽ từ chối hoàn toàn khối được đề xuất. FOCIL đã được đề xuất cho [bản nâng cấp Hegotá](https://forkcast.org/upgrade/hegota/), nhưng các nhà phát triển cốt lõi [đã từ chối nó cho Hegotá vào tháng 12 năm 2026](https://forkcast.org/calls/acdc/193/).
+[**EIP-7805 (Danh sách đưa vào bắt buộc theo lựa chọn phân nhánh, hay FOCIL)**](https://eips.ethereum.org/EIPS/eip-7805) cung cấp cơ chế thực thi cho việc ghi riêng tư. Các bên đề xuất khối được yêu cầu bởi các quy tắc đồng thuận phải đưa các giao dịch vào khối của họ từ các danh sách đưa vào cục bộ được tổng hợp, thu thập các giao dịch từ nhiều nguồn. Nếu một trình tạo block cố gắng kiểm duyệt một giao dịch đã xuất hiện trên các danh sách đưa vào, các nút chứng thực sẽ từ chối hoàn toàn khối được đề xuất. FOCIL đã được đề xuất cho [bản nâng cấp Hegotá](/roadmap/hegota/#focil), nhưng các nhà phát triển cốt lõi [đã từ chối nó cho Hegotá vào tháng 12 năm 2026](https://forkcast.org/calls/acdc/193/).
 
 Giao dịch khung mang lại cho người dùng sự linh hoạt để xây dựng các giao dịch bảo vệ quyền riêng tư với các lược đồ chữ ký tùy chỉnh, trong khi FOCIL sẽ đảm bảo các giao dịch đó không thể bị kiểm duyệt có chọn lọc một khi chúng đi vào mempool. Cùng với nhau, chúng sẽ giải quyết hai điểm lỗi khác nhau: một cái cho phép định dạng của các giao dịch riêng tư, cái còn lại đảm bảo việc đưa chúng vào. Không một tác nhân tập trung nào có thể chặn một giao dịch chuyển riêng tư hợp lệ.
 
@@ -63,7 +63,7 @@ Giao dịch khung mang lại cho người dùng sự linh hoạt để xây dự
 
 Một điểm dễ bị tổn thương thứ hai đối với quyền riêng tư của người dùng là cách Ethereum theo dõi thứ tự của các giao dịch, được gọi là hệ thống nonce tuần tự. Trong mô hình tài khoản Ethereum tiêu chuẩn, mỗi tài khoản sử dụng một bộ đếm duy nhất, tăng dần tuyến tính. Nếu một giao dịch riêng tư bị trì hoãn trong mempool, tất cả các giao dịch tiếp theo từ tài khoản đó sẽ bị đình trệ phía sau nó. Chuỗi nonce cũng cho phép những người quan sát mạng lưới liên kết nhiều giao dịch trở lại cùng một tài khoản gốc, làm suy yếu quyền riêng tư.
 
-[**EIP-8250 (Nonce có khóa cho Giao dịch Khung)**](https://eips.ethereum.org/EIPS/eip-8250), hiện đang được xem xét cho Hegotá, giải quyết vấn đề này bằng cách cho phép một tài khoản duy nhất quản lý đồng thời nhiều chuỗi giao dịch song song. Người dùng có thể thực thi nhiều giao dịch riêng tư trên các bối cảnh khác nhau cùng một lúc, và những người quan sát không còn có thể tương quan một cách đáng tin cậy các hoạt động riêng biệt trở lại cùng một tài khoản gốc.
+[**EIP-8250 (Nonce có khóa cho Giao dịch Khung)**](https://eips.ethereum.org/EIPS/eip-8250), mà các nhà phát triển cốt lõi [đã từ chối cho Hegotá vào tháng 12 năm 2026](https://forkcast.org/calls/acde/251/), sẽ giải quyết vấn đề này bằng cách cho phép một tài khoản duy nhất quản lý đồng thời nhiều chuỗi giao dịch song song. Người dùng có thể thực thi nhiều giao dịch riêng tư trên các bối cảnh khác nhau cùng một lúc, và những người quan sát sẽ không còn có thể tương quan một cách đáng tin cậy các hoạt động riêng biệt trở lại cùng một tài khoản gốc.
 
 ### Thanh toán riêng tư và chuyển giao giá trị {#private-payments}
 
@@ -113,7 +113,7 @@ Hướng phát triển quyền riêng tư trên Ethereum được định hình 
 
 Nghiên cứu và phát triển về quyền riêng tư trên Ethereum trải dài qua hàng chục nhóm trên toàn hệ sinh thái. Công việc đang tiến triển trên các bản nâng cấp giao thức, các giải pháp lớp truy cập, cơ sở hạ tầng danh tính và các công cụ nhận thức tuân thủ.
 
-**Nâng cấp giao thức**: EIP-8141 (Giao dịch khung) được lên lịch cho [bản nâng cấp Hegotá](https://forkcast.org/upgrade/hegota/), bản nâng cấp mạng lưới tiếp theo sau [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) đã bị từ chối cho Hegotá vào tháng 12 năm 2026. EIP-8250 (Nonce có khóa) đang được phát triển tích cực, và EIP-8182 (Nhóm ẩn danh cấp độ giao thức) là một đề xuất mở. Song song đó, nghiên cứu đang dần hoàn thiện xung quanh các bộ đồng xử lý FHE để cho phép các hợp đồng thông minh mã hóa nhiều bên.
+**Nâng cấp giao thức**: EIP-8141 (Giao dịch khung) được lên lịch cho [bản nâng cấp Bogotá theo kế hoạch](/roadmap/hegota/#frame-transactions), sau [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) đã bị từ chối cho Hegotá vào tháng 12 năm 2026. EIP-8250 (Nonce có khóa) đang được phát triển tích cực, và EIP-8182 (Nhóm ẩn danh cấp độ giao thức) là một đề xuất mở. Song song đó, nghiên cứu đang dần hoàn thiện xung quanh các bộ đồng xử lý FHE để cho phép các hợp đồng thông minh mã hóa nhiều bên.
 
 **Lớp truy cập**: Nghiên cứu PIR đang tiến triển với các triển khai tích cực như [Raven](https://github.com/hisoka-io/raven) đang được thử nghiệm bởi các nhóm cơ sở hạ tầng. SDK ví Kohaku đang được phát triển như một tài liệu tham khảo mã nguồn mở cho các ví bảo vệ quyền riêng tư.
 

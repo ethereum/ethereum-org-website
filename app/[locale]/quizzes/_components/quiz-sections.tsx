@@ -1,5 +1,5 @@
 "use client"
-import { useMemo, useState } from "react"
+import { useState } from "react"
 import { useTranslations } from "next-intl"
 
 import { QuizKey, QuizStatus } from "@/lib/types"
@@ -33,16 +33,7 @@ const QuizSections = ({ quizStats }: QuizSectionsProps) => {
   const [currentQuiz, setCurrentQuiz] = useState<QuizKey>(INITIAL_QUIZ)
   const { onOpen, isOpen, setValue } = useDisclosure()
 
-  const commonQuizListProps = useMemo(
-    () => ({
-      userStats,
-      quizHandler: setCurrentQuiz,
-      modalHandler: onOpen,
-      quizStats,
-      popularQuizIds: getPopularQuizIds(quizStats),
-    }),
-    [onOpen, quizStats, userStats]
-  )
+  const popularQuizIds = getPopularQuizIds(quizStats)
 
   return (
     <>
@@ -66,7 +57,11 @@ const QuizSections = ({ quizStats }: QuizSectionsProps) => {
           content={section.quizzes}
           headingId={t(section.titleKey)}
           descriptionId={t(section.descriptionKey)}
-          {...commonQuizListProps}
+          userStats={userStats}
+          quizHandler={setCurrentQuiz}
+          modalHandler={onOpen}
+          quizStats={quizStats}
+          popularQuizIds={popularQuizIds}
         />
       ))}
     </>

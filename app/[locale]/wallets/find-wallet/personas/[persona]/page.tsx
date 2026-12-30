@@ -11,8 +11,6 @@ import { getMetadata } from "@/lib/utils/metadata"
 import {
   getCatalogWallets,
   getLastUpdatedDisplay,
-  getWalletLanguageOptions,
-  getWalletNetworks,
   getWalletsByPersona,
   isWalletPersonaId,
   WALLET_PERSONA_IDS,
@@ -49,8 +47,6 @@ const Page = async (props: { params: Promise<PersonaPageParams> }) => {
   })
   const wallets = getCatalogWallets(locale, walletDescriptions)
   const personaWallets = getWalletsByPersona(wallets, personaId)
-  const networks = getWalletNetworks(wallets)
-  const languages = getWalletLanguageOptions(wallets, locale)
 
   const lastUpdatedDisplay = getLastUpdatedDisplay(personaWallets, locale)
 
@@ -76,8 +72,6 @@ const Page = async (props: { params: Promise<PersonaPageParams> }) => {
         <WalletsPageBody
           locale={locale}
           wallets={wallets}
-          networks={networks}
-          languages={languages}
           lastUpdatedDisplay={lastUpdatedDisplay}
           initialPersonaId={personaId}
         />

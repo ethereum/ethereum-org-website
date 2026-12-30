@@ -11,6 +11,25 @@ summaryPoints:
   - Güven varsayımlarını ortadan kaldırın ve fonlarınızın anahtarlarının kontrolünden asla vazgeçmeyin
 ---
 
+<Alert variant="warning" id="validator-notice">
+<AlertContent>
+<AlertTitle size="lg">Düğüm operatörleri ve doğrulayıcılar: Ocak 2027'de istemcilerinizi güncelleyin</AlertTitle>
+<AlertDescription>
+
+- **7 Ocak 2027 saat 06:27:35 UTC'den (Ana Ağ) önce:** fikir birliği istemcinizi [onaylayan-kesinti duraklatmasını](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) destekleyen bir sürüme güncelleyin. Doğrulayıcılar çalıştırıyorsanız, hem işaret düğümünüzü hem de doğrulayıcı istemcinizi güncelleyin. Kesinti korumasını etkin tutun. Caplin ile Erigon gibi mutabakat işlevselliği içermediği sürece, yürütme istemcinizin bunun için bir güncellemeye ihtiyacı yoktur. [7 Ocak için sürümlere ve adımlara bakın](https://pq.ethereum.org/for-you/#operators-7-jan).
+- **26 Ocak 2027 saat 14:40:23 UTC'den (Ana Ağ) önce:** hem yürütme istemcinizi hem de fikir birliği istemcinizi [Glamsterdam](/roadmap/glamsterdam/) yükseltmesini destekleyen sürümlere güncelleyin. [26 Ocak için sürümlere ve adımlara bakın](https://pq.ethereum.org/for-you/#operators-26-jan).
+- **Post-kuantum anahtar kaydı henüz yayında değil.** Bugün kaydedilecek hiçbir şey yok. İstemci ekibiniz veya resmî staking rehberi talimatları yayınlayana kadar anahtarları kaydetmeyin veya hiçbir yere ETH göndermeyin. [Evden stake edenler için rehberliği izleyin](https://pq.ethereum.org/for-you/#stakers).
+- **Çekim kimlik bilgilerinizi kontrol edin.** `0x01` veya `0x02` kimlik bilgilerine sahip doğrulayıcılar kayıt olabilecek. `0x00` kimlik bilgilerine sahip doğrulayıcılar çalışmaya devam edebilir, ancak kayıt olmadan önce [yürütme çekim kimlik bilgilerine geçiş yapmalıdır](/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/). Daha sonraki Izar yükseltmesinin mevcut taslağına göre, kayıtsız bir `0x00` doğrulayıcısının çıkışı yapılacak ve fonları kilitli kalacaktır. Bu kurallar nihai değildir ve herhangi bir son tarih belirlenmemiştir.
+- **Bir imzalama anahtarını asla iki makinede çalıştırmayın.**
+- **Ethereum Vakfı'ndan veya bir istemci ekibinden hiç kimse bu konuda size mesaj göndermeyecektir.** Anahtarlarınızı veya tohum ifadenizi asla paylaşmayın.
+- **Yalnızca ETH tutuyorsanız veya uygulamaları kullanıyorsanız,** 7 Ocak değişikliği için hiçbir şey yapmanıza gerek yoktur.
+
+[Doğrulayıcılar için en son rehberliğe bakın](https://pq.ethereum.org/for-you/#run)
+
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Evden staking nedir? {#what-is-solo-staking}
 
 Evden staking, internete bağlı [bir Ethereum düğümü çalıştırma](/run-a-node/) ve bir [doğrulayıcıyı](#faq) etkinleştirmek için en az 32 ETH yatırma eylemidir; bu da size ağ mutabakatına doğrudan katılma yeteneği verir.

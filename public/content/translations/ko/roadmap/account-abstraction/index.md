@@ -61,7 +61,7 @@ summaryPoints:
 
 [EIP-7702](/roadmap/pectra/7702/)는 2025년 5월 7일 펙트라 업그레이드와 함께 활성화되어, 기존 EOA가 스마트 컨트랙트 코드를 사용할 수 있게 되었습니다. EIP-4337은 널리 채택되었으며, [ERC-4337 채택 대시보드](https://www.bundlebear.com/erc4337-overview/all)에서 현재 사용 현황을 추적할 수 있습니다.
 
-다음 단계는 계정이 무엇을 유효한 트랜잭션으로 간주할지, 그리고 가스를 어떻게 지불할지 스스로 결정할 수 있게 해주는 [프레임 트랜잭션](/roadmap/hegota/#frame-transactions)([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141))입니다. 프레임 트랜잭션은 현재 Hegotá 업그레이드에 예정되어 있으며, 아직 활성화 날짜는 정해지지 않았습니다.
+다음 단계는 계정이 무엇을 유효한 트랜잭션으로 간주할지, 그리고 가스를 어떻게 지불할지 스스로 결정할 수 있게 해주는 [프레임 트랜잭션](/roadmap/hegota/#frame-transactions)([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141))입니다. 프레임 트랜잭션은 현재 계획된 Bogotá 업그레이드에 예정되어 있으며, 아직 확정된 활성화 날짜는 없습니다.
 
 ## 더 읽어보기 {#further-reading}
 

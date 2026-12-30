@@ -11,6 +11,25 @@ summaryPoints:
   - Loại bỏ sự tin cậy và không bao giờ từ bỏ quyền kiểm soát các khóa đối với tiền của bạn
 ---
 
+<Alert variant="warning" id="validator-notice">
+<AlertContent>
+<AlertTitle size="lg">Người vận hành nút và trình xác thực: hãy cập nhật máy khách của bạn vào tháng 1 năm 2027</AlertTitle>
+<AlertDescription>
+
+- **Trước 06:27:35 UTC ngày 7 tháng 1 năm 2027 (Mạng chính):** cập nhật ứng dụng khách đồng thuận của bạn lên bản phát hành hỗ trợ [tạm dừng phạt cắt giảm người chứng thực](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727). Nếu bạn chạy các trình xác thực, hãy cập nhật cả nút Beacon và máy khách trình xác thực của bạn. Luôn bật tính năng bảo vệ khỏi phạt cắt giảm. Máy khách thực thi của bạn không cần cập nhật cho việc này, trừ khi nó bao gồm chức năng đồng thuận, chẳng hạn như Erigon với Caplin. [Xem các bản phát hành và các bước cho ngày 7 tháng 1](https://pq.ethereum.org/for-you/#operators-7-jan).
+- **Trước 14:40:23 UTC ngày 26 tháng 1 năm 2027 (Mạng chính):** cập nhật cả máy khách thực thi và ứng dụng khách đồng thuận của bạn lên các bản phát hành hỗ trợ [Glamsterdam](/roadmap/glamsterdam/). [Xem các bản phát hành và các bước cho ngày 26 tháng 1](https://pq.ethereum.org/for-you/#operators-26-jan).
+- **Việc đăng ký khóa hậu lượng tử vẫn chưa hoạt động.** Hiện tại không có gì để đăng ký. Đừng đăng ký khóa hoặc gửi ETH đến bất kỳ đâu cho đến khi nhóm phát triển máy khách của bạn hoặc hướng dẫn đặt cọc chính thức công bố các chỉ dẫn. [Làm theo hướng dẫn dành cho người đặt cọc tại nhà](https://pq.ethereum.org/for-you/#stakers).
+- **Kiểm tra thông tin xác thực rút tiền của bạn.** Các trình xác thực có thông tin xác thực `0x01` hoặc `0x02` sẽ có thể đăng ký. Các trình xác thực có thông tin xác thực `0x00` có thể tiếp tục chạy, nhưng phải [chuyển sang thông tin xác thực rút tiền thực thi](/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/) trước khi chúng có thể đăng ký. Theo bản dự thảo hiện tại của bản nâng cấp Izar sau này, một trình xác thực `0x00` chưa đăng ký sẽ bị thoát và tiền của nó sẽ bị khóa lại. Các quy tắc này chưa phải là cuối cùng và chưa có thời hạn nào được đặt ra.
+- **Không bao giờ chạy một khóa ký trên hai máy.**
+- **Sẽ không có ai từ Tổ chức Ethereum hoặc nhóm phát triển máy khách gửi thông điệp cho bạn về vấn đề này.** Không bao giờ chia sẻ các khóa hoặc cụm từ hạt giống của bạn.
+- **Nếu bạn chỉ nắm giữ ETH hoặc sử dụng các ứng dụng,** bạn không cần phải làm gì cho thay đổi vào ngày 7 tháng 1.
+
+[Xem hướng dẫn mới nhất dành cho các trình xác thực](https://pq.ethereum.org/for-you/#run)
+
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Đặt cọc tại nhà là gì? {#what-is-solo-staking}
 
 Đặt cọc tại nhà là hành động [chạy một nút Ethereum](/run-a-node/) được kết nối với internet và đặt cọc ít nhất 32 ETH để kích hoạt một [trình xác thực](#faq), mang lại cho bạn khả năng tham gia trực tiếp vào sự đồng thuận của mạng lưới.

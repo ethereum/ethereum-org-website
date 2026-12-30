@@ -61,7 +61,7 @@ Actuellement, les portefeuilles de contrats intelligents sont difficiles à mett
 
 [EIP-7702](/roadmap/pectra/7702/) a été activé avec la mise à jour Pectra le 7 mai 2025, permettant aux EOA existants d'utiliser le code de contrats intelligents. L'EIP-4337 a été largement adopté ; le [tableau de bord d'adoption de l'ERC-4337](https://www.bundlebear.com/erc4337-overview/all) suit l'utilisation actuelle.
 
-La prochaine étape concerne les [transactions de trame](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), qui permettent à un compte de décider par lui-même de ce qui compte comme une transaction valide et de la manière dont son gaz est payé. Les transactions de trame sont actuellement prévues pour la mise à jour Hegotá, qui n'a pas encore de date d'activation.
+La prochaine étape concerne les [transactions de trame](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), qui permettent à un compte de décider par lui-même de ce qui compte comme une transaction valide et de la manière dont son gaz est payé. Les transactions de trame sont actuellement prévues pour la mise à jour planifiée Bogotá, qui n'a pas de date d'activation confirmée.
 
 ## Complément d'information {#further-reading}
 

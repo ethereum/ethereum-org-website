@@ -89,10 +89,7 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
     url: `#${id}`,
   }))
 
-  const { track, linkTo } = createPageTracking(
-    "security-scams",
-    sections.furtherReading.id
-  )
+  const { track, linkTo } = createPageTracking("security-scams")
 
   type Scam = {
     id: string

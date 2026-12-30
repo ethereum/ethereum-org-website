@@ -61,7 +61,7 @@ Hiện tại, các ví hợp đồng thông minh rất khó triển khai vì ch�
 
 [EIP-7702](/roadmap/pectra/7702/) đã đi vào hoạt động cùng với bản nâng cấp Pectra vào ngày 7 tháng 5 năm 2025, cho phép các EOA hiện tại sử dụng mã hợp đồng thông minh. EIP-4337 đã được áp dụng rộng rãi; [bảng điều khiển áp dụng ERC-4337](https://www.bundlebear.com/erc4337-overview/all) theo dõi mức độ sử dụng hiện tại.
 
-Bước tiếp theo là [các giao dịch khung](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), cho phép một tài khoản tự quyết định điều gì được tính là một giao dịch hợp lệ và cách thanh toán Gas của nó. Các giao dịch khung hiện được lên lịch cho bản nâng cấp Hegotá, bản nâng cấp này vẫn chưa có ngày kích hoạt.
+Bước tiếp theo là [các giao dịch khung](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), cho phép một tài khoản tự quyết định điều gì được tính là một giao dịch hợp lệ và cách thanh toán Gas của nó. Các giao dịch khung hiện được lên lịch cho bản nâng cấp Bogotá dự kiến, bản nâng cấp này vẫn chưa có ngày kích hoạt được xác nhận.
 
 ## Đọc thêm {#further-reading}
 

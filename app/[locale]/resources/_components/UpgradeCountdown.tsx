@@ -50,16 +50,11 @@ const UpgradeCountdown = () => {
   const [upgrade, upgradeDate] = getLatestNetworkUpgradeDate()
 
   useEffect(() => {
-    // Countdown time for Scaling Upgrade to the final date of May 7 2025
-    // const scalingUpgradeDate = new Date("2025-05-07T00:00:00Z")
-
-    const scalingUpgradeDate = new Date(upgradeDate || "2025-05-07T00:00:00Z")
-    const scalingUpgradeDateTime = scalingUpgradeDate.getTime()
-    const SECONDS = 1000
+    const upgradeTime = upgradeDate ? Date.parse(upgradeDate) : 0
 
     const countdown = () => {
       const now = Date.now()
-      const timeLeft = scalingUpgradeDateTime - now
+      const timeLeft = upgradeTime - now
 
       // If the date has past, set the countdown to null
       if (timeLeft < 0) return setUpgradeCountdown(null)
@@ -73,16 +68,10 @@ const UpgradeCountdown = () => {
     }
     countdown()
 
-    let interval: NodeJS.Timeout | undefined
-
-    if (scalingUpgradeCountdown !== null) {
-      // Only run the interval if the date has not passed
-      interval = setInterval(countdown, SECONDS)
-    }
+    const interval = setInterval(countdown, 1000)
 
     return () => clearInterval(interval)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [locale, upgradeDate])
 
   if (!upgrade || !upgradeDate) return "—"
   return (

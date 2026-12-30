@@ -56,6 +56,7 @@ Tangu kuzinduliwa kwa [Mnyororo wa Beacon](/glossary/#beacon-chain), masasisho k
 | [Fulu](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | 3 Des 2025  |
 | [**Gloas**](https://en.wikipedia.org/wiki/WASP-13)        | Bado - Inayofuata   |
 | [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | Bado          |
+| [_Izar_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | Bado          |
 
 **Upeaji majina uliounganishwa**
 
@@ -68,7 +69,9 @@ Masasisho ya utekelezaji na mwafaka awali yalizinduliwa kwa nyakati tofauti, lak
 | Prague            | Electra           | "Pectra"      |
 | Osaka             | Fulu              | "Fusaka"      |
 | Amsterdam         | Gloas             | "Glamsterdam" |
-| Bogotá            | Heze              | "Hegotá"      |
+| Bogotá            | Heze              | "Hegotá" (mpango wa awali) |
+
+Bogotá na Heze awali zilipangwa kuanzishwa pamoja kama "Hegotá". Mnamo Desemba 29, 2026, wasanidi wakuu [walizitenganisha](/roadmap/hegota/#stages). Heze sasa imepangwa na mshirika wa tabaka la utekelezaji ambaye bado hana jina, ikifuatiwa na Izar. Bogotá inakuja baadaye.
 
 </ExpandableCard>
 

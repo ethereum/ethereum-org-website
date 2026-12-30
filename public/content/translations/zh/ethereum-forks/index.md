@@ -56,6 +56,7 @@ authors: ["尼克索"]
 | [Fulu](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | 2025 年 12 月 3 日  |
 | [**Gloas**](https://en.wikipedia.org/wiki/WASP-13)        | 待定 - 下一次   |
 | [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | 待定          |
+| [_Izar_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | 待定          |
 
 **组合命名**
 
@@ -68,7 +69,9 @@ authors: ["尼克索"]
 | 布拉格            | Electra           | "佩克特拉"      |
 | 大阪             | Fulu              | "弗萨卡"      |
 | 阿姆斯特丹         | Gloas             | "格拉姆斯特丹" |
-| 波哥大            | Heze              | "Hegotá"      |
+| 波哥大            | Heze              | "Hegotá" (原计划) |
+
+波哥大和 Heze 原计划作为 "Hegotá" 一起激活。2026 年 12 月 29 日，核心开发者[将它们分开了](/roadmap/hegota/#stages)。Heze 现在计划与一个尚未命名的执行层配套升级一起进行，随后是 Izar。波哥大将在稍后进行。
 
 </ExpandableCard>
 

@@ -47,6 +47,7 @@ export const BREADCRUMB_PARENTS: Record<string, string> = {
   "/gas/": "/learn/",
   "/glossary/": "/learn/",
   "/layer-2/": "/learn/",
+  "/pqai/": "/learn/",
   "/quizzes/": "/learn/",
   "/resources/": "/learn/",
   "/run-a-node/": "/learn/",

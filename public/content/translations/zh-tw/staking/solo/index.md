@@ -11,6 +11,25 @@ summaryPoints:
   - 消除信任假設，絕不放棄對你資金金鑰的控制權
 ---
 
+<Alert variant="warning" id="validator-notice">
+<AlertContent>
+<AlertTitle size="lg">節點營運商與驗證者：請在 2027 年 1 月更新你的客戶端</AlertTitle>
+<AlertDescription>
+
+- <strong>在 2027 年 1 月 7 日 06:27:35 UTC（主網）之前：</strong>將你的共識客戶端更新至支援[證明人罰沒暫停](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727)的版本。如果你運行驗證者，請同時更新你的信標節點和驗證者客戶端。保持啟用罰沒保護。你的執行客戶端不需要為此進行更新，除非它包含共識功能，例如帶有 Caplin 的 Erigon。[查看 1 月 7 日的版本與步驟](https://pq.ethereum.org/for-you/#operators-7-jan)。
+- <strong>在 2027 年 1 月 26 日 14:40:23 UTC（主網）之前：</strong>將你的執行客戶端和共識客戶端更新至支援[格蘭斯特丹](/roadmap/glamsterdam/)的版本。[查看 1 月 26 日的版本與步驟](https://pq.ethereum.org/for-you/#operators-26-jan)。
+- <strong>後量子金鑰註冊尚未上線。</strong>目前沒有任何需要註冊的內容。在你的客戶端團隊或官方質押指南發布指示之前，請勿註冊金鑰或將 ETH 發送到任何地方。[遵循針對在家質押者的指南](https://pq.ethereum.org/for-you/#stakers)。
+- <strong>檢查你的提款憑證。</strong>擁有 `0x01` 或 `0x02` 憑證的驗證者將能夠進行註冊。擁有 `0x00` 憑證的驗證者可以繼續運行，但在註冊之前必須[切換為執行層提款憑證](/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/)。根據後續 Izar 升級的當前草案，未註冊的 `0x00` 驗證者將被退出，且其資金將保持鎖定狀態。這些規則尚未最終確定，也未設定截止日期。
+- **絕對不要在兩台機器上運行同一個簽署金鑰。**
+- <strong>以太坊基金會或客戶端團隊的任何人都絕對不會就此事向你發送訊息。</strong>絕對不要分享你的金鑰或助記詞。
+- <strong>如果你只持有 ETH 或使用應用程式，</strong>你不需要為 1 月 7 日的變更做任何事情。
+
+[查看針對驗證者的最新指南](https://pq.ethereum.org/for-you/#run)
+
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## 什麼是在家質押？ {#what-is-solo-staking}
 
 在家質押是指[運行一個連接到網際網路的以太坊節點](/run-a-node/)，並存入至少 32 個 ETH 來啟用一個[驗證者](#faq)，使你能夠直接參與網路共識。
