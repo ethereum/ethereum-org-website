@@ -28,6 +28,12 @@ import StakingCommunityCallout from "@/components/Staking/StakingCommunityCallou
 import StakingStatsBox from "@/components/Staking/StakingStatsBox"
 import TooltipLink from "@/components/TooltipLink"
 import { AccordionContainer } from "@/components/ui/accordion"
+import {
+  Alert,
+  AlertContent,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert"
 import { ButtonLink } from "@/components/ui/buttons/Button"
 import {
   Card,
@@ -46,6 +52,7 @@ import { Tag } from "@/components/ui/tag"
 
 import { cn } from "@/lib/utils/cn"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
+import { formatDateTime } from "@/lib/utils/date"
 import { getMetadata } from "@/lib/utils/metadata"
 import { computeStakingApr } from "@/lib/utils/staking"
 import { buildTopicDropdown } from "@/lib/utils/topicDropdown"
@@ -56,11 +63,15 @@ import StakingPageJsonLD from "./page-jsonld"
 
 import { ContentLayout } from "@/layouts/ContentLayout"
 import { getStakedPercentageData, getTotalEthStakedData } from "@/lib/data"
+import { getMessageLocale } from "@/lib/i18n/loadMessages"
 import poolsImg from "@/public/images/staking/leslie-pool.png"
 import saasImg from "@/public/images/staking/leslie-saas.png"
 import soloImg from "@/public/images/staking/leslie-solo.png"
 import cexImg from "@/public/images/staking/leslie-withdrawal.png"
 import heroImg from "@/public/images/upgrades/upgrade_rhino.png"
+
+const SLASHING_PAUSE_AT = new Date("2027-01-07T06:27:35Z")
+const GLAMSTERDAM_MAINNET_AT = new Date("2027-01-26T14:40:23Z")
 
 type IndicatorLevel = "good" | "meh" | "poor"
 
@@ -100,6 +111,20 @@ const Page = async (props: { params: Promise<PageParams> }) => {
     await getAppPageContributorInfo("staking", locale as Lang)
 
   const t = await getTranslations("page-staking")
+
+  const noticeLocale = await getMessageLocale(
+    locale,
+    "page-staking",
+    "page-staking-validator-notice-title"
+  )
+  const formatDeadline = (date: Date) =>
+    formatDateTime(noticeLocale, date, {
+      dateStyle: "long",
+      timeStyle: "long",
+      hourCycle: "h23",
+    })
+  const formatDay = (date: Date) =>
+    formatDateTime(noticeLocale, date, { month: "long", day: "numeric" })
 
   // Glossary tooltips mount client-side, so their namespace has to reach the
   // client; the root layout only provides `common`. A nested provider replaces
@@ -494,6 +519,99 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         }
       >
         <I18nProvider locale={locale} messages={clientMessages}>
+          {/* TODO: review this alert and its copy in public/content/staking/solo/index.md after January 26, 2027 (client deadlines passed), after Izar activation, and when the stakers' guide ships */}
+          <Alert variant="warning" id="validator-notice">
+            <AlertContent>
+              <AlertTitle size="lg">
+                {t("page-staking-validator-notice-title", {
+                  month: formatDateTime(noticeLocale, SLASHING_PAUSE_AT, {
+                    month: "long",
+                    year: "numeric",
+                  }),
+                })}
+              </AlertTitle>
+              <AlertDescription>
+                <UnorderedList>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-slashing-pause", {
+                      deadline: formatDeadline(SLASHING_PAUSE_AT),
+                      day: formatDay(SLASHING_PAUSE_AT),
+                      strong: Strong,
+                      a: (chunks) => (
+                        <InlineLink href="https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727">
+                          {chunks}
+                        </InlineLink>
+                      ),
+                      guide: (chunks) => (
+                        <InlineLink href="https://pq.ethereum.org/for-you/#operators-7-jan">
+                          {chunks}
+                        </InlineLink>
+                      ),
+                    })}
+                  </ListItem>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-glamsterdam", {
+                      deadline: formatDeadline(GLAMSTERDAM_MAINNET_AT),
+                      day: formatDay(GLAMSTERDAM_MAINNET_AT),
+                      strong: Strong,
+                      a: (chunks) => (
+                        <InlineLink href="/roadmap/glamsterdam/">
+                          {chunks}
+                        </InlineLink>
+                      ),
+                      guide: (chunks) => (
+                        <InlineLink href="https://pq.ethereum.org/for-you/#operators-26-jan">
+                          {chunks}
+                        </InlineLink>
+                      ),
+                    })}
+                  </ListItem>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-not-live", {
+                      strong: Strong,
+                      guide: (chunks) => (
+                        <InlineLink href="https://pq.ethereum.org/for-you/#stakers">
+                          {chunks}
+                        </InlineLink>
+                      ),
+                    })}
+                  </ListItem>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-credentials", {
+                      strong: Strong,
+                      a: (chunks) => (
+                        <InlineLink href="/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/">
+                          {chunks}
+                        </InlineLink>
+                      ),
+                    })}
+                  </ListItem>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-one-machine", {
+                      strong: Strong,
+                    })}
+                  </ListItem>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-scams", {
+                      strong: Strong,
+                    })}
+                  </ListItem>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-holders", {
+                      day: formatDay(SLASHING_PAUSE_AT),
+                      strong: Strong,
+                    })}
+                  </ListItem>
+                </UnorderedList>
+                <p>
+                  <InlineLink href="https://pq.ethereum.org/for-you/#run">
+                    {t("page-staking-validator-notice-link")}
+                  </InlineLink>
+                </p>
+              </AlertDescription>
+            </AlertContent>
+          </Alert>
+
           <Section id={tocItems.whatIsStaking.id}>
             <h2>{tocItems.whatIsStaking.title}</h2>
             <p>{t("page-staking-section-what-p1")}</p>

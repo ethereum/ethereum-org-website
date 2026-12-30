@@ -47,7 +47,7 @@ Two protocol-level upgrades address this problem together:
 
 [**EIP-8141 (Frame Transactions)**](https://eips.ethereum.org/EIPS/eip-8141) introduces a new transaction type that splits transactions into segments for signature validation and fee authorization, and for the actual transaction instructions. Frame transactions allow [smart accounts](/roadmap/account-abstraction/) to define their own signature schemes and use external contracts to cover gas fees. Strict sandboxing rules in the mempool prevent these transactions from opening the network to denial-of-service attacks.
 
-Frame transactions are scheduled for Ethereum's [Hegotá upgrade](https://forkcast.org/upgrade/hegota/) as one of its headline features, the next network upgrade after the upcoming [Glamsterdam upgrade](/roadmap/glamsterdam/). Frame transactions could also let accounts verify [quantum-resistant signatures](/roadmap/security/quantum-resistance/#protecting-accounts). Changing how a payment is authorized does not by itself hide the sender or the amount.
+Frame transactions are scheduled for the [planned Bogotá upgrade](/roadmap/hegota/#frame-transactions), after the upcoming [Glamsterdam upgrade](/roadmap/glamsterdam/). Frame transactions could also let accounts verify [quantum-resistant signatures](/roadmap/security/quantum-resistance/#protecting-accounts). Changing how a payment is authorized does not by itself hide the sender or the amount.
 
 <ExpandableCard title="How do frame transactions (EIP-8141) enable privacy?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 
@@ -63,7 +63,7 @@ Frame transactions give users the flexibility to build privacy-preserving transa
 
 A second vulnerable point for user privacy is how Ethereum tracks the order of transactions, called the sequential nonce system. In the standard Ethereum account model, every account uses a single, linearly incrementing counter. If one private transaction is delayed in the mempool, all subsequent transactions from that account stall behind it. The nonce sequence also lets network observers link multiple transactions back to the same originating account, undermining privacy.
 
-[**EIP-8250 (Keyed Nonces for Frame Transactions)**](https://eips.ethereum.org/EIPS/eip-8250), currently being considered for Hegotá, resolves this by allowing a single account to manage multiple parallel transaction sequences simultaneously. Users can execute many private transactions across different contexts at the same time, and observers can no longer reliably correlate distinct activities back to the same parent account.
+[**EIP-8250 (Keyed Nonces for Frame Transactions)**](https://eips.ethereum.org/EIPS/eip-8250), which core developers [declined for Hegotá in December 2026](https://forkcast.org/calls/acde/251/), would resolve this by allowing a single account to manage multiple parallel transaction sequences simultaneously. Users could execute many private transactions across different contexts at the same time, and observers could no longer reliably correlate distinct activities back to the same parent account.
 
 ### Private payments and value transfer {#private-payments}
 
@@ -113,7 +113,7 @@ The direction of privacy development on Ethereum is shaped by ecosystem-wide ali
 
 Research and development into privacy on Ethereum spans dozens of teams across the ecosystem. Work is advancing on protocol upgrades, access-layer solutions, identity infrastructure, and compliance-aware tools.
 
-**Protocol upgrades**: EIP-8141 (Frame Transactions) is scheduled for the [Hegotá upgrade](https://forkcast.org/upgrade/hegota/), the next network upgrade after [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) was declined for Hegotá in December 2026. EIP-8250 (Keyed Nonces) is in active development, and EIP-8182 (Protocol-Level Shielded Pools) is an open proposal. In parallel, research is maturing around FHE coprocessors to enable multi-party encrypted smart contracts.
+**Protocol upgrades**: EIP-8141 (Frame Transactions) is scheduled for the [planned Bogotá upgrade](/roadmap/hegota/#frame-transactions), after [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) was declined for Hegotá in December 2026. EIP-8250 (Keyed Nonces) is in active development, and EIP-8182 (Protocol-Level Shielded Pools) is an open proposal. In parallel, research is maturing around FHE coprocessors to enable multi-party encrypted smart contracts.
 
 **Access layer**: PIR research is progressing with active implementations like [Raven](https://github.com/hisoka-io/raven) being tested by infrastructure teams. The Kohaku wallet SDK is under development as an open-source reference for privacy-preserving wallets.
 

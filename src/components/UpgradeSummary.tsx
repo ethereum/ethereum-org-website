@@ -18,7 +18,7 @@ import {
   UPGRADE_STAGE_LABEL_KEYS,
 } from "@/lib/utils/upgrades"
 
-import { upgrades } from "@/data/upgrades"
+import { REPLANNED_UPGRADES, upgrades } from "@/data/upgrades"
 
 export type UpgradeSummaryProps = {
   /** Key into `src/data/upgrades`, e.g. "glamsterdam". */
@@ -48,7 +48,10 @@ const UpgradeSummary = async ({ slug }: UpgradeSummaryProps) => {
 
   const target = upgrade.mainnetTarget
 
-  const targetLabelKey = "page-roadmap-upgrade-status-target"
+  const replanned = REPLANNED_UPGRADES[slug]
+  const targetLabelKey = replanned
+    ? "page-roadmap-upgrade-original-plan-target"
+    : "page-roadmap-upgrade-status-target"
 
   // Shared with the `/roadmap` release carousel so the same upgrade cannot be
   // described two ways on two pages.
@@ -65,9 +68,23 @@ const UpgradeSummary = async ({ slug }: UpgradeSummaryProps) => {
           <Tag size="small" status="tag">
             {t(stageLabelKey)}
           </Tag>
+          {replanned && (
+            <Tag size="small" status="warning">
+              {t("page-roadmap-upgrade-original-plan")}
+            </Tag>
+          )}
         </div>
 
         <AlertDescription className="text-base">
+          {replanned && (
+            <p className="m-0 mb-4">
+              {t.rich(replanned.noteKey, {
+                a: (chunks) => (
+                  <InlineLink href={replanned.href}>{chunks}</InlineLink>
+                ),
+              })}
+            </p>
+          )}
           {!target.when && (
             <p className="m-0 text-xs font-bold text-body-medium uppercase">
               {t("page-roadmap-upgrade-status-target-not-set")}
