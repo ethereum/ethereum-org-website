@@ -1,165 +1,265 @@
 {
-  "version": 1,
+  "version": 2,
   "locale": "ar",
-  "translatedAt": "2026-04-24T21:55:39.556Z",
-  "englishManifestHash": "0c3d75173ec0",
+  "translatedAt": "2026-12-30T14:38:45.682Z",
+  "englishManifestHash": "b8e67da1c52f",
   "placeholderOrder": [
-    "LINK-bb0dfc",
-    "LINK-1a7aa6",
-    "LINK-b528f1",
-    "LINK-8aa25d",
-    "LINK-c2e189",
-    "LINK-9c41aa",
-    "LINK-d3a0e2",
-    "COMPONENT-d6de3f",
-    "LINK-601cd7",
-    "LINK-75964c",
-    "LINK-7f43c7",
-    "LINK-c60a37",
+    "LINK-25f6ac",
+    "LINK-27343b",
+    "LINK-8afcfc",
+    "LINK-2ec387",
+    "LINK-4f5b85",
+    "LINK-dadb9c",
+    "LINK-dd763a",
+    "LINK-b8a7d1",
+    "LINK-060b0d",
+    "LINK-290698",
+    "LINK-0358ba",
+    "LINK-9a4669",
+    "LINK-8caf6e",
+    "LINK-4941db",
+    "LINK-9cbf74",
+    "LINK-f832bc",
+    "LINK-b32460",
+    "LINK-3334f9",
+    "COMPONENT-d45695",
+    "LINK-bb4ac4",
+    "LINK-904747",
+    "CODE-9750eb",
+    "LINK-17d2b3",
+    "CODE-9750eb",
+    "CODE-4afb86",
+    "LINK-f11590",
+    "LINK-6c2338",
+    "LINK-2a0902",
+    "LINK-4c63a4",
+    "COMPONENT-2d0555",
+    "COMPONENT-cebbc6",
+    "COMPONENT-8e0515",
+    "LINK-a7df05",
+    "COMPONENT-ac43d7",
+    "COMPONENT-24aa84",
     "LINK-02dd94",
-    "LINK-e9f5d6",
-    "COMPONENT-dda65a",
-    "COMPONENT-ca423d",
-    "COMPONENT-9ca56f",
-    "COMPONENT-4a43f2",
-    "COMPONENT-effb7e",
-    "COMPONENT-c67d19",
-    "LINK-02dd94",
-    "LINK-ae5e49",
-    "LINK-c5c2ec",
-    "LINK-f0e1cb",
-    "LINK-a03015",
-    "LINK-8b4fad",
-    "LINK-503762",
-    "LINK-2da3c9",
-    "LINK-f60960",
-    "LINK-62f59a",
-    "LINK-7d6fac",
-    "LINK-c1c871",
-    "LINK-d50956",
-    "LINK-ffdbe8"
+    "LINK-7185f3",
+    "LINK-749b8d",
+    "LINK-e8f696",
+    "LINK-f0e1cb"
   ],
   "placeholderMap": {
-    "COMPONENT-d6de3f": {
+    "COMPONENT-2d0555": {
       "type": "component",
       "values": {
         "componentName": "ExpandableCard",
-        "eventCategory": "/roadmap/future-proofing/quantum-resistance",
-        "eventName": "clicked why cant ethereum just replace BLS?"
+        "eventCategory": "/roadmap/security/quantum-resistance",
+        "eventName": "clicked what happens to inactive wallets?"
       }
     },
-    "COMPONENT-dda65a": {
+    "COMPONENT-cebbc6": {
       "type": "component",
       "values": {
         "componentName": "ExpandableCard",
-        "eventCategory": "/roadmap/future-proofing/quantum-resistance",
-        "eventName": "clicked can quantum computers steal my ETH today?"
+        "eventCategory": "/roadmap/security/quantum-resistance",
+        "eventName": "clicked are some accounts more exposed than others?"
       }
     },
-    "COMPONENT-ca423d": {
+    "COMPONENT-8e0515": {
       "type": "component",
       "values": {
         "componentName": "ExpandableCard",
-        "eventCategory": "/roadmap/future-proofing/quantum-resistance",
-        "eventName": "clicked when could quantum computers become a threat?"
+        "eventCategory": "/roadmap/security/quantum-resistance",
+        "eventName": "clicked how will I know when to switch?"
       }
     },
-    "COMPONENT-9ca56f": {
-      "type": "component",
-      "values": {
-        "componentName": "ExpandableCard",
-        "eventCategory": "/roadmap/future-proofing/quantum-resistance",
-        "eventName": "clicked will I need to do anything?"
-      }
-    },
-    "COMPONENT-4a43f2": {
-      "type": "component",
-      "values": {
-        "componentName": "ExpandableCard",
-        "eventCategory": "/roadmap/future-proofing/quantum-resistance",
-        "eventName": "clicked what about tokens NFTs DeFi?"
-      }
-    },
-    "COMPONENT-effb7e": {
-      "type": "component",
-      "values": {
-        "componentName": "ExpandableCard",
-        "eventCategory": "/roadmap/future-proofing/quantum-resistance",
-        "eventName": "clicked is Ethereum behind?"
-      }
-    },
-    "COMPONENT-c67d19": {
-      "type": "component",
-      "values": {
-        "componentName": "ExpandableCard",
-        "eventCategory": "/roadmap/future-proofing/quantum-resistance",
-        "eventName": "clicked what is harvest now decrypt later?"
-      }
-    },
-    "LINK-bb0dfc": {
+    "LINK-a7df05": {
       "type": "link",
       "values": {
-        "url": "/glossary/#cryptography"
+        "url": "https://pq.ethereum.org/for-you/"
       }
     },
-    "LINK-1a7aa6": {
+    "COMPONENT-ac43d7": {
+      "type": "component",
+      "values": {
+        "componentName": "ExpandableCard",
+        "eventCategory": "/roadmap/security/quantum-resistance",
+        "eventName": "clicked does EIP-7702 make my account quantum-safe?"
+      }
+    },
+    "COMPONENT-24aa84": {
+      "type": "component",
+      "values": {
+        "componentName": "ExpandableCard",
+        "eventCategory": "/roadmap/security/quantum-resistance",
+        "eventName": "clicked what about funds in DeFi apps, bridges or layer 2 networks?"
+      }
+    },
+    "COMPONENT-d45695": {
+      "type": "component",
+      "values": {
+        "componentName": "Card",
+        "size": "lg",
+        "href": "https://pq.ethereum.org/for-you/"
+      }
+    },
+    "CODE-9750eb": {
+      "type": "inline-code",
+      "values": {
+        "content": "ecrecover"
+      }
+    },
+    "CODE-4afb86": {
+      "type": "inline-code",
+      "values": {
+        "content": "SELFDESTRUCT"
+      }
+    },
+    "LINK-25f6ac": {
+      "type": "link",
+      "values": {
+        "url": "#timeline"
+      }
+    },
+    "LINK-27343b": {
+      "type": "link",
+      "values": {
+        "url": "/security/ethereum/"
+      }
+    },
+    "LINK-8afcfc": {
       "type": "link",
       "values": {
         "url": "/glossary/#validator"
       }
     },
-    "LINK-b528f1": {
+    "LINK-2ec387": {
       "type": "link",
       "values": {
-        "url": "/glossary/#consensus"
+        "url": "https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/"
       }
     },
-    "LINK-8aa25d": {
+    "LINK-4f5b85": {
       "type": "link",
       "values": {
-        "url": "/glossary/#data-availability"
+        "url": "/roadmap/hegota/#other-scheduled-changes"
       }
     },
-    "LINK-c2e189": {
+    "LINK-dadb9c": {
       "type": "link",
       "values": {
-        "url": "https://en.wikipedia.org/wiki/Shor%27s_algorithm"
+        "url": "#timeline"
       }
     },
-    "LINK-9c41aa": {
+    "LINK-dd763a": {
       "type": "link",
       "values": {
-        "url": "https://x.com/VitalikButerin/status/2027075026378543132"
+        "url": "/layer-2/"
       }
     },
-    "LINK-d3a0e2": {
+    "LINK-b8a7d1": {
       "type": "link",
       "values": {
-        "url": "/glossary/#pos"
+        "url": "/roadmap/danksharding/#what-is-kzg"
       }
     },
-    "LINK-601cd7": {
+    "LINK-060b0d": {
       "type": "link",
       "values": {
-        "url": "/glossary/#blob"
+        "url": "https://eips.ethereum.org/EIPS/eip-8560"
       }
     },
-    "LINK-75964c": {
+    "LINK-290698": {
       "type": "link",
       "values": {
-        "url": "/glossary/#eoa"
+        "url": "/staking/#validator-notice"
       }
     },
-    "LINK-7f43c7": {
+    "LINK-0358ba": {
       "type": "link",
       "values": {
-        "url": "/roadmap/account-abstraction/"
+        "url": "/roadmap/glamsterdam/"
       }
     },
-    "LINK-c60a37": {
+    "LINK-9a4669": {
       "type": "link",
       "values": {
-        "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards"
+        "url": "https://forkcast.org/calls/acde/252/"
+      }
+    },
+    "LINK-8caf6e": {
+      "type": "link",
+      "values": {
+        "url": "https://eips.ethereum.org/EIPS/eip-8483"
+      }
+    },
+    "LINK-4941db": {
+      "type": "link",
+      "values": {
+        "url": "https://forkcast.org/calls/acdc/194/"
+      }
+    },
+    "LINK-9cbf74": {
+      "type": "link",
+      "values": {
+        "url": "https://eips.ethereum.org/EIPS/eip-8558"
+      }
+    },
+    "LINK-f832bc": {
+      "type": "link",
+      "values": {
+        "url": "/glossary/#epoch"
+      }
+    },
+    "LINK-b32460": {
+      "type": "link",
+      "values": {
+        "url": "https://eips.ethereum.org/EIPS/eip-8141"
+      }
+    },
+    "LINK-3334f9": {
+      "type": "link",
+      "values": {
+        "url": "https://pq.ethereum.org/plan/"
+      }
+    },
+    "LINK-bb4ac4": {
+      "type": "link",
+      "values": {
+        "url": "/staking/#validator-notice"
+      }
+    },
+    "LINK-904747": {
+      "type": "link",
+      "values": {
+        "url": "/roadmap/hegota/#registration"
+      }
+    },
+    "LINK-17d2b3": {
+      "type": "link",
+      "values": {
+        "url": "https://eips.ethereum.org/EIPS/eip-8151"
+      }
+    },
+    "LINK-f11590": {
+      "type": "link",
+      "values": {
+        "url": "/roadmap/hegota/#selfdestruct"
+      }
+    },
+    "LINK-6c2338": {
+      "type": "link",
+      "values": {
+        "url": "https://pq.ethereum.org/for-you/"
+      }
+    },
+    "LINK-2a0902": {
+      "type": "link",
+      "values": {
+        "url": "https://pq.ethereum.org/plan/"
+      }
+    },
+    "LINK-4c63a4": {
+      "type": "link",
+      "values": {
+        "url": "https://pq.ethereum.org/for-you/"
       }
     },
     "LINK-02dd94": {
@@ -168,22 +268,22 @@
         "url": "https://pq.ethereum.org"
       }
     },
-    "LINK-e9f5d6": {
+    "LINK-7185f3": {
       "type": "link",
       "values": {
-        "url": "https://github.com/leanEthereum"
+        "url": "https://forkcast.org/pqai/"
       }
     },
-    "LINK-ae5e49": {
+    "LINK-749b8d": {
       "type": "link",
       "values": {
-        "url": "https://pse.dev/projects/post-quantum-cryptography"
+        "url": "https://blog.ethereum.org/2026/11/23/pqai-0"
       }
     },
-    "LINK-c5c2ec": {
+    "LINK-e8f696": {
       "type": "link",
       "values": {
-        "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+        "url": "/roadmap/security/ai-resilience/"
       }
     },
     "LINK-f0e1cb": {
@@ -191,71 +291,11 @@
       "values": {
         "url": "https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/"
       }
-    },
-    "LINK-a03015": {
-      "type": "link",
-      "values": {
-        "url": "https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/"
-      }
-    },
-    "LINK-8b4fad": {
-      "type": "link",
-      "values": {
-        "url": "/roadmap/danksharding/#what-is-kzg"
-      }
-    },
-    "LINK-503762": {
-      "type": "link",
-      "values": {
-        "url": "https://github.com/leanEthereum/pm/blob/main/workshops-and-interops/2025/lean-week-cambridge/index.md"
-      }
-    },
-    "LINK-2da3c9": {
-      "type": "link",
-      "values": {
-        "url": "https://youtube.com/playlist?list=PLJqWcTqh_zKEOum3uR0odkH59fmGUYuZB"
-      }
-    },
-    "LINK-f60960": {
-      "type": "link",
-      "values": {
-        "url": "https://youtube.com/playlist?list=PLJqWcTqh_zKF_Q9HNXBLW_AtktsjToTIu"
-      }
-    },
-    "LINK-62f59a": {
-      "type": "link",
-      "values": {
-        "url": "https://youtube.com/playlist?list=PLJqWcTqh_zKGGuO_q1dgYLsfUoX1sNhWM"
-      }
-    },
-    "LINK-7d6fac": {
-      "type": "link",
-      "values": {
-        "url": "https://youtu.be/5DRDjeMmOPw"
-      }
-    },
-    "LINK-c1c871": {
-      "type": "link",
-      "values": {
-        "url": "/roadmap/account-abstraction/"
-      }
-    },
-    "LINK-d50956": {
-      "type": "link",
-      "values": {
-        "url": "https://strawmap.org/"
-      }
-    },
-    "LINK-ffdbe8": {
-      "type": "link",
-      "values": {
-        "url": "https://www.superpositioned.co/"
-      }
     }
   },
   "sections": {
     "_all": {
-      "translatedAt": "2026-04-24T21:55:39.556Z",
+      "translatedAt": "2026-12-30T14:38:45.682Z",
       "status": "success"
     }
   }

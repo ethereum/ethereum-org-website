@@ -61,7 +61,7 @@ summaryPoints:
 
 تم إطلاق [<span dir="ltr">EIP-7702</span>](/roadmap/pectra/7702/) مع ترقية بيكترا في 7 مايو 2025، مما يسمح للحسابات المملوكة خارجيًا (<span dir="ltr">EOAs</span>) الحالية باستخدام كود العقد الذكي. تم اعتماد <span dir="ltr">EIP-4337</span> على نطاق واسع؛ وتتتبع [لوحة معلومات اعتماد <span dir="ltr">ERC-4337</span>](https://www.bundlebear.com/erc4337-overview/all) الاستخدام الحالي.
 
-الخطوة التالية هي [معاملات الإطار](/roadmap/hegota/#frame-transactions) ([<span dir="ltr">EIP-8141</span>](https://eips.ethereum.org/EIPS/eip-8141))، والتي تتيح للحساب أن يقرر بنفسه ما يُعتبر معاملة صالحة وكيفية دفع الغاز الخاص به. من المقرر حاليًا إدراج معاملات الإطار في ترقية <span dir="ltr">Hegotá</span>، والتي ليس لها تاريخ تفعيل بعد.
+الخطوة التالية هي [معاملات الإطار](/roadmap/hegota/#frame-transactions) ([<span dir="ltr">EIP-8141</span>](https://eips.ethereum.org/EIPS/eip-8141))، والتي تتيح للحساب أن يقرر بنفسه ما يُعتبر معاملة صالحة وكيفية دفع الغاز الخاص به. من المقرر حاليًا إدراج معاملات الإطار في ترقية <span dir="ltr">Bogotá</span> المخطط لها، والتي ليس لها تاريخ تفعيل مؤكد.
 
 ## قراءة إضافية {#further-reading}
 
