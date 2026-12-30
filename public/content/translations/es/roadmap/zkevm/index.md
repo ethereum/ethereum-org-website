@@ -31,9 +31,9 @@ La verificación con zkEVM transforma la validación de bloques en un modelo "1 
 
 1. **Ejecución**: Un probador ejecuta todas las transacciones en un bloque, rastreando cada cambio de estado
 2. **Prueba**: El probador genera una prueba criptográfica (un [SNARK o STARK](/zero-knowledge-proofs/#types-of-zero-knowledge-proofs)) que da fe de la exactitud de la ejecución
-3. **Verificación**: Los validadores verifican la prueba en lugar de volver a ejecutar las transacciones; esto es drásticamente más barato que la reejecución completa
+3. **Verificación**: Los validadores eventualmente verificarían la prueba en lugar de volver a ejecutar las transacciones; esto es drásticamente más barato que la reejecución completa
 
-La garantía de seguridad sigue siendo la misma: si la ejecución fue incorrecta, no se puede generar ninguna prueba válida. Pero ahora, en lugar de que cada nodo realice cálculos costosos, solo lo hace el probador, y la verificación es lo suficientemente barata como para no limitar el límite de gas.
+La garantía de seguridad sigue siendo la misma: si la ejecución fue incorrecta, no se puede generar ninguna prueba válida. En lugar de que cada nodo realice cálculos costosos, solo lo haría el probador, y la verificación es lo suficientemente barata como para no restringir el límite de gas.
 
 ### zkEVM de Tipo 1 {#type-1-zkevm}
 
@@ -66,7 +66,7 @@ La verificación de pruebas opera en tiempo constante independientemente de la c
 
 El principal desafío para la verificación de la L1 con zkEVM es la velocidad. Los bloques de Ethereum se producen cada 12 segundos, lo que significa que las pruebas deben generarse en un plazo similar para ser útiles para el consenso.
 
-Las implementaciones actuales de zkEVM pueden tardar de minutos a horas en probar un solo bloque. La investigación se centra en cerrar esta brecha a través de:
+La generación de pruebas se ha vuelto mucho más rápida: varios probadores de zkVM rastreados en [Ethproofs](https://ethproofs.org/) han demostrado probar bloques de la Red principal en menos de 10 segundos. Sin embargo, el tiempo de generación de pruebas no es lo mismo que estar listo para el consenso. Para que las pruebas sean relevantes para el consenso, también deben producirse de manera confiable para cada bloque, compartirse en la red y verificarse a tiempo. La investigación ahora se centra en cerrar esa brecha y en hacer que la generación de pruebas en tiempo real sea asequible de ejecutar, a través de:
 
 - **Paralelización**: Distribución del trabajo de generación de pruebas en múltiples máquinas
 - **Hardware especializado**: Diseño de circuitos y hardware optimizados para la generación de pruebas ZK
@@ -75,25 +75,29 @@ Las implementaciones actuales de zkEVM pueden tardar de minutos a horas en proba
 
 ## Investigación e implementaciones actuales {#current-research}
 
-La Fundación Ethereum financia la investigación sobre zkEVM a través del equipo [Privacy Stewards of Ethereum (PSE)](https://pse.dev/). Las principales líneas de investigación incluyen:
+El [equipo de zkEVM](https://zkevm.ethereum.foundation/) de la Fundación Ethereum lidera este trabajo. Las principales líneas de investigación incluyen:
 
 - **Generación de pruebas en tiempo real**: Generación de pruebas de bloques completos dentro de slots de 12 segundos
 - **Integración de clientes**: Estandarización de interfaces entre clientes de ejecución y probadores
 - **Incentivos económicos**: Diseño de mercados de probadores y estructuras de tarifas sostenibles
 
+### Pruebas de ejecución opcionales {#optional-execution-proofs}
+
+El equipo de zkEVM propuso la [EIP-8025](https://eips.ethereum.org/EIPS/eip-8025) (Pruebas de ejecución opcionales) como un primer paso hacia el reemplazo de la reejecución con pruebas. Los probadores que deciden participar generan pruebas de la ejecución de cada bloque y las comparten en la red. Los nodos que optan por verificarlas pueden comprobar una prueba sin el estado de la capa de ejecución, pero en esta fase opcional [siguen volviendo a ejecutar cada bloque](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer). Una prueba verificada es solo una señal adicional: no determina la elección de bifurcación, y los validadores no deben retrasar la validación de bloques o la atestación mientras esperan una. La EIP-8025 no cambia las reglas de validez del consenso. Permitir que las pruebas reemplacen la reejecución sería un paso posterior que necesita una propuesta separada.
+
+La EIP-8025 se propuso para la actualización Hegotá, pero se rechazó su inclusión, como se registra en la EIP de planificación de Hegotá ([EIP-8081](https://eips.ethereum.org/EIPS/eip-8081)). Sigue siendo un borrador y no forma parte de ninguna actualización programada.
+
 ### Estado de la implementación {#implementations}
 
-Se están desarrollando y probando varias implementaciones de zkVM para la generación de pruebas de bloques de Ethereum:
+El [rastreador de zkVM de la Fundación Ethereum](https://zkevm.ethereum.foundation/track) enumera las zkVM que cumplen con sus criterios de preparación, que incluyen ser de código abierto y ser una máquina RISC-V de 64 bits que pasa sus pruebas de cumplimiento de ISA. A partir de diciembre de 2026, enumera:
 
 | Implementación | Arquitectura |
 |----------------|--------------|
-| [OpenVM](https://github.com/openvm-org/openvm) | rv32im |
-| [RISC Zero](https://github.com/risc0/risc0) | rv32im |
-| [Airbender](https://github.com/matter-labs/zksync-airbender) | rv32im |
-| [Jolt](https://github.com/a16z/jolt) | rv32im |
-| [Zisk](https://github.com/0xPolygonHermez/zisk) | rv64ima |
+| [LambdaVM](https://github.com/yetanotherco/lambda_vm) | RV64IM_Zicclsm |
+| [OpenVM](https://github.com/openvm-org/openvm) | RV64IM_Zicclsm |
+| [ZisK](https://github.com/0xPolygonHermez/zisk) | RV64IMFDAC_Zicclsm |
 
-Estas utilizan máquinas virtuales basadas en RISC-V para ejecutar el código de bytes de la EVM y, a continuación, generan pruebas ZK de la ejecución correcta. Los resultados de las pruebas actualizados y el progreso se rastrean en el [rastreador de zkVM de la Fundación Ethereum](https://zkevm.ethereum.foundation/zkvm-tracker).
+Estas utilizan máquinas virtuales basadas en RISC-V para ejecutar el código de bytes de la EVM y, a continuación, generan pruebas ZK de la ejecución correcta. Los resultados de las pruebas actualizados se encuentran en el rastreador, y el rendimiento de la generación de pruebas para estas y otras zkVM se rastrea en [Ethproofs](https://ethproofs.org/).
 
 ## Cómo encaja la zkEVM con otras actualizaciones {#related-upgrades}
 
@@ -101,14 +105,14 @@ La verificación de la L1 con zkEVM se conecta con varios otros elementos de la 
 
 - **Nuevo árbol de estado**: Un árbol binario particionado ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), propuesto en lugar del diseño anterior del [árbol Verkle](/roadmap/verkle-trees/), permitiría testigos más pequeños para la verificación sin estado y está diseñado para ser más fácil de probar
 - **[Ausencia de estado](/roadmap/statelessness/)**: La zkEVM es un facilitador clave: con las pruebas de ejecución ZK, los nodos no necesitan el estado completo para verificar los bloques
-- **[PBS](/roadmap/pbs/)**: Los constructores de bloques podrían integrar potencialmente la generación de pruebas, o podría surgir un mercado de probadores independiente
-- **[Finalidad de un solo slot](/roadmap/single-slot-finality/)**: Una generación de pruebas más rápida podría permitir la finalidad de un solo slot con garantías criptográficas
+- **[PBS](/roadmap/pbs/)**: El PBS consagrado ([ePBS](/roadmap/glamsterdam/#epbs)), incluido en la actualización Glamsterdam, reestructura el slot para que los probadores tengan más tiempo entre que un bloque esté disponible y la fecha límite de atestación. Los constructores de bloques también podrían integrar la generación de pruebas, o podría surgir un mercado de probadores independiente
+- **[Finalidad más rápida](/roadmap/single-slot-finality/)**: Una generación de pruebas más rápida podría respaldar una finalidad más rápida con garantías criptográficas
 
 <Alert variant="warning">
 <AlertEmoji text="🧪" />
 <AlertContent>
 <AlertDescription>
-La verificación de la L1 con zkEVM se encuentra en investigación activa y aún no está integrada en los clientes de Ethereum en producción.
+La verificación de la L1 con zkEVM se encuentra en investigación activa y aún no está integrada en los clientes de Ethereum en producción. Las pruebas de ejecución opcionales (EIP-8025) se han propuesto como un primer paso, pero no están programadas para una actualización de la red.
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -117,6 +121,8 @@ La verificación de la L1 con zkEVM se encuentra en investigación activa y aún
 
 - [Fundación zkEVM](https://zkevm.ethereum.foundation): Centro oficial de investigación sobre zkEVM de la Fundación Ethereum
 - [Ethproofs](https://ethproofs.org/): Siga la carrera para probar Ethereum en tiempo real
+- [EIP-8025: Pruebas de ejecución opcionales](https://eips.ethereum.org/EIPS/eip-8025) - Especificación técnica
+- [EIP-8025: llevando las pruebas de ejecución opcionales a Hegotá](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) - Equipo de zkEVM de la Fundación Ethereum
 - [zkevm.fyi](https://zkevm.fyi): Libro técnico sobre zkEVM para la L1
 - [Especificaciones de zkEVM de PSE](https://github.com/privacy-scaling-explorations/zkevm-specs): Especificaciones técnicas
 - [The Verge](https://vitalik.eth.limo/general/2024/10/23/futures4.html): Resumen de Vitalik sobre las mejoras de verificación

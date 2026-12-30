@@ -31,9 +31,9 @@ Verifikace zkEVM transformuje validaci bloku na model „1 z N“:
 
 1. **Provedení**: Dokazovatel provede všechny transakce v bloku a sleduje každou změnu stavu.
 2. **Dokazování**: Dokazovatel vygeneruje kryptografický důkaz ([SNARK nebo STARK](/zero-knowledge-proofs/#types-of-zero-knowledge-proofs)), který potvrzuje správnost provedení.
-3. **Verifikace**: Validátoři verifikují důkaz místo opětovného provádění transakcí – to je dramaticky levnější než úplné opětovné provedení.
+3. **Verifikace**: Validátoři by nakonec verifikovali důkaz místo opětovného provádění transakcí – to je dramaticky levnější než úplné opětovné provedení.
 
-Záruka bezpečnosti zůstává stejná: pokud bylo provedení nesprávné, nelze vygenerovat žádný platný důkaz. Nyní však místo toho, aby každý uzel prováděl nákladné výpočty, je provádí pouze dokazovatel – a verifikace je natolik levná, že neomezuje limit plynu.
+Záruka bezpečnosti zůstává stejná: pokud bylo provedení nesprávné, nelze vygenerovat žádný platný důkaz. Místo toho, aby každý uzel prováděl nákladné výpočty, by je prováděl pouze dokazovatel – a verifikace je natolik levná, že by neomezovala limit plynu.
 
 ### zkEVM typu 1 {#type-1-zkevm}
 
@@ -66,7 +66,7 @@ Verifikace důkazů probíhá v konstantním čase bez ohledu na složitost blok
 
 Hlavní výzvou pro verifikaci zkEVM na vrstvě 1 je rychlost. Bloky Etherea jsou produkovány každých 12 sekund, což znamená, že důkazy musí být vygenerovány v podobném časovém rámci, aby byly užitečné pro konsensus.
 
-Současným implementacím zkEVM může trvat minuty až hodiny, než dokážou jediný blok. Výzkum se zaměřuje na překlenutí této mezery prostřednictvím:
+Dokazování se výrazně zrychlilo: několik dokazovatelů zkVM sledovaných na [Ethproofs](https://ethproofs.org/) prokázalo schopnost dokázat bloky sítě Mainnet za méně než 10 sekund. Doba dokazování však není totéž co připravenost pro konsensus. Aby měly důkazy význam pro konsensus, musí být také spolehlivě vytvářeny pro každý blok, sdíleny v síti a včas verifikovány. Výzkum se nyní zaměřuje na překlenutí této mezery a na to, aby bylo dokazování v reálném čase cenově dostupné, a to prostřednictvím:
 
 - **Paralelizace**: Rozdělení práce na dokazování mezi více strojů.
 - **Specializovaný hardware**: Navrhování obvodů a hardwaru optimalizovaných pro ZK dokazování.
@@ -75,25 +75,29 @@ Současným implementacím zkEVM může trvat minuty až hodiny, než dokážou 
 
 ## Současný výzkum a implementace {#current-research}
 
-Nadace Ethereum financuje výzkum zkEVM prostřednictvím týmu [Privacy Stewards of Ethereum (PSE)](https://pse.dev/). Mezi klíčové směry výzkumu patří:
+Tuto práci vede [tým zkEVM](https://zkevm.ethereum.foundation/) Nadace Ethereum. Mezi klíčové směry výzkumu patří:
 
-- **Dokazování v reálném čase**: Generování důkazů celých bloků v rámci 12sekundových slotů.
-- **Integrace klientů**: Standardizace rozhraní mezi prováděcími klienty a dokazovateli.
-- **Ekonomické pobídky**: Navrhování udržitelných trhů dokazovatelů a struktur poplatků.
+- **Dokazování v reálném čase**: Generování úplných důkazů bloků v rámci 12sekundových slotů.
+- **Integrace klientů**: Standardizace rozhraní mezi exekučními klienty a dokazovateli.
+- **Ekonomické pobídky**: Návrh udržitelných trhů dokazovatelů a struktur poplatků.
+
+### Volitelné důkazy o provedení {#optional-execution-proofs}
+
+Tým zkEVM navrhl [EIP-8025](https://eips.ethereum.org/EIPS/eip-8025) (Volitelné důkazy o provedení) jako první krok k nahrazení opětovného provádění důkazy. Dokazovatelé, kteří se rozhodnou zapojit, generují důkazy o provedení každého bloku a sdílejí je v síti. Uzly, které se rozhodnou je verifikovat, mohou zkontrolovat důkaz bez stavu exekuční vrstvy, ale v této volitelné fázi [stále znovu provádějí každý blok](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer). Verifikovaný důkaz je pouze dodatečný signál: neurčuje volbu forku a validátoři nesmí zdržovat validaci bloku nebo atestaci čekáním na něj. EIP-8025 nemění pravidla platnosti konsensu. Umožnění, aby důkazy nahradily opětovné provádění, by bylo pozdějším krokem, který vyžaduje samostatný návrh.
+
+EIP-8025 byl navržen pro upgrade Hegotá, ale jeho zařazení bylo zamítnuto, jak je zaznamenáno v plánovacím EIP pro Hegotá ([EIP-8081](https://eips.ethereum.org/EIPS/eip-8081)). Zůstává konceptem a není součástí žádného plánovaného upgradu.
 
 ### Stav implementace {#implementations}
 
-Pro dokazování bloků Etherea se vyvíjí a testuje několik implementací zkVM:
+[Nástroj pro sledování zkVM Nadace Ethereum](https://zkevm.ethereum.foundation/track) uvádí zkVM, které splňují její kritéria připravenosti, mezi něž patří to, že jsou open source a jedná se o 64bitové stroje RISC-V, které projdou testy shody s ISA. K prosinci 2026 uvádí:
 
 | Implementace | Architektura |
-|----------------|--------------|
-| [OpenVM](https://github.com/openvm-org/openvm) | rv32im |
-| [RISC Zero](https://github.com/risc0/risc0) | rv32im |
-| [Airbender](https://github.com/matter-labs/zksync-airbender) | rv32im |
-| [Jolt](https://github.com/a16z/jolt) | rv32im |
-| [Zisk](https://github.com/0xPolygonHermez/zisk) | rv64ima |
+|--------------|--------------|
+| [LambdaVM](https://github.com/yetanotherco/lambda_vm) | RV64IM_Zicclsm |
+| [OpenVM](https://github.com/openvm-org/openvm) | RV64IM_Zicclsm |
+| [ZisK](https://github.com/0xPolygonHermez/zisk) | RV64IMFDAC_Zicclsm |
 
-Tyto implementace používají virtuální stroje založené na RISC-V k provádění bajtkódu EVM a následně generují ZK důkazy o správném provedení. Aktuální výsledky testů a pokrok jsou sledovány v [nástroji pro sledování zkVM Nadace Ethereum](https://zkevm.ethereum.foundation/zkvm-tracker).
+Tyto implementace používají virtuální stroje založené na RISC-V k provádění bajtkódu EVM a následně generují ZK důkazy o správném provedení. Aktuální výsledky testů jsou v nástroji pro sledování a výkon dokazování pro tyto a další zkVM je sledován na [Ethproofs](https://ethproofs.org/).
 
 ## Jak zkEVM zapadá do dalších vylepšení {#related-upgrades}
 
@@ -101,14 +105,14 @@ Verifikace zkEVM na vrstvě 1 souvisí s několika dalšími body plánu Etherea
 
 - **Nový stavový strom**: Rozdělený binární strom ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), navržený namísto dřívějšího návrhu [Verkle stromu](/roadmap/verkle-trees/), by umožnil menší svědky pro bezstavovou verifikaci a je navržen tak, aby bylo snazší jej dokázat.
 - **[Bezstavovost](/roadmap/statelessness/)**: zkEVM je klíčovým předpokladem – díky ZK důkazům o provedení uzly nepotřebují k verifikaci bloků úplný stav.
-- **[PBS](/roadmap/pbs/)**: Tvůrci bloků by mohli potenciálně integrovat generování důkazů, nebo by mohl vzniknout samostatný trh dokazovatelů.
-- **[Jednoslotová finalita](/roadmap/single-slot-finality/)**: Rychlejší generování důkazů by mohlo umožnit jednoslotovou finalitu s kryptografickými zárukami.
+- **[PBS](/roadmap/pbs/)**: Zabudované PBS ([ePBS](/roadmap/glamsterdam/#epbs)), zahrnuté v upgradu Glamsterdam, restrukturalizuje slot tak, aby dokazovatelé získali více času mezi tím, kdy je blok k dispozici, a termínem atestace. Tvůrci bloků by také mohli integrovat generování důkazů, nebo by mohl vzniknout samostatný trh dokazovatelů.
+- **[Rychlejší finalita](/roadmap/single-slot-finality/)**: Rychlejší generování důkazů by mohlo podpořit rychlejší finalitu s kryptografickými zárukami.
 
 <Alert variant="warning">
 <AlertEmoji text="🧪" />
 <AlertContent>
 <AlertDescription>
-Verifikace zkEVM na vrstvě 1 je předmětem aktivního výzkumu a zatím není integrována do produkčních klientů Etherea.
+Verifikace zkEVM na vrstvě 1 je předmětem aktivního výzkumu a zatím není integrována do produkčních klientů Etherea. Volitelné důkazy o provedení (EIP-8025) byly navrženy jako první krok, ale nejsou naplánovány pro žádný upgrade sítě.
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -117,6 +121,8 @@ Verifikace zkEVM na vrstvě 1 je předmětem aktivního výzkumu a zatím není 
 
 - [zkEVM Foundation](https://zkevm.ethereum.foundation) – Oficiální výzkumné centrum zkEVM Nadace Ethereum
 - [Ethproofs](https://ethproofs.org/) – Sledujte závod o dokazování Etherea v reálném čase
+- [EIP-8025: Optional Execution Proofs](https://eips.ethereum.org/EIPS/eip-8025) – Technická specifikace
+- [EIP-8025: bringing optional execution proofs to Hegotá](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) – Tým zkEVM Nadace Ethereum
 - [zkevm.fyi](https://zkevm.fyi) – Technická kniha o zkEVM pro vrstvu 1
 - [Specifikace PSE zkEVM](https://github.com/privacy-scaling-explorations/zkevm-specs) – Technické specifikace
 - [The Verge](https://vitalik.eth.limo/general/2024/10/23/futures4.html) – Vitalikův přehled vylepšení verifikace

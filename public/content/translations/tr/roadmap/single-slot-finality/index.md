@@ -1,15 +1,17 @@
 ---
 title: "Tek slot kesinliği"
-description: "Tek slot kesinliği, Ethereum'un kesinlik süresini yaklaşık 15 dakikadan tek bir slota indirebilir. Nasıl çalıştığını ve içerdiği ödünleşimleri öğrenin."
+description: "Tek slot kesinliği, Ethereum'un kesinlik süresini yaklaşık 15 dakikadan tek bir slota indirmeye yönelik ilk tekliflerden biriydi. Nasıl çalıştığını, ödünleşimlerini ve daha hızlı kesinlik araştırmalarının şu an ne durumda olduğunu öğrenin."
 lang: tr
 template: roadmap
 ---
 
 Bir [Ethereum](/) bloğunun kesinleşmesi yaklaşık 15 dakika sürer. Ancak, Ethereum'un mutabakat mekanizmasının blokları daha verimli bir şekilde doğrulamasını sağlayabilir ve kesinlik süresini önemli ölçüde azaltabiliriz. On beş dakika beklemek yerine, bloklar aynı slot içinde teklif edilebilir ve kesinleşebilir. Bu kavram **tek slot kesinliği (SSF)** olarak bilinir.
 
+SSF, daha hızlı kesinlik için ilk tasarımlardan biriydi. Araştırmalar o zamandan beri üç slot kesinliği (3SF) ve bir bloğun tek bir oylama turundan sonra kesinleşebildiği bir protokol olan Minimmit gibi diğer tasarımları da inceledi. Bu sayfa SSF fikirlerini açıklamaktadır; [Mevcut ilerleme](#current-progress) daha hızlı kesinlik araştırmalarının bugün ne durumda olduğunu ele almaktadır.
+
 ## Kesinlik nedir? {#what-is-finality}
 
-Ethereum'un Hisse Kanıtı (PoS) tabanlı mutabakat mekanizmasında kesinlik, stake edilmiş toplam ETH'nin en az %33'ü yakılmadan bir bloğun Blokzincir'den değiştirilemeyeceği veya kaldırılamayacağı garantisini ifade eder. Bu 'kripto-ekonomik' bir güvenliktir çünkü güven, zincirin sırasını veya içeriğini değiştirmenin getirdiği ve herhangi bir rasyonel ekonomik aktörün bunu denemesini engelleyecek son derece yüksek maliyetten kaynaklanır.
+Ethereum'un Hisse Kanıtı tabanlı mutabakat mekanizmasında kesinlik, bir saldırganın stake edilmiş toplam ETH'nin en az üçte birini kontrol etmediği sürece (ki kesinti bunu normalde yok eder) bir bloğun Blokzincir'den değiştirilemeyeceği veya kaldırılamayacağı garantisini ifade eder. Bu 'kripto-ekonomik' bir güvenliktir çünkü güven, zincirin sırasını veya içeriğini değiştirmenin getirdiği ve herhangi bir rasyonel ekonomik aktörün bunu denemesini engelleyecek son derece yüksek maliyetten kaynaklanır.
 
 ## Neden daha hızlı bir kesinlik hedefleniyor? {#why-aim-for-quicker-finality}
 
@@ -36,7 +38,7 @@ Mevcut mekanizma tasarımıyla, kesinlik süresini azaltmak için ağdaki doğru
 
 Mevcut mutabakat mekanizması, her doğrulayıcının bir bloğu doğrulamak için işlemesi gereken mesaj sayısını azaltmak amacıyla komiteler olarak bilinen birden fazla doğrulayıcıdan gelen onayları birleştirir. Her doğrulayıcının her dönemde (32 slot) onay verme fırsatı vardır, ancak her slotta yalnızca 'komite' olarak bilinen bir doğrulayıcı alt kümesi onay verir. Bunu, birkaç doğrulayıcının 'birleştirici' (aggregator) olarak seçildiği alt ağlara bölünerek yaparlar. Bu birleştiricilerin her biri, alt ağlarındaki diğer doğrulayıcılardan gördükleri tüm imzaları tek bir birleşik imzada birleştirir. En fazla sayıda bireysel katkıyı içeren birleştirici, birleşik imzasını blok teklifçisine iletir ve o da bunu diğer komitelerden gelen birleşik imzayla birlikte bloğa dahil eder.
 
-Bu süreç, her doğrulayıcının her dönemde oy kullanması için yeterli kapasite sağlar, çünkü `32 slots * 64 committees * 256 validators per committee = 524,288 validators per epoch`. Bu yazının yazıldığı sırada (Şubat 2023) ~513.000 aktif doğrulayıcı bulunmaktadır.
+Bu, her aktif doğrulayıcıya her dönemde bir kez oy kullanma şansı verir. Protokol, tüm aktif doğrulayıcı setini her dönemde komiteler halinde yeniden karıştırır ve slot başına 64 komiteye kadar olacak şekilde 32 slota dağıtır, böylece doğrulayıcı seti büyüdükçe komiteler de büyür. Bunun bedeli, bir doğrulayıcının oyunun dönem başına yalnızca bir kez sayılması ve birleştirilmesi ve işlenmesi gereken imza sayısının doğrulayıcı setiyle birlikte artmasıdır. Bu sayfa ilk olarak Şubat 2023'te yazıldığında, yaklaşık 513.000 aktif doğrulayıcı bulunmaktaydı.
 
 Bu düzende, her doğrulayıcının bir bloğa oy vermesi ancak onaylarını tüm döneme dağıtmasıyla mümkündür. Bununla birlikte, mekanizmayı _her doğrulayıcının her slotta onay verme şansına sahip olacağı_ şekilde iyileştirmenin potansiyel yolları vardır.
 </ExpandableCard>
@@ -53,13 +55,21 @@ Günümüzün mutabakat mekanizması, kesinlik aracı (doğrulayıcıların 2/3'
 
 ## Çözülmemiş sorunlar {#outstanding-issues}
 
-Alt ağ başına doğrulayıcı sayısını artırarak birleştirmeyi ölçeklendirmenin sorunu, eşler arası ağ üzerinde daha büyük bir yüke yol açmasıdır. Birleştirme katmanları eklemenin sorunu, mühendisliğinin oldukça karmaşık olması ve gecikme eklemesidir (yani, blok teklifçisinin tüm alt ağ birleştiricilerinden haber alması daha uzun sürebilir). Ayrıca, BLS imza birleştirmesiyle bile, ağda her slotta makul bir şekilde işlenebileceğinden daha fazla aktif doğrulayıcı olması senaryosuyla nasıl başa çıkılacağı net değildir. Potansiyel bir çözüm, tüm doğrulayıcıların her slotta onay vermesi ve SSF altında komitelerin olmaması nedeniyle, etkin bakiye üzerindeki 32 ETH sınırının tamamen kaldırılabileceğidir; bu da birden fazla doğrulayıcıyı yöneten operatörlerin stake'lerini birleştirip daha az sayıda çalıştırabileceği ve doğrulayıcı düğümlerin tüm doğrulayıcı setini hesaba katmak için işlemesi gereken mesaj sayısını azaltabileceği anlamına gelir. Bu, büyük staker'ların doğrulayıcılarını birleştirmeyi kabul etmesine dayanır. Ayrıca herhangi bir zamanda doğrulayıcı sayısına veya stake edilmiş ETH miktarına sabit bir sınır koymak da mümkündür. Ancak bu, hangi doğrulayıcıların katılmasına izin verileceğine ve hangilerine izin verilmeyeceğine karar vermek için bazı mekanizmalar gerektirir ki bu da istenmeyen ikincil etkiler yaratmaya müsaittir.
+Alt ağ başına doğrulayıcı sayısını artırarak birleştirmeyi ölçeklendirmenin sorunu, eşler arası ağ üzerinde daha büyük bir yüke yol açmasıdır. Birleştirme katmanları eklemenin sorunu, mühendisliğinin oldukça karmaşık olması ve gecikme eklemesidir (yani, blok teklifçisinin tüm alt ağ birleştiricilerinden haber alması daha uzun sürebilir). Ayrıca, BLS imza birleştirmesiyle bile, ağda her slotta makul bir şekilde işlenebileceğinden daha fazla aktif doğrulayıcı olması senaryosuyla nasıl başa çıkılacağı net değildir. Potansiyel bir çözüm, tüm doğrulayıcıların her slotta onay vermesi ve SSF altında komitelerin olmaması nedeniyle, etkin bakiye üzerindeki 32 ETH sınırının tamamen kaldırılabileceğidir; bu da birden fazla doğrulayıcıyı yöneten operatörlerin stake'lerini birleştirip daha az sayıda çalıştırabileceği ve doğrulayıcı düğümlerin tüm doğrulayıcı setini hesaba katmak için işlemesi gereken mesaj sayısını azaltabileceği anlamına gelir. Bu, büyük staker'ların doğrulayıcılarını birleştirmeyi kabul etmesine dayanır. [Pectra yükseltmesi](/roadmap/pectra/maxeb/), Mayıs 2025'te maksimum etkin bakiyeyi 2048 ETH'ye çıkararak bu yönde ilk adımı attı, böylece operatörler birkaç doğrulayıcıyı tek bir doğrulayıcıda birleştirebilir, bu da doğrulayıcı sayısını ve düğümlerin işlemesi gereken onayları azaltır. Ayrıca herhangi bir zamanda doğrulayıcı sayısına veya stake edilmiş ETH miktarına sabit bir sınır koymak da mümkündür. Ancak bu, hangi doğrulayıcıların katılmasına izin verileceğine ve hangilerine izin verilmeyeceğine karar vermek için bazı mekanizmalar gerektirir ki bu da istenmeyen ikincil etkiler yaratmaya müsaittir.
 
 ## Mevcut ilerleme {#current-progress}
 
-SSF araştırma aşamasındadır. Birkaç yıl daha kullanıma sunulması beklenmemektedir ve muhtemelen yeni bir durum ağacı (şu anda [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297) kapsamında bölümlenmiş bir ikili ağaç olarak önerilmektedir) ile [danksharding](/roadmap/danksharding/) gibi diğer önemli güncellemelerin ardından gelecektir.
+Bu sayfada açıklandığı şekliyle SSF'yi uygulayan hiçbir yükseltme planlanmamıştır. Daha hızlı kesinlik araştırmaları, [Lean Ethereum yol haritasının](https://leanroadmap.org/) daha hızlı kesinlik altında listelediği üç slot kesinliği (3SF) ve bir bloğun tek bir oylama turundan sonra kesinleşebildiği bir protokol olan [Minimmit](https://arxiv.org/abs/2508.10862) dahil olmak üzere çeşitli tasarımları incelemiştir.
+
+Eylül 2026'da, EF Protokol kümesinin [tasarım yönü](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality), kesinliği blok üretiminden ayırmak ve mutabakat katmanını mevcut bir zincir ve bir kesinlik aracı etrafında yeniden inşa etmekti; bu tasarıma "ayrıştırılmış mutabakat" (decoupled consensus) adı verildi. O zamanlar, şu anda Izar olarak adlandırılan I\* yükseltmesinin başını çekecek önde gelen adaydı. O zamandan beri öncelikler değişti: Kasım 2026'da EF, post-kuantum güvenliğini en önemli önceliği haline getirdi ve diğer özelliklerin beklemesi gerektiğini söyledi ([kaynak](https://blog.ethereum.org/2026/11/23/pqai-0)). Aralık 2026'da çekirdek geliştiriciler [yakın vade için ayrıştırılmış mutabakatı eledi](https://forkcast.org/calls/acdc/193/) ve Izar'ın ana özelliği olarak doğrulayıcıların oy kullanma biçiminde geçici bir post-kuantum değişikliği olan [PQ Orbit'i seçti](https://forkcast.org/calls/acdc/194/) ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)). Herhangi bir çatallanma için kesinliği hızlandıracak bir yükseltme planlanmamıştır.
+
+Saniyeler içinde kesinlik, Ethereum'un yaklaşan çatallanmaları için taslak yol haritası olan [strawmap](https://strawmap.org/)'te uzun vadeli bir hedef olmaya devam etmektedir.
 
 ## Daha fazla bilgi {#further-reading}
 
 - [EDCON 2022'de Vitalik'in SSF üzerine konuşması](https://www.youtube.com/watch?v=nPgUKNPWXNI)
 - [Vitalik'in notları: Tek slot kesinliğine giden yollar](https://notes.ethereum.org/@vbuterin/single_slot_finality)
+- [Lean Ethereum yol haritası](https://leanroadmap.org/)
+- [Minimmit: Fast Finality with Even Faster Blocks](https://arxiv.org/abs/2508.10862)
+- [strawmap.org](https://strawmap.org/) - _EF Architecture_
+- [EF Protocol: Current and Emerging Priorities](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality) - _Ethereum Foundation_
