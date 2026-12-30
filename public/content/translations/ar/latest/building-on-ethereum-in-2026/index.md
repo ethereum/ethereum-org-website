@@ -98,7 +98,7 @@ lang: ar
 - [<span dir="ltr">EIP-7928</span> قوائم الوصول على مستوى الكتلة](https://eips.ethereum.org/EIPS/eip-7928)
 - [<span dir="ltr">EIP-7805</span> قوائم التضمين المفروضة باختيار التفرع (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)
 - [<span dir="ltr">EIP-8141</span> معاملة الإطار](https://eips.ethereum.org/EIPS/eip-8141)
-- [توقعات تفرع ترقية <span dir="ltr">Bogotá</span>](https://forkcast.org/upgrade/bogota/)
+- [ترقية <span dir="ltr">Bogotá</span> على <span dir="ltr">Forkcast</span>](https://forkcast.org/upgrade/bogota/)
 - [متتبع الغاز Etherscan](https://etherscan.io/gastracker)
 - [<span dir="ltr">EIP-7773</span> التفرع الكلي لغلامستردام](https://eips.ethereum.org/EIPS/eip-7773)
 - [خارطة طريق غلامستردام على ethereum.org](https://ethereum.org/roadmap/glamsterdam/)
