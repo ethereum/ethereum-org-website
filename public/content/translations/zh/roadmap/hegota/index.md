@@ -37,7 +37,7 @@ Hegotá 最初计划为结合 Heze 和 Bogotá 的单次[以太坊](/)网络升�
 
 注册尚未上线。[查看验证者通知](/staking/#validator-notice)。
 
-## 框架交易 {#frame-transactions}
+## 计划纳入 Bogotá 的框架交易 {#frame-transactions}
 
 <EipTag upgrade="bogota" id={8141} />
 
@@ -49,7 +49,7 @@ Hegotá 最初计划为结合 Heze 和 Bogotá 的单次[以太坊](/)网络升�
 
 当 Bogotá 激活时，现有的钱包和交易不会自动变得抗量子。账户必须选择加入，钱包需要支持新的交易类型和迁移机制，而依赖原始账户签名的应用程序可能需要进行更改。有关更广泛的网络过渡，请参阅[以太坊的后量子计划](https://pq.ethereum.org/plan/)。
 
-## 其他已安排的变更 {#other-scheduled-changes}
+## 计划纳入 Bogotá 的其他变更 {#other-scheduled-changes}
 
 采用新的签名类型和停用旧密钥是分开的步骤。账户的原始密钥可用于交易和检查签名的合约中，每条路径都有自己的提案。
 
@@ -63,7 +63,7 @@ Hegotá 最初计划为结合 Heze 和 Bogotá 的单次[以太坊](/)网络升�
 
 此更改不会移除 `SELFDESTRUCT`。核心开发者[放弃了在此次升级中停用它](https://forkcast.org/calls/acde/252/)（EIP-4758）的计划。相反，[EIP-8141 草案](https://eips.ethereum.org/EIPS/eip-8141)添加了一条更窄的规则，该规则尚未生效：如果发送框架交易的账户调用 `SELFDESTRUCT`，它将保留其随机数、代码和存储，而其余额仍将流向受益人。其他所有账户的行为将与今天一样。
 
-## Hegotá 中还有什么 {#scope}
+## 范围决定与测试 {#scope}
 
 较旧的来源仍然将 Hegotá 描述为一次升级，包括在 12 月 29 日决定之前的 [Hegotá 元 EIP（EIP-8081）](https://eips.ethereum.org/EIPS/eip-8081)。如果它们与[修订后的计划](#stages)有所不同，则以核心开发者会议的最新内容为准。Forkcast 现在将 [Heze](https://forkcast.org/upgrade/heze/)、[Izar](https://forkcast.org/upgrade/izar/) 和 [Bogotá](https://forkcast.org/upgrade/bogota/) 作为单独的升级进行跟踪。
 

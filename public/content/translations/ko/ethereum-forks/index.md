@@ -22,7 +22,7 @@ authors: ["닉소"]
 
 이더리움의 기반이 되는 소프트웨어는 [실행 계층](/glossary/#execution-layer)과 [합의 레이어](/glossary/#consensus-layer)라는 두 부분으로 구성됩니다.
 
-**실행 업그레이드 명명**
+**실행 업그레이드 명명 규칙**
 
 2021년부터 <strong>실행 계층</strong>의 업그레이드는 연대순으로 [이전 데브콘(Devcon) 및 데브커넥트(Devconnect) 개최지](https://devcon.org/en/past-events/)의 도시 이름을 따서 명명됩니다.
 
@@ -41,7 +41,7 @@ authors: ["닉소"]
 | _부에노스아이레스_ | 2025              | Devconnect    | 미정          |
 | _뭄바이_       | 2026              | VIII          | 미정          |
 
-**합의 업그레이드 명명**
+**합의 업그레이드 명명 규칙**
 
 [비콘 체인](/glossary/#beacon-chain) 출시 이후, <strong>합의 레이어</strong>의 업그레이드는 알파벳 순서로 시작하는 천체 별의 이름을 따서 명명됩니다.
 
@@ -58,7 +58,7 @@ authors: ["닉소"]
 | [_헤제_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | 미정          |
 | [_이자르_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | 미정          |
 
-**통합 명명**
+**통합 명명 규칙**
 
 실행 및 합의 업그레이드는 초기에 다른 시기에 출시되었지만, 2022년 [머지](/roadmap/merge/) 이후에는 동시에 배포되고 있습니다. 이에 따라 이러한 업그레이드를 하나의 결합된 용어로 간단히 지칭하기 위한 구어적 표현이 등장했습니다. 이는 일반적으로 "**샤펠라**"라고 불리는 _상하이-카펠라_ 업그레이드부터 시작되었으며, 이후 업그레이드에서도 계속 사용되고 있습니다.
 
@@ -88,6 +88,8 @@ authors: ["닉소"]
 <NetworkUpgradeSummary name="fusaka" />
 
 [푸사카에 대해 더 알아보기](/roadmap/fusaka/)
+
+### 프라하-엘렉트라 ("펙트라") {#pectra}
 
 <NetworkUpgradeSummary name="pectra" />
 
