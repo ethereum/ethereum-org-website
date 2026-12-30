@@ -1,3 +1,4 @@
+import { Play } from "lucide-react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getTranslations } from "next-intl/server"
@@ -6,15 +7,16 @@ import type { VideoData } from "@/lib/types"
 
 import Breadcrumbs from "@/components/Breadcrumbs"
 import ContentFeedback from "@/components/ContentFeedback"
+import { Image } from "@/components/Image"
 import MainArticle from "@/components/MainArticle"
 import { htmlElements } from "@/components/MdComponents"
-import TweetEmbed from "@/components/TweetEmbed"
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { BaseLink } from "@/components/ui/Link"
 import YouTube from "@/components/YouTube"
 
 import { formatDate } from "@/lib/utils/date"
@@ -64,12 +66,27 @@ const VideoLandingPage = async (props: {
             </div>
           ) : (
             frontmatter.tweetId && (
-              <div>
-                <TweetEmbed
-                  id={frontmatter.tweetId}
-                  className="my-0 [&_.react-tweet-theme]:m-0! [&_.react-tweet-theme]:max-w-none!"
-                />
-              </div>
+              // A link, not an embed: X must not be contacted before a click
+              <BaseLink
+                href={`https://x.com/i/status/${frontmatter.tweetId}`}
+                hideArrow
+                className="group flex aspect-video items-end justify-center overflow-hidden rounded-xl bg-background-highlight pb-4 no-underline md:pb-8"
+              >
+                {frontmatter.customThumbnailUrl && (
+                  <Image
+                    src={frontmatter.customThumbnailUrl}
+                    alt=""
+                    fill
+                    priority
+                    sizes="(max-width: 896px) 100vw, 896px"
+                    className="object-cover"
+                  />
+                )}
+                <span className="relative flex items-center gap-2 rounded-full bg-primary-action px-6 py-3 font-bold text-white transition-colors group-hover:bg-primary-action-hover">
+                  <Play className="size-5 fill-current" aria-hidden />
+                  {t("page-videos-watch-on-x")}
+                </span>
+              </BaseLink>
             )
           )}
 
@@ -132,17 +149,12 @@ export async function generateMetadata(props: {
     }
   }
 
-  const metadata = await getMetadata({
+  return await getMetadata({
     locale,
     slug: ["videos", slug],
     title: `${data.frontmatter.title} | ethereum.org`,
     description: data.frontmatter.description,
   })
-
-  // video.twimg.com returns 403 to requests with a third-party Referer
-  return data.frontmatter.tweetId
-    ? { ...metadata, referrer: "no-referrer" }
-    : metadata
 }
 
 export default VideoLandingPage

@@ -56,8 +56,7 @@ const VideoWatch = async ({ slug, startTime, className }: VideoWatchProps) => {
               start={startTime}
             />
           ) : (
-            // X videos can't play inline (video.twimg.com 403s the host
-            // page's Referer), so link to the video page, which sends none
+            // X videos aren't embedded; the video page links out to the post
             frontmatter.customThumbnailUrl && (
               <BaseLink href={videoHref} className="block">
                 <Image

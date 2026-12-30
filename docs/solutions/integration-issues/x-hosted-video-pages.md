@@ -5,15 +5,14 @@ category: "integration-issues"
 severity: "medium"
 symptoms:
   - "A video exists only as an X post, but video pages only accept a YouTube `youtubeId`"
-  - "X video in react-tweet shows the poster, then stays black after pressing play"
-  - "Browser console: `Failed to load resource: 403` for a `video.twimg.com` URL"
+  - "Embedded X post shows `Tweet not found`; server log has `TwitterApiError: Forbidden`"
+  - "A page with an X embed requests `pbs.twimg.com` before the visitor clicks anything"
   - 'Video gallery shows broken thumbnails and `Image is missing required "src" property`'
 components:
   - "src/lib/interfaces.ts"
   - "app/[locale]/videos/[slug]/page.tsx"
   - "app/[locale]/videos/[slug]/page-jsonld.tsx"
   - "src/components/Videos/VideoWatch/index.tsx"
-  - "src/components/TweetEmbed.tsx"
   - "src/lib/utils/videos.ts"
   - "next.config.js"
   - "src/scripts/intl-pipeline/intl-sanitizer.ts"
@@ -23,7 +22,7 @@ tags:
   - "x"
   - "twitter"
   - "react-tweet"
-  - "referrer-policy"
+  - "privacy"
   - "thumbnails"
 discovered_at: "2026-11-18"
 status: "resolved"
@@ -52,11 +51,10 @@ over 100 MB, and video pages embed hosted videos rather than serving files.
 
 - **Frontmatter**: `VideoFrontmatter.youtubeId` is now optional, and the new
   optional `tweetId` field holds the X post ID.
-- **Player**: the video page renders `TweetEmbed` (server-rendered
-  `react-tweet`) when there is no `youtubeId`. react-tweet caps its card at
-  550px, so the embed overrides `max-width` to fill the column the way YouTube
-  videos do. The inline `VideoWatch` card shows the thumbnail and a "Watch the
-  video" link to the video page instead (see the 403 gotcha below).
+- **Video page**: without a `youtubeId`, the page shows the poster with a
+  "Watch the video on X" button that links to the post in a new tab. The inline
+  `VideoWatch` card shows the thumbnail and a "Watch the video" link to the
+  video page.
 - **JSON-LD**: `embedUrl` / `contentUrl` point to the X post for X videos.
 - **Translations**: `tweetId` is copied from English and never translated (the
   sanitizer's protected fields and the LLM prompts).
@@ -64,16 +62,17 @@ over 100 MB, and video pages embed hosted videos rather than serving files.
   `customThumbnailUrl`, then YouTube's `hqdefault.jpg`. `img.youtube.com` is
   allowed in `images.remotePatterns`.
 
-## Gotcha: X videos return 403 to other sites
+## Why the post isn't embedded
 
-`video.twimg.com` answers **403** to any request whose `Referer` is another
-site (ethereum.org included), and **200** when no referrer is sent. A `<video>`
-element can't set its own referrer policy, so X-hosted video pages set
-`referrer: "no-referrer"` in `generateMetadata`. Only those pages are affected.
-
-The inline `VideoWatch` card is rendered inside other pages, which keep their
-referrer, so it can't play X videos. It shows the thumbnail linked to the
-video page instead.
+- **Privacy**: `react-tweet` loads no X script, but its markup makes the browser
+  fetch the avatar and video poster from `pbs.twimg.com` on page load, which
+  exposes the visitor's IP address. The privacy policy (3.7) says social
+  plug-ins are activated by a click. Our poster goes through the image
+  optimizer, so it is served from our own domain.
+- **Reliability**: `react-tweet` needs X's syndication API. In December 2026 it
+  answered 403 for every post we tried, so the embed rendered "Tweet not found".
+- **Playback**: `video.twimg.com` answers 403 to any request whose `Referer` is
+  another site, so an embedded player needs a page-wide `no-referrer` policy.
 
 ## Gotcha: thumbnails are empty until the task runs
 
@@ -83,7 +82,7 @@ local setup that can't read the stored map, used to get `src=""`, which breaks
 
 ## Verifying
 
-1. Open `/videos/<slug>/`, press play, and check the video's `currentTime`
-   advances with no 403 in the console.
+1. Open `/videos/<slug>/`, check the network panel shows no `twimg.com`,
+   `twitter.com` or `x.com` request, and that the poster links to the post.
 2. Open `/videos/` and check every card's thumbnail loads.
-3. Check a YouTube video page still plays and has no `referrer` meta tag.
+3. Check a YouTube video page still plays.
