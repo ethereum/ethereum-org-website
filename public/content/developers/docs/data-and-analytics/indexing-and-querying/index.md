@@ -39,7 +39,7 @@ The log's `data` field holds two unsigned integers. The first 32 bytes give the 
 
 ## Store one row per log {#store-one-row-per-log}
 
-In block 2, a contract calls `deposit` and then `mint` for Alice in a single transaction. [Both calls emit a Deposit event](https://eips.ethereum.org/EIPS/eip-4626#events). Decoding the two matching logs gives you these rows.
+In block 2, a contract calls `deposit` and then `mint` for Alice in a single transaction. [Both calls emit a Deposit event](https://eips.ethereum.org/EIPS/eip-4626#events). Here, each call gives Alice 5 shares for 5 units of the asset. The exchange rate can change.
 
 | Log index | Assets | Shares |
 | --- | --- | --- |
@@ -71,7 +71,9 @@ Split long histories into smaller requests if your provider limits the block ran
 Recent blocks can be replaced in a **chain reorganization**. Suppose a new block 2 contains no deposits for Alice. Adding new rows alone leaves both old deposits on her screen.
 
 - If you can wait for [finality](/developers/docs/consensus-mechanisms/pos/#finality), use `"finalized"` as the upper limit for `eth_getLogs`.
-- For more recent results, keep each [block's hash and parent hash](/developers/docs/apis/json-rpc/#eth-getblockbynumber). If the next block's parent differs from your saved hash, find the last block both histories share. Undo later changes and process the replacement blocks. Alice's history should now be empty.
+- For more recent results, keep each [block's hash and parent hash](/developers/docs/apis/json-rpc/#eth-getblockbynumber). When you resume, check the hash at the last height you saved. Block 2 can change before block 3 arrives.
+
+If the hash has changed or the next block's parent hash differs from the hash you saved, find the last block both histories share. Undo later changes and process the replacement blocks. Alice's history should now be empty.
 
 ## Choose how to query {#choose-how-to-query}
 
