@@ -33,7 +33,7 @@ zkEVM verification transforms block validation into a "1-of-N" model:
 2. **Proving**: The prover generates a cryptographic proof (a [SNARK or STARK](/zero-knowledge-proofs/#types-of-zero-knowledge-proofs)) that attests to the correctness of the execution
 3. **Verification**: Validators would eventually verify the proof instead of re-executing transactions—this is dramatically cheaper than full re-execution
 
-The security guarantee remains the same: if the execution was incorrect, no valid proof can be generated. But now, instead of every node doing expensive computation, only the prover does—and verification is cheap enough that it doesn't constrain the gas limit.
+The security guarantee remains the same: if the execution was incorrect, no valid proof can be generated. Instead of every node doing expensive computation, only the prover would—and verification is cheap enough that it wouldn't constrain the gas limit.
 
 ### Type 1 zkEVMs {#type-1-zkevm}
 
