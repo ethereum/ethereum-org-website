@@ -49,7 +49,7 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
     gasPriceData,
     ethPriceData,
   ] = await Promise.all([
-    getAppPageContributorInfo("what-is-ether", locale as Lang),
+    getAppPageContributorInfo("what-is-ether", locale),
     getGasPriceData(),
     getEthPrice(),
   ])
@@ -592,7 +592,6 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
           <UnorderedList>
             <ListItem>
               {t.rich("page-what-is-ether-what-is-wrapping-eth-description-3", {
-                strong: Strong,
                 uniswap: (chunks) => (
                   <Link href="https://uniswap.org/">{chunks}</Link>
                 ),
@@ -600,7 +599,6 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
             </ListItem>
             <ListItem>
               {t.rich("page-what-is-ether-what-is-wrapping-eth-description-4", {
-                strong: Strong,
                 aave: (chunks) => (
                   <Link href="https://aave.com/">{chunks}</Link>
                 ),
@@ -608,7 +606,6 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
             </ListItem>
             <ListItem>
               {t.rich("page-what-is-ether-what-is-wrapping-eth-description-5", {
-                strong: Strong,
                 opensea: (chunks) => (
                   <Link href="https://opensea.io/">{chunks}</Link>
                 ),

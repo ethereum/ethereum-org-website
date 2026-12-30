@@ -4,22 +4,12 @@ import { getTranslations } from "next-intl/server"
 import type { PageParams, ToCItem } from "@/lib/types"
 import type { Lang } from "@/lib/types"
 
+import HubCard from "@/components/cards/hub-card"
 import DocLink, { type DocLinkProps } from "@/components/DocLink"
 import { HubHero } from "@/components/Hero"
 import type { HubHeroProps } from "@/components/Hero/HubHero"
-import { Image, type ImageProps } from "@/components/Image"
 import { ButtonLink } from "@/components/ui/buttons/Button"
 import Callout from "@/components/ui/callout"
-import {
-  Card,
-  CardBanner,
-  CardButtonFake,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardParagraph,
-  CardTitle,
-} from "@/components/ui/card"
 import { Grid } from "@/components/ui/grid"
 import InlineLink, { LinkWithArrow } from "@/components/ui/Link"
 import { ListItem, UnorderedList } from "@/components/ui/list"
@@ -65,39 +55,6 @@ const AdditionalDocReading = ({
       ))}
     </div>
   </div>
-)
-
-const LearnCard = ({
-  href,
-  image,
-  title,
-  description,
-  ctaLabel,
-}: {
-  href: string
-  image: ImageProps["src"]
-  title: string
-  description: string
-  ctaLabel: string
-}) => (
-  <Card href={href}>
-    <CardHeader>
-      <CardBanner background="none" fit="contain" zoom>
-        <Image
-          src={image}
-          alt=""
-          sizes="(min-width: 1280px) 340px, (min-width: 992px) 440px, (min-width: 640px) calc(50vw - 2.5rem), calc(100vw - 4rem)"
-        />
-      </CardBanner>
-    </CardHeader>
-    <CardContent>
-      <CardTitle>{title}</CardTitle>
-      <CardParagraph>{description}</CardParagraph>
-    </CardContent>
-    <CardFooter>
-      <CardButtonFake>{ctaLabel}</CardButtonFake>
-    </CardFooter>
-  </Card>
 )
 
 export default async function Page(props: { params: Promise<PageParams> }) {
@@ -261,21 +218,24 @@ export default async function Page(props: { params: Promise<PageParams> }) {
           </p>
 
           <Grid>
-            <LearnCard
+            <HubCard
+              zoom
               href="/what-is-ethereum/"
               image={whatIsEth}
               title={t("what-is-ethereum-card-title")}
               description={t("understand-ethereum-card-description")}
               ctaLabel={t("understand-ethereum-cta")}
             />
-            <LearnCard
+            <HubCard
+              zoom
               href="/what-is-ether/"
               image={eth}
               title={t("what-is-eth-card-title")}
               description={t("what-is-eth-description")}
               ctaLabel={t("what-is-eth-cta")}
             />
-            <LearnCard
+            <HubCard
+              zoom
               href="/ethereum-vs-bitcoin/"
               image={financeTransparent}
               title={t("ethereum-vs-bitcoin-card-title")}
@@ -286,21 +246,24 @@ export default async function Page(props: { params: Promise<PageParams> }) {
 
           <h3>{t("keep-learning-title")}</h3>
           <Grid>
-            <LearnCard
+            <HubCard
+              zoom
               href="/what-is-the-ethereum-network/"
               image={developersEthBlocks}
               title={t("ethereum-network-card-title")}
               description={t("ethereum-network-card-description")}
               ctaLabel={t("ethereum-network-cta")}
             />
-            <LearnCard
+            <HubCard
+              zoom
               href="/web3/"
               image={impact}
               title={t("what-is-web3-card-title")}
               description={t("what-is-web3-card-description")}
               ctaLabel={t("what-is-web3-cta")}
             />
-            <LearnCard
+            <HubCard
+              zoom
               href="/smart-contracts/"
               image={hackathon}
               title={t("smart-contracts-card-title")}
@@ -334,21 +297,24 @@ export default async function Page(props: { params: Promise<PageParams> }) {
           <p>{t("how-do-i-use-ethereum-1")}</p>
 
           <Grid>
-            <LearnCard
+            <HubCard
+              zoom
               href="/wallets/"
               image={wallet}
               title={t("what-is-a-wallet-card-title")}
               description={t("wallets-card-description")}
               ctaLabel={t("wallets-cta")}
             />
-            <LearnCard
+            <HubCard
+              zoom
               href="/wallets/find-wallet/"
               image={futureTransparent}
               title={t("find-a-wallet-card-title")}
               description={t("find-a-wallet-card-description")}
               ctaLabel={t("find-a-wallet-button")}
             />
-            <LearnCard
+            <HubCard
+              zoom
               href="/get-eth/"
               image={eth}
               title={t("get-eth-card-title")}
@@ -360,21 +326,24 @@ export default async function Page(props: { params: Promise<PageParams> }) {
 
           <h3>{t("keep-learning-title")}</h3>
           <Grid>
-            <LearnCard
+            <HubCard
+              zoom
               href="/staking/"
               image={upgradeRhino}
               title={t("staking-card-title")}
               description={t("staking-card-description")}
               ctaLabel={t("staking-cta")}
             />
-            <LearnCard
+            <HubCard
+              zoom
               href="/layer-2/"
               image={networkColumn}
               title={t("layer-2-learn-card-title")}
               description={t("layer-2-learn-card-description")}
               ctaLabel={t("layer-2-learn-cta")}
             />
-            <LearnCard
+            <HubCard
+              zoom
               href="/stories/"
               image={storiesHero}
               title={t("stories-card-title")}
@@ -435,21 +404,24 @@ export default async function Page(props: { params: Promise<PageParams> }) {
           <p>{t("go-deeper-description")}</p>
 
           <Grid>
-            <LearnCard
+            <HubCard
+              zoom
               href="/roadmap/"
               image={merge}
               title={t("ethereum-upgrades-card-title")}
               description={t("ethereum-upgrades-card-description")}
               ctaLabel={t("ethereum-upgrades-card-button")}
             />
-            <LearnCard
+            <HubCard
+              zoom
               href="/whitepaper/"
               image={financeTransparent}
               title={t("ethereum-whitepaper-card-title")}
               description={t("ethereum-whitepaper-card-description")}
               ctaLabel={t("ethereum-whitepaper-card-button")}
             />
-            <LearnCard
+            <HubCard
+              zoom
               href="/privacy/ethereum/"
               image={hackathon}
               title={t("privacy-card-title")}
@@ -497,21 +469,24 @@ export default async function Page(props: { params: Promise<PageParams> }) {
           <p>{t("reference-and-resources-description")}</p>
 
           <Grid>
-            <LearnCard
+            <HubCard
+              zoom
               href="/what-are-apps/"
               image={dogeComputer}
               title={t("what-are-apps-card-title")}
               description={t("what-are-apps-card-description")}
               ctaLabel={t("what-are-apps-cta")}
             />
-            <LearnCard
+            <HubCard
+              zoom
               href="/glossary/"
               image={peopleLearning}
               title={t("glossary-card-title")}
               description={t("glossary-card-description")}
               ctaLabel={t("glossary-cta")}
             />
-            <LearnCard
+            <HubCard
+              zoom
               href="/resources/"
               image={guidesHubHero}
               title={t("resources-card-title")}

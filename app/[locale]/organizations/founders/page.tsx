@@ -41,6 +41,20 @@ import PageJsonLD from "./page-jsonld"
 
 import heroImg from "@/public/images/organizations/startup-warehouse-founders-workspace.png"
 
+// TODO: extract color variants to ui/tag component
+const TAG_COLORS = {
+  green: "bg-green-100 dark:bg-green-700/50 text-green-700 dark:text-green-100",
+  neutral: "bg-background-highlight text-body-medium",
+  blue: "bg-blue-100 dark:bg-blue-600/50 text-blue-600 dark:text-blue-100",
+  yellow:
+    "bg-yellow-100 dark:bg-yellow-700/50 text-yellow-700 dark:text-yellow-100",
+  orange:
+    "bg-orange-100 dark:bg-orange-700/50 text-orange-700 dark:text-orange-100",
+  purple:
+    "bg-purple-100 dark:bg-purple-600/50 text-purple-600 dark:text-purple-100",
+  pink: "bg-pink-100 dark:bg-pink-800/50 text-pink-800 dark:text-pink-100",
+}
+
 const Page = async (props: { params: Promise<PageParams> }) => {
   const params = await props.params
   const { locale } = params
@@ -51,65 +65,56 @@ const Page = async (props: { params: Promise<PageParams> }) => {
   const supportTags = {
     open: {
       label: t("page-founders-tag-open"),
-      // TODO: extract color variants to ui/tag component
-      className:
-        "bg-green-100 dark:bg-green-700/50 text-green-700 dark:text-green-100",
+      color: "green",
     },
     ongoing: {
       label: t("page-founders-tag-ongoing"),
-      className:
-        "bg-green-100 dark:bg-green-700/50 text-green-700 dark:text-green-100",
+      color: "green",
     },
     cohortClosed: {
       label: t("page-founders-tag-cohort-closed"),
-      className: "bg-background-highlight text-body-medium",
+      color: "neutral",
     },
     grants: {
       label: t("page-founders-tag-grants"),
-      className:
-        "bg-blue-100 dark:bg-blue-600/50 text-blue-600 dark:text-blue-100",
+      color: "blue",
     },
     investment: {
       label: t("page-founders-tag-investment"),
-      className:
-        "bg-yellow-100 dark:bg-yellow-700/50 text-yellow-700 dark:text-yellow-100",
+      color: "yellow",
     },
     publicGoods: {
       label: t("page-founders-tag-public-goods"),
-      className:
-        "bg-orange-100 dark:bg-orange-700/50 text-orange-700 dark:text-orange-100",
+      color: "orange",
     },
     accelerator: {
       label: t("page-founders-tag-accelerator"),
-      className:
-        "bg-orange-100 dark:bg-orange-700/50 text-orange-700 dark:text-orange-100",
+      color: "orange",
     },
     mentorship: {
       label: t("page-founders-tag-mentorship"),
-      className:
-        "bg-purple-100 dark:bg-purple-600/50 text-purple-600 dark:text-purple-100",
+      color: "purple",
     },
     auditSubsidies: {
       label: t("page-founders-tag-audit-subsidies"),
-      className:
-        "bg-purple-100 dark:bg-purple-600/50 text-purple-600 dark:text-purple-100",
+      color: "purple",
     },
     credits: {
       label: t("page-founders-tag-credits"),
-      className:
-        "bg-pink-100 dark:bg-pink-800/50 text-pink-800 dark:text-pink-100",
+      color: "pink",
     },
     gas: {
       label: t("page-founders-tag-gas"),
-      className:
-        "bg-pink-100 dark:bg-pink-800/50 text-pink-800 dark:text-pink-100",
+      color: "pink",
     },
     events: {
       label: t("page-founders-tag-events"),
-      className:
-        "bg-yellow-100 dark:bg-yellow-700/50 text-yellow-700 dark:text-yellow-100",
+      color: "yellow",
     },
-  } as const satisfies Record<string, { label: string; className: string }>
+  } as const satisfies Record<
+    string,
+    { label: string; color: keyof typeof TAG_COLORS }
+  >
 
   type SupportTag = keyof typeof supportTags
 
@@ -121,12 +126,11 @@ const Page = async (props: { params: Promise<PageParams> }) => {
     description: string
     highlights: string[] // w/ CheckCircle
     href: string
-    ctaLabel?: React.ReactNode
+    ctaLabel: React.ReactNode
   }
 
   type SupportSection = Omit<Required<SectionNavDetails>, "href"> & {
     entities: SupportEntity[]
-    categoryCtaLabel?: string
   }
 
   const supportTabs: SupportSection[] = [
@@ -332,20 +336,12 @@ const Page = async (props: { params: Promise<PageParams> }) => {
           <Tabs defaultValue={supportTabs[0].key}>
             <TabsList>
               {supportTabs.map(({ key, label, icon }) => (
-                <TabsTrigger
-                  key={key}
-                  value={key}
-                  // TODO: Add tracking to triggers
-                  // customEventOptions={{
-                  //   eventCategory: "founders_support",
-                  //   eventAction: "apply_for_support_section",
-                  // }}
-                >
+                <TabsTrigger key={key} value={key}>
                   {icon}&nbsp;{label}
                 </TabsTrigger>
               ))}
             </TabsList>
-            {supportTabs.map(({ key, entities, categoryCtaLabel }) => (
+            {supportTabs.map(({ key, entities }) => (
               <TabsContent
                 key={key}
                 value={key}
@@ -379,19 +375,17 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                           <Logo className="max-h-9 max-w-full" />
                         </CardHeader>
                         <CardContent spacing="md">
-                          {!!tags.length && (
-                            <div className="flex flex-wrap gap-x-1 gap-y-2">
-                              {tags.map((tag) => (
-                                <Tag
-                                  key={tag}
-                                  size="small"
-                                  className={supportTags[tag].className}
-                                >
-                                  {supportTags[tag].label}
-                                </Tag>
-                              ))}
-                            </div>
-                          )}
+                          <div className="flex flex-wrap gap-x-1 gap-y-2">
+                            {tags.map((tag) => (
+                              <Tag
+                                key={tag}
+                                size="small"
+                                className={TAG_COLORS[supportTags[tag].color]}
+                              >
+                                {supportTags[tag].label}
+                              </Tag>
+                            ))}
+                          </div>
                           {subtitle && <p className="font-bold">{subtitle}</p>}
                           <p>{description}</p>
                           {highlights.map((highlight) => (
@@ -406,7 +400,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                         </CardContent>
                         <CardFooter>
                           <CardButtonFake variant="outline">
-                            {ctaLabel || categoryCtaLabel}
+                            {ctaLabel}
                           </CardButtonFake>
                         </CardFooter>
                       </Card>

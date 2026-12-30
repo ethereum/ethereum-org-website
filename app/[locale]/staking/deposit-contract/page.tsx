@@ -49,19 +49,16 @@ const Page = async (props: { params: Promise<PageParams> }) => {
       title: "ConsenSys",
       link: "https://consensys.net/blog/news/eth2-phase-0-deposit-contract-address/",
       image: consensys,
-      alt: "",
     },
     {
       title: "Ethereum Foundation",
       link: "https://blog.ethereum.org/2020/11/04/eth2-quick-update-no-19/",
       image: ef,
-      alt: "",
     },
     {
       title: "Blockscout",
       link: `https://eth.blockscout.com/address/${DEPOSIT_CONTRACT_ADDRESS}`,
       image: blockscout,
-      alt: "",
     },
   ]
 
