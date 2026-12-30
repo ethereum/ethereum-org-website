@@ -63,6 +63,7 @@ import StakingPageJsonLD from "./page-jsonld"
 
 import { ContentLayout } from "@/layouts/ContentLayout"
 import { getStakedPercentageData, getTotalEthStakedData } from "@/lib/data"
+import { getMessageLocale } from "@/lib/i18n/loadMessages"
 import poolsImg from "@/public/images/staking/leslie-pool.png"
 import saasImg from "@/public/images/staking/leslie-saas.png"
 import soloImg from "@/public/images/staking/leslie-solo.png"
@@ -111,14 +112,19 @@ const Page = async (props: { params: Promise<PageParams> }) => {
 
   const t = await getTranslations("page-staking")
 
+  const noticeLocale = await getMessageLocale(
+    locale,
+    "page-staking",
+    "page-staking-validator-notice-title"
+  )
   const formatDeadline = (date: Date) =>
-    formatDateTime(locale, date, {
+    formatDateTime(noticeLocale, date, {
       dateStyle: "long",
       timeStyle: "long",
       hourCycle: "h23",
     })
   const formatDay = (date: Date) =>
-    formatDateTime(locale, date, { month: "long", day: "numeric" })
+    formatDateTime(noticeLocale, date, { month: "long", day: "numeric" })
 
   // Glossary tooltips mount client-side, so their namespace has to reach the
   // client; the root layout only provides `common`. A nested provider replaces
@@ -518,7 +524,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
             <AlertContent>
               <AlertTitle size="lg">
                 {t("page-staking-validator-notice-title", {
-                  month: formatDateTime(locale, SLASHING_PAUSE_AT, {
+                  month: formatDateTime(noticeLocale, SLASHING_PAUSE_AT, {
                     month: "long",
                     year: "numeric",
                   }),
