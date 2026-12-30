@@ -177,4 +177,4 @@ The preview functions must revert only for the flows that are asynchronous, beca
 
 - [EIP-7540: Asynchronous ERC-4626 Tokenized Vaults](https://eips.ethereum.org/EIPS/eip-7540)
 - [EIP-4626: Tokenized Vault Standard](https://eips.ethereum.org/EIPS/eip-4626)
-- [OpenZeppelin ERC-7540 Implementation](https://github.com/OpenZeppelin/openzeppelin-community-contracts/blob/master/contracts/token/ERC20/extensions/ERC7540.sol)
+- [OpenZeppelin ERC-7540 Implementation](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC20/extensions/ERC7540.sol)

@@ -86,7 +86,7 @@ By pointing the proxy contract to a new logic contract, the code executed when u
 
 Proxy patterns are a popular method for upgrading smart contracts because they eliminate the difficulties associated with contract migration. However, proxy patterns are more complicated to use and can introduce critical flaws, such as [function selector clashes](https://medium.com/nomic-foundation-blog/malicious-backdoors-in-ethereum-proxies-62629adf3357), if used improperly.
 
-[More on proxy patterns](https://blog.openzeppelin.com/proxy-patterns/).
+[More on proxy patterns](https://www.openzeppelin.com/news/proxy-patterns).
 
 ### Upgrade mechanism #4: Strategy pattern {#strategy-pattern}
 
@@ -158,7 +158,7 @@ Timelocks give users some time to exit the system if they disagree with a propos
 
 ## Further reading {#further-reading}
 
-- [The State of Smart Contract Upgrades](https://blog.openzeppelin.com/the-state-of-smart-contract-upgrades/) by Santiago Palladino
+- [The State of Smart Contract Upgrades](https://www.openzeppelin.com/news/the-state-of-smart-contract-upgrades) by Santiago Palladino
 - [Multiple ways to upgrade a Solidity smart contract](https://cryptomarketpool.com/multiple-ways-to-upgrade-a-solidity-smart-contract/) - Crypto Market Pool blog
 - [Learn: Upgrading Smart Contracts](https://docs.openzeppelin.com/learn/upgrading-smart-contracts) - OpenZeppelin Docs
 - [Proxy Patterns For Upgradeability Of Solidity Contracts: Transparent vs UUPS Proxies](https://mirror.xyz/0xB38709B8198d147cc9Ff9C133838a044d78B064B/M7oTptQkBGXxox-tk9VJjL66E1V8BUF0GF79MMK4YG0) by Naveen Sahu

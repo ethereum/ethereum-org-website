@@ -239,7 +239,7 @@ Copy all the call data to memory, starting at 0x80.
 |     AE | GAS           | GAS Storage[3]-as-address 0x80 CALLDATASIZE 0x00 0x00 0x80 Storage[3]-as-address |
 |     AF | DELEGATE_CALL |
 
-Now things are a lot clearer. This contract can act as a [proxy](https://blog.openzeppelin.com/proxy-patterns/), calling the address in Storage[3] to do the real work. `DELEGATE_CALL` calls a separate contract, but stays in the same storage. This means that the delegated contract, the one we are a proxy for, accesses the same storage space. The parameters for the call are:
+Now things are a lot clearer. This contract can act as a [proxy](https://www.openzeppelin.com/news/proxy-patterns), calling the address in Storage[3] to do the real work. `DELEGATE_CALL` calls a separate contract, but stays in the same storage. This means that the delegated contract, the one we are a proxy for, accesses the same storage space. The parameters for the call are:
 
 - _Gas_: All the remaining gas
 - _Called address_: Storage[3]-as-address
