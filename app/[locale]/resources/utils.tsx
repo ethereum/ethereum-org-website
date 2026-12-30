@@ -1,5 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server"
 
+import type { MetricReturnData } from "@/lib/types"
+
 import BigNumber from "@/components/BigNumber"
 import SectionIconArrowsFullscreen from "@/components/icons/arrows-fullscreen.svg"
 import SectionIconEthGlyph from "@/components/icons/eth-glyph.svg"
@@ -59,6 +61,10 @@ export const getResources = async ({
   txCostsMedianUsd,
   totalBlobs,
   avgBlobFee,
+}: {
+  txCostsMedianUsd: MetricReturnData
+  totalBlobs: string
+  avgBlobFee: number
 }): Promise<DashboardSection[]> => {
   const locale = await getLocale()
   const t = await getTranslations("page-resources")
@@ -74,7 +80,10 @@ export const getResources = async ({
     avgBlobFee * 1e-18 * ethPrice.value,
     locale
   )
-  const medianTxCost = formatSmallUSD(txCostsMedianUsd.value, locale)
+  const medianTxCost =
+    "error" in txCostsMedianUsd
+      ? "—"
+      : formatSmallUSD(txCostsMedianUsd.value, locale)
 
   const networkBoxes: DashboardBox[] = [
     {
