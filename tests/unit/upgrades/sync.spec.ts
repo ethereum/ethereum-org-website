@@ -17,6 +17,7 @@ import {
 import {
   normalize,
   parsePartialDate,
+  RETIRED_FORK_KEYS,
 } from "../../../src/scripts/sync-upgrades/normalize"
 
 const source: ForkcastSource = {
@@ -383,6 +384,18 @@ test("a devnet launches key with no matching upgrade id fails loudly", () => {
   expect(() => normalize(orphaned)).toThrow(
     /Devnet launches reference fork key\(s\) with no matching upgrade: unknownfork/
   )
+})
+
+test("devnet launches under a retired fork key are dropped, not credited", () => {
+  const retired = [...RETIRED_FORK_KEYS][0]
+  const withRetired: ForkcastSource = {
+    ...source,
+    devnetLaunches: {
+      ...source.devnetLaunches,
+      [retired]: [{ version: 0, dateISO: "2026-12-14" }],
+    },
+  }
+  expect(normalize(withRetired)).toEqual(normalize(source))
 })
 
 test("milestones are emitted in release order", () => {

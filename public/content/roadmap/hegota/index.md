@@ -39,7 +39,7 @@ Registration is not live yet. [Check the notice for validators](/staking/#valida
 
 ## Frame transactions, planned for Bogotá {#frame-transactions}
 
-<EipTag upgrade="hegota" id={8141} />
+<EipTag upgrade="bogota" id={8141} />
 
 Frame transactions (EIP-8141) introduce a transaction type that separates the steps of checking authorization, approving gas payment and carrying out the requested actions.
 
@@ -65,7 +65,7 @@ This change does not remove `SELFDESTRUCT`. Core developers [dropped a plan to d
 
 ## Scope decisions and testing {#scope}
 
-Older sources still describe Hegotá as one upgrade. The [Hegotá meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081) and [Forkcast's Hegotá page](https://forkcast.org/upgrade/hegota/) predate the December 29 decision, and the status and date at the top of this page come from Forkcast. Where they differ from [the revised plan](#stages), the core developer call is more recent.
+Older sources still describe Hegotá as one upgrade, including the [Hegotá meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081), which predates the December 29 decision. Where they differ from [the revised plan](#stages), the core developer call is more recent. Forkcast now tracks [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) and [Bogotá](https://forkcast.org/upgrade/bogota/) as separate upgrades.
 
 At the [All Core Devs Execution call on December 17, 2026](https://forkcast.org/calls/acde/251/), core developers scheduled EIP-7851, EIP-8151 and EIP-8163 and declined most other candidates, including the validator sweep-threshold proposal (EIP-8148) and two EVM changes from the Glamsterdam security review (EIP-8455 and EIP-8456). Additional signature verifiers are still being discussed and are not included by default. Core developers have proposed freezing the Bogotá specification around a workshop on January 16–18, 2027.
 
@@ -83,7 +83,7 @@ Fork-choice enforced inclusion lists (FOCIL, EIP-7805) were previously proposed 
 - [EIP-8483 technical specification](https://eips.ethereum.org/EIPS/eip-8483) — post-quantum material registration
 - [EIP-8558 technical specification](https://eips.ethereum.org/EIPS/eip-8558) — PQ Orbit, the draft design for Izar
 - [EIP-8141 technical specification](https://eips.ethereum.org/EIPS/eip-8141) — frame transactions
-- [Forkcast: Hegotá](https://forkcast.org/upgrade/hegota/) — proposals and testing milestones under the original plan
+- Forkcast: [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) and [Bogotá](https://forkcast.org/upgrade/bogota/) — proposals and testing milestones for each upgrade
 - [Hegotá Meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081) — the scope of the original combined upgrade
 - [Ethereum's post-quantum transition](https://pq.ethereum.org/transition/) — the work planned across future upgrades
 - [Ethereum roadmap](/roadmap/)

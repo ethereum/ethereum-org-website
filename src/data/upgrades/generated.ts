@@ -692,12 +692,107 @@ export const generated = {
           date: "2026-08-04",
         },
       },
+      {
+        id: 8560,
+        status: "scheduled",
+        networking: false,
+        decidedAt: {
+          call: "acdc/194",
+          date: "2026-12-22",
+        },
+      },
     ],
     sourceUrl: "https://forkcast.org/upgrade/glamsterdam",
   },
-  hegota: {
-    slug: "hegota",
-    name: "Hegotá",
+  heze: {
+    slug: "heze",
+    name: "Heze",
+    status: "planning",
+    mainnetTarget: {
+      when: {
+        year: 2027,
+        quarter: 1,
+      },
+      confirmed: false,
+    },
+    milestones: [
+      {
+        kind: "mainnet",
+        when: {
+          year: 2027,
+          quarter: 1,
+        },
+        status: "projected",
+      },
+    ],
+    eips: [
+      {
+        id: 8015,
+        status: "scheduled",
+        networking: false,
+        decidedAt: {
+          call: "acdc/190",
+          date: "2026-10-29",
+        },
+      },
+      {
+        id: 8365,
+        status: "scheduled",
+        networking: false,
+        decidedAt: {
+          call: "acdc/193",
+          date: "2026-12-10",
+        },
+      },
+      {
+        id: 8483,
+        status: "scheduled",
+        networking: false,
+        decidedAt: {
+          call: "acdc/193",
+          date: "2026-12-10",
+        },
+      },
+    ],
+    sourceUrl: "https://forkcast.org/upgrade/heze",
+  },
+  izar: {
+    slug: "izar",
+    name: "Izar",
+    status: "planning",
+    mainnetTarget: {
+      when: {
+        year: 2027,
+        quarter: 1,
+      },
+      confirmed: false,
+    },
+    milestones: [
+      {
+        kind: "mainnet",
+        when: {
+          year: 2027,
+          quarter: 1,
+        },
+        status: "projected",
+      },
+    ],
+    eips: [
+      {
+        id: 8558,
+        status: "scheduled",
+        networking: false,
+        decidedAt: {
+          call: "acdc/194",
+          date: "2026-12-22",
+        },
+      },
+    ],
+    sourceUrl: "https://forkcast.org/upgrade/izar",
+  },
+  bogota: {
+    slug: "bogota",
+    name: "Bogotá",
     status: "planning",
     mainnetTarget: {
       when: {
@@ -707,32 +802,6 @@ export const generated = {
       confirmed: false,
     },
     milestones: [
-      {
-        kind: "devnet",
-        version: 0,
-        when: {
-          year: 2026,
-          month: 12,
-          day: 14,
-        },
-        status: "live",
-      },
-      {
-        kind: "testnet",
-        network: "Sepolia",
-        when: {
-          year: 2027,
-        },
-        status: "projected",
-      },
-      {
-        kind: "testnet",
-        network: "Hoodi",
-        when: {
-          year: 2027,
-        },
-        status: "projected",
-      },
       {
         kind: "mainnet",
         when: {
@@ -750,15 +819,6 @@ export const generated = {
         decidedAt: {
           call: "acde/251",
           date: "2026-12-17",
-        },
-      },
-      {
-        id: 8015,
-        status: "scheduled",
-        networking: false,
-        decidedAt: {
-          call: "acdc/190",
-          date: "2026-10-29",
         },
       },
       {
@@ -788,25 +848,7 @@ export const generated = {
           date: "2026-12-17",
         },
       },
-      {
-        id: 8365,
-        status: "scheduled",
-        networking: false,
-        decidedAt: {
-          call: "acdc/193",
-          date: "2026-12-10",
-        },
-      },
-      {
-        id: 8483,
-        status: "scheduled",
-        networking: false,
-        decidedAt: {
-          call: "acdc/193",
-          date: "2026-12-10",
-        },
-      },
     ],
-    sourceUrl: "https://forkcast.org/upgrade/hegota",
+    sourceUrl: "https://forkcast.org/upgrade/bogota",
   },
 } satisfies UpgradeStore

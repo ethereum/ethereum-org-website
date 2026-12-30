@@ -98,7 +98,7 @@ Stop treating Ethereum mainnet as the expensive settlement layer you only touch 
 - [EIP-7928 Block-level Access Lists](https://eips.ethereum.org/EIPS/eip-7928)
 - [EIP-7805 Fork-choice enforced Inclusion Lists (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)
 - [EIP-8141 Frame Transaction](https://eips.ethereum.org/EIPS/eip-8141)
-- [Forkcast Hegotá Upgrade](https://forkcast.org/upgrade/hegota/)
+- [Forkcast Bogotá Upgrade](https://forkcast.org/upgrade/bogota/)
 - [Etherscan Gas Tracker](https://etherscan.io/gastracker)
 - [EIP-7773 Glamsterdam Hardfork Meta](https://eips.ethereum.org/EIPS/eip-7773)
 - [Glamsterdam roadmap on ethereum.org](https://ethereum.org/roadmap/glamsterdam/)

@@ -50,20 +50,6 @@ export const upgrades: UpgradeStore = {
   ),
 }
 
-/**
- * Upgrades that core developers have re-planned but Forkcast still models as
- * before, so their generated date, status and scope need a label saying so.
- * Remove an entry once the sync brings in the new forks.
- */
-export const REPLANNED_UPGRADES: Partial<
-  Record<string, { noteKey: string; href: string }>
-> = {
-  hegota: {
-    noteKey: "page-roadmap-hegota-original-plan-note",
-    href: "/roadmap/hegota/#stages",
-  },
-}
-
 /** True only for upgrades Forkcast tracks, not the static pre-Forkcast ones. */
 export const isForkcastUpgrade = (slug: string) => slug in generated
 

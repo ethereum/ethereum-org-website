@@ -30,7 +30,7 @@ import {
 } from "@/lib/utils/upgrades"
 
 import { getReleasesData } from "@/data/roadmap/releases"
-import { REPLANNED_UPGRADES, upgrades } from "@/data/upgrades"
+import { upgrades } from "@/data/upgrades"
 
 /**
  * Colour says how much the date can be relied on, not which stage the upgrade
@@ -87,7 +87,6 @@ const ReleaseCarousel = () => {
               })
             : null,
           eipCount: getUpgradeEipCount(upgrade),
-          replanned: REPLANNED_UPGRADES[release.upgradeSlug],
         }
       }),
     [t, locale]
@@ -217,11 +216,6 @@ const ReleaseCarousel = () => {
                   <p className="font-mono text-sm text-body-medium">
                     {targetDate}
                   </p>
-                  {REPLANNED_UPGRADES[release.upgradeSlug] && (
-                    <p className="text-sm text-body-medium">
-                      {t("page-roadmap-upgrade-original-plan")}
-                    </p>
-                  )}
                 </div>
               </div>
             </CarouselItem>
@@ -254,7 +248,6 @@ const ReleaseCarousel = () => {
               targetConfirmed,
               nextMilestone,
               eipCount,
-              replanned,
             }) => (
               <CarouselItem
                 key={release.releaseName}
@@ -287,9 +280,7 @@ const ReleaseCarousel = () => {
                             {t(
                               shipped
                                 ? "page-roadmap-upgrade-status-activated"
-                                : replanned
-                                  ? "page-roadmap-upgrade-original-plan-target"
-                                  : "page-roadmap-upgrade-status-target"
+                                : "page-roadmap-upgrade-status-target"
                             )}
                           </dt>
                           <dd className="text-base">
@@ -330,11 +321,11 @@ const ReleaseCarousel = () => {
                       </p>
                     ) : null}
 
-                    {replanned && (
+                    {release.note && (
                       <p className="mt-3 text-sm">
-                        {t.rich(replanned.noteKey, {
+                        {t.rich(release.note.key, {
                           a: (chunks) => (
-                            <InlineLink href={replanned.href}>
+                            <InlineLink href={release.note!.href}>
                               {chunks}
                             </InlineLink>
                           ),

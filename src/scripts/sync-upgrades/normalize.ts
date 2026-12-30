@@ -331,6 +331,13 @@ const normalizeMilestones = (
 }
 
 /**
+ * Forks Forkcast replaced but still files devnet launches under, such as the
+ * `hegota-devnet-*` launches from before the Heze, Izar and Bogotá split. Their
+ * devnets are dropped rather than credited to one successor.
+ */
+export const RETIRED_FORK_KEYS = new Set(["hegota"])
+
+/**
  * forkName/phase/devnet keys join to an upgrade id by lowercased match, and a
  * miss is silent (an empty filter, not a throw) — validate up front instead.
  */
@@ -360,7 +367,7 @@ const validateForeignKeys = (source: ForkcastSource): void => {
   }
 
   const unknownDevnetKeys = Object.keys(source.devnetLaunches).filter(
-    (id) => !upgradeIds.has(id)
+    (id) => !upgradeIds.has(id) && !RETIRED_FORK_KEYS.has(id)
   )
   if (unknownDevnetKeys.length) {
     throw new ForkcastSyncError(
