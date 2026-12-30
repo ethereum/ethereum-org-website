@@ -15,7 +15,7 @@ template: upgrade
 
 [以太坊](/)即將到來的格蘭斯特丹升級旨在為下一代擴展鋪平道路。格蘭斯特丹 (Glamsterdam) 的命名結合了「阿姆斯特丹 (Amsterdam)」（執行層升級，以先前的 Devconnect 舉辦地命名）和「Gloas」（共識層升級，以一顆恆星命名）。
 
-格蘭斯特丹已在 Sepolia 測試網（自 2026 年十月 6 日起）和 [Hoodi 測試網](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation)（自 2026 年十二月 15 日起）上線。**主網計畫於 2027 年一月 26 日 14:40:23 UTC 啟用**（紀元 505,600）。請關注 [Forkcast 上的格蘭斯特丹時間表](https://forkcast.org/upgrade/glamsterdam)以了解進度。
+格蘭斯特丹已在 Sepolia 測試網（自 2026 年 10 月 6 日起）和 [Hoodi 測試網](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation)（自 2026 年 12 月 15 日起）上線。**主網計畫於 2027 年 1 月 26 日 14:40:23 UTC 啟用**（紀元 505,600）。請關注 [Forkcast 上的格蘭斯特丹時間表](https://forkcast.org/upgrade/glamsterdam)以了解進度。
 
 繼[富薩卡](/roadmap/fusaka/)升級取得進展之後，格蘭斯特丹專注於透過重組網路處理交易和管理其不斷增長的資料庫的方式來擴展第一層 (L1)，從根本上更新以太坊建立和驗證區塊的方式。
 

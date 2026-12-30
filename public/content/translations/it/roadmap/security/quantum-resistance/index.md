@@ -40,11 +40,11 @@ Un aggiornamento pianificato consentirà ai portafogli di aggiungere nuovi tipi 
 
 ### Proteggere la rete {#protecting-the-network}
 
-I validatori passeranno a firme resistenti ai computer quantistici. Queste sono molto più grandi di quelle odierne e i validatori firmano voti costantemente. Per mantenere la rete in funzione senza intoppi, i ricercatori stanno costruendo un modo per combinare molte firme in un'unica piccola prova che chiunque può verificare. Finché non sarà pronto, il piano prevede che [meno validatori votino alla volta](#timeline).
+I validatori passeranno a firme resistenti ai quanti. Queste sono molto più grandi di quelle odierne e i validatori firmano voti costantemente. Per mantenere la rete in funzione senza intoppi, i ricercatori stanno costruendo un modo per combinare molte firme in un'unica piccola prova che chiunque può verificare. Finché non sarà pronto, il piano prevede che [meno validatori votino alla volta](#timeline).
 
 ### Proteggere le reti di ridimensionamento {#protecting-scaling-networks}
 
-Le reti [layer 2](/layer-2/) pubblicano dati su Ethereum in modo che chiunque possa verificarli. Il metodo che Ethereum usa per verificare quei dati, i [commitment KZG](/roadmap/danksharding/#what-is-kzg), potrebbe essere violato da un computer quantistico, quindi il piano è di sostituirlo. Ogni rete layer 2 dovrà anche aggiornare i propri sistemi, come i ponti e le chiavi di amministrazione.
+Le reti [layer 2](/layer-2/) pubblicano dati su Ethereum in modo che chiunque possa verificarli. Il metodo che Ethereum usa per verificare quei dati, i [commitment KZG](/roadmap/danksharding/#what-is-kzg), potrebbe essere violato da un computer quantistico, quindi il piano è di sostituirlo. Ogni rete layer 2 dovrà anche aggiornare i propri sistemi, come i bridge e le chiavi di amministrazione.
 
 ## Quando avverranno i cambiamenti? {#timeline}
 
@@ -57,7 +57,7 @@ Sono programmate due date:
 
 Gli aggiornamenti successivi a Glamsterdam non hanno date confermate. Forkcast prevede il primo trimestre del 2027 per Heze e Izar, ma si tratta di una stima di lavoro, non di una decisione. A partire dalla [chiamata degli sviluppatori principali del 29 dicembre 2026](https://forkcast.org/calls/acde/252/), l'ordine pianificato è:
 
-- **Heze, con un compagno a livello di esecuzione (data aperta)**: I validatori e i costruttori di blocchi possono registrare chiavi resistenti ai computer quantistici, note come chiavi leanXMSS ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Questo prepara al passaggio, ma non cambia il modo in cui chiunque firma. Il fork compagno non ha ancora un nome.
+- **Heze, con un aggiornamento complementare del livello di esecuzione (data aperta)**: I validatori e i costruttori di blocchi possono registrare chiavi resistenti ai computer quantistici, note come chiavi leanXMSS ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)). Questo prepara al passaggio, ma non cambia il modo in cui chiunque firma. Il fork complementare non ha ancora un nome.
 - **Izar (data aperta)**: I validatori passano a firme resistenti ai computer quantistici. Gli sviluppatori principali [hanno programmato PQ Orbit per Izar](https://forkcast.org/calls/acdc/194/) il 22 dicembre 2026. PQ Orbit ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)) è un design provvisorio, ed è ancora una bozza. Secondo tale bozza:
   - I validatori firmano con firme leanXMSS basate su hash, che non sono combinate in un'unica prova. Per mantenere i blocchi gestibili, solo i validatori più grandi e un campione a rotazione del resto votano in ogni [epoca](/glossary/#epoch).
   - Le chiavi dei validatori odierne (BLS) vengono disattivate. Per rimanere attivo, un validatore ha bisogno di una registrazione della chiave finalizzata o di un consolidamento valido in un altro validatore. Gli altri vengono fatti uscire. Il limite per la registrazione e le regole per la registrazione tardiva sono ancora aperti.

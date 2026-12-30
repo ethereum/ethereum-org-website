@@ -40,7 +40,7 @@ Una actualización planificada permitirá a las billeteras agregar nuevos tipos 
 
 ### Proteger la red {#protecting-the-network}
 
-Los validadores pasarán a firmas resistentes a ataques cuánticos. Estas son mucho más grandes que las actuales, y los validadores firman votos constantemente. Para mantener la red funcionando sin problemas, los investigadores están desarrollando una forma de combinar muchas firmas en una pequeña prueba que cualquiera pueda verificar. Hasta que eso esté listo, el plan es que [menos validadores voten a la vez](#timeline).
+Los validadores pasarán a firmas resistentes a la computación cuántica. Estas son mucho más grandes que las actuales, y los validadores firman votos constantemente. Para mantener la red funcionando sin problemas, los investigadores están desarrollando una forma de combinar muchas firmas en una pequeña prueba que cualquiera pueda verificar. Hasta que eso esté listo, el plan es que [menos validadores voten a la vez](#timeline).
 
 ### Proteger las redes de escalado {#protecting-scaling-networks}
 
@@ -143,6 +143,6 @@ Cambiar tu cuenta protege lo que esa cuenta controla. Las aplicaciones, los puen
 
 - [pq.ethereum.org](https://pq.ethereum.org) - _Ethereum Foundation_: planes, progreso e investigación sobre el trabajo poscuántico de Ethereum
 - [Rastreador de transición PQAI](https://forkcast.org/pqai/) - _Forkcast_: estado de las actualizaciones y propuestas
-- [PQAI #0: Preparando a Ethereum para un mundo poscuántico y pos-IA](https://blog.ethereum.org/2026/11/23/pqai-0) - _Fundación Ethereum_: por qué el trabajo se está realizando ahora
+- [PQAI #0: Preparing Ethereum for a post-quantum, post-AI world](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_: por qué el trabajo se está realizando ahora
 - [Preparando a Ethereum para la IA avanzada](/roadmap/security/ai-resilience/): cómo Ethereum está fortaleciendo su software y criptografía contra los avances en IA
 - [Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/) - _Google Quantum AI_: estimaciones de la computadora cuántica necesaria para romper las firmas actuales

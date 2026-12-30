@@ -80,7 +80,7 @@ Ethereum funziona su [diversi client creati in modo indipendente](/developers/do
 
 La resilienza all'IA condivide la sua cronologia con il [passaggio alla crittografia sicura contro i computer quantistici](/roadmap/security/quantum-resistance/#timeline). Questi sono obiettivi per la rete, non impegni o scadenze per gli utenti dei portafogli, e potrebbero subire variazioni.
 
-- **Heze, poi Izar (date da definire):** Heze e una controparte del livello di esecuzione consentono ai validatori di registrare chiavi resistenti ai computer quantistici. È previsto che Izar faccia passare i validatori a queste chiavi&#x2060;<sup>[[11]](#further-reading)</sup>
+- **Heze, poi Izar (date da definire):** Heze e un aggiornamento complementare del livello di esecuzione consentono ai validatori di registrare chiavi resistenti ai computer quantistici. È previsto che Izar faccia passare i validatori a queste chiavi&#x2060;<sup>[[11]](#further-reading)</sup>
 - **Bogotá (obiettivo di lavoro: fine del primo trimestre o inizio del secondo trimestre del 2027):** è previsto che questo aggiornamento consenta agli account di optare per firme resistenti ai computer quantistici. Gli sviluppatori principali hanno mantenuto questo obiettivo il 29 dicembre 2026, ma non è una data confermata&#x2060;<sup>[[11]](#further-reading)</sup>
 - **Prima metà del 2027 (obiettivo di Ethlabs):** l'obiettivo fissato da Ethlabs l'8 dicembre 2026 per un livello di base di Ethereum post-quantistico e resiliente all'IA. Ciò non significa che ogni portafoglio, app e rete layer 2 sarà passata entro quella data&#x2060;<sup>[[8]](#further-reading)</sup>
 

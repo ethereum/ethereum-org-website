@@ -97,7 +97,7 @@ Arrêtez de traiter le réseau principal Ethereum comme la couche de règlement 
 - [EIP-7702 : Définir le code pour les EOA](https://eips.ethereum.org/EIPS/eip-7702)
 - [EIP-7928 : Listes d'accès au niveau du bloc](https://eips.ethereum.org/EIPS/eip-7928)
 - [EIP-7805 : Listes d'inclusion appliquées par le choix du fork (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)
-- [EIP-8141 Frame Transaction](https://eips.ethereum.org/EIPS/eip-8141)
+- [EIP-8141 : Transaction par trames](https://eips.ethereum.org/EIPS/eip-8141)
 - [Mise à jour Bogotá sur Forkcast](https://forkcast.org/upgrade/bogota/)
 - [Traqueur de gaz d'Etherscan](https://etherscan.io/gastracker)
 - [EIP-7773 : Méta du hard fork Glamsterdam](https://eips.ethereum.org/EIPS/eip-7773)

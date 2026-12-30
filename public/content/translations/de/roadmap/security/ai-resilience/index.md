@@ -71,7 +71,7 @@ Ethereum läuft auf [mehreren unabhängig entwickelten Clients](/developers/docs
 
 ## Was das für Sie bedeutet {#what-this-means-for-you}
 
-- **Wenn Sie ETH halten:** müssen Sie heute wegen dieser Bedrohungen nichts tun. Wenn ein späteres Upgrade Ihnen neue Möglichkeiten bietet, Ihr Konto zu sichern, wird die Unterstützung je nach Wallet variieren. Verfolgen Sie daher die offiziellen Ankündigungen Ihrer Wallet. **Kein Upgrade wird jemals von Ihnen verlangen, Ihre ETH an jemanden zu senden oder Ihre Wiederherstellungsphrase zu teilen.** Gehen Sie davon aus, dass Betrüger Schlagzeilen über KI und geknackte Kryptographie nutzen werden, um Panik zu schüren.
+- **Wenn Sie ETH halten:** Sie müssen heute wegen dieser Bedrohungen nichts tun. Wenn ein späteres Upgrade Ihnen neue Möglichkeiten bietet, Ihr Konto zu sichern, wird die Unterstützung je nach Wallet variieren. Verfolgen Sie daher die offiziellen Ankündigungen Ihrer Wallet. **Kein Upgrade wird jemals von Ihnen verlangen, Ihre ETH an jemanden zu senden oder Ihre Wiederherstellungsphrase zu teilen.** Gehen Sie davon aus, dass Betrüger Schlagzeilen über KI und geknackte Kryptographie nutzen werden, um Panik zu schüren.
 - **KI hat auch Betrugsmaschen verändert.** Deepfake-Videos, geklonte Stimmen und KI-Chatbots, die auf gefälschte Websites verweisen, sind heute alle im Einsatz. [Erfahren Sie, wie Sie Krypto-Betrug erkennen](/security/scams/).
 - **Wenn Sie KI-Agenten Ihre Wallet nutzen lassen:** Geben Sie ihnen ein separates Konto mit nur den Mitteln, die sie benötigen, und legen Sie Ausgabelimits fest. [Erfahren Sie, wie Sie Freigaben und Delegationen verwalten](/security/ethereum/#manage-approvals-permits-and-delegations).
 - **Wenn Sie auf Ethereum entwickeln:** Gehen Sie davon aus, dass Angreifer KI-Tools haben, die Ihren Code schneller lesen können als jeder Mensch. Nutzen Sie Audits, formale Methoden und Bug Bounties und verwenden Sie dieselben KI-Tools, um nach Problemen zu suchen, bevor Angreifer es tun. Wenn Ihre App, Ihr Rollup oder Ihre Brücke auf BN254-Beweisen beruht, überprüfen Sie jetzt deren Schutzmaßnahmen.
@@ -110,7 +110,7 @@ Nein. „Post-KI“ ist ein Ziel, keine Garantie. Die Ethlabs-Forscher hinter de
 
 1. [PQAI #0: Preparing Ethereum for a post-quantum, post-AI world](https://blog.ethereum.org/2026/11/23/pqai-0) - _Ethereum Foundation_
 2. [A security warning about the BN254 curve](https://blog.ethereum.org/2026/12/06/bn254-security-warning) - _Ethereum Foundation_
-3. [Joint statement on recent advances in cryptographic and cybersecurity capabilities](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) - _CISA, NSA and ONCD_
+3. [Joint statement on recent advances in cryptographic and cybersecurity capabilities](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) - _CISA, NSA und ONCD_
 4. [PQAI #1: One hash to rule them all: Keccak-256 for Ethereum's post-quantum, post-AI era](https://blog.ethereum.org/2026/11/24/pqai-1) - _Ethereum Foundation_
 5. [EthLib: formally verified Ethereum primitives](https://github.com/ethereum/EthLib) - _GitHub_
 6. [Verified zkEVM project](https://verified-zkevm.org/) - _Ethereum Foundation_

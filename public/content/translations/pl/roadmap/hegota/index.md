@@ -37,7 +37,7 @@ O tym, co stanie się z walidatorami, którzy się nie zarejestrują, decyduje I
 
 Rejestracja nie jest jeszcze aktywna. [Sprawdź powiadomienie dla walidatorów](/staking/#validator-notice).
 
-## Transakcje ramowe {#frame-transactions}
+## Transakcje ramowe, planowane w aktualizacji Bogotá {#frame-transactions}
 
 <EipTag upgrade="bogota" id={8141} />
 
@@ -49,7 +49,7 @@ Daje to deweloperom portfeli większą elastyczność w obsłudze funkcji takich
 
 Istniejące portfele i transakcje nie stają się automatycznie odporne na ataki kwantowe, gdy Bogotá zostanie aktywowana. Konta muszą wyrazić na to zgodę, portfele będą musiały obsługiwać nowy typ transakcji i mechanizmy migracji, a aplikacje opierające się na oryginalnym podpisie konta mogą wymagać zmian. Aby dowiedzieć się więcej o szerszym przejściu sieci, zobacz [plan postkwantowy Ethereum](https://pq.ethereum.org/plan/).
 
-## Inne zaplanowane zmiany {#other-scheduled-changes}
+## Inne zmiany planowane w aktualizacji Bogotá {#other-scheduled-changes}
 
 Przyjęcie nowego typu podpisu i wycofanie starego klucza to osobne kroki. Oryginalny klucz konta może być używany w transakcjach i w kontraktach sprawdzających podpisy, a każda z tych ścieżek ma własną propozycję.
 
@@ -63,7 +63,7 @@ Kolejna propozycja, VOUCH ([EIP-8565](https://eips.ethereum.org/EIPS/eip-8565)),
 
 Ta zmiana nie usuwa `SELFDESTRUCT`. Główni deweloperzy [porzucili plan jego dezaktywacji](https://forkcast.org/calls/acde/252/) (EIP-4758) w tej aktualizacji. Zamiast tego [projekt EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) dodaje jedną węższą regułę, która nie jest aktywna: jeśli konto wysyłające transakcję ramową wywoła `SELFDESTRUCT`, zachowa swoje nonce, kod i pamięć, podczas gdy jego saldo nadal trafi do beneficjenta. Każde inne konto zachowywałoby się tak, jak dzisiaj.
 
-## Co jeszcze zawiera Hegotá {#scope}
+## Decyzje dotyczące zakresu i testy {#scope}
 
 Starsze źródła nadal opisują Hegotá jako jedną aktualizację, w tym [Hegotá meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081), który poprzedza decyzję z 29 grudnia. Tam, gdzie różnią się one od [zrewidowanego planu](#stages), spotkanie głównych deweloperów jest nowsze. Forkcast śledzi teraz [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) i [Bogotá](https://forkcast.org/upgrade/bogota/) jako osobne aktualizacje.
 

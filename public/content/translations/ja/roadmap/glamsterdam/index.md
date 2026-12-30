@@ -15,7 +15,7 @@ template: upgrade
 
 [イーサリアム](/)の次期アップグレードであるグラムステルダムは、次世代のスケーリングへの道を切り開くように設計されています。グラムステルダム (Glamsterdam) という名前は、「アムステルダム (Amsterdam)」(過去のDevconnect開催地にちなんで名付けられた実行レイヤーのアップグレード) と「グロアス (Gloas)」(星の名前にちなんで名付けられたコンセンサス・レイヤーのアップグレード) を組み合わせたものです。
 
-グラムステルダムは、Sepoliaテストネット (2026年10月6日から) および[Hoodiテストネット](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) (2026年12月15日から) で稼働しています。**メインネットの有効化は、2027年1月26日 14:40:23 UTCに予定されています** (エポック 505,600)。進捗状況については、[Forkcastのグラムステルダムのタイムライン](https://forkcast.org/upgrade/glamsterdam)を確認してください。
+グラムステルダムは、Sepoliaテストネット (2026年10月6日から) および[Hoodiテストネット](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) (2026年12月15日から) で稼働しています。**メインネットの有効化は、2027年1月26日 14:40:23 UTCに予定されています** (エポック 505,600)。進捗状況については、[Forkcastのグラムステルダムのタイムライン](https://forkcast.org/upgrade/glamsterdam)をフォローしてください。
 
 [フサカ](/roadmap/fusaka/)アップグレードでの進展に続き、グラムステルダムは、ネットワークがトランザクションを処理し、増大するデータベースを管理する方法を再編成することで、L1のスケーリングに焦点を当てており、イーサリアムがブロックを作成および検証する方法を根本的に更新します。
 
