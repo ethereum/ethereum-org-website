@@ -71,5 +71,5 @@ Finalitas dalam hitungan detik tetap menjadi tujuan jangka panjang pada [strawma
 - [Catatan Vitalik: Jalur menuju finalitas slot tunggal](https://notes.ethereum.org/@vbuterin/single_slot_finality)
 - [Peta jalan Lean Ethereum](https://leanroadmap.org/)
 - [Minimmit: Fast Finality with Even Faster Blocks](https://arxiv.org/abs/2508.10862)
-- [strawmap.org](https://strawmap.org/) - _Arsitektur EF_
+- [strawmap.org](https://strawmap.org/) - _EF Architecture_
 - [Protokol EF: Prioritas Saat Ini dan yang Akan Datang](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality) - _Ethereum Foundation_

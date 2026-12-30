@@ -83,15 +83,15 @@ template: roadmap
 
 ### إثباتات التنفيذ الاختيارية {#optional-execution-proofs}
 
-اقترح فريق <span dir="ltr">zkEVM</span> مقترح [<span dir="ltr">EIP-8025</span>](https://eips.ethereum.org/EIPS/eip-8025) (إثباتات التنفيذ الاختيارية) كخطوة أولى نحو استبدال إعادة التنفيذ بالإثباتات. يقوم المُثبِتون الذين يختارون المشاركة بإنشاء إثباتات لتنفيذ كل كتلة ومشاركتها على الشبكة. يمكن للعقد التي تختار التحقق منها فحص الإثبات بدون حالة طبقة التنفيذ، ولكن في هذه المرحلة الاختيارية [لا يزالون يعيدون تنفيذ كل كتلة](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer). الإثبات الذي تم التحقق منه هو مجرد إشارة إضافية: فهو لا يحدد اختيار التفرع، ويجب على المُدَقِّقين عدم تأخير تدقيق الكتلة أو التصديق أثناء انتظار واحد. لا يغير <span dir="ltr">EIP-8025</span> قواعد صلاحية الإجماع. السماح للإثباتات باستبدال إعادة التنفيذ سيكون خطوة لاحقة تحتاج إلى مقترح منفصل.
+اقترح فريق <span dir="ltr">zkEVM</span> مقترح [<span dir="ltr">EIP-8025</span>](https://eips.ethereum.org/EIPS/eip-8025) (إثباتات التنفيذ الاختيارية) كخطوة أولى نحو استبدال إعادة التنفيذ بالإثباتات. يقوم المُثبِتون الذين يختارون المشاركة بإنشاء إثباتات لتنفيذ كل كتلة ومشاركتها على الشبكة. يمكن للعقد التي تختار التحقق منها فحص الإثبات بدون حالة طبقة التنفيذ، ولكن في هذه المرحلة الاختيارية [لا تزال تعيد تنفيذ كل كتلة](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer). الإثبات الذي تم التحقق منه هو مجرد إشارة إضافية: فهو لا يحدد اختيار التفرع، ويجب على المُدَقِّقين عدم تأخير تدقيق الكتلة أو التصديق أثناء انتظار واحد. لا يغير <span dir="ltr">EIP-8025</span> قواعد صلاحية الإجماع. السماح للإثباتات باستبدال إعادة التنفيذ سيكون خطوة لاحقة تحتاج إلى مقترح منفصل.
 
-تم اقتراح <span dir="ltr">EIP-8025</span> لترقية <span dir="ltr">Hegotá</span> ولكن تم رفض إدراجه، كما هو مسجل في مقترح <span dir="ltr">EIP</span> لتخطيط <span dir="ltr">Hegotá</span> ([<span dir="ltr">EIP-8081</span>](https://eips.ethereum.org/EIPS/eip-8081)). لا يزال مسودة وليس جزءاً من أي ترقية مجدولة.
+تم اقتراح <span dir="ltr">EIP-8025</span> لترقية هيغوتا ولكن تم رفض إدراجه، كما هو مسجل في مقترح <span dir="ltr">EIP</span> لتخطيط هيغوتا ([<span dir="ltr">EIP-8081</span>](https://eips.ethereum.org/EIPS/eip-8081)). لا يزال مسودة وليس جزءاً من أي ترقية مجدولة.
 
 ### حالة التطبيق {#implementations}
 
 يسرد [متتبع <span dir="ltr">zkVM</span> التابع لمؤسسة إيثيريوم](https://zkevm.ethereum.foundation/track) أجهزة <span dir="ltr">zkVM</span> التي تلبي معايير الجاهزية الخاصة به، والتي تشمل كونها مفتوحة المصدر وكونها آلة <span dir="ltr">RISC-V</span> بمعمارية <span dir="ltr">64 بت</span> تجتاز اختبارات الامتثال لـ <span dir="ltr">ISA</span>. اعتباراً من ديسمبر <span dir="ltr">2026</span>، يسرد:
 
-| التطبيق | المعمارية |
+| التطبيق | البنية |
 |----------------|--------------|
 | [<span dir="ltr">LambdaVM</span>](https://github.com/yetanotherco/lambda_vm) | <span dir="ltr">RV64IM_Zicclsm</span> |
 | [<span dir="ltr">OpenVM</span>](https://github.com/openvm-org/openvm) | <span dir="ltr">RV64IM_Zicclsm</span> |
@@ -122,7 +122,7 @@ template: roadmap
 - [مؤسسة <span dir="ltr">zkEVM</span>](https://zkevm.ethereum.foundation) - مركز أبحاث <span dir="ltr">zkEVM</span> الرسمي التابع لمؤسسة إيثيريوم
 - [<span dir="ltr">Ethproofs</span>](https://ethproofs.org/) - تتبع السباق لإثبات إيثيريوم في الوقت الفعلي
 - [<span dir="ltr">EIP-8025</span>: إثباتات التنفيذ الاختيارية](https://eips.ethereum.org/EIPS/eip-8025) - المواصفات الفنية
-- [<span dir="ltr">EIP-8025</span>: جلب إثباتات التنفيذ الاختيارية إلى <span dir="ltr">Hegotá</span>](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) - فريق <span dir="ltr">zkEVM</span> التابع لمؤسسة إيثيريوم
+- [<span dir="ltr">EIP-8025</span>: جلب إثباتات التنفيذ الاختيارية إلى هيغوتا](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) - فريق <span dir="ltr">zkEVM</span> التابع لمؤسسة إيثيريوم
 - [<span dir="ltr">zkevm.fyi</span>](https://zkevm.fyi) - كتاب تقني حول <span dir="ltr">zkEVM</span> للطبقة 1 (<span dir="ltr">L1</span>)
 - [مواصفات <span dir="ltr">zkEVM</span> من <span dir="ltr">PSE</span>](https://github.com/privacy-scaling-explorations/zkevm-specs) - المواصفات التقنية
 - [<span dir="ltr">The Verge</span>](https://vitalik.eth.limo/general/2024/10/23/futures4.html) - نظرة عامة من فيتاليك على تحسينات التحقق

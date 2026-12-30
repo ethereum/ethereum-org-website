@@ -67,7 +67,7 @@ A finalidade em segundos continua sendo um objetivo de longo prazo no [strawmap]
 
 ## Leitura adicional {#further-reading}
 
-- [Vitalik sobre SSF na EDCON 2022](https://www.youtube.com/watch?v=nPgUKNPWXNI)
+- [Vitalik sobre a SSF na EDCON 2022](https://www.youtube.com/watch?v=nPgUKNPWXNI)
 - [Notas de Vitalik: Caminhos para a finalidade de slot único](https://notes.ethereum.org/@vbuterin/single_slot_finality)
 - [Roteiro do Lean Ethereum](https://leanroadmap.org/)
 - [Minimmit: Fast Finality with Even Faster Blocks](https://arxiv.org/abs/2508.10862)

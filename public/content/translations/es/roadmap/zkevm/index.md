@@ -31,7 +31,7 @@ La verificación con zkEVM transforma la validación de bloques en un modelo "1 
 
 1. **Ejecución**: Un probador ejecuta todas las transacciones en un bloque, rastreando cada cambio de estado
 2. **Prueba**: El probador genera una prueba criptográfica (un [SNARK o STARK](/zero-knowledge-proofs/#types-of-zero-knowledge-proofs)) que da fe de la exactitud de la ejecución
-3. **Verificación**: Los validadores eventualmente verificarían la prueba en lugar de volver a ejecutar las transacciones; esto es drásticamente más barato que la reejecución completa
+3. **Verificación**: Los validadores con el tiempo verificarían la prueba en lugar de volver a ejecutar las transacciones; esto es drásticamente más barato que la reejecución completa
 
 La garantía de seguridad sigue siendo la misma: si la ejecución fue incorrecta, no se puede generar ninguna prueba válida. En lugar de que cada nodo realice cálculos costosos, solo lo haría el probador, y la verificación es lo suficientemente barata como para no restringir el límite de gas.
 
@@ -89,7 +89,7 @@ La EIP-8025 se propuso para la actualización Hegotá, pero se rechazó su inclu
 
 ### Estado de la implementación {#implementations}
 
-El [rastreador de zkVM de la Fundación Ethereum](https://zkevm.ethereum.foundation/track) enumera las zkVM que cumplen con sus criterios de preparación, que incluyen ser de código abierto y ser una máquina RISC-V de 64 bits que pasa sus pruebas de cumplimiento de ISA. A partir de diciembre de 2026, enumera:
+El [rastreador de zkVM de la Fundación Ethereum](https://zkevm.ethereum.foundation/track) enumera las zkVM que cumplen con sus criterios de preparación, que incluyen ser de código abierto y ser una máquina RISC-V de 64 bits que pasa sus pruebas de cumplimiento de ISA. A diciembre de 2026, enumera:
 
 | Implementación | Arquitectura |
 |----------------|--------------|

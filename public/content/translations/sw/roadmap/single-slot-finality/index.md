@@ -71,5 +71,5 @@ Ukamilifu ndani ya sekunde unasalia kuwa lengo la muda mrefu kwenye [strawmap](h
 - [Vidokezo vya Vitalik: Njia za kuelekea uthibitisho wa mwisho wa sloti moja](https://notes.ethereum.org/@vbuterin/single_slot_finality)
 - [Ramani ya njia ya Lean Ethereum](https://leanroadmap.org/)
 - [Minimmit: Fast Finality with Even Faster Blocks](https://arxiv.org/abs/2508.10862)
-- [strawmap.org](https://strawmap.org/) - _Usanifu wa EF_
+- [strawmap.org](https://strawmap.org/) - _EF Architecture_
 - [Itifaki ya EF: Vipaumbele vya Sasa na Vinavyoibuka](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality) - _Ethereum Foundation_

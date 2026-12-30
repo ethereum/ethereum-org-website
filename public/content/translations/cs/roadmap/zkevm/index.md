@@ -77,9 +77,9 @@ Dokazování se výrazně zrychlilo: několik dokazovatelů zkVM sledovaných na
 
 Tuto práci vede [tým zkEVM](https://zkevm.ethereum.foundation/) Nadace Ethereum. Mezi klíčové směry výzkumu patří:
 
-- **Dokazování v reálném čase**: Generování úplných důkazů bloků v rámci 12sekundových slotů.
-- **Integrace klientů**: Standardizace rozhraní mezi exekučními klienty a dokazovateli.
-- **Ekonomické pobídky**: Návrh udržitelných trhů dokazovatelů a struktur poplatků.
+- **Dokazování v reálném čase**: Generování důkazů celých bloků v rámci 12sekundových slotů.
+- **Integrace klientů**: Standardizace rozhraní mezi prováděcími klienty a dokazovateli.
+- **Ekonomické pobídky**: Navrhování udržitelných trhů dokazovatelů a struktur poplatků.
 
 ### Volitelné důkazy o provedení {#optional-execution-proofs}
 
@@ -92,7 +92,7 @@ EIP-8025 byl navržen pro upgrade Hegotá, ale jeho zařazení bylo zamítnuto, 
 [Nástroj pro sledování zkVM Nadace Ethereum](https://zkevm.ethereum.foundation/track) uvádí zkVM, které splňují její kritéria připravenosti, mezi něž patří to, že jsou open source a jedná se o 64bitové stroje RISC-V, které projdou testy shody s ISA. K prosinci 2026 uvádí:
 
 | Implementace | Architektura |
-|--------------|--------------|
+|----------------|--------------|
 | [LambdaVM](https://github.com/yetanotherco/lambda_vm) | RV64IM_Zicclsm |
 | [OpenVM](https://github.com/openvm-org/openvm) | RV64IM_Zicclsm |
 | [ZisK](https://github.com/0xPolygonHermez/zisk) | RV64IMFDAC_Zicclsm |
