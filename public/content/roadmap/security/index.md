@@ -35,7 +35,7 @@ FOCIL was proposed for [Hegotá](/roadmap/hegota/#focil), the combined upgrade o
 
 ## Faster finality {#faster-finality}
 
-For users, [finality](/glossary/#finality) is the moment a transaction becomes permanent, when reversing it would require an attacker to control an enormous amount of staked ETH. Today finality takes about 15 minutes, and **researchers want to shrink that dramatically**. The work began as single-slot finality, evolved into three-slot finality, and now continues as Minimmit, a one-round consensus protocol in the Lean Ethereum program introduced in July 2025. Finality in seconds is a long-range north star on the draft roadmap, targeting roughly 2029. This remains active research, and no finality upgrade is assigned to a fork yet.
+For users, [finality](/glossary/#finality) is the moment a transaction becomes permanent, when reversing it would require an attacker to control an enormous amount of staked ETH. Today finality takes about 15 minutes, and **researchers want to shrink that dramatically**. Research has explored several designs, including single-slot finality, three-slot finality and Minimmit, a protocol in which a block can be finalized after a single round of voting. In September 2026, the EF Protocol cluster named ["decoupled consensus"](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality), which separates finality from block production, as its design direction for faster finality. Post-quantum security has since taken priority: in December 2026, core developers [ruled out decoupled consensus for the near term](https://forkcast.org/calls/acdc/193/) and [chose an interim post-quantum change to how validators vote](https://forkcast.org/calls/acdc/194/) as the main feature of the upcoming Izar upgrade. Finality in seconds remains a long-range goal on the [strawmap](https://strawmap.org/), and no upgrade to speed up finality has been scheduled.
 
 As a precaution against forged validator signatures, automatic penalties (slashing) for validators who sign conflicting votes are scheduled to pause on Mainnet from January 7, 2027 until the [Izar upgrade](/roadmap/security/quantum-resistance/#timeline) moves validators to quantum-safe signatures ([EIP-8560](https://eips.ethereum.org/EIPS/eip-8560)). The amount of staked ETH needed to finalize conflicting blocks does not change. Validators can still lose stake for proposing two different blocks for the same slot, and the community can still penalize an attacker through a coordinated upgrade if it agrees to. [Validators need to update their clients](/staking/#validator-notice) before January 7, 2027.
 
@@ -106,7 +106,7 @@ In progress:
 As of December 2026:
 
 - **Block building and censorship resistance**: ePBS and block-level access lists are live on the Sepolia and Hoodi testnets as part of Glamsterdam. FOCIL was declined for Hegotá in December 2026.
-- **Finality**: Minimmit and the wider Lean Ethereum consensus work remain in active research with no fork assignment yet.
+- **Finality**: Faster finality now comes after post-quantum work. Core developers ruled out decoupled consensus for the near term in December 2026, and no upgrade to speed up finality has been scheduled.
 - **Quantum resistance**: Work on post-quantum validator signatures and consensus proofs continues. See [when the post-quantum changes are expected to arrive](/roadmap/security/quantum-resistance/#timeline).
 - **Simplification**: Pectra and Fusaka shipped; Glamsterdam and Heze carry the next round of cleanups.
 
