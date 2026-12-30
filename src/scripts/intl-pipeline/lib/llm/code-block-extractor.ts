@@ -445,44 +445,43 @@ export function collectBlockComments(blocks: CodeBlock[]): BlockComment[] {
 /**
  * Write translated comments back into their blocks, in place.
  *
- * Each translation is applied within its comment's own line span rather than
- * by a whole-block replace, so a comment whose text also appears in the code
- * cannot be swapped at the wrong place. Keys are `c<i>` over `found`, matching
- * the comment prompt's payload.
+ * Each translation replaces the text right after a comment marker within its
+ * comment's own line span, so code holding the same letters is never touched.
+ * Keys are `c<i>` over `found`, matching the comment prompt's payload.
  */
 export function applyBlockComments(
   found: BlockComment[],
   translations: Record<string, string>
 ): void {
-  found.forEach(({ block, comment }, i) => {
+  // Last first: a translation with more or fewer lines moves what follows it
+  for (let i = found.length - 1; i >= 0; i--) {
+    const { block, comment } = found[i]
     const translated = translations[`c${i}`]
     // The map came from JSON.parse, so a non-string value is possible; writing
     // one in would put `123` or `null` in the comment.
-    if (typeof translated !== "string") return
-    if (!translated || translated === comment.text) return
+    if (typeof translated !== "string") continue
+    if (!translated || translated === comment.text) continue
 
     const lines = block.content.split("\n")
-    const last = Math.min(comment.endLine ?? comment.line, lines.length - 1)
-    const swap = (text: string) => text.replace(comment.text, () => translated)
-
-    const hit = lines.findIndex(
-      (line, ln) =>
-        ln >= comment.line && ln <= last && line.includes(comment.text)
+    const count = (comment.endLine ?? comment.line) - comment.line + 1
+    const span = lines.slice(comment.line, comment.line + count).join("\n")
+    const text = comment.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    const marked =
+      comment.type === "single"
+        ? new RegExp(`(?:\\/\\/|#)\\s*(${text})\\s*$`, "dg")
+        : new RegExp(
+            `(?:\\/\\*|"""|''')\\s*(${text})\\s*(?:\\*\\/|"""|''')`,
+            "dg"
+          )
+    const at = [...span.matchAll(marked)].at(-1)?.indices?.[1]
+    if (!at) continue
+    lines.splice(
+      comment.line,
+      count,
+      ...(span.slice(0, at[0]) + translated + span.slice(at[1])).split("\n")
     )
-    if (hit !== -1) {
-      lines[hit] = swap(lines[hit])
-    } else {
-      // A multi-line comment's text spans lines, so no single line holds it
-      // all. Rewrite the span only -- a whole-block replace could land on an
-      // earlier copy of the same text.
-      lines.splice(
-        comment.line,
-        last - comment.line + 1,
-        ...swap(lines.slice(comment.line, last + 1).join("\n")).split("\n")
-      )
-    }
     block.content = lines.join("\n")
-  })
+  }
 }
 
 // ---------------------------------------------------------------------------

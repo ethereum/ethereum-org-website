@@ -83,6 +83,20 @@ test.describe("Placeholder positional fallback", () => {
   })
 })
 
+test("two code tags mangled into the same one keep their own spans", () => {
+  const extractions = new Map([
+    ["<HTML-PLACEHOLDER-CODE-aaaaaa />", "`foo`"],
+    ["<HTML-PLACEHOLDER-CODE-bbbbbb />", "`bar`"],
+  ])
+  const sent =
+    "Use <HTML-PLACEHOLDER-CODE-aaaaaa /> and <HTML-PLACEHOLDER-CODE-bbbbbb /> now."
+  const translated =
+    "Usa <HTML-PLACEHOLDER-CODE-000000 /> y <HTML-PLACEHOLDER-CODE-000000 /> ya."
+  expect(reconstructFromPlaceholders(translated, extractions, sent)).toBe(
+    "Usa `foo` y `bar` ya."
+  )
+})
+
 test.describe("inline-code placeholder check", () => {
   const { codePlaceholderIssues } = _testOnly
   const a = "<HTML-PLACEHOLDER-CODE-aaaaaa />"

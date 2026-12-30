@@ -31,12 +31,13 @@ export function validateTranslatedJson(
   const base = validateCommon(translated)
   if (!base.valid) return base
 
-  let parsedTranslated: Record<string, unknown>
+  let parsedTranslated: Record<string, unknown> | null
   try {
     parsedTranslated = JSON.parse(translated)
   } catch {
     return { valid: false, error: "Invalid JSON output" }
   }
+  if (!parsedTranslated) return { valid: false, error: "Invalid JSON output" }
 
   let parsedEnglish: Record<string, unknown>
   try {

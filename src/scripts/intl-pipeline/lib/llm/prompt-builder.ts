@@ -58,7 +58,10 @@ export async function loadGlossary(
     // eslint-disable-next-line no-control-regex
     const controlCharRe = new RegExp("[\\u0000-\\u001f]", "g")
     const sanitize = (s: string, maxLen: number) =>
-      s.replace(controlCharRe, "").replace(/\n/g, " ").slice(0, maxLen)
+      s
+        .replace(/[\t\r\n]+/g, " ")
+        .replace(controlCharRe, "")
+        .slice(0, maxLen)
 
     const map = new FileGlossary()
     const occurrences = new Map<string, number>()
