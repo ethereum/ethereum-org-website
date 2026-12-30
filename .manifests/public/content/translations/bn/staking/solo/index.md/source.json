@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/staking/solo/index.md",
-  "generatedAt": "2026-12-20T15:34:15.249Z",
-  "rootHash": "75ceaa77007b",
+  "generatedAt": "2026-12-30T14:46:06.713Z",
+  "rootHash": "a9285e68509a",
   "tree": {
-    "contentHash": "a27dab8a3aed",
-    "anchorHash": "a3b069202155",
+    "contentHash": "ca707e57face",
+    "anchorHash": "72c16408bc15",
     "children": {
       "frontmatter:title": {
         "contentHash": "5b7cb5e07235",
@@ -52,6 +52,157 @@
           "0",
           "1",
           "2"
+        ]
+      },
+      "component:7": {
+        "contentHash": "988214cc7f62",
+        "anchorHash": "74aa8943f1ad",
+        "children": {
+          "attr:variant": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "4bd9354bb652"
+          },
+          "attr:id": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "23c0a6eca832"
+          },
+          "component:0": {
+            "contentHash": "90a051b1d29e",
+            "anchorHash": "b5092e8ecf86",
+            "children": {
+              "html-tag:0": {
+                "contentHash": "99f08c117f2c",
+                "anchorHash": "2069b2fc56f8"
+              },
+              "component:1": {
+                "contentHash": "1d2ed1869817",
+                "anchorHash": "03c88369f9a1",
+                "children": {
+                  "prose:11": {
+                    "contentHash": "8369a675936f",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "link:0": {
+                    "contentHash": "6f7d2f15e057",
+                    "anchorHash": "eff8675a60b5"
+                  },
+                  "prose:12": {
+                    "contentHash": "b1bab441b90f",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "link:1": {
+                    "contentHash": "d04f1571281b",
+                    "anchorHash": "20da6e87174d"
+                  },
+                  "prose:13": {
+                    "contentHash": "93160085afaf",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "link:2": {
+                    "contentHash": "e2c1912b24c8",
+                    "anchorHash": "932587649fdb"
+                  },
+                  "prose:14": {
+                    "contentHash": "cdb4ee2aea69",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "link:3": {
+                    "contentHash": "41a19da29f91",
+                    "anchorHash": "ba99f45c6cd1"
+                  },
+                  "prose:15": {
+                    "contentHash": "33bb508875e7",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "link:4": {
+                    "contentHash": "31f5a7197804",
+                    "anchorHash": "b49f1e3e9757"
+                  },
+                  "prose:16": {
+                    "contentHash": "478c402b6d9f",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "inline-code:5": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "b51c80e50d66"
+                  },
+                  "prose:17": {
+                    "contentHash": "7175517a370b",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "inline-code:6": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "e6bdd4a65e4b"
+                  },
+                  "prose:18": {
+                    "contentHash": "40cfa58c04aa",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "inline-code:7": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "c4dd67368286"
+                  },
+                  "prose:19": {
+                    "contentHash": "ac3887796516",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "link:8": {
+                    "contentHash": "bba3580fd150",
+                    "anchorHash": "6d75c9d08fc5"
+                  },
+                  "prose:20": {
+                    "contentHash": "13c698a4621f",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "inline-code:9": {
+                    "contentHash": "e3b0c44298fc",
+                    "anchorHash": "c4dd67368286"
+                  },
+                  "prose:21": {
+                    "contentHash": "b09dee60067e",
+                    "anchorHash": "e3b0c44298fc"
+                  },
+                  "link:10": {
+                    "contentHash": "b3f093cb93de",
+                    "anchorHash": "eeff5bf614eb"
+                  }
+                },
+                "childrenOrder": [
+                  "prose:11",
+                  "link:0",
+                  "prose:12",
+                  "link:1",
+                  "prose:13",
+                  "link:2",
+                  "prose:14",
+                  "link:3",
+                  "prose:15",
+                  "link:4",
+                  "prose:16",
+                  "inline-code:5",
+                  "prose:17",
+                  "inline-code:6",
+                  "prose:18",
+                  "inline-code:7",
+                  "prose:19",
+                  "link:8",
+                  "prose:20",
+                  "inline-code:9",
+                  "prose:21",
+                  "link:10"
+                ]
+              }
+            },
+            "childrenOrder": [
+              "html-tag:0",
+              "component:1"
+            ]
+          }
+        },
+        "childrenOrder": [
+          "attr:variant",
+          "attr:id",
+          "component:0"
         ]
       },
       "what-is-solo-staking": {
@@ -1092,6 +1243,7 @@
       "frontmatter:image",
       "frontmatter:sidebarDepth",
       "frontmatter:summaryPoints",
+      "component:7",
       "what-is-solo-staking",
       "why-stake-solo",
       "considerations-before-staking-solo",
@@ -1108,5 +1260,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "0434b3a79565a46319c2450e3db22968335b18ce"
+  "sourceCommitSha": "20e8450d9adf21c429993ad2aae9a67c24741bf1"
 }
