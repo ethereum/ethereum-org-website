@@ -22,53 +22,56 @@ Queste modifiche alle regole possono creare una divisione temporanea nella rete.
 
 Il software alla base di Ethereum è composto da due metà, note come [livello di esecuzione](/glossary/#execution-layer) e [livello di consenso](/glossary/#consensus-layer).
 
-**Denominazione degli aggiornamenti di esecuzione**
+**Nomi degli aggiornamenti di esecuzione**
 
 Dal 2021, gli aggiornamenti al **livello di esecuzione** prendono il nome dalle città delle [precedenti sedi di Devcon e Devconnect](https://devcon.org/en/past-events/) in ordine cronologico:
 
-| Nome dell'aggiornamento | Anno Devcon(nect) | Numero Devcon | Data dell'aggiornamento |
-| -------------- | ----------------- | ------------- | ------------ |
-| Berlin         | 2014              | 0             | 15 apr 2021 |
-| London         | 2015              | I             | 5 ago 2021  |
-| Shanghai       | 2016              | II            | 12 apr 2023 |
-| Cancun         | 2017              | III           | 13 mar 2024 |
-| Prague         | 2018              | IV            | 7 mag 2025  |
-| Osaka          | 2019              | V             | 3 dic 2025  |
-| **Amsterdam**  | 2022              | Devconnect    | Da definire - Prossimo |
-| _Bogotá_       | 2022              | VI            | Da definire |
-| _Istanbul_     | 2023              | Devconnect    | Da definire |
-| _Bangkok_      | 2024              | VII           | Da definire |
-| _Buenos Aires_ | 2025              | Devconnect    | Da definire |
-| _Mumbai_       | 2026              | VIII          | Da definire |
+| Nome dell'aggiornamento | Anno della Devcon(nect) | Numero della Devcon | Data dell'aggiornamento |
+| ----------------------- | ----------------------- | ------------------- | ----------------------- |
+| Berlin                  | 2014                    | 0                   | 15 apr 2021             |
+| London                  | 2015                    | I                   | 5 ago 2021              |
+| Shanghai                | 2016                    | II                  | 12 apr 2023             |
+| Cancun                  | 2017                    | III                 | 13 mar 2024             |
+| Prague                  | 2018                    | IV                  | 7 mag 2025              |
+| Osaka                   | 2019                    | V                   | 3 dic 2025              |
+| **Amsterdam**           | 2022                    | Devconnect          | Da definire - Prossimo  |
+| _Bogotá_                | 2022                    | VI                  | Da definire             |
+| _Istanbul_              | 2023                    | Devconnect          | Da definire             |
+| _Bangkok_               | 2024                    | VII                 | Da definire             |
+| _Buenos Aires_          | 2025                    | Devconnect          | Da definire             |
+| _Mumbai_                | 2026                    | VIII                | Da definire             |
 
-**Denominazione degli aggiornamenti di consenso**
+**Nomi degli aggiornamenti del consenso**
 
 Dal lancio della [Beacon Chain](/glossary/#beacon-chain), gli aggiornamenti al **livello di consenso** prendono il nome da stelle celesti che iniziano con lettere in ordine alfabetico:
 
-| Nome dell'aggiornamento                                              | Data dell'aggiornamento |
-| --------------------------------------------------------- | ------------ |
-| Genesi della Beacon Chain                                      | 1 dic 2020  |
-| [Altair](https://en.wikipedia.org/wiki/Altair)            | 27 ott 2021 |
-| [Bellatrix](https://en.wikipedia.org/wiki/Bellatrix)      | 6 set 2022  |
-| [Capella](https://en.wikipedia.org/wiki/Capella)          | 12 apr 2023 |
-| [Deneb](https://en.wikipedia.org/wiki/Deneb)              | 13 mar 2024 |
-| [Electra](<https://en.wikipedia.org/wiki/Electra_(star)>) | 7 mag 2025  |
-| [Fulu](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | 3 dic 2025  |
-| [**Gloas**](https://en.wikipedia.org/wiki/WASP-13)        | Da definire - Prossimo   |
-| [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | Da definire          |
+| Nome dell'aggiornamento                                   | Data dell'aggiornamento |
+| --------------------------------------------------------- | ----------------------- |
+| Genesi della Beacon Chain                                 | 1 dic 2020              |
+| [Altair](https://en.wikipedia.org/wiki/Altair)            | 27 ott 2021             |
+| [Bellatrix](https://en.wikipedia.org/wiki/Bellatrix)      | 6 set 2022              |
+| [Capella](https://en.wikipedia.org/wiki/Capella)          | 12 apr 2023             |
+| [Deneb](https://en.wikipedia.org/wiki/Deneb)              | 13 mar 2024             |
+| [Electra](<https://en.wikipedia.org/wiki/Electra_(star)>) | 7 mag 2025              |
+| [Fulu](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | 3 dic 2025              |
+| [**Gloas**](https://en.wikipedia.org/wiki/WASP-13)        | Da definire - Prossimo  |
+| [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | Da definire             |
+| [_Izar_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | Da definire             |
 
-**Denominazione combinata**
+**Nomi combinati**
 
 Gli aggiornamenti di esecuzione e di consenso sono stati inizialmente implementati in momenti diversi, ma dopo [The Merge](/roadmap/merge/) nel 2022 sono stati distribuiti simultaneamente. Di conseguenza, sono emersi termini colloquiali per semplificare i riferimenti a questi aggiornamenti utilizzando un unico termine congiunto. Questo è iniziato con l'aggiornamento _Shanghai-Capella_, comunemente noto come "**Shapella**", e continua con gli aggiornamenti successivi.
 
-| Aggiornamento di esecuzione | Aggiornamento di consenso | Nome breve    |
-| ----------------- | ----------------- | ------------- |
-| Shanghai          | Capella           | "Shapella"    |
-| Cancun            | Deneb             | "Dencun"      |
-| Prague            | Electra           | "Pectra"      |
-| Osaka             | Fulu              | "Fusaka"      |
-| Amsterdam         | Gloas             | "Glamsterdam" |
-| Bogotá            | Heze              | "Hegotá"      |
+| Aggiornamento di esecuzione | Aggiornamento del consenso | Nome breve                 |
+| --------------------------- | -------------------------- | -------------------------- |
+| Shanghai                    | Capella                    | "Shapella"                 |
+| Cancun                      | Deneb                      | "Dencun"                   |
+| Prague                      | Electra                    | "Pectra"                   |
+| Osaka                       | Fulu                       | "Fusaka"                   |
+| Amsterdam                   | Gloas                      | "Glamsterdam"              |
+| Bogotá                      | Heze                       | "Hegotá" (piano originale) |
+
+Bogotá e Heze dovevano originariamente essere attivati insieme come "Hegotá". Il 29 dicembre 2026, gli sviluppatori principali [li hanno separati](/roadmap/hegota/#stages). Heze è ora pianificato con un aggiornamento complementare del livello di esecuzione che non ha ancora un nome, seguito da Izar. Bogotá arriverà in seguito.
 
 </ExpandableCard>
 
