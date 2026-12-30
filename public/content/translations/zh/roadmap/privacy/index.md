@@ -47,7 +47,7 @@ PIR 在访问层运行，位于钱包软件和节点提供商之间。随着 PIR
 
 [**EIP-8141（框架交易）**](https://eips.ethereum.org/EIPS/eip-8141) 引入了一种新的交易类型，将交易分为用于签名验证和费用授权的片段，以及用于实际交易指令的片段。框架交易允许[智能账户](/roadmap/account-abstraction/)定义自己的签名方案，并使用外部合约来支付 gas 费。内存池中严格的沙盒规则可防止这些交易使网络面临拒绝服务攻击。
 
-框架交易计划作为以太坊 [Hegotá 升级](https://forkcast.org/upgrade/hegota/) 的主要功能之一，这是即将到来的 [格拉姆斯特丹升级](/roadmap/glamsterdam/) 之后的下一次网络升级。框架交易还可以让账户验证[抗量子签名](/roadmap/security/quantum-resistance/#protecting-accounts)。改变支付授权方式本身并不能隐藏发送者或金额。
+框架交易计划用于[计划中的 Bogotá 升级](/roadmap/hegota/#frame-transactions)，在即将到来的[格拉姆斯特丹升级](/roadmap/glamsterdam/)之后。框架交易还可以让账户验证[抗量子签名](/roadmap/security/quantum-resistance/#protecting-accounts)。改变支付授权方式本身并不能隐藏发送者或金额。
 
 <ExpandableCard title="框架交易 (EIP-8141) 如何实现隐私？" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 
@@ -55,7 +55,7 @@ PIR 在访问层运行，位于钱包软件和节点提供商之间。随着 PIR
 
 </ExpandableCard>
 
-[**EIP-7805（分叉选择强制包含列表，或 FOCIL）**](https://eips.ethereum.org/EIPS/eip-7805) 为私密写入提供了强制执行机制。共识规则要求区块提议者将聚合的本地包含列表中的交易包含在其区块中，这些列表从多个来源收集交易。如果区块构建者试图审查出现在包含列表中的交易，证明节点将完全拒绝提议的区块。FOCIL 曾被提议用于 [Hegotá 升级](https://forkcast.org/upgrade/hegota/)，但核心开发者[在 2026 年 12 月拒绝将其纳入 Hegotá](https://forkcast.org/calls/acdc/193/)。
+[**EIP-7805（分叉选择强制包含列表，或 FOCIL）**](https://eips.ethereum.org/EIPS/eip-7805) 为私密写入提供了强制执行机制。共识规则要求区块提议者将聚合的本地包含列表中的交易包含在其区块中，这些列表从多个来源收集交易。如果区块构建者试图审查出现在包含列表中的交易，证明节点将完全拒绝提议的区块。FOCIL 曾被提议用于 [Hegotá 升级](/roadmap/hegota/#focil)，但核心开发者[在 2026 年 12 月拒绝将其纳入 Hegotá](https://forkcast.org/calls/acdc/193/)。
 
 框架交易赋予用户使用自定义签名方案构建保护隐私的交易的灵活性，而 FOCIL 将确保这些交易一旦进入内存池就不会被选择性审查。它们将共同解决两个不同的故障点：一个实现了私密交易的格式，另一个保证了它们的包含。没有任何中心化参与者可以阻止有效的私密转账。
 
@@ -63,7 +63,7 @@ PIR 在访问层运行，位于钱包软件和节点提供商之间。随着 PIR
 
 用户隐私的第二个脆弱点是以太坊跟踪交易顺序的方式，称为顺序随机数系统。在标准的以太坊账户模型中，每个账户使用一个单一的、线性递增的计数器。如果一笔私密交易在内存池中被延迟，该账户的所有后续交易都会停滞在它后面。随机数序列还允许网络观察者将多笔交易链接回同一个源账户，从而破坏隐私。
 
-目前正在考虑用于 Hegotá 的 [**EIP-8250（框架交易的键控随机数）**](https://eips.ethereum.org/EIPS/eip-8250) 通过允许单个账户同时管理多个并行交易序列来解决这个问题。用户可以同时在不同上下文中执行许多私密交易，观察者不再能够可靠地将不同的活动关联回同一个父账户。
+[**EIP-8250（框架交易的键控随机数）**](https://eips.ethereum.org/EIPS/eip-8250)（核心开发者[在 2026 年 12 月拒绝将其纳入 Hegotá](https://forkcast.org/calls/acde/251/)）将通过允许单个账户同时管理多个并行交易序列来解决这个问题。用户可以同时在不同上下文中执行许多私密交易，观察者将不再能够可靠地将不同的活动关联回同一个父账户。
 
 ### 私密支付与价值转账 {#private-payments}
 
@@ -113,7 +113,7 @@ zkEVM 可以私密地执行这些合规性检查，在不暴露交易细节或�
 
 以太坊上隐私的研发跨越了生态系统中的数十个团队。在协议升级、访问层解决方案、身份基础设施和具有合规意识的工具方面的工作正在推进。
 
-**协议升级**：EIP-8141（框架交易）计划用于 [Hegotá 升级](https://forkcast.org/upgrade/hegota/)，这是 [格拉姆斯特丹](/roadmap/glamsterdam/) 之后的下一次网络升级。EIP-7805 (FOCIL) 在 2026 年 12 月被拒绝纳入 Hegotá。EIP-8250（键控随机数）正在积极开发中，而 EIP-8182（协议级屏蔽池）是一个开放的提案。与此同时，围绕 FHE 协处理器以实现多方加密智能合约的研究正在成熟。
+**协议升级**：EIP-8141（框架交易）计划用于[计划中的 Bogotá 升级](/roadmap/hegota/#frame-transactions)，在[格拉姆斯特丹](/roadmap/glamsterdam/)之后。EIP-7805 (FOCIL) 在 2026 年 12 月被拒绝纳入 Hegotá。EIP-8250（键控随机数）正在积极开发中，而 EIP-8182（协议级屏蔽池）是一个开放的提案。与此同时，围绕 FHE 协处理器以实现多方加密智能合约的研究正在成熟。
 
 **访问层**：PIR 研究正在取得进展，基础设施团队正在测试像 [Raven](https://github.com/hisoka-io/raven) 这样的活跃实现。Kohaku 钱包 SDK 正在开发中，作为保护隐私的钱包的开源参考。
 
