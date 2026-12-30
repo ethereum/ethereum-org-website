@@ -125,7 +125,7 @@
   "page-roadmap-hegota-pq-keys-title": "Post-quantum key registration",
   "page-roadmap-hegota-pq-keys-item-1": "Lets validators and block builders register a quantum-resistant public key ahead of a future switch to post-quantum signatures",
   "page-roadmap-hegota-pq-keys-item-2": "Every validator must register before the later Izar upgrade, or it will be exited",
-  "page-roadmap-hegota-scope-note": "Scope is not final. These are the changes scheduled so far, and dozens more have been proposed.",
+  "page-roadmap-hegota-scope-note": "Hegotá is planned to ship in stages: post-quantum key registration first, then frame transactions later, in the Bogotá upgrade. Scope is not final. These are the changes scheduled so far, and dozens more have been proposed.",
   "page-roadmap-upgrade-status-heading": "Upgrade status",
   "page-roadmap-upgrade-status-phase-devnet": "Testing on devnets",
   "page-roadmap-upgrade-status-target": "Expected on mainnet",
