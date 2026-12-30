@@ -23,7 +23,7 @@ Yes. Ethereum has run continuously since 2015 without downtime. The improvements
 
 Most Ethereum blocks today are assembled through a division of labor: specialized builders construct the most valuable block they can, and the [validator](/glossary/#validator) whose turn it is proposes the best offer. This keeps professional block building from concentrating [stake](/glossary/#staking) among the largest operators, but since 2022 it has relied on off-protocol software the network cannot verify.
 
-**Enshrined proposer-builder separation (ePBS, or EIP-7732)** moves this split into the protocol, removing the need to trust relays, the third-party middlemen that currently pass blocks between builders and validators. ePBS is part of the [Glamsterdam](/roadmap/glamsterdam/) upgrade, which has been live on the Sepolia testnet since October 6, 2026. Activation on the Hoodi testnet is [scheduled for December 15, 2026 at 19:12:24 UTC](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule). Core developers have [tentatively set January 26, 2027 for Mainnet](https://forkcast.org/upgrade/glamsterdam), if the Hoodi upgrade goes smoothly.
+**Enshrined proposer-builder separation (ePBS, or EIP-7732)** moves this split into the protocol, removing the need to trust relays, the third-party middlemen that currently pass blocks between builders and validators. ePBS is part of the [Glamsterdam](/roadmap/glamsterdam/) upgrade, which has been live on the Sepolia testnet since October 6, 2026 and on the [Hoodi testnet](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule) since December 15, 2026. [Mainnet activation is scheduled for January 26, 2027](https://forkcast.org/upgrade/glamsterdam).
 
 <ButtonLink variant="outline" href="/roadmap/pbs/">More on proposer-builder separation</ButtonLink>
 
@@ -35,7 +35,9 @@ FOCIL was proposed for [Hegotá](/roadmap/hegota/#focil), the combined upgrade o
 
 ## Faster finality {#faster-finality}
 
-For users, [finality](/glossary/#finality) is the moment a transaction becomes permanent, when reversing it would cost an attacker an enormous amount of staked ETH. Today finality takes about 15 minutes, and **researchers want to shrink that dramatically**. Research has explored several designs, including single-slot finality, three-slot finality and Minimmit, a protocol in which a block can be finalized after a single round of voting. As of September 2026, the EF Protocol cluster's [current design direction](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality) is "decoupled consensus", which separates finality from block production and is the leading headliner candidate for the fork after Hegotá. Finality in seconds remains a long-range goal on the [strawmap](https://strawmap.org/), and no finality change has been scheduled for any fork.
+For users, [finality](/glossary/#finality) is the moment a transaction becomes permanent, when reversing it would require an attacker to control an enormous amount of staked ETH. Today finality takes about 15 minutes, and **researchers want to shrink that dramatically**. Research has explored several designs, including single-slot finality, three-slot finality and Minimmit, a protocol in which a block can be finalized after a single round of voting. In September 2026, the EF Protocol cluster named ["decoupled consensus"](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality), which separates finality from block production, as its design direction for faster finality. Post-quantum security has since taken priority: in December 2026, core developers [ruled out decoupled consensus for the near term](https://forkcast.org/calls/acdc/193/) and [chose a post-quantum change to how validators vote](https://forkcast.org/calls/acdc/194/) as the main feature of the upcoming Izar upgrade. Finality in seconds remains a long-range goal on the [strawmap](https://strawmap.org/), and no upgrade to speed up finality has been scheduled.
+
+As a precaution against forged validator signatures, automatic penalties (slashing) for validators who sign conflicting votes are scheduled to pause on Mainnet from January 7, 2027 until the [Izar upgrade](/roadmap/security/quantum-resistance/#timeline) moves validators to quantum-safe signatures ([EIP-8560](https://eips.ethereum.org/EIPS/eip-8560)). The amount of staked ETH needed to finalize conflicting blocks does not change. Validators can still lose stake for proposing two different blocks for the same slot, and the community can still penalize an attacker through a coordinated upgrade if it agrees to. [Validators need to update their clients](/staking/#validator-notice) before January 7, 2027.
 
 <ButtonLink variant="outline" href="/roadmap/single-slot-finality/">More on faster finality research</ButtonLink>
 
@@ -104,7 +106,7 @@ In progress:
 As of December 2026:
 
 - **Block building and censorship resistance**: ePBS and block-level access lists are live on the Sepolia and Hoodi testnets as part of Glamsterdam. FOCIL was declined for Hegotá in December 2026.
-- **Finality**: Decoupled consensus is the EF's current design direction for faster finality, with specifications and prototypes underway and no fork assignment yet.
+- **Finality**: Faster finality now comes after post-quantum work. Core developers ruled out decoupled consensus for the near term in December 2026, and no upgrade to speed up finality has been scheduled.
 - **Quantum resistance**: Work on post-quantum validator signatures and consensus proofs continues. See [when the post-quantum changes are expected to arrive](/roadmap/security/quantum-resistance/#timeline).
 - **Simplification**: Pectra and Fusaka shipped; Glamsterdam and Heze carry the next round of cleanups.
 
