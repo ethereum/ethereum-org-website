@@ -17,7 +17,7 @@ The Ethereum Foundation is preparing for advanced AI and [the threat from quantu
 
 <ExpandableCard title="Is Ethereum at risk from AI today?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked is ethereum at risk from AI today?">
 
-No publicly known AI technique can break the signatures that protect Ethereum accounts, and there is nothing you need to do. The nearer risk is in software: AI is making bugs in code easier to find, which is why the teams that build Ethereum's clients and apps are hardening their code now.
+No publicly known AI technique can break the signatures that protect Ethereum accounts, and most ETH holders don't need to do anything because of AI. The nearer risk is in software: AI is making bugs in code easier to find, which is why the teams that build Ethereum's clients and apps are hardening their code now. Researchers also expect AI to speed up research that could eventually weaken the math behind today's signatures. Validators are planned to move to quantum-safe signatures first. Until they do, automatic penalties for conflicting validator votes are paused from January 7, 2027, because one forged group signature could be used to penalize many validators at once.&#x2060;<sup>[[12]](#further-reading)</sup>
 
 </ExpandableCard>
 
@@ -49,7 +49,7 @@ Ethereum's answer to AI is not a single feature. It's a commitment to **hardenin
 
 ### Conservative cryptography {#conservative-cryptography}
 
-The Ethereum Foundation is advocating a move to **hash-based cryptography**, which relies on some of the most conservative and well-studied math available. Ethereum already depends on the security of hash functions. The new signature schemes still need careful review of how they use those functions and of how they are implemented. Ethereum Foundation researchers recommend Keccak-256, the hash function Ethereum has used since launch, for all of this work, because it has withstood years of attempts to break it and still has a wide safety margin.&#x2060;<sup>[[4]](#further-reading)</sup>
+The Ethereum Foundation is advocating a move to **hash-based cryptography**, which relies on some of the most conservative and well-studied math available. Ethereum already depends on the security of hash functions. The new signature schemes still need careful review of how they use those functions and of how they are implemented. Ethereum Foundation researchers recommend the Keccak family of hash functions for all of this work, including Keccak-256, the hash function Ethereum has used since launch, because Keccak has withstood years of attempts to break it and still has a wide safety margin.&#x2060;<sup>[[4]](#further-reading)</sup>
 
 The same move protects against quantum computers, which is why the two threats share one plan. Validator signatures, user accounts and the data that [rollups](/glossary/#rollups) publish would all switch over, though which signature scheme accounts will use is still being decided. [How Ethereum is preparing for quantum computers](/roadmap/security/quantum-resistance/#the-plan) explains each part in more detail.
 
@@ -71,7 +71,8 @@ Ethereum runs on [several independently built clients](/developers/docs/nodes-an
 
 ## What this means for you {#what-this-means-for-you}
 
-- **If you hold ETH:** there is nothing you need to do today because of these threats. If a later upgrade gives you new ways to secure your account, support will vary by wallet, so follow your wallet's official announcements. **No upgrade will ever require you to send your ETH to anyone or share your recovery phrase.** Expect scammers to use headlines about AI and broken cryptography to create panic.
+- **If you hold ETH:** most holders don't need to do anything today because of these threats. If a later upgrade gives you new ways to secure your account, support will vary by wallet, so follow your wallet's official announcements. **No upgrade will ever require you to send your ETH to anyone or share your recovery phrase.** Expect scammers to use headlines about AI and broken cryptography to create panic.
+- **If you run a validator:** keep your client software up to date and [check the current notice for validators](/staking/#validator-notice).
 - **AI has also changed scams.** Deepfake videos, cloned voices and AI chatbots that point to fake websites are all in use today. [Learn how to spot crypto scams](/security/scams/).
 - **If you let AI agents use your wallet:** give them a separate account with only the funds they need, and set spending limits. [Learn how to manage approvals and delegations](/security/ethereum/#manage-approvals-permits-and-delegations).
 - **If you build on Ethereum:** assume attackers have AI tools that can read your code faster than any human. Use audits, formal methods and bug bounties, and use the same AI tools to look for problems before attackers do. If your app, rollup or bridge relies on BN254 proofs, re-examine its defenses now.
@@ -119,6 +120,7 @@ No. "Post-AI" is a goal, not a guarantee. The Ethlabs researchers behind the 202
 9. [Initial thoughts on pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [An Ethlabs view on post-quantum and post-AI timelines](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 11. [All Core Devs Execution call #252, 29 December 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
+12. [Consensus layer upgrade for January 7, 2027: temporarily pausing automatic attester slashings](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _Ethereum Foundation_
 
 - [Preparing Ethereum for quantum computers](/roadmap/security/quantum-resistance/)
 - [Why security matters](/security/)

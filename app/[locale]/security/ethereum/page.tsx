@@ -468,7 +468,7 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
                 "Revoke.cash"
               ),
               revokescout: linkTo(
-                "https://revoke.blockscout.com",
+                "https://eth.blockscout.com/essential-dapps/revoke",
                 sections.approvals.id,
                 "Revokescout"
               ),

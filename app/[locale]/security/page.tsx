@@ -475,16 +475,6 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
           <p>
             {t.rich("page-security-future-description-1", { strong: Strong })}
           </p>
-          <p>
-            {t.rich("page-security-future-description-2", {
-              a: linkTo(
-                "https://pq.ethereum.org/roadmap/",
-                sections.future.id,
-                "PQAI plan"
-              ),
-            })}
-          </p>
-          <p>{t("page-security-future-description-3")}</p>
           <Alert variant="success">
             <AlertIcon size="lg">
               <CircleCheck />
@@ -494,18 +484,32 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
                 {t("page-security-future-nothing-title")}
               </AlertTitle>
               <AlertDescription>
-                {t("page-security-future-nothing-description")}
+                {t.rich("page-security-future-nothing-description", {
+                  a: linkTo(
+                    "/staking/#validator-notice",
+                    sections.future.id,
+                    "Validator notice"
+                  ),
+                })}
               </AlertDescription>
             </AlertContent>
           </Alert>
+          <p>
+            {t.rich("page-security-future-description-2", {
+              a: linkTo(
+                "https://pq.ethereum.org/plan/",
+                sections.future.id,
+                "PQAI plan"
+              ),
+            })}
+          </p>
+          <p>{t("page-security-future-description-3")}</p>
           <Alert variant="warning">
-            <AlertIcon size="lg">
+            <AlertIcon>
               <TriangleAlert />
             </AlertIcon>
             <AlertContent>
-              <AlertTitle size="lg">
-                {t("page-security-future-scam-title")}
-              </AlertTitle>
+              <AlertTitle>{t("page-security-future-scam-title")}</AlertTitle>
               <AlertDescription>
                 {t.rich("page-security-future-scam-description", {
                   strong: Strong,
