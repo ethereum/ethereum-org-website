@@ -61,7 +61,7 @@ Obecnie portfele oparte na inteligentnych kontraktach są trudne do wdrożenia, 
 
 [EIP-7702](/roadmap/pectra/7702/) wszedł w życie wraz z aktualizacją Pectra 7 maja 2025 r., pozwalając istniejącym EOA na korzystanie z kodu inteligentnych kontraktów. EIP-4337 został szeroko zaadoptowany; [pulpit nawigacyjny adopcji ERC-4337](https://www.bundlebear.com/erc4337-overview/all) śledzi bieżące użycie.
 
-Kolejnym krokiem są [transakcje ramowe](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), które pozwalają kontu samodzielnie decydować, co liczy się jako ważna transakcja i jak opłacany jest jej gaz. Transakcje ramowe są obecnie zaplanowane dla planowanej aktualizacji Bogotá, która nie ma potwierdzonej daty aktywacji.
+Kolejnym krokiem są [transakcje ramowe](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), które pozwalają kontu samodzielnie decydować, co liczy się jako ważna transakcja i jak opłacany jest jej gaz. Transakcje ramowe są obecnie zaplanowane dla planowanej aktualizacji Bogota, która nie ma potwierdzonej daty aktywacji.
 
 ## Dalsza lektura {#further-reading}
 

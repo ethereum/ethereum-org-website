@@ -36,7 +36,7 @@ Ethereum inapanga kubadilisha sehemu zilizo hatarini na mbinu zinazotegemea uten
 
 ### Kulinda akaunti {#protecting-accounts}
 
-Usasishaji uliopangwa utaruhusu mikoba kuongeza aina mpya za sahihi, zikiwemo zile zinazostahimili kwanta. Lengo moja ni kuruhusu watu kuweka akaunti iliyopo na kubadilisha jinsi inavyolindwa, badala ya kuhamisha kila tokeni kwenye anwani mpya. Usaidizi utatofautiana kati ya mikoba na aina za akaunti. Kuongeza aina mpya ya sahihi hakutoshi peke yake: ufunguo wa asili wa akaunti pia unapaswa kustaafishwa ili usiweze kukwepa ule mpya. Mabadiliko [yaliyopangwa kwa usasishaji wa Bogotá](/roadmap/hegota/#other-scheduled-changes) yameundwa kufanya hilo liwezekane. Baadhi ya programu, kama vile itifaki za DeFi na madaraja, zinaweza pia kuhitaji masasisho yao ya usalama.
+Usasishaji uliopangwa utaruhusu mikoba kuongeza aina mpya za sahihi, zikiwemo zile zinazostahimili kwanta. Lengo moja ni kuruhusu watu kuweka akaunti iliyopo na kubadilisha jinsi inavyolindwa, badala ya kuhamisha kila tokeni kwenye anwani mpya. Usaidizi utatofautiana kati ya mikoba na aina za akaunti. Kuongeza aina mpya ya sahihi hakutoshi peke yake: ufunguo wa asili wa akaunti pia unapaswa kustaafishwa ili usiweze kukwepa ule mpya. Mabadiliko [yaliyopangwa kwa usasishaji wa Bogota](/roadmap/hegota/#other-scheduled-changes) yameundwa kufanya hilo liwezekane. Baadhi ya programu, kama vile itifaki za DeFi na madaraja, zinaweza pia kuhitaji masasisho yao ya usalama.
 
 ### Kulinda mtandao {#protecting-the-network}
 
@@ -62,7 +62,7 @@ Masasisho baada ya Glamsterdam hayana tarehe zilizothibitishwa. Forkcast inakadi
   - Wathibitishaji hutia sahihi kwa sahihi za leanXMSS zinazotegemea heshi, ambazo hazijachanganywa kuwa uthibitisho mmoja. Ili kuweka vitalu viweze kudhibitiwa, wathibitishaji wakubwa pekee na sampuli inayozunguka ya waliosalia ndio hupiga kura katika kila [kipindi](/glossary/#epoch).
   - Funguo za wathibitishaji za leo (BLS) zinazimwa. Ili kubaki amilifu, mthibitishaji anahitaji usajili wa ufunguo uliokamilishwa au ujumuishaji halali kwenye mthibitishaji mwingine. Wengine hutolewa. Mwisho wa usajili na sheria za usajili uliochelewa bado ziko wazi.
   - Kamati ya usawazishaji, ambayo wateja wepesi wanaitegemea leo, inaondolewa. Mbadala wake haujaamuliwa.
-- **Bogotá (lengo la kazi: mwishoni mwa robo ya kwanza au mwanzoni mwa robo ya pili ya 2027)**: Miamala ya fremu ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)) inaruhusu akaunti kuchagua kutumia sahihi zinazokinza kwanta. Akaunti hazihamishwi kiotomatiki, na mikoba lazima iongeze usaidizi kwanza. Wasanidi programu wakuu waliweka lengo hili kwenye simu ya 29 Desemba, lakini sio tarehe iliyothibitishwa.
+- **Bogota (lengo la kazi: mwishoni mwa robo ya kwanza au mwanzoni mwa robo ya pili ya 2027)**: Miamala ya fremu ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)) inaruhusu akaunti kuchagua kutumia sahihi zinazokinza kwanta. Akaunti hazihamishwi kiotomatiki, na mikoba lazima iongeze usaidizi kwanza. Wasanidi programu wakuu waliweka lengo hili kwenye simu ya 29 Desemba, lakini sio tarehe iliyothibitishwa.
 
 Baadhi ya kazi hazijapangiwa usasishaji bado:
 
@@ -89,9 +89,9 @@ Usajili wa ufunguo wa baada ya kwanta haujaanza kutumika bado, kwa hivyo hakuna 
 
 ### Ikiwa unajenga kwenye Ethereum {#developers}
 
-- **Kagua kila mahali mikataba yako inapohakiki sahihi**, ikiwa ni pamoja na `ecrecover`, vibali na wahakiki maalum. [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151), iliyopangwa kwa Bogotá, inabadilisha jinsi `ecrecover` inavyoshughulikia akaunti zilizohamishwa na gharama zake, kwa hivyo usisambaze gesi 3,000 isiyobadilika. Haishughulikii wahakiki maalum wa sahihi, ambao unahitaji kuwakagua kando.
+- **Kagua kila mahali mikataba yako inapohakiki sahihi**, ikiwa ni pamoja na `ecrecover`, vibali na wahakiki maalum. [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151), iliyopangwa kwa Bogota, inabadilisha jinsi `ecrecover` inavyoshughulikia akaunti zilizohamishwa na gharama zake, kwa hivyo usisambaze gesi 3,000 isiyobadilika. Haishughulikii wahakiki maalum wa sahihi, ambao unahitaji kuwakagua kando.
 - **Jaribu vibali vya tokeni (EIP-2612) na idhini za hamisho (EIP-3009)** dhidi ya akaunti zilizohamishwa.
-- **Ikiwa mikataba yako inatumia `SELFDESTRUCT`**, angalia [sheria iliyopangwa kwa Bogotá](/roadmap/hegota/#selfdestruct). Chini ya rasimu ya EIP-8141, akaunti inayotuma muamala wa fremu na kujiharibu yenyewe itaweka nonsi, msimbo na hifadhi yake, huku salio lake bado likihamishwa. Matumizi mengine yataendelea kufanya kazi kama yanavyofanya leo.
+- **Ikiwa mikataba yako inatumia `SELFDESTRUCT`**, angalia [sheria iliyopangwa kwa Bogota](/roadmap/hegota/#selfdestruct). Chini ya rasimu ya EIP-8141, akaunti inayotuma muamala wa fremu na kujiharibu yenyewe itaweka nonsi, msimbo na hifadhi yake, huku salio lake bado likihamishwa. Matumizi mengine yataendelea kufanya kazi kama yanavyofanya leo.
 
 [Mwongozo kamili kwa wasanidi programu na timu za miundombinu](https://pq.ethereum.org/for-you/)
 

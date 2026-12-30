@@ -47,7 +47,7 @@ PIR 在访问层运行，位于钱包软件和节点提供商之间。随着 PIR
 
 [**EIP-8141（框架交易）**](https://eips.ethereum.org/EIPS/eip-8141) 引入了一种新的交易类型，将交易分为用于签名验证和费用授权的片段，以及用于实际交易指令的片段。框架交易允许[智能账户](/roadmap/account-abstraction/)定义自己的签名方案，并使用外部合约来支付 gas 费。内存池中严格的沙盒规则可防止这些交易使网络面临拒绝服务攻击。
 
-框架交易计划用于[计划中的 Bogotá 升级](/roadmap/hegota/#frame-transactions)，在即将到来的[格拉姆斯特丹升级](/roadmap/glamsterdam/)之后。框架交易还可以让账户验证[抗量子签名](/roadmap/security/quantum-resistance/#protecting-accounts)。改变支付授权方式本身并不能隐藏发送者或金额。
+框架交易计划用于[计划中的波哥大升级](/roadmap/hegota/#frame-transactions)，在即将到来的[格拉姆斯特丹升级](/roadmap/glamsterdam/)之后。框架交易还可以让账户验证[抗量子签名](/roadmap/security/quantum-resistance/#protecting-accounts)。改变支付授权方式本身并不能隐藏发送者或金额。
 
 <ExpandableCard title="框架交易 (EIP-8141) 如何实现隐私？" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 
@@ -113,7 +113,7 @@ zkEVM 可以私密地执行这些合规性检查，在不暴露交易细节或�
 
 以太坊上隐私的研发跨越了生态系统中的数十个团队。在协议升级、访问层解决方案、身份基础设施和具有合规意识的工具方面的工作正在推进。
 
-**协议升级**：EIP-8141（框架交易）计划用于[计划中的 Bogotá 升级](/roadmap/hegota/#frame-transactions)，在[格拉姆斯特丹](/roadmap/glamsterdam/)之后。EIP-7805 (FOCIL) 在 2026 年 12 月被拒绝纳入 Hegotá。EIP-8250（键控随机数）正在积极开发中，而 EIP-8182（协议级屏蔽池）是一个开放的提案。与此同时，围绕 FHE 协处理器以实现多方加密智能合约的研究正在成熟。
+**协议升级**：EIP-8141（框架交易）计划用于[计划中的波哥大升级](/roadmap/hegota/#frame-transactions)，在[格拉姆斯特丹](/roadmap/glamsterdam/)之后。EIP-7805 (FOCIL) 在 2026 年 12 月被拒绝纳入 Hegotá。EIP-8250（键控随机数）正在积极开发中，而 EIP-8182（协议级屏蔽池）是一个开放的提案。与此同时，围绕 FHE 协处理器以实现多方加密智能合约的研究正在成熟。
 
 **访问层**：PIR 研究正在取得进展，基础设施团队正在测试像 [Raven](https://github.com/hisoka-io/raven) 这样的活跃实现。Kohaku 钱包 SDK 正在开发中，作为保护隐私的钱包的开源参考。
 

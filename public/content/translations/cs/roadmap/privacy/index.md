@@ -47,7 +47,7 @@ Tento problém společně řeší dvě aktualizace na úrovni protokolu:
 
 [**EIP-8141 (Rámcové transakce)**](https://eips.ethereum.org/EIPS/eip-8141) zavádí nový typ transakce, který rozděluje transakce na segmenty pro ověření podpisu a autorizaci poplatků a na samotné instrukce transakce. Rámcové transakce umožňují [chytrým účtům](/roadmap/account-abstraction/) definovat vlastní schémata podpisů a používat externí kontrakty k pokrytí poplatků za plyn. Přísná pravidla sandboxingu v mempoolu zabraňují tomu, aby tyto transakce otevřely síť útokům typu odepření služby.
 
-Rámcové transakce jsou naplánovány pro [plánovanou aktualizaci Bogotá](/roadmap/hegota/#frame-transactions) po nadcházející [aktualizaci Glamsterdam](/roadmap/glamsterdam/). Rámcové transakce by také mohly umožnit účtům ověřovat [kvantově odolné podpisy](/roadmap/security/quantum-resistance/#protecting-accounts). Změna způsobu autorizace platby sama o sobě neskrývá odesílatele ani částku.
+Rámcové transakce jsou naplánovány pro [plánovanou aktualizaci Bogota](/roadmap/hegota/#frame-transactions) po nadcházející [aktualizaci Glamsterdam](/roadmap/glamsterdam/). Rámcové transakce by také mohly umožnit účtům ověřovat [kvantově odolné podpisy](/roadmap/security/quantum-resistance/#protecting-accounts). Změna způsobu autorizace platby sama o sobě neskrývá odesílatele ani částku.
 
 <ExpandableCard title="Jak rámcové transakce (EIP-8141) umožňují soukromí?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 
@@ -113,7 +113,7 @@ Směřování vývoje soukromí na Ethereu je utvářeno shodou napříč celým
 
 Výzkum a vývoj v oblasti soukromí na Ethereu zahrnuje desítky týmů napříč ekosystémem. Práce postupují na aktualizacích protokolu, řešeních přístupové vrstvy, infrastruktuře identity a nástrojích zohledňujících dodržování předpisů.
 
-**Aktualizace protokolu**: EIP-8141 (Rámcové transakce) je naplánován pro [plánovanou aktualizaci Bogotá](/roadmap/hegota/#frame-transactions) po [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) byl pro Hegotá v prosinci 2026 zamítnut. EIP-8250 (Klíčované nonce) je v aktivním vývoji a EIP-8182 (Stíněné fondy na úrovni protokolu) je otevřený návrh. Paralelně s tím dozrává výzkum kolem koprocesorů FHE, které umožní šifrované chytré kontrakty pro více stran.
+**Aktualizace protokolu**: EIP-8141 (Rámcové transakce) je naplánován pro [plánovanou aktualizaci Bogota](/roadmap/hegota/#frame-transactions) po [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) byl pro Hegotá v prosinci 2026 zamítnut. EIP-8250 (Klíčované nonce) je v aktivním vývoji a EIP-8182 (Stíněné fondy na úrovni protokolu) je otevřený návrh. Paralelně s tím dozrává výzkum kolem koprocesorů FHE, které umožní šifrované chytré kontrakty pro více stran.
 
 **Přístupová vrstva**: Výzkum PIR postupuje s aktivními implementacemi, jako je [Raven](https://github.com/hisoka-io/raven), které testují infrastrukturní týmy. SDK peněženky Kohaku je ve vývoji jako open-source reference pro peněženky chránící soukromí.
 

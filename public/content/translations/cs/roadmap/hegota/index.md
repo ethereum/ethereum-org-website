@@ -1,20 +1,20 @@
 ---
 title: "Hegotá: od jednoho upgradu k několika"
-metaTitle: "Hegotá: revidovaný plán pro Heze, Izar a Bogotá"
-description: "Hegotá byl původní plán pro jediný upgrade Etherea kombinující Heze a Bogotá. Podívejte se, proč hlavní vývojáři tuto práci rozdělili a co mají Heze, Izar a Bogotá přinést."
+metaTitle: "Hegotá: revidovaný plán pro Heze, Izar a Bogotu"
+description: "Hegotá byl původní plán pro jediný upgrade Etherea kombinující Heze a Bogotu. Podívejte se, proč hlavní vývojáři tuto práci rozdělili a co mají Heze, Izar a Bogota přinést."
 lang: cs
 template: upgrade
 ---
 
-Hegotá byl původně plánován jako jediný upgrade sítě [Ethereum](/) kombinující Heze a Bogotá. Dne 29. prosince 2026 se hlavní vývojáři [dohodli na oddělení registrace klíčů validátorů od frame transakcí](https://forkcast.org/calls/acde/252/), aby validátoři mohli přejít jako první. Revidovaný plán se skládá z Heze a doprovodného upgradu exekuční vrstvy, po kterém následuje Izar a později Bogotá.
+Hegotá byl původně plánován jako jediný upgrade sítě [Ethereum](/) kombinující Heze a Bogotu. Dne 29. prosince 2026 se hlavní vývojáři [dohodli na oddělení registrace klíčů validátorů od frame transakcí](https://forkcast.org/calls/acde/252/), aby validátoři mohli přejít jako první. Revidovaný plán se skládá z Heze a doprovodného upgradu exekuční vrstvy, po kterém následuje Izar a později Bogota.
 
-Název „Hegotá“ kombinoval „Heze“ (upgrade vrstvy konsensu, pojmenovaný po hvězdě) a „Bogotá“ (upgrade exekuční vrstvy, pojmenovaný po předchozím místě konání Devconu). Nyní popisuje původní plán, nikoli nadcházející aktivaci v síti. Všechny tyto upgrady by měly přijít po [Glamsterdamu](/roadmap/glamsterdam/), který je naplánován pro Mainnet na 26. ledna 2027.
+Název „Hegotá“ kombinoval „Heze“ (upgrade vrstvy konsensu, pojmenovaný po hvězdě) a „Bogota“ (upgrade exekuční vrstvy, pojmenovaný po předchozím místě konání Devconu). Nyní popisuje původní plán, nikoli nadcházející aktivaci v síti. Všechny tyto upgrady by měly přijít po [Glamsterdamu](/roadmap/glamsterdam/), který je naplánován pro Mainnet na 26. ledna 2027.
 
 ## Revidovaný plán {#stages}
 
 1. **Heze s doprovodným upgradem exekuční vrstvy**: umožňuje validátorům a tvůrcům bloků [zaregistrovat postkvantové klíče](#heze). Doprovodný fork zatím nemá název. Není stanoveno žádné datum pro Mainnet: [Forkcast](https://forkcast.org/upgrade/heze/) odhaduje první čtvrtletí roku 2027 jako pracovní odhad, nikoli jako rozhodnutí.
 2. **Izar**: [převádí validátory na postkvantové podpisy](/roadmap/security/quantum-resistance/#timeline) s prozatímním designem zvaným PQ Orbit. Pravděpodobně změní pouze vrstvu konsensu. Není stanoveno žádné datum pro Mainnet: [Forkcast](https://forkcast.org/upgrade/izar/) také odhaduje první čtvrtletí roku 2027, po Heze, jako pracovní odhad.
-3. **Bogotá**: přináší [frame transakce](#frame-transactions) a související změny účtů na exekuční vrstvu. Na hovoru z 29. prosince si hlavní vývojáři ponechali pracovní cíl na konec prvního čtvrtletí nebo začátek druhého čtvrtletí roku 2027. Nejedná se o potvrzené datum. Očekává se odpovídající upgrade vrstvy konsensu, ale jeho název a obsah nejsou stanoveny.
+3. **Bogota**: přináší [frame transakce](#frame-transactions) a související změny účtů na exekuční vrstvu. Na hovoru z 29. prosince si hlavní vývojáři ponechali pracovní cíl na konec prvního čtvrtletí nebo začátek druhého čtvrtletí roku 2027. Nejedná se o potvrzené datum. Očekává se odpovídající upgrade vrstvy konsensu, ale jeho název a obsah nejsou stanoveny.
 
 ## Změny plánované pro Heze a jeho doprovodný upgrade {#heze}
 
@@ -37,7 +37,7 @@ O tom, co se stane s validátory, kteří se nezaregistrují, rozhoduje Izar, ni
 
 Registrace ještě není spuštěna. [Zkontrolujte upozornění pro validátory](/staking/#validator-notice).
 
-## Frame transakce, plánované pro Bogotá {#frame-transactions}
+## Frame transakce, plánované pro Bogotu {#frame-transactions}
 
 <EipTag upgrade="bogota" id={8141} />
 
@@ -47,9 +47,9 @@ Většina účtů na Ethereu dnes při odesílání transakcí spoléhá na podp
 
 To dává vývojářům peněženek větší flexibilitu při podpoře funkcí, jako je rotace klíčů, vícenásobná schválení, dávkování akcí a placení transakčních poplatků jménem uživatelů. Poskytuje to také cestu pro účty k přijetí schémat podpisů navržených tak, aby odolávaly kvantovým útokům.
 
-Stávající peněženky a transakce se po aktivaci Bogotá nestanou automaticky kvantově odolnými. Účty se musí k této možnosti přihlásit, peněženky budou muset podporovat nový typ transakce a mechanismy migrace a aplikace, které spoléhají na původní podpis účtu, mohou vyžadovat změny. Pro širší přechod sítě viz [postkvantový plán Etherea](https://pq.ethereum.org/plan/).
+Stávající peněženky a transakce se po aktivaci Bogoty nestanou automaticky kvantově odolnými. Účty se musí k této možnosti přihlásit, peněženky budou muset podporovat nový typ transakce a mechanismy migrace a aplikace, které spoléhají na původní podpis účtu, mohou vyžadovat změny. Pro širší přechod sítě viz [postkvantový plán Etherea](https://pq.ethereum.org/plan/).
 
-## Další změny plánované pro Bogotá {#other-scheduled-changes}
+## Další změny plánované pro Bogotu {#other-scheduled-changes}
 
 Přijetí nového typu podpisu a vyřazení starého klíče jsou samostatné kroky. Původní klíč účtu lze použít v transakcích a v kontraktech, které kontrolují podpisy, a každá cesta má svůj vlastní návrh.
 
@@ -65,9 +65,9 @@ Tato změna neodstraňuje `SELFDESTRUCT`. Hlavní vývojáři [upustili od plán
 
 ## Rozhodnutí o rozsahu a testování {#scope}
 
-Starší zdroje stále popisují Hegotá jako jeden upgrade, včetně [Hegotá meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081), který předchází rozhodnutí z 29. prosince. Tam, kde se liší od [revidovaného plánu](#stages), je hovor hlavních vývojářů aktuálnější. Forkcast nyní sleduje [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) a [Bogotá](https://forkcast.org/upgrade/bogota/) jako samostatné upgrady.
+Starší zdroje stále popisují Hegotá jako jeden upgrade, včetně [Hegotá meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081), který předchází rozhodnutí z 29. prosince. Tam, kde se liší od [revidovaného plánu](#stages), je hovor hlavních vývojářů aktuálnější. Forkcast nyní sleduje [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) a [Bogotu](https://forkcast.org/upgrade/bogota/) jako samostatné upgrady.
 
-Na [hovoru All Core Devs Execution ze 17. prosince 2026](https://forkcast.org/calls/acde/251/) hlavní vývojáři naplánovali EIP-7851, EIP-8151 a EIP-8163 a odmítli většinu ostatních kandidátů, včetně návrhu na prahovou hodnotu pro sweep validátorů (EIP-8148) a dvou změn EVM z bezpečnostní kontroly Glamsterdamu (EIP-8455 a EIP-8456). O dalších ověřovatelích podpisů se stále diskutuje a nejsou ve výchozím nastavení zahrnuti. Hlavní vývojáři navrhli zmrazení specifikace Bogotá kolem workshopu ve dnech 16.–18. ledna 2027.
+Na [hovoru All Core Devs Execution ze 17. prosince 2026](https://forkcast.org/calls/acde/251/) hlavní vývojáři naplánovali EIP-7851, EIP-8151 a EIP-8163 a odmítli většinu ostatních kandidátů, včetně návrhu na prahovou hodnotu pro sweep validátorů (EIP-8148) a dvou změn EVM z bezpečnostní kontroly Glamsterdamu (EIP-8455 a EIP-8456). O dalších ověřovatelích podpisů se stále diskutuje a nejsou ve výchozím nastavení zahrnuti. Hlavní vývojáři navrhli zmrazení specifikace Bogoty kolem workshopu ve dnech 16.–18. ledna 2027.
 
 První společný devnet exekuční vrstvy a vrstvy konsensu (hegota-devnet-0) [byl spuštěn 14. prosince 2026](https://forkcast.org/calls/acdt/107/). Testuje frame transakce, registraci postkvantového klíče, úklid Beacon chainu, změnu `0x00` validátorů, EIP-7851 a EIP-8151. Druhý, [hegota-devnet-1](https://dora.hegota-devnet-1.ethpandaops.io/), byl spuštěn 29. prosince 2026. Oba byly pojmenovány před změnou plánu.
 
@@ -83,7 +83,7 @@ Fork-choice enforced inclusion lists (FOCIL, EIP-7805) byly dříve navrženy ja
 - [Technická specifikace EIP-8483](https://eips.ethereum.org/EIPS/eip-8483) — registrace postkvantového materiálu
 - [Technická specifikace EIP-8558](https://eips.ethereum.org/EIPS/eip-8558) — PQ Orbit, návrh designu pro Izar
 - [Technická specifikace EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) — Frame transakce
-- Forkcast: [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) a [Bogotá](https://forkcast.org/upgrade/bogota/) — návrhy a milníky testování pro každý upgrade
+- Forkcast: [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) a [Bogota](https://forkcast.org/upgrade/bogota/) — návrhy a milníky testování pro každý upgrade
 - [Hegotá Meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081) — rozsah původního kombinovaného upgradu
 - [Postkvantový přechod Etherea](https://pq.ethereum.org/transition/) — práce plánovaná napříč budoucími upgrady
 - [Plán vývoje Etherea](/roadmap/)

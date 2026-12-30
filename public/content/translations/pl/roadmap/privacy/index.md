@@ -47,7 +47,7 @@ Dwie aktualizacje na poziomie protokołu wspólnie rozwiązują ten problem:
 
 [**EIP-8141 (Transakcje ramowe)**](https://eips.ethereum.org/EIPS/eip-8141) wprowadza nowy typ transakcji, który dzieli transakcje na segmenty służące do walidacji podpisu i autoryzacji opłat oraz na właściwe instrukcje transakcji. Transakcje ramowe pozwalają [inteligentnym kontom](/roadmap/account-abstraction/) na definiowanie własnych schematów podpisów i używanie zewnętrznych kontraktów do pokrywania opłat za gaz. Surowe zasady piaskownicy (sandboxing) w mempoolu zapobiegają otwarciu sieci na ataki typu odmowa usługi (DoS) przez te transakcje.
 
-Transakcje ramowe są zaplanowane w [planowanej aktualizacji Bogotá](/roadmap/hegota/#frame-transactions), po nadchodzącej aktualizacji [Glamsterdam](/roadmap/glamsterdam/). Transakcje ramowe mogłyby również pozwolić kontom na weryfikację [podpisów odpornych na ataki kwantowe](/roadmap/security/quantum-resistance/#protecting-accounts). Sama zmiana sposobu autoryzacji płatności nie ukrywa nadawcy ani kwoty.
+Transakcje ramowe są zaplanowane w [planowanej aktualizacji Bogota](/roadmap/hegota/#frame-transactions), po nadchodzącej aktualizacji [Glamsterdam](/roadmap/glamsterdam/). Transakcje ramowe mogłyby również pozwolić kontom na weryfikację [podpisów odpornych na ataki kwantowe](/roadmap/security/quantum-resistance/#protecting-accounts). Sama zmiana sposobu autoryzacji płatności nie ukrywa nadawcy ani kwoty.
 
 <ExpandableCard title="W jaki sposób transakcje ramowe (EIP-8141) zapewniają prywatność?" eventCategory="/roadmap/privacy" eventName="clicked how do frame transactions enable privacy?">
 
@@ -113,7 +113,7 @@ Kierunek rozwoju prywatności w Ethereum jest kształtowany przez porozumienie w
 
 Badania i rozwój w zakresie prywatności w Ethereum obejmują dziesiątki zespołów w całym ekosystemie. Prace postępują nad aktualizacjami protokołu, rozwiązaniami warstwy dostępu, infrastrukturą tożsamości i narzędziami uwzględniającymi zgodność z przepisami.
 
-**Aktualizacje protokołu**: EIP-8141 (Transakcje ramowe) jest zaplanowany dla [planowanej aktualizacji Bogotá](/roadmap/hegota/#frame-transactions), po [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) został odrzucony dla Hegotá w grudniu 2026 r. EIP-8250 (Kluczowane nonce) jest w aktywnym rozwoju, a EIP-8182 (Osłonięte pule na poziomie protokołu) to otwarta propozycja. Równolegle dojrzewają badania nad koprocesorami FHE, aby umożliwić wielostronne szyfrowane inteligentne kontrakty.
+**Aktualizacje protokołu**: EIP-8141 (Transakcje ramowe) jest zaplanowany dla [planowanej aktualizacji Bogota](/roadmap/hegota/#frame-transactions), po [Glamsterdam](/roadmap/glamsterdam/). EIP-7805 (FOCIL) został odrzucony dla Hegotá w grudniu 2026 r. EIP-8250 (Kluczowane nonce) jest w aktywnym rozwoju, a EIP-8182 (Osłonięte pule na poziomie protokołu) to otwarta propozycja. Równolegle dojrzewają badania nad koprocesorami FHE, aby umożliwić wielostronne szyfrowane inteligentne kontrakty.
 
 **Warstwa dostępu**: Badania nad PIR postępują, a aktywne implementacje, takie jak [Raven](https://github.com/hisoka-io/raven), są testowane przez zespoły infrastrukturalne. Zestaw SDK portfela Kohaku jest w fazie rozwoju jako referencyjne rozwiązanie open-source dla portfeli chroniących prywatność.
 

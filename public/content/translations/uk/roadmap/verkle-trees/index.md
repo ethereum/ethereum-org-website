@@ -58,14 +58,14 @@ summaryPoints:
 
 Перехід на нове дерево означає перетворення всього існуючого стану Етеріуму. [EIP-8347](https://eips.ethereum.org/EIPS/eip-8347) пропонує офлайн-міграцію: клієнти перетворюють стан у фіналізованому опорному блоці на нове дерево, а потім наздоганяють, відтворюючи зміни, записані в списках доступу на рівні блоку ([EIP-7928](https://eips.ethereum.org/EIPS/eip-7928)). Подальше оновлення мережі потім перемкне корінь стану з поточного дерева на бінарне дерево.
 
-Для цього перемикання не заплановано жодного оновлення мережі. Пропозиція щодо дерева стану не вказана в [мета-EIP Hegotá](https://eips.ethereum.org/EIPS/eip-8081).
+Для цього перемикання не заплановано жодного оновлення мережі. Пропозиція щодо дерева стану не вказана в [мета-EIP Геготи](https://eips.ethereum.org/EIPS/eip-8081).
 
 ## Додаткові матеріали {#further-reading}
 
 - [EIP-8297: Розділене бінарне дерево](https://eips.ethereum.org/EIPS/eip-8297)
 - [EIP-8347: Офлайн-міграція стану до PBT](https://eips.ethereum.org/EIPS/eip-8347)
 - [EIP-7864: Стан Етеріуму з використанням уніфікованого бінарного дерева](https://eips.ethereum.org/EIPS/eip-7864)
-- [Як Hegotá може вплинути на дорожню карту стану](https://ethresear.ch/t/how-hegota-can-influence-the-state-roadmap/25895)
+- [Як Гегота може вплинути на дорожню карту стану](https://ethresear.ch/t/how-hegota-can-influence-the-state-roadmap/25895)
 - [Майбутнє стану Етеріуму](https://blog.ethereum.org/2025/12/16/future-of-state)
 - [«Завершення кола: перехід від дерев Веркла до бінарних дерев в Етеріумі» від Гійома Балле на EthCC[8]](https://ethcc.io/archives/completing-the-circle-transitioning-from-verkle-to-binary-trees-in-ethereum)
 

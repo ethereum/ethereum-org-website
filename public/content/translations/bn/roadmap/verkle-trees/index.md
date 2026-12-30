@@ -58,14 +58,14 @@ summaryPoints:
 
 একটি নতুন ট্রিতে যাওয়ার অর্থ হলো ইথেরিয়ামের সমস্ত বিদ্যমান স্টেট রূপান্তর করা। [EIP-8347](https://eips.ethereum.org/EIPS/eip-8347) একটি অফলাইন মাইগ্রেশনের প্রস্তাব করে: ক্লায়েন্টরা একটি চূড়ান্তকৃত অ্যাঙ্কর ব্লকে স্টেটটিকে নতুন ট্রিতে রূপান্তর করে, তারপর ব্লক-লেভেল অ্যাক্সেস লিস্টে ([EIP-7928](https://eips.ethereum.org/EIPS/eip-7928)) রেকর্ড করা পরিবর্তনগুলো রিপ্লে করে ক্যাচ আপ করে। পরবর্তী একটি নেটওয়ার্ক আপগ্রেড তখন স্টেট রুটটিকে বর্তমান ট্রাই থেকে বাইনারি ট্রিতে স্যুইচ করবে।
 
-এই স্যুইচের জন্য কোনো নেটওয়ার্ক আপগ্রেড নির্ধারণ করা হয়নি। স্টেট-ট্রি প্রস্তাবটি [Hegotá meta EIP](https://eips.ethereum.org/EIPS/eip-8081)-এ তালিকাভুক্ত নয়।
+এই স্যুইচের জন্য কোনো নেটওয়ার্ক আপগ্রেড নির্ধারণ করা হয়নি। স্টেট-ট্রি প্রস্তাবটি [হেগোটা meta EIP](https://eips.ethereum.org/EIPS/eip-8081)-এ তালিকাভুক্ত নয়।
 
 ## আরও পড়ুন {#further-reading}
 
 - [EIP-8297: পার্টিশনড বাইনারি ট্রি](https://eips.ethereum.org/EIPS/eip-8297)
 - [EIP-8347: PBT-তে অফলাইন স্টেট মাইগ্রেশন](https://eips.ethereum.org/EIPS/eip-8347)
 - [EIP-7864: একটি ইউনিফাইড বাইনারি ট্রি ব্যবহার করে ইথেরিয়াম স্টেট](https://eips.ethereum.org/EIPS/eip-7864)
-- [কীভাবে Hegotá স্টেট রোডম্যাপকে প্রভাবিত করতে পারে](https://ethresear.ch/t/how-hegota-can-influence-the-state-roadmap/25895)
+- [কীভাবে হেগোটা স্টেট রোডম্যাপকে প্রভাবিত করতে পারে](https://ethresear.ch/t/how-hegota-can-influence-the-state-roadmap/25895)
 - [ইথেরিয়ামের স্টেটের ভবিষ্যৎ](https://blog.ethereum.org/2025/12/16/future-of-state)
 - [EthCC[8]-এ গুইলাউম ব্যালেটের "Completing the Circle: Transitioning from Verkle to Binary Trees in Ethereum"](https://ethcc.io/archives/completing-the-circle-transitioning-from-verkle-to-binary-trees-in-ethereum)
 

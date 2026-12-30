@@ -81,7 +81,7 @@ Ethereum, herhangi birindeki bir hatanın verebileceği zararı sınırlamaya ya
 Yapay zeka dayanıklılığı, zaman çizelgesini [kuantum güvenli kriptografiye geçiş](/roadmap/security/quantum-resistance/#timeline) ile paylaşır. Bunlar ağ için hedeflerdir, cüzdan kullanıcıları için taahhütler veya son tarihler değildir ve değişebilirler.
 
 - **Heze, ardından Izar (tarihler belirsiz):** Heze ve bir yürütme katmanı eşlikçisi, doğrulayıcıların kuantum dirençli anahtarlar kaydetmesine olanak tanır. Izar'ın doğrulayıcıları bunlara geçirmesi planlanıyor&#x2060;<sup>[[11]](#further-reading)</sup>
-- **Bogotá (çalışma hedefi: 2027'nin ilk çeyreğinin sonu veya ikinci çeyreğinin başı):** bu yükseltmenin hesapların kuantum dirençli imzalara geçmesine olanak tanıması planlanıyor. Çekirdek geliştiriciler bu hedefi 29 Aralık 2026'da korudu, ancak bu onaylanmış bir tarih değil&#x2060;<sup>[[11]](#further-reading)</sup>
+- **Bogota (çalışma hedefi: 2027'nin ilk çeyreğinin sonu veya ikinci çeyreğinin başı):** bu yükseltmenin hesapların kuantum dirençli imzalara geçmesine olanak tanıması planlanıyor. Çekirdek geliştiriciler bu hedefi 29 Aralık 2026'da korudu, ancak bu onaylanmış bir tarih değil&#x2060;<sup>[[11]](#further-reading)</sup>
 - **2027'nin ilk yarısı (Ethlabs'in hedefi):** Ethlabs'in 8 Aralık 2026'da post-kuantum, yapay zeka dirençli bir Ethereum temel katmanı için belirlediği hedef. Bu, o zamana kadar her cüzdanın, uygulamanın ve katman 2 ağının geçmiş olacağı anlamına gelmez&#x2060;<sup>[[8]](#further-reading)</sup>
 
 <LinkWithArrow href="https://pq.ethereum.org/plan/">Ethereum'un post-kuantum planı hakkındaki en son gelişmeleri görün</LinkWithArrow>

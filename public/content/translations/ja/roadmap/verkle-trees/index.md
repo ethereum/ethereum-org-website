@@ -58,14 +58,14 @@ summaryPoints:
 
 新しいツリーへの移行は、イーサリアムの既存の状態をすべて変換することを意味します。[EIP-8347](https://eips.ethereum.org/EIPS/eip-8347)はオフライン・マイグレーションを提案しています。クライアントは、ファイナライズ済みのアンカー・ブロックでの状態を新しいツリーに変換し、ブロック・レベルのアクセス・リスト([EIP-7928](https://eips.ethereum.org/EIPS/eip-7928))に記録された変更をリプレイすることで追いつきます。その後のネットワーク・アップグレードで、状態ルートが現在のトライからバイナリ・ツリーに切り替えられます。
 
-この切り替えのためのネットワーク・アップグレードは予定されていません。状態ツリーの提案は、[HegotáメタEIP](https://eips.ethereum.org/EIPS/eip-8081)にはリストされていません。
+この切り替えのためのネットワーク・アップグレードは予定されていません。状態ツリーの提案は、[ヘゴタのメタEIP](https://eips.ethereum.org/EIPS/eip-8081)にはリストされていません。
 
 ## 参考文献 {#further-reading}
 
 - [EIP-8297: パーティション化されたバイナリ・ツリー](https://eips.ethereum.org/EIPS/eip-8297)
 - [EIP-8347: PBTへのオフライン状態マイグレーション](https://eips.ethereum.org/EIPS/eip-8347)
 - [EIP-7864: 統合されたバイナリ・ツリーを使用したイーサリアムの状態](https://eips.ethereum.org/EIPS/eip-7864)
-- [Hegotáが状態ロードマップに与える影響](https://ethresear.ch/t/how-hegota-can-influence-the-state-roadmap/25895)
+- [ヘゴタが状態ロードマップに与える影響](https://ethresear.ch/t/how-hegota-can-influence-the-state-roadmap/25895)
 - [イーサリアムの状態の未来](https://blog.ethereum.org/2025/12/16/future-of-state)
 - [EthCC[8]でのGuillaume Balletによる「Completing the Circle: Transitioning from Verkle to Binary Trees in Ethereum」](https://ethcc.io/archives/completing-the-circle-transitioning-from-verkle-to-binary-trees-in-ethereum)
 

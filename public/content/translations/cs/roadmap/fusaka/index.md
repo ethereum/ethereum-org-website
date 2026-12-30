@@ -1,6 +1,6 @@
 ---
 title: "Fusaka 🦓"
-metaTitle: Fulu-Osaka (Fusaka)
+metaTitle: Fulu-Ósaka (Fusaka)
 description: "Fusaka byla spuštěna 3. prosince 2025. Zjistěte, co tato aktualizace Etherea změnila, včetně PeerDAS, který škáluje bloby pro levnější transakce na vrstvě 2 (L2)."
 lang: cs
 template: upgrade
@@ -9,7 +9,7 @@ authors: ["Nixo", "Mario Havel"]
 
 **Vysoce očekávaná aktualizace Etherea Fusaka byla spuštěna 3. prosince 2025**
 
-Aktualizace sítě Fusaka následuje po aktualizaci [Pectra](/roadmap/pectra/), přináší další nové funkce a zlepšuje uživatelský zážitek pro každého uživatele a vývojáře [Etherea](/). Název se skládá z aktualizace exekuční vrstvy Osaka a verze vrstvy konsensu pojmenované po hvězdě Fulu. Obě části Etherea získávají aktualizaci, která posouvá škálování, bezpečnost a uživatelský zážitek Etherea do budoucnosti.
+Aktualizace sítě Fusaka následuje po aktualizaci [Pectra](/roadmap/pectra/), přináší další nové funkce a zlepšuje uživatelský zážitek pro každého uživatele a vývojáře [Etherea](/). Název se skládá z aktualizace exekuční vrstvy Ósaka a verze vrstvy konsensu pojmenované po hvězdě Fulu. Obě části Etherea získávají aktualizaci, která posouvá škálování, bezpečnost a uživatelský zážitek Etherea do budoucnosti.
 
 <Alert variant="update">
 <AlertContent>

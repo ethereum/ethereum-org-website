@@ -1,20 +1,20 @@
 ---
 title: "Hegotá: od jednej aktualizacji do kilku"
-metaTitle: "Hegotá: zrewidowany plan Heze, Izar i Bogotá"
-description: "Hegotá była pierwotnym planem pojedynczej aktualizacji Ethereum łączącej Heze i Bogotá. Zobacz, dlaczego główni deweloperzy rozdzielili prace i co mają przynieść Heze, Izar i Bogotá."
+metaTitle: "Hegotá: zrewidowany plan Heze, Izar i Bogoty"
+description: "Hegotá była pierwotnym planem pojedynczej aktualizacji Ethereum łączącej Heze i Bogotę. Zobacz, dlaczego główni deweloperzy rozdzielili prace i co mają przynieść Heze, Izar i Bogota."
 lang: pl
 template: upgrade
 ---
 
-Hegotá była pierwotnie planowana jako pojedyncza aktualizacja sieci [Ethereum](/), łącząca Heze i Bogotá. 29 grudnia 2026 r. główni deweloperzy [zgodzili się oddzielić rejestrację kluczy walidatorów od transakcji ramowych](https://forkcast.org/calls/acde/252/), aby walidatorzy mogli przejść jako pierwsi. Zrewidowany plan składa się z Heze i towarzyszącej jej aktualizacji warstwy wykonawczej, po których nastąpi Izar, a później Bogotá.
+Hegotá była pierwotnie planowana jako pojedyncza aktualizacja sieci [Ethereum](/), łącząca Heze i Bogotę. 29 grudnia 2026 r. główni deweloperzy [zgodzili się oddzielić rejestrację kluczy walidatorów od transakcji ramowych](https://forkcast.org/calls/acde/252/), aby walidatorzy mogli przejść jako pierwsi. Zrewidowany plan składa się z Heze i towarzyszącej jej aktualizacji warstwy wykonawczej, po których nastąpi Izar, a później Bogota.
 
-Nazwa „Hegotá” łączyła „Heze” (aktualizacja warstwy konsensusu, nazwana na cześć gwiazdy) i „Bogotá” (aktualizacja warstwy wykonawczej, nazwana na cześć poprzedniej lokalizacji Devcon). Obecnie opisuje ona pierwotny plan, a nie nadchodzącą aktywację w sieci. Wszystkie te aktualizacje nastąpią po [Glamsterdam](/roadmap/glamsterdam/), która jest zaplanowana dla sieci głównej na 26 stycznia 2027 r.
+Nazwa „Hegotá” łączyła „Heze” (aktualizacja warstwy konsensusu, nazwana na cześć gwiazdy) i „Bogota” (aktualizacja warstwy wykonawczej, nazwana na cześć poprzedniej lokalizacji Devcon). Obecnie opisuje ona pierwotny plan, a nie nadchodzącą aktywację w sieci. Wszystkie te aktualizacje nastąpią po [Glamsterdam](/roadmap/glamsterdam/), która jest zaplanowana dla sieci głównej na 26 stycznia 2027 r.
 
 ## Zrewidowany plan {#stages}
 
 1. **Heze, z towarzyszącą aktualizacją warstwy wykonawczej**: pozwala walidatorom i budowniczym bloków [zarejestrować klucze postkwantowe](#heze). Towarzyszące rozwidlenie nie ma jeszcze nazwy. Nie ustalono daty dla sieci głównej: [Forkcast](https://forkcast.org/upgrade/heze/) przewiduje pierwszy kwartał 2027 r. jako szacunek roboczy, a nie decyzję.
 2. **Izar**: [przenosi walidatorów na podpisy postkwantowe](/roadmap/security/quantum-resistance/#timeline) za pomocą tymczasowego projektu o nazwie PQ Orbit. Prawdopodobnie zmieni tylko warstwę konsensusu. Nie ustalono daty dla sieci głównej: [Forkcast](https://forkcast.org/upgrade/izar/) również przewiduje pierwszy kwartał 2027 r., po Heze, jako szacunek roboczy.
-3. **Bogotá**: wprowadza [transakcje ramowe](#frame-transactions) i powiązane zmiany kont do warstwy wykonawczej. Podczas spotkania 29 grudnia główni deweloperzy utrzymali roboczy cel na koniec pierwszego lub początek drugiego kwartału 2027 r. Nie jest to potwierdzona data. Oczekuje się pasującej aktualizacji warstwy konsensusu, ale jej nazwa i zawartość nie są jeszcze ustalone.
+3. **Bogota**: wprowadza [transakcje ramowe](#frame-transactions) i powiązane zmiany kont do warstwy wykonawczej. Podczas spotkania 29 grudnia główni deweloperzy utrzymali roboczy cel na koniec pierwszego lub początek drugiego kwartału 2027 r. Nie jest to potwierdzona data. Oczekuje się pasującej aktualizacji warstwy konsensusu, ale jej nazwa i zawartość nie są jeszcze ustalone.
 
 ## Zmiany planowane dla Heze i jej towarzysza {#heze}
 
@@ -37,7 +37,7 @@ O tym, co stanie się z walidatorami, którzy się nie zarejestrują, decyduje I
 
 Rejestracja nie jest jeszcze aktywna. [Sprawdź powiadomienie dla walidatorów](/staking/#validator-notice).
 
-## Transakcje ramowe, planowane w aktualizacji Bogotá {#frame-transactions}
+## Transakcje ramowe, planowane w aktualizacji Bogota {#frame-transactions}
 
 <EipTag upgrade="bogota" id={8141} />
 
@@ -47,9 +47,9 @@ Większość kont Ethereum opiera się obecnie na podpisie z pojedynczego klucza
 
 Daje to deweloperom portfeli większą elastyczność w obsłudze funkcji takich jak rotacja kluczy, wielokrotne zatwierdzenia, wsadowanie działań i płacenie opłat transakcyjnych w imieniu użytkowników. Zapewnia to również ścieżkę dla kont do przyjęcia schematów podpisów zaprojektowanych tak, aby były odporne na ataki kwantowe.
 
-Istniejące portfele i transakcje nie stają się automatycznie odporne na ataki kwantowe, gdy Bogotá zostanie aktywowana. Konta muszą wyrazić na to zgodę, portfele będą musiały obsługiwać nowy typ transakcji i mechanizmy migracji, a aplikacje opierające się na oryginalnym podpisie konta mogą wymagać zmian. Aby dowiedzieć się więcej o szerszym przejściu sieci, zobacz [plan postkwantowy Ethereum](https://pq.ethereum.org/plan/).
+Istniejące portfele i transakcje nie stają się automatycznie odporne na ataki kwantowe, gdy Bogota zostanie aktywowana. Konta muszą wyrazić na to zgodę, portfele będą musiały obsługiwać nowy typ transakcji i mechanizmy migracji, a aplikacje opierające się na oryginalnym podpisie konta mogą wymagać zmian. Aby dowiedzieć się więcej o szerszym przejściu sieci, zobacz [plan postkwantowy Ethereum](https://pq.ethereum.org/plan/).
 
-## Inne zmiany planowane w aktualizacji Bogotá {#other-scheduled-changes}
+## Inne zmiany planowane w aktualizacji Bogota {#other-scheduled-changes}
 
 Przyjęcie nowego typu podpisu i wycofanie starego klucza to osobne kroki. Oryginalny klucz konta może być używany w transakcjach i w kontraktach sprawdzających podpisy, a każda z tych ścieżek ma własną propozycję.
 
@@ -65,9 +65,9 @@ Ta zmiana nie usuwa `SELFDESTRUCT`. Główni deweloperzy [porzucili plan jego de
 
 ## Decyzje dotyczące zakresu i testy {#scope}
 
-Starsze źródła nadal opisują Hegotá jako jedną aktualizację, w tym [Hegotá meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081), który poprzedza decyzję z 29 grudnia. Tam, gdzie różnią się one od [zrewidowanego planu](#stages), spotkanie głównych deweloperów jest nowsze. Forkcast śledzi teraz [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) i [Bogotá](https://forkcast.org/upgrade/bogota/) jako osobne aktualizacje.
+Starsze źródła nadal opisują Hegotá jako jedną aktualizację, w tym [Hegotá meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081), który poprzedza decyzję z 29 grudnia. Tam, gdzie różnią się one od [zrewidowanego planu](#stages), spotkanie głównych deweloperów jest nowsze. Forkcast śledzi teraz [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) i [Bogotę](https://forkcast.org/upgrade/bogota/) jako osobne aktualizacje.
 
-Podczas [spotkania All Core Devs Execution 17 grudnia 2026 r.](https://forkcast.org/calls/acde/251/), główni deweloperzy zaplanowali EIP-7851, EIP-8151 i EIP-8163 oraz odrzucili większość innych kandydatów, w tym propozycję progu wymiatania walidatora (EIP-8148) i dwie zmiany EVM z przeglądu bezpieczeństwa Glamsterdam (EIP-8455 i EIP-8456). Dodatkowe weryfikatory podpisów są nadal omawiane i nie są domyślnie uwzględniane. Główni deweloperzy zaproponowali zamrożenie specyfikacji Bogotá w okolicach warsztatów w dniach 16–18 stycznia 2027 r.
+Podczas [spotkania All Core Devs Execution 17 grudnia 2026 r.](https://forkcast.org/calls/acde/251/), główni deweloperzy zaplanowali EIP-7851, EIP-8151 i EIP-8163 oraz odrzucili większość innych kandydatów, w tym propozycję progu wymiatania walidatora (EIP-8148) i dwie zmiany EVM z przeglądu bezpieczeństwa Glamsterdam (EIP-8455 i EIP-8456). Dodatkowe weryfikatory podpisów są nadal omawiane i nie są domyślnie uwzględniane. Główni deweloperzy zaproponowali zamrożenie specyfikacji Bogoty w okolicach warsztatów w dniach 16–18 stycznia 2027 r.
 
 Pierwsza wspólna sieć deweloperska warstwy wykonawczej i warstwy konsensusu (hegota-devnet-0) [została uruchomiona 14 grudnia 2026 r.](https://forkcast.org/calls/acdt/107/). Testuje ona transakcje ramowe, rejestrację klucza postkwantowego, oczyszczanie Beacon Chain, zmianę walidatora `0x00`, EIP-7851 i EIP-8151. Druga, [hegota-devnet-1](https://dora.hegota-devnet-1.ethpandaops.io/), została uruchomiona 29 grudnia 2026 r. Obie zostały nazwane przed zmianą planu.
 
@@ -83,7 +83,7 @@ Wymuszone przez wybór rozwidlenia listy włączeń (FOCIL, EIP-7805) były wcze
 - [Specyfikacja techniczna EIP-8483](https://eips.ethereum.org/EIPS/eip-8483) — rejestracja materiału postkwantowego
 - [Specyfikacja techniczna EIP-8558](https://eips.ethereum.org/EIPS/eip-8558) — PQ Orbit, projekt dla Izar
 - [Specyfikacja techniczna EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) — transakcje ramowe
-- Forkcast: [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) i [Bogotá](https://forkcast.org/upgrade/bogota/) — propozycje i kamienie milowe testów dla każdej aktualizacji
+- Forkcast: [Heze](https://forkcast.org/upgrade/heze/), [Izar](https://forkcast.org/upgrade/izar/) i [Bogota](https://forkcast.org/upgrade/bogota/) — propozycje i kamienie milowe testów dla każdej aktualizacji
 - [Hegotá Meta EIP (EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081) — zakres pierwotnej połączonej aktualizacji
 - [Postkwantowe przejście Ethereum](https://pq.ethereum.org/transition/) — prace zaplanowane w ramach przyszłych aktualizacji
 - [Mapa drogowa Ethereum](/roadmap/)

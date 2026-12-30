@@ -61,7 +61,7 @@ Kwa sasa, mikoba ya mkataba mahiri ni changamoto kutekeleza kwani inategemea msi
 
 [EIP-7702](/roadmap/pectra/7702/) ilianza kutumika pamoja na uboreshaji wa Pectra mnamo Mei 7, 2025, na kuruhusu EOAs zilizopo kutumia msimbo wa mkataba mahiri. EIP-4337 imepitishwa kwa upana; [dashibodi ya upitishaji wa ERC-4337](https://www.bundlebear.com/erc4337-overview/all) hufuatilia matumizi ya sasa.
 
-Hatua inayofuata ni [miamala ya fremu](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), ambayo huruhusu akaunti kujiamulia yenyewe kile kinachohesabiwa kama muamala halali na jinsi gesi yake inavyolipwa. Miamala ya fremu kwa sasa imeratibiwa kwa ajili ya uboreshaji uliopangwa wa Bogotá, ambao hauna tarehe iliyothibitishwa ya uanzishaji.
+Hatua inayofuata ni [miamala ya fremu](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), ambayo huruhusu akaunti kujiamulia yenyewe kile kinachohesabiwa kama muamala halali na jinsi gesi yake inavyolipwa. Miamala ya fremu kwa sasa imeratibiwa kwa ajili ya uboreshaji uliopangwa wa Bogota, ambao hauna tarehe iliyothibitishwa ya uanzishaji.
 
 ## Usomaji zaidi {#further-reading}
 
