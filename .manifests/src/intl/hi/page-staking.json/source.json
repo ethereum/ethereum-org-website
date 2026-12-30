@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-staking.json",
-  "generatedAt": "2026-12-01T04:26:31.119Z",
-  "rootHash": "d3b32613e67b",
+  "generatedAt": "2026-12-30T14:32:30.775Z",
+  "rootHash": "f57056aabcfc",
   "tree": {
-    "contentHash": "3e89cedde570",
-    "anchorHash": "2973e9da53e7",
+    "contentHash": "f7b4771f5d4d",
+    "anchorHash": "2bad092dac39",
     "children": {
       "comp-withdrawal-comparison-current-title": {
         "contentHash": "defd0a79e6f8",
@@ -204,6 +204,157 @@
       },
       "page-staking-learn-more-pools": {
         "contentHash": "6a3cfe773397",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-staking-validator-notice-title": {
+        "contentHash": "f6bba8ae7dc3",
+        "anchorHash": "7da719912f77",
+        "children": {
+          "prose:1": {
+            "contentHash": "9f3f26930f17",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "8d77432cd929"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0"
+        ]
+      },
+      "page-staking-validator-notice-slashing-pause": {
+        "contentHash": "e0f2d320408b",
+        "anchorHash": "a131991cb067",
+        "children": {
+          "prose:2": {
+            "contentHash": "bc2c59d75481",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "7969757d3937"
+          },
+          "prose:3": {
+            "contentHash": "6e9fae130927",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:1": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "73f89ea941b1"
+          },
+          "prose:4": {
+            "contentHash": "868535f517d9",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:2",
+          "icu:0",
+          "prose:3",
+          "icu:1",
+          "prose:4"
+        ]
+      },
+      "page-staking-validator-notice-glamsterdam": {
+        "contentHash": "db32313e7332",
+        "anchorHash": "a131991cb067",
+        "children": {
+          "prose:2": {
+            "contentHash": "bc2c59d75481",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "7969757d3937"
+          },
+          "prose:3": {
+            "contentHash": "e85fbca08756",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:1": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "73f89ea941b1"
+          },
+          "prose:4": {
+            "contentHash": "868535f517d9",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:2",
+          "icu:0",
+          "prose:3",
+          "icu:1",
+          "prose:4"
+        ]
+      },
+      "page-staking-validator-notice-not-live": {
+        "contentHash": "e5e948595ae1",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "e1c5539dae5e",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-staking-validator-notice-credentials": {
+        "contentHash": "32e03fa8ad7b",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "f7120f8b3573",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-staking-validator-notice-one-machine": {
+        "contentHash": "d92993082721",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "d832c409aa34",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-staking-validator-notice-scams": {
+        "contentHash": "c0381d170b45",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "e70169be3e7a",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-staking-validator-notice-holders": {
+        "contentHash": "1db722d566f6",
+        "anchorHash": "966317107b53",
+        "children": {
+          "prose:1": {
+            "contentHash": "907522f41c48",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "73f89ea941b1"
+          },
+          "prose:2": {
+            "contentHash": "03af8a628309",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0",
+          "prose:2"
+        ]
+      },
+      "page-staking-validator-notice-link": {
+        "contentHash": "b3f093cb93de",
         "anchorHash": "e3b0c44298fc"
       },
       "page-staking-section-what-title": {
@@ -1333,6 +1484,15 @@
       "page-staking-more-on-pools",
       "page-staking-more-on-cex",
       "page-staking-learn-more-pools",
+      "page-staking-validator-notice-title",
+      "page-staking-validator-notice-slashing-pause",
+      "page-staking-validator-notice-glamsterdam",
+      "page-staking-validator-notice-not-live",
+      "page-staking-validator-notice-credentials",
+      "page-staking-validator-notice-one-machine",
+      "page-staking-validator-notice-scams",
+      "page-staking-validator-notice-holders",
+      "page-staking-validator-notice-link",
       "page-staking-section-what-title",
       "page-staking-section-what-p1",
       "page-staking-section-what-p2",
@@ -1573,5 +1733,5 @@
       "page-staking-network-testnet"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "20e8450d9adf21c429993ad2aae9a67c24741bf1"
 }
