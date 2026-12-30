@@ -115,6 +115,21 @@ test.describe("fetchL2beat", () => {
     await expect(fetchL2beat()).rejects.toThrow("no data for: starknet")
   })
 
+  test("throws when a listed network has an incomplete breakdown", async () => {
+    const rest = LISTED.filter(({ id }) => id !== "starknet")
+    const starknet = project("starknet", "layer2", 10)
+    for (const breakdown of [
+      undefined,
+      {},
+      { stablecoin: 5 },
+      { total: "10", stablecoin: 5 },
+      { total: 10 },
+    ]) {
+      respondWith([...rest, { ...starknet, tvs: { breakdown } }])
+      await expect(fetchL2beat()).rejects.toThrow("no data for: starknet")
+    }
+  })
+
   // Read as text: networks.ts imports logo images, which don't resolve in Node
   test("the fetcher id lists match networks.ts", () => {
     const source = readFileSync("src/data/networks/networks.ts", "utf-8")
@@ -137,12 +152,29 @@ test.describe("fetchL2beatActivity", () => {
     expect(result).toMatchObject({ value: 200 })
   })
 
-  test("throws on an error status, no data or a renamed field", async () => {
+  test("throws on an error status", async () => {
     respondWith({ error: "gone" }, 410)
     await expect(fetchL2beatActivity()).rejects.toThrow("410")
-    respondWith([])
-    await expect(fetchL2beatActivity()).rejects.toThrow("no uopsCount")
-    respondWith([{ timestamp: 1 }, { timestamp: 2 }, { timestamp: 3 }])
-    await expect(fetchL2beatActivity()).rejects.toThrow("no uopsCount")
+  })
+
+  test("throws on a truncated response", async () => {
+    for (const length of [0, 2, 30]) {
+      respondWith(points(Array(length).fill(200)))
+      await expect(fetchL2beatActivity()).rejects.toThrow("lacks 30 full days")
+    }
+  })
+
+  test("throws when a daily count is missing or not a number", async () => {
+    for (const uopsCount of [undefined, null, "200"]) {
+      const response: unknown[] = points(Array(31).fill(200))
+      response[10] = { timestamp: 10, txCount: 1, uopsCount }
+      respondWith(response)
+      await expect(fetchL2beatActivity()).rejects.toThrow("lacks 30 full days")
+    }
+  })
+
+  test("throws when every daily count is zero", async () => {
+    respondWith(points(Array(31).fill(0)))
+    await expect(fetchL2beatActivity()).rejects.toThrow("only zero")
   })
 })

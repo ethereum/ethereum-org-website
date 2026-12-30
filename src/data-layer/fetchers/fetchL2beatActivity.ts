@@ -25,11 +25,20 @@ export async function fetchL2beatActivity(): Promise<MetricReturnData> {
   const points: ActivityPoint[] = await response.json()
   // The last day can be partial while some projects are still syncing
   const days = points.slice(-DAYS - 1, -1)
-  const value =
-    days.reduce((sum, { uopsCount }) => sum + uopsCount, 0) / days.length
+
+  if (
+    days.length < DAYS ||
+    !days.every(({ uopsCount }) => Number.isFinite(uopsCount))
+  ) {
+    throw new Error(
+      `ETHBEAT activity response lacks ${DAYS} full days of uopsCount data`
+    )
+  }
+
+  const value = days.reduce((sum, { uopsCount }) => sum + uopsCount, 0) / DAYS
 
   if (!value) {
-    throw new Error("ETHBEAT activity response has no uopsCount data")
+    throw new Error("ETHBEAT activity response has only zero uopsCount values")
   }
 
   return { value, timestamp: Date.now() }

@@ -11,7 +11,7 @@ type EthbeatProject = {
   layer?: "layer2" | "layer3" | null
   stage: string
   risks: { name: string; sentiment: string }[]
-  tvs: { breakdown: { total: number; stablecoin: number } } | null
+  tvs: { breakdown?: { total?: number; stablecoin?: number } } | null
 }
 
 /**
@@ -39,7 +39,13 @@ export async function fetchL2beat(): Promise<L2beatData> {
   // Fail so the last good blob survives, rather than list a network at $0
   const missing = LAYER2_L2BEAT_IDS.filter(
     (listed) =>
-      !data.some(({ id, layer, tvs }) => id === listed && layer && tvs)
+      !data.some(
+        ({ id, layer, tvs }) =>
+          id === listed &&
+          layer &&
+          Number.isFinite(tvs?.breakdown?.total) &&
+          Number.isFinite(tvs?.breakdown?.stablecoin)
+      )
   )
   if (missing.length) {
     throw new Error(`ETHBEAT API has no data for: ${missing.join(", ")}`)
@@ -55,8 +61,8 @@ export async function fetchL2beat(): Promise<L2beatData> {
       // null means ETHBEAT has no value for the project
       tvs: {
         breakdown: {
-          total: tvs?.breakdown.total ?? 0,
-          stablecoin: tvs?.breakdown.stablecoin ?? 0,
+          total: tvs?.breakdown?.total ?? 0,
+          stablecoin: tvs?.breakdown?.stablecoin ?? 0,
         },
       },
       risks: risks.map(({ name, sentiment }) => ({ name, sentiment })),
