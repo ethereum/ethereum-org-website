@@ -63,7 +63,7 @@ The account assumption changes too. Do not design new apps as if every user acco
 
 ## What is next {#whats-next}
 
-Ethereum's next named upgrade is Glamsterdam, with Block-level Access Lists (BALs) and enshrined proposer-builder separation (ePBS) as headline items. Together they lay the groundwork for safely increasing layer 1 capacity. Glamsterdam is live on Sepolia, and the [Ethereum Foundation has announced](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule) that Hoodi will activate on December 15, 2026 at 19:12:24 UTC with a 200 million block gas limit. Core developers have tentatively set Mainnet activation for January 26, 2027, and its gas limit has not been announced. After Glamsterdam, [Hegotá](https://forkcast.org/upgrade/hegota/) is planned to follow, with Frame Transactions (EIP-8141) as its headline feature. Fork-choice enforced Inclusion Lists (FOCIL) were first selected as Hegotá's headliner, but core developers [declined FOCIL for Hegotá in December 2026](https://forkcast.org/calls/acdc/193/).
+Ethereum's next named upgrade is Glamsterdam, with Block-level Access Lists (BALs) and enshrined proposer-builder separation (ePBS) as headline items. Together they lay the groundwork for safely increasing layer 1 capacity. Glamsterdam is live on the Sepolia and Hoodi testnets, and [Mainnet activation is scheduled for January 26, 2027](/roadmap/glamsterdam/). Frame Transactions (EIP-8141) are scheduled for the [planned Bogotá upgrade](/roadmap/hegota/), which was originally part of a combined upgrade called Hegotá. Fork-choice enforced Inclusion Lists (FOCIL) were first selected as Hegotá's headliner, but core developers [declined FOCIL for Hegotá in December 2026](https://forkcast.org/calls/acdc/193/).
 
 For builders, the items worth tracking are more L1 capacity (BALs) and the path toward native account abstraction. ePBS, the other Glamsterdam headline, is mostly an infrastructure change that removes a trust dependency under L1 transaction inclusion. The direct app-level surface change is small.
 
@@ -71,11 +71,11 @@ BALs are about keeping L1 cheap as usage grows. In plain English, a block would 
 
 FOCIL is about getting valid transactions into blocks even when one block producer would rather leave them out. Today, if the party building a block ignores a transaction, the rest of the protocol has limited ways to force it in. With EIP-7805, several validators would say, in effect, "we saw these valid transactions waiting in the public mempool." The next block then has to include them, or validators can refuse to support that block. For builders, this matters when reliable access to L1 is part of the product, including privacy tooling, regulated onramps, or apps serving users who may be filtered by some infrastructure providers. FOCIL will not ship in Hegotá, but the problem it targets remains.
 
-For app builders, the Hegotá item to watch most closely is account abstraction. EIP-8141, Frame Transactions, would add a transaction type where validation, execution, and gas payment are split into frames. In practice, that means a smart account could verify a transaction itself, define its own signature rules, approve who pays gas, and execute one or more actions without depending on the ERC-4337 EntryPoint, bundlers, or app-run relayers.
+For app builders, the Bogotá item to watch most closely is account abstraction. EIP-8141, Frame Transactions, would add a transaction type where validation, execution, and gas payment are split into frames. In practice, that means a smart account could verify a transaction itself, define its own signature rules, approve who pays gas, and execute one or more actions without depending on the ERC-4337 EntryPoint, bundlers, or app-run relayers.
 
 That changes product assumptions. Gas sponsorship becomes a native account pattern instead of infrastructure every app has to arrange separately. Alternative signature schemes become easier to support, including passkeys today and a path away from ECDSA if post-quantum migration becomes necessary. If EIP-8141 or a similar native account abstraction design lands, the builder model shifts from "an EOA signs a transaction" to "an account defines how it validates, pays for, and executes a transaction."
 
-That is the direction, not a promise. EIP-8141 is Draft, and as of May 2026 it is only "considered for inclusion" in Hegotá, meaning client teams are discussing it but have not committed to shipping it in that upgrade. The practical 2026 build path for account UX is still EIP-7702 plus ERC-4337 wallet flows, but builders should design as if programmable accounts are becoming the default account model.
+That is the direction, not a promise. EIP-8141 is still a Draft. As of December 2026 it is scheduled for Bogotá, but the upgrade has no confirmed date and its specification can still change. The practical 2026 build path for account UX is still EIP-7702 plus ERC-4337 wallet flows, but builders should design as if programmable accounts are becoming the default account model.
 
 ## What to build differently now {#what-to-build-differently-now}
 
@@ -98,7 +98,7 @@ Stop treating Ethereum mainnet as the expensive settlement layer you only touch 
 - [EIP-7928 Block-level Access Lists](https://eips.ethereum.org/EIPS/eip-7928)
 - [EIP-7805 Fork-choice enforced Inclusion Lists (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)
 - [EIP-8141 Frame Transaction](https://eips.ethereum.org/EIPS/eip-8141)
-- [Forkcast Hegotá Upgrade](https://forkcast.org/upgrade/hegota/)
+- [Forkcast Bogotá Upgrade](https://forkcast.org/upgrade/bogota/)
 - [Etherscan Gas Tracker](https://etherscan.io/gastracker)
 - [EIP-7773 Glamsterdam Hardfork Meta](https://eips.ethereum.org/EIPS/eip-7773)
 - [Glamsterdam roadmap on ethereum.org](https://ethereum.org/roadmap/glamsterdam/)

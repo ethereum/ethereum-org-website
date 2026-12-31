@@ -15,7 +15,7 @@ Upgrade Glamsterdam je pouze jedním krokem v dlouhodobých cílech vývoje Ethe
 
 Nadcházející upgrade Glamsterdam sítě [Ethereum](/) je navržen tak, aby uvolnil cestu pro další generaci škálování. Název Glamsterdam vznikl spojením slov „Amsterdam“ (upgrade exekuční vrstvy, pojmenovaný podle předchozího místa konání Devconnectu) a „Gloas“ (upgrade vrstvy konsensu, pojmenovaný podle hvězdy).
 
-Glamsterdam běží na testnetu Sepolia od 6. října 2026. [Oznámení Nadace Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) potvrzuje aktivaci Hoodi na **15. prosince 2026 v 19:12:24 UTC** (epocha 143 616). Limit plynu bloku Hoodi se má ve stejné epoše zvýšit na 200 milionů, čímž se vyrovná síti Sepolia. Hlavní vývojáři **předběžně stanovili aktivaci na Mainnetu na 26. ledna 2027**, pokud upgrade Hoodi proběhne hladce. Sledujte postup na [časové ose Glamsterdamu na Forkcastu](https://forkcast.org/upgrade/glamsterdam).
+Glamsterdam běží na testnetu Sepolia (od 6. října 2026) a na [testnetu Hoodi](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) (od 15. prosince 2026). **Aktivace na Mainnetu je naplánována na 26. ledna 2027 ve 14:40:23 UTC** (epocha 505 600). Sledujte postup na [časové ose Glamsterdamu na Forkcastu](https://forkcast.org/upgrade/glamsterdam).
 
 V návaznosti na pokrok dosažený v upgradu [Fusaka](/roadmap/fusaka/) se Glamsterdam zaměřuje na škálování vrstvy 1 (L1) reorganizací způsobu, jakým síť zpracovává transakce a spravuje svou rostoucí databázi, čímž zásadně aktualizuje způsob, jakým Ethereum vytváří a ověřuje bloky.
 

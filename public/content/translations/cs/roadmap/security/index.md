@@ -31,7 +31,7 @@ Většina bloků Etherea je dnes sestavována prostřednictvím dělby práce: s
 
 Síť odolná vůči cenzuře znamená, že nikdo nemůže zabránit tomu, aby se platná transakce dostala do řetězce. **Seznamy pro zahrnutí vynucené volbou forku (FOCIL, neboli EIP-7805)** dávají mnoha validátorům možnost mluvit do toho, co musí blok obsahovat: zveřejňují seznamy čekajících transakcí, které je tvůrce bloku povinen zahrnout. Žádný jednotlivý aktér tak nemůže vaši transakci potichu vynechat.
 
-FOCIL byl navržen pro [Hegotá](/roadmap/hegota/#focil), upgrade plánovaný po Glamsterdamu, ale hlavní vývojáři jej [10. prosince 2026 pro Hegotá zamítli](https://forkcast.org/calls/acdc/193/). Výzkum šifrovaných mempoolů, které by skrývaly obsah čekajících transakcí, dokud nebudou bezpečně zahrnuty do bloku, pokračuje.
+FOCIL byl navržen pro [Hegotá](/roadmap/hegota/#focil), kombinovaný upgrade původně plánovaný po Glamsterdamu, ale hlavní vývojáři jej [10. prosince 2026 pro Hegotá zamítli](https://forkcast.org/calls/acdc/193/). Výzkum šifrovaných mempoolů, které by skrývaly obsah čekajících transakcí, dokud nebudou bezpečně zahrnuty do bloku, pokračuje.
 
 ## Rychlejší finalita {#faster-finality}
 
@@ -57,15 +57,17 @@ Ethereum využívá [kryptografii](/glossary/#cryptography) k udržení bezpečn
 
 Kryptografické přechody trvají roky, než se bezpečně naplánují a provedou, takže přípravy probíhají již nyní, dlouho předtím, než bude existovat samotný hardware. Byly identifikovány čtyři oblasti, které vyžadují postkvantové upgrady: podpisy konsensu validátorů (BLS), závazková schémata používaná pro dostupnost dat (KZG), podpisy účtů (ECDSA) a systémy důkazů s nulovou znalostí používané [rollupy](/glossary/#rollups).
 
-Nadace Ethereum vytvořila v lednu 2026 specializovaný **tým pro postkvantovou bezpečnost** a jeho práce je veřejně sledována na [pq.ethereum.org](https://pq.ethereum.org). Aktivní práce zahrnuje podpisy validátorů založené na hashi (leanXMSS) spárované s minimálním zkVM (leanVM), které efektivně agreguje větší kvantově bezpečné podpisy, a od prosince 2026 také tři postkvantové testnety.
+Nadace Ethereum vytvořila v lednu 2026 specializovaný **tým pro postkvantovou bezpečnost** a jeho práce je veřejně sledována na [pq.ethereum.org](https://pq.ethereum.org). Aktivní práce zahrnuje podpisy validátorů založené na hashi (leanXMSS) spárované s minimálním zkVM (leanVM), které efektivně agreguje větší kvantově bezpečné podpisy, a od prosince 2026 také několik postkvantových testnetů.
 
-[Rámcové transakce (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) jsou [naplánovány k zahrnutí do upgradu Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Umožnily by účtům zvolit si způsob ověřování transakcí prostřednictvím nativní [abstrakce účtu](/roadmap/account-abstraction/), což by peněženkám poskytlo cestu k přijetí podpisů bezpečných proti kvantovým počítačům. To je jeden krok, nikoli migrace celé sítě.
+[Rámcové transakce (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) jsou [naplánovány pro plánovaný upgrade Bogota](/roadmap/hegota/#frame-transactions). Umožnily by účtům zvolit si způsob ověřování transakcí prostřednictvím nativní [abstrakce účtu](/roadmap/account-abstraction/), což by peněženkám poskytlo cestu k přijetí podpisů bezpečných proti kvantovým počítačům. To je jeden krok, nikoli migrace celé sítě.
 
-K prosinci 2026 je [cílem v postkvantovém plánu Etherea](https://pq.ethereum.org/plan/) první polovina roku 2027 pro postkvantovou základní vrstvu Etherea, počínaje volitelnými kvantově bezpečnými účty v upgradu Hegotá. Jak validátory přejdou na kvantově bezpečné podpisy a ve kterém upgradu, zatím nebylo rozhodnuto. Jedná se o cíle, nikoli o potvrzená data upgradů nebo termíny pro uživatele peněženek.
+Plánuje se, že validátoři půjdou jako první. S upgradem Heze a doprovodným upgradem exekuční vrstvy si mohou zaregistrovat nové klíče. V upgradu Izar by přešli na kvantově odolné podpisy. Ani jeden z upgradů nemá potvrzené datum. Volitelné změny pro účty budou následovat v upgradu Bogota, na kterém hlavní vývojáři pracují s cílem nasazení koncem prvního čtvrtletí nebo začátkem druhého čtvrtletí roku 2027. Ani to není potvrzené datum. [Podívejte se na úplnou postkvantovou časovou osu](/roadmap/security/quantum-resistance/#timeline).
+
+Společnost Ethlabs stanovila [cíl pro širší přechod na první polovinu roku 2027](https://pq.ethereum.org/plan/). Nejedná se o termín pro uživatele peněženek a peněženky, aplikace a sítě [vrstvy 2](/layer-2/) přijmou nové metody vlastním tempem.
 
 <ExpandableCard title="Mohou dnes kvantové počítače ukrást moje ETH?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Ne. Žádný kvantový počítač dnes nedokáže prolomit kryptografii Etherea. Nikdo neví, kdy bude existovat schopný stroj, takže se Ethereum připravuje s velkým předstihem. Až budou k dispozici postkvantové peněženky, software peněženky vás provede migrací. Většina držitelů zatím nemusí dělat nic. Pokud držíte významné množství ETH nebo držíte klíče pro ostatní, [podívejte se na nejnovější postkvantové pokyny, co dělat nyní](https://pq.ethereum.org/for-you/).
+Ne. Žádný kvantový počítač dnes nedokáže prolomit kryptografii Etherea. Nikdo neví, kdy bude existovat schopný stroj, takže se Ethereum připravuje s velkým předstihem. Většina držitelů ETH zatím nemusí kvůli kvantovým počítačům dělat nic. Plánují se nové způsoby zabezpečení účtů, ale podpora se bude u jednotlivých peněženek lišit, proto sledujte oficiální oznámení vaší peněženky. Pokud držíte významné množství ETH nebo držíte klíče pro ostatní, [podívejte se na nejnovější postkvantové pokyny, co dělat nyní](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
@@ -93,18 +95,18 @@ Dosud realizováno:
 
 Probíhá:
 
-- **Glamsterdam (běží na Sepolii)**: Upgrade zahrnuje ePBS (EIP-7732), seznamy přístupů na úrovni bloku (EIP-7928) a změny v cenotvorbě gasu. Aktivace na Hoodi je naplánována na 15. prosince 2026 a Mainnet je předběžně stanoven na 26. ledna 2027.
-- **Hegotá (v plánování)**: Rámcové transakce (EIP-8141) a registrace postkvantových klíčů pro validátory (EIP-8483) patří mezi změny naplánované k zahrnutí. FOCIL (EIP-7805) byl pro Hegotá v prosinci 2026 zamítnut.
+- **[Glamsterdam](/roadmap/glamsterdam/) (běží na Sepolii a Hoodi)**: Upgrade zahrnuje ePBS (EIP-7732), seznamy přístupů na úrovni bloku (EIP-7928) a změny v cenotvorbě gasu. Aktivace na Mainnetu je naplánována na 26. ledna 2027.
+- **[Heze, Izar a Bogota](/roadmap/hegota/#stages) (v plánování)**: Heze a doprovodný upgrade exekuční vrstvy přinášejí registraci postkvantových klíčů (EIP-8483). Izar přesouvá validátory na postkvantové podpisy. Rámcové transakce (EIP-8141) budou následovat v upgradu Bogota. Tato práce byla původně plánována jako jeden upgrade s názvem Hegotá. FOCIL (EIP-7805) byl pro Hegotá v prosinci 2026 zamítnut.
 - **Průběžně**: Snahy o zjednodušení [EVM](/developers/docs/evm/), harmonizaci klientských implementací a postupné vyřazení zastaralých funkcí pokračují napříč klientskými týmy. Práce na [bezstavovosti](/roadmap/statelessness/) (umožňující účastníkům ověřovat řetězec bez ukládání všech jeho dat) se přepracovává s využitím kvantově bezpečných binárních hashovacích stromů, které by nahradily dřívější návrh [Verkle stromů](/roadmap/verkle-trees/). Konečný přístup zatím nebyl potvrzen.
 
 ## Současný pokrok {#current-progress}
 
 K polovině roku 2026:
 
-- **Tvorba bloků a odolnost vůči cenzuře**: ePBS a seznamy přístupů na úrovni bloku běží na Sepolii jako součást Glamsterdamu. FOCIL byl pro Hegotá v prosinci 2026 zamítnut.
+- **Tvorba bloků a odolnost vůči cenzuře**: ePBS a seznamy přístupů na úrovni bloku běží na testnetech Sepolia a Hoodi jako součást Glamsterdamu. FOCIL byl pro Hegotá v prosinci 2026 zamítnut.
 - **Finalita**: Minimmit a širší práce na konsensu Lean Ethereum zůstávají v aktivním výzkumu, zatím bez přiřazení k forku.
 - **Kvantová odolnost**: Práce na postkvantových podpisech validátorů a důkazech konsensu pokračují. Podívejte se, [kdy se očekává příchod postkvantových změn](/roadmap/security/quantum-resistance/#timeline).
-- **Zjednodušení**: Pectra a Fusaka byly nasazeny; Glamsterdam a Hegotá přinášejí další kolo úklidu.
+- **Zjednodušení**: Pectra a Fusaka byly nasazeny; Glamsterdam a Heze přinášejí další kolo úklidu.
 
 Žádná část této práce není dokončena a všechny časové osy jsou odhady, které se mohou změnit.
 

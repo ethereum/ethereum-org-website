@@ -77,7 +77,8 @@ export const NAV_UPGRADES: {
   {
     labelKey: "hegota",
     href: "/roadmap/hegota/",
-    slug: "hegota",
+    // Hegotá was split; the card follows its first fork and links to the explainer
+    slug: "heze",
     descriptionKey: "nav-hegota-description",
   },
 ]

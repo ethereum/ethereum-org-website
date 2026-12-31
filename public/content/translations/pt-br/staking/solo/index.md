@@ -11,6 +11,25 @@ summaryPoints:
   - Remova a necessidade de confiança e nunca abra mão do controle das chaves dos seus fundos
 ---
 
+<Alert variant="warning" id="validator-notice">
+<AlertContent>
+<AlertTitle size="lg">Operadores de nó e validadores: atualizem seus clientes em janeiro de 2027</AlertTitle>
+<AlertDescription>
+
+- **Antes de 7 de janeiro de 2027 às 06:27:35 UTC (Mainnet):** atualize seu cliente de consenso para uma versão que suporte a [pausa na penalização de atestadores](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727). Se você executa validadores, atualize tanto o seu nó do Beacon quanto o cliente validador. Mantenha a proteção contra penalização ativada. Seu cliente de execução não precisa de uma atualização para isso, a menos que inclua funcionalidade de consenso, como o Erigon com Caplin. [Veja as versões e os passos para 7 de janeiro](https://pq.ethereum.org/for-you/#operators-7-jan).
+- **Antes de 26 de janeiro de 2027 às 14:40:23 UTC (Mainnet):** atualize tanto o seu cliente de execução quanto o seu cliente de consenso para versões que suportem [Glamsterdam](/roadmap/glamsterdam/). [Veja as versões e os passos para 26 de janeiro](https://pq.ethereum.org/for-you/#operators-26-jan).
+- **O registro de chave pós-quântica ainda não está ativo.** Não há nada para registrar hoje. Não registre chaves nem envie ETH para lugar nenhum até que a equipe do seu cliente ou o guia oficial de staking publique instruções. [Siga as orientações para stakers em casa](https://pq.ethereum.org/for-you/#stakers).
+- **Verifique suas credenciais de saque.** Validadores com credenciais `0x01` ou `0x02` poderão se registrar. Validadores com credenciais `0x00` podem continuar funcionando, mas devem [mudar para credenciais de saque de execução](/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/) antes de poderem se registrar. Sob o rascunho atual da futura atualização Izar, um validador `0x00` não registrado teria sua saída forçada e seus fundos permaneceriam bloqueados. Essas regras não são finais e nenhum prazo foi definido.
+- **Nunca execute uma chave de assinatura em duas máquinas.**
+- **Ninguém da Fundação Ethereum ou de uma equipe de cliente enviará mensagem para você sobre isso.** Nunca compartilhe suas chaves ou frase semente.
+- **Se você apenas possui ETH ou usa aplicativos,** você não precisa fazer nada para a mudança de 7 de janeiro.
+
+[Veja as orientações mais recentes para validadores](https://pq.ethereum.org/for-you/#run)
+
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## O que é staking em casa? {#what-is-solo-staking}
 
 Fazer staking em casa é o ato de [executar um nó Ethereum](/run-a-node/) conectado à internet e depositar pelo menos 32 ETH para ativar um [validador](#faq), dando a você a capacidade de participar diretamente do consenso da rede.

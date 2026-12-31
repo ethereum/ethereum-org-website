@@ -40,4 +40,19 @@ test.describe("Sections in server HTML", () => {
       expect(carousel).toContain(`href="${href}"`)
     }
   })
+
+  test("/roadmap/security/quantum-resistance/ ships the exposed-accounts answer", async ({
+    baseURL,
+  }) => {
+    const html = await fetchVisibleHtml(
+      baseURL!,
+      "/roadmap/security/quantum-resistance/"
+    )
+    // The offchain qualifier is what keeps this answer accurate, so it has to
+    // reach crawlers even though the card is collapsed.
+    expect(html).toContain(
+      "Receiving ETH does not reveal the public key of an ordinary Ethereum account."
+    )
+    expect(html).toMatch(/Some offchain signatures[^<]*can also reveal it/)
+  })
 })

@@ -26,6 +26,7 @@ import { icuNames } from "../verify-structure"
 
 import {
   type CodeBlock,
+  collectBlockComments,
   extractCodeFencesOnly,
   extractComments,
   extraLinkTargets,
@@ -33,6 +34,7 @@ import {
   liftReferenceLinks,
   liftSectionProse,
   restoreSectionProse,
+  reuseBlockComments,
   TRANSLATE_ANEW_TAG,
 } from "./code-block-extractor"
 import { createFileBudget, type FileBudget } from "./cost-meter"
@@ -102,6 +104,8 @@ export interface IncrementalPlan {
    * projectedBytes, because that call is money too.
    */
   commentPromptBytes: number
+  /** Fence comments English left unchanged -> the locale's text, not sent (`fenceCommentTranslations`) */
+  commentReuse: Map<string, string>
 }
 
 export interface PlanOptions {
@@ -182,6 +186,105 @@ function vetLines(english: string, existing: string): string | null {
         : line
     )
     .join("\n")
+}
+
+// Quoted strings, `{ ... }` objects, 0x hex and numbers (`42n`): program output a locale keeps in English
+const OUTPUT_TOKEN_RE =
+  /"[^"\n]*"|'[^'\n]*'|`[^`\n]*`|\{[^{}\n]*\}|\b0x[0-9a-f]+\b|\b\d+(?:\.\d+)?n?\b/gi
+const LITERALS = "true|false|True|False|null|undefined|NaN|Infinity|None|nil"
+const LITERAL_RE = new RegExp(`^(?:${LITERALS})$`)
+const LITERAL_WORD_RE = new RegExp(
+  `(?<![\\p{L}\\p{N}_])(?:${LITERALS})(?![\\p{L}\\p{N}_])`,
+  "gu"
+)
+// A word may end in digits or a file extension (`ERC20`, `PrivateERC20.sol`)
+const WORD = String.raw`\p{L}[\p{L}\p{N}]*(?:\.\p{L}+)?`
+const LONG_WORD = String.raw`\p{L}{2}[\p{L}\p{N}]*(?:\.\p{L}+)?`
+const GAP = String.raw`[\s:,;()]*\s[\s:,;()]*`
+const TWO_WORDS_RE = new RegExp(
+  String.raw`(?<![\p{L}\p{N}_])(?:${LONG_WORD}${GAP}${WORD}|${WORD}${GAP}${LONG_WORD})(?![\p{L}\p{N}_])`,
+  "u"
+)
+
+/** A comment that reads as words (`or`, `Usage:`, `Sign a message`), not program output (`true`, `{ Promise: '0x71...' }`). */
+export function proseComment(text: string): boolean {
+  const rest = text
+    .replace(OUTPUT_TOKEN_RE, " ")
+    .replace(/^[\s:.!?,;()*-]+|[\s:.!?,;()]+$/g, "")
+  if (/^\p{L}+$/u.test(rest)) return !LITERAL_RE.test(rest)
+  return TWO_WORDS_RE.test(rest)
+}
+
+/** Nothing but values: literals, numbers, hex, quoted strings and `{ ... }` objects. */
+function programOutput(text: string): boolean {
+  return !/[\p{L}\p{N}]/u.test(
+    text.replace(OUTPUT_TOKEN_RE, " ").replace(LITERAL_WORD_RE, " ")
+  )
+}
+
+/** A locale comment keeping the English one's numbers, 0x hex and code spans. */
+function commentKept(english: string, locale: string): boolean {
+  const pinned = english.match(/`[^`\n]+`|\b0x[0-9a-f]+\b/gi) ?? []
+  return (
+    numbersKept([english], [locale]) && pinned.every((t) => locale.includes(t))
+  )
+}
+
+/**
+ * Old English comment text -> the locale's committed translation of it, read
+ * from `[oldEnglish, locale]` section pairs whose fences the locale mirrors:
+ * same position and language, the same code once comments are stripped, and
+ * comments on the same lines, paired by position. A text whose occurrences
+ * disagree, that lost a number or code, or that the locale left English while
+ * it reads as prose, is left out.
+ */
+export function fenceCommentTranslations(
+  sections: Array<[string, string]>
+): Map<string, string> {
+  const seen = new Map<string, Set<string>>()
+  for (const [english, locale] of sections) {
+    const [en, loc] = [english, locale].map(
+      (text) => extractCodeFencesOnly(text).blocks
+    )
+    if (en.length !== loc.length) continue
+    en.forEach((block, k) => {
+      if (block.language !== loc[k].language) return
+      const [a, b] = [block, loc[k]].map((x) =>
+        extractComments(x.content, x.language)
+      )
+      if (
+        a.strippedCode !== b.strippedCode ||
+        a.comments.length !== b.comments.length
+      )
+        return
+      a.comments.forEach((c, i) => {
+        const t = b.comments[i]
+        if (!c.text.trim()) return
+        if (
+          c.line !== t.line ||
+          c.endLine !== t.endLine ||
+          c.type !== t.type ||
+          c.text.split("\n").length !== t.text.split("\n").length
+        )
+          return
+        seen.set(c.text, (seen.get(c.text) ?? new Set()).add(t.text))
+      })
+    })
+  }
+  const out = new Map<string, string>()
+  for (const [text, translations] of seen) {
+    const [only] = translations
+    if (translations.size !== 1 || !only.trim()) continue
+    // Program output stays English, so a translated copy of it is sent again
+    if (
+      only === text
+        ? proseComment(text)
+        : programOutput(text) || !commentKept(text, only)
+    )
+      continue
+    out.set(text, only)
+  }
+  return out
 }
 
 /** One plan, with or without revise references. */
@@ -475,12 +578,18 @@ function planBatches(
   // Comments inside the lifted fences are still translated, in one small call
   // of their own (`translateFenceComments`). Render it here so the projection
   // covers every request the task will make.
-  const fenceComments = [...codeBlocks.values()]
-    .flat()
-    .flatMap((b) =>
-      extractComments(b.content, b.language).comments.map((c) => c.text)
-    )
-    .filter((text) => text.trim())
+  const commentReuse = fenceCommentTranslations(
+    [...before].flatMap(([id, english]): Array<[string, string]> => {
+      const locale = current.get(id)
+      return fileType === "markdown" && locale !== undefined
+        ? [[english, locale]]
+        : []
+    })
+  )
+  const fenceComments = reuseBlockComments(
+    collectBlockComments([...codeBlocks.values()].flat()),
+    commentReuse
+  ).pending.map((f) => f.comment.text)
   const commentPromptBytes =
     fenceComments.length === 0
       ? 0
@@ -567,6 +676,7 @@ function planBatches(
     images,
     keptBlocks,
     commentPromptBytes,
+    commentReuse,
   }
 }
 

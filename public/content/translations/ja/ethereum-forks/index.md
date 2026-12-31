@@ -56,6 +56,7 @@ authors: ["Nixo"]
 | [フルー](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | 2025年12月3日  |
 | [**グロアス**](https://en.wikipedia.org/wiki/WASP-13)        | 未定 - 次回   |
 | [_ヘゼ_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | 未定          |
+| [_イザール_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | 未定          |
 
 **統合された命名規則**
 
@@ -68,7 +69,9 @@ authors: ["Nixo"]
 | プラハ            | エレクトラ           | 「ペクトラ」      |
 | 大阪             | フルー              | 「フサカ」      |
 | アムステルダム         | グロアス             | 「グラムステルダム」 |
-| ボゴタ            | ヘゼ              | 「ヘゴタ」      |
+| ボゴタ            | ヘゼ              | 「ヘゴタ」（当初の計画） |
+
+ボゴタとヘゼは当初、「ヘゴタ」として同時にアクティベートされる予定でした。2026年12月29日、コア開発者は[これらを分離しました](/roadmap/hegota/#stages)。現在、ヘゼはまだ名前のない実行レイヤーのアップグレードと同時に計画されており、その後にイザールが続きます。ボゴタはその後になります。
 
 </ExpandableCard>
 
@@ -80,7 +83,7 @@ authors: ["Nixo"]
 
 ## 2025 {#2025}
 
-### Fulu-Osaka（「フサカ」） {#fusaka}
+### フルー-大阪（「フサカ」） {#fusaka}
 
 <NetworkUpgradeSummary name="fusaka" />
 

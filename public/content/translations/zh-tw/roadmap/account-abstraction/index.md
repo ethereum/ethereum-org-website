@@ -61,7 +61,7 @@ summaryPoints:
 
 [EIP-7702](/roadmap/pectra/7702/) 於 2025 年 5 月 7 日隨佩克特拉升級上線，讓現有的 EOA 能夠使用智能合約程式碼。EIP-4337 已被廣泛採用；[ERC-4337 採用儀表板](https://www.bundlebear.com/erc4337-overview/all)追蹤了目前的使用情況。
 
-下一步是[框架交易](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141))，它讓帳戶自行決定什麼是有效的交易以及如何支付其 Gas。框架交易目前計畫在 Hegotá 升級中進行，該升級尚未有啟用日期。
+下一步是[框架交易](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141))，它讓帳戶自行決定什麼是有效的交易以及如何支付其 Gas。框架交易目前預定在計畫中的波哥大升級中進行，該升級尚未有確認的啟用日期。
 
 ## 進一步閱讀 {#further-reading}
 

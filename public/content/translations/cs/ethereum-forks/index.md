@@ -35,7 +35,7 @@ Od roku 2021 jsou aktualizace **exekuční vrstvy** pojmenovávány podle jmen m
 | Praha             | 2018              | IV            | 7. května 2025        |
 | Ósaka             | 2019              | V             | 3. prosince 2025      |
 | **Amsterdam**     | 2022              | Devconnect    | Bude oznámeno - Další |
-| _Bogotá_          | 2022              | VI            | Bude oznámeno         |
+| _Bogota_          | 2022              | VI            | Bude oznámeno         |
 | _Istanbul_        | 2023              | Devconnect    | Bude oznámeno         |
 | _Bangkok_         | 2024              | VII           | Bude oznámeno         |
 | _Buenos Aires_    | 2025              | Devconnect    | Bude oznámeno         |
@@ -56,6 +56,7 @@ Od spuštění [Beacon chainu](/glossary/#beacon-chain) jsou aktualizace **vrstv
 | [Fulu](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | 3. prosince 2025      |
 | [**Gloas**](https://en.wikipedia.org/wiki/WASP-13)        | Bude oznámeno - Další |
 | [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | Bude oznámeno         |
+| [_Izar_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | Bude oznámeno         |
 
 **Kombinované pojmenování**
 
@@ -68,7 +69,9 @@ Aktualizace exekuční vrstvy a vrstvy konsensu byly zpočátku zaváděny v rů
 | Praha                       | Electra                     | „Pectra“      |
 | Ósaka                       | Fulu                        | „Fusaka“      |
 | Amsterdam                   | Gloas                       | „Glamsterdam“ |
-| Bogotá                      | Heze                        | „Hegotá“      |
+| Bogota                      | Heze                        | „Hegotá“ (původní plán) |
+
+Bogota a Heze se původně měly aktivovat společně jako „Hegotá“. Dne 29. prosince 2026 je hlavní vývojáři [oddělili](/roadmap/hegota/#stages). Heze je nyní plánována s doprovodnou aktualizací exekuční vrstvy, která zatím nemá název, a po ní bude následovat Izar. Bogota přijde na řadu později.
 
 </ExpandableCard>
 
@@ -80,7 +83,7 @@ Hledáte budoucí aktualizace protokolu? [Přečtěte si o nadcházejících akt
 
 ## 2025 {#2025}
 
-### Fulu-Osaka („Fusaka“) {#fusaka}
+### Fulu-Ósaka („Fusaka“) {#fusaka}
 
 <NetworkUpgradeSummary name="fusaka" />
 

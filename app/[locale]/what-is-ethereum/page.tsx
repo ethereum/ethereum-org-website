@@ -8,7 +8,7 @@ import {
 } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 
-import type { Lang, PageParams, ToCItem } from "@/lib/types"
+import type { PageParams, ToCItem } from "@/lib/types"
 
 import DocLink from "@/components/DocLink"
 import PageHero from "@/components/Hero/PageHero"
@@ -57,7 +57,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
   const t = await getTranslations("page-what-is-ethereum")
 
   const { contributors, lastEditDate, lastEditLocaleTimestamp } =
-    await getAppPageContributorInfo("what-is-ethereum", locale as Lang)
+    await getAppPageContributorInfo("what-is-ethereum", locale)
 
   const tocItems: ToCItem[] = [
     { title: t("page-what-is-ethereum-toc-ethereum"), url: "#ethereum" },
@@ -108,7 +108,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         <Section id={getIdFromHash(tocItems[0].url)}>
           <p>
             {t.rich("page-what-is-ethereum-ethereum-intro-1", {
-              strong: Strong,
               a: (chunks) => <Link href="/">{chunks}</Link>,
             })}
           </p>
@@ -224,9 +223,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                   {t("page-what-is-ethereum-network-reliability-title")}
                 </CardTitle>
                 <CardParagraph>
-                  {t.rich("page-what-is-ethereum-network-reliability-desc-1", {
-                    a: (chunks) => <Link href="#">{chunks}</Link>,
-                  })}
+                  {t("page-what-is-ethereum-network-reliability-desc-1")}
                 </CardParagraph>
                 <CardParagraph>
                   {t("page-what-is-ethereum-network-reliability-desc-2")}
@@ -851,11 +848,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
           <h2>{tocItems[8].title}</h2>
           <p>{t("page-what-is-ethereum-roadmap-intro-1")}</p>
           <p>{t("page-what-is-ethereum-roadmap-intro-2")} </p>
-          <p>
-            {t.rich("page-what-is-ethereum-roadmap-intro-3", {
-              a: (chunks) => <Link href="/roadmap/pectra/">{chunks}</Link>,
-            })}
-          </p>
+          <p>{t("page-what-is-ethereum-roadmap-intro-3")}</p>
           <p>
             {t.rich("page-what-is-ethereum-roadmap-priorities-intro", {
               a: (chunks) => (

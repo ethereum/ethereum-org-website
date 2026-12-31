@@ -50,27 +50,13 @@ const DepositContract = () => {
   useEffect(() => {
     const browserHasTextToSpeechSupport = !!window.speechSynthesis
     if (!browserHasTextToSpeechSupport) return
-    // Create textToSpeechRequest
     const speech = new SpeechSynthesisUtterance()
     speech.lang = locale
     speech.text = DEPOSIT_CONTRACT_ADDRESS.split("").join(", ")
-    speech.volume = 1
-    speech.rate = 1
-    speech.pitch = 1
-    // Add event listeners
-    // Explicitly set state in listener callback
-    const speechCallbackState = {
-      browserHasTextToSpeechSupport: true,
-      textToSpeechRequest: speech,
-      showAddress: true,
-      userHasUsedLaunchpad: true,
-      userUnderstandsStaking: true,
-      userWillCheckOtherSources: true,
-    }
     const onStartCallback = () =>
-      setState({ ...speechCallbackState, isSpeechActive: true })
+      setState((prev) => ({ ...prev, isSpeechActive: true }))
     const onEndCallback = () =>
-      setState({ ...speechCallbackState, isSpeechActive: false })
+      setState((prev) => ({ ...prev, isSpeechActive: false }))
     speech.addEventListener("start", onStartCallback)
     speech.addEventListener("end", onEndCallback)
 
@@ -89,12 +75,6 @@ const DepositContract = () => {
   }, [])
 
   const handleTextToSpeech = () => {
-    if (!window.speechSynthesis) {
-      console.error(
-        "Browser doesn't support the 'SpeechSynthesis' text-to-speech API"
-      )
-      return
-    }
     if (state.isSpeechActive) {
       window.speechSynthesis.cancel()
     } else {
@@ -117,51 +97,33 @@ const DepositContract = () => {
     : ":speaker:"
 
   if (!state.showAddress) {
+    const confirmations = [
+      ["userHasUsedLaunchpad", t("page-staking-deposit-contract-checkbox1")],
+      ["userUnderstandsStaking", t("page-staking-deposit-contract-checkbox2")],
+      [
+        "userWillCheckOtherSources",
+        t("page-staking-deposit-contract-checkbox3"),
+      ],
+    ] as const
+
     return (
       <>
         <CardTitle>
           {t("page-staking-deposit-contract-confirm-address")}
         </CardTitle>
         <div>
-          <label className="flex gap-2">
-            <Checkbox
-              className="m-1 shrink-0"
-              checked={state.userHasUsedLaunchpad}
-              onCheckedChange={() =>
-                setState({
-                  ...state,
-                  userHasUsedLaunchpad: !state.userHasUsedLaunchpad,
-                })
-              }
-            />
-            {t("page-staking-deposit-contract-checkbox1")}
-          </label>
-          <label className="flex gap-2">
-            <Checkbox
-              className="m-1 shrink-0"
-              checked={state.userUnderstandsStaking}
-              onCheckedChange={() =>
-                setState({
-                  ...state,
-                  userUnderstandsStaking: !state.userUnderstandsStaking,
-                })
-              }
-            />
-            {t("page-staking-deposit-contract-checkbox2")}
-          </label>
-          <label className="flex gap-2">
-            <Checkbox
-              className="m-1 shrink-0"
-              checked={state.userWillCheckOtherSources}
-              onCheckedChange={() =>
-                setState({
-                  ...state,
-                  userWillCheckOtherSources: !state.userWillCheckOtherSources,
-                })
-              }
-            />
-            {t("page-staking-deposit-contract-checkbox3")}
-          </label>
+          {confirmations.map(([key, label]) => (
+            <label key={key} className="flex gap-2">
+              <Checkbox
+                className="m-1 shrink-0"
+                checked={state[key]}
+                onCheckedChange={() =>
+                  setState({ ...state, [key]: !state[key] })
+                }
+              />
+              {label}
+            </label>
+          ))}
         </div>
         <Button
           variant="outline"

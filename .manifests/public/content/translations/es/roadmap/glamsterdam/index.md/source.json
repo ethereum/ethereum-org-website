@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/glamsterdam/index.md",
-  "generatedAt": "2026-12-11T10:12:43.431Z",
-  "rootHash": "6360161a7b30",
+  "generatedAt": "2026-12-30T14:48:57.314Z",
+  "rootHash": "583b288aa749",
   "tree": {
-    "contentHash": "bec7eca41b48",
+    "contentHash": "752d86d8570d",
     "anchorHash": "43fc369229e5",
     "children": {
       "frontmatter:title": {
@@ -81,15 +81,15 @@
         "anchorHash": "8a5edab28263"
       },
       "prose:6": {
-        "contentHash": "4d40e7966a57",
+        "contentHash": "f503a3d08328",
         "anchorHash": "e3b0c44298fc"
       },
       "link:1": {
-        "contentHash": "c239cee4cc6f",
+        "contentHash": "16a5f9b34130",
         "anchorHash": "0bbf2688bd8c"
       },
       "prose:7": {
-        "contentHash": "b1aabe7f1309",
+        "contentHash": "7f61d046cf5f",
         "anchorHash": "e3b0c44298fc"
       },
       "link:2": {
@@ -1222,5 +1222,5 @@
       "faq"
     ]
   },
-  "sourceCommitSha": "8e9801f42c2acf67a55a23547e1bc88fd4fd05c3"
+  "sourceCommitSha": "20e8450d9adf21c429993ad2aae9a67c24741bf1"
 }

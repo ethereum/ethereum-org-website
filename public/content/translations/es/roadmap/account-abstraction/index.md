@@ -61,7 +61,7 @@ Actualmente, las billeteras de contratos inteligentes son difíciles de implemen
 
 [EIP-7702](/roadmap/pectra/7702/) se lanzó con la actualización Pectra el 7 de mayo de 2025, permitiendo a las EOA existentes usar código de contratos inteligentes. EIP-4337 ha sido ampliamente adoptado; el [panel de adopción de ERC-4337](https://www.bundlebear.com/erc4337-overview/all) rastrea el uso actual.
 
-El siguiente paso son las [transacciones marco](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), que permiten a una cuenta decidir por sí misma qué cuenta como una transacción válida y cómo se paga su gas. Las transacciones marco están programadas actualmente para la actualización Hegotá, que aún no tiene fecha de activación.
+El siguiente paso son las [transacciones marco](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), que permiten a una cuenta decidir por sí misma qué cuenta como una transacción válida y cómo se paga su gas. Las transacciones marco están programadas actualmente para la actualización planificada Bogotá, que no tiene una fecha de activación confirmada.
 
 ## Lecturas adicionales {#further-reading}
 

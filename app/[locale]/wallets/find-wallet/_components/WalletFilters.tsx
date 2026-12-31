@@ -38,7 +38,7 @@ const trackFilterToggle = (action: string, name: string) =>
 export const trackFiltersReset = () =>
   trackFilterToggle("Reset button", "reset_click")
 
-type WalletFiltersLabels = {
+export type WalletFiltersLabels = {
   device: string
   buySell: string
   network: string

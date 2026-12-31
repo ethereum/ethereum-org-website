@@ -96,7 +96,7 @@ Tornado Cash என்பது வைப்பு மற்றும் தி�
 - [பிந்தைய பகுப்பாய்வு: மே 2023 முதன்மை வலைப்பின்னல் இறுதிநிலை](https://medium.com/offchainlabs/post-mortem-report-ethereum-mainnet-finality-05-11-2023-95e271dfd8b2)
 - [mevwatch.info](https://www.mevwatch.info/)
 - [The Block: OFAC-இணக்கமான தொகுதிகள் 27% ஆகக் குறைந்தன](https://www.theblock.co/post/230179/ethereums-ofac-compliant-blocks-fall-to-27-marking-a-drop-in-protocol-level-censorship)
-- [Hegotá ஹெட்லைனர் முன்மொழிவு: FOCIL (EIP-7805)](https://ethereum-magicians.org/t/hegota-headliner-proposal-focil-eip-7805/27604)
+- [ஹெகோடா ஹெட்லைனர் முன்மொழிவு: FOCIL (EIP-7805)](https://ethereum-magicians.org/t/hegota-headliner-proposal-focil-eip-7805/27604)
 - [EIP-7805: கவை-தேர்வு செயல்படுத்தப்பட்ட சேர்ப்புப் பட்டியல்கள் (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)
 - [EIP-8004: சங்கிலிசார் முகவர் அடையாளம்](https://eips.ethereum.org/EIPS/eip-8004)
 - [காயின்பேஸ்/x402 GitHub](https://github.com/coinbase/x402)

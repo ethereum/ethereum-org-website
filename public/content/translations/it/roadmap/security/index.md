@@ -31,7 +31,7 @@ Oggi la maggior parte dei blocchi di Ethereum viene assemblata attraverso una di
 
 Una rete resistente alla censura significa che nessuno può impedire a una transazione valida di raggiungere la catena. Le **liste di inclusione applicate alla scelta del fork (FOCIL, o EIP-7805)** danno a molti validatori voce in capitolo su ciò che un blocco deve includere: pubblicano liste di transazioni in sospeso che il costruttore di blocchi è tenuto a includere. Nessun singolo attore può escludere silenziosamente la tua transazione.
 
-FOCIL era stato proposto per [Hegotá](/roadmap/hegota/#focil), l'aggiornamento previsto dopo Glamsterdam, ma gli sviluppatori principali [lo hanno rifiutato per Hegotá il 10 dicembre 2026](https://forkcast.org/calls/acdc/193/). La ricerca sulle mempool crittografate, che nasconderebbero il contenuto delle transazioni in attesa fino alla loro inclusione sicura in un blocco, continua.
+FOCIL era stato proposto per [Hegotá](/roadmap/hegota/#focil), l'aggiornamento combinato originariamente previsto dopo Glamsterdam, ma gli sviluppatori principali [lo hanno rifiutato per Hegotá il 10 dicembre 2026](https://forkcast.org/calls/acdc/193/). La ricerca sulle mempool crittografate, che nasconderebbero il contenuto delle transazioni in attesa fino alla loro inclusione sicura in un blocco, continua.
 
 ## Definitività più rapida {#faster-finality}
 
@@ -57,15 +57,17 @@ Ethereum utilizza la [crittografia](/glossary/#cryptography) per mantenere sicur
 
 Le transizioni crittografiche richiedono anni per essere pianificate ed eseguite in sicurezza, quindi la preparazione sta avvenendo ora, molto prima che l'hardware esista. Sono state identificate quattro aree che richiedono aggiornamenti post-quantistici: le firme di consenso dei validatori (BLS), gli schemi di commitment utilizzati per la disponibilità dei dati (KZG), le firme degli account (ECDSA) e i sistemi di prova a conoscenza zero (ZK-proof) utilizzati dai [rollup](/glossary/#rollups).
 
-La Fondazione Ethereum ha formato un **team per la sicurezza post-quantistica** dedicato a gennaio 2026 e il suo lavoro è tracciato pubblicamente su [pq.ethereum.org](https://pq.ethereum.org). Il lavoro attivo include firme dei validatori basate su hash (leanXMSS) abbinate a una zkVM minima (leanVM) che aggrega in modo efficiente le firme più grandi sicure dal punto di vista quantistico e, a partire da dicembre 2026, tre reti di test post-quantistiche.
+La Fondazione Ethereum ha formato un **team per la sicurezza post-quantistica** dedicato a gennaio 2026 e il suo lavoro è tracciato pubblicamente su [pq.ethereum.org](https://pq.ethereum.org). Il lavoro attivo include firme dei validatori basate su hash (leanXMSS) abbinate a una zkVM minima (leanVM) che aggrega in modo efficiente le firme più grandi sicure dal punto di vista quantistico e, a partire da dicembre 2026, diverse reti di test post-quantistiche.
 
-[Le Transazioni Frame (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) sono [programmate per l'inclusione in Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Permetterebbero agli account di scegliere come verificare le transazioni attraverso l'[astrazione dell'account](/roadmap/account-abstraction/) nativa, offrendo ai portafogli un percorso per adottare firme sicure dal punto di vista quantistico. Questo è un passo, non una migrazione a livello di rete.
+[Le Transazioni Frame (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) sono [programmate per l'aggiornamento previsto Bogotà](/roadmap/hegota/#frame-transactions). Permetterebbero agli account di scegliere come verificare le transazioni attraverso l'[astrazione dell'account](/roadmap/account-abstraction/) nativa, offrendo ai portafogli un percorso per adottare firme sicure dal punto di vista quantistico. Questo è un passo, non una migrazione a livello di rete.
 
-A dicembre 2026, l'[obiettivo nel piano post-quantistico di Ethereum](https://pq.ethereum.org/plan/) è la prima metà del 2027 per un livello base post-quantistico di Ethereum, iniziando con account quantum-safe opt-in in Hegotá. Come i validatori passeranno alle firme quantum-safe, e in quale aggiornamento, non è ancora stato deciso. Questi sono obiettivi, non date di aggiornamento confermate o scadenze per gli utenti dei portafogli.
+È previsto che i validatori siano i primi. Con Heze e un aggiornamento complementare del livello di esecuzione, possono registrare nuove chiavi. In Izar, passerebbero a firme resistenti ai computer quantistici. Nessuno dei due aggiornamenti ha una data confermata. Le modifiche opt-in per gli account seguiranno in Bogotà, a cui gli sviluppatori principali stanno lavorando per la fine del primo trimestre o l'inizio del secondo trimestre del 2027. Anche questa non è una data confermata. [Consulta la cronologia post-quantistica completa](/roadmap/security/quantum-resistance/#timeline).
+
+Ethlabs ha fissato un [obiettivo per la prima metà del 2027](https://pq.ethereum.org/plan/) per la transizione più ampia. Non è una scadenza per gli utenti dei portafogli, e i portafogli, le app e le reti [layer 2](/layer-2/) adotteranno i nuovi metodi al proprio ritmo.
 
 <ExpandableCard title="I computer quantistici possono rubare i miei ETH oggi?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-No. Nessun computer quantistico oggi può violare la crittografia di Ethereum. Nessuno sa quando esisterà una macchina in grado di farlo, quindi Ethereum si sta preparando con largo anticipo. Quando i portafogli post-quantistici diventeranno disponibili, il software del portafoglio ti guiderà attraverso la migrazione. Per ora, la maggior parte dei detentori non deve fare nulla. Se detieni una quantità significativa di ETH o detieni chiavi per altri, [consulta le ultime linee guida post-quantistiche su cosa fare ora](https://pq.ethereum.org/for-you/).
+No. Nessun computer quantistico oggi può violare la crittografia di Ethereum. Nessuno sa quando esisterà una macchina in grado di farlo, quindi Ethereum si sta preparando con largo anticipo. Per ora, la maggior parte dei detentori di ETH non deve fare nulla a causa dell'informatica quantistica. Sono previsti nuovi modi per proteggere gli account, ma il supporto varierà a seconda del portafoglio, quindi segui gli annunci ufficiali del tuo portafoglio. Se detieni una quantità significativa di ETH o detieni chiavi per altri, [consulta le ultime linee guida post-quantistiche su cosa fare ora](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
@@ -93,18 +95,18 @@ Rilasciati finora:
 
 In corso:
 
-- **Glamsterdam (attivo su Sepolia)**: l'aggiornamento include l'ePBS (EIP-7732), le liste di accesso a livello di blocco (EIP-7928) e modifiche al prezzo del gas. L'attivazione su Hoodi è programmata per il 15 dicembre 2026 e la Mainnet è fissata provvisoriamente per il 26 gennaio 2027.
-- **Hegotá (in fase di pianificazione)**: le transazioni frame (EIP-8141) e la registrazione delle chiavi post-quantistiche per i validatori (EIP-8483) sono tra le modifiche programmate per l'inclusione. FOCIL (EIP-7805) è stato rifiutato per Hegotá a dicembre 2026.
+- **[Glamsterdam](/roadmap/glamsterdam/) (attivo su Sepolia e Hoodi)**: l'aggiornamento include l'ePBS (EIP-7732), le liste di accesso a livello di blocco (EIP-7928) e modifiche al prezzo del gas. L'attivazione sulla Mainnet è programmata per il 26 gennaio 2027.
+- **[Heze, Izar e Bogotà](/roadmap/hegota/#stages) (in fase di pianificazione)**: Heze e un aggiornamento complementare del livello di esecuzione portano la registrazione delle chiavi post-quantistiche (EIP-8483). Izar fa passare i validatori alle firme post-quantistiche. Le transazioni frame (EIP-8141) seguono in Bogotà. Questo lavoro era originariamente previsto come un unico aggiornamento chiamato Hegotá. FOCIL (EIP-7805) è stato rifiutato per Hegotá a dicembre 2026.
 - **In corso**: gli sforzi per semplificare la [EVM](/developers/docs/evm/), armonizzare le implementazioni dei client ed eliminare gradualmente le funzionalità deprecate continuano in tutti i team dei client. Il lavoro sull'[assenza di stato](/roadmap/statelessness/) (che consente ai partecipanti di verificare la catena senza memorizzare tutti i suoi dati) è in fase di riprogettazione attorno ad alberi di hash binari quantum-safe, che sostituirebbero il precedente design dell'[albero di Verkle](/roadmap/verkle-trees/). L'approccio finale deve ancora essere confermato.
 
 ## Progressi attuali {#current-progress}
 
 A metà del 2026:
 
-- **Costruzione dei blocchi e resistenza alla censura**: l'ePBS e le liste di accesso a livello di blocco sono attive su Sepolia come parte di Glamsterdam. FOCIL è stato rifiutato per Hegotá a dicembre 2026.
+- **Costruzione dei blocchi e resistenza alla censura**: l'ePBS e le liste di accesso a livello di blocco sono attive sulle testnet Sepolia e Hoodi come parte di Glamsterdam. FOCIL è stato rifiutato per Hegotá a dicembre 2026.
 - **Definitività**: Minimmit e il più ampio lavoro sul consenso di Lean Ethereum rimangono in fase di ricerca attiva senza ancora alcuna assegnazione a un fork.
 - **Resistenza quantistica**: Continua il lavoro sulle firme dei validatori e sulle prove di consenso post-quantistiche. Scopri [quando è previsto l'arrivo dei cambiamenti post-quantistici](/roadmap/security/quantum-resistance/#timeline).
-- **Semplificazione**: Pectra e Fusaka sono stati rilasciati; Glamsterdam ed Hegotá portano con sé il prossimo ciclo di pulizie.
+- **Semplificazione**: Pectra e Fusaka sono stati rilasciati; Glamsterdam e Heze portano con sé il prossimo ciclo di pulizie.
 
 Nessuna parte di questo lavoro è terminata e tutte le tempistiche sono stime che potrebbero subire variazioni.
 

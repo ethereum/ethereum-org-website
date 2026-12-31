@@ -56,6 +56,7 @@ authors: ["닉소"]
 | [풀루](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | 2025년 12월 3일  |
 | [**글로아스**](https://en.wikipedia.org/wiki/WASP-13)        | 미정 - 다음   |
 | [_헤제_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | 미정          |
+| [_이자르_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | 미정          |
 
 **통합 명명 규칙**
 
@@ -68,7 +69,9 @@ authors: ["닉소"]
 | 프라하            | 엘렉트라           | "펙트라"      |
 | 오사카             | 풀루              | "푸사카"      |
 | 암스테르담         | 글로아스             | "글램스테르담" |
-| 보고타            | 헤제              | "헤고타"      |
+| 보고타            | 헤제              | "헤고타" (원래 계획) |
+
+보고타와 헤제는 원래 "헤고타"라는 이름으로 함께 활성화될 계획이었습니다. 2026년 12월 29일, 코어 개발자들은 [이 둘을 분리했습니다](/roadmap/hegota/#stages). 현재 헤제는 아직 이름이 정해지지 않은 실행 계층 업그레이드와 함께 진행될 예정이며, 그 뒤를 이자르가 이을 예정입니다. 보고타는 나중에 진행됩니다.
 
 </ExpandableCard>
 
@@ -85,6 +88,8 @@ authors: ["닉소"]
 <NetworkUpgradeSummary name="fusaka" />
 
 [푸사카에 대해 더 알아보기](/roadmap/fusaka/)
+
+### 프라하-엘렉트라 ("펙트라") {#pectra}
 
 <NetworkUpgradeSummary name="pectra" />
 

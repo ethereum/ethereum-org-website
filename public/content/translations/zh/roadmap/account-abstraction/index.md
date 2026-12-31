@@ -61,7 +61,7 @@ Gas 管理得到了显著改善。应用程序可以为用户支付 Gas 费，�
 
 [EIP-7702](/roadmap/pectra/7702/) 随 2025 年 5 月 7 日的佩克特拉升级上线，允许现有的 EOA 使用智能合约代码。EIP-4337 已被广泛采用；[ERC-4337 采用仪表板](https://www.bundlebear.com/erc4337-overview/all)跟踪了当前的使用情况。
 
-下一步是[框架交易](/roadmap/hegota/#frame-transactions)（[EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)），它允许账户自行决定什么算作有效交易以及如何支付其 Gas 费。框架交易目前计划在 Hegotá 升级中进行，该升级尚未确定激活日期。
+下一步是[框架交易](/roadmap/hegota/#frame-transactions)（[EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)），它允许账户自行决定什么算作有效交易以及如何支付其 Gas 费。框架交易目前预定在计划中的波哥大升级中进行，该升级尚未有确定的激活日期。
 
 ## 进一步阅读 {#further-reading}
 

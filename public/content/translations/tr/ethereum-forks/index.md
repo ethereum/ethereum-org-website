@@ -35,7 +35,7 @@ Ethereum'un temelini oluşturan yazılım, [yürütme katmanı](/glossary/#execu
 | Prag           | 2018              | IV              | 7 May 2025        |
 | Osaka          | 2019              | V               | 3 Ara 2025        |
 | **Amsterdam**  | 2022              | Devconnect      | Belirlenecek - Sonraki |
-| _Bogotá_       | 2022              | VI              | Belirlenecek      |
+| _Bogota_       | 2022              | VI              | Belirlenecek      |
 | _İstanbul_     | 2023              | Devconnect      | Belirlenecek      |
 | _Bangkok_      | 2024              | VII             | Belirlenecek      |
 | _Buenos Aires_ | 2025              | Devconnect      | Belirlenecek      |
@@ -56,6 +56,7 @@ Ethereum'un temelini oluşturan yazılım, [yürütme katmanı](/glossary/#execu
 | [Fulu](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | 3 Ara 2025        |
 | [**Gloas**](https://en.wikipedia.org/wiki/WASP-13)        | Belirlenecek - Sonraki |
 | [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | Belirlenecek      |
+| [_Izar_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | Belirlenecek      |
 
 **Birleşik isimlendirme**
 
@@ -68,7 +69,9 @@ Yürütme ve mutabakat güncellemeleri başlangıçta farklı zamanlarda kullan�
 | Prag                 | Electra                | "Pectra"      |
 | Osaka                | Fulu                   | "Fusaka"      |
 | Amsterdam            | Gloas                  | "Glamsterdam" |
-| Bogotá               | Heze                   | "Hegotá"      |
+| Bogota               | Heze                   | "Hegotá" (orijinal plan) |
+
+Bogota ve Heze'nin başlangıçta "Hegotá" olarak birlikte etkinleştirilmesi planlanmıştı. 29 Aralık 2026'da çekirdek geliştiriciler [bunları ayırdı](/roadmap/hegota/#stages). Heze şu anda henüz bir adı olmayan bir yürütme katmanı eşlikçisiyle planlanıyor ve onu Izar takip edecek. Bogota daha sonra gelecek.
 
 </ExpandableCard>
 

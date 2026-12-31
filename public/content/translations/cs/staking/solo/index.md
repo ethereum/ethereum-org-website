@@ -11,6 +11,25 @@ summaryPoints:
   - Odstraňte nutnost důvěry a nikdy se nevzdávejte kontroly nad klíči ke svým prostředkům
 ---
 
+<Alert variant="warning" id="validator-notice">
+<AlertContent>
+<AlertTitle size="lg">Operátoři uzlů a validátoři: aktualizujte své klienty v lednu 2027</AlertTitle>
+<AlertDescription>
+
+- **Před 7. lednem 2027 v 06:27:35 UTC (Mainnet):** aktualizujte svého konsensuálního klienta na verzi, která podporuje [pozastavení penalizace atestátorů](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727). Pokud provozujete validátory, aktualizujte svůj uzel Beacon i klienta validátora. Ponechte zapnutou ochranu proti penalizaci. Váš exekuční klient pro toto nepotřebuje aktualizaci, pokud nezahrnuje funkce konsensu, jako je Erigon s Caplinem. [Podívejte se na verze a kroky pro 7. leden](https://pq.ethereum.org/for-you/#operators-7-jan).
+- **Před 26. lednem 2027 ve 14:40:23 UTC (Mainnet):** aktualizujte svého exekučního klienta i konsensuálního klienta na verze, které podporují [Glamsterdam](/roadmap/glamsterdam/). [Podívejte se na verze a kroky pro 26. leden](https://pq.ethereum.org/for-you/#operators-26-jan).
+- **Registrace postkvantových klíčů ještě není spuštěna.** Dnes není co registrovat. Neregistrujte klíče ani nikam neposílejte ETH, dokud tým vašeho klienta nebo oficiální průvodce stakingem nezveřejní pokyny. [Postupujte podle pokynů pro domácí stakery](https://pq.ethereum.org/for-you/#stakers).
+- **Zkontrolujte svá pověření k výběru.** Validátoři s pověřeními `0x01` nebo `0x02` se budou moci zaregistrovat. Validátoři s pověřeními `0x00` mohou nadále běžet, ale před registrací musí [přejít na exekuční pověření k výběru](/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/). Podle aktuálního návrhu pozdějšího upgradu Izar by byl neregistrovaný validátor `0x00` donucen k výstupu a jeho prostředky by zůstaly uzamčeny. Tato pravidla nejsou konečná a není stanoven žádný termín.
+- **Nikdy nespouštějte jeden podepisovací klíč na dvou počítačích.**
+- **Nikdo z Nadace Ethereum ani z týmu klienta vám o tom nepošle zprávu.** Nikdy nesdílejte své klíče ani seed frázi.
+- **Pokud pouze držíte ETH nebo používáte aplikace,** nemusíte kvůli změně ze 7. ledna dělat nic.
+
+[Podívejte se na nejnovější pokyny pro validátory](https://pq.ethereum.org/for-you/#run)
+
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Co je domácí staking? {#what-is-solo-staking}
 
 Domácí staking je proces [provozování uzlu sítě Ethereum](/run-a-node/) připojeného k internetu a vložení alespoň 32 ETH k aktivaci [validátora](#faq), což vám dává možnost přímo se podílet na konsensu sítě.

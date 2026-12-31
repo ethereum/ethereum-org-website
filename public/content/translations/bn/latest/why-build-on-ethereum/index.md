@@ -96,7 +96,7 @@ WETH হলো সবচেয়ে পরিচ্ছন্ন উদাহর
 - [পোস্ট-মর্টেম: মে 2023 মেইননেট চূড়ান্ততা](https://medium.com/offchainlabs/post-mortem-report-ethereum-mainnet-finality-05-11-2023-95e271dfd8b2)
 - [mevwatch.info](https://www.mevwatch.info/)
 - [The Block: OFAC-কমপ্লায়েন্ট ব্লক 27%-এ নেমে এসেছে](https://www.theblock.co/post/230179/ethereums-ofac-compliant-blocks-fall-to-27-marking-a-drop-in-protocol-level-censorship)
-- [Hegotá হেডলাইনার প্রস্তাব: FOCIL (EIP-7805)](https://ethereum-magicians.org/t/hegota-headliner-proposal-focil-eip-7805/27604)
+- [হেগোটা হেডলাইনার প্রস্তাব: FOCIL (EIP-7805)](https://ethereum-magicians.org/t/hegota-headliner-proposal-focil-eip-7805/27604)
 - [EIP-7805: ফর্ক-চয়েস এনফোর্সড ইনক্লুশন লিস্ট (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)
 - [EIP-8004: অনচেইন এজেন্ট পরিচয়](https://eips.ethereum.org/EIPS/eip-8004)
 - [coinbase/x402 GitHub](https://github.com/coinbase/x402)

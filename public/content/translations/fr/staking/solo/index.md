@@ -11,6 +11,25 @@ summaryPoints:
   - Éliminez le besoin de confiance et ne cédez jamais le contrôle des clés de vos fonds
 ---
 
+<Alert variant="warning" id="validator-notice">
+<AlertContent>
+<AlertTitle size="lg">Opérateurs de nœuds et validateurs : mettez à jour vos clients en janvier 2027</AlertTitle>
+<AlertDescription>
+
+- **Avant le 7 janvier 2027 à 06:27:35 UTC (Réseau principal) :** mettez à jour votre client de consensus vers une version qui prend en charge la [pause des réductions d'attestateur](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727). Si vous exécutez des validateurs, mettez à jour à la fois votre nœud balise et votre client validateur. Gardez la protection contre les réductions activée. Votre client d'exécution n'a pas besoin de mise à jour pour cela, à moins qu'il n'inclue des fonctionnalités de consensus, comme Erigon avec Caplin. [Voir les versions et les étapes pour le 7 janvier](https://pq.ethereum.org/for-you/#operators-7-jan).
+- **Avant le 26 janvier 2027 à 14:40:23 UTC (Réseau principal) :** mettez à jour à la fois votre client d'exécution et votre client de consensus vers des versions qui prennent en charge [Glamsterdam](/roadmap/glamsterdam/). [Voir les versions et les étapes pour le 26 janvier](https://pq.ethereum.org/for-you/#operators-26-jan).
+- **L'enregistrement des clés post-quantiques n'est pas encore actif.** Il n'y a rien à enregistrer aujourd'hui. N'enregistrez aucune clé et n'envoyez d'ETH nulle part jusqu'à ce que l'équipe de votre client ou le guide officiel de staking publie des instructions. [Suivez les conseils pour les stakers à domicile](https://pq.ethereum.org/for-you/#stakers).
+- **Vérifiez vos identifiants de retrait.** Les validateurs avec des identifiants `0x01` ou `0x02` pourront s'enregistrer. Les validateurs avec des identifiants `0x00` peuvent continuer à fonctionner, mais doivent [passer aux identifiants de retrait d'exécution](/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/) avant de pouvoir s'enregistrer. Selon la version préliminaire actuelle de la future mise à niveau Izar, un validateur `0x00` non enregistré serait sorti et ses fonds resteraient bloqués. Ces règles ne sont pas définitives et aucune date limite n'est fixée.
+- **N'exécutez jamais une seule clé de signature sur deux machines.**
+- **Personne de la Fondation Ethereum ou d'une équipe de client ne vous enverra de message à ce sujet.** Ne partagez jamais vos clés ou votre phrase mnémonique.
+- **Si vous détenez uniquement des ETH ou utilisez des applications,** vous n'avez rien à faire pour le changement du 7 janvier.
+
+[Voir les dernières directives pour les validateurs](https://pq.ethereum.org/for-you/#run)
+
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Qu'est-ce que le staking à domicile ? {#what-is-solo-staking}
 
 Le staking à domicile consiste à [exécuter un nœud Ethereum](/run-a-node/) connecté à Internet et à déposer au moins 32 ETH pour activer un [validateur](#faq), vous donnant la capacité de participer directement au consensus du réseau.

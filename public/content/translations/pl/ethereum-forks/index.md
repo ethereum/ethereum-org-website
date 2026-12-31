@@ -35,7 +35,7 @@ Od 2021 roku aktualizacje **warstwy wykonawczej** są nazywane od nazw miast [po
 | Praga          | 2018              | IV            | 7 maj 2025  |
 | Osaka          | 2019              | V             | 3 gru 2025  |
 | **Amsterdam**  | 2022              | Devconnect    | Do ustalenia - Następna |
-| _Bogotá_       | 2022              | VI            | Do ustalenia |
+| _Bogota_       | 2022              | VI            | Do ustalenia |
 | _Stambuł_      | 2023              | Devconnect    | Do ustalenia |
 | _Bangkok_      | 2024              | VII           | Do ustalenia |
 | _Buenos Aires_ | 2025              | Devconnect    | Do ustalenia |
@@ -56,6 +56,7 @@ Od uruchomienia [Beacon Chain](/glossary/#beacon-chain), aktualizacje **warstwy 
 | [Fulu](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | 3 gru 2025  |
 | [**Gloas**](https://en.wikipedia.org/wiki/WASP-13)        | Do ustalenia - Następna |
 | [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | Do ustalenia |
+| [_Izar_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | Do ustalenia |
 
 **Nazewnictwo łączone**
 
@@ -68,7 +69,9 @@ Aktualizacje warstwy wykonawczej i konsensusu były początkowo wprowadzane w r�
 | Praga             | Electra           | "Pectra"      |
 | Osaka             | Fulu              | "Fusaka"      |
 | Amsterdam         | Gloas             | "Glamsterdam" |
-| Bogotá            | Heze              | "Hegotá"      |
+| Bogota            | Heze              | "Hegotá" (pierwotny plan) |
+
+Bogota i Heze pierwotnie miały zostać aktywowane razem jako „Hegotá”. 29 grudnia 2026 r. główni deweloperzy [rozdzielili je](/roadmap/hegota/#stages). Heze jest teraz planowane z towarzyszącą aktualizacją warstwy wykonawczej, która nie ma jeszcze nazwy, a po niej nastąpi Izar. Bogota pojawi się później.
 
 </ExpandableCard>
 

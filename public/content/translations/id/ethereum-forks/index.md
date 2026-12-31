@@ -56,6 +56,7 @@ Sejak peluncuran [Rantai suar](/glossary/#beacon-chain), pembaruan pada **lapisa
 | [Fulu](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | 3 Des 2025        |
 | [**Gloas**](https://en.wikipedia.org/wiki/WASP-13)        | TBD - Berikutnya  |
 | [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | TBD               |
+| [_Izar_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | TBD               |
 
 **Penamaan gabungan**
 
@@ -68,7 +69,9 @@ Pembaruan eksekusi dan konsensus pada awalnya diluncurkan pada waktu yang berbed
 | Prague             | Electra             | "Pectra"      |
 | Osaka              | Fulu                | "Fusaka"      |
 | Amsterdam          | Gloas               | "Glamsterdam" |
-| Bogotá             | Heze                | "Hegotá"      |
+| Bogotá             | Heze                | "Hegotá" (rencana awal) |
+
+Bogotá dan Heze pada awalnya direncanakan untuk diaktifkan bersama sebagai "Hegotá". Pada tanggal 29 Desember 2026, pengembang inti [memisahkan keduanya](/roadmap/hegota/#stages). Heze kini direncanakan dengan pendamping lapisan eksekusi yang belum memiliki nama, diikuti oleh Izar. Bogotá akan menyusul kemudian.
 
 </ExpandableCard>
 

@@ -60,20 +60,17 @@ export default async function sitemap({
 
     const normalizedSlug = slug.startsWith("/") ? slug : `/${slug}`
     if (isExcluded(normalizedSlug)) continue
-    const alternates =
-      translatedLocales.length > 0
-        ? {
-            languages: {
-              "x-default": getFullUrl(DEFAULT_LOCALE, normalizedSlug),
-              ...Object.fromEntries(
-                translatedLocales.map((altLocale) => [
-                  toLanguageTag(altLocale),
-                  getFullUrl(altLocale, normalizedSlug),
-                ])
-              ),
-            },
-          }
-        : undefined
+    const alternates = {
+      languages: {
+        "x-default": getFullUrl(DEFAULT_LOCALE, normalizedSlug),
+        ...Object.fromEntries(
+          translatedLocales.map((altLocale) => [
+            toLanguageTag(altLocale),
+            getFullUrl(altLocale, normalizedSlug),
+          ])
+        ),
+      },
+    }
 
     const url = getFullUrl(locale, normalizedSlug)
     if (seenUrls.has(url)) continue
