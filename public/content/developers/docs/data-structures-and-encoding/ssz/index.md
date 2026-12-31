@@ -26,10 +26,10 @@ The example below illustrates how the offsetting works for a container with both
 
     struct Dummy {
 
-        number1: u64,
-        number2: u64,
+        number1: u32,
+        number2: u32,
         vector: Vec<u8>,
-        number3: u64
+        number3: u32
     }
 
     dummy = Dummy{
@@ -44,7 +44,7 @@ The example below illustrates how the offsetting works for a container with both
 
 ```
 
-`serialized` would have the following structure (only padded to 4 bits here, padded to 32 bits in reality, and keeping the `int` representation for clarity):
+`serialized` would have the following structure (each entry is one byte, written as an `int` for clarity):
 
 ```
 [37, 0, 0, 0, 55, 0, 0, 0, 16, 0, 0, 0, 22, 0, 0, 0, 1, 2, 3, 4]
@@ -71,11 +71,11 @@ This is still a simplification - the integers and zeros in the schematics above 
 
 ```
 [
-  10100101000000000000000000000000  # little-endian encoding of `number1`
-  10110111000000000000000000000000  # little-endian encoding of `number2`.
-  10010000000000000000000000000000  # The "offset" that indicates where the value of `vector` starts (little-endian 16).
-  10010110000000000000000000000000  # little-endian encoding of `number3`.
-  10000001100000101000001110000100   # The actual value of the `bytes` field.
+  00100101000000000000000000000000  # little-endian encoding of `number1`.
+  00110111000000000000000000000000  # little-endian encoding of `number2`.
+  00010000000000000000000000000000  # The "offset" that indicates where the value of `vector` starts (little-endian 16).
+  00010110000000000000000000000000  # little-endian encoding of `number3`.
+  00000001000000100000001100000100   # The actual values in `vector`.
 ]
 ```
 
