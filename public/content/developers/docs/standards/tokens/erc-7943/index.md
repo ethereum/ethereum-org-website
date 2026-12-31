@@ -130,7 +130,7 @@ The first three are optional and MAY be replaced by more specific errors. `ERC79
 
 - **Privileged functions are the attack surface.** `forcedTransfer` and `setFrozenTokens` can move or lock users' assets. The standard leaves access control to the issuer, and it deserves the same scrutiny as the token itself. Multisigs and timelocks are recommended.
 - **Front-running.** Like `approve` in ERC-20, both privileged functions can be front-run, for example by a holder moving funds before a freeze lands. Implementations MAY add functions that change the frozen amount by a delta or conditionally.
-- **Hooks and reentrancy.** ERC-721 and ERC-1155 receiver hooks run during transfers, including forced ones. Update frozen state before the transfer, follow checks-effects-interactions, and consider reentrancy guards.
+- **Hooks and reentrancy.** Receiver hooks run when tokens are sent to a contract through a safe path: `safeTransferFrom` in ERC-721, and every transfer in ERC-1155. A forced transfer only triggers them if the implementation uses that path, which the standard leaves open. Update frozen state before the transfer, follow checks-effects-interactions, and consider reentrancy guards.
 
 ## Reference implementations {#reference-implementations}
 

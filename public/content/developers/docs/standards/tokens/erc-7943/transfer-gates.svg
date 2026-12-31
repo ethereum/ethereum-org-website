@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530" font-family="monospace" font-size="12">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 546" font-family="monospace" font-size="12">
   <style>
     text { fill: #1a1a2e; }
     .title { font-weight: bold; font-size: 16px; }
@@ -24,7 +24,7 @@
   </defs>
 
   <!-- Opaque background so the diagram is legible in both light and dark mode -->
-  <rect x="0" y="0" width="760" height="530" rx="8" fill="#ffffff"/>
+  <rect x="0" y="0" width="760" height="546" rx="8" fill="#ffffff"/>
 
   <text x="380" y="32" text-anchor="middle" class="title">What an ERC-7943 token checks on a transfer</text>
   <text x="380" y="52" text-anchor="middle" class="note">A public transfer MUST NOT succeed if any of these checks fails</text>
@@ -39,17 +39,17 @@
   <text x="230" y="163" text-anchor="middle" class="head">canTransfer(from, to, amount)</text>
   <text x="230" y="180" text-anchor="middle" class="note">MUST cover all of the following</text>
 
-  <text x="482" y="163" class="head">if false: revert *</text>
+  <text x="482" y="163" class="head">if false: revert</text>
 
   <rect class="row" x="56" y="192" width="348" height="30" rx="3"/>
   <text x="68" y="212">canSend(from)</text>
   <line class="fail" x1="404" y1="207" x2="472" y2="207" marker-end="url(#arrow-fail)"/>
-  <text x="482" y="211" class="err">ERC7943CannotSend</text>
+  <text x="482" y="211" class="err">ERC7943CannotSend *</text>
 
   <rect class="row" x="56" y="230" width="348" height="30" rx="3"/>
   <text x="68" y="250">canReceive(to)</text>
   <line class="fail" x1="404" y1="245" x2="472" y2="245" marker-end="url(#arrow-fail)"/>
-  <text x="482" y="249" class="err">ERC7943CannotReceive</text>
+  <text x="482" y="249" class="err">ERC7943CannotReceive *</text>
 
   <rect class="row" x="56" y="268" width="348" height="30" rx="3"/>
   <text x="68" y="288">amount ≤ balanceOf − getFrozenTokens</text>
@@ -59,7 +59,7 @@
   <rect class="row" x="56" y="306" width="348" height="30" rx="3"/>
   <text x="68" y="326">other rules (pause, limits, …)</text>
   <line class="fail" x1="404" y1="321" x2="472" y2="321" marker-end="url(#arrow-fail)"/>
-  <text x="482" y="325" class="err">ERC7943CannotTransfer</text>
+  <text x="482" y="325" class="err">ERC7943CannotTransfer *</text>
 
   <line class="flow" x1="230" y1="344" x2="230" y2="370" marker-end="url(#arrow)"/>
   <text x="240" y="362" class="note">true</text>
@@ -78,5 +78,6 @@
   <rect class="pass" x="40" y="450" width="380" height="36" rx="4"/>
   <text x="230" y="473" text-anchor="middle" class="ok">Transfer event, balances move</text>
 
-  <text x="40" y="514" class="note">* Suggested errors. Implementations MAY use more specific errors instead.</text>
+  <text x="40" y="514" class="note">* Optional. Implementations MAY use more specific errors instead.</text>
+  <text x="40" y="530" class="note">ERC7943InsufficientUnfrozenBalance SHOULD be used for frozen-balance failures.</text>
 </svg>
