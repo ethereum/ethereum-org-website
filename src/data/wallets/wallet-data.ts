@@ -2885,7 +2885,11 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     last_updated: "2026-11-29",
     name: "WalletChan",
     fees: [
-      { type: "swap-bridge", percent: 0.1 },
+      {
+        type: "swap-bridge",
+        percent: 0.4,
+        qualifier: "swchan-holder-discounts",
+      },
       { type: "shield", percent: 0.5 },
       { type: "unshield", text: "variable" },
     ],

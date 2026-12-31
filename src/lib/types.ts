@@ -790,6 +790,7 @@ export type WalletFeeQualifier =
   | "of-rewards"
   | "per-card"
   | "lower-with-premium"
+  | "swchan-holder-discounts"
   | "tpt-holder-discounts"
   /** Requires `qualifierPercent` */
   | "stablecoins"

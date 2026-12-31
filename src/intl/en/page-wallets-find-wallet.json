@@ -141,6 +141,7 @@
   "page-find-wallet-fee-qualifier-per-card": "{value}/card",
   "page-find-wallet-fee-qualifier-stablecoins": "{value} ({percent} for stablecoins)",
   "page-find-wallet-fee-qualifier-stablecoins-lower-l2": "{value} ({percent} stablecoins, lower on L2s)",
+  "page-find-wallet-fee-qualifier-swchan-holder-discounts": "{value} (discounts based on sWCHAN balance)",
   "page-find-wallet-fee-qualifier-tpt-holder-discounts": "{value} (TPT-holder discounts)",
   "page-find-wallet-fee-value-from": "from {value}",
   "page-find-wallet-fee-value-set-by-provider": "set by the provider",
