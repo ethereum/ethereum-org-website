@@ -77,8 +77,8 @@ In addition to the `version` field, which should act as a "hard" identifier of v
 Details:
 
 - `Address`: `008aeeda4d805471df9b2a5b0f38a0c3bcba786b`
-- `ICAP`: `XE542A5PZHH8PYIZUBEJEO0MFWRAPPIL67`
-- `UUID`: `3198bc9c-6672-5ab3-d9954942343ae5b6`
+- `ICAP`: `XE212A5PZHLS92UVIBARMGG2R4NQ5DYPUZ`
+- `UUID`: `3198bc9c-6672-5ab3-d995-4942343ae5b6`
 - `Password`: `testpassword`
 - `Secret`: `7a28b5ba57c53603b0b07b56bba752f7784bf506fa95edc395f5cf6c7514fe9d`
 
@@ -86,7 +86,7 @@ Details:
 
 Test vector using `AES-128-CTR` and `PBKDF2-SHA-256`:
 
-File contents of `~/.web3/keystore/3198bc9c-6672-5ab3-d9954942343ae5b6.json`:
+File contents of `~/.web3/keystore/3198bc9c-6672-5ab3-d995-4942343ae5b6.json`:
 
 ```json
 {
@@ -128,7 +128,7 @@ Test vector using AES-128-CTR and Scrypt:
     "cipherparams": {
       "iv": "740770fce12ce862af21264dab25f1da"
     },
-    "ciphertext": "dd8a1132cf57db67c038c6763afe2cbe6ea1949a86abc5843f8ca656ebbb1ea2",
+    "ciphertext": "1b368ffb2db0fcec8802eceba0b2820ae1069ef3815ac97ca1031371748f6e18",
     "kdf": "scrypt",
     "kdfparams": {
       "dklen": 32,
@@ -137,7 +137,7 @@ Test vector using AES-128-CTR and Scrypt:
       "r": 8,
       "salt": "25710c2ccd7c610b24d068af83b959b7a0e5f40641f0c82daeb1345766191034"
     },
-    "mac": "337aeb86505d2d0bb620effe57f18381377d67d76dac1090626aa5cd20886a7c"
+    "mac": "61de4bf77db2f8e07e01232c045e5b455997efeb22bb8ea08a66ff5a252182a6"
   },
   "id": "3198bc9c-6672-5ab3-d995-4942343ae5b6",
   "version": 3
@@ -146,10 +146,10 @@ Test vector using AES-128-CTR and Scrypt:
 
 **Intermediates**:
 
-`Derived key`: `7446f59ecc301d2d79bc3302650d8a5cedc185ccbb4bf3ca1ebd2c163eaa6c2d`
-`MAC Body`: `edc185ccbb4bf3ca1ebd2c163eaa6c2ddd8a1132cf57db67c038c6763afe2cbe6ea1949a86abc5843f8ca656ebbb1ea2`
-`MAC`: `337aeb86505d2d0bb620effe57f18381377d67d76dac1090626aa5cd20886a7c`
-`Cipher key`: `7446f59ecc301d2d79bc3302650d8a5c`
+`Derived key`: `b4130dc81619f55f01a84b16c68f54fc0a166a2ca5903d9b24d2262dbd0420ec`
+`MAC Body`: `0a166a2ca5903d9b24d2262dbd0420ec1b368ffb2db0fcec8802eceba0b2820ae1069ef3815ac97ca1031371748f6e18`
+`MAC`: `61de4bf77db2f8e07e01232c045e5b455997efeb22bb8ea08a66ff5a252182a6`
+`Cipher key`: `b4130dc81619f55f01a84b16c68f54fc`
 
 ## Alterations from Version 1 {#alterations-from-v2}
 
