@@ -2886,7 +2886,8 @@ export const walletsData: Omit<WalletData, "open_source">[] = [
     name: "WalletChan",
     fees: [
       { type: "swap-bridge", percent: 0.1 },
-      { type: "shield-unshield", text: "variable" },
+      { type: "shield", percent: 0.5 },
+      { type: "unshield", text: "variable" },
     ],
     image: WalletChanImage,
     twBackgroundColor: "bg-[#09090B]",

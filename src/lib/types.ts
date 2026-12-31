@@ -775,7 +775,9 @@ export type WalletFeeType =
   | "buy"
   | "buy-sell"
   | "staking"
+  | "shield"
   | "shield-unshield"
+  | "unshield"
   | "device"
   /** One-off: renders the whole "Free tier, paid plans from {usd}/month" template */
   | "free-tier-plans"
