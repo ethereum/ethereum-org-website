@@ -250,9 +250,8 @@ const event = (payload: unknown) =>
   encoder.encode(`${JSON.stringify(payload)}\n`)
 
 export async function POST(request: Request) {
-  const { q, locale = DEFAULT_LOCALE } = await request
-    .json()
-    .catch(() => ({ q: "" }))
+  const { q, locale = DEFAULT_LOCALE } =
+    (await request.json().catch(() => null)) ?? {}
   if (typeof q !== "string" || !q.trim()) {
     return Response.json({ error: "Missing query" }, { status: 400 })
   }
