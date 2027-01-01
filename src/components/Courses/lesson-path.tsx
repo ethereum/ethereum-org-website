@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import { Check, Trophy } from "lucide-react"
-import { motion, useReducedMotion } from "motion/react"
 import { useLocale, useTranslations } from "next-intl"
 import * as PopoverPrimitive from "@radix-ui/react-popover"
 
@@ -56,10 +55,6 @@ const NODE = 76
 const SWING = 84
 const SCENE = 208
 
-// Gentle scale "breathing" for the next lesson and an earned trophy; no
-// opacity, so the path never shows through
-const BREATHE = { duration: 2.4, repeat: Infinity, ease: "easeInOut" } as const
-
 // Nodes sit on a sine wave: centre, right, centre, left...
 const SWAY = [0, 1, 0, -1] as const
 const sway = (i: number) => SWAY[i % SWAY.length]
@@ -93,7 +88,6 @@ const LessonPath = ({
   const t = useTranslations("page-courses")
   const locale = useLocale()
   const { progress, isLessonComplete, isExamPassed } = useCourseProgress()
-  const animate = !useReducedMotion()
   const percent = numberFormat(locale, { style: "percent" })
 
   const done = lessons.map((lesson, i) =>
@@ -192,14 +186,12 @@ const LessonPath = ({
               }}
             >
               {isNext && (
-                <motion.span
+                <span
                   aria-hidden
-                  className="absolute inset-0"
-                  animate={animate ? { scale: [1, 1.08, 1] } : undefined}
-                  transition={BREATHE}
+                  className="absolute inset-0 [--breathe:1.08] motion-safe:animate-course-breathe"
                 >
                   <NodeHalo />
-                </motion.span>
+                </span>
               )}
               <PopoverPrimitive.Root>
                 {isNext && (
@@ -291,10 +283,7 @@ const LessonPath = ({
       >
         {earned ? (
           <PopoverPrimitive.Root>
-            <motion.div
-              animate={animate ? { scale: [1, 1.05, 1] } : undefined}
-              transition={BREATHE}
-            >
+            <div className="[--breathe:1.05] motion-safe:animate-course-breathe">
               <PopoverPrimitive.Trigger asChild>
                 <Button
                   variant="ghost"
@@ -310,7 +299,7 @@ const LessonPath = ({
                   </span>
                 </Button>
               </PopoverPrimitive.Trigger>
-            </motion.div>
+            </div>
             <PathPopover theme={theme}>
               <p className="m-0 text-lg leading-snug font-bold">
                 {t("page-courses-path-finish")}
@@ -361,11 +350,11 @@ const LessonPath = ({
                 </span>
               </span>
             )}
-            <motion.div
-              animate={
-                animate && examNext ? { scale: [1, 1.05, 1] } : undefined
-              }
-              transition={BREATHE}
+            <div
+              className={cn(
+                examNext &&
+                  "[--breathe:1.05] motion-safe:animate-course-breathe"
+              )}
             >
               <PopoverPrimitive.Trigger asChild>
                 <Button
@@ -381,7 +370,7 @@ const LessonPath = ({
                   <span className="sr-only">{t("page-courses-path-exam")}</span>
                 </Button>
               </PopoverPrimitive.Trigger>
-            </motion.div>
+            </div>
             <PathPopover theme={theme}>
               <p className="m-0 text-lg leading-snug font-bold">
                 {t("page-courses-path-exam")}
