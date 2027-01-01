@@ -37,7 +37,7 @@
   "page-find-wallet-sell-for-fiat": "현금으로 판매",
   "page-find-wallet-sell-for-fiat-desc": "지갑에서 직접 암호화폐를 법정화폐로 판매 \n *참고: 암호화폐 출금은 지역에 따라 다를 수 있습니다.",
   "page-find-wallet-network-support": "네트워크 지원",
-  "page-find-wallet-notice-keystone": "Keystone은 2026년 10월에 보안 침해를 보고했습니다. 2026년 10월 20일 이후에 Keystone 기기를 수령한 경우, 사용하기 전에 Keystone 고객 지원팀에 정품 여부를 확인하세요. Keystone에서만 직접 구매하세요.",
+  "page-find-wallet-notice-keystone": "Keystone은 2026년 10월에 보안 침해를 보고했습니다. 2026년 10월 20일 이후에 수령한 이전 생산분 Keystone은 Keystone의 정품 확인을 통과하더라도 위조품일 수 있으므로, 사용하기 전에 Keystone 고객 지원팀에 문의하세요. Keystone은 해당 기기를 교체해 줄 것이라고 밝혔습니다. Keystone에서만 직접 구매하세요.",
   "page-find-wallet-multisig": "다중서명",
   "page-find-wallet-multisig-desc": "트랜잭션을 승인하기 위해 여러 서명이 필요한 지갑",
   "page-find-wallet-social-recovery": "소셜 복구",
