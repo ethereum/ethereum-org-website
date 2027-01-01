@@ -6,8 +6,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog"
 
 import { cn } from "@/lib/utils/cn"
 
-import { Button } from "./buttons/Button"
-import { Center, Flex } from "./flex"
+import { Center } from "./flex"
 
 const dialogVariant = tv({
   slots: {
@@ -37,9 +36,6 @@ const dialogVariant = tv({
       simulator: {
         close: "static ms-auto",
         header: "pe-0",
-      },
-      unstyled: {
-        content: "block p-0 rounded-none bg-none gap",
       },
       // Close on its own top row, so a long or translated title gets the
       // full width instead of wrapping around it
@@ -187,20 +183,10 @@ DialogDescription.displayName = DialogPrimitive.Description.displayName
 export type ModalProps = DialogProps & {
   children?: React.ReactNode
   title?: React.ReactNode
-  actionButton?: {
-    label: string
-    onClick: () => void
-  }
   contentProps?: DialogContentProps
 }
 
-const Modal = ({
-  children,
-  title,
-  actionButton,
-  contentProps,
-  ...restProps
-}: ModalProps) => {
+const Modal = ({ children, title, contentProps, ...restProps }: ModalProps) => {
   return (
     <Dialog {...restProps}>
       <DialogContent {...contentProps}>
@@ -210,20 +196,6 @@ const Modal = ({
         <DialogDescription asChild>
           <div>{children}</div>
         </DialogDescription>
-        {actionButton && (
-          <DialogFooter>
-            <Flex className="justify-end gap-2">
-              <DialogClose asChild>
-                <Button variant="outline" isSecondary>
-                  Cancel
-                </Button>
-              </DialogClose>
-              <Button onClick={actionButton.onClick}>
-                {actionButton.label}
-              </Button>
-            </Flex>
-          </DialogFooter>
-        )}
       </DialogContent>
     </Dialog>
   )

@@ -16,13 +16,7 @@ const AccordionContainer = ({
 
 const Accordion = AccordionPrimitive.Root
 
-const AccordionItem = React.forwardRef<
-  React.ComponentRef<typeof AccordionPrimitive.Item>,
-  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>
->(({ className, ...props }, ref) => (
-  <AccordionPrimitive.Item ref={ref} className={className} {...props} />
-))
-AccordionItem.displayName = "AccordionItem"
+const AccordionItem = AccordionPrimitive.Item
 
 const AccordionTrigger = React.forwardRef<
   React.ComponentRef<typeof AccordionPrimitive.Trigger>,
@@ -54,14 +48,12 @@ const AccordionTrigger = React.forwardRef<
           )}
           {...props}
         >
-          <>
-            {children}
-            {!hideIcon && (
-              <div data-label="icon-container">
-                <ChevronNext className="size-[1em] shrink-0 text-2xl transition-transform duration-200" />
-              </div>
-            )}
-          </>
+          {children}
+          {!hideIcon && (
+            <div data-label="icon-container">
+              <ChevronNext className="size-[1em] shrink-0 text-2xl transition-transform duration-200" />
+            </div>
+          )}
         </AccordionPrimitive.Trigger>
       </Heading>
     </AccordionPrimitive.Header>

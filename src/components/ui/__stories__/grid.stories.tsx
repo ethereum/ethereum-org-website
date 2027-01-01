@@ -43,7 +43,6 @@ const Items = ({ count }: { count: number }) =>
     </div>
   ))
 
-// Default: 4 columns at the base size, folds down as the viewport narrows.
 export const Default: Story = {
   args: { columns: 4, size: "base" },
   render: (args) => (
@@ -80,14 +79,12 @@ const SizeRange = ({
 // full width (a larger min item width caps the usable count). Larger sizes wrap
 // sooner; fewer columns hold their layout longer.
 
-// small (7rem min): small items / badges.
 export const Small: Story = {
   render: () => (
     <SizeRange size="small" counts={[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]} />
   ),
 }
 
-// narrow (12rem min): small items / badges.
 export const Narrow: Story = {
   render: () => (
     <SizeRange size="narrow" counts={[2, 3, 4, 5, 6, 7, 8, 9, 10]} />
@@ -100,17 +97,14 @@ export const Slim: Story = {
   render: () => <SizeRange size="slim" counts={[2, 3, 4, 5, 6, 7]} />,
 }
 
-// base (18rem min, default): standard content cards.
 export const Medium: Story = {
   render: () => <SizeRange size="base" counts={[2, 3, 4, 5, 6]} />,
 }
 
-// wide (22rem min): horizontal items like callouts.
 export const Wide: Story = {
   render: () => <SizeRange size="wide" counts={[2, 3, 4]} />,
 }
 
-// wider (26rem min): horizontal items like callouts.
 export const Wider: Story = {
   render: () => <SizeRange size="wider" counts={[2, 3]} />,
 }

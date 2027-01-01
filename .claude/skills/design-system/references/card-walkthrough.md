@@ -152,7 +152,7 @@ When *should* you use `className`? Things that are genuinely outside the Card's 
 - Inherits `--card-pad` and `--content-space` from the parent.
 - Sets `space-y-(--content-space)` so children get consistent vertical rhythm without anyone setting margins.
 - Expands to fill height (`flex-1`), which is why `CardFooter` lands at the bottom and footers align across a row of variable-height cards.
-- The `spacing` override (`lg | md | sm | xs`) replaces `--content-space` locally when the body needs a different rhythm from the card-level `size`. Useful when `Card size="lg"` is correct for outer padding but the body needs less internal air. Omit the prop to inherit.
+- The `spacing` override (`md | sm | xs`) replaces `--content-space` locally when the body needs a different rhythm from the card-level `size`. Useful when `Card size="lg"` is correct for outer padding but the body needs less internal air. Omit the prop to inherit.
 - Default text color is `text-body-medium`; `CardTitle` and `<strong>` are re-asserted as `text-body` so they stand out. You don't need to set text colors on individual paragraphs.
 
 ### `CardFooter`
@@ -273,7 +273,6 @@ import { Sparkles } from "lucide-react"
 - `spacing` controls the gap between the title and the immediately-following `CardParagraph` (uses `:has(+...)`):
   - `quarter` (default): one-quarter of `--content-space`. Tight binding between title and lead paragraph.
   - `none`: zero gap.
-  - `inherit`: full `--content-space` (treats it like any other content element).
 - Default text color is `text-body` (re-asserted against CardContent's `text-body-medium` default).
 - The title does **not** underline on card hover -- the card's outline/fill + lift (+ banner zoom, cursor) carry the "clickable" signal. (A `CardLinkFake` *does* underline on hover, since it mirrors a real text link.)
 
@@ -289,7 +288,7 @@ import { Sparkles } from "lucide-react"
 - Spacing between paragraphs is owned by `CardContent`'s `space-y-(--content-space)`.
 - The first `CardParagraph` *immediately following* a `CardTitle` gets the title-spacing variant treatment (see `CardTitle` above).
 - `textColor="body"` re-asserts the base body color (rare; the default `text-body-medium` is correct for most prose).
-- `variant`: `uppercase | subtitle` for eyebrow/subtitle treatments.
+- `variant`: `subtitle` for italic subtitles.
 
 ## What NOT to Do
 

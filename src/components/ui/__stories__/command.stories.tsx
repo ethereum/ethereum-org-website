@@ -10,8 +10,6 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-  CommandSeparator,
-  CommandShortcut,
 } from "../command"
 
 const meta = {
@@ -23,7 +21,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Command palette built on `cmdk`. Compose `Command` > `CommandInput` + `CommandList` containing `CommandGroup`s of `CommandItem`s. `CommandSeparator` divides groups, `CommandShortcut` annotates an item with a keyboard hint, `CommandEmpty` renders when filtering yields no matches. Wrap in `CommandDialog` for a modal palette (Cmd-K style).",
+          "Command palette built on `cmdk`. Compose `Command` > `CommandInput` + `CommandList` containing `CommandGroup`s of `CommandItem`s. `CommandEmpty` renders when filtering yields no matches. Wrap in `CommandDialog` for a modal palette (Cmd-K style).",
       },
     },
   },
@@ -81,57 +79,6 @@ export const WithGroups: Story = {
           <CommandItem>
             <Settings />
             Preferences
-          </CommandItem>
-        </CommandGroup>
-      </CommandList>
-    </Command>
-  ),
-}
-
-export const WithSeparators: Story = {
-  render: () => (
-    <Command className="max-w-md rounded-lg border">
-      <CommandInput placeholder="Search..." />
-      <CommandList>
-        <CommandGroup heading="Suggestions">
-          <CommandItem>Calendar</CommandItem>
-          <CommandItem>Search emoji</CommandItem>
-        </CommandGroup>
-        <CommandSeparator />
-        <CommandGroup heading="Settings">
-          <CommandItem>Profile</CommandItem>
-          <CommandItem>Preferences</CommandItem>
-        </CommandGroup>
-      </CommandList>
-    </Command>
-  ),
-}
-
-export const WithShortcuts: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "`CommandShortcut` renders a right-aligned hint inside an item. Useful for surfacing keyboard accelerators.",
-      },
-    },
-  },
-  render: () => (
-    <Command className="max-w-md rounded-lg border">
-      <CommandInput placeholder="Search commands..." />
-      <CommandList>
-        <CommandGroup heading="Quick actions">
-          <CommandItem>
-            New file
-            <CommandShortcut>Ctrl+N</CommandShortcut>
-          </CommandItem>
-          <CommandItem>
-            Open
-            <CommandShortcut>Ctrl+O</CommandShortcut>
-          </CommandItem>
-          <CommandItem>
-            Save
-            <CommandShortcut>Ctrl+S</CommandShortcut>
           </CommandItem>
         </CommandGroup>
       </CommandList>

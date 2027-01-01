@@ -80,11 +80,7 @@ const SkeletonCard = ({ className }: SkeletonCardProps) => (
   </Card>
 )
 
-type SkeletonCardGridProps = {
-  className?: string
-}
-
-const SkeletonCardGrid = ({ className }: SkeletonCardGridProps) => (
+const SkeletonCardGrid = ({ className }: SkeletonCardProps) => (
   <div className={`${className} grid gap-8 sm:grid-cols-2 lg:grid-cols-3`}>
     <SkeletonCard />
     <SkeletonCard className="hidden sm:block" />

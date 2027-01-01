@@ -3,7 +3,6 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils/cn"
 
-// TODO: Add to design system
 const variants = cva("w-full scroll-mt-24 lg:scroll-mt-28", {
   variants: {
     variant: {
@@ -26,22 +25,6 @@ const Section = React.forwardRef<
   />
 ))
 Section.displayName = "Section"
-
-const SectionBanner = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={cn(
-      "w-full overflow-hidden rounded-4xl bg-tint-accent-a md:max-w-96 lg:max-w-128",
-      "[&_img]:min-h-full [&_img]:object-cover [&_img]:object-center",
-      className
-    )}
-    {...props}
-  />
-))
-SectionBanner.displayName = "SectionBanner"
 
 const SectionHeader = React.forwardRef<
   HTMLHeadingElement,
@@ -88,4 +71,4 @@ const SectionContent = React.forwardRef<
 ))
 SectionContent.displayName = "SectionContent"
 
-export { Section, SectionBanner, SectionContent, SectionHeader, SectionTag }
+export { Section, SectionContent, SectionHeader, SectionTag }

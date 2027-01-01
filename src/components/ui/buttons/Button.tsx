@@ -61,20 +61,6 @@ const buttonVariants = cva(
   }
 )
 
-export const checkIsSecondary = ({
-  variant,
-  isSecondary,
-}: {
-  variant: ButtonVariantProps["variant"]
-  isSecondary: boolean
-}) => {
-  // These two variants do not have secondary styling, so prevent overrides
-  return {
-    "data-secondary":
-      !["solid", "link"].includes(variant || "solid") && isSecondary,
-  }
-}
-
 type ButtonVariantProps = VariantProps<typeof buttonVariants>
 
 export interface ButtonProps
@@ -125,10 +111,10 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
         onClick={handleOnClick}
-        {...checkIsSecondary({
-          variant,
-          isSecondary,
-        })}
+        // Solid (the default) and link have no secondary styling
+        data-secondary={
+          isSecondary && (variant === "outline" || variant === "ghost")
+        }
         {...props}
       />
     )
@@ -140,22 +126,11 @@ export type ButtonLinkProps = Omit<LinkProps, "href"> &
   Pick<ButtonProps, "size" | "variant" | "isSecondary"> & {
     href: string
     buttonProps?: Omit<ButtonProps, "size" | "variant">
-    customEventOptions?: MatomoEventOptions
   }
 
 const ButtonLink = React.forwardRef<HTMLAnchorElement, ButtonLinkProps>(
   (
-    {
-      size,
-      variant,
-      isSecondary,
-      buttonProps,
-      onClick,
-      customEventOptions,
-      children,
-      className,
-      ...linkProps
-    },
+    { size, variant, isSecondary, buttonProps, className, ...linkProps },
     ref
   ) => {
     return (
@@ -174,12 +149,8 @@ const ButtonLink = React.forwardRef<HTMLAnchorElement, ButtonLinkProps>(
             className
           )}
           activeClassName=""
-          customEventOptions={customEventOptions}
-          onClick={onClick}
           {...linkProps}
-        >
-          {children}
-        </BaseLink>
+        />
       </Button>
     )
   }

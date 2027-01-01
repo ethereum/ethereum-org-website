@@ -60,20 +60,21 @@ const Label = ({ children }: { children: React.ReactNode }) => (
   <p className="mb-2 font-mono text-xs text-body-medium">{children}</p>
 )
 
+const HeroImage = () => (
+  <Image src={heroLandscape} alt="" sizes="(min-width: 768px) 400px, 100vw" />
+)
+
 // Reusable "standard" inner content for variant-axis stories where the focus
 // is the wrapper (variant, size, etc.), not the body. Includes a banner since
 // banner-plus-content is the most common card composition in production.
-// The footer uses CardButtonFake, so every consumer must set `href` on the
-// Card -- a single-CTA card is a whole-card link (see InteractionPatterns).
-const StandardBody = () => (
+// The footer uses CardButtonFake, so set `href` on the Card or pass
+// `footer={false}` -- a single-CTA card is a whole-card link (see
+// InteractionPatterns).
+const StandardBody = ({ footer = true }: { footer?: boolean }) => (
   <>
     <CardHeader>
       <CardBanner>
-        <Image
-          src={heroLandscape}
-          alt=""
-          sizes="(min-width: 768px) 400px, 100vw"
-        />
+        <HeroImage />
       </CardBanner>
     </CardHeader>
     <CardContent>
@@ -87,13 +88,13 @@ const StandardBody = () => (
         visible.
       </CardParagraph>
     </CardContent>
-    <CardFooter>
-      <CardButtonFake>Call to action</CardButtonFake>
-    </CardFooter>
+    {footer && (
+      <CardFooter>
+        <CardButtonFake>Call to action</CardButtonFake>
+      </CardFooter>
+    )}
   </>
 )
-
-// ---------- Variants ----------
 
 export const Variants: Story = {
   render: () => (
@@ -148,8 +149,6 @@ export const Variants: Story = {
   ),
 }
 
-// ---------- Sizes ----------
-
 const SIZE_LABELS = {
   lg: "lg (24/32px pad, 32px content)",
   base: "base (16/24px pad, 1lh content) [default]",
@@ -171,26 +170,7 @@ export const Sizes: Story = {
           </Label>
           {size === "xs" ? (
             <Card size="xs" variant="ghost">
-              <CardHeader>
-                <CardBanner>
-                  <Image
-                    src={heroLandscape}
-                    alt=""
-                    sizes="(min-width: 768px) 400px, 100vw"
-                  />
-                </CardBanner>
-              </CardHeader>
-              <CardContent>
-                <CardTitle>Card title</CardTitle>
-                <CardParagraph>
-                  Body copy that fills the card with realistic content so
-                  spacing and background colors can be evaluated.
-                </CardParagraph>
-                <CardParagraph>
-                  Second paragraph so the inter-element rhythm inside
-                  CardContent is visible.
-                </CardParagraph>
-              </CardContent>
+              <StandardBody footer={false} />
             </Card>
           ) : (
             <Card href="#" size={size}>
@@ -209,10 +189,9 @@ export const Sizes: Story = {
 // the outer card needs lg padding for breathing room but the inner content
 // reads tighter. Omitting CardContent spacing inherits from the parent size.
 
-const CONTENT_SPACING_VARIANTS = ["lg", "md", "sm", "xs"] as const
+const CONTENT_SPACING_VARIANTS = ["md", "sm", "xs"] as const
 
 const CONTENT_SPACING_LABELS = {
-  lg: "lg (16/24px)",
   md: "md (16px)",
   sm: "sm (10px)",
   xs: "xs (4px)",
@@ -230,11 +209,7 @@ export const ContentSpacingOverride: Story = {
           <Card href="#" size="lg">
             <CardHeader>
               <CardBanner>
-                <Image
-                  src={heroLandscape}
-                  alt=""
-                  sizes="(min-width: 768px) 400px, 100vw"
-                />
+                <HeroImage />
               </CardBanner>
             </CardHeader>
             <CardContent spacing={contentSpacing}>
@@ -263,7 +238,7 @@ export const ContentSpacingOverride: Story = {
 // style); `size` controls text size only. Default (no `size`) is text-2xl.
 
 const TITLE_SIZES = [undefined, "sm", "lg"] as const
-const TITLE_SPACINGS = ["quarter", "none", "inherit"] as const
+const TITLE_SPACINGS = ["quarter", "none"] as const
 
 export const TitleVariants: Story = {
   render: () => (
@@ -277,11 +252,7 @@ export const TitleVariants: Story = {
             <Card key={spacing}>
               <CardHeader>
                 <CardBanner>
-                  <Image
-                    src={heroLandscape}
-                    alt=""
-                    sizes="(min-width: 768px) 400px, 100vw"
-                  />
+                  <HeroImage />
                 </CardBanner>
               </CardHeader>
               <CardContent>
@@ -303,8 +274,6 @@ export const TitleVariants: Story = {
   ),
 }
 
-// ---------- Banner Placement ----------
-
 export const BannerPlacement: Story = {
   render: () => (
     <Grid columns={3} size="wide">
@@ -313,11 +282,7 @@ export const BannerPlacement: Story = {
         <Card>
           <CardHeader>
             <CardBanner>
-              <Image
-                src={heroLandscape}
-                alt=""
-                sizes="(min-width: 768px) 400px, 100vw"
-              />
+              <HeroImage />
             </CardBanner>
           </CardHeader>
           <CardContent>
@@ -337,11 +302,7 @@ export const BannerPlacement: Story = {
         </Label>
         <Card variant="ghost" size="xs">
           <CardBanner>
-            <Image
-              src={heroLandscape}
-              alt=""
-              sizes="(min-width: 768px) 400px, 100vw"
-            />
+            <HeroImage />
           </CardBanner>
           <CardContent>
             <CardTitle>Edge-to-edge banner</CardTitle>
@@ -378,9 +339,7 @@ export const BannerPlacement: Story = {
   ),
 }
 
-// ---------- Banner Variants (background + size) ----------
-
-const BANNER_BACKGROUNDS = ["accent-a", "primary", "body", "none"] as const
+const BANNER_BACKGROUNDS = ["accent-a", "body", "none"] as const
 
 const BANNER_SIZES = [
   "full",
@@ -471,8 +430,6 @@ export const HeaderLayouts: Story = {
   ),
 }
 
-// ---------- Footer Buttons ----------
-
 export const FooterButtons: Story = {
   render: () => (
     <Grid columns={2} size="wide">
@@ -511,8 +468,6 @@ export const FooterButtons: Story = {
   ),
 }
 
-// ---------- Linkable (Card href) ----------
-
 export const Linkable: Story = {
   render: () => (
     <div className="space-y-6">
@@ -529,11 +484,7 @@ export const Linkable: Story = {
           <Card href="#">
             <CardHeader>
               <CardBanner zoom>
-                <Image
-                  src={heroLandscape}
-                  alt=""
-                  sizes="(min-width: 768px) 400px, 100vw"
-                />
+                <HeroImage />
               </CardBanner>
             </CardHeader>
             <CardContent>
@@ -553,11 +504,7 @@ export const Linkable: Story = {
           <Card href="#">
             <CardHeader>
               <CardBanner>
-                <Image
-                  src={heroLandscape}
-                  alt=""
-                  sizes="(min-width: 768px) 400px, 100vw"
-                />
+                <HeroImage />
               </CardBanner>
             </CardHeader>
             <CardContent>
@@ -603,11 +550,7 @@ export const LinkHoverByVariant: Story = {
         <Card href="#" variant="ghost" size="sm">
           <CardHeader>
             <CardBanner size="sm">
-              <Image
-                src={heroLandscape}
-                alt=""
-                sizes="(min-width: 768px) 400px, 100vw"
-              />
+              <HeroImage />
             </CardBanner>
           </CardHeader>
           <CardContent>
@@ -628,11 +571,7 @@ export const LinkHoverByVariant: Story = {
         <Card href="#" variant="base" size="sm">
           <CardHeader>
             <CardBanner size="sm">
-              <Image
-                src={heroLandscape}
-                alt=""
-                sizes="(min-width: 768px) 400px, 100vw"
-              />
+              <HeroImage />
             </CardBanner>
           </CardHeader>
           <CardContent>
@@ -652,11 +591,7 @@ export const LinkHoverByVariant: Story = {
         <Card href="#" variant="nested" size="sm">
           <CardHeader>
             <CardBanner size="sm">
-              <Image
-                src={heroLandscape}
-                alt=""
-                sizes="(min-width: 768px) 400px, 100vw"
-              />
+              <HeroImage />
             </CardBanner>
           </CardHeader>
           <CardContent>
@@ -671,10 +606,6 @@ export const LinkHoverByVariant: Story = {
     </Grid>
   ),
 }
-
-// ---------- Interaction Patterns (single CTA / two CTAs / text link) ----------
-// The number of actions decides whether the whole card is clickable. The intro
-// paragraph below states the rule for viewers (rendered, not just a comment).
 
 export const InteractionPatterns: Story = {
   render: () => (
@@ -700,11 +631,7 @@ export const InteractionPatterns: Story = {
           <Card href="#">
             <CardHeader>
               <CardBanner>
-                <Image
-                  src={heroLandscape}
-                  alt=""
-                  sizes="(min-width: 768px) 400px, 100vw"
-                />
+                <HeroImage />
               </CardBanner>
             </CardHeader>
             <CardContent>
@@ -730,11 +657,7 @@ export const InteractionPatterns: Story = {
           <Card href="#">
             <CardHeader>
               <CardBanner>
-                <Image
-                  src={heroLandscape}
-                  alt=""
-                  sizes="(min-width: 768px) 400px, 100vw"
-                />
+                <HeroImage />
               </CardBanner>
             </CardHeader>
             <CardContent>
@@ -760,11 +683,7 @@ export const InteractionPatterns: Story = {
           <Card hoverLift>
             <CardHeader>
               <CardBanner>
-                <Image
-                  src={heroLandscape}
-                  alt=""
-                  sizes="(min-width: 768px) 400px, 100vw"
-                />
+                <HeroImage />
               </CardBanner>
             </CardHeader>
             <CardContent>
@@ -793,11 +712,7 @@ export const InteractionPatterns: Story = {
           <Card hoverLift>
             <CardHeader>
               <CardBanner>
-                <Image
-                  src={heroLandscape}
-                  alt=""
-                  sizes="(min-width: 768px) 400px, 100vw"
-                />
+                <HeroImage />
               </CardBanner>
             </CardHeader>
             <CardContent>
@@ -817,8 +732,6 @@ export const InteractionPatterns: Story = {
   ),
 }
 
-// ---------- Composites (production-shape representatives) ----------
-
 export const Composites: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => {
@@ -831,7 +744,6 @@ export const Composites: Story = {
 
     return (
       <Grid columns={2} size="wide">
-        {/* Image-banner card (BuilderCard shape) -- single CTA, whole card links */}
         <div>
           <Label>Image-banner card (BuilderCard shape)</Label>
           <Card href="#" variant="ghost" border>
@@ -872,11 +784,7 @@ export const Composites: Story = {
           <Card href="#" variant="ghost" size="sm">
             <CardHeader>
               <CardBanner className="aspect-video h-auto">
-                <Image
-                  src={heroLandscape}
-                  alt=""
-                  sizes="(min-width: 768px) 400px, 100vw"
-                />
+                <HeroImage />
               </CardBanner>
             </CardHeader>
             <CardContent>
@@ -890,7 +798,6 @@ export const Composites: Story = {
           </Card>
         </div>
 
-        {/* Icon highlight card (HighlightCard shape) */}
         <div>
           <Label>Icon highlight card (HighlightCard shape)</Label>
           <Card>
@@ -947,7 +854,6 @@ export const Composites: Story = {
           </Card>
         </div>
 
-        {/* Emoji card (MarkdownCard shape) */}
         <div>
           <Label>Emoji card (MarkdownCard shape)</Label>
           <Card>

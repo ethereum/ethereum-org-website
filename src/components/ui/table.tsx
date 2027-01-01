@@ -72,8 +72,6 @@ const tableVariants = tv({
 
 type TableVariants = VariantProps<typeof tableVariants>
 
-type TableVariantsReturnType = ReturnType<typeof tableVariants>
-
 /**
  * For `TableCell` and `TableHead` only
  *
@@ -95,9 +93,7 @@ const withTextAlign = (
         textAlign,
       }
 
-const TableStylesContext = createContext<{
-  [P in keyof TableVariantsReturnType]: TableVariantsReturnType[P]
-}>(tableVariants())
+const TableStylesContext = createContext(tableVariants())
 
 const useTableStyles = () => useContext(TableStylesContext)
 

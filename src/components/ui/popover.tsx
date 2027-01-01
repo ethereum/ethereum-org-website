@@ -5,8 +5,6 @@ import { cn } from "@/lib/utils/cn"
 
 const Popover = PopoverPrimitive.Root
 
-type PopoverProps = React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Root>
-
 const PopoverTrigger = PopoverPrimitive.Trigger
 
 type PopoverContentProps = React.ComponentPropsWithoutRef<
@@ -59,6 +57,5 @@ export {
   PopoverClose,
   PopoverContent,
   type PopoverContentProps,
-  type PopoverProps,
   PopoverTrigger,
 }

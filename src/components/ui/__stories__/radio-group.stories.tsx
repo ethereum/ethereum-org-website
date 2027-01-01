@@ -23,14 +23,16 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+const SEGMENTS = [
+  ["light", "Light call"],
+  ["heavy", "Heavy call"],
+  ["out-of-gas", "Out of gas"],
+]
+
 export const Default: Story = {
   render: () => (
     <RadioGroup defaultValue="light" aria-label="Choose scenario">
-      {[
-        ["light", "Light call"],
-        ["heavy", "Heavy call"],
-        ["out-of-gas", "Out of gas"],
-      ].map(([value, label]) => (
+      {SEGMENTS.map(([value, label]) => (
         <HStack key={value} className="gap-2">
           <RadioGroupItem id={`default-${value}`} value={value} />
           <Label htmlFor={`default-${value}`}>{label}</Label>
@@ -39,12 +41,6 @@ export const Default: Story = {
     </RadioGroup>
   ),
 }
-
-const SEGMENTS = [
-  ["light", "Light call"],
-  ["heavy", "Heavy call"],
-  ["out-of-gas", "Out of gas"],
-]
 
 export const Segmented: Story = {
   render: () => (

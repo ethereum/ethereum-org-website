@@ -4,10 +4,7 @@ import { VStack } from "../flex"
 import {
   Select,
   SelectContent,
-  SelectGroup,
   SelectItem,
-  SelectLabel,
-  SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from "../select"
@@ -21,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Single-select dropdown built on Radix Select. Use `SelectGroup` + `SelectLabel` to group items, `SelectSeparator` between groups. Note: `Select` does not currently expose a `hasError` variant — error styling is applied via `className` on `SelectTrigger`.",
+          "Single-select dropdown built on Radix Select. Note: `Select` does not currently expose a `hasError` variant — error styling is applied via `className` on `SelectTrigger`.",
       },
     },
   },
@@ -33,6 +30,16 @@ type Story = StoryObj<typeof meta>
 
 const FRUITS = ["Apple", "Banana", "Cherry", "Date", "Elderberry"] as const
 
+const FruitOptions = () => (
+  <SelectContent>
+    {FRUITS.map((fruit) => (
+      <SelectItem key={fruit} value={fruit.toLowerCase()}>
+        {fruit}
+      </SelectItem>
+    ))}
+  </SelectContent>
+)
+
 export const WithPlaceholder: Story = {
   render: () => (
     <div className="w-[220px]">
@@ -40,13 +47,7 @@ export const WithPlaceholder: Story = {
         <SelectTrigger>
           <SelectValue placeholder="Pick a fruit" />
         </SelectTrigger>
-        <SelectContent>
-          {FRUITS.map((fruit) => (
-            <SelectItem key={fruit} value={fruit.toLowerCase()}>
-              {fruit}
-            </SelectItem>
-          ))}
-        </SelectContent>
+        <FruitOptions />
       </Select>
     </div>
   ),
@@ -59,39 +60,7 @@ export const WithDefaultValue: Story = {
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>
-        <SelectContent>
-          {FRUITS.map((fruit) => (
-            <SelectItem key={fruit} value={fruit.toLowerCase()}>
-              {fruit}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </div>
-  ),
-}
-
-export const WithGroups: Story = {
-  render: () => (
-    <div className="w-[260px]">
-      <Select>
-        <SelectTrigger>
-          <SelectValue placeholder="Pick a network" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            <SelectLabel>Layer 1</SelectLabel>
-            <SelectItem value="mainnet">Ethereum</SelectItem>
-          </SelectGroup>
-          <SelectSeparator />
-          <SelectGroup>
-            <SelectLabel>Layer 2</SelectLabel>
-            <SelectItem value="arbitrum">Arbitrum One</SelectItem>
-            <SelectItem value="base">Base</SelectItem>
-            <SelectItem value="op">OP Mainnet</SelectItem>
-            <SelectItem value="zksync">zkSync Era</SelectItem>
-          </SelectGroup>
-        </SelectContent>
+        <FruitOptions />
       </Select>
     </div>
   ),
@@ -104,25 +73,13 @@ export const Disabled: Story = {
         <SelectTrigger>
           <SelectValue placeholder="Disabled (no value)" />
         </SelectTrigger>
-        <SelectContent>
-          {FRUITS.map((fruit) => (
-            <SelectItem key={fruit} value={fruit.toLowerCase()}>
-              {fruit}
-            </SelectItem>
-          ))}
-        </SelectContent>
+        <FruitOptions />
       </Select>
       <Select disabled defaultValue="apple">
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>
-        <SelectContent>
-          {FRUITS.map((fruit) => (
-            <SelectItem key={fruit} value={fruit.toLowerCase()}>
-              {fruit}
-            </SelectItem>
-          ))}
-        </SelectContent>
+        <FruitOptions />
       </Select>
     </VStack>
   ),
@@ -143,13 +100,7 @@ export const ErrorState: Story = {
         <SelectTrigger className="border-error hover:not-disabled:border-error focus-visible:outline-error">
           <SelectValue placeholder="Required" />
         </SelectTrigger>
-        <SelectContent>
-          {FRUITS.map((fruit) => (
-            <SelectItem key={fruit} value={fruit.toLowerCase()}>
-              {fruit}
-            </SelectItem>
-          ))}
-        </SelectContent>
+        <FruitOptions />
       </Select>
     </div>
   ),

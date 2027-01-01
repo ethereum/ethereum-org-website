@@ -24,7 +24,7 @@ The canonical card primitive. Composable parts. If `href` is provided, the card 
 
 `CardBanner` props worth knowing:
 
-- `background`: `"accent-a" | "accent-b" | "accent-c" | "primary" | "body" | "none"` (default `body`)
+- `background`: `"accent-a" | "body" | "none"` (default `body`)
 - `size`: `"full" | "lg" | "base" | "sm" | "thumbnail-lg" | "thumbnail"` (default `base`)
 - `fit`: `"cover" | "contain"` (default `cover`)
 - `zoom`: opt-in boolean, **off by default** — pass it to propagate the parent `group/link` hover into an image scale-up
@@ -59,12 +59,11 @@ Three import paths. Pick by use case.
 import Modal from "@/components/ui/dialog-modal"
 ```
 
-The high-level convenience: title + content + optional action button, with `size: "md" | "lg" | "xl"`, `variant: "simulator" | "unstyled" | "stacked"` (`stacked` puts the close button on its own top row so a long or translated title gets the full width), and `fullscreenMobile` (full-bleed below `md`). This is what you want 90% of the time.
+The high-level convenience: title + content, with `size: "md" | "lg" | "xl"`, `variant: "simulator" | "stacked"` (`stacked` puts the close button on its own top row so a long or translated title gets the full width), and `fullscreenMobile` (full-bleed below `md`). This is what you want 90% of the time.
 
 ```tsx
 <Modal
   title="Are you sure?"
-  actionButton={{ label: "Confirm", onClick: handleConfirm }}
   isOpen={isOpen}
   setIsOpen={setIsOpen}
 >
@@ -263,7 +262,6 @@ import {
   Avatar,
   AvatarImage,
   AvatarFallback,
-  AvatarGroup,
 } from "@/components/ui/avatar"
 ```
 
