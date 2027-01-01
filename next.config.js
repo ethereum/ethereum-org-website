@@ -259,8 +259,9 @@ module.exports = (phase) => {
     ...nextConfig,
     experimental: {
       ...experimental,
-      // Restore client-side Router Cache durations to Next 14 defaults
-      staleTimes: { dynamic: 30, static: 300 },
+      // `static` is an hour because Next never renews the prefetch of a link that
+      // stays on screen: once it expires, the tap waits for the network
+      staleTimes: { dynamic: 30, static: 3600 },
     },
   }
 
