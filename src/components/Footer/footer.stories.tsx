@@ -32,7 +32,5 @@ export const MobileViewport: Story = {
   args: {
     lastDeployLocaleTimestamp: "May 15, 2026, 9:42 AM",
   },
-  parameters: {
-    viewport: { defaultViewport: "mobile1" },
-  },
+  globals: { viewport: { value: "base", isRotated: false } },
 }

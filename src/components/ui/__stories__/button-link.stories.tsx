@@ -16,7 +16,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Anchor styled as a `Button`. Same `variant`, `size`, and `isSecondary` props as `Button`. Inherits auto-detected behaviors from `BaseLink`: external links open in a new tab, file links get a download icon, hash links smooth-scroll within the page.",
+          "Anchor styled as a `Button`. Same `variant`, `size`, and `isSecondary` props as `Button`. Inherits auto-detected behaviors from `BaseLink`: external links open in a new tab, links to files on this site open in a new tab with no icon, hash links smooth-scroll within the page.",
       },
     },
   },
@@ -104,12 +104,12 @@ export const FileDownload: Story = {
     docs: {
       description: {
         story:
-          "URLs ending in a recognized file extension are detected by `BaseLink` and rendered with a download icon.",
+          "Links to files on this site (e.g. `.pdf`) are detected by `BaseLink` and open in a new tab. No icon is added.",
       },
     },
   },
   args: {
-    href: "/ethereum-whitepaper.pdf",
+    href: "/content/whitepaper/whitepaper-pdf/Ethereum_Whitepaper_-_Buterin_2014.pdf",
     children: "Download whitepaper",
   },
 }

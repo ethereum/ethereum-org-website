@@ -408,7 +408,7 @@ export const BannerBackgrounds: Story = {
 }
 
 export const BannerSizes: Story = {
-  parameters: { layout: "fullscreen " },
+  parameters: { layout: "fullscreen" },
   render: () => (
     <Grid className="p-8">
       {BANNER_SIZES.map((size) => (
@@ -477,7 +477,23 @@ export const FooterButtons: Story = {
   render: () => (
     <Grid columns={2} size="wide">
       <div>
-        <Label>CardFooter buttons=&quot;full&quot; (default)</Label>
+        <Label>CardFooter buttons=&quot;responsive&quot; [default]</Label>
+        <Card href="#">
+          <CardContent>
+            <CardTitle>Responsive buttons</CardTitle>
+            <CardParagraph>
+              Buttons stretch to the card width on narrow cards and fit their
+              content on wide ones.
+            </CardParagraph>
+          </CardContent>
+          <CardFooter>
+            <CardButtonFake>Primary CTA</CardButtonFake>
+          </CardFooter>
+        </Card>
+      </div>
+
+      <div>
+        <Label>CardFooter buttons=&quot;full&quot;</Label>
         <Card href="#">
           <CardContent>
             <CardTitle>Full-width buttons</CardTitle>
@@ -486,7 +502,7 @@ export const FooterButtons: Story = {
               centered text.
             </CardParagraph>
           </CardContent>
-          <CardFooter>
+          <CardFooter buttons="full">
             <CardButtonFake>Primary CTA</CardButtonFake>
           </CardFooter>
         </Card>

@@ -71,7 +71,9 @@ export const Mobile: Story = {
 export const HoverPart: Story = {
   args: { initialStep: 2 },
   play: async ({ canvasElement }) => {
-    const label = await within(canvasElement).findByText("Metadata hash")
+    const label = await within(canvasElement).findByText("Metadata hash", {
+      selector: "[data-part] > *",
+    })
     label.focus()
   },
 }

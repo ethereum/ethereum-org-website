@@ -8,6 +8,7 @@ const meta = {
   title: "Components / MobileButtonDropdown",
   component: MobileButtonDropdown,
   tags: ["autodocs"],
+  globals: { viewport: { value: "base", isRotated: false } },
   parameters: {
     chromatic: { disableSnapshot: true },
     docs: {
@@ -37,14 +38,5 @@ const sampleList: List = {
 export const Default: Story = {
   args: {
     list: sampleList,
-  },
-}
-
-export const MobileViewport: Story = {
-  args: {
-    list: sampleList,
-  },
-  parameters: {
-    viewport: { defaultViewport: "mobile1" },
   },
 }

@@ -32,6 +32,8 @@ const config: StorybookConfig = {
   staticDirs: [
     { from: "../public/content", to: "/content" },
     { from: "../public/audio", to: "/audio" },
+    // Linked from manager-head.html
+    { from: "../public/images/eth-home-icon.png", to: "/favicon.png" },
   ],
 
   // next >=16.4 picocolors reads globalThis.process.env unguarded at import time.
