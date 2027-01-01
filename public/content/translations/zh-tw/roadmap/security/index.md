@@ -23,7 +23,7 @@ summaryPoints:
 
 現今大多數的以太坊區塊是透過分工來組裝的：專業的建構者盡可能建構出最有價值的區塊，而輪到提議的[驗證者](/glossary/#validator)則提出最佳報價。這防止了專業的區塊建構將[質押](/glossary/#staking)集中在最大的營運商手中，但自 2022 年以來，它一直依賴網路無法驗證的協定外軟體。
 
-**協議內建提案者與建構者分離 (ePBS，或 EIP-7732)** 將這種分工移入協定中，消除了對中繼器（目前在建構者和驗證者之間傳遞區塊的第三方中間人）的信任需求。ePBS 是[格蘭斯特丹](/roadmap/glamsterdam/)升級的一部分，該升級自 2026 年 10 月 6 日起已在 Sepolia 測試網上線。Hoodi 測試網的啟用[預定於 2026 年 12 月 15 日 19:12:24 UTC](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule)。如果 Hoodi 升級順利，核心開發者已[暫定於 2027 年 1 月 26 日在主網上線](https://forkcast.org/upgrade/glamsterdam)。
+**協議內建提案者與建構者分離 (ePBS，或 EIP-7732)** 將這種分工移入協定中，消除了對中繼器（目前在建構者和驗證者之間傳遞區塊的第三方中間人）的信任需求。ePBS 是[格蘭斯特丹](/roadmap/glamsterdam/)升級的一部分，該升級自 2026 年 10 月 6 日起已在 Sepolia 測試網上線，並自 2026 年 12 月 15 日起在 [Hoodi 測試網](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule)上線。[主網啟用預定於 2027 年 1 月 26 日](https://forkcast.org/upgrade/glamsterdam)。
 
 <ButtonLink variant="outline" href="/roadmap/pbs/">更多關於提案者與建構者分離的資訊</ButtonLink>
 
@@ -35,7 +35,9 @@ FOCIL 被提議用於 [Hegotá](/roadmap/hegota/#focil)（原先計畫在格蘭�
 
 ## 更快的最終性 {#faster-finality}
 
-對使用者而言，[最終性](/glossary/#finality)是交易成為永久性記錄的時刻，此時若要撤銷該交易，攻擊者將損失巨額的質押 ETH。現今最終性大約需要 15 分鐘，而**研究人員希望大幅縮短這個時間**。這項工作始於單時槽最終性，演變為三時槽最終性，現在則作為 Minimmit 繼續進行，這是 2025 年 7 月引入的精簡以太坊 (Lean Ethereum) 計畫中的單輪共識協定。幾秒鐘內的最終性是路線圖草案上的一個長期北極星目標，預計大約在 2029 年實現。這仍然是活躍的研究領域，目前尚未有最終性升級被分配到任何分叉中。
+對使用者而言，[最終性](/glossary/#finality)是交易成為永久性記錄的時刻，此時若要撤銷該交易，將要求攻擊者控制巨額的質押 ETH。現今最終性大約需要 15 分鐘，而**研究人員希望大幅縮短這個時間**。研究已經探索了幾種設計，包括單時槽最終性、三時槽最終性以及 Minimmit（一種在單輪投票後即可將區塊定案的協定）。2026 年 9 月，以太坊基金會協定團隊將分離最終性與區塊生產的[「解耦共識」(decoupled consensus)](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality) 命名為其實現更快最終性的設計方向。此後，後量子安全成為了優先事項：2026 年 12 月，核心開發者[排除了短期內採用解耦共識的可能性](https://forkcast.org/calls/acdc/193/)，並[選擇了一項針對驗證者投票方式的過渡性後量子變更](https://forkcast.org/calls/acdc/194/)，作為即將到來的 Izar 升級的主要功能。幾秒鐘內的最終性仍然是 [strawmap](https://strawmap.org/) 上的一個長期目標，目前尚未安排任何加速最終性的升級。
+
+作為防範偽造驗證者簽章的預防措施，針對簽署衝突投票的驗證者的自動懲罰（罰沒）預定於 2027 年 1 月 7 日起在主網上暫停，直到 [Izar 升級](/roadmap/security/quantum-resistance/#timeline)將驗證者轉移至量子安全簽章（[EIP-8560](https://eips.ethereum.org/EIPS/eip-8560)）為止。將衝突區塊定案所需的質押 ETH 數量不會改變。驗證者如果為同一個時槽提案兩個不同的區塊，仍然會損失質押，且如果社群同意，仍然可以透過協調升級來懲罰攻擊者。[驗證者需要在 2027 年 1 月 7 日之前更新其客戶端](/staking/#validator-notice)。
 
 <ButtonLink variant="outline" href="/roadmap/single-slot-finality/">更多關於更快最終性研究的資訊</ButtonLink>
 
@@ -104,7 +106,7 @@ AI 模型現在在正式環境軟體中發現錯誤的速度比人類審查的�
 截至 2026 年 12 月：
 
 - **區塊建構與抗審查性**：ePBS 和區塊層級存取清單已作為格蘭斯特丹的一部分在 Sepolia 和 Hoodi 測試網上線。FOCIL 在 2026 年 12 月被拒絕納入 Hegotá。
-- **最終性**：Minimmit 和更廣泛的精簡以太坊共識工作仍在積極研究中，尚未分配分叉。
+- **最終性**：更快的最終性現在排在後量子工作之後。核心開發者在 2026 年 12 月排除了短期內採用解耦共識的可能性，目前尚未安排任何加速最終性的升級。
 - **抗量子性**：關於後量子驗證者簽署與共識證明的工作仍在繼續。請參閱[預計後量子變更何時到來](/roadmap/security/quantum-resistance/#timeline)。
 - **簡化**：佩克特拉和富薩卡已發布；格蘭斯特丹和 Heze 將進行下一輪的清理工作。
 
@@ -112,6 +114,7 @@ AI 模型現在在正式環境軟體中發現錯誤的速度比人類審查的�
 
 ## 延伸閱讀 {#further-reading}
 
+- [量子運算與 AI 將如何改變數位安全](/pqai/)
 - [Forkcast：以太坊網路升級追蹤器](https://forkcast.org)
 - [Strawmap：以太坊第一層 (L1) 路線圖草案](https://strawmap.org) - _以太坊基金會架構團隊 (EF Architecture)_
 - [後量子以太坊](https://pq.ethereum.org) - _以太坊基金會_
