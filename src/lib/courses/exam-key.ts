@@ -1,4 +1,9 @@
-import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto"
+import {
+  createCipheriv,
+  createDecipheriv,
+  createHash,
+  randomBytes,
+} from "node:crypto"
 import { gunzipSync, gzipSync } from "node:zlib"
 
 import type { Course } from "@/data/courses"
@@ -85,4 +90,19 @@ export const checkExamKey = (key: ExamKey, courses: Course[]) => {
       if (!known.has(id)) problems.push(`${course.id}/${id}: no such question`)
   }
   return problems
+}
+
+/**
+ * Hash of the question and option ids a key has to cover. Stored beside the
+ * encrypted key, so CI can tell without the secret that the questions changed.
+ */
+export const examQuestionsHash = (courses: Course[]) => {
+  const questions = courses.flatMap(({ id, exam }) =>
+    exam.map((q) =>
+      [id, q.id, q.multi ? "multi" : "single", ...[...q.options].sort()].join(
+        " "
+      )
+    )
+  )
+  return createHash("sha256").update(questions.sort().join("\n")).digest("hex")
 }

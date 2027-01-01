@@ -70,7 +70,9 @@ const withTimeZone = (tz: string, run: () => void) => {
   try {
     run()
   } finally {
-    process.env.TZ = original
+    // Assigning undefined would store the string "undefined"
+    if (original === undefined) delete process.env.TZ
+    else process.env.TZ = original
   }
 }
 

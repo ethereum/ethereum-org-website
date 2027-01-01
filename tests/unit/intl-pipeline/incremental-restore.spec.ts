@@ -658,16 +658,16 @@ Starý text.
   })
 
   test("a dropped and an added line are not paired by position", () => {
-    const text = "## A {#a}\n\nX\nY\nZ\n"
-    const after = "## A {#a}\n\nY\nZ\nW\n"
+    const text = "## A {#a}\n\nX (l2)\nX (L2)\nY\n"
+    const after = "## A {#a}\n\nX (L2)\nY\nZ\n"
     expect(keepCommittedText("markdown", text, after, text, text, text)).toBe(
       after
     )
   })
 
   test("code fence lines keep the sanitizer's edit", () => {
-    const committed = "## A {#a}\n\n```js\nconst x = 1\n```\n"
-    const after = committed.replace("const x = 1", "const x = 2")
+    const committed = "## A {#a}\n\n```js\nbridge(l2)\n```\n"
+    const after = committed.replace("(l2)", "(L2)")
     expect(
       keepCommittedText(
         "markdown",

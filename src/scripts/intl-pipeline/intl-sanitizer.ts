@@ -1903,7 +1903,7 @@ function warnCatastrophicCodeFenceDrift(
 
   // Code keywords that should only appear inside fences
   const codeKeywords =
-    /^(?:def |class |if |elif |else:|while |for |return |require |revert |import |from |call |log )/m
+    /^[ \t]*(?:def |class |if |elif |else:|while |for |return |require |revert |import |from |call |log )/m
 
   const engFences = extractCodeFences(englishContent)
   const transFences = extractCodeFences(translatedContent)
@@ -1936,9 +1936,7 @@ function warnCatastrophicCodeFenceDrift(
 
   for (let i = 0; i < parts.length; i++) {
     if (i % 2 === 1) continue // Skip code blocks
-    const globalKeywords =
-      /^(?:def |class |if |elif |else:|while |for |return |require |revert |import |from |call |log )/gm
-    const matches = parts[i].match(globalKeywords)
+    const matches = parts[i].match(new RegExp(codeKeywords, "gm"))
     if (matches) codeOutsideFenceCount += matches.length
   }
 

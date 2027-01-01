@@ -30,8 +30,11 @@ test.describe("takeAskAllowance", () => {
     // Hitting the limit repeatedly must not push the window forward, or the wait would
     // never end for someone holding a key down.
     const first = takeAskAllowance(start + 10).retryAfter
+    for (let held = 11; held < 20; held += 1) takeAskAllowance(start + held)
     const again = takeAskAllowance(start + 20).retryAfter
     expect(again).toBeLessThanOrEqual(first)
+    // Past the minute of the five allowed asks, but not of the held ones.
+    expect(takeAskAllowance(start + 60_005).allowed).toBe(true)
   })
 
   test("storage that reads but refuses writes still holds the limit", () => {

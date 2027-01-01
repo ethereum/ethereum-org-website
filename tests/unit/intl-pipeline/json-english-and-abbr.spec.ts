@@ -619,15 +619,20 @@ test.describe("re-request safety and strip edge cases", () => {
 
   test("an English-only re-request that breaks a value is undone", async () => {
     const english = JSON.stringify(
-      { a: "Send your tokens", b: "{value} gwei", c: "Learn about staking" },
+      {
+        a: "Send your tokens",
+        b: "{value} tokens left",
+        c: "Learn about staking",
+      },
       null,
       2
     )
     const output = JSON.stringify(
-      { a: "Envoyez vos jetons", b: "{value} gwei", c: "Le staking" },
+      { a: "Envoyez vos jetons", b: "{value} tokens left", c: "Le staking" },
       null,
       2
     )
+    const requested: string[] = []
     const out = await gateWithRerequest({
       destPath: "src/intl/fr/x.json",
       fileType: "json",
@@ -635,25 +640,32 @@ test.describe("re-request safety and strip edge cases", () => {
       content: output,
       sanitize: async (t) => t,
       gate: realGate(english),
+      onRerequest: (keys) => requested.push(...keys),
       translate: async () => ({
-        content: JSON.stringify({ b: "{valeur} gwei" }),
+        content: JSON.stringify({ b: "{valeur} jetons restants" }),
         tokens: { input: 1, output: 1 },
       }),
     })
-    expect(JSON.parse(out.content).b).toBe("{value} gwei")
+    expect(requested).toEqual(["b"])
+    expect(JSON.parse(out.content).b).toBe("{value} tokens left")
   })
 
   test("with a gate failure too, only the English value goes back", async () => {
     const english = JSON.stringify(
-      { a: "{amount} ETH sent", b: "{value} gwei", c: "Learn about staking" },
+      {
+        a: "{amount} ETH sent",
+        b: "{value} tokens left",
+        c: "Learn about staking",
+      },
       null,
       2
     )
     const output = JSON.stringify(
-      { a: "{} ETH envoyés", b: "{value} gwei", c: "Le staking" },
+      { a: "{} ETH envoyés", b: "{value} tokens left", c: "Le staking" },
       null,
       2
     )
+    const requested: string[] = []
     const out = await gateWithRerequest({
       destPath: "src/intl/fr/x.json",
       fileType: "json",
@@ -661,17 +673,19 @@ test.describe("re-request safety and strip edge cases", () => {
       content: output,
       sanitize: async (t) => t,
       gate: realGate(english),
+      onRerequest: (keys) => requested.push(...keys),
       translate: async () => ({
         content: JSON.stringify({
           a: "{amount} ETH envoyés",
-          b: "{valeur} gwei",
+          b: "{valeur} jetons restants",
         }),
         tokens: { input: 1, output: 1 },
       }),
     })
+    expect(requested).toEqual(["a", "b"])
     expect(JSON.parse(out.content)).toEqual({
       a: "{amount} ETH envoyés",
-      b: "{value} gwei",
+      b: "{value} tokens left",
       c: "Le staking",
     })
   })

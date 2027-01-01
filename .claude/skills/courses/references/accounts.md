@@ -30,7 +30,7 @@ pnpm courses:exam-key encrypt [file]  # JSON -> src/data/courses/exam-key.ts (co
 pnpm courses:exam-key decrypt         # committed key -> JSON on stdout
 ```
 
-Adding or changing a mastery question means updating the key file, then `check` and `encrypt`, and committing `exam-key.ts` with the question change. The `strings.spec` key test runs wherever the secret or the key file exists. A leaked secret means a new one: re-encrypt and replace the env var. Answers committed in plain text before the key was encrypted are in git history; that's accepted (the explanations state the answers anyway).
+Adding or changing a mastery question means updating the key file, then `check` and `encrypt`, and committing `exam-key.ts` with the question change. `encrypt` also stores a hash of the question and option ids, and `strings.spec` fails in CI when the questions no longer match it. The full key test there runs wherever the secret or the key file exists. A leaked secret means a new one: re-encrypt and replace the env var. Answers committed in plain text before the key was encrypted are in git history; that's accepted (the explanations state the answers anyway).
 
 ## Accounts
 

@@ -1024,14 +1024,15 @@ test.describe("translateBatchWithParseRetry", () => {
 
   test("the note stays within the reserved headroom", async () => {
     // A parser complaint long enough to blow the reserve if echoed whole: the
-    // offending key is quoted back in the message.
-    const longKey = JSON.stringify({ ["k".repeat(3000)]: 42 })
+    // offending section id is quoted back in the message.
+    const section = `<SECTION id="${"k".repeat(3000)}">\nUno.\n</SECTION>`
     const small = { prompt: "P", irreducible: false, translateIds: ["a"] }
     let sent = ""
     await translateBatchWithParseRetry(small, (prompt) => {
       sent = prompt
-      return reply(longKey)
+      return reply(`${section}\n\n${section}`)
     }).catch(() => {})
+    expect(sent).toContain("The reader reported:")
     expect(
       Buffer.byteLength(sent, "utf-8") -
         Buffer.byteLength(small.prompt, "utf-8")

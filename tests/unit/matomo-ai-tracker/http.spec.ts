@@ -109,7 +109,12 @@ test.describe("sendMatomoHit", () => {
 
   test("aborts when timeout elapses", async () => {
     const spies = createConsoleSpies()
-    const fetchMock = () => Promise.reject(new Error("aborted"))
+    const fetchMock = (...[, init]: FetchArgs) =>
+      new Promise<Response>((_, reject) => {
+        init?.signal?.addEventListener("abort", () =>
+          reject(new Error("aborted"))
+        )
+      })
 
     try {
       await expect(

@@ -52,6 +52,8 @@ function installFakeGitHub(opts: { failPatchNumbers?: number[] } = {}) {
   let blobN = 0
   let commitN = 0
   let patchN = 0
+  let patchesInFlight = 0
+  let maxPatchesInFlight = 0
   const originalFetch = globalThis.fetch
 
   globalThis.fetch = (async (url: string | URL, init?: RequestInit) => {
@@ -74,7 +76,12 @@ function installFakeGitHub(opts: { failPatchNumbers?: number[] } = {}) {
     }
     if (u.includes("/git/refs/heads/")) {
       patchN++
-      if (failPatch.has(patchN))
+      const n = patchN
+      maxPatchesInFlight = Math.max(maxPatchesInFlight, ++patchesInFlight)
+      // Stay open for a tick, so an unserialized update would overlap
+      await new Promise((resolve) => setTimeout(resolve, 0))
+      patchesInFlight--
+      if (failPatch.has(n))
         return jsonRes(422, { message: "Update is not a fast forward" })
       refUpdates.push(JSON.parse(String(init?.body)))
       return jsonRes(200, {})
@@ -87,6 +94,7 @@ function installFakeGitHub(opts: { failPatchNumbers?: number[] } = {}) {
     treePayloads,
     commitPayloads,
     refUpdates,
+    maxPatchesInFlight: () => maxPatchesInFlight,
     restore: () => {
       globalThis.fetch = originalFetch
     },
@@ -174,7 +182,8 @@ test.describe("SharedCommitter ref-race safety", () => {
   })
 
   test("checkpoint() flushes recorded work mid-run via a single serialized force-update", async () => {
-    const { treePayloads, refUpdates, restore } = installFakeGitHub()
+    const { treePayloads, refUpdates, maxPatchesInFlight, restore } =
+      installFakeGitHub()
     try {
       const committer = new SharedCommitter("intl/pending-dev")
       await committer.init()
@@ -200,7 +209,8 @@ test.describe("SharedCommitter ref-race safety", () => {
       await Promise.all([committer.checkpoint(), committer.checkpoint()])
 
       // Each checkpoint is a full squash -> a force-update of the ref.
-      expect(refUpdates.length).toBeGreaterThanOrEqual(1)
+      expect(refUpdates).toHaveLength(2)
+      expect(maxPatchesInFlight()).toBe(1)
       expect(refUpdates.every((r) => r.force === true)).toBe(true)
 
       // The checkpoint trees carry every recorded blob (content + manifest).

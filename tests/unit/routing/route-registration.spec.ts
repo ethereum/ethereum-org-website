@@ -76,12 +76,9 @@ test("routes are discovered", () => {
 
 test.describe("dynamic routes are in getDynamicIntlPagePaths()", () => {
   // Slugs come from markdown via getPostSlugs()/getVideoSlugs(), or never indexed.
-  const EXEMPT = [
-    "/[...slug]",
-    "/stories/[slug]",
-    "/videos/[slug]",
-    "/ab-code/[code]",
-  ]
+  const EXEMPT = ["/[...slug]", "/stories/[slug]", "/videos/[slug]"]
+  // A/B test pages sit under the route they test (docs/ab-testing.md).
+  const AB_TEST_SUFFIX = "/ab-code/[code]"
 
   // Paths may be built by an imported helper, e.g. getNetworkHref().
   const registryFile = path.join(
@@ -99,6 +96,7 @@ test.describe("dynamic routes are in getDynamicIntlPagePaths()", () => {
     )
     .map(urlOf)
     .filter((url) => !EXEMPT.some((e) => url.startsWith(e)))
+    .filter((url) => !url.endsWith(AB_TEST_SUFFIX))
 
   test("dynamic routes are discovered", () => {
     expect(dynamic.length).toBeGreaterThan(4)

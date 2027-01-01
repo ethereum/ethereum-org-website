@@ -105,15 +105,14 @@ test.describe("structural gate", () => {
   })
 
   test("a first translation with no baseline is absolute too", () => {
-    expect(
-      structuralRegressions({
-        destPath: "x.md",
-        fileType: "markdown",
-        english: EN,
-        output: DE_GOOD,
-        mode: "incremental",
-      })
-    ).toEqual([])
+    const failures = structuralRegressions({
+      destPath: "x.md",
+      fileType: "markdown",
+      english: EN,
+      output: DE_DAMAGED,
+      mode: "incremental",
+    })
+    expect(failures.some((f) => f.startsWith("heading-anchor"))).toBe(true)
   })
 })
 

@@ -535,7 +535,9 @@ test.describe("chunkProse", () => {
 
     const chunks = chunkProse(prose)
 
-    expect(chunks.length).toBeGreaterThan(1)
+    expect(chunks).toHaveLength(3)
+    expect(chunks[1]).toMatch(/^### Sub 1\n/)
+    expect(chunks[2]).toMatch(/^### Sub 2\n/)
   })
 
   test("preserves frontmatter in first chunk only", () => {
