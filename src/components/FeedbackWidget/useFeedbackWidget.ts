@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 import { trackCustomEvent } from "@/lib/utils/matomo"
 
@@ -28,17 +28,6 @@ export const useFeedbackWidget = () => {
   }, [pathname, onClose])
 
   const surveyUrl = useSurvey(feedbackSubmitted)
-
-  const offsetBottom = useMemo(() => {
-    const pathsWithBottomNav = ["/staking", "/dao", "/defi", "/nft"]
-    let shouldOffset = false
-    pathsWithBottomNav.forEach((path) => {
-      if ((pathname || "").includes(path)) {
-        shouldOffset = true
-      }
-    })
-    return shouldOffset
-  }, [pathname])
 
   const handleClose = (): void => {
     onClose()
@@ -79,7 +68,6 @@ export const useFeedbackWidget = () => {
   }
 
   return {
-    offsetBottom,
     cancelRef,
     feedbackSubmitted,
     handleClose,

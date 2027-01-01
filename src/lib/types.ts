@@ -969,6 +969,8 @@ export type WalletSupportedLanguageContextType = {
 export type FeedbackWidgetContextType = {
   showFeedbackWidget: boolean
   setShowFeedbackWidget: (showFeedbackWidget: boolean) => void
+  hasBottomBar: boolean
+  setHasBottomBar: (hasBottomBar: boolean) => void
 }
 
 // Historical upgrades

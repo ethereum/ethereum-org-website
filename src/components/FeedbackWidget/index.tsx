@@ -18,10 +18,9 @@ import { useFeedbackWidget } from "./useFeedbackWidget"
 import { FeedbackWidgetContext } from "@/contexts/FeedbackWidgetContext"
 
 const FeedbackWidget = () => {
-  const { showFeedbackWidget } = useContext(FeedbackWidgetContext)
+  const { showFeedbackWidget, hasBottomBar } = useContext(FeedbackWidgetContext)
   const t = useTranslations("common")
   const {
-    offsetBottom,
     cancelRef,
     feedbackSubmitted,
     handleClose,
@@ -42,7 +41,7 @@ const FeedbackWidget = () => {
       >
         <PopoverTrigger asChild>
           <FixedDot
-            offsetBottom={offsetBottom}
+            offsetBottom={hasBottomBar}
             isExpanded={isExpanded}
             suppressScale={isOpen}
           />
