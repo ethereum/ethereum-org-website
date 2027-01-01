@@ -67,7 +67,7 @@ const MergeInfographic = () => {
           xmlns="http://www.w3.org/2000/svg"
           xmlnsXlink="http://www.w3.org/1999/xlink"
           aria-hidden="true"
-          className="absolute z-[1] size-full"
+          className="absolute z-[1] size-full [direction:ltr]"
         >
           <SvgTextInternal />
         </svg>{" "}

@@ -82,7 +82,7 @@ const TrustLogos = async ({
             </picture>
           </div>
 
-          <FloatingCard className="absolute top-8 -left-4 z-10 shadow-lg md:top-12 lg:-left-8">
+          <FloatingCard className="absolute -inset-s-4 top-8 z-10 shadow-lg md:top-12 lg:-inset-s-8">
             <p className="text-lg font-bold text-body md:text-xl lg:text-2xl">
               {t("page-index-trust-never-offline")}
             </p>
@@ -94,7 +94,7 @@ const TrustLogos = async ({
             </div>
           </FloatingCard>
 
-          <FloatingCard className="absolute -right-4 bottom-12 z-10 shadow-lg md:-right-6 lg:-right-12">
+          <FloatingCard className="absolute -inset-e-4 bottom-12 z-10 shadow-lg md:-inset-e-6 lg:-inset-e-12">
             <p className="text-lg font-bold text-body md:text-xl lg:text-2xl">
               {t("page-index-trust-years", { count })}
             </p>

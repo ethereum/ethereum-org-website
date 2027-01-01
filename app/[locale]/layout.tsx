@@ -7,6 +7,7 @@ import { Lang } from "@/lib/types"
 
 import Matomo from "@/components/Matomo"
 
+import { getDirection } from "@/lib/utils/direction"
 import { getLastDeployDate } from "@/lib/utils/getLastDeployDate"
 import { getLocaleTimestamp } from "@/lib/utils/time"
 import { toLanguageTag } from "@/lib/utils/url"
@@ -51,6 +52,7 @@ export default async function LocaleLayout(props: {
   return (
     <html
       lang={toLanguageTag(locale)}
+      dir={getDirection(locale as Lang).direction}
       className={`${inter.variable} ${ibmPlexMono.variable}`}
       // Lets Next disable smooth scroll during route transitions so it lands
       // at the true top instead of short (behind the sticky nav).

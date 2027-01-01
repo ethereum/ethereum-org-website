@@ -111,7 +111,6 @@ export function MerkleProofPlayer({
     return t(`merkle-proof-step-${v.key}`, { ...params, step: format(v.step) })
   }
   const none = t("merkle-proof-readout-none")
-  const code = (value: string) => <bdi dir="ltr">{value}</bdi>
 
   return (
     <InteractiveDiagram
@@ -194,17 +193,17 @@ export function MerkleProofPlayer({
             },
             {
               label: t("merkle-proof-readout-value"),
-              value: view.step ? code(data.valueHex) : none,
+              value: view.step ? data.valueHex : none,
               code: true,
             },
             {
               label: t("merkle-proof-readout-computed"),
-              value: view.currentHex ? code(view.currentHex) : none,
+              value: view.currentHex ?? none,
               code: true,
             },
             {
               label: t("merkle-proof-readout-root"),
-              value: code(data.storedRootHex),
+              value: data.storedRootHex,
               code: true,
             },
             {

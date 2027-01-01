@@ -78,7 +78,7 @@ const LanguagePickerMenu = ({
       />
 
       <CommandList className="max-h-full">
-        <CommandEmpty className="py-0 text-left text-base">
+        <CommandEmpty className="py-0 text-start text-base">
           <p className="mb-2 font-bold">
             {t("page-languages-no-results-header")}
           </p>

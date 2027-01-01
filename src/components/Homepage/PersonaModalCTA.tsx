@@ -139,7 +139,7 @@ const CategoryCard = ({
             className="group flex items-center justify-between text-xl font-bold text-primary no-underline transition-colors hover:text-primary-hover md:text-3xl"
           >
             {linkLabel}
-            <ChevronNext className="size-5 text-primary transition-transform group-hover:translate-x-1" />
+            <ChevronNext className="size-5 text-primary transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
           </BaseLink>
         </div>
       ))}

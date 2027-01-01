@@ -486,7 +486,10 @@ export function DiagramReadout({
 }: {
   /** Accessible name for the list; defaults to the gas readout name. */
   label?: string
-  /** `code`: a long unbroken value (API path, method name) that may wrap anywhere. */
+  /**
+   * `code`: a long unbroken value (API path, method name) that may wrap
+   * anywhere and always reads left to right.
+   */
   rows: { label: ReactNode; value: ReactNode; code?: boolean }[]
 }) {
   const t = useTranslations("component-diagrams")
@@ -504,7 +507,7 @@ export function DiagramReadout({
               row.code && "[overflow-wrap:anywhere]"
             )}
           >
-            {row.value}
+            {row.code ? <bdi dir="ltr">{row.value}</bdi> : row.value}
           </dd>
         </div>
       ))}
