@@ -71,14 +71,14 @@ The markdown body below the frontmatter is the **transcript**. It is rendered in
 
 The `VideoGalleryFilter` component (`app/[locale]/videos/_components/VideoGalleryFilter.tsx`) is a `"use client"` component providing:
 
-- **Category pills** — defined in `app/[locale]/videos/constants.ts` (7 categories mapping to topic tags)
+- **Category pills** — defined in `app/[locale]/videos/constants.ts` (9 categories, each keyed by its topic tag)
 - **Text search** — filters across title, description, and topic tags
 - **Sort** — newest, oldest, or alphabetical
 - **Active filter strip** — shows dismissible tags for active filters
 
 ### Category Configuration
 
-Categories are defined in `constants.ts` as an array mapping keys to arrays of topic tags. To add or modify categories, edit this file:
+Categories are defined in `constants.ts` as an array. Each `key` is the topic tag that places a video in the category. To add or modify categories, edit this file:
 
 ```typescript
 // app/[locale]/videos/constants.ts
@@ -86,7 +86,6 @@ export const VIDEO_CATEGORIES = [
   {
     key: "how-ethereum-works",
     labelKey: "page-videos-category-how-ethereum-works",  // i18n key
-    tags: ["consensus", "blockchain", "cryptography", ...],
   },
   // ...
 ] as const

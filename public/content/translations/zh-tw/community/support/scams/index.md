@@ -45,7 +45,7 @@ lang: zh-tw
 使用以下工具檢查並撤銷授權：
 
 - [Revoke.cash](https://revoke.cash/)：連接您的錢包以查看所有有效的授權並將其撤銷
-- [Revokescout](https://revoke.blockscout.com/)：透過 Blockscout 檢查並撤銷授權
+- [Revokescout](https://eth.blockscout.com/essential-dapps/revoke)：透過 Blockscout 檢查並撤銷授權
 - [Etherscan 代幣授權檢查工具](https://etherscan.io/tokenapprovalchecker)：透過 Etherscan 檢查並撤銷授權
 
 <DocLink href="/guides/how-to-revoke-token-access/">
@@ -127,14 +127,10 @@ lang: zh-tw
 
 資金追回詐騙專門針對已經損失資金的人。詐騙者會監控社群媒體上談論被騙的人，然後假冒「區塊鏈調查員」或「加密貨幣追回專家」與他們聯繫。
 
-他們承諾追蹤並追回您被盜的加密貨幣，但會收取一筆預付款。在您付款後，他們就會消失無蹤。
+他們承諾追蹤並追回您被盜的加密貨幣，但會收取一筆預付款。在您付款後，他們就會消失無蹤。有些人會冒充警察或政府機構，或者將您引導至假的報案網站，因此請自行在瀏覽器中輸入官方報案網站的地址。
 
 **沒有任何合法的服務可以撤銷區塊鏈交易。** 任何承諾能做到這一點的人都在說謊。這是最常見的二次詐騙之一。
 
 ## 學習識別其他詐騙 {#scam-types}
 
-詐騙者會重複使用同樣的幾種伎倆，從假贈品、冒充者到簽章陷阱。了解這些伎倆是避免再次成為目標的最佳方法。
-
-<DocLink href="/security/scams/">
-  如何識別加密貨幣詐騙
-</DocLink>
+詐騙者會重複使用同樣的幾種伎倆，從假贈品、冒充者到簽章陷阱。了解這些伎倆是避免再次成為目標的最佳方法：請參閱[如何識別加密貨幣詐騙](/security/scams/)。

@@ -11,6 +11,25 @@ summaryPoints:
   - Hilangkan kebutuhan akan kepercayaan, dan jangan pernah menyerahkan kendali atas kunci dana Anda
 ---
 
+<Alert variant="warning" id="validator-notice">
+<AlertContent>
+<AlertTitle size="lg">Operator node dan validator: perbarui klien Anda pada Januari 2027</AlertTitle>
+<AlertDescription>
+
+- **Sebelum 7 Januari 2027 pukul 06:27:35 UTC (Mainnet):** perbarui klien konsensus Anda ke rilis yang mendukung [jeda pemotongan pemberi atestasi](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727). Jika Anda menjalankan validator, perbarui simpul suar dan klien validator Anda. Biarkan perlindungan pemotongan tetap aktif. Klien eksekusi Anda tidak memerlukan pembaruan untuk ini, kecuali jika klien tersebut menyertakan fungsionalitas konsensus, seperti Erigon dengan Caplin. [Lihat rilis dan langkah-langkah untuk 7 Januari](https://pq.ethereum.org/for-you/#operators-7-jan).
+- **Sebelum 26 Januari 2027 pukul 14:40:23 UTC (Mainnet):** perbarui klien eksekusi dan klien konsensus Anda ke rilis yang mendukung [Glamsterdam](/roadmap/glamsterdam/). [Lihat rilis dan langkah-langkah untuk 26 Januari](https://pq.ethereum.org/for-you/#operators-26-jan).
+- **Pendaftaran kunci pasca-kuantum belum aktif.** Tidak ada yang perlu didaftarkan hari ini. Jangan mendaftarkan kunci atau mengirim ETH ke mana pun hingga tim klien Anda atau panduan staking resmi menerbitkan instruksi. [Ikuti panduan untuk staker dari rumah](https://pq.ethereum.org/for-you/#stakers).
+- **Periksa kredensial penarikan Anda.** Validator dengan kredensial `0x01` atau `0x02` akan dapat mendaftar. Validator dengan kredensial `0x00` dapat terus berjalan, tetapi harus [beralih ke kredensial penarikan eksekusi](/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/) sebelum mereka dapat mendaftar. Berdasarkan draf saat ini dari peningkatan Izar yang akan datang, validator `0x00` yang tidak terdaftar akan dikeluarkan dan dananya akan tetap terkunci. Aturan-aturan ini belum final, dan tidak ada tenggat waktu yang ditetapkan.
+- **Jangan pernah menjalankan satu kunci penandatanganan di dua mesin.**
+- **Tidak ada seorang pun dari Yayasan Ethereum atau tim klien yang akan mengirim pesan kepada Anda tentang hal ini.** Jangan pernah membagikan kunci atau frasa benih Anda.
+- **Jika Anda hanya memegang ETH atau menggunakan aplikasi,** Anda tidak perlu melakukan apa pun untuk perubahan 7 Januari.
+
+[Lihat panduan terbaru untuk validator](https://pq.ethereum.org/for-you/#run)
+
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Apa itu staking dari rumah? {#what-is-solo-staking}
 
 Staking dari rumah adalah tindakan [menjalankan node Ethereum](/run-a-node/) yang terhubung ke internet dan mendepositkan setidaknya 32 ETH untuk mengaktivasi [validator](#faq), memberi Anda kemampuan untuk berpartisipasi langsung dalam konsensus jaringan.

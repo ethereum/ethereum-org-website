@@ -76,7 +76,7 @@ L'assenza di stato si basa sui costruttori di blocchi che mantengono una copia d
 
 I proponenti di blocchi utilizzano i dati di stato per creare "testimoni": l'insieme minimo di dati che dimostrano i valori dello stato che vengono modificati dalle transazioni in un blocco. Gli altri validatori non detengono lo stato, archiviano solo la radice dello stato (un hash dell'intero stato). Ricevono un blocco e un testimone e li usano per aggiornare la loro radice dello stato. Questo rende un nodo di convalida estremamente leggero.
 
-L'assenza di stato debole è in uno stato avanzato di ricerca, ma si basa sull'implementazione della separazione proponente-costruttore (PBS) e di un nuovo albero di stato in modo che piccoli testimoni possano essere passati tra i peer. Ciò significa che l'assenza di stato debole è probabilmente a qualche anno di distanza dalla Mainnet di Ethereum.
+L'assenza di stato debole è in uno stato avanzato di ricerca, ma si basa sull'implementazione della separazione proponente-costruttore, inclusa nell'aggiornamento Glamsterdam come [ePBS](/roadmap/glamsterdam/#epbs), e di un nuovo albero di stato in modo che piccoli testimoni possano essere passati tra i peer. Ciò significa che l'assenza di stato debole è probabilmente a qualche anno di distanza dalla Mainnet di Ethereum.
 
 La [zkEVM per la verifica L1](/roadmap/zkevm/) è una tecnologia complementare che potrebbe migliorare ulteriormente la verifica senza stato. Invece di controllare semplicemente i testimoni, i validatori potrebbero verificare una prova a conoscenza zero che l'intero blocco è stato eseguito correttamente, fornendo certezza crittografica senza rieseguire le transazioni.
 

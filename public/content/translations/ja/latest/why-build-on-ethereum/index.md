@@ -96,7 +96,7 @@ Tornado Cashは、入金と引き出しの間のオンチェーンのリンク�
 - [事後分析：2023年5月のメインネットのファイナリティ](https://medium.com/offchainlabs/post-mortem-report-ethereum-mainnet-finality-05-11-2023-95e271dfd8b2)
 - [mevwatch.info](https://www.mevwatch.info/)
 - [The Block: OFAC準拠ブロックが27%に低下](https://www.theblock.co/post/230179/ethereums-ofac-compliant-blocks-fall-to-27-marking-a-drop-in-protocol-level-censorship)
-- [Hegotá Headliner 提案: FOCIL (EIP-7805)](https://ethereum-magicians.org/t/hegota-headliner-proposal-focil-eip-7805/27604)
+- [ヘゴタ Headliner 提案: FOCIL (EIP-7805)](https://ethereum-magicians.org/t/hegota-headliner-proposal-focil-eip-7805/27604)
 - [EIP-7805: フォークチョイス強制インクルージョンリスト (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)
 - [EIP-8004: オンチェーンエージェントアイデンティティ](https://eips.ethereum.org/EIPS/eip-8004)
 - [coinbase/x402 GitHub](https://github.com/coinbase/x402)

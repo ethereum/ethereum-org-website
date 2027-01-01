@@ -23,7 +23,7 @@ Ndiyo. Ethereum imefanya kazi mfululizo tangu 2015 bila kukatika. Maboresho kwen
 
 Vitalu vingi vya Ethereum leo vinakusanywa kupitia mgawanyo wa kazi: wajenga kizuizi maalum huunda kitalu cha thamani zaidi wawezavyo, na [mthibitishaji](/glossary/#validator) ambaye ni zamu yake hupendekeza ofa bora zaidi. Hii inazuia ujenzi wa kitalu wa kitaalamu kulimbikiza [dhamana](/glossary/#staking) miongoni mwa waendeshaji wakubwa zaidi, lakini tangu 2022 imetegemea programu iliyo nje ya itifaki ambayo mtandao hauwezi kuthibitisha.
 
-**Utengano wa mpendekezaji na mjengaji uliowekwa rasmi (ePBS, au EIP-7732)** unahamisha mgawanyiko huu kwenye itifaki, na kuondoa hitaji la kuamini wapitishaji (relays), ambao ni watu wa kati wa tatu wanaopitisha vitalu kati ya wajengaji na wathibitishaji kwa sasa. ePBS ni sehemu ya uboreshaji wa [Glamsterdam](/roadmap/glamsterdam/), ambao umekuwa ukitumika kwenye mtandao wa majaribio wa Sepolia tangu Oktoba 6, 2026. Uanzishaji kwenye mtandao wa majaribio wa Hoodi [umepangwa kufanyika Desemba 15, 2026 saa 19:12:24 UTC](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule). Wasanidi wakuu [wamepanga kwa muda Januari 26, 2027 kwa ajili ya Mtandao Mkuu](https://forkcast.org/upgrade/glamsterdam), ikiwa uboreshaji wa Hoodi utaenda vizuri.
+**Utengano wa mpendekezaji na mjengaji uliowekwa rasmi (ePBS, au EIP-7732)** unahamisha mgawanyiko huu kwenye itifaki, na kuondoa hitaji la kuamini wapitishaji (relays), ambao ni watu wa kati wa tatu wanaopitisha vitalu kati ya wajengaji na wathibitishaji kwa sasa. ePBS ni sehemu ya uboreshaji wa [Glamsterdam](/roadmap/glamsterdam/), ambao umekuwa ukitumika kwenye mtandao wa majaribio wa Sepolia tangu Oktoba 6, 2026 na kwenye [mtandao wa majaribio wa Hoodi](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule) tangu Desemba 15, 2026. [Uanzishaji wa Mtandao Mkuu umepangwa kufanyika Januari 26, 2027](https://forkcast.org/upgrade/glamsterdam).
 
 <ButtonLink variant="outline" href="/roadmap/pbs/">Zaidi kuhusu utengano wa mpendekezaji na mjengaji</ButtonLink>
 
@@ -31,11 +31,13 @@ Vitalu vingi vya Ethereum leo vinakusanywa kupitia mgawanyo wa kazi: wajenga kiz
 
 Mtandao unaopinga udhibiti unamaanisha hakuna mtu anayeweza kuzuia muamala halali kufikia mnyororo. **Orodha za ujumuishaji zinazolazimishwa na chaguo la mchepuo (FOCIL, au EIP-7805)** huwapa wathibitishaji wengi sauti katika kile ambacho kitalu lazima kijumuishe: wanachapisha orodha za miamala inayosubiri ambayo mjenga kizuizi anahitajika kujumuisha. Hakuna mhusika mmoja anayeweza kuacha muamala wako kimyakimya.
 
-FOCIL ilipendekezwa kwa ajili ya [Hegotá](/roadmap/hegota/#focil), uboreshaji uliopangwa baada ya Glamsterdam, lakini wasanidi wakuu [waliikataa kwa Hegotá mnamo Desemba 10, 2026](https://forkcast.org/calls/acdc/193/). Utafiti kuhusu mempool zilizosimbwa kwa siri, ambazo zingeficha yaliyomo kwenye miamala inayosubiri hadi ijumuishe kwa usalama kwenye kitalu, unaendelea.
+FOCIL ilipendekezwa kwa ajili ya [Hegotá](/roadmap/hegota/#focil), uboreshaji wa pamoja uliopangwa hapo awali baada ya Glamsterdam, lakini wasanidi wakuu [waliikataa kwa Hegotá mnamo Desemba 10, 2026](https://forkcast.org/calls/acdc/193/). Utafiti kuhusu mempool zilizosimbwa kwa siri, ambazo zingeficha yaliyomo kwenye miamala inayosubiri hadi ijumuishe kwa usalama kwenye kitalu, unaendelea.
 
 ## Ukamilifu wa haraka zaidi {#faster-finality}
 
-Kwa watumiaji, [ukamilifu](/glossary/#finality) ni wakati ambapo muamala unakuwa wa kudumu, ambapo kuubadilisha kungemgharimu mshambuliaji kiasi kikubwa cha ETH iliyowekwa dhamana. Leo ukamilifu unachukua takriban dakika 15, na **watafiti wanataka kupunguza muda huo kwa kiasi kikubwa**. Kazi ilianza kama ukamilifu wa sloti moja, ikabadilika kuwa ukamilifu wa sloti tatu, na sasa inaendelea kama Minimmit, itifaki ya mwafaka ya mzunguko mmoja katika programu ya Lean Ethereum iliyoanzishwa Julai 2025. Ukamilifu ndani ya sekunde ni lengo kuu la muda mrefu kwenye rasimu ya ramani ya njia, ikilenga takriban 2029. Huu unasalia kuwa utafiti unaoendelea, na hakuna uboreshaji wa ukamilifu uliopangiwa mchepuo bado.
+Kwa watumiaji, [ukamilifu](/glossary/#finality) ni wakati ambapo muamala unakuwa wa kudumu, ambapo kuubadilisha kungemhitaji mshambuliaji kudhibiti kiasi kikubwa cha ETH iliyowekwa dhamana. Leo ukamilifu unachukua takriban dakika 15, na **watafiti wanataka kupunguza muda huo kwa kiasi kikubwa**. Utafiti umeangazia miundo kadhaa, ikiwa ni pamoja na ukamilifu wa sloti moja, ukamilifu wa sloti tatu na Minimmit, itifaki ambayo kitalu kinaweza kukamilishwa baada ya mzunguko mmoja wa kupiga kura. Mnamo Septemba 2026, kikundi cha Itifaki cha EF kilitaja ["mwafaka uliotenganishwa"](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality), ambao unatenganisha ukamilifu na uzalishaji wa kitalu, kama mwelekeo wake wa muundo kwa ukamilifu wa haraka zaidi. Usalama wa baada ya kwanta umechukua kipaumbele tangu wakati huo: mnamo Desemba 2026, wasanidi wakuu [waliondoa uwezekano wa mwafaka uliotenganishwa kwa muda mfupi](https://forkcast.org/calls/acdc/193/) na [kuchagua mabadiliko ya muda ya baada ya kwanta kuhusu jinsi wathibitishaji wanavyopiga kura](https://forkcast.org/calls/acdc/194/) kama kipengele kikuu cha uboreshaji ujao wa Izar. Ukamilifu ndani ya sekunde unasalia kuwa lengo la muda mrefu kwenye [strawmap](https://strawmap.org/), na hakuna uboreshaji wa kuharakisha ukamilifu uliopangwa.
+
+Kama tahadhari dhidi ya sahihi za wathibitishaji zilizoghushiwa, adhabu za kiotomatiki (ukataji) kwa wathibitishaji wanaosaini kura zinazokinzana zimepangwa kusitishwa kwenye Mtandao Mkuu kuanzia Januari 7, 2027 hadi [uboreshaji wa Izar](/roadmap/security/quantum-resistance/#timeline) utakapohamisha wathibitishaji kwenye sahihi salama dhidi ya kwanta ([EIP-8560](https://eips.ethereum.org/EIPS/eip-8560)). Kiasi cha ETH iliyowekwa dhamana kinachohitajika ili kukamilisha vitalu vinavyokinzana hakibadiliki. Wathibitishaji bado wanaweza kupoteza dhamana kwa kupendekeza vitalu viwili tofauti kwa sloti moja, na jamii bado inaweza kumwadhibu mshambuliaji kupitia uboreshaji ulioratibiwa ikiwa itakubaliana kufanya hivyo. [Wathibitishaji wanahitaji kusasisha wateja wao](/staking/#validator-notice) kabla ya Januari 7, 2027.
 
 <ButtonLink variant="outline" href="/roadmap/single-slot-finality/">Zaidi kuhusu utafiti wa ukamilifu wa haraka zaidi</ButtonLink>
 
@@ -57,15 +59,17 @@ Ethereum inatumia [kriptografia](/glossary/#cryptography) kuweka mtandao salama 
 
 Mabadiliko ya kriptografia huchukua miaka kupanga na kutekeleza kwa usalama, kwa hivyo maandalizi yanafanyika sasa, muda mrefu kabla ya vifaa kuwepo. Maeneo manne yametambuliwa kama yanayohitaji maboresho ya baada ya kwanta: sahihi za mwafaka wa mthibitishaji (BLS), mifumo ya ufungamanisho inayotumika kwa upatikanaji wa data (KZG), sahihi za akaunti (ECDSA), na mifumo ya uthibitisho wa maarifa-sifuri (ZK-proof) inayotumiwa na [mikusanyiko](/glossary/#rollups).
 
-Taasisi ya Ethereum iliunda **timu maalum ya Usalama wa Baada ya Kwanta** mnamo Januari 2026, na kazi yake inafuatiliwa hadharani kwenye [pq.ethereum.org](https://pq.ethereum.org). Kazi inayoendelea inajumuisha saini za mthibitishaji zinazotegemea heshi (leanXMSS) zilizooanishwa na zkVM ndogo (leanVM) inayokusanya saini kubwa zaidi salama kwa kwanta kwa ufanisi, na, kufikia Desemba 2026, mitandao mitatu ya majaribio ya baada ya kwanta.
+Taasisi ya Ethereum iliunda **timu maalum ya Usalama wa Baada ya Kwanta** mnamo Januari 2026, na kazi yake inafuatiliwa hadharani kwenye [pq.ethereum.org](https://pq.ethereum.org). Kazi inayoendelea inajumuisha saini za mthibitishaji zinazotegemea heshi (leanXMSS) zilizooanishwa na zkVM ndogo (leanVM) inayokusanya saini kubwa zaidi salama kwa kwanta kwa ufanisi, na, kufikia Desemba 2026, mitandao kadhaa ya majaribio ya baada ya kwanta.
 
-[Miamala ya Fremu (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) [imepangiwa kujumuishwa kwenye Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Ingeruhusu akaunti kuchagua jinsi ya kuthibitisha miamala kupitia [udhanifu wa akaunti](/roadmap/account-abstraction/) asilia, na kuipa mikoba njia ya kutumia saini salama dhidi ya kwanta. Hiyo ni hatua moja, si uhamiaji wa mtandao mzima.
+[Miamala ya Fremu (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) [imepangiwa kwa uboreshaji uliopangwa wa Bogota](/roadmap/hegota/#frame-transactions). Ingeruhusu akaunti kuchagua jinsi ya kuthibitisha miamala kupitia [udhanifu wa akaunti](/roadmap/account-abstraction/) asilia, na kuipa mikoba njia ya kutumia saini salama dhidi ya kwanta. Hiyo ni hatua moja, si uhamiaji wa mtandao mzima.
 
-Kufikia Desemba 2026, [lengo katika mpango wa Ethereum wa baada ya kwanta](https://pq.ethereum.org/plan/) ni nusu ya kwanza ya 2027 kwa tabaka la msingi la Ethereum la baada ya kwanta, kuanzia na akaunti salama dhidi ya kwanta za hiari katika Hegotá. Jinsi wathibitishaji watakavyohamia kwenye sahihi salama dhidi ya kwanta, na katika uboreshaji upi, bado haijachaguliwa. Haya ni malengo, si tarehe zilizothibitishwa za uboreshaji au tarehe za mwisho kwa watumiaji wa mkoba.
+Wathibitishaji wamepangwa kuanza kwanza. Wakiwa na Heze na mwandamani wa tabaka la utekelezaji, wanaweza kusajili funguo mpya. Katika Izar, wangehamia kwenye sahihi zinazokinza kwanta. Hakuna uboreshaji ulio na tarehe iliyothibitishwa. Mabadiliko ya hiari kwa akaunti yanafuata katika Bogota, ambayo wasanidi wakuu wanafanyia kazi kwa mwishoni mwa robo ya kwanza au mwanzoni mwa robo ya pili ya 2027. Hiyo pia si tarehe iliyothibitishwa. [Tazama ratiba kamili ya baada ya kwanta](/roadmap/security/quantum-resistance/#timeline).
+
+Ethlabs imeweka [lengo la nusu ya kwanza ya 2027](https://pq.ethereum.org/plan/) kwa mpito mpana zaidi. Sio tarehe ya mwisho kwa watumiaji wa mkoba, na mikoba, programu na mitandao ya [tabaka la 2](/layer-2/) itatumia mbinu mpya kwa kasi yao wenyewe.
 
 <ExpandableCard title="Je, kompyuta za kwanta zinaweza kuiba ETH yangu leo?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Hapana. Hakuna kompyuta ya kwanta leo inayoweza kuvunja kriptografia ya Ethereum. Hakuna anayejua ni lini mashine yenye uwezo itakuwepo, kwa hivyo Ethereum inajiandaa mapema sana. Mikoba ya baada ya kwanta itakapopatikana, programu ya mkoba itakuongoza kupitia uhamishaji. Kwa sasa, wamiliki wengi hawahitaji kufanya chochote. Ikiwa unamiliki kiasi kikubwa cha ETH au unashikilia funguo za wengine, [angalia mwongozo wa hivi punde wa baada ya kwanta kwa kile cha kufanya sasa](https://pq.ethereum.org/for-you/).
+Hapana. Hakuna kompyuta ya kwanta leo inayoweza kuvunja kriptografia ya Ethereum. Hakuna anayejua ni lini mashine yenye uwezo itakuwepo, kwa hivyo Ethereum inajiandaa mapema sana. Kwa sasa, wamiliki wengi wa ETH hawahitaji kufanya chochote kwa sababu ya kompyuta ya kwanta. Njia mpya za kulinda akaunti zimepangwa, lakini usaidizi utatofautiana kulingana na mkoba, kwa hivyo fuatilia matangazo rasmi ya mkoba wako. Ikiwa unamiliki kiasi kikubwa cha ETH au unashikilia funguo za wengine, [angalia mwongozo wa hivi punde wa baada ya kwanta kwa kile cha kufanya sasa](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
@@ -93,23 +97,24 @@ Iliyowasilishwa hadi sasa:
 
 Inayoendelea:
 
-- **Glamsterdam (inatumika kwenye Sepolia)**: Uboreshaji unajumuisha ePBS (EIP-7732), orodha za ufikiaji za kiwango cha kitalu (EIP-7928), na mabadiliko kwenye upangaji wa bei ya gesi. Uanzishaji wa Hoodi umepangwa kufanyika Desemba 15, 2026, na Mtandao Mkuu umepangwa kwa muda Januari 26, 2027.
-- **Hegotá (inapangwa)**: Miamala ya fremu (EIP-8141) na usajili wa ufunguo wa baada ya kwanta kwa wathibitishaji (EIP-8483) ni miongoni mwa mabadiliko yaliyopangwa kujumuishwa. FOCIL (EIP-7805) ilikataliwa kwa Hegotá mnamo Desemba 2026.
+- **[Glamsterdam](/roadmap/glamsterdam/) (inatumika kwenye Sepolia na Hoodi)**: Uboreshaji unajumuisha ePBS (EIP-7732), orodha za ufikiaji za kiwango cha kitalu (EIP-7928), na mabadiliko kwenye upangaji wa bei ya gesi. Uanzishaji wa Mtandao Mkuu umepangwa kufanyika Januari 26, 2027.
+- **[Heze, Izar na Bogota](/roadmap/hegota/#stages) (inapangwa)**: Heze na mwandamani wa tabaka la utekelezaji zinaleta usajili wa ufunguo wa baada ya kwanta (EIP-8483). Izar inahamisha wathibitishaji kwenye sahihi zinazokinza kwanta. Miamala ya fremu (EIP-8141) inafuata katika Bogota. Kazi hii ilipangwa hapo awali kama uboreshaji mmoja ulioitwa Hegotá. FOCIL (EIP-7805) ilikataliwa kwa Hegotá mnamo Desemba 2026.
 - **Inayoendelea**: Juhudi za kurahisisha [EVM](/developers/docs/evm/), kuoanisha utekelezaji wa wateja, na kuondoa hatua kwa hatua vipengele vilivyopitwa na wakati zinaendelea katika timu zote za wateja. Kazi kuhusu [ubilahali](/roadmap/statelessness/) (kuruhusu washiriki kuthibitisha mnyororo bila kuhifadhi data yake yote) inaundwa upya kulingana na miti ya heshi ya mfumo wa namba mbili iliyo salama dhidi ya kwanta, ambayo ingechukua nafasi ya muundo wa awali wa [mti wa Verkle](/roadmap/verkle-trees/). Mbinu ya mwisho bado haijathibitishwa.
 
 ## Maendeleo ya sasa {#current-progress}
 
 Kufikia Desemba 2026:
 
-- **Ujenzi wa kitalu na upinzani wa udhibiti**: ePBS na orodha za ufikiaji za kiwango cha kitalu zinatumika kwenye Sepolia kama sehemu ya Glamsterdam. FOCIL ilikataliwa kwa Hegotá mnamo Desemba 2026.
-- **Ukamilifu**: Minimmit na kazi pana ya mwafaka ya Lean Ethereum zinasalia katika utafiti unaoendelea bila kupangiwa mchepuo bado.
+- **Ujenzi wa kitalu na upinzani wa udhibiti**: ePBS na orodha za ufikiaji za kiwango cha kitalu zinatumika kwenye mitandao ya majaribio ya Sepolia na Hoodi kama sehemu ya Glamsterdam. FOCIL ilikataliwa kwa Hegotá mnamo Desemba 2026.
+- **Ukamilifu**: Ukamilifu wa haraka zaidi sasa unakuja baada ya kazi ya baada ya kwanta. Wasanidi wakuu waliondoa uwezekano wa mwafaka uliotenganishwa kwa muda mfupi mnamo Desemba 2026, na hakuna uboreshaji wa kuharakisha ukamilifu uliopangwa.
 - **Upinzani wa kwanta**: Kazi kuhusu saini za mthibitishaji za baada ya kwanta na uthibitisho wa mwafaka inaendelea. Angalia [wakati mabadiliko ya baada ya kwanta yanatarajiwa kuwasili](/roadmap/security/quantum-resistance/#timeline).
-- **Urahisishaji**: Pectra na Fusaka zilitolewa; Glamsterdam na Hegotá zinabeba awamu inayofuata ya usafishaji.
+- **Urahisishaji**: Pectra na Fusaka zilitolewa; Glamsterdam na Heze zinabeba awamu inayofuata ya usafishaji.
 
 Hakuna sehemu ya kazi hii iliyokamilika, na ratiba zote ni makadirio ambayo yanaweza kubadilika.
 
 ## Kusoma zaidi {#further-reading}
 
+- [Jinsi kompyuta za kwanta na AI zinavyoweza kubadilisha usalama wa kidijitali](/pqai/)
 - [Forkcast: Kifuatiliaji cha uboreshaji wa mtandao wa Ethereum](https://forkcast.org)
 - [Strawmap: rasimu ya ramani ya njia ya tabaka la 1 (L1) la Ethereum](https://strawmap.org) - _Usanifu wa EF_
 - [Ethereum ya Baada ya Kwanta](https://pq.ethereum.org) - _Taasisi ya Ethereum_

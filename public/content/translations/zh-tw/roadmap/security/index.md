@@ -23,7 +23,7 @@ summaryPoints:
 
 現今大多數的以太坊區塊是透過分工來組裝的：專業的建構者盡可能建構出最有價值的區塊，而輪到提議的[驗證者](/glossary/#validator)則提出最佳報價。這防止了專業的區塊建構將[質押](/glossary/#staking)集中在最大的營運商手中，但自 2022 年以來，它一直依賴網路無法驗證的協定外軟體。
 
-**協議內建提案者與建構者分離 (ePBS，或 EIP-7732)** 將這種分工移入協定中，消除了對中繼器（目前在建構者和驗證者之間傳遞區塊的第三方中間人）的信任需求。ePBS 是[格蘭斯特丹](/roadmap/glamsterdam/)升級的一部分，該升級自 2026 年 10 月 6 日起已在 Sepolia 測試網上線。Hoodi 測試網的啟用[預定於 2026 年 12 月 15 日 19:12:24 UTC](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule)。如果 Hoodi 升級順利，核心開發者已[暫定於 2027 年 1 月 26 日在主網上線](https://forkcast.org/upgrade/glamsterdam)。
+**協議內建提案者與建構者分離 (ePBS，或 EIP-7732)** 將這種分工移入協定中，消除了對中繼器（目前在建構者和驗證者之間傳遞區塊的第三方中間人）的信任需求。ePBS 是[格蘭斯特丹](/roadmap/glamsterdam/)升級的一部分，該升級自 2026 年 10 月 6 日起已在 Sepolia 測試網上線，並自 2026 年 12 月 15 日起在 [Hoodi 測試網](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule)上線。[主網啟用預定於 2027 年 1 月 26 日](https://forkcast.org/upgrade/glamsterdam)。
 
 <ButtonLink variant="outline" href="/roadmap/pbs/">更多關於提案者與建構者分離的資訊</ButtonLink>
 
@@ -31,11 +31,13 @@ summaryPoints:
 
 具備抗審查性的網路意味著沒有人可以阻止有效的交易上鏈。**分叉選擇強制包含清單 (FOCIL，或 EIP-7805)** 讓許多驗證者對區塊必須包含的內容有發言權：他們發布待處理交易的清單，並要求區塊構建者必須包含這些交易。沒有任何單一參與者可以悄悄地將你的交易排除在外。
 
-FOCIL 被提議用於 [Hegotá](/roadmap/hegota/#focil)（計畫在格蘭斯特丹之後進行的升級），但核心開發者[在 2026 年 12 月 10 日拒絕將其納入 Hegotá](https://forkcast.org/calls/acdc/193/)。對加密記憶體池 (mempool) 的研究仍在繼續，這將隱藏等待中交易的內容，直到它們安全地包含在區塊中。
+FOCIL 被提議用於 [Hegotá](/roadmap/hegota/#focil)（原先計畫在格蘭斯特丹之後進行的合併升級），但核心開發者[在 2026 年 12 月 10 日拒絕將其納入 Hegotá](https://forkcast.org/calls/acdc/193/)。對加密記憶體池 (mempool) 的研究仍在繼續，這將隱藏等待中交易的內容，直到它們安全地包含在區塊中。
 
 ## 更快的最終性 {#faster-finality}
 
-對使用者而言，[最終性](/glossary/#finality)是交易成為永久性記錄的時刻，此時若要撤銷該交易，攻擊者將損失巨額的質押 ETH。現今最終性大約需要 15 分鐘，而**研究人員希望大幅縮短這個時間**。這項工作始於單時槽最終性，演變為三時槽最終性，現在則作為 Minimmit 繼續進行，這是 2025 年 7 月引入的精簡以太坊 (Lean Ethereum) 計畫中的單輪共識協定。幾秒鐘內的最終性是路線圖草案上的一個長期北極星目標，預計大約在 2029 年實現。這仍然是活躍的研究領域，目前尚未有最終性升級被分配到任何分叉中。
+對使用者而言，[最終性](/glossary/#finality)是交易成為永久性記錄的時刻，此時若要撤銷該交易，將要求攻擊者控制巨額的質押 ETH。現今最終性大約需要 15 分鐘，而**研究人員希望大幅縮短這個時間**。研究已經探索了幾種設計，包括單時槽最終性、三時槽最終性以及 Minimmit（一種在單輪投票後即可將區塊定案的協定）。2026 年 9 月，以太坊基金會協定團隊將分離最終性與區塊生產的[「解耦共識」(decoupled consensus)](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality) 定為實現更快最終性的設計方向。此後，後量子安全成為了優先事項：2026 年 12 月，核心開發者[排除了短期內採用解耦共識的可能性](https://forkcast.org/calls/acdc/193/)，並[選擇了一項針對驗證者投票方式的過渡性後量子變更](https://forkcast.org/calls/acdc/194/)，作為即將到來的 Izar 升級的主要功能。幾秒鐘內的最終性仍然是 [strawmap](https://strawmap.org/) 上的一個長期目標，目前尚未安排任何加速最終性的升級。
+
+作為防範偽造驗證者簽章的預防措施，針對簽署衝突投票的驗證者的自動懲罰（罰沒）預定於 2027 年 1 月 7 日起在主網上暫停，直到 [Izar 升級](/roadmap/security/quantum-resistance/#timeline)將驗證者轉移至量子安全簽章（[EIP-8560](https://eips.ethereum.org/EIPS/eip-8560)）為止。將衝突區塊定案所需的質押 ETH 數量不會改變。驗證者如果為同一個時槽提案兩個不同的區塊，仍然會損失質押，且如果社群同意，仍然可以透過協調升級來懲罰攻擊者。[驗證者需要在 2027 年 1 月 7 日之前更新其客戶端](/staking/#validator-notice)。
 
 <ButtonLink variant="outline" href="/roadmap/single-slot-finality/">更多關於更快最終性研究的資訊</ButtonLink>
 
@@ -57,15 +59,17 @@ FOCIL 被提議用於 [Hegotá](/roadmap/hegota/#focil)（計畫在格蘭斯特�
 
 密碼學轉換需要數年的時間來安全地規劃和執行，因此準備工作現在就已經開始，遠在硬體出現之前。已確定有四個領域需要後量子升級：驗證者共識簽章 (BLS)、用於資料可用性的承諾方案 (KZG)、帳戶簽章 (ECDSA)，以及[匯總](/glossary/#rollups)所使用的零知識證明 (ZK-proof) 系統。
 
-以太坊基金會於 2026 年 1 月成立了專門的**後量子安全團隊**，其工作在 [pq.ethereum.org](https://pq.ethereum.org) 上公開追蹤。活躍的工作包括基於雜湊的驗證者簽章 (leanXMSS) 搭配一個最小化的 zkVM (leanVM)，以有效地聚合較大的量子安全簽章，以及截至 2026 年 12 月，已有三個後量子測試網。
+以太坊基金會於 2026 年 1 月成立了專門的**後量子安全團隊**，其工作在 [pq.ethereum.org](https://pq.ethereum.org) 上公開追蹤。活躍的工作包括基於雜湊的驗證者簽章 (leanXMSS) 搭配一個最小化的 zkVM (leanVM)，以有效地聚合較大的量子安全簽章，以及截至 2026 年 12 月，已有數個後量子測試網。
 
-[框架交易 (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) 已[排定納入 Hegotá 升級](https://eips.ethereum.org/EIPS/eip-8081)。它們將允許帳戶透過原生的[帳戶抽象化](/roadmap/account-abstraction/)來選擇如何驗證交易，為錢包提供採用量子安全簽署的途徑。這只是一個步驟，而非全網路的遷移。
+[框架交易 (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) 已[排定納入計畫中的波哥大升級](/roadmap/hegota/#frame-transactions)。它們將允許帳戶透過原生的[帳戶抽象化](/roadmap/account-abstraction/)來選擇如何驗證交易，為錢包提供採用量子安全簽署的途徑。這只是一個步驟，而非全網路的遷移。
 
-截至 2026 年 12 月，[以太坊後量子計畫的目標](https://pq.ethereum.org/plan/)是在 2027 年上半年實現後量子以太坊基礎層，並從 Hegotá 升級中可選擇加入的量子安全帳戶開始。驗證者將如何切換至量子安全簽章，以及將在哪次升級中進行，目前尚未決定。這些僅為目標，並非已確認的升級日期，也不是錢包使用者的最後期限。
+計畫將由驗證者率先進行。透過 Heze 與一個執行層的配套升級，他們可以註冊新的金鑰。在 Izar 升級中，他們將切換至抗量子簽章。這兩次升級目前都沒有確認的日期。帳戶的可選擇加入變更將在波哥大升級中接續進行，核心開發者正努力在 2027 年第一季末或第二季初實現此目標。這同樣不是確認的日期。[查看完整的後量子時間表](/roadmap/security/quantum-resistance/#timeline)。
+
+Ethlabs 已將更廣泛過渡的[目標設定在 2027 年上半年](https://pq.ethereum.org/plan/)。這並非錢包使用者的最後期限，且錢包、應用程式與[第二層](/layer-2/) 網路將按照各自的步調採用新方法。
 
 <ExpandableCard title="量子電腦今天能竊取我的 ETH 嗎？" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-不。現今沒有任何量子電腦可以破解以太坊的密碼學。沒有人知道何時會出現具備這種能力的機器，因此以太坊正在提前做好充分準備。當後量子錢包可用時，錢包軟體將引導您完成遷移。目前，大多數持有者不需要做任何事情。如果您持有大量的 ETH 或為他人持有金鑰，請[查看最新的後量子指南以了解現在該做什麼](https://pq.ethereum.org/for-you/)。
+不。現今沒有任何量子電腦可以破解以太坊的密碼學。沒有人知道何時會出現具備這種能力的機器，因此以太坊正在提前做好充分準備。目前，大多數 ETH 持有者不需要因為量子運算而做任何事情。雖然已計畫推出保護帳戶的新方法，但各個錢包的支援情況會有所不同，因此請關注您錢包的官方公告。如果您持有大量的 ETH 或為他人持有金鑰，請[查看最新的後量子指南以了解現在該做什麼](https://pq.ethereum.org/for-you/)。
 
 </ExpandableCard>
 
@@ -93,23 +97,24 @@ AI 模型現在在正式環境軟體中發現錯誤的速度比人類審查的�
 
 進行中：
 
-- **格蘭斯特丹 (已在 Sepolia 上線)**：該升級包含 ePBS (EIP-7732)、區塊層級存取清單 (EIP-7928) 以及燃料定價的變更。Hoodi 啟用預定於 2026 年 12 月 15 日，而主網暫定於 2027 年 1 月 26 日。
-- **Hegotá (計畫中)**：框架交易 (EIP-8141) 與驗證者的後量子金鑰註冊 (EIP-8483) 是計畫納入的變更之一。FOCIL (EIP-7805) 在 2026 年 12 月被拒絕納入 Hegotá。
+- **[格蘭斯特丹](/roadmap/glamsterdam/) (已在 Sepolia 和 Hoodi 上線)**：該升級包含 ePBS (EIP-7732)、區塊層級存取清單 (EIP-7928) 以及燃料定價的變更。主網啟用預定於 2027 年 1 月 26 日。
+- **[Heze、Izar 與波哥大](/roadmap/hegota/#stages) (計畫中)**：Heze 與一個執行層的配套升級帶來了後量子金鑰註冊 (EIP-8483)。Izar 將驗證者轉移至後量子簽章。框架交易 (EIP-8141) 則在波哥大中接續進行。這項工作原先計畫作為名為 Hegotá 的單一升級。FOCIL (EIP-7805) 在 2026 年 12 月被拒絕納入 Hegotá。
 - **持續進行中**：簡化 [EVM](/developers/docs/evm/)、協調客戶端實作以及逐步淘汰已棄用功能的努力在各個客戶端團隊中持續進行。關於[無狀態性](/roadmap/statelessness/)（讓參與者在不儲存所有資料的情況下驗證鏈）的工作正在圍繞量子安全的二元雜湊樹進行重新設計，這將取代早期的 [Verkle 樹](/roadmap/verkle-trees/)設計。最終的方法仍有待確認。
 
 ## 目前進度 {#current-progress}
 
 截至 2026 年 12 月：
 
-- **區塊建構與抗審查性**：ePBS 和區塊層級存取清單已作為格蘭斯特丹的一部分在 Sepolia 上線。FOCIL 在 2026 年 12 月被拒絕納入 Hegotá。
-- **最終性**：Minimmit 和更廣泛的精簡以太坊共識工作仍在積極研究中，尚未分配分叉。
+- **區塊建構與抗審查性**：ePBS 和區塊層級存取清單已作為格蘭斯特丹的一部分在 Sepolia 和 Hoodi 測試網上線。FOCIL 在 2026 年 12 月被拒絕納入 Hegotá。
+- **最終性**：更快的最終性現在排在後量子工作之後。核心開發者在 2026 年 12 月排除了短期內採用解耦共識的可能性，目前尚未安排任何加速最終性的升級。
 - **抗量子性**：關於後量子驗證者簽署與共識證明的工作仍在繼續。請參閱[預計後量子變更何時到來](/roadmap/security/quantum-resistance/#timeline)。
-- **簡化**：佩克特拉和富薩卡已發布；格蘭斯特丹和 Hegotá 將進行下一輪的清理工作。
+- **簡化**：佩克特拉和富薩卡已發布；格蘭斯特丹和 Heze 將進行下一輪的清理工作。
 
 這項工作的任何部分都尚未完成，所有時間表都是估計值，可能會有所變動。
 
 ## 延伸閱讀 {#further-reading}
 
+- [量子運算與 AI 將如何改變數位安全](/pqai/)
 - [Forkcast：以太坊網路升級追蹤器](https://forkcast.org)
 - [Strawmap：以太坊第一層 (L1) 路線圖草案](https://strawmap.org) - _以太坊基金會架構團隊 (EF Architecture)_
 - [後量子以太坊](https://pq.ethereum.org) - _以太坊基金會_

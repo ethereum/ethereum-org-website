@@ -96,7 +96,7 @@ lang: ar
 - [تحليل ما بعد الحدث: نهائية الشبكة الرئيسية في <span dir="ltr">May 2023</span>](https://medium.com/offchainlabs/post-mortem-report-ethereum-mainnet-finality-05-11-2023-95e271dfd8b2)
 - [mevwatch.info](https://www.mevwatch.info/)
 - [The Block: انخفاض الكتل المتوافقة مع <span dir="ltr">OFAC</span> إلى <span dir="ltr">27%</span>](https://www.theblock.co/post/230179/ethereums-ofac-compliant-blocks-fall-to-27-marking-a-drop-in-protocol-level-censorship)
-- [مقترح Hegotá Headliner: <span dir="ltr">FOCIL</span> (<span dir="ltr">EIP-7805</span>)](https://ethereum-magicians.org/t/hegota-headliner-proposal-focil-eip-7805/27604)
+- [مقترح هيغوتا Headliner: <span dir="ltr">FOCIL</span> (<span dir="ltr">EIP-7805</span>)](https://ethereum-magicians.org/t/hegota-headliner-proposal-focil-eip-7805/27604)
 - [<span dir="ltr">EIP-7805</span>: قوائم التضمين المفروضة باختيار التفرع (<span dir="ltr">FOCIL</span>)](https://eips.ethereum.org/EIPS/eip-7805)
 - [<span dir="ltr">EIP-8004</span>: هوية الوكيل على السلسلة](https://eips.ethereum.org/EIPS/eip-8004)
 - [coinbase/x402 على <span dir="ltr">GitHub</span>](https://github.com/coinbase/x402)

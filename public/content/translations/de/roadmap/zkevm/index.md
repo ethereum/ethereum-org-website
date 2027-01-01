@@ -31,9 +31,9 @@ Die zkEVM-Verifizierung verwandelt die Blockvalidierung in ein „1-von-N“-Mod
 
 1. **Ausführung**: Ein Beweiser führt alle Transaktionen in einem Block aus und verfolgt jede Zustandsänderung.
 2. **Beweiserstellung**: Der Beweiser generiert einen kryptografischen Beweis (einen [SNARK oder STARK](/zero-knowledge-proofs/#types-of-zero-knowledge-proofs)), der die Korrektheit der Ausführung attestiert.
-3. **Verifizierung**: Validatoren verifizieren den Beweis, anstatt Transaktionen erneut auszuführen – dies ist drastisch günstiger als eine vollständige erneute Ausführung.
+3. **Verifizierung**: Validatoren würden letztendlich den Beweis verifizieren, anstatt Transaktionen erneut auszuführen – dies ist drastisch günstiger als eine vollständige erneute Ausführung.
 
-Die Sicherheitsgarantie bleibt dieselbe: Wenn die Ausführung inkorrekt war, kann kein gültiger Beweis generiert werden. Aber anstatt dass jeder Knoten teure Berechnungen durchführt, tut dies nun nur noch der Beweiser – und die Verifizierung ist günstig genug, dass sie das Gaslimit nicht einschränkt.
+Die Sicherheitsgarantie bleibt dieselbe: Wenn die Ausführung inkorrekt war, kann kein gültiger Beweis generiert werden. Anstatt dass jeder Knoten teure Berechnungen durchführt, würde dies nur noch der Beweiser tun – und die Verifizierung ist günstig genug, dass sie das Gaslimit nicht einschränken würde.
 
 ### Typ-1-zkEVMs {#type-1-zkevm}
 
@@ -66,7 +66,7 @@ Die Beweisverifizierung erfolgt in konstanter Zeit, unabhängig von der Blockkom
 
 Die größte Herausforderung für die zkEVM-L1-Verifizierung ist die Geschwindigkeit. Ethereum-Blöcke werden alle 12 Sekunden produziert, was bedeutet, dass Beweise in einem ähnlichen Zeitrahmen generiert werden müssen, um für den Konsens nützlich zu sein.
 
-Aktuelle zkEVM-Implementierungen können Minuten bis Stunden benötigen, um einen einzigen Block zu beweisen. Die Forschung konzentriert sich darauf, diese Lücke zu schließen durch:
+Die Beweiserstellung ist viel schneller geworden: Mehrere zkVM-Beweiser, die auf [Ethproofs](https://ethproofs.org/) verfolgt werden, haben gezeigt, dass sie Mainnet-Blöcke in unter 10 Sekunden beweisen können. Die Beweiszeit ist jedoch nicht dasselbe wie die Bereitschaft für den Konsens. Damit Beweise für den Konsens von Bedeutung sind, müssen sie auch zuverlässig für jeden Block erstellt, über das Netzwerk geteilt und rechtzeitig verifiziert werden. Die Forschung konzentriert sich nun darauf, diese Lücke zu schließen und die Echtzeit-Beweiserstellung erschwinglich zu machen, durch:
 
 - **Parallelisierung**: Verteilung der Beweisarbeit auf mehrere Maschinen
 - **Spezialisierte Hardware**: Entwicklung von Schaltkreisen und Hardware, die für die ZK-Beweiserstellung optimiert sind
@@ -75,25 +75,29 @@ Aktuelle zkEVM-Implementierungen können Minuten bis Stunden benötigen, um eine
 
 ## Aktuelle Forschung und Implementierungen {#current-research}
 
-Die Ethereum Foundation finanziert die zkEVM-Forschung durch das Team der [Privacy Stewards of Ethereum (PSE)](https://pse.dev/). Zu den wichtigsten Forschungsbereichen gehören:
+Das [zkEVM-Team](https://zkevm.ethereum.foundation/) der Ethereum Foundation leitet diese Arbeit. Zu den wichtigsten Forschungsbereichen gehören:
 
 - **Echtzeit-Beweiserstellung**: Generierung vollständiger Blockbeweise innerhalb von 12-Sekunden-Slots
 - **Client-Integration**: Standardisierung von Schnittstellen zwischen Ausführungs-Clients und Beweisern
 - **Wirtschaftliche Anreize**: Gestaltung nachhaltiger Beweiser-Märkte und Gebührenstrukturen
 
+### Optionale Ausführungsbeweise {#optional-execution-proofs}
+
+Das zkEVM-Team hat [EIP-8025](https://eips.ethereum.org/EIPS/eip-8025) (Optionale Ausführungsbeweise) als ersten Schritt vorgeschlagen, um die erneute Ausführung durch Beweise zu ersetzen. Beweiser, die sich für eine Teilnahme entscheiden, generieren Beweise für die Ausführung jedes Blocks und teilen sie im Netzwerk. Knoten, die sich für deren Verifizierung entscheiden, können einen Beweis ohne den Zustand der Ausführungsschicht überprüfen, aber in dieser optionalen Phase [führen sie jeden Block weiterhin erneut aus](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer). Ein verifizierter Beweis ist nur ein zusätzliches Signal: Er bestimmt nicht die Fork-Wahl, und Validatoren dürfen die Blockvalidierung oder Attestierung nicht verzögern, während sie auf einen warten. EIP-8025 ändert die Konsens-Gültigkeitsregeln nicht. Beweise die erneute Ausführung ersetzen zu lassen, wäre ein späterer Schritt, der einen separaten Vorschlag erfordert.
+
+EIP-8025 wurde für das Hegotá-Upgrade vorgeschlagen, aber für die Aufnahme abgelehnt, wie im Hegotá-Planungs-EIP ([EIP-8081](https://eips.ethereum.org/EIPS/eip-8081)) festgehalten. Es bleibt ein Entwurf und ist nicht Teil eines geplanten Upgrades.
+
 ### Implementierungsstatus {#implementations}
 
-Mehrere zkVM-Implementierungen werden für die Ethereum-Blockbeweiserstellung entwickelt und getestet:
+Der [zkVM-Tracker der Ethereum Foundation](https://zkevm.ethereum.foundation/track) listet die zkVMs auf, die ihre Bereitschaftskriterien erfüllen, zu denen gehören, dass sie Open Source sind und eine 64-Bit-RISC-V-Maschine sind, die ihre ISA-Konformitätstests besteht. Stand Dezember 2026 listet er auf:
 
 | Implementierung | Architektur |
 |----------------|--------------|
-| [OpenVM](https://github.com/openvm-org/openvm) | rv32im |
-| [RISC Zero](https://github.com/risc0/risc0) | rv32im |
-| [Airbender](https://github.com/matter-labs/zksync-airbender) | rv32im |
-| [Jolt](https://github.com/a16z/jolt) | rv32im |
-| [Zisk](https://github.com/0xPolygonHermez/zisk) | rv64ima |
+| [LambdaVM](https://github.com/yetanotherco/lambda_vm) | RV64IM_Zicclsm |
+| [OpenVM](https://github.com/openvm-org/openvm) | RV64IM_Zicclsm |
+| [ZisK](https://github.com/0xPolygonHermez/zisk) | RV64IMFDAC_Zicclsm |
 
-Diese verwenden RISC-V-basierte virtuelle Maschinen, um EVM-Bytecode auszuführen, und generieren dann ZK-Beweise für die korrekte Ausführung. Aktuelle Testergebnisse und Fortschritte werden im [zkVM-Tracker der Ethereum Foundation](https://zkevm.ethereum.foundation/zkvm-tracker) verfolgt.
+Diese verwenden RISC-V-basierte virtuelle Maschinen, um EVM-Bytecode auszuführen, und generieren dann ZK-Beweise für die korrekte Ausführung. Aktuelle Testergebnisse finden sich im Tracker, und die Beweis-Performance für diese und andere zkVMs wird auf [Ethproofs](https://ethproofs.org/) verfolgt.
 
 ## Wie die zkEVM zu anderen Upgrades passt {#related-upgrades}
 
@@ -101,14 +105,14 @@ Die zkEVM-L1-Verifizierung ist mit mehreren anderen Punkten der Ethereum-Roadmap
 
 - **Neuer Zustandsbaum**: Ein partitionierter Binärbaum ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), der anstelle des früheren [Verkle-Baum](/roadmap/verkle-trees/)-Designs vorgeschlagen wurde, würde kleinere Zeugen für die zustandslose Verifizierung ermöglichen und ist so konzipiert, dass er leichter zu beweisen ist
 - **[Zustandslosigkeit](/roadmap/statelessness/)**: Die zkEVM ist ein wichtiger Wegbereiter – mit ZK-Beweisen der Ausführung benötigen Knoten nicht den vollständigen Zustand, um Blöcke zu verifizieren.
-- **[PBS](/roadmap/pbs/)**: Block-Builder könnten potenziell die Beweiserstellung integrieren, oder es könnte ein separater Beweiser-Markt entstehen.
-- **[Single-Slot-Finalität](/roadmap/single-slot-finality/)**: Eine schnellere Beweiserstellung könnte die Single-Slot-Finalität mit kryptografischen Garantien ermöglichen.
+- **[PBS](/roadmap/pbs/)**: Verankertes PBS ([ePBS](/roadmap/glamsterdam/#epbs)), das im Glamsterdam-Upgrade enthalten ist, restrukturiert den Slot, sodass Beweiser mehr Zeit zwischen der Verfügbarkeit eines Blocks und der Attestierungsfrist erhalten. Block-Builder könnten auch die Beweiserstellung integrieren, oder es könnte ein separater Beweiser-Markt entstehen.
+- **[Schnellere Endgültigkeit](/roadmap/single-slot-finality/)**: Eine schnellere Beweiserstellung könnte eine schnellere Endgültigkeit mit kryptografischen Garantien unterstützen.
 
 <Alert variant="warning">
 <AlertEmoji text="🧪" />
 <AlertContent>
 <AlertDescription>
-Die zkEVM-L1-Verifizierung befindet sich in der aktiven Forschung und ist noch nicht in produktive Ethereum-Clients integriert.
+Die zkEVM-L1-Verifizierung befindet sich in der aktiven Forschung und ist noch nicht in produktive Ethereum-Clients integriert. Optionale Ausführungsbeweise (EIP-8025) wurden als erster Schritt vorgeschlagen, sind aber nicht für ein Netzwerk-Upgrade geplant.
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -117,6 +121,8 @@ Die zkEVM-L1-Verifizierung befindet sich in der aktiven Forschung und ist noch n
 
 - [zkEVM Foundation](https://zkevm.ethereum.foundation) – Offizieller zkEVM-Forschungs-Hub der Ethereum Foundation
 - [Ethproofs](https://ethproofs.org/) – Verfolge das Rennen um den Echtzeit-Beweis von Ethereum
+- [EIP-8025: Optionale Ausführungsbeweise](https://eips.ethereum.org/EIPS/eip-8025) – Technische Spezifikation
+- [EIP-8025: bringing optional execution proofs to Hegotá](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) – EF-zkEVM-Team
 - [zkevm.fyi](https://zkevm.fyi) – Technisches Buch über die zkEVM für L1
 - [PSE zkEVM Specs](https://github.com/privacy-scaling-explorations/zkevm-specs) – Technische Spezifikationen
 - [The Verge](https://vitalik.eth.limo/general/2024/10/23/futures4.html) – Vitaliks Überblick über Verifizierungsverbesserungen

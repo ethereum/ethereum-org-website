@@ -107,10 +107,7 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
     url: `#${id}`,
   }))
 
-  const { track, linkTo } = createPageTracking(
-    "security-online",
-    sections.furtherReading.id
-  )
+  const { track, linkTo } = createPageTracking("security-online")
 
   type Tip = {
     id: string

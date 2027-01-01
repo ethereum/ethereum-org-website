@@ -31,9 +31,9 @@ zkEVM 验证将区块验证转变为“N 分之 1”模型：
 
 1. **执行**：证明者执行区块中的所有交易，跟踪每个状态更改
 2. **证明**：证明者生成一个密码学证明（[SNARK 或 STARK](/zero-knowledge-proofs/#types-of-zero-knowledge-proofs)），以证明执行的正确性
-3. **验证**：验证者验证证明而不是重新执行交易——这比完全重新执行要便宜得多
+3. **验证**：验证者最终将验证证明而不是重新执行交易——这比完全重新执行要便宜得多
 
-安全保证保持不变：如果执行不正确，则无法生成有效的证明。但现在，不再是每个节点都进行昂贵的计算，而是只有证明者进行计算——并且验证的成本足够低，不会对 gas 上限造成限制。
+安全保证保持不变：如果执行不正确，则无法生成有效的证明。不再是每个节点都进行昂贵的计算，而是只有证明者进行计算——并且验证的成本足够低，不会对 gas 上限造成限制。
 
 ### 类型 1 zkEVM {#type-1-zkevm}
 
@@ -66,7 +66,7 @@ zkEVM 根据其与以太坊的兼容性分为不同类型：
 
 zkEVM 一层网络 (L1) 验证的主要挑战是速度。以太坊区块每 12 秒生成一次，这意味着证明需要在类似的时间范围内生成，才能对共识有用。
 
-当前的 zkEVM 实现可能需要几分钟到几个小时才能证明单个区块。研究重点是通过以下方式缩小这一差距：
+证明速度已经变得快得多：在 [Ethproofs](https://ethproofs.org/) 上跟踪的几个 zkVM 证明者已经证明能够在 10 秒内证明主网区块。然而，证明时间并不等同于为共识做好准备。为了让证明对共识产生作用，它们还必须可靠地为每个区块生成，在网络中共享并及时验证。现在的研究重点是通过以下方式缩小这一差距，并使实时证明的运行成本变得可负担：
 
 - **并行化**：将证明工作分配到多台机器上
 - **专用硬件**：设计针对 ZK 证明优化的电路和硬件
@@ -75,25 +75,29 @@ zkEVM 一层网络 (L1) 验证的主要挑战是速度。以太坊区块每 12 �
 
 ## 当前研究与实现 {#current-research}
 
-以太坊基金会通过[以太坊隐私守护者 (PSE)](https://pse.dev/) 团队资助 zkEVM 研究。主要研究方向包括：
+以太坊基金会的 [zkEVM 团队](https://zkevm.ethereum.foundation/)主导这项工作。主要研究方向包括：
 
 - **实时证明**：在 12 秒的时隙内生成完整的区块证明
 - **客户端集成**：标准化执行客户端和证明者之间的接口
 - **经济激励**：设计可持续的证明者市场和费用结构
 
+### 可选执行证明 {#optional-execution-proofs}
+
+zkEVM 团队提出了 [EIP-8025](https://eips.ethereum.org/EIPS/eip-8025)（可选执行证明），作为用证明取代重新执行的第一步。选择参与的证明者会生成每个区块执行的证明，并在网络上共享。选择验证这些证明的节点可以在没有执行层状态的情况下检查证明，但在这一可选阶段，它们[仍然会重新执行每个区块](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer)。经过验证的证明只是一个额外的信号：它不决定分叉选择，并且验证者在等待证明时绝不能延迟区块验证或验证者投票。EIP-8025 不会改变共识有效性规则。让证明取代重新执行将是后续步骤，需要单独的提案。
+
+EIP-8025 曾被提议用于 Hegotá 升级，但被拒绝纳入，这记录在 Hegotá 规划 EIP（[EIP-8081](https://eips.ethereum.org/EIPS/eip-8081)）中。它仍然是一份草案，不属于任何计划中的升级。
+
 ### 实现状态 {#implementations}
 
-目前正在开发和测试几种用于以太坊区块证明的 zkVM 实现：
+[以太坊基金会的 zkVM 跟踪器](https://zkevm.ethereum.foundation/track)列出了符合其就绪标准的 zkVM，这些标准包括开源以及是通过其 ISA 兼容性测试的 64 位 RISC-V 机器。截至 2026 年 12 月，它列出了：
 
 | 实现 | 架构 |
 |----------------|--------------|
-| [OpenVM](https://github.com/openvm-org/openvm) | rv32im |
-| [RISC Zero](https://github.com/risc0/risc0) | rv32im |
-| [Airbender](https://github.com/matter-labs/zksync-airbender) | rv32im |
-| [Jolt](https://github.com/a16z/jolt) | rv32im |
-| [Zisk](https://github.com/0xPolygonHermez/zisk) | rv64ima |
+| [LambdaVM](https://github.com/yetanotherco/lambda_vm) | RV64IM_Zicclsm |
+| [OpenVM](https://github.com/openvm-org/openvm) | RV64IM_Zicclsm |
+| [ZisK](https://github.com/0xPolygonHermez/zisk) | RV64IMFDAC_Zicclsm |
 
-这些实现使用基于 RISC-V 的虚拟机来执行 EVM 字节码，然后生成正确执行的 ZK 证明。最新的测试结果和进度在[以太坊基金会的 zkVM 跟踪器](https://zkevm.ethereum.foundation/zkvm-tracker)中进行跟踪。
+这些实现使用基于 RISC-V 的虚拟机来执行 EVM 字节码，然后生成正确执行的 ZK 证明。最新的测试结果在跟踪器上，这些以及其他 zkVM 的证明性能在 [Ethproofs](https://ethproofs.org/) 上进行跟踪。
 
 ## zkEVM 如何与其他升级相契合 {#related-upgrades}
 
@@ -101,14 +105,14 @@ zkEVM 一层网络 (L1) 验证与以太坊路线图中的其他几个项目相�
 
 - **新状态树**：分区二叉树（[EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)）被提议用来取代早期的 [Verkle 树](/roadmap/verkle-trees/)设计，它将为无状态验证提供更小的见证数据，并且在设计上更容易证明
 - **[无状态](/roadmap/statelessness/)**：zkEVM 是一个关键的推动因素——有了执行的 ZK 证明，节点不需要完整状态即可验证区块
-- **[提议者-构建者分离 (PBS)](/roadmap/pbs/)**：区块构建者可能会整合证明生成，或者可能会出现一个独立的证明者市场
-- **[单槽最终性](/roadmap/single-slot-finality/)**：更快的证明生成可以通过密码学保证实现单槽最终性
+- **[提议者-构建者分离 (PBS)](/roadmap/pbs/)**：包含在格拉姆斯特丹升级中的协议内 PBS（[ePBS](/roadmap/glamsterdam/#epbs)）重构了时隙，以便证明者在区块可用和验证者投票截止时间之间获得更多时间。区块构建者也可能会整合证明生成，或者可能会出现一个独立的证明者市场
+- **[更快的最终性](/roadmap/single-slot-finality/)**：更快的证明生成可以通过密码学保证支持更快的最终性
 
 <Alert variant="warning">
 <AlertEmoji text="🧪" />
 <AlertContent>
 <AlertDescription>
-zkEVM 一层网络 (L1) 验证正处于积极研究阶段，尚未集成到生产环境的以太坊客户端中。
+zkEVM 一层网络 (L1) 验证正处于积极研究阶段，尚未集成到生产环境的以太坊客户端中。可选执行证明 (EIP-8025) 已被提议作为第一步，但它们尚未被安排在网络升级中。
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -117,6 +121,8 @@ zkEVM 一层网络 (L1) 验证正处于积极研究阶段，尚未集成到生�
 
 - [zkEVM Foundation](https://zkevm.ethereum.foundation) - 官方以太坊基金会 zkEVM 研究中心
 - [Ethproofs](https://ethproofs.org/) - 跟踪实时证明以太坊的竞赛
+- [EIP-8025：可选执行证明](https://eips.ethereum.org/EIPS/eip-8025) - 技术规范
+- [EIP-8025：将可选执行证明引入 Hegotá](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) - 以太坊基金会 zkEVM 团队
 - [zkevm.fyi](https://zkevm.fyi) - 关于一层网络 (L1) zkEVM 的技术书籍
 - [PSE zkEVM 规范](https://github.com/privacy-scaling-explorations/zkevm-specs) - 技术规范
 - [The Verge](https://vitalik.eth.limo/general/2024/10/23/futures4.html) - Vitalik 对验证改进的概述

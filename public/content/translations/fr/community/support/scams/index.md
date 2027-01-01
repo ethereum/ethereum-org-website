@@ -45,7 +45,7 @@ Lorsque vous interagissez avec une application décentralisée (dapp) ou un cont
 Utilisez ces outils pour vérifier et révoquer les approbations :
 
 - [Revoke.cash](https://revoke.cash/) : connectez votre portefeuille pour voir toutes les approbations actives et les révoquer
-- [Revokescout](https://revoke.blockscout.com/) : vérifiez et révoquez les approbations via Blockscout
+- [Revokescout](https://eth.blockscout.com/essential-dapps/revoke) : vérifiez et révoquez les approbations via Blockscout
 - [Vérificateur d'approbation de jetons Etherscan](https://etherscan.io/tokenapprovalchecker) : vérifiez et révoquez les approbations via Etherscan
 
 <DocLink href="/guides/how-to-revoke-token-access/">
@@ -127,14 +127,10 @@ Le signalement reste utile. Les signalements aident les forces de l'ordre à tra
 
 Les arnaques à la récupération ciblent spécifiquement les personnes qui ont déjà perdu des fonds. Les arnaqueurs surveillent les réseaux sociaux à la recherche de personnes parlant d'avoir été arnaquées, puis les contactent en se faisant passer pour des « enquêteurs de la chaîne de blocs » ou des « experts en récupération de crypto ».
 
-Ils promettent de retracer et de récupérer votre crypto volée moyennant des frais initiaux. Après avoir payé, ils disparaissent.
+Ils promettent de retracer et de récupérer votre crypto volée moyennant des frais initiaux. Après avoir payé, ils disparaissent. Certains se font passer pour la police ou des agences gouvernementales, ou vous renvoient vers de faux sites web de signalement de crimes, alors tapez vous-même l'adresse d'un site de signalement officiel dans votre navigateur.
 
 **Aucun service légitime ne peut annuler les transactions sur la chaîne de blocs.** Quiconque promet cela ment. C'est l'une des arnaques de suivi les plus courantes.
 
 ## Apprenez à repérer d'autres arnaques {#scam-types}
 
-Les arnaqueurs réutilisent la même poignée d'astuces, des fausses distributions gratuites et usurpateurs d'identité aux pièges à signature. Les apprendre est le meilleur moyen d'éviter d'être à nouveau ciblé.
-
-<DocLink href="/security/scams/">
-  Comment repérer les arnaques crypto
-</DocLink>
+Les arnaqueurs réutilisent la même poignée d'astuces, des fausses distributions gratuites et usurpateurs d'identité aux pièges à signature. Les apprendre est le meilleur moyen d'éviter d'être à nouveau ciblé : voir [comment repérer les arnaques crypto](/security/scams/).

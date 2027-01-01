@@ -8,7 +8,7 @@ template: roadmap
 summaryPoints:
   - As ferramentas de IA agora encontram bugs de software mais rápido do que as pessoas conseguem revisá-los, e ajudam tanto invasores quanto defensores
   - A resposta do Ethereum é o fortalecimento, por meio de criptografia conservadora, verificação formal e muitas equipes independentes
-  - Seu ETH está seguro hoje, e você não precisa fazer nada
+  - A IA e a computação quântica não exigem que a maioria dos detentores de ETH faça nada hoje
 ---
 
 Em apenas alguns anos, os modelos de IA passaram de mal conseguir terminar uma linha de código para encontrar vulnerabilidades reais em alguns dos softwares mais revisados do mundo. Para uma rede construída para proteger valor por décadas, isso muda o cenário de segurança. Esta página explica o que a IA muda para o Ethereum, o que não muda, e como o protocolo está sendo fortalecido em resposta.
@@ -17,7 +17,7 @@ A Fundação Ethereum está se preparando para a IA avançada e [a ameaça dos c
 
 <ExpandableCard title="O Ethereum corre risco com a IA hoje?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked is ethereum at risk from AI today?">
 
-Nenhuma técnica de IA conhecida publicamente pode quebrar as assinaturas que protegem as contas do Ethereum, e não há nada que você precise fazer. O risco mais próximo está no software: a IA está tornando os bugs no código mais fáceis de encontrar, e é por isso que as equipes que constroem os clientes e aplicativos do Ethereum estão fortalecendo seus códigos agora.
+Nenhuma técnica de IA conhecida publicamente pode quebrar as assinaturas que protegem as contas do Ethereum, e a maioria dos detentores de ETH não precisa fazer nada por causa da IA. O risco mais próximo está no software: a IA está tornando os bugs no código mais fáceis de encontrar, e é por isso que as equipes que constroem os clientes e aplicativos do Ethereum estão fortalecendo seus códigos agora. Os pesquisadores também esperam que a IA acelere a pesquisa que pode eventualmente enfraquecer a matemática por trás das assinaturas de hoje. Está planejado que os validadores mudem primeiro para assinaturas seguras contra computadores quânticos. Até que o façam, as penalidades automáticas por votos conflitantes de validadores estão pausadas a partir de 7 de janeiro de 2027, porque uma assinatura de grupo forjada poderia ser usada para penalizar muitos validadores de uma só vez.&#x2060;<sup>[[12]](#further-reading)</sup>
 
 </ExpandableCard>
 
@@ -49,7 +49,7 @@ A resposta do Ethereum à IA não é um recurso único. É um compromisso com o 
 
 ### Criptografia conservadora {#conservative-cryptography}
 
-A Fundação Ethereum está defendendo uma mudança para a **criptografia baseada em hash**, que depende de algumas das matemáticas mais conservadoras e bem estudadas disponíveis. O Ethereum já depende da segurança das funções de hash. Os novos esquemas de assinatura ainda precisam de uma revisão cuidadosa de como usam essas funções e de como são implementados. Os pesquisadores da Fundação Ethereum recomendam a Keccak-256, a função de hash que o Ethereum usa desde o lançamento, para todo esse trabalho, porque ela resistiu a anos de tentativas de quebrá-la e ainda tem uma ampla margem de segurança.&#x2060;<sup>[[4]](#further-reading)</sup>
+A Fundação Ethereum está defendendo uma mudança para a **criptografia baseada em hash**, que depende de algumas das matemáticas mais conservadoras e bem estudadas disponíveis. O Ethereum já depende da segurança das funções de hash. Os novos esquemas de assinatura ainda precisam de uma revisão cuidadosa de como usam essas funções e de como são implementados. Os pesquisadores da Fundação Ethereum recomendam a família Keccak de funções de hash para todo esse trabalho, incluindo a Keccak-256, a função de hash que o Ethereum usa desde o lançamento, porque a Keccak resistiu a anos de tentativas de quebrá-la e ainda tem uma ampla margem de segurança.&#x2060;<sup>[[4]](#further-reading)</sup>
 
 A mesma mudança protege contra computadores quânticos, e é por isso que as duas ameaças compartilham um plano. As assinaturas de validador, as contas de usuário e os dados que os [rollups](/glossary/#rollups) publicam mudariam, embora qual esquema de assinatura as contas usarão ainda esteja sendo decidido. [Como o Ethereum está se preparando para computadores quânticos](/roadmap/security/quantum-resistance/#the-plan) explica cada parte com mais detalhes.
 
@@ -61,7 +61,7 @@ Os pesquisadores do Ethereum querem que os componentes principais sejam verifica
 
 ### Segurança antes de recursos {#security-before-features}
 
-A Fundação Ethereum dobrou o tamanho de sua equipe de segurança de protocolo e retirou uma de suas próprias propostas da [atualização Hegotá](/roadmap/hegota/) para liberar tempo de engenharia para o fortalecimento.&#x2060;<sup>[[1]](#further-reading)</sup> Em dezembro de 2026, ela tornou a segurança pós-quântica e de IA a principal prioridade para todos em sua equipe, "mesmo às custas do progresso em outros roteiros".&#x2060;<sup>[[7]](#further-reading)</sup>
+A Fundação Ethereum dobrou o tamanho de sua equipe de segurança de protocolo e retirou uma de suas próprias propostas da [atualização Hegotá](/roadmap/hegota/) originalmente planejada para liberar tempo de engenharia para o fortalecimento.&#x2060;<sup>[[1]](#further-reading)</sup> Em dezembro de 2026, ela tornou a segurança pós-quântica e de IA a principal prioridade para todos em sua equipe, "mesmo às custas do progresso em outros roteiros".&#x2060;<sup>[[7]](#further-reading)</sup>
 
 Um protocolo mais simples também dá aos invasores menos com o que trabalhar. [Simplificar o Ethereum](/roadmap/security/#simpler-and-more-efficient-protocol) e remover a dívida técnica faz parte do mesmo esforço.
 
@@ -71,7 +71,8 @@ O Ethereum é executado em [vários clientes construídos de forma independente]
 
 ## O que isso significa para você {#what-this-means-for-you}
 
-- **Se você possui ETH:** não há nada que você precise fazer hoje. Quando uma atualização precisar de algo de você, sua carteira o guiará por ela. **Nenhuma atualização exigirá que você envie seu ETH para alguém ou compartilhe sua frase de recuperação.** Espere que golpistas usem manchetes sobre IA e criptografia quebrada para criar pânico.
+- **Se você possui ETH:** a maioria dos detentores não precisa fazer nada hoje por causa dessas ameaças. Se uma atualização posterior oferecer novas maneiras de proteger sua conta, o suporte variará de acordo com a carteira, portanto, acompanhe os anúncios oficiais da sua carteira. **Nenhuma atualização exigirá que você envie seu ETH para alguém ou compartilhe sua frase de recuperação.** Espere que golpistas usem manchetes sobre IA e criptografia quebrada para criar pânico.
+- **Se você executa um validador:** mantenha o software do seu cliente atualizado e [verifique o aviso atual para validadores](/staking/#validator-notice).
 - **A IA também mudou os golpes.** Vídeos deepfake, vozes clonadas e chatbots de IA que apontam para sites falsos estão todos em uso hoje. [Aprenda a identificar golpes de cripto](/security/scams/).
 - **Se você permitir que agentes de IA usem sua carteira:** dê a eles uma conta separada apenas com os fundos de que precisam e defina limites de gastos. [Aprenda a gerenciar aprovações e delegações](/security/ethereum/#manage-approvals-permits-and-delegations).
 - **Se você constrói no Ethereum:** presuma que os invasores têm ferramentas de IA que podem ler seu código mais rápido do que qualquer humano. Use auditorias, métodos formais e recompensas por bugs, e use as mesmas ferramentas de IA para procurar problemas antes que os invasores o façam. Se o seu aplicativo, rollup ou ponte depende de provas BN254, reexamine suas defesas agora.
@@ -80,8 +81,9 @@ O Ethereum é executado em [vários clientes construídos de forma independente]
 
 A resiliência à IA compartilha seu cronograma com a [mudança para a criptografia segura contra computadores quânticos](/roadmap/security/quantum-resistance/#timeline). Essas são metas para a rede, não compromissos ou prazos para usuários de carteiras, e elas podem mudar.
 
-- **Primeiro trimestre de 2027 (planejado):** a Fundação Ethereum é a favor de lançar a atualização Hegotá, que permitiria que as contas optassem por assinaturas seguras contra computadores quânticos&#x2060;<sup>[[7]](#further-reading)</sup>
-- **Primeiro semestre de 2027 (meta):** uma camada base do Ethereum pós-quântica e com resiliência à IA, a meta que a Ethlabs definiu em 8 de dezembro de 2026. Como e em qual atualização os validadores mudarão para assinaturas seguras contra computadores quânticos ainda não foi escolhido&#x2060;<sup>[[8]](#further-reading)</sup>
+- **Heze, depois Izar (datas em aberto):** Heze e um complemento da camada de execução permitem que os validadores registrem chaves resistentes a computadores quânticos. Izar está planejada para mudar os validadores para elas&#x2060;<sup>[[11]](#further-reading)</sup>
+- **Bogotá (meta de trabalho: final do primeiro trimestre ou início do segundo trimestre de 2027):** esta atualização está planejada para permitir que as contas optem por assinaturas resistentes a computadores quânticos. Os desenvolvedores principais mantiveram essa meta em 29 de dezembro de 2026, mas não é uma data confirmada&#x2060;<sup>[[11]](#further-reading)</sup>
+- **Primeiro semestre de 2027 (meta da Ethlabs):** a meta que a Ethlabs definiu em 8 de dezembro de 2026 para uma camada base do Ethereum pós-quântica e com resiliência à IA. Isso não significa que todas as carteiras, aplicativos e redes de camada 2 terão migrado até lá&#x2060;<sup>[[8]](#further-reading)</sup>
 
 <LinkWithArrow href="https://pq.ethereum.org/plan/">Veja as novidades sobre o plano pós-quântico do Ethereum</LinkWithArrow>
 
@@ -117,6 +119,8 @@ Não. "Pós-IA" é um objetivo, não uma garantia. Os pesquisadores da Ethlabs p
 8. [Plano pós-quântico do Ethereum](https://pq.ethereum.org/plan/) - _Fundação Ethereum_
 9. [Pensamentos iniciais sobre pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Uma visão da Ethlabs sobre os cronogramas pós-quânticos e pós-IA](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
+11. [Chamada All Core Devs Execution #252, 29 de dezembro de 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
+12. [Atualização da camada de consenso para 7 de janeiro de 2027: pausando temporariamente os slashings automáticos de atestadores](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _Fundação Ethereum_
 
 - [Preparando o Ethereum para computadores quânticos](/roadmap/security/quantum-resistance/)
 - [Por que a segurança é importante](/security/)

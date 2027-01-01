@@ -8,7 +8,7 @@ template: roadmap
 summaryPoints:
   - Zana za AI sasa hupata hitilafu za programu haraka kuliko watu wanavyoweza kuzikagua, na zinasaidia washambuliaji na walinzi kwa pamoja
   - Jibu la Ethereum ni kuimarisha, kupitia kriptografia ya kihafidhina, uthibitishaji rasmi na timu nyingi zinazojitegemea
-  - ETH yako iko salama leo, na huhitaji kufanya chochote
+  - AI na ukokotoaji wa kwanta hazihitaji wamiliki wengi wa ETH kufanya chochote leo
 ---
 
 Katika miaka michache tu, miundo ya AI imetoka kwenye kushindwa kumaliza mstari wa msimbo hadi kupata udhaifu halisi katika baadhi ya programu zilizokaguliwa sana ulimwenguni. Kwa mtandao uliojengwa kulinda thamani kwa miongo kadhaa, hilo linabadilisha picha ya usalama. Ukurasa huu unaeleza kile ambacho AI inabadilisha kwa Ethereum, kile ambacho haibadilishi, na jinsi itifaki inavyoimarishwa kama jibu.
@@ -17,7 +17,7 @@ Taasisi ya Ethereum inajitayarisha kwa AI ya hali ya juu na [tishio kutoka kwa k
 
 <ExpandableCard title="Je, Ethereum iko hatarini kutokana na AI leo?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked is ethereum at risk from AI today?">
 
-Hakuna mbinu ya AI inayojulikana hadharani inayoweza kuvunja sahihi zinazolinda akaunti za Ethereum, na hakuna unachohitaji kufanya. Hatari iliyo karibu zaidi iko kwenye programu: AI inafanya hitilafu kwenye msimbo kuwa rahisi kupatikana, ndiyo maana timu zinazojenga wateja na programu za Ethereum zinaimarisha msimbo wao sasa.
+Hakuna mbinu ya AI inayojulikana hadharani inayoweza kuvunja sahihi zinazolinda akaunti za Ethereum, na wamiliki wengi wa ETH hawahitaji kufanya chochote kwa sababu ya AI. Hatari iliyo karibu zaidi iko kwenye programu: AI inafanya hitilafu kwenye msimbo kuwa rahisi kupatikana, ndiyo maana timu zinazojenga wateja na programu za Ethereum zinaimarisha msimbo wao sasa. Watafiti pia wanatarajia AI kuharakisha utafiti ambao hatimaye unaweza kudhoofisha hisabati nyuma ya sahihi za leo. Wathibitishaji wamepangwa kuhamia kwenye sahihi salama kwa kwanta kwanza. Hadi watakapofanya hivyo, adhabu za kiotomatiki kwa kura zinazokinzana za wathibitishaji zimesitishwa kuanzia Januari 7, 2027, kwa sababu sahihi moja ya kikundi iliyoghushiwa inaweza kutumika kuwaadhibu wathibitishaji wengi kwa wakati mmoja.&#x2060;<sup>[[12]](#further-reading)</sup>
 
 </ExpandableCard>
 
@@ -49,7 +49,7 @@ Jibu la Ethereum kwa AI si kipengele kimoja. Ni ahadi ya **kuimarisha**: kufanya
 
 ### Kriptografia ya kihafidhina {#conservative-cryptography}
 
-Taasisi ya Ethereum inatetea kuhamia kwenye **kriptografia inayotegemea heshi**, ambayo inategemea baadhi ya hisabati za kihafidhina na zilizosomwa vizuri zaidi zinazopatikana. Ethereum tayari inategemea usalama wa kazi za heshi. Mifumo mipya ya sahihi bado inahitaji ukaguzi wa makini wa jinsi inavyotumia kazi hizo na jinsi inavyotekelezwa. Watafiti wa Taasisi ya Ethereum wanapendekeza Keccak-256, kazi ya heshi ambayo Ethereum imetumia tangu kuzinduliwa, kwa kazi hii yote, kwa sababu imestahimili miaka ya majaribio ya kuivunja na bado ina ukingo mpana wa usalama.&#x2060;<sup>[[4]](#further-reading)</sup>
+Taasisi ya Ethereum inatetea kuhamia kwenye **kriptografia inayotegemea heshi**, ambayo inategemea baadhi ya hisabati za kihafidhina na zilizosomwa vizuri zaidi zinazopatikana. Ethereum tayari inategemea usalama wa kazi za heshi. Mifumo mipya ya sahihi bado inahitaji ukaguzi wa makini wa jinsi inavyotumia kazi hizo na jinsi inavyotekelezwa. Watafiti wa Taasisi ya Ethereum wanapendekeza familia ya Keccak ya kazi za heshi kwa kazi hii yote, ikiwa ni pamoja na Keccak-256, kazi ya heshi ambayo Ethereum imetumia tangu kuzinduliwa, kwa sababu Keccak imestahimili miaka ya majaribio ya kuivunja na bado ina ukingo mpana wa usalama.&#x2060;<sup>[[4]](#further-reading)</sup>
 
 Hatua hiyo hiyo inalinda dhidi ya kompyuta za kwanta, ndiyo maana vitisho hivyo viwili vinashiriki mpango mmoja. Sahihi za mthibitishaji, akaunti za watumiaji na data ambayo [mikusanyiko](/glossary/#rollups) huchapisha zote zingebadilika, ingawa ni mpango gani wa sahihi ambao akaunti zitatumia bado unaamuliwa. [Jinsi Ethereum inavyojitayarisha kwa kompyuta za kwanta](/roadmap/security/quantum-resistance/#the-plan) inaeleza kila sehemu kwa undani zaidi.
 
@@ -61,7 +61,7 @@ Watafiti wa Ethereum wanataka vipengele vya msingi vipitie uthibitishaji rasmi. 
 
 ### Usalama kabla ya vipengele {#security-before-features}
 
-Taasisi ya Ethereum imeongeza maradufu ukubwa wa timu yake ya usalama wa itifaki, na imeondoa mojawapo ya mapendekezo yake yenyewe kutoka kwenye [uboreshaji wa Hegotá](/roadmap/hegota/) ili kutoa muda wa uhandisi kwa ajili ya kuimarisha.&#x2060;<sup>[[1]](#further-reading)</sup> Mnamo Desemba 2026, ilifanya usalama wa baada ya kwanta na AI kuwa kipaumbele cha juu kwa kila mtu kwenye wafanyakazi wake, "hata kwa gharama ya maendeleo kwenye ramani nyingine za njia."&#x2060;<sup>[[7]](#further-reading)</sup>
+Taasisi ya Ethereum imeongeza maradufu ukubwa wa timu yake ya usalama wa itifaki, na imeondoa mojawapo ya mapendekezo yake yenyewe kutoka kwenye [uboreshaji wa Hegotá](/roadmap/hegota/) uliopangwa awali ili kutoa muda wa uhandisi kwa ajili ya kuimarisha.&#x2060;<sup>[[1]](#further-reading)</sup> Mnamo Desemba 2026, ilifanya usalama wa baada ya kwanta na AI kuwa kipaumbele cha juu kwa kila mtu kwenye wafanyakazi wake, "hata kwa gharama ya maendeleo kwenye ramani nyingine za njia."&#x2060;<sup>[[7]](#further-reading)</sup>
 
 Itifaki rahisi pia inawapa washambuliaji mambo machache ya kufanyia kazi. [Kurahisisha Ethereum](/roadmap/security/#simpler-and-more-efficient-protocol) na kuondoa deni la kiufundi ni sehemu ya juhudi sawa.
 
@@ -71,7 +71,8 @@ Ethereum inaendeshwa kwenye [wateja kadhaa waliojengwa kwa kujitegemea](/develop
 
 ## Hii inamaanisha nini kwako {#what-this-means-for-you}
 
-- **Ikiwa unashikilia ETH:** hakuna unachohitaji kufanya leo. Wakati uboreshaji unahitaji chochote kutoka kwako, mkoba wako utakuongoza kupitia hilo. **Hakuna uboreshaji utakaowahi kuhitaji utume ETH yako kwa mtu yeyote au kushiriki kirai chako cha kurejesha.** Tarajia walaghai kutumia vichwa vya habari kuhusu AI na kriptografia iliyovunjika ili kuunda hofu.
+- **Ikiwa unashikilia ETH:** wamiliki wengi hawahitaji kufanya chochote leo kwa sababu ya vitisho hivi. Ikiwa uboreshaji wa baadaye utakupa njia mpya za kulinda akaunti yako, usaidizi utatofautiana kulingana na mkoba, kwa hivyo fuatilia matangazo rasmi ya mkoba wako. **Hakuna uboreshaji utakaowahi kuhitaji utume ETH yako kwa mtu yeyote au kushiriki kirai chako cha kurejesha.** Tarajia walaghai kutumia vichwa vya habari kuhusu AI na kriptografia iliyovunjika ili kuunda hofu.
+- **Ikiwa unaendesha mthibitishaji:** sasisha programu yako ya mteja na [uangalie ilani ya sasa kwa wathibitishaji](/staking/#validator-notice).
 - **AI pia imebadilisha ulaghai.** Video za deepfake, sauti zilizonakiliwa na chatbots za AI zinazoelekeza kwenye tovuti feki zote zinatumika leo. [Jifunze jinsi ya kutambua ulaghai wa kripto](/security/scams/).
 - **Ikiwa unaruhusu mawakala wa AI kutumia mkoba wako:** wape akaunti tofauti iliyo na pesa wanazohitaji pekee, na uweke vikomo vya matumizi. [Jifunze jinsi ya kudhibiti idhini na wajumbe](/security/ethereum/#manage-approvals-permits-and-delegations).
 - **Ikiwa unajenga kwenye Ethereum:** chukulia kuwa washambuliaji wana zana za AI zinazoweza kusoma msimbo wako haraka kuliko binadamu yeyote. Tumia ukaguzi, mbinu rasmi na zawadi za hitilafu, na utumie zana zilezile za AI kutafuta matatizo kabla ya washambuliaji kufanya hivyo. Ikiwa programu yako, rollup au daraja inategemea uthibitisho wa BN254, chunguza upya ulinzi wake sasa.
@@ -80,8 +81,9 @@ Ethereum inaendeshwa kwenye [wateja kadhaa waliojengwa kwa kujitegemea](/develop
 
 Ustahimilivu wa AI unashiriki ratiba yake na [kuhamia kwenye kriptografia salama kwa kwanta](/roadmap/security/quantum-resistance/#timeline). Haya ni malengo kwa mtandao, si ahadi au tarehe za mwisho kwa watumiaji wa mkoba, na yanaweza kubadilika.
 
-- **Robo ya kwanza ya 2027 (iliyopangwa):** Taasisi ya Ethereum inapendelea kutoa uboreshaji wa Hegotá, ambao ungeruhusu akaunti kuchagua kutumia sahihi salama dhidi ya kwanta&#x2060;<sup>[[7]](#further-reading)</sup>
-- **Nusu ya kwanza ya 2027 (lengo):** safu ya msingi ya Ethereum ya baada ya kwanta, yenye ustahimilivu dhidi ya akili bandia, lengo ambalo Ethlabs iliweka tarehe 8 Desemba 2026. Jinsi na katika uboreshaji gani wathibitishaji watabadilika kwenda kwenye sahihi salama dhidi ya kwanta bado haijachaguliwa&#x2060;<sup>[[8]](#further-reading)</sup>
+- **Heze, kisha Izar (tarehe hazijapangwa):** Heze na mshirika wa tabaka la utekelezaji huruhusu wathibitishaji kusajili funguo zinazokinza kwanta. Izar imepangwa kuwahamisha wathibitishaji kwenye funguo hizo&#x2060;<sup>[[11]](#further-reading)</sup>
+- **Bogota (lengo la kazi: mwishoni mwa robo ya kwanza au mwanzoni mwa robo ya pili ya 2027):** uboreshaji huu umepangwa kuruhusu akaunti kuchagua kutumia sahihi zinazokinza kwanta. Wasanidi wakuu walidumisha lengo hili tarehe 29 Desemba 2026, lakini si tarehe iliyothibitishwa&#x2060;<sup>[[11]](#further-reading)</sup>
+- **Nusu ya kwanza ya 2027 (lengo la Ethlabs):** lengo ambalo Ethlabs iliweka tarehe 8 Desemba 2026 kwa safu ya msingi ya Ethereum ya baada ya kwanta, yenye ustahimilivu dhidi ya AI. Haimaanishi kwamba kila mkoba, programu na mtandao wa tabaka la 2 utakuwa umehamia kufikia wakati huo&#x2060;<sup>[[8]](#further-reading)</sup>
 
 <LinkWithArrow href="https://pq.ethereum.org/plan/">Tazama habari za hivi punde kuhusu mpango wa Ethereum wa baada ya kwanta</LinkWithArrow>
 
@@ -117,6 +119,8 @@ Hapana. "Baada ya AI" ni lengo, si hakikisho. Watafiti wa Ethlabs nyuma ya mpang
 8. [Mpango wa Ethereum wa baada ya kwanta](https://pq.ethereum.org/plan/) - _Taasisi ya Ethereum_
 9. [Mawazo ya awali kuhusu pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Mtazamo wa Ethlabs kuhusu ratiba za baada ya kwanta na baada ya AI](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
+11. [Simu ya All Core Devs Execution #252, 29 Desemba 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
+12. [Uboreshaji wa tabaka la mwafaka kwa Januari 7, 2027: kusitisha kwa muda ukataji wa kiotomatiki wa watoa uthibitisho](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _Taasisi ya Ethereum_
 
 - [Kutayarisha Ethereum kwa kompyuta za kwanta](/roadmap/security/quantum-resistance/)
 - [Kwa nini usalama ni muhimu](/security/)

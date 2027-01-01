@@ -35,7 +35,7 @@ Tangu 2021, masasisho kwenye **tabaka la utekelezaji** yanapewa majina kulingana
 | Prague         | 2018              | IV            | 7 Mei 2025  |
 | Osaka          | 2019              | V             | 3 Des 2025  |
 | **Amsterdam**  | 2022              | Devconnect    | Bado - Inayofuata   |
-| _Bogotá_       | 2022              | VI            | Bado          |
+| _Bogota_       | 2022              | VI            | Bado          |
 | _Istanbul_     | 2023              | Devconnect    | Bado          |
 | _Bangkok_      | 2024              | VII           | Bado          |
 | _Buenos Aires_ | 2025              | Devconnect    | Bado          |
@@ -56,6 +56,7 @@ Tangu kuzinduliwa kwa [Mnyororo wa Beacon](/glossary/#beacon-chain), masasisho k
 | [Fulu](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | 3 Des 2025  |
 | [**Gloas**](https://en.wikipedia.org/wiki/WASP-13)        | Bado - Inayofuata   |
 | [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | Bado          |
+| [_Izar_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | Bado          |
 
 **Upeaji majina uliounganishwa**
 
@@ -68,7 +69,9 @@ Masasisho ya utekelezaji na mwafaka awali yalizinduliwa kwa nyakati tofauti, lak
 | Prague            | Electra           | "Pectra"      |
 | Osaka             | Fulu              | "Fusaka"      |
 | Amsterdam         | Gloas             | "Glamsterdam" |
-| Bogotá            | Heze              | "Hegotá"      |
+| Bogota            | Heze              | "Hegotá" (mpango wa awali) |
+
+Bogota na Heze awali zilipangwa kuanzishwa pamoja kama "Hegotá". Mnamo Desemba 29, 2026, wasanidi wakuu [walizitenganisha](/roadmap/hegota/#stages). Heze sasa imepangwa na mshirika wa tabaka la utekelezaji ambaye bado hana jina, ikifuatiwa na Izar. Bogota inakuja baadaye.
 
 </ExpandableCard>
 

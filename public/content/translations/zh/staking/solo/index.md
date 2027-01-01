@@ -11,6 +11,25 @@ summaryPoints:
   - 消除信任假设，绝不放弃对资金密钥的控制
 ---
 
+<Alert variant="warning" id="validator-notice">
+<AlertContent>
+<AlertTitle size="lg">节点运营商和验证者：请在 2027 年 1 月更新你的客户端</AlertTitle>
+<AlertDescription>
+
+- **在 2027 年 1 月 7 日 06:27:35 UTC（主网）之前：** 将你的共识客户端更新到支持[证明人罚没暂停](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727)的版本。如果你运行验证者，请同时更新你的信标节点和验证者客户端。保持罚没保护处于启用状态。你的执行客户端不需要为此进行更新，除非它包含共识功能，例如带有 Caplin 的 Erigon。[查看 1 月 7 日的发布版本和步骤](https://pq.ethereum.org/for-you/#operators-7-jan)。
+- **在 2027 年 1 月 26 日 14:40:23 UTC（主网）之前：** 将你的执行客户端和共识客户端都更新到支持[格拉姆斯特丹](/roadmap/glamsterdam/)的版本。[查看 1 月 26 日的发布版本和步骤](https://pq.ethereum.org/for-you/#operators-26-jan)。
+- **后量子密钥注册尚未上线。** 今天没有任何需要注册的内容。在你的客户端团队或官方质押指南发布说明之前，不要注册密钥或将 ETH 发送到任何地方。[遵循针对在家质押者的指南](https://pq.ethereum.org/for-you/#stakers)。
+- **检查你的提款凭证。** 拥有 `0x01` 或 `0x02` 凭证的验证者将能够进行注册。拥有 `0x00` 凭证的验证者可以继续运行，但在注册之前必须[切换到执行提款凭证](/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/)。根据后续 Izar 升级的当前草案，未注册的 `0x00` 验证者将被退出，其资金将保持锁定状态。这些规则尚未最终确定，也没有设定截止日期。
+- **切勿在两台机器上运行同一个签名密钥。**
+- **以太坊基金会或客户端团队的任何人都不会就此事向你发送消息。** 切勿分享你的密钥或助记词。
+- **如果你只持有 ETH 或使用应用程序，** 你不需要为 1 月 7 日的变更做任何事情。
+
+[查看针对验证者的最新指南](https://pq.ethereum.org/for-you/#run)
+
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## 什么是家庭质押？ {#what-is-solo-staking}
 
 在家质押是指[运行一个连接到互联网的以太坊节点](/run-a-node/)并存入至少 32 个 ETH 以激活[验证者](#faq)的行为，这使你能够直接参与网络共识。

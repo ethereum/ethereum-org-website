@@ -64,8 +64,4 @@ Bununla birlikte, Ethereum veya ethereum.org'dan hiç kimse asla:
 
 **Yukarıdakilerden herhangi birini yapan biri sizi dolandırmaya çalışıyordur.**
 
-Yardıma ihtiyacınız varsa, yardımcı olabilecek gerçek topluluklar [destek sayfasında](/community/support/) listelenmiştir. Bunlar gönüllüler tarafından yürütülen açık topluluklardır; resmi destek kanalları değildir.
-
-<DocLink href="/security/scams/">
-  Kripto dolandırıcılıkları nasıl tespit edilir
-</DocLink>
+Yardıma ihtiyacınız varsa, yardımcı olabilecek gerçek topluluklar [destek sayfasında](/community/support/) listelenmiştir. Bunlar gönüllüler tarafından yürütülen açık topluluklardır; resmi destek kanalları değildir. Diğer hileleri fark etmek için [kripto dolandırıcılıklarının nasıl tespit edileceğine](/security/scams/) bakın.

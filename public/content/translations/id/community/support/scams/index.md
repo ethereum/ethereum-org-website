@@ -45,7 +45,7 @@ Saat Anda berinteraksi dengan aplikasi terdesentralisasi (dapp) atau kontrak pin
 Gunakan alat-alat ini untuk memeriksa dan mencabut persetujuan:
 
 - [Revoke.cash](https://revoke.cash/): hubungkan dompet Anda untuk melihat semua persetujuan yang aktif dan mencabutnya
-- [Revokescout](https://revoke.blockscout.com/): periksa dan cabut persetujuan melalui Blockscout
+- [Revokescout](https://eth.blockscout.com/essential-dapps/revoke): periksa dan cabut persetujuan melalui Blockscout
 - [Pemeriksa Persetujuan Token Etherscan](https://etherscan.io/tokenapprovalchecker): periksa dan cabut persetujuan melalui Etherscan
 
 <DocLink href="/guides/how-to-revoke-token-access/">
@@ -127,14 +127,10 @@ Pelaporan tetap berharga. Laporan membantu penegak hukum melacak sindikat penipu
 
 Penipuan pemulihan secara khusus menargetkan orang-orang yang telah kehilangan dana. Penipu memantau media sosial untuk mencari orang-orang yang berbicara tentang penipuan, lalu menghubungi mereka dengan menyamar sebagai "penyelidik rantai blok" atau "pakar pemulihan kripto."
 
-Mereka berjanji untuk melacak dan memulihkan kripto Anda yang dicuri dengan imbalan biaya di muka. Setelah Anda membayar, mereka menghilang.
+Mereka berjanji untuk melacak dan memulihkan kripto Anda yang dicuri dengan imbalan biaya di muka. Setelah Anda membayar, mereka menghilang. Beberapa menyamar sebagai polisi atau lembaga pemerintah, atau mengarahkan Anda ke situs web pelaporan kejahatan palsu, jadi ketik sendiri alamat situs pelaporan resmi ke peramban Anda.
 
 **Tidak ada layanan sah yang dapat membatalkan transaksi rantai blok.** Siapa pun yang menjanjikan hal ini berbohong. Ini adalah salah satu penipuan lanjutan yang paling umum.
 
 ## Pelajari cara mengenali penipuan lainnya {#scam-types}
 
-Penipu menggunakan kembali beberapa trik yang sama, mulai dari giveaway palsu dan peniru identitas hingga jebakan tanda tangan. Mempelajarinya adalah cara terbaik untuk menghindari menjadi target lagi.
-
-<DocLink href="/security/scams/">
-  Cara mengenali penipuan kripto
-</DocLink>
+Penipu menggunakan kembali beberapa trik yang sama, mulai dari giveaway palsu dan peniru identitas hingga jebakan tanda tangan. Mempelajarinya adalah cara terbaik untuk menghindari menjadi target lagi: lihat [cara mengenali penipuan kripto](/security/scams/).

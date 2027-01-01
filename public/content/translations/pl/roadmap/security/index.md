@@ -23,7 +23,7 @@ Tak. Ethereum działa nieprzerwanie od 2015 roku bez żadnych przestojów. Uleps
 
 Większość bloków Ethereum jest dziś tworzona dzięki podziałowi pracy: wyspecjalizowani budowniczowie bloków konstruują najbardziej wartościowy blok, jaki potrafią, a [walidator](/glossary/#validator), na którego przypada kolej, proponuje najlepszą ofertę. Zapobiega to koncentracji [stawki](/glossary/#staking) wśród największych operatorów w wyniku profesjonalnego budowania bloków, ale od 2022 roku opiera się to na oprogramowaniu spoza protokołu, którego sieć nie może zweryfikować.
 
-**Wbudowana separacja proponującego i budującego (ePBS lub EIP-7732)** przenosi ten podział do protokołu, usuwając potrzebę ufania przekaźnikom (relays), czyli zewnętrznym pośrednikom, którzy obecnie przekazują bloki między budującymi a walidatorami. ePBS jest częścią aktualizacji [Glamsterdam](/roadmap/glamsterdam/), która działa w sieci testowej Sepolia od 6 października 2026 roku. Aktywacja w sieci testowej Hoodi jest [zaplanowana na 15 grudnia 2026 r. o 19:12:24 UTC](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule). Główni programiści [wstępnie wyznaczyli 26 stycznia 2027 r. dla Sieci głównej](https://forkcast.org/upgrade/glamsterdam), jeśli aktualizacja Hoodi przebiegnie pomyślnie.
+**Wbudowana separacja proponującego i budującego (ePBS lub EIP-7732)** przenosi ten podział do protokołu, usuwając potrzebę ufania przekaźnikom (relays), czyli zewnętrznym pośrednikom, którzy obecnie przekazują bloki między budującymi a walidatorami. ePBS jest częścią aktualizacji [Glamsterdam](/roadmap/glamsterdam/), która działa w sieci testowej Sepolia od 6 października 2026 roku oraz w [sieci testowej Hoodi](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule) od 15 grudnia 2026 roku. [Aktywacja w Sieci głównej jest zaplanowana na 26 stycznia 2027 r.](https://forkcast.org/upgrade/glamsterdam)
 
 <ButtonLink variant="outline" href="/roadmap/pbs/">Więcej o separacji proponującego i budującego</ButtonLink>
 
@@ -31,11 +31,13 @@ Większość bloków Ethereum jest dziś tworzona dzięki podziałowi pracy: wys
 
 Sieć odporna na cenzurę oznacza, że nikt nie może powstrzymać prawidłowej transakcji przed dotarciem do łańcucha. **Listy włączeń wymuszane przez wybór rozwidlenia (FOCIL, lub EIP-7805)** dają wielu walidatorom głos w sprawie tego, co musi zawierać blok: publikują oni listy oczekujących transakcji, które budowniczy bloków ma obowiązek uwzględnić. Żaden pojedynczy podmiot nie może po cichu pominąć Twojej transakcji.
 
-FOCIL został zaproponowany dla [Hegotá](/roadmap/hegota/#focil), aktualizacji planowanej po Glamsterdam, ale główni programiści [odrzucili go dla Hegotá 10 grudnia 2026 r.](https://forkcast.org/calls/acdc/193/). Badania nad zaszyfrowanymi mempoolami, które ukrywałyby zawartość oczekujących transakcji, dopóki nie zostaną one bezpiecznie włączone do bloku, są kontynuowane.
+FOCIL został zaproponowany dla [Hegotá](/roadmap/hegota/#focil), połączonej aktualizacji pierwotnie planowanej po Glamsterdam, ale główni programiści [odrzucili go dla Hegotá 10 grudnia 2026 r.](https://forkcast.org/calls/acdc/193/). Badania nad zaszyfrowanymi mempoolami, które ukrywałyby zawartość oczekujących transakcji, dopóki nie zostaną one bezpiecznie włączone do bloku, są kontynuowane.
 
 ## Szybsza ostateczność {#faster-finality}
 
-Dla użytkowników [ostateczność](/glossary/#finality) to moment, w którym transakcja staje się trwała, a jej odwrócenie kosztowałoby atakującego ogromną ilość stakowanego ETH. Obecnie ostateczność zajmuje około 15 minut, a **badacze chcą to drastycznie skrócić**. Prace rozpoczęły się od ostateczności w jednym slocie, ewoluowały w ostateczność w trzech slotach, a obecnie są kontynuowane jako Minimmit, jednorundowy protokół konsensusu w programie Lean Ethereum wprowadzonym w lipcu 2025 roku. Ostateczność liczona w sekundach to długoterminowy cel na projekcie mapy drogowej, planowany na około 2029 rok. Pozostaje to przedmiotem aktywnych badań i żadna aktualizacja dotycząca ostateczności nie została jeszcze przypisana do żadnego rozwidlenia.
+Dla użytkowników [ostateczność](/glossary/#finality) to moment, w którym transakcja staje się trwała, a jej odwrócenie wymagałoby od atakującego kontrolowania ogromnej ilości stakowanego ETH. Obecnie ostateczność zajmuje około 15 minut, a **badacze chcą to drastycznie skrócić**. Badania objęły kilka projektów, w tym ostateczność w jednym slocie, ostateczność w trzech slotach oraz Minimmit, protokół, w którym blok może zostać sfinalizowany po pojedynczej rundzie głosowania. We wrześniu 2026 r. klaster EF Protocol wskazał [„oddzielony konsensus” (decoupled consensus)](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality), który oddziela ostateczność od produkcji bloków, jako kierunek projektowania dla szybszej ostateczności. Od tego czasu priorytetem stało się bezpieczeństwo postkwantowe: w grudniu 2026 r. główni programiści [wykluczyli oddzielony konsensus w najbliższej przyszłości](https://forkcast.org/calls/acdc/193/) i [wybrali tymczasową zmianę postkwantową w sposobie głosowania walidatorów](https://forkcast.org/calls/acdc/194/) jako główną funkcję nadchodzącej aktualizacji Izar. Ostateczność liczona w sekundach pozostaje długoterminowym celem na [strawmap](https://strawmap.org/) i żadna aktualizacja mająca na celu przyspieszenie ostateczności nie została jeszcze zaplanowana.
+
+Jako środek ostrożności przed sfałszowanymi podpisami walidatorów, automatyczne kary (cięcie) dla walidatorów, którzy podpisują sprzeczne głosy, mają zostać wstrzymane w Sieci głównej od 7 stycznia 2027 r. do czasu, aż [aktualizacja Izar](/roadmap/security/quantum-resistance/#timeline) przeniesie walidatorów na podpisy bezpieczne kwantowo ([EIP-8560](https://eips.ethereum.org/EIPS/eip-8560)). Ilość stakowanego ETH potrzebna do sfinalizowania sprzecznych bloków nie ulega zmianie. Walidatorzy nadal mogą stracić stawkę za zaproponowanie dwóch różnych bloków dla tego samego slotu, a społeczność nadal może ukarać atakującego poprzez skoordynowaną aktualizację, jeśli wyrazi na to zgodę. [Walidatorzy muszą zaktualizować swoje klienty](/staking/#validator-notice) przed 7 stycznia 2027 r.
 
 <ButtonLink variant="outline" href="/roadmap/single-slot-finality/">Więcej o badaniach nad szybszą ostatecznością</ButtonLink>
 
@@ -57,15 +59,17 @@ Ethereum wykorzystuje [kryptografię](/glossary/#cryptography), aby zapewnić be
 
 Przejścia kryptograficzne wymagają lat planowania i bezpiecznego wykonania, dlatego przygotowania trwają już teraz, na długo przed powstaniem odpowiedniego sprzętu. Zidentyfikowano cztery obszary wymagające aktualizacji postkwantowych: podpisy konsensusu walidatorów (BLS), schematy zobowiązań używane do dostępności danych (KZG), podpisy kont (ECDSA) oraz systemy dowodów z wiedzą zerową używane przez [rollupy](/glossary/#rollups).
 
-Fundacja Ethereum utworzyła dedykowany **zespół ds. bezpieczeństwa postkwantowego** w styczniu 2026 r., a jego prace można śledzić publicznie na stronie [pq.ethereum.org](https://pq.ethereum.org). Aktywne prace obejmują oparte na hashu podpisy walidatorów (leanXMSS) w połączeniu z minimalną maszyną zkVM (leanVM), która wydajnie agreguje większe podpisy bezpieczne kwantowo, a od grudnia 2026 r. także trzy postkwantowe sieci testowe.
+Fundacja Ethereum utworzyła dedykowany **zespół ds. bezpieczeństwa postkwantowego** w styczniu 2026 r., a jego prace można śledzić publicznie na stronie [pq.ethereum.org](https://pq.ethereum.org). Aktywne prace obejmują oparte na hashu podpisy walidatorów (leanXMSS) w połączeniu z minimalną maszyną zkVM (leanVM), która wydajnie agreguje większe podpisy bezpieczne kwantowo, a od grudnia 2026 r. także kilka postkwantowych sieci testowych.
 
-[Transakcje ramowe (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) są [zaplanowane do włączenia w aktualizacji Hegotá](https://eips.ethereum.org/EIPS/eip-8081). Pozwoliłyby one kontom na wybór sposobu weryfikacji transakcji poprzez natywną [abstrakcję konta](/roadmap/account-abstraction/), dając portfelom ścieżkę do przyjęcia podpisów bezpiecznych kwantowo. To tylko jeden krok, a nie migracja całej sieci.
+[Transakcje ramowe (EIP-8141)](https://eips.ethereum.org/EIPS/eip-8141) są [zaplanowane dla planowanej aktualizacji Bogota](/roadmap/hegota/#frame-transactions). Pozwoliłyby one kontom na wybór sposobu weryfikacji transakcji poprzez natywną [abstrakcję konta](/roadmap/account-abstraction/), dając portfelom ścieżkę do przyjęcia podpisów bezpiecznych kwantowo. To tylko jeden krok, a nie migracja całej sieci.
 
-Według stanu na grudzień 2026 r. [celem w postkwantowym planie Ethereum](https://pq.ethereum.org/plan/) jest pierwsza połowa 2027 r. dla postkwantowej warstwy bazowej Ethereum, zaczynając od opcjonalnych kont bezpiecznych kwantowo w Hegotá. Sposób, w jaki walidatorzy przejdą na bezpieczne kwantowo podpisy i w której aktualizacji, nie został jeszcze wybrany. Są to cele, a nie potwierdzone daty aktualizacji czy terminy dla użytkowników portfeli.
+Planuje się, że walidatorzy będą pierwsi. Wraz z Heze i towarzyszącą aktualizacją warstwy wykonawczej będą mogli rejestrować nowe klucze. W Izar przeszliby na podpisy odporne na ataki kwantowe. Żadna z tych aktualizacji nie ma potwierdzonej daty. Opcjonalne zmiany dla kont pojawią się w Bogocie, nad którą główni programiści pracują z myślą o końcu pierwszego lub początku drugiego kwartału 2027 r. To również nie jest potwierdzona data. [Zobacz pełny harmonogram postkwantowy](/roadmap/security/quantum-resistance/#timeline).
+
+Ethlabs wyznaczyło [cel na pierwszą połowę 2027 r.](https://pq.ethereum.org/plan/) dla szerszego przejścia. Nie jest to ostateczny termin dla użytkowników portfeli, a portfele, aplikacje i sieci [warstwy 2](/layer-2/) będą wdrażać nowe metody we własnym tempie.
 
 <ExpandableCard title="Czy komputery kwantowe mogą dzisiaj ukraść moje ETH?" eventCategory="/roadmap/security" eventName="clicked can quantum computers steal my ETH today?">
 
-Nie. Żaden komputer kwantowy nie jest dziś w stanie złamać kryptografii Ethereum. Nikt nie wie, kiedy powstanie odpowiednia maszyna, dlatego Ethereum przygotowuje się z dużym wyprzedzeniem. Kiedy dostępne staną się portfele postkwantowe, oprogramowanie portfela przeprowadzi Cię przez proces migracji. Na razie większość posiadaczy nie musi nic robić. Jeśli posiadasz znaczną ilość ETH lub przechowujesz klucze dla innych, [sprawdź najnowsze wytyczne postkwantowe, aby dowiedzieć się, co zrobić teraz](https://pq.ethereum.org/for-you/).
+Nie. Żaden komputer kwantowy nie jest dziś w stanie złamać kryptografii Ethereum. Nikt nie wie, kiedy powstanie odpowiednia maszyna, dlatego Ethereum przygotowuje się z dużym wyprzedzeniem. Na razie większość posiadaczy ETH nie musi nic robić z powodu obliczeń kwantowych. Planowane są nowe sposoby zabezpieczania kont, ale wsparcie będzie się różnić w zależności od portfela, dlatego śledź oficjalne ogłoszenia swojego portfela. Jeśli posiadasz znaczną ilość ETH lub przechowujesz klucze dla innych, [sprawdź najnowsze wytyczne postkwantowe, aby dowiedzieć się, co zrobić teraz](https://pq.ethereum.org/for-you/).
 
 </ExpandableCard>
 
@@ -93,23 +97,24 @@ Dostarczone do tej pory:
 
 W toku:
 
-- **Glamsterdam (działa w Sepolia)**: Aktualizacja obejmuje ePBS (EIP-7732), listy dostępu na poziomie bloku (EIP-7928) oraz zmiany w wycenie gazu. Aktywacja w Hoodi jest zaplanowana na 15 grudnia 2026 r., a dla Sieci głównej wstępnie wyznaczono 26 stycznia 2027 r.
-- **Hegotá (w planach)**: Transakcje ramowe (EIP-8141) i rejestracja kluczy postkwantowych dla walidatorów (EIP-8483) to jedne ze zmian zaplanowanych do włączenia. FOCIL (EIP-7805) został odrzucony dla Hegotá w grudniu 2026 r.
+- **[Glamsterdam](/roadmap/glamsterdam/) (działa w Sepolia i Hoodi)**: Aktualizacja obejmuje ePBS (EIP-7732), listy dostępu na poziomie bloku (EIP-7928) oraz zmiany w wycenie gazu. Aktywacja w Sieci głównej jest zaplanowana na 26 stycznia 2027 r.
+- **[Heze, Izar i Bogota](/roadmap/hegota/#stages) (w planach)**: Heze i towarzysząca aktualizacja warstwy wykonawczej wprowadzają rejestrację kluczy postkwantowych (EIP-8483). Izar przenosi walidatorów na podpisy postkwantowe. Transakcje ramowe (EIP-8141) pojawią się w Bogocie. Prace te były pierwotnie planowane jako jedna aktualizacja o nazwie Hegotá. FOCIL (EIP-7805) został odrzucony dla Hegotá w grudniu 2026 r.
 - **Bieżące**: Wysiłki mające na celu uproszczenie [EVM](/developers/docs/evm/), harmonizację implementacji klientów i wycofywanie przestarzałych funkcji są kontynuowane przez zespoły klientów. Prace nad [bezstanowością](/roadmap/statelessness/) (pozwalającą uczestnikom na weryfikację łańcucha bez przechowywania wszystkich jego danych) są przeprojektowywane w oparciu o bezpieczne kwantowo binarne drzewa hashów, które zastąpiłyby wcześniejszy projekt [drzewa Verkle](/roadmap/verkle-trees/). Ostateczne podejście nie zostało jeszcze potwierdzone.
 
 ## Obecny postęp {#current-progress}
 
-Stan na połowę 2026 roku:
+Stan na grudzień 2026 roku:
 
-- **Budowanie bloków i odporność na cenzurę**: ePBS i listy dostępu na poziomie bloku działają w sieci Sepolia jako część Glamsterdam. FOCIL został odrzucony dla Hegotá w grudniu 2026 r.
-- **Ostateczność**: Minimmit i szersze prace nad konsensusem Lean Ethereum pozostają w fazie aktywnych badań, bez przypisania do konkretnego rozwidlenia.
+- **Budowanie bloków i odporność na cenzurę**: ePBS i listy dostępu na poziomie bloku działają w sieciach testowych Sepolia i Hoodi jako część Glamsterdam. FOCIL został odrzucony dla Hegotá w grudniu 2026 r.
+- **Ostateczność**: Szybsza ostateczność nastąpi teraz po pracach postkwantowych. Główni programiści wykluczyli oddzielony konsensus w najbliższej przyszłości w grudniu 2026 r. i żadna aktualizacja mająca na celu przyspieszenie ostateczności nie została zaplanowana.
 - **Odporność kwantowa**: Trwają prace nad postkwantowymi podpisami walidatorów i dowodami konsensusu. Zobacz, [kiedy spodziewane jest wprowadzenie zmian postkwantowych](/roadmap/security/quantum-resistance/#timeline).
-- **Uproszczenie**: Pectra i Fusaka zostały wdrożone; Glamsterdam i Hegotá przyniosą kolejną rundę porządków.
+- **Uproszczenie**: Pectra i Fusaka zostały wdrożone; Glamsterdam i Heze przyniosą kolejną rundę porządków.
 
 Żadna część tych prac nie jest jeszcze zakończona, a wszystkie ramy czasowe są szacunkowe i mogą ulec zmianie.
 
 ## Dalsza lektura {#further-reading}
 
+- [Jak obliczenia kwantowe i sztuczna inteligencja mogą zmienić bezpieczeństwo cyfrowe](/pqai/)
 - [Forkcast: narzędzie do śledzenia aktualizacji sieci Ethereum](https://forkcast.org)
 - [Strawmap: projekt mapy drogowej warstwy 1 (L1) Ethereum](https://strawmap.org) – _EF Architecture_
 - [Postkwantowe Ethereum](https://pq.ethereum.org) – _Fundacja Ethereum_

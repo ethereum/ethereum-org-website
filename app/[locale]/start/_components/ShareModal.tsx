@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import { Check, Link } from "lucide-react"
 import { useTranslations } from "next-intl"
 
@@ -17,30 +16,22 @@ import {
 
 import { useClipboard } from "@/hooks/useClipboard"
 
-export const shareOnTwitter = (tweetText: string): void => {
-  const hashtags = ["ethereum", "web3", "startwithethereum"]
-  const tweet = encodeURI(tweetText)
-
-  window.open(
-    `https://twitter.com/intent/tweet?text=${tweet}&hashtags=${hashtags}`,
-    "_blank",
-    "noopener,noreferrer"
-  )
-}
-
 const ShareModal = () => {
-  const [isOpen, setIsOpen] = useState(false)
   const { onCopy, hasCopied } = useClipboard()
   const t = useTranslations("page-start")
 
   const handleTwitterShare = () => {
     const url = "https://ethereum.org/start"
     const tweetText = t("page-start-share-modal-tweet-text", { url })
-    shareOnTwitter(tweetText)
+    window.open(
+      `https://twitter.com/intent/tweet?text=${encodeURI(tweetText)}&hashtags=ethereum,web3,startwithethereum`,
+      "_blank",
+      "noopener,noreferrer"
+    )
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog>
       <DialogTrigger asChild>
         <Button>{t("page-start-share-modal-trigger")}</Button>
       </DialogTrigger>

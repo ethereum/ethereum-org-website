@@ -64,8 +64,4 @@ Dito isso, ninguém do Ethereum ou do ethereum.org jamais:
 
 **Qualquer pessoa que faça qualquer uma das coisas acima está tentando aplicar um golpe em você.**
 
-Se você precisar de ajuda, as comunidades reais que podem ajudar estão listadas na [página de suporte](/community/support/). Estas são comunidades abertas e administradas por voluntários — não são canais de suporte oficiais.
-
-<DocLink href="/security/scams/">
-  Como identificar golpes de cripto
-</DocLink>
+Se você precisar de ajuda, as comunidades reais que podem ajudar estão listadas na [página de suporte](/community/support/). Estas são comunidades abertas e administradas por voluntários — não são canais de suporte oficiais. Para reconhecer outros truques, veja [como identificar golpes de cripto](/security/scams/).

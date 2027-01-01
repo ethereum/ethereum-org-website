@@ -76,7 +76,7 @@ Bezstanowość opiera się na budujących bloki, którzy utrzymują kopię pełn
 
 Proponujący bloki używają danych stanu do tworzenia „świadków” – minimalnego zestawu danych, który dowodzi wartości stanu zmienianych przez transakcje w bloku. Inni walidatorzy nie przechowują stanu, przechowują jedynie korzeń stanu (hash całego stanu). Otrzymują oni blok i świadka, a następnie używają ich do aktualizacji swojego korzenia stanu. To sprawia, że węzeł walidujący jest niezwykle lekki.
 
-Słaba bezstanowość znajduje się w zaawansowanej fazie badań, ale opiera się na wdrożeniu separacji proponującego i budującego (PBS) oraz nowego drzewa stanu, tak aby małe świadki mogły być przekazywane między węzłami równorzędnymi. Oznacza to, że słaba bezstanowość jest prawdopodobnie oddalona o kilka lat od wdrożenia w sieci głównej Ethereum.
+Słaba bezstanowość znajduje się w zaawansowanej fazie badań, ale opiera się na wdrożeniu separacji proponującego i budującego, zawartej w aktualizacji Glamsterdam jako [ePBS](/roadmap/glamsterdam/#epbs), oraz nowego drzewa stanu, tak aby małe świadki mogły być przekazywane między węzłami równorzędnymi. Oznacza to, że słaba bezstanowość jest prawdopodobnie oddalona o kilka lat od wdrożenia w sieci głównej Ethereum.
 
 [zkEVM dla weryfikacji L1](/roadmap/zkevm/) to technologia komplementarna, która mogłaby dodatkowo usprawnić weryfikację bezstanową. Zamiast tylko sprawdzać świadków, walidatorzy mogliby weryfikować dowód z wiedzą zerową potwierdzający, że cały blok został wykonany poprawnie — zapewniając pewność kryptograficzną bez ponownego wykonywania transakcji.
 

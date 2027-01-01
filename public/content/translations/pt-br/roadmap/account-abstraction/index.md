@@ -61,7 +61,7 @@ Atualmente, as carteiras de contrato inteligente são desafiadoras de implementa
 
 A [EIP-7702](/roadmap/pectra/7702/) entrou no ar com a atualização Pectra em 7 de maio de 2025, permitindo que as EOAs existentes usem código de contrato inteligente. A EIP-4337 foi amplamente adotada; o [painel de adoção do ERC-4337](https://www.bundlebear.com/erc4337-overview/all) rastreia o uso atual.
 
-O próximo passo são as [transações de quadro](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), que permitem que uma conta decida por si mesma o que conta como uma transação válida e como seu gás é pago. As transações de quadro estão atualmente programadas para a atualização Hegotá, que ainda não tem data de ativação.
+O próximo passo são as [transações de quadro](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), que permitem que uma conta decida por si mesma o que conta como uma transação válida e como seu gás é pago. As transações de quadro estão atualmente programadas para a atualização planejada Bogotá, que não tem data de ativação confirmada.
 
 ## Leitura adicional {#further-reading}
 

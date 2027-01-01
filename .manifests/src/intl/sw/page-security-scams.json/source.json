@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-security-scams.json",
-  "generatedAt": "2026-12-14T15:04:50.074Z",
-  "rootHash": "3eac240a01de",
+  "generatedAt": "2027-01-01T00:20:59.538Z",
+  "rootHash": "4c6ff08a6b0b",
   "tree": {
-    "contentHash": "cb3107494f5d",
+    "contentHash": "f38028b21090",
     "anchorHash": "d26150e6b214",
     "children": {
       "page-security-scams-meta-title": {
@@ -188,7 +188,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-security-scams-support-preview": {
-        "contentHash": "89c0110a54b1",
+        "contentHash": "be79f5bc7d68",
         "anchorHash": "e3b0c44298fc"
       },
       "page-security-scams-support-description-1": {
@@ -530,7 +530,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-security-scams-jobs-description-2": {
-        "contentHash": "4bb8c7aa1978",
+        "contentHash": "6353c8c8f7ad",
         "anchorHash": "e3b0c44298fc"
       },
       "page-security-scams-jobs-link": {
@@ -588,11 +588,11 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-security-scams-scammed-recovery": {
-        "contentHash": "3cfe0b3c3334",
+        "contentHash": "0161797c0abd",
         "anchorHash": "4b9f7d802648",
         "children": {
           "prose:0": {
-            "contentHash": "416eaca790d9",
+            "contentHash": "85072551e18b",
             "anchorHash": "e3b0c44298fc"
           }
         }
@@ -788,5 +788,5 @@
       "page-security-scams-pathway-online-description"
     ]
   },
-  "sourceCommitSha": "b2e28aede85f928057268814e965260d0ab84537"
+  "sourceCommitSha": "15f4813ed6b2a95a33c831c11f57cbb72aaf6383"
 }

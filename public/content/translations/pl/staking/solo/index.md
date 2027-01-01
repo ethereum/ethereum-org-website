@@ -11,6 +11,25 @@ summaryPoints:
   - Wyeliminuj konieczność zaufania i nigdy nie oddawaj kontroli nad kluczami do swoich środków
 ---
 
+<Alert variant="warning" id="validator-notice">
+<AlertContent>
+<AlertTitle size="lg">Operatorzy węzłów i walidatorzy: zaktualizujcie swoje klienty w styczniu 2027 r.</AlertTitle>
+<AlertDescription>
+
+- **Przed 7 stycznia 2027 r. o 06:27:35 UTC (Sieć główna):** zaktualizuj swojego klienta konsensusu do wersji, która obsługuje [wstrzymanie cięć poświadczających](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727). Jeśli uruchamiasz walidatory, zaktualizuj zarówno swój węzeł Beacon, jak i klienta walidatora. Pozostaw włączoną ochronę przed cięciami. Twój klient warstwy wykonawczej nie wymaga do tego aktualizacji, chyba że zawiera funkcjonalność konsensusu, tak jak Erigon z Caplin. [Zobacz wersje i kroki na 7 stycznia](https://pq.ethereum.org/for-you/#operators-7-jan).
+- **Przed 26 stycznia 2027 r. o 14:40:23 UTC (Sieć główna):** zaktualizuj zarówno swojego klienta warstwy wykonawczej, jak i klienta konsensusu do wersji obsługujących [Glamsterdam](/roadmap/glamsterdam/). [Zobacz wersje i kroki na 26 stycznia](https://pq.ethereum.org/for-you/#operators-26-jan).
+- **Rejestracja kluczy postkwantowych nie jest jeszcze dostępna.** Na ten moment nie ma nic do zarejestrowania. Nie rejestruj kluczy ani nie wysyłaj nigdzie ETH, dopóki zespół Twojego klienta lub oficjalny przewodnik po stakingu nie opublikuje instrukcji. [Postępuj zgodnie z wytycznymi dla osób stakujących w domu](https://pq.ethereum.org/for-you/#stakers).
+- **Sprawdź swoje dane uwierzytelniające wypłaty.** Walidatory z danymi uwierzytelniającymi `0x01` lub `0x02` będą mogły się zarejestrować. Walidatory z danymi uwierzytelniającymi `0x00` mogą nadal działać, ale muszą [przełączyć się na dane uwierzytelniające wypłaty warstwy wykonawczej](/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/), zanim będą mogły się zarejestrować. Zgodnie z obecnym projektem późniejszej aktualizacji Izar, niezarejestrowany walidator `0x00` zostałby zmuszony do wyjścia, a jego środki pozostałyby zablokowane. Zasady te nie są ostateczne i nie ustalono żadnego terminu.
+- **Nigdy nie uruchamiaj jednego klucza do podpisywania na dwóch maszynach.**
+- **Nikt z Fundacji Ethereum ani zespołu klienta nie wyśle Ci wiadomości w tej sprawie.** Nigdy nie udostępniaj swoich kluczy ani frazy seed.
+- **Jeśli tylko przechowujesz ETH lub korzystasz z aplikacji,** nie musisz nic robić w związku ze zmianą z 7 stycznia.
+
+[Zobacz najnowsze wytyczne dla walidatorów](https://pq.ethereum.org/for-you/#run)
+
+</AlertDescription>
+</AlertContent>
+</Alert>
+
 ## Czym jest staking w domu? {#what-is-solo-staking}
 
 Staking w domu to proces [uruchomienia węzła Ethereum](/run-a-node/) podłączonego do internetu i zdeponowania co najmniej 32 ETH w celu aktywacji [walidatora](#faq), co daje możliwość bezpośredniego uczestnictwa w konsensusie sieci.

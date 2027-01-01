@@ -65,7 +65,7 @@ summaryPoints:
 - [<span dir="ltr">EIP-8297</span>: پارٹیشنڈ بائنری ٹری](https://eips.ethereum.org/EIPS/eip-8297)
 - [<span dir="ltr">EIP-8347</span>: PBT میں آف لائن حالت کی منتقلی](https://eips.ethereum.org/EIPS/eip-8347)
 - [<span dir="ltr">EIP-7864</span>: ایک متحد بائنری ٹری کا استعمال کرتے ہوئے ایتھیریم کی حالت](https://eips.ethereum.org/EIPS/eip-7864)
-- [Hegotá حالت کے روڈ میپ کو کیسے متاثر کر سکتا ہے](https://ethresear.ch/t/how-hegota-can-influence-the-state-roadmap/25895)
+- [ہیگوٹا حالت کے روڈ میپ کو کیسے متاثر کر سکتا ہے](https://ethresear.ch/t/how-hegota-can-influence-the-state-roadmap/25895)
 - [ایتھیریم کی حالت کا مستقبل](https://blog.ethereum.org/2025/12/16/future-of-state)
 - [EthCC[8] میں Guillaume Ballet کی طرف سے "دائرہ مکمل کرنا: ایتھیریم میں ورکل سے بائنری ٹریز کی طرف منتقلی"](https://ethcc.io/archives/completing-the-circle-transitioning-from-verkle-to-binary-trees-in-ethereum)
 

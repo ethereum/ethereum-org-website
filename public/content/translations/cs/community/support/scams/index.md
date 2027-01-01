@@ -45,7 +45,7 @@ Když interagujete s decentralizovanou aplikací (dapp) nebo chytrým kontraktem
 K ověření a zrušení schválení použijte tyto nástroje:
 
 - [Revoke.cash](https://revoke.cash/): připojte svou peněženku, abyste viděli všechna aktivní schválení a mohli je zrušit
-- [Revokescout](https://revoke.blockscout.com/): zkontrolujte a zrušte schválení přes Blockscout
+- [Revokescout](https://eth.blockscout.com/essential-dapps/revoke): zkontrolujte a zrušte schválení přes Blockscout
 - [Etherscan Token Approval Checker](https://etherscan.io/tokenapprovalchecker): zkontrolujte a zrušte schválení přes Etherscan
 
 <DocLink href="/guides/how-to-revoke-token-access/">
@@ -127,14 +127,10 @@ Nahlašování má přesto smysl. Hlášení pomáhají orgánům činným v tre
 
 Podvody s obnovou prostředků se specificky zaměřují na lidi, kteří již o prostředky přišli. Podvodníci sledují sociální sítě a hledají lidi, kteří mluví o tom, že byli podvedeni, a poté je kontaktují a vydávají se za "vyšetřovatele blockchainu" nebo "experty na obnovu krypta".
 
-Slibují, že za poplatek předem vystopují a získají zpět vaše ukradené krypto. Jakmile zaplatíte, zmizí.
+Slibují, že za poplatek předem vystopují a získají zpět vaše ukradené krypto. Jakmile zaplatíte, zmizí. Někteří se vydávají za policii nebo vládní agentury, případně vás odkážou na falešné webové stránky pro hlášení trestných činů, proto adresu oficiální stránky pro hlášení zadejte do prohlížeče sami.
 
 **Žádná legitimní služba nemůže zvrátit transakce na blockchainu.** Každý, kdo to slibuje, lže. Jedná se o jeden z nejběžnějších následných podvodů.
 
-## Typy podvodů, na které si dát pozor {#scam-types}
+## Naučte se rozpoznat další podvody {#scam-types}
 
-Podvodníci znovu používají stejnou hrstku triků, od falešných rozdávání (giveaways) a vydávání se za někoho jiného až po pasti s podpisy. Naučit se je rozpoznat je nejlepší způsob, jak se vyhnout tomu, abyste se znovu stali terčem.
-
-<DocLink href="/security/scams/">
-  Jak rozpoznat krypto podvody
-</DocLink>
+Podvodníci znovu používají stejnou hrstku triků, od falešných rozdávání (giveaways) a vydávání se za někoho jiného až po pasti s podpisy. Naučit se je rozpoznat je nejlepší způsob, jak se vyhnout tomu, abyste se znovu stali terčem: podívejte se, [jak rozpoznat krypto podvody](/security/scams/).

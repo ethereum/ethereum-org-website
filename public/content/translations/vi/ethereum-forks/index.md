@@ -56,6 +56,7 @@ Kể từ khi ra mắt [Chuỗi Beacon](/glossary/#beacon-chain), các bản nâ
 | [Fulu](<https://en.wikipedia.org/wiki/Fulu_(star)>)       | 3 thg 12, 2025  |
 | [**Gloas**](https://en.wikipedia.org/wiki/WASP-13)        | Chưa xác định - Tiếp theo   |
 | [_Heze_](https://en.wikipedia.org/wiki/Zeta_Virginis)     | Chưa xác định          |
+| [_Izar_](https://en.wikipedia.org/wiki/Epsilon_Bo%C3%B6tis) | Chưa xác định          |
 
 **Cách đặt tên kết hợp**
 
@@ -68,7 +69,9 @@ Các bản nâng cấp thực thi và đồng thuận ban đầu được triể
 | Prague            | Electra           | "Pectra"      |
 | Osaka             | Fulu              | "Fusaka"      |
 | Amsterdam         | Gloas             | "Glamsterdam" |
-| Bogotá            | Heze              | "Hegotá"      |
+| Bogotá            | Heze              | "Hegotá" (kế hoạch ban đầu) |
+
+Bogotá và Heze ban đầu được lên kế hoạch kích hoạt cùng nhau dưới tên "Hegotá". Vào ngày 29 tháng 12 năm 2026, các nhà phát triển cốt lõi đã [tách chúng ra](/roadmap/hegota/#stages). Heze hiện được lên kế hoạch đi kèm với một bản nâng cấp lớp thực thi chưa có tên, tiếp theo là Izar. Bogotá sẽ diễn ra sau đó.
 
 </ExpandableCard>
 

@@ -77,9 +77,6 @@ const search = async (
             "type",
             "description",
           ].join(","),
-          // Heading-only records match titles hard and ground nothing. Drop once the
-          // crawl uses `only_content_level`.
-          filter_by: "type:=content",
           // Grounding wants the whole section, not the highlighted fragment.
           highlight_fields: "none",
           ...params,
@@ -110,6 +107,8 @@ const queryParams = (locale: string) => ({
   drop_tokens_mode: "both_sides:3",
 })
 
+// Heading-only records match titles hard and ground nothing. Drop `type` once the
+// crawl uses `only_content_level`.
 const pageFilter = (paths: string[]) =>
   `type:=content && url_without_anchor:=[${paths
     .map((path) => `${SITE_ORIGIN}${path}`)

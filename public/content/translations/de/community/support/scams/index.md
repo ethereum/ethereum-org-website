@@ -45,7 +45,7 @@ Wenn Sie mit einer dezentralen Anwendung (Dapp) oder einem Smart Contract intera
 Verwenden Sie diese Tools, um Freigaben zu überprüfen und zu widerrufen:
 
 - [Revoke.cash](https://revoke.cash/): Verbinden Sie Ihre Wallet, um alle aktiven Freigaben zu sehen und sie zu widerrufen
-- [Revokescout](https://revoke.blockscout.com/): Überprüfen und widerrufen Sie Freigaben über Blockscout
+- [Revokescout](https://eth.blockscout.com/essential-dapps/revoke): Überprüfen und widerrufen Sie Freigaben über Blockscout
 - [Etherscan Token Approval Checker](https://etherscan.io/tokenapprovalchecker): Überprüfen und widerrufen Sie Freigaben über Etherscan
 
 <DocLink href="/guides/how-to-revoke-token-access/">
@@ -127,14 +127,10 @@ Meldungen sind dennoch wertvoll. Sie helfen den Strafverfolgungsbehörden, organ
 
 Wiederherstellungsbetrug zielt speziell auf Personen ab, die bereits Geld verloren haben. Betrüger überwachen soziale Medien nach Personen, die darüber sprechen, betrogen worden zu sein, und melden sich dann als „Blockchain-Ermittler“ oder „Krypto-Wiederherstellungsexperten“.
 
-Sie versprechen, Ihre gestohlene Krypto gegen eine Vorabgebühr aufzuspüren und zurückzuholen. Nachdem Sie bezahlt haben, verschwinden sie.
+Sie versprechen, Ihre gestohlene Krypto gegen eine Vorabgebühr aufzuspüren und zurückzuholen. Nachdem Sie bezahlt haben, verschwinden sie. Einige geben sich als Polizei oder Regierungsbehörden aus oder leiten Sie auf gefälschte Websites zur Anzeige von Straftaten weiter. Geben Sie daher die Adresse einer offiziellen Meldestelle selbst in Ihren Browser ein.
 
 **Kein legitimer Dienst kann Blockchain-Transaktionen rückgängig machen.** Jeder, der dies verspricht, lügt. Dies ist einer der häufigsten Folgebetrüge.
 
 ## Lernen Sie, andere Betrugsmaschen zu erkennen {#scam-types}
 
-Betrüger verwenden immer wieder dieselbe Handvoll Tricks, von gefälschten Gewinnspielen und Identitätsbetrug bis hin zu Signaturfallen. Diese zu kennen, ist der beste Weg, um zu vermeiden, erneut ins Visier genommen zu werden.
-
-<DocLink href="/security/scams/">
-  So erkennen Sie Krypto-Betrug
-</DocLink>
+Betrüger verwenden immer wieder dieselbe Handvoll Tricks, von gefälschten Gewinnspielen und Identitätsbetrug bis hin zu Signaturfallen. Diese zu kennen, ist der beste Weg, um zu vermeiden, erneut ins Visier genommen zu werden: siehe [So erkennen Sie Krypto-Betrug](/security/scams/).

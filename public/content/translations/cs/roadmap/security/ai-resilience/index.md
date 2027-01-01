@@ -8,7 +8,7 @@ template: roadmap
 summaryPoints:
   - Nástroje umělé inteligence nyní nacházejí softwarové chyby rychleji, než je lidé stíhají kontrolovat, a pomáhají útočníkům i obráncům
   - Odpovědí Etherea je posilování bezpečnosti prostřednictvím konzervativní kryptografie, formální verifikace a mnoha nezávislých týmů
-  - Vaše ETH je dnes v bezpečí a nemusíte nic dělat
+  - Umělá inteligence a kvantové výpočty dnes nevyžadují, aby většina držitelů ETH něco dělala
 ---
 
 Během pouhých několika let se modely umělé inteligence posunuly od stěží dokončeného řádku kódu k nacházení skutečných zranitelností v některých z nejvíce kontrolovaných softwarů na světě. Pro síť vybudovanou k ochraně hodnot na celá desetiletí to mění pohled na bezpečnost. Tato stránka vysvětluje, co umělá inteligence mění pro Ethereum, co nemění a jak se v reakci na to protokol posiluje.
@@ -17,7 +17,7 @@ Nadace Ethereum se připravuje na pokročilou umělou inteligenci a [hrozbu ze s
 
 <ExpandableCard title="Je dnes Ethereum ohroženo AI?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked is ethereum at risk from AI today?">
 
-Žádná veřejně známá technika umělé inteligence nedokáže prolomit podpisy, které chrání účty na Ethereu, a není nic, co byste museli dělat. Bližší riziko spočívá v softwaru: umělá inteligence usnadňuje hledání chyb v kódu, a proto týmy, které budují klienty a aplikace Etherea, nyní svůj kód posilují.
+Žádná veřejně známá technika umělé inteligence nedokáže prolomit podpisy, které chrání účty na Ethereu, a většina držitelů ETH nemusí kvůli umělé inteligenci nic dělat. Bližší riziko spočívá v softwaru: umělá inteligence usnadňuje hledání chyb v kódu, a proto týmy, které budují klienty a aplikace Etherea, nyní svůj kód posilují. Výzkumníci také očekávají, že umělá inteligence urychlí výzkum, který by mohl nakonec oslabit matematiku za dnešními podpisy. Plánuje se, že validátoři přejdou na kvantově bezpečné podpisy jako první. Dokud tak neučiní, automatické penalizace za konfliktní hlasy validátorů jsou od 7. ledna 2027 pozastaveny, protože jeden zfalšovaný skupinový podpis by mohl být použit k penalizaci mnoha validátorů najednou.&#x2060;<sup>[[12]](#further-reading)</sup>
 
 </ExpandableCard>
 
@@ -49,7 +49,7 @@ Odpovědí Etherea na umělou inteligenci není jediná funkce. Je to závazek k
 
 ### Konzervativní kryptografie {#conservative-cryptography}
 
-Nadace Ethereum prosazuje přechod na **kryptografii založenou na hashi**, která spoléhá na jedny z nejkonzervativnějších a nejlépe prostudovaných dostupných matematických postupů. Ethereum již závisí na bezpečnosti hashovacích funkcí. Nová schémata podpisů stále vyžadují pečlivé přezkoumání toho, jak tyto funkce používají a jak jsou implementována. Výzkumníci z Nadace Ethereum doporučují pro veškerou tuto práci Keccak-256, hashovací funkci, kterou Ethereum používá od svého spuštění, protože odolala letům pokusů o její prolomení a stále má širokou bezpečnostní rezervu.&#x2060;<sup>[[4]](#further-reading)</sup>
+Nadace Ethereum prosazuje přechod na **kryptografii založenou na hashi**, která spoléhá na jedny z nejkonzervativnějších a nejlépe prostudovaných dostupných matematických postupů. Ethereum již závisí na bezpečnosti hashovacích funkcí. Nová schémata podpisů stále vyžadují pečlivé přezkoumání toho, jak tyto funkce používají a jak jsou implementována. Výzkumníci z Nadace Ethereum doporučují pro veškerou tuto práci rodinu hashovacích funkcí Keccak, včetně Keccak-256, hashovací funkce, kterou Ethereum používá od svého spuštění, protože Keccak odolal letům pokusů o jeho prolomení a stále má širokou bezpečnostní rezervu.&#x2060;<sup>[[4]](#further-reading)</sup>
 
 Stejný krok chrání před kvantovými počítači, a proto obě hrozby sdílejí jeden plán. Podpisy validátorů, uživatelské účty a data, která publikují [rollupy](/glossary/#rollups), by všechny přešly na nový systém, ačkoli o tom, jaké schéma podpisu budou účty používat, se stále rozhoduje. [Jak se Ethereum připravuje na kvantové počítače](/roadmap/security/quantum-resistance/#the-plan) vysvětluje každou část podrobněji.
 
@@ -61,7 +61,7 @@ Výzkumníci Etherea chtějí, aby byly základní komponenty formálně verifik
 
 ### Bezpečnost před funkcemi {#security-before-features}
 
-Nadace Ethereum zdvojnásobila velikost svého týmu pro bezpečnost protokolu a stáhla jeden ze svých vlastních návrhů z [upgradu Hegotá](/roadmap/hegota/), aby uvolnila inženýrský čas na posílení bezpečnosti.&#x2060;<sup>[[1]](#further-reading)</sup> V prosinci 2026 učinila z postkvantové bezpečnosti a bezpečnosti proti umělé inteligenci nejvyšší prioritu pro všechny své zaměstnance, „a to i na úkor pokroku v jiných plánech.“&#x2060;<sup>[[7]](#further-reading)</sup>
+Nadace Ethereum zdvojnásobila velikost svého týmu pro bezpečnost protokolu a stáhla jeden ze svých vlastních návrhů z původně plánovaného [upgradu Hegotá](/roadmap/hegota/), aby uvolnila inženýrský čas na posílení bezpečnosti.&#x2060;<sup>[[1]](#further-reading)</sup> V prosinci 2026 učinila z postkvantové bezpečnosti a bezpečnosti proti umělé inteligenci nejvyšší prioritu pro všechny své zaměstnance, „a to i na úkor pokroku v jiných plánech.“&#x2060;<sup>[[7]](#further-reading)</sup>
 
 Jednodušší protokol také dává útočníkům méně prostoru k manipulaci. [Zjednodušení Etherea](/roadmap/security/#simpler-and-more-efficient-protocol) a odstranění technického dluhu je součástí stejného úsilí.
 
@@ -71,7 +71,8 @@ Ethereum běží na [několika nezávisle vytvořených klientech](/developers/d
 
 ## Co to znamená pro vás {#what-this-means-for-you}
 
-- **Pokud držíte ETH:** dnes nemusíte nic dělat. Až bude upgrade od vás něco vyžadovat, vaše peněženka vás tím provede. **Žádný upgrade po vás nikdy nebude vyžadovat, abyste někomu poslali své ETH nebo sdíleli svou obnovovací frázi.** Očekávejte, že podvodníci využijí titulky o umělé inteligenci a prolomené kryptografii k vyvolání paniky.
+- **Pokud držíte ETH:** většina držitelů dnes nemusí kvůli těmto hrozbám nic dělat. Pokud vám pozdější upgrade poskytne nové způsoby zabezpečení vašeho účtu, podpora se bude lišit podle peněženky, proto sledujte oficiální oznámení vaší peněženky. **Žádný upgrade po vás nikdy nebude vyžadovat, abyste někomu poslali své ETH nebo sdíleli svou obnovovací frázi.** Očekávejte, že podvodníci využijí titulky o umělé inteligenci a prolomené kryptografii k vyvolání paniky.
+- **Pokud provozujete validátor:** udržujte svůj klientský software aktuální a [zkontrolujte aktuální upozornění pro validátory](/staking/#validator-notice).
 - **Umělá inteligence také změnila podvody.** Deepfake videa, klonované hlasy a chatboti s umělou inteligencí, kteří odkazují na falešné webové stránky, se dnes běžně používají. [Naučte se, jak rozpoznat krypto podvody](/security/scams/).
 - **Pokud necháte agenty umělé inteligence používat vaši peněženku:** dejte jim samostatný účet pouze s prostředky, které potřebují, a nastavte limity útraty. [Naučte se, jak spravovat schválení a delegování](/security/ethereum/#manage-approvals-permits-and-delegations).
 - **Pokud stavíte na Ethereu:** předpokládejte, že útočníci mají nástroje umělé inteligence, které dokážou číst váš kód rychleji než jakýkoli člověk. Používejte audity, formální metody a programy odměn za nalezení chyb a používejte stejné nástroje umělé inteligence k hledání problémů dříve, než to udělají útočníci. Pokud vaše aplikace, rollup nebo most spoléhá na důkazy BN254, přezkoumejte nyní její obranu.
@@ -80,8 +81,9 @@ Ethereum běží na [několika nezávisle vytvořených klientech](/developers/d
 
 Odolnost vůči AI sdílí svou časovou osu s [přechodem na kvantově bezpečnou kryptografii](/roadmap/security/quantum-resistance/#timeline). Jedná se o cíle pro síť, nikoli o závazky nebo termíny pro uživatele peněženek, a mohou se posunout.
 
-- **První čtvrtletí 2027 (plánováno):** Nadace Ethereum upřednostňuje vydání upgradu Hegotá, který by účtům umožnil přihlásit se ke kvantově bezpečným podpisům&#x2060;<sup>[[7]](#further-reading)</sup>
-- **První polovina 2027 (cíl):** postkvantová základní vrstva Etherea s odolností vůči AI, cíl, který společnost Ethlabs stanovila 8. prosince 2026. Jak a ve kterém upgradu přejdou validátory na kvantově bezpečné podpisy, zatím nebylo zvoleno&#x2060;<sup>[[8]](#further-reading)</sup>
+- **Heze, poté Izar (termíny nejsou stanoveny):** Heze a doprovodný upgrade na exekuční vrstvě umožní validátorům registrovat kvantově odolné klíče. Plánuje se, že Izar na ně validátory přepne&#x2060;<sup>[[11]](#further-reading)</sup>
+- **Bogota (pracovní cíl: konec prvního čtvrtletí nebo začátek druhého čtvrtletí 2027):** plánuje se, že tento upgrade umožní účtům přihlásit se ke kvantově odolným podpisům. Hlavní vývojáři tento cíl ponechali 29. prosince 2026, ale nejedná se o potvrzené datum&#x2060;<sup>[[11]](#further-reading)</sup>
+- **První polovina 2027 (cíl Ethlabs):** cíl, který společnost Ethlabs stanovila 8. prosince 2026 pro postkvantovou základní vrstvu Etherea s odolností vůči AI. Neznamená to, že do té doby přejde každá peněženka, aplikace a síť vrstvy 2&#x2060;<sup>[[8]](#further-reading)</sup>
 
 <LinkWithArrow href="https://pq.ethereum.org/plan/">Podívejte se na nejnovější informace o postkvantovém plánu Etherea</LinkWithArrow>
 
@@ -117,6 +119,8 @@ Ne. „Post-AI“ je cíl, nikoli záruka. Výzkumníci z Ethlabs, kteří stoj�
 8. [Postkvantový plán Etherea](https://pq.ethereum.org/plan/) - _Nadace Ethereum_
 9. [Prvotní myšlenky o pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Pohled Ethlabs na postkvantové a post-AI časové osy](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
+11. [Hovor All Core Devs Execution #252, 29. prosince 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
+12. [Upgrade vrstvy konsensu na 7. ledna 2027: dočasné pozastavení automatických penalizací atestátorů](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _Nadace Ethereum_
 
 - [Příprava Etherea na kvantové počítače](/roadmap/security/quantum-resistance/)
 - [Proč záleží na bezpečnosti](/security/)

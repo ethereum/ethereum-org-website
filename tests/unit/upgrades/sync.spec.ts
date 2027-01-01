@@ -9,6 +9,7 @@
 
 import { expect, test } from "@playwright/test"
 
+import { RETIRED_UPGRADES } from "../../../src/data/upgrades/static"
 import type { ForkcastSource } from "../../../src/scripts/sync-upgrades/forkcast"
 import {
   parsePhases,
@@ -383,6 +384,18 @@ test("a devnet launches key with no matching upgrade id fails loudly", () => {
   expect(() => normalize(orphaned)).toThrow(
     /Devnet launches reference fork key\(s\) with no matching upgrade: unknownfork/
   )
+})
+
+test("devnet launches under a retired fork key are dropped, not credited", () => {
+  const [retired] = Object.keys(RETIRED_UPGRADES)
+  const withRetired: ForkcastSource = {
+    ...source,
+    devnetLaunches: {
+      ...source.devnetLaunches,
+      [retired]: [{ version: 0, dateISO: "2026-12-14" }],
+    },
+  }
+  expect(normalize(withRetired)).toEqual(normalize(source))
 })
 
 test("milestones are emitted in release order", () => {

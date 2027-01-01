@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-bug-bounty.json",
-  "generatedAt": "2026-12-01T04:21:36.324Z",
-  "rootHash": "519fbb22f776",
+  "generatedAt": "2027-01-01T17:18:53.673Z",
+  "rootHash": "00666848199e",
   "tree": {
-    "contentHash": "2a2bc0d88573",
-    "anchorHash": "cdfeeec99534",
+    "contentHash": "389fe55c082c",
+    "anchorHash": "beeb4e88c2e4",
     "children": {
       "fcr-scope": {
         "contentHash": "a0146c54c371",
@@ -17,12 +17,106 @@
           }
         }
       },
-      "glamsterdam-banner": {
-        "contentHash": "15ec6a255904",
+      "scope-multiplier-banner": {
+        "contentHash": "5146c62a1ec4",
+        "anchorHash": "8fa67e23c696",
+        "children": {
+          "prose:1": {
+            "contentHash": "3f55cc17d1b9",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "20cadc1ac13b"
+          },
+          "prose:2": {
+            "contentHash": "d299bd6a5896",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0",
+          "prose:2"
+        ]
+      },
+      "pq-title": {
+        "contentHash": "c2b9289f9027",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "pq-opening": {
+        "contentHash": "d34876401e89",
+        "anchorHash": "8fa67e23c696",
+        "children": {
+          "prose:1": {
+            "contentHash": "e53e37da3f11",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "icu:0": {
+            "contentHash": "e3b0c44298fc",
+            "anchorHash": "20cadc1ac13b"
+          },
+          "prose:2": {
+            "contentHash": "d68b1c01d6c5",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "prose:1",
+          "icu:0",
+          "prose:2"
+        ]
+      },
+      "pq-scope-title": {
+        "contentHash": "27445f6ab61d",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "pq-scope-lean-xmss": {
+        "contentHash": "2cf427a6e20d",
         "anchorHash": "4b9f7d802648",
         "children": {
           "prose:0": {
-            "contentHash": "3e53f1fd6780",
+            "contentHash": "7f3493922af2",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "pq-scope-xmss-vrf": {
+        "contentHash": "e26bb147249e",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "2d95e1711302",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "pq-scope-contracts": {
+        "contentHash": "079586bfbf65",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "5f9077fe3031",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "pq-in-scope": {
+        "contentHash": "de135ef00f56",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "f34e5147d60b",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "pq-rules": {
+        "contentHash": "ffc1c85312b4",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "180152f14b3d",
             "anchorHash": "e3b0c44298fc"
           }
         }
@@ -32,11 +126,11 @@
         "anchorHash": "e3b0c44298fc"
       },
       "glamsterdam-opening": {
-        "contentHash": "fa51a5d560f1",
+        "contentHash": "95629e37b7d5",
         "anchorHash": "4b9f7d802648",
         "children": {
           "prose:0": {
-            "contentHash": "96309491c701",
+            "contentHash": "5578ba5ddbff",
             "anchorHash": "e3b0c44298fc"
           }
         }
@@ -742,7 +836,15 @@
     },
     "childrenOrder": [
       "fcr-scope",
-      "glamsterdam-banner",
+      "scope-multiplier-banner",
+      "pq-title",
+      "pq-opening",
+      "pq-scope-title",
+      "pq-scope-lean-xmss",
+      "pq-scope-xmss-vrf",
+      "pq-scope-contracts",
+      "pq-in-scope",
+      "pq-rules",
       "glamsterdam-title",
       "glamsterdam-opening",
       "glamsterdam-scope",
@@ -884,5 +986,5 @@
       "page-upgrades-bug-bounty-not-included-li-10"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "4fb106a29e9b47a1d59314c580d57ab7b5423117"
 }

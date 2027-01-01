@@ -61,7 +61,7 @@ Saat ini, dompet kontrak pintar menantang untuk diimplementasikan karena bergant
 
 [EIP-7702](/roadmap/pectra/7702/) ditayangkan dengan peningkatan Pectra pada 7 Mei 2025, memungkinkan EOA yang ada menggunakan kode kontrak pintar. EIP-4337 telah diadopsi secara luas; [dasbor adopsi ERC-4337](https://www.bundlebear.com/erc4337-overview/all) melacak penggunaan saat ini.
 
-Langkah selanjutnya adalah [transaksi bingkai](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), yang memungkinkan sebuah akun memutuskan sendiri apa yang dihitung sebagai transaksi yang valid dan bagaimana gasnya dibayar. Transaksi bingkai saat ini dijadwalkan untuk peningkatan Hegotá, yang belum memiliki tanggal aktivasi.
+Langkah selanjutnya adalah [transaksi bingkai](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), yang memungkinkan sebuah akun memutuskan sendiri apa yang dihitung sebagai transaksi yang valid dan bagaimana gasnya dibayar. Transaksi bingkai saat ini dijadwalkan untuk peningkatan Bogotá yang direncanakan, yang belum memiliki tanggal aktivasi yang dikonfirmasi.
 
 ## Bacaan lebih lanjut {#further-reading}
 

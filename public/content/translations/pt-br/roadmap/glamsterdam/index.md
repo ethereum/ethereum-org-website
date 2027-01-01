@@ -13,9 +13,9 @@ A atualização Glamsterdam é apenas um único passo nos objetivos de desenvolv
 </AlertContent>
 </Alert>
 
-A próxima atualização Glamsterdam do [Ethereum](/) foi projetada para abrir caminho para a próxima geração de escalabilidade. Glamsterdam recebe esse nome a partir da combinação de "Amsterdam" (atualização da camada de execução, nomeada em homenagem a um local anterior da Devconnect) e "Gloas" (atualização da camada de consenso, nomeada em homenagem a uma estrela).
+A próxima atualização Glamsterdam do [Ethereum](/) foi projetada para abrir caminho para a próxima geração de escalabilidade. Glamsterdam recebe esse nome a partir da combinação de "Amsterdã" (atualização da camada de execução, nomeada em homenagem a um local anterior da Devconnect) e "Gloas" (atualização da camada de consenso, nomeada em homenagem a uma estrela).
 
-Glamsterdam está ativa na rede de teste Sepolia desde 6 de outubro de 2026. O [anúncio da Fundação Ethereum](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) confirma a ativação do Hoodi para **15 de dezembro de 2026 às 19:12:24 UTC** (época 143.616). O limite de gas do bloco do Hoodi está programado para subir para 200 milhões na mesma época, igualando-se à Sepolia. Os desenvolvedores principais **definiram provisoriamente a ativação na Mainnet para 26 de janeiro de 2027**, se a atualização Hoodi ocorrer sem problemas. Acompanhe a [linha do tempo do Glamsterdam no Forkcast](https://forkcast.org/upgrade/glamsterdam) para ver o progresso.
+Glamsterdam está ativa na rede de teste Sepolia (desde 6 de outubro de 2026) e na [rede de teste Hoodi](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) (desde 15 de dezembro de 2026). **A ativação na Mainnet está programada para 26 de janeiro de 2027 às 14:40:23 UTC** (época 505.600). Acompanhe a [linha do tempo do Glamsterdam no Forkcast](https://forkcast.org/upgrade/glamsterdam) para ver o progresso.
 
 Seguindo o progresso feito na atualização [Fusaka](/roadmap/fusaka/), Glamsterdam foca em escalar a camada 1 (L1) reorganizando como a rede processa transações e gerencia seu banco de dados crescente, atualizando fundamentalmente como o Ethereum cria e verifica blocos.
 

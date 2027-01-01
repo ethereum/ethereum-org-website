@@ -64,8 +64,4 @@ Mặc dù vậy, sẽ không có ai từ Ethereum hoặc ethereum.org:
 
 **Bất kỳ ai làm bất kỳ điều nào ở trên đều đang cố gắng lừa đảo bạn.**
 
-Nếu bạn cần trợ giúp, các cộng đồng thực sự có thể hỗ trợ được liệt kê trên [trang hỗ trợ](/community/support/). Đây là những cộng đồng mở, do tình nguyện viên điều hành—không phải là các kênh hỗ trợ chính thức.
-
-<DocLink href="/security/scams/">
-  Cách nhận biết các trò lừa đảo tiền mã hóa
-</DocLink>
+Nếu bạn cần trợ giúp, các cộng đồng thực sự có thể hỗ trợ được liệt kê trên [trang hỗ trợ](/community/support/). Đây là những cộng đồng mở, do tình nguyện viên điều hành—không phải là các kênh hỗ trợ chính thức. Để nhận biết các thủ đoạn khác, hãy xem [cách nhận biết các trò lừa đảo tiền mã hóa](/security/scams/).

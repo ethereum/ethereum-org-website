@@ -61,7 +61,7 @@ Gaz yönetimi önemli ölçüde iyileşir. Uygulamalar kullanıcıların gaz üc
 
 [EIP-7702](/roadmap/pectra/7702/), 7 Mayıs 2025'te Pectra yükseltmesiyle yayına girerek mevcut EOA'ların akıllı sözleşme kodunu kullanmasına olanak tanıdı. EIP-4337 geniş çapta benimsendi; [ERC-4337 benimsenme panosu](https://www.bundlebear.com/erc4337-overview/all) mevcut kullanımı izlemektedir.
 
-Bir sonraki adım, bir hesabın neyin geçerli bir işlem sayılacağına ve gazının nasıl ödeneceğine kendisinin karar vermesini sağlayan [çerçeve işlemleridir](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)). Çerçeve işlemleri şu anda henüz bir etkinleştirme tarihi olmayan Hegotá yükseltmesi için planlanmaktadır.
+Bir sonraki adım, bir hesabın neyin geçerli bir işlem sayılacağına ve gazının nasıl ödeneceğine kendisinin karar vermesini sağlayan [çerçeve işlemleridir](/roadmap/hegota/#frame-transactions) ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)). Çerçeve işlemleri şu anda henüz onaylanmış bir etkinleştirme tarihi olmayan planlanan Bogota yükseltmesi için planlanmaktadır.
 
 ## Daha fazla bilgi {#further-reading}
 

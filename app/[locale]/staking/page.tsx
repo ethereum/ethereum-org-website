@@ -28,6 +28,12 @@ import StakingCommunityCallout from "@/components/Staking/StakingCommunityCallou
 import StakingStatsBox from "@/components/Staking/StakingStatsBox"
 import TooltipLink from "@/components/TooltipLink"
 import { AccordionContainer } from "@/components/ui/accordion"
+import {
+  Alert,
+  AlertContent,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert"
 import { ButtonLink } from "@/components/ui/buttons/Button"
 import {
   Card,
@@ -46,6 +52,7 @@ import { Tag } from "@/components/ui/tag"
 
 import { cn } from "@/lib/utils/cn"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
+import { formatDateTime } from "@/lib/utils/date"
 import { getMetadata } from "@/lib/utils/metadata"
 import { computeStakingApr } from "@/lib/utils/staking"
 import { buildTopicDropdown } from "@/lib/utils/topicDropdown"
@@ -56,11 +63,15 @@ import StakingPageJsonLD from "./page-jsonld"
 
 import { ContentLayout } from "@/layouts/ContentLayout"
 import { getStakedPercentageData, getTotalEthStakedData } from "@/lib/data"
+import { getMessageLocale } from "@/lib/i18n/loadMessages"
 import poolsImg from "@/public/images/staking/leslie-pool.png"
 import saasImg from "@/public/images/staking/leslie-saas.png"
 import soloImg from "@/public/images/staking/leslie-solo.png"
 import cexImg from "@/public/images/staking/leslie-withdrawal.png"
 import heroImg from "@/public/images/upgrades/upgrade_rhino.png"
+
+const SLASHING_PAUSE_AT = new Date("2027-01-07T06:27:35Z")
+const GLAMSTERDAM_MAINNET_AT = new Date("2027-01-26T14:40:23Z")
 
 type IndicatorLevel = "good" | "meh" | "poor"
 
@@ -101,13 +112,23 @@ const Page = async (props: { params: Promise<PageParams> }) => {
 
   const t = await getTranslations("page-staking")
 
+  const noticeLocale = await getMessageLocale(
+    locale,
+    "page-staking",
+    "page-staking-validator-notice-title"
+  )
+  const formatDeadline = (date: Date) =>
+    formatDateTime(noticeLocale, date, {
+      dateStyle: "long",
+      timeStyle: "long",
+      hourCycle: "h23",
+    })
+  const formatDay = (date: Date) =>
+    formatDateTime(noticeLocale, date, { month: "long", day: "numeric" })
+
   // Glossary tooltips mount client-side, so their namespace has to reach the
-  // client; the root layout only provides `common`. A nested provider replaces
-  // the outer messages rather than merging, so `common` has to be re-listed.
-  const clientMessages = pick(await getMessages({ locale }), [
-    "common",
-    "glossary-tooltip",
-  ])
+  // client; the root layout only provides `common`.
+  const clientMessages = pick(await getMessages({ locale }), "glossary-tooltip")
 
   const benefits = [
     {
@@ -143,7 +164,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
     pills: string[]
     paragraphs: React.ReactNode[]
     image: ImageProps["src"]
-    imageAlt: string
     href: string
     buttonLabel: string
   }[] = [
@@ -166,7 +186,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         }),
       ],
       image: soloImg,
-      imageAlt: "",
       href: "/staking/solo/",
       buttonLabel: t("page-staking-more-on-solo"),
     },
@@ -186,7 +205,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         t("page-staking-hierarchy-saas-p3"),
       ],
       image: saasImg,
-      imageAlt: "",
       href: "/staking/saas/",
       buttonLabel: t("page-staking-more-on-saas"),
     },
@@ -216,7 +234,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         t("page-staking-hierarchy-pools-p4"),
       ],
       image: poolsImg,
-      imageAlt: "",
       href: "/staking/pools/",
       buttonLabel: t("page-staking-more-on-pools"),
     },
@@ -240,12 +257,29 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         }),
       ],
       image: cexImg,
-      imageAlt: "",
       // There is no CEX page; the pools page covers custodial products in this section
       href: "/staking/pools/#opaque-pooled-products",
       buttonLabel: t("page-staking-more-on-cex"),
     },
   ]
+
+  const comparisonRows = [
+    {
+      key: "rewards",
+      areaSuffix: "rewards",
+      label: t("page-staking-section-comparison-rewards-title"),
+    },
+    {
+      key: "risks",
+      areaSuffix: "risks",
+      label: t("page-staking-section-comparison-risks-title"),
+    },
+    {
+      key: "requirements",
+      areaSuffix: "reqs",
+      label: t("page-staking-section-comparison-requirements-title"),
+    },
+  ] as const
 
   const comparisonColumns: {
     area: string
@@ -494,6 +528,99 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         }
       >
         <I18nProvider locale={locale} messages={clientMessages}>
+          {/* TODO: review this alert and its copy in public/content/staking/solo/index.md after January 26, 2027 (client deadlines passed), after Izar activation, and when the stakers' guide ships */}
+          <Alert variant="warning" id="validator-notice">
+            <AlertContent>
+              <AlertTitle size="lg">
+                {t("page-staking-validator-notice-title", {
+                  month: formatDateTime(noticeLocale, SLASHING_PAUSE_AT, {
+                    month: "long",
+                    year: "numeric",
+                  }),
+                })}
+              </AlertTitle>
+              <AlertDescription>
+                <UnorderedList>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-slashing-pause", {
+                      deadline: formatDeadline(SLASHING_PAUSE_AT),
+                      day: formatDay(SLASHING_PAUSE_AT),
+                      strong: Strong,
+                      a: (chunks) => (
+                        <InlineLink href="https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727">
+                          {chunks}
+                        </InlineLink>
+                      ),
+                      guide: (chunks) => (
+                        <InlineLink href="https://pq.ethereum.org/for-you/#operators-7-jan">
+                          {chunks}
+                        </InlineLink>
+                      ),
+                    })}
+                  </ListItem>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-glamsterdam", {
+                      deadline: formatDeadline(GLAMSTERDAM_MAINNET_AT),
+                      day: formatDay(GLAMSTERDAM_MAINNET_AT),
+                      strong: Strong,
+                      a: (chunks) => (
+                        <InlineLink href="/roadmap/glamsterdam/">
+                          {chunks}
+                        </InlineLink>
+                      ),
+                      guide: (chunks) => (
+                        <InlineLink href="https://pq.ethereum.org/for-you/#operators-26-jan">
+                          {chunks}
+                        </InlineLink>
+                      ),
+                    })}
+                  </ListItem>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-not-live", {
+                      strong: Strong,
+                      guide: (chunks) => (
+                        <InlineLink href="https://pq.ethereum.org/for-you/#stakers">
+                          {chunks}
+                        </InlineLink>
+                      ),
+                    })}
+                  </ListItem>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-credentials", {
+                      strong: Strong,
+                      a: (chunks) => (
+                        <InlineLink href="/developers/docs/consensus-mechanisms/pos/withdrawal-credentials/">
+                          {chunks}
+                        </InlineLink>
+                      ),
+                    })}
+                  </ListItem>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-one-machine", {
+                      strong: Strong,
+                    })}
+                  </ListItem>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-scams", {
+                      strong: Strong,
+                    })}
+                  </ListItem>
+                  <ListItem>
+                    {t.rich("page-staking-validator-notice-holders", {
+                      day: formatDay(SLASHING_PAUSE_AT),
+                      strong: Strong,
+                    })}
+                  </ListItem>
+                </UnorderedList>
+                <p>
+                  <InlineLink href="https://pq.ethereum.org/for-you/#run">
+                    {t("page-staking-validator-notice-link")}
+                  </InlineLink>
+                </p>
+              </AlertDescription>
+            </AlertContent>
+          </Alert>
+
           <Section id={tocItems.whatIsStaking.id}>
             <h2>{tocItems.whatIsStaking.title}</h2>
             <p>{t("page-staking-section-what-p1")}</p>
@@ -539,7 +666,6 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                   pills,
                   paragraphs,
                   image,
-                  imageAlt,
                   href,
                   buttonLabel,
                 }) => (
@@ -569,7 +695,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                       </div>
                       <Image
                         src={image}
-                        alt={imageAlt}
+                        alt=""
                         className="h-40 w-auto max-w-full self-center object-contain"
                       />
                     </div>
@@ -614,11 +740,9 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                   title,
                   Glyph,
                   glyphClasses,
-                  rewards,
-                  risks,
-                  requirements,
                   href,
                   buttonLabel,
+                  ...lists
                 }) => (
                   <Fragment key={area}>
                     <div
@@ -635,38 +759,19 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                       </div>
                       <h3 className="text-2xl">{title}</h3>
                     </div>
-                    <div style={{ gridArea: `${area}-rewards` }}>
-                      <h4>
-                        {t("page-staking-section-comparison-rewards-title")}
-                      </h4>
-                      <UnorderedList className="pe-4 text-sm">
-                        {rewards.map((item, idx) => (
-                          <ListItem key={idx}>{item}</ListItem>
-                        ))}
-                      </UnorderedList>
-                    </div>
-                    <div style={{ gridArea: `${area}-risks` }}>
-                      <h4>
-                        {t("page-staking-section-comparison-risks-title")}
-                      </h4>
-                      <UnorderedList className="pe-4 text-sm">
-                        {risks.map((item, idx) => (
-                          <ListItem key={idx}>{item}</ListItem>
-                        ))}
-                      </UnorderedList>
-                    </div>
-                    <div style={{ gridArea: `${area}-reqs` }}>
-                      <h4>
-                        {t(
-                          "page-staking-section-comparison-requirements-title"
-                        )}
-                      </h4>
-                      <UnorderedList className="pe-4 text-sm">
-                        {requirements.map((item, idx) => (
-                          <ListItem key={idx}>{item}</ListItem>
-                        ))}
-                      </UnorderedList>
-                    </div>
+                    {comparisonRows.map(({ key, areaSuffix, label }) => (
+                      <div
+                        key={key}
+                        style={{ gridArea: `${area}-${areaSuffix}` }}
+                      >
+                        <h4>{label}</h4>
+                        <UnorderedList className="pe-4 text-sm">
+                          {lists[key].map((item, idx) => (
+                            <ListItem key={idx}>{item}</ListItem>
+                          ))}
+                        </UnorderedList>
+                      </div>
+                    ))}
                     <div style={{ gridArea: `${area}-cta` }} className="px-2">
                       <ButtonLink href={href}>{buttonLabel}</ButtonLink>
                     </div>

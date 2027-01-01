@@ -45,7 +45,7 @@ lang: zh
 使用以下工具检查并撤销授权：
 
 - [Revoke.cash](https://revoke.cash/)：连接您的钱包以查看所有有效的授权并将其撤销
-- [Revokescout](https://revoke.blockscout.com/)：通过 Blockscout 检查并撤销授权
+- [Revokescout](https://eth.blockscout.com/essential-dapps/revoke)：通过 Blockscout 检查并撤销授权
 - [Etherscan 代币授权检查器](https://etherscan.io/tokenapprovalchecker)：通过 Etherscan 检查并撤销授权
 
 <DocLink href="/guides/how-to-revoke-token-access/">
@@ -127,14 +127,10 @@ lang: zh
 
 资金恢复诈骗专门针对已经损失资金的人。诈骗者会监控社交媒体上谈论被骗的人，然后冒充“区块链调查员”或“加密货币恢复专家”与他们联系。
 
-他们承诺追踪并找回您被盗的加密货币，但需要预先收取费用。在您付款后，他们就会消失。
+他们承诺追踪并找回您被盗的加密货币，但需要预先收取费用。在您付款后，他们就会消失。有些人冒充警察或政府机构，或者将您引导至虚假的犯罪举报网站，因此请您亲自在浏览器中输入官方举报网站的地址。
 
 **没有任何合法的服务可以撤销区块链交易。** 任何承诺做到这一点的人都在撒谎。这是最常见的二次诈骗之一。
 
 ## 学会识别其他诈骗 {#scam-types}
 
-诈骗者反复使用同样的几种伎俩，从虚假赠品、冒充者到签名陷阱。了解这些伎俩是避免再次成为目标的最佳方法。
-
-<DocLink href="/security/scams/">
-  如何识别加密货币诈骗
-</DocLink>
+诈骗者反复使用同样的几种伎俩，从虚假赠品、冒充者到签名陷阱。了解这些伎俩是避免再次成为目标的最佳方法：请参阅[如何识别加密货币诈骗](/security/scams/)。

@@ -32,10 +32,7 @@ const Page = async ({ params }: { params: Promise<{ locale: Lang }> }) => {
   const t = await getTranslations("page-what-is-the-ethereum-network")
 
   const { contributors, lastEditDate, lastEditLocaleTimestamp } =
-    await getAppPageContributorInfo(
-      "what-is-the-ethereum-network",
-      locale as Lang
-    )
+    await getAppPageContributorInfo("what-is-the-ethereum-network", locale)
 
   const tocItems: ToCItem[] = [
     {
@@ -295,7 +292,6 @@ const Page = async ({ params }: { params: Promise<{ locale: Lang }> }) => {
                 rocketpool: (chunks) => (
                   <Link href="https://www.rocketpool.net/">{chunks}</Link>
                 ),
-                strong: Strong,
               }
             )}
           </p>

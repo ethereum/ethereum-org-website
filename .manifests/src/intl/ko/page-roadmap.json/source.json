@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-roadmap.json",
-  "generatedAt": "2026-12-13T15:03:34.102Z",
-  "rootHash": "87bc04061dc8",
+  "generatedAt": "2027-01-01T00:21:21.732Z",
+  "rootHash": "cf4a5c536049",
   "tree": {
-    "contentHash": "bf2e7fc887f1",
-    "anchorHash": "ebc1122ae14b",
+    "contentHash": "c5b6932e9d54",
+    "anchorHash": "bcd7e38e5470",
     "children": {
       "page-roadmap-title": {
         "contentHash": "be50ffa0fc02",
@@ -198,7 +198,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-roadmap-single-slot-finality-description": {
-        "contentHash": "256032109765",
+        "contentHash": "f2d2711ab84f",
         "anchorHash": "e3b0c44298fc"
       },
       "page-roadmap-account-abstraction-title": {
@@ -618,11 +618,37 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-roadmap-hegota-pq-keys-item-2": {
-        "contentHash": "e033d8f5ab36",
+        "contentHash": "61b9be1f989e",
         "anchorHash": "e3b0c44298fc"
       },
-      "page-roadmap-hegota-scope-note": {
-        "contentHash": "d0698e683cc6",
+      "page-roadmap-hegota-split-note": {
+        "contentHash": "2e6cae8f79f0",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "bca9509781a7",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
+      },
+      "page-roadmap-izar-pq-title": {
+        "contentHash": "ca5eee5b3111",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-roadmap-izar-pq-item-1": {
+        "contentHash": "60902c01ff78",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-roadmap-izar-pq-item-2": {
+        "contentHash": "84426985458a",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-roadmap-izar-scope-note": {
+        "contentHash": "0d296940ec30",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "page-roadmap-bogota-scope-note": {
+        "contentHash": "260a4b3652cc",
         "anchorHash": "e3b0c44298fc"
       },
       "page-roadmap-upgrade-status-heading": {
@@ -915,7 +941,12 @@
       "page-roadmap-hegota-pq-keys-title",
       "page-roadmap-hegota-pq-keys-item-1",
       "page-roadmap-hegota-pq-keys-item-2",
-      "page-roadmap-hegota-scope-note",
+      "page-roadmap-hegota-split-note",
+      "page-roadmap-izar-pq-title",
+      "page-roadmap-izar-pq-item-1",
+      "page-roadmap-izar-pq-item-2",
+      "page-roadmap-izar-scope-note",
+      "page-roadmap-bogota-scope-note",
       "page-roadmap-upgrade-status-heading",
       "page-roadmap-upgrade-status-phase-devnet",
       "page-roadmap-upgrade-status-target",
@@ -939,5 +970,5 @@
       "page-roadmap-eip-status-considered"
     ]
   },
-  "sourceCommitSha": "a4041674193115e31a95e62e8590ddf556ef0e62"
+  "sourceCommitSha": "15f4813ed6b2a95a33c831c11f57cbb72aaf6383"
 }

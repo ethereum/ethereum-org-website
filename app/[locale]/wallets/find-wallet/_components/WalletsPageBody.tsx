@@ -5,9 +5,9 @@ import { UnorderedList } from "@/components/ui/list"
 
 import {
   type CatalogWallet,
+  getWalletLanguageOptions,
+  getWalletNetworks,
   toCatalogCard,
-  type WalletLanguageOption,
-  type WalletNetwork,
 } from "@/lib/utils/walletData"
 
 import { buildDeviceLabels, WALLET_DEVICE_IDS } from "@/data/wallets/devices"
@@ -41,8 +41,6 @@ const METHODOLOGY_CRITERIA = [
 type WalletsPageBodyProps = {
   locale: string
   wallets: CatalogWallet[]
-  networks: WalletNetwork[]
-  languages: WalletLanguageOption[]
   lastUpdatedDisplay: string
   initialPersonaId?: WalletPersonaId
 }
@@ -51,8 +49,6 @@ type WalletsPageBodyProps = {
 const WalletsPageBody = async ({
   locale,
   wallets,
-  networks,
-  languages,
   lastUpdatedDisplay,
   initialPersonaId,
 }: WalletsPageBodyProps) => {
@@ -143,12 +139,12 @@ const WalletsPageBody = async ({
         count: wallets.filter((wallet) => wallet.withdraw_crypto).length,
       },
     ],
-    networks: networks.map((network) => ({
+    networks: getWalletNetworks(wallets).map((network) => ({
       id: network.id,
       label: network.id,
       count: network.count,
     })),
-    language: languages.map((language) => ({
+    language: getWalletLanguageOptions(wallets, locale).map((language) => ({
       id: language.code,
       label: language.name,
       count: language.count,

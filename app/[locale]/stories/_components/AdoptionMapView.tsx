@@ -182,20 +182,18 @@ const AdoptionMapView = ({
     })
     return (value: number) => format.format(value / 100)
   }, [locale])
-  const sorted = useMemo(
-    () => [...countries].sort((a, b) => a.name.localeCompare(b.name, locale)),
-    [countries, locale]
-  )
 
   const [query, setQuery] = useState("")
   const options = useMemo<CountryOption[]>(
     () =>
-      sorted.map(({ code, name, value }) => ({
-        value: code,
-        label: name,
-        share: value,
-      })),
-    [sorted]
+      countries
+        .map(({ code, name, value }) => ({
+          value: code,
+          label: name,
+          share: value,
+        }))
+        .sort((a, b) => a.label.localeCompare(b.label, locale)),
+    [countries, locale]
   )
   // react-select keeps option order, so rank names starting with the query first
   const matches = useMemo(() => {
@@ -369,6 +367,8 @@ const AdoptionMapView = ({
 
   const scale = width / view[2]
   const zoomed = scale > 1
+  const isTiny = ([x0, y0, x1, y1]: WorldMapShape["bbox"]) =>
+    Math.max(x1 - x0, y1 - y0) * scale < 16
   const toView = ({ x, y }: Point): Point => ({
     x: (x * width - view[0]) / view[2],
     y: (y * height - view[1]) / view[3],
@@ -427,7 +427,7 @@ const AdoptionMapView = ({
           {paths}
           {shapes
             .filter((s) => s.small)
-            .map(({ code, x, y, bbox: [x0, y0, x1, y1] }) => (
+            .map(({ code, x, y, bbox }) => (
               // Circles, not stroked outlines: wide strokes on complex paths triple touch hit-test cost
               <circle
                 key={code}
@@ -438,7 +438,7 @@ const AdoptionMapView = ({
                 className={cn(
                   "[r:calc(11px/var(--scale))] max-md:[r:calc(26px/var(--scale))]",
                   // Once big enough to hit directly, the circle would only cover neighbours
-                  Math.max(x1 - x0, y1 - y0) * scale >= 16 && "hidden"
+                  !isTiny(bbox) && "hidden"
                 )}
               />
             ))}
@@ -454,21 +454,15 @@ const AdoptionMapView = ({
                 vectorEffect="non-scaling-stroke"
                 className={activeBucket?.fill ?? NO_DATA_FILL}
               />
-              {activeShape.small &&
-                Math.max(
-                  activeShape.bbox[2] - activeShape.bbox[0],
-                  activeShape.bbox[3] - activeShape.bbox[1]
-                ) *
-                  scale <
-                  16 && (
-                  <circle
-                    cx={activeShape.x * width}
-                    cy={activeShape.y * height}
-                    r={8 / scale}
-                    vectorEffect="non-scaling-stroke"
-                    className="fill-none"
-                  />
-                )}
+              {activeShape.small && isTiny(activeShape.bbox) && (
+                <circle
+                  cx={activeShape.x * width}
+                  cy={activeShape.y * height}
+                  r={8 / scale}
+                  vectorEffect="non-scaling-stroke"
+                  className="fill-none"
+                />
+              )}
             </g>
           )}
         </svg>
