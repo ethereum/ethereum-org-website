@@ -1,0 +1,75 @@
+{
+  "commit": "dcb438850bd14911834557c95ac01ed5e7e18223",
+  "wallets": {
+    "ambire": {
+      "license": "GPL-3.0",
+      "erc_5792_support": true
+    },
+    "bitget": {
+      "license": "_PROPRIETARY",
+      "erc_5792_support": false
+    },
+    "coinbaseWallet": {
+      "license": "_PROPRIETARY"
+    },
+    "cypherock": {},
+    "gemwallet": {
+      "license": "GPL-3.0",
+      "erc_5792_support": false
+    },
+    "gridplus": {},
+    "imkey": {},
+    "imtoken": {
+      "license": "_PROPRIETARY"
+    },
+    "infinex": {},
+    "keystone": {},
+    "ledger": {},
+    "metamask": {
+      "license": "_PROPRIETARY_SOURCE_AVAILABLE",
+      "erc_5792_support": true
+    },
+    "nufi": {
+      "license": "_PROPRIETARY",
+      "erc_5792_support": true
+    },
+    "onekey": {},
+    "phantom": {
+      "license": "_PROPRIETARY",
+      "erc_5792_support": false
+    },
+    "pillarx": {
+      "license": "MIT"
+    },
+    "rabby": {
+      "license": {
+        "default": "_UNLICENSED_VISIBLE",
+        "browser": "MIT",
+        "desktop": "MIT"
+      },
+      "erc_5792_support": false
+    },
+    "rainbow": {
+      "license": "GPL-3.0"
+    },
+    "safe": {
+      "license": "GPL-3.0",
+      "erc_5792_support": true
+    },
+    "trezor": {},
+    "trustWallet": {
+      "license": "_PROPRIETARY"
+    },
+    "uniswapWallet": {
+      "license": "GPL-3.0",
+      "erc_5792_support": false
+    },
+    "zerion": {
+      "license": {
+        "default": "_PROPRIETARY",
+        "browser": "GPL-3.0"
+      },
+      "erc_5792_support": false
+    }
+  }
+}

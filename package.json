@@ -35,6 +35,7 @@
     "update-tutorials": "tsx src/scripts/update-tutorials-list.ts",
     "events:validate": "tsx src/scripts/validate-events.ts",
     "sync-upgrades": "tsx src/scripts/sync-upgrades/main.ts",
+    "walletbeat-sync": "tsx src/scripts/walletbeat-sync.ts",
     "prepare": "husky",
     "test": "pnpm test:unit && pnpm test:e2e",
     "test:unit": "USE_MOCK_DATA=true playwright test --project=unit",
