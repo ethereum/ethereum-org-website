@@ -110,10 +110,11 @@ The designers' "heading hugs the content it introduces" effect is the `1x` defau
 
 **`.flow` vs `Stack`/`gap`.** Use `.flow` for *prose* (mixed heading/paragraph/list streams). Use `Stack`/`gap-*` (below) for *composition* -- repeated like-shaped blocks (cards, grid items, control rows). Don't put both on the same container.
 
-**Two subtleties in the shipped rules** (`base.css`):
+**Three subtleties in the shipped rules** (`base.css`):
 
 - **`h2` is matched twice.** It appears in both the `2x` heading rule and the `3x` boundary rule; source order makes `3x` win for a top-level `h2`. An `h2` *inside* a `<section>` is usually the section's first child, so it gets no own gap and the `<section>` boundary owns the `3x`. Net: top-level `h2` = `3x`, nested section heading = the section's `3x`, an `h2` mid-section (rare) = `2x`.
-- **The explicit list top-gap rule** (`* + :is(ul, ol)`) exists because the legacy global `ul`/`ol` rule sets `margin-top: 0` at higher specificity than the zero-specificity `* + *` default -- without it a list would sit flush against the block above it.
+- **The explicit list top-gap rule** (`:is(ul, ol)`) exists because the legacy global `ul`/`ol` rule sets `margin-top: 0` at higher specificity than the zero-specificity 1x default -- without it a list would sit flush against the block above it.
+- **First children are skipped with `:where(:not(:first-child))`, not `* + X`.** Both match the same elements at the same specificity, but a `* +` selector makes Chrome restyle the whole page whenever a popover or dialog inserts a node at the top of `<body>`.
 
 **Line-height** comes from the size-token pairing in `theme.css`; don't override it per component. For an intentional one-off, use the slash form (`text-base/base`), not a separate `leading-*` class.
 

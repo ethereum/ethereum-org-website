@@ -164,24 +164,35 @@
   @apply [--hero-pad:--spacing(8)];
 }
 
+/* react-remove-scroll-bar (Radix dialogs) sets this on <body> and nothing here
+   reads it. Unregistered it inherits, so setting it restyles every element. */
+@property --removed-body-scroll-bar-size {
+  syntax: "*";
+  inherits: false;
+}
+
 @layer base {
   /* `:where()` keeps the scope at zero specificity, so the small type overrides
      below win by intent and a plain utility class can still override any of it.
      Scope = direct children of the region or of any <section> in it (not a
-     [data-flow="skip"] one). A first child has no preceding sibling, so the `+`
-     rules never touch it -- no explicit first-child reset needed. */
+     [data-flow="skip"] one). `:where(:not(:first-child))` skips the first child at
+     zero specificity. Don't write it as `> * + X`: it matches the same elements,
+     but Chrome then restyles the whole page each time a popover or dialog inserts
+     its focus guard at the top of <body>. */
 
   /* 1x default between adjacent blocks (heading->content, p->p, p->list, ...). */
-  :where(.flow, .flow section:not([data-flow="skip"])) > * + * {
+  :where(.flow, .flow section:not([data-flow="skip"]))
+    > *:where(:not(:first-child)) {
     @apply mt-space;
   }
 
   /* 2x above any heading that follows content within a region/section -- a
      subsection heading, or a section heading preceded by a lead image. The
-     section's *first* heading has no preceding sibling so it gets none; the
+     section's *first* heading is a first child so it gets none; the
      section boundary below provides its break. (Ordered before the 3x rule so a
      top-level markdown h1/h2 still wins 3x.) */
-  :where(.flow, .flow section:not([data-flow="skip"])) > * + :is(h2, h3, h4) {
+  :where(.flow, .flow section:not([data-flow="skip"]))
+    > :is(h2, h3, h4):where(:not(:first-child)) {
     @apply mt-space-2x;
   }
 
@@ -190,22 +201,25 @@
      stream). An h2 *inside* a section is its first child, so it has no margin --
      the section element provides the break. An image leading a section sits at
      the 1x default below the section top, hugging its heading, not 3x. */
-  :where(.flow, .flow section:not([data-flow="skip"])) > * + section,
-  :where(.flow) > * + :is(h1, h2) {
+  :where(.flow, .flow section:not([data-flow="skip"]))
+    > section:where(:not(:first-child)),
+  :where(.flow) > :is(h1, h2):where(:not(:first-child)) {
     @apply mt-space-3x;
   }
 
   /* CTA / button groups: extra room above. A marker is needed because a button
      group has no element selector; CTAs trail, so only the top gap matters. */
-  :where(.flow, .flow section:not([data-flow="skip"])) > * + [data-flow="cta"] {
+  :where(.flow, .flow section:not([data-flow="skip"]))
+    > [data-flow="cta"]:where(:not(:first-child)) {
     @apply mt-space-2x;
   }
 
   /* A list following content needs its top gap restored explicitly: the legacy
      global `ul/ol` rule sets margin-top:0 at specificity (0,0,1), which beats the
-     zero-specificity `* + *` default -- so without this a list has no space above
+     zero-specificity 1x default -- so without this a list has no space above
      it. This rule matches that specificity and, being later, wins. */
-  :where(.flow, .flow section:not([data-flow="skip"])) > * + :is(ul, ol) {
+  :where(.flow, .flow section:not([data-flow="skip"]))
+    > :is(ul, ol):where(:not(:first-child)) {
     @apply mt-space;
   }
 
