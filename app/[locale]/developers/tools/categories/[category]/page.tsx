@@ -54,7 +54,7 @@ const Page = async (props: {
   )
   const countByCategory = countTools(allTools, "categoryId")
   const countBySubcategory = countTools(allTools, "subcategory_id")
-  const { categoryLabels, subcategoryLabels } = buildToolLabels(
+  const { categoryLabels, subcategoryLabels, tagLabels } = buildToolLabels(
     t,
     normalized.taxonomy
   )
@@ -93,6 +93,7 @@ const Page = async (props: {
         categories={categories}
         categoryLabels={categoryLabels}
         subcategoryLabels={subcategoryLabels}
+        tagLabels={tagLabels}
         countByCategory={countByCategory}
         countBySubcategory={countBySubcategory}
         totalCount={allTools.length}
