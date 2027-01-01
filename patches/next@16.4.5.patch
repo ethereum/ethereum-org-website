@@ -1,0 +1,52 @@
+diff --git a/dist/client/components/app-router.js b/dist/client/components/app-router.js
+index 6b95b72c51d593d939703a671eda1016d81efd75..bf7bd974ae3b1e07492a074a96ae161408b2f4af 100644
+--- a/dist/client/components/app-router.js
++++ b/dist/client/components/app-router.js
+@@ -145,7 +145,7 @@ function Head({ headRenderTree }) {
+     const head = headRenderTree.data.rsc;
+     const prefetchHead = headRenderTree.data.prefetchRsc;
+     // If no prefetch data is available, then we go straight to rendering `head`.
+-    const resolvedPrefetchRsc = prefetchHead !== null ? prefetchHead : head;
++    const resolvedPrefetchRsc = prefetchHead !== null ? prefetchHead : undefined;
+     // We use `useDeferredValue` to handle switching between the prefetched and
+     // final values. The second argument is returned on initial render, then it
+     // re-renders with the first argument.
+diff --git a/dist/client/components/layout-router.js b/dist/client/components/layout-router.js
+index 316197c6b1e4f8fc97c410fce920c653a70ba2cb..217cedfdbcb5b15489d30a72dd4030f455b42e34 100644
+--- a/dist/client/components/layout-router.js
++++ b/dist/client/components/layout-router.js
+@@ -215,7 +215,7 @@ function ScrollHandler({ children, renderTree }) {
+     // to `rsc` when the dynamic response streams in.
+     //
+     // If no prefetch data is available, then we go straight to rendering `rsc`.
+-    const resolvedPrefetchRsc = renderTree.data.prefetchRsc !== null ? renderTree.data.prefetchRsc : renderTree.data.rsc;
++    const resolvedPrefetchRsc = renderTree.data.prefetchRsc !== null ? renderTree.data.prefetchRsc : undefined;
+     // We use `useDeferredValue` to handle switching between the prefetched and
+     // final values. The second argument is returned on initial render, then it
+     // re-renders with the first argument.
+diff --git a/dist/esm/client/components/app-router.js b/dist/esm/client/components/app-router.js
+index 81248995019eb1cd83124961479b3a08e0e2c946..e17808f2cc8a563793db9bcc4834ec30db337cb2 100644
+--- a/dist/esm/client/components/app-router.js
++++ b/dist/esm/client/components/app-router.js
+@@ -133,7 +133,7 @@ function Head({ headRenderTree }) {
+     const head = headRenderTree.data.rsc;
+     const prefetchHead = headRenderTree.data.prefetchRsc;
+     // If no prefetch data is available, then we go straight to rendering `head`.
+-    const resolvedPrefetchRsc = prefetchHead !== null ? prefetchHead : head;
++    const resolvedPrefetchRsc = prefetchHead !== null ? prefetchHead : undefined;
+     // We use `useDeferredValue` to handle switching between the prefetched and
+     // final values. The second argument is returned on initial render, then it
+     // re-renders with the first argument.
+diff --git a/dist/esm/client/components/layout-router.js b/dist/esm/client/components/layout-router.js
+index 8fa63330cb8c8910a1323693fdabea0a9073377c..0d2335d0a927b635026e4082536c7dc806a484e6 100644
+--- a/dist/esm/client/components/layout-router.js
++++ b/dist/esm/client/components/layout-router.js
+@@ -189,7 +189,7 @@ function ScrollHandler({ children, renderTree }) {
+     // to `rsc` when the dynamic response streams in.
+     //
+     // If no prefetch data is available, then we go straight to rendering `rsc`.
+-    const resolvedPrefetchRsc = renderTree.data.prefetchRsc !== null ? renderTree.data.prefetchRsc : renderTree.data.rsc;
++    const resolvedPrefetchRsc = renderTree.data.prefetchRsc !== null ? renderTree.data.prefetchRsc : undefined;
+     // We use `useDeferredValue` to handle switching between the prefetched and
+     // final values. The second argument is returned on initial render, then it
+     // re-renders with the first argument.
