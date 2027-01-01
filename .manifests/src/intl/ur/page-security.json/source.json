@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-security.json",
-  "generatedAt": "2026-12-30T14:33:49.927Z",
-  "rootHash": "e722126960d5",
+  "generatedAt": "2027-01-01T00:20:39.003Z",
+  "rootHash": "60a635678d23",
   "tree": {
-    "contentHash": "5602bf23994d",
-    "anchorHash": "31328c53e74a",
+    "contentHash": "97df55c0e41c",
+    "anchorHash": "a46b9a0fcd44",
     "children": {
       "page-security-meta-title": {
         "contentHash": "b22857effaa4",
@@ -160,11 +160,11 @@
         }
       },
       "page-security-verify-description-2": {
-        "contentHash": "0826d1a57ac1",
+        "contentHash": "0401d5414857",
         "anchorHash": "4b9f7d802648",
         "children": {
           "prose:0": {
-            "contentHash": "18e9eb5b9523",
+            "contentHash": "06d893fb8a28",
             "anchorHash": "e3b0c44298fc"
           }
         }
@@ -200,7 +200,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-security-how-card-2-description": {
-        "contentHash": "7bb443c51b13",
+        "contentHash": "c7314201bf01",
         "anchorHash": "e3b0c44298fc"
       },
       "page-security-how-card-3-title": {
@@ -404,12 +404,18 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-security-future-nothing-title": {
-        "contentHash": "929c12f531bd",
+        "contentHash": "5f99eadf78bd",
         "anchorHash": "e3b0c44298fc"
       },
       "page-security-future-nothing-description": {
-        "contentHash": "1bab2da2613d",
-        "anchorHash": "e3b0c44298fc"
+        "contentHash": "2323c5217455",
+        "anchorHash": "4b9f7d802648",
+        "children": {
+          "prose:0": {
+            "contentHash": "52624327aa7c",
+            "anchorHash": "e3b0c44298fc"
+          }
+        }
       },
       "page-security-future-scam-title": {
         "contentHash": "b8c40b9c98fd",
@@ -636,5 +642,5 @@
       "page-security-pathway-online-description"
     ]
   },
-  "sourceCommitSha": "20e8450d9adf21c429993ad2aae9a67c24741bf1"
+  "sourceCommitSha": "15f4813ed6b2a95a33c831c11f57cbb72aaf6383"
 }
