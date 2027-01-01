@@ -1,8 +1,11 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { useIntersectionObserver } from "usehooks-ts"
 
 import { cn } from "@/lib/utils/cn"
+
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion"
 
 const TYPING_MS = 60
 const DELETE_MS = 28
@@ -23,10 +26,23 @@ export function TerminalTypewriter({
   const [msgIdx, setMsgIdx] = useState(0)
   const [text, setText] = useState("")
   const [phase, setPhase] = useState<Phase>("typing")
+  const { ref, isIntersecting: inView } = useIntersectionObserver()
+  const { prefersReducedMotion } = usePrefersReducedMotion()
+
   useEffect(() => {
     if (messages.length === 0) return
 
     const msg = messages[msgIdx]
+
+    // Set here, not in render, so the first client render matches the server HTML
+    if (prefersReducedMotion) {
+      setText(msg)
+      setPhase("paused")
+      return
+    }
+
+    if (!inView) return
+
     let id: ReturnType<typeof setTimeout>
 
     if (phase === "typing") {
@@ -49,12 +65,12 @@ export function TerminalTypewriter({
     }
 
     return () => clearTimeout(id)
-  }, [text, phase, msgIdx, messages])
+  }, [text, phase, msgIdx, messages, inView, prefersReducedMotion])
 
   if (messages.length === 0) return null
 
   return (
-    <div className={cn("w-full max-w-2xl", className)}>
+    <div ref={ref} className={cn("w-full max-w-2xl", className)}>
       <div
         dir="ltr"
         className="dark rounded-lg border bg-background-highlight px-5 py-4"
@@ -74,7 +90,14 @@ export function TerminalTypewriter({
             className="text-start text-amber-100 max-sm:h-[2lh]"
           >
             {text}
-            <span className="animate-blink text-amber-100">{"█"}</span>
+            <span
+              className={cn(
+                "animate-blink text-amber-100 motion-reduce:animate-none",
+                !inView && "animate-pause"
+              )}
+            >
+              {"█"}
+            </span>
           </span>
         </div>
       </div>
