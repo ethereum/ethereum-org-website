@@ -23,7 +23,7 @@ Oui. Ethereum fonctionne en continu depuis 2015 sans interruption. Les améliora
 
 La plupart des blocs Ethereum actuels sont assemblés grâce à une division du travail : des constructeurs spécialisés construisent le bloc le plus rentable possible, et le [validateur](/glossary/#validator) dont c'est le tour propose la meilleure offre. Cela empêche la construction professionnelle de blocs de concentrer la [mise](/glossary/#staking) entre les mains des plus grands opérateurs, mais depuis 2022, cela repose sur des logiciels hors protocole que le réseau ne peut pas vérifier.
 
-**La séparation proposant-constructeur intégrée (ePBS, ou EIP-7732)** déplace cette séparation dans le protocole, éliminant le besoin de faire confiance aux relais, les intermédiaires tiers qui transmettent actuellement les blocs entre les constructeurs et les validateurs. L'ePBS fait partie de la mise à jour [Glamsterdam](/roadmap/glamsterdam/), qui est en ligne sur le réseau de test Sepolia depuis le 6 octobre 2026. L'activation sur le réseau de test Hoodi est [prévue pour le 15 décembre 2026 à 19:12:24 UTC](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule). Les développeurs principaux ont [provisoirement fixé le 26 janvier 2027 pour le Réseau principal](https://forkcast.org/upgrade/glamsterdam), si la mise à jour Hoodi se déroule sans problème.
+**La séparation proposant-constructeur intégrée (ePBS, ou EIP-7732)** déplace cette séparation dans le protocole, éliminant le besoin de faire confiance aux relais, les intermédiaires tiers qui transmettent actuellement les blocs entre les constructeurs et les validateurs. L'ePBS fait partie de la mise à jour [Glamsterdam](/roadmap/glamsterdam/), qui est en ligne sur le réseau de test Sepolia depuis le 6 octobre 2026 et sur le [réseau de test Hoodi](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule) depuis le 15 décembre 2026. [L'activation sur le Réseau principal est prévue pour le 26 janvier 2027](https://forkcast.org/upgrade/glamsterdam).
 
 <ButtonLink variant="outline" href="/roadmap/pbs/">En savoir plus sur la séparation proposant-constructeur</ButtonLink>
 
@@ -35,7 +35,9 @@ FOCIL a été proposé pour [Hegotá](/roadmap/hegota/#focil), la mise à jour c
 
 ## Finalité plus rapide {#faster-finality}
 
-Pour les utilisateurs, la [finalité](/glossary/#finality) est le moment où une transaction devient permanente, lorsque son annulation coûterait à un attaquant une quantité énorme d'ETH mis en jeu. Aujourd'hui, la finalité prend environ 15 minutes, et **les chercheurs veulent réduire ce délai de manière drastique**. Les travaux ont commencé sous la forme d'une finalité à créneau unique, ont évolué vers une finalité à trois créneaux, et se poursuivent maintenant sous le nom de Minimmit, un protocole de consensus à un tour dans le programme Lean Ethereum introduit en juillet 2025. La finalité en quelques secondes est un objectif à long terme sur l'ébauche de la feuille de route, visant approximativement 2029. Cela reste un domaine de recherche actif, et aucune mise à jour de finalité n'est encore assignée à un fork.
+Pour les utilisateurs, la [finalité](/glossary/#finality) est le moment où une transaction devient permanente, lorsque son annulation nécessiterait qu'un attaquant contrôle une quantité énorme d'ETH mis en jeu. Aujourd'hui, la finalité prend environ 15 minutes, et **les chercheurs veulent réduire ce délai de manière drastique**. La recherche a exploré plusieurs conceptions, notamment la finalité à créneau unique, la finalité à trois créneaux et Minimmit, un protocole dans lequel un bloc peut être finalisé après un seul tour de vote. En septembre 2026, le groupe EF Protocol a désigné le [« consensus découplé »](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality), qui sépare la finalité de la production de blocs, comme sa direction de conception pour une finalité plus rapide. La sécurité post-quantique a depuis pris la priorité : en décembre 2026, les développeurs principaux ont [écarté le consensus découplé à court terme](https://forkcast.org/calls/acdc/193/) et [ont choisi une modification post-quantique provisoire de la façon dont les validateurs votent](https://forkcast.org/calls/acdc/194/) comme fonctionnalité principale de la prochaine mise à jour Izar. La finalité en quelques secondes reste un objectif à long terme sur la [strawmap](https://strawmap.org/), et aucune mise à jour pour accélérer la finalité n'a été programmée.
+
+Par précaution contre les fausses signatures de validateurs, les sanctions automatiques (réductions) pour les validateurs qui signent des votes contradictoires doivent être suspendues sur le Réseau principal du 7 janvier 2027 jusqu'à ce que la [mise à jour Izar](/roadmap/security/quantum-resistance/#timeline) fasse passer les validateurs à des signatures à résistance quantique ([EIP-8560](https://eips.ethereum.org/EIPS/eip-8560)). La quantité d'ETH mis en jeu nécessaire pour finaliser des blocs contradictoires ne change pas. Les validateurs peuvent toujours perdre leur mise s'ils proposent deux blocs différents pour le même créneau, et la communauté peut toujours sanctionner un attaquant par le biais d'une mise à jour coordonnée si elle en convient. [Les validateurs doivent mettre à jour leurs clients](/staking/#validator-notice) avant le 7 janvier 2027.
 
 <ButtonLink variant="outline" href="/roadmap/single-slot-finality/">En savoir plus sur la recherche d'une finalité plus rapide</ButtonLink>
 
@@ -104,7 +106,7 @@ En cours :
 À la mi-2026 :
 
 - **Construction de blocs et résistance à la censure** : L'ePBS et les listes d'accès au niveau du bloc sont en ligne sur les réseaux de test Sepolia et Hoodi dans le cadre de Glamsterdam. FOCIL a été refusé pour Hegotá en décembre 2026.
-- **Finalité** : Minimmit et les travaux plus larges sur le consensus Lean Ethereum restent en recherche active sans affectation de fork pour le moment.
+- **Finalité** : Une finalité plus rapide vient désormais après les travaux post-quantiques. Les développeurs principaux ont écarté le consensus découplé à court terme en décembre 2026, et aucune mise à jour pour accélérer la finalité n'a été programmée.
 - **Résistance quantique** : Les travaux sur les signatures de validateur et les preuves de consensus post-quantiques se poursuivent. Découvrez [quand les changements post-quantiques sont censés arriver](/roadmap/security/quantum-resistance/#timeline).
 - **Simplification** : Pectra et Fusaka ont été déployées ; Glamsterdam et Heze apportent la prochaine série de nettoyages.
 
@@ -112,6 +114,7 @@ Aucune partie de ce travail n'est terminée, et tous les délais sont des estima
 
 ## Lectures complémentaires {#further-reading}
 
+- [Comment l'informatique quantique et l'IA pourraient changer la sécurité numérique](/pqai/)
 - [Forkcast : Suivi des mises à jour du réseau Ethereum](https://forkcast.org)
 - [Strawmap : une ébauche de la feuille de route L1 d'Ethereum](https://strawmap.org) - _EF Architecture_
 - [Ethereum post-quantique](https://pq.ethereum.org) - _Fondation Ethereum_

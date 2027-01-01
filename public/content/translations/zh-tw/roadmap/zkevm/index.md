@@ -31,9 +31,9 @@ zkEVM 驗證將區塊驗證轉變為「N 分之 1」模型：
 
 1. **執行**：證明者執行區塊中的所有交易，追蹤每一個狀態變更
 2. **證明**：證明者產生一個密碼學證明（[SNARK 或 STARK](/zero-knowledge-proofs/#types-of-zero-knowledge-proofs)），以證明執行的正確性
-3. **驗證**：驗證者驗證該證明，而不是重新執行交易——這比完全重新執行要便宜得多
+3. **驗證**：驗證者最終將驗證該證明，而不是重新執行交易——這比完全重新執行要便宜得多
 
-安全保證保持不變：如果執行不正確，就無法產生有效的證明。但現在，不再是每個節點都進行昂貴的運算，而是只有證明者才需要這麼做——而且驗證的成本夠低，不會對 Gas 限制造成約束。
+安全保證保持不變：如果執行不正確，就無法產生有效的證明。不再是每個節點都進行昂貴的運算，而是只有證明者會這麼做——而且驗證的成本夠低，不會對 Gas 限制造成約束。
 
 ### 類型 1 zkEVM {#type-1-zkevm}
 
@@ -66,7 +66,7 @@ zkEVM 根據其與以太坊的相容性分為不同類型：
 
 zkEVM 第一層 (L1) 驗證的主要挑戰是速度。以太坊區塊每 12 秒產生一次，這意味著證明需要在相似的時間範圍內產生，才能對共識有用。
 
-目前的 zkEVM 實作可能需要幾分鐘到幾個小時才能證明單一區塊。研究的重點是透過以下方式縮小這個差距：
+證明速度已經變得快許多：在 [Ethproofs](https://ethproofs.org/) 上追蹤的幾個 zkVM 證明者已經展示了在 10 秒內證明主網（Mainnet）區塊的能力。然而，證明時間並不等同於已準備好用於共識。為了讓證明對共識產生作用，它們還必須可靠地為每個區塊產生、在網路上共享並及時驗證。現在的研究重點是透過以下方式縮小這個差距，並使即時證明在運行成本上變得可負擔：
 
 - **平行化**：將證明工作分配到多台機器上
 - **專用硬體**：設計針對 ZK 證明最佳化的電路和硬體
@@ -75,25 +75,29 @@ zkEVM 第一層 (L1) 驗證的主要挑戰是速度。以太坊區塊每 12 秒�
 
 ## 目前的研究與實作 {#current-research}
 
-以太坊基金會透過 [Privacy Stewards of Ethereum (PSE)](https://pse.dev/) 團隊資助 zkEVM 研究。主要的研究方向包括：
+以太坊基金會的 [zkEVM 團隊](https://zkevm.ethereum.foundation/)主導這項工作。主要的研究方向包括：
 
 - **即時證明**：在 12 秒的時槽內產生完整的區塊證明
 - **客戶端整合**：標準化執行客戶端與證明者之間的介面
 - **經濟誘因**：設計永續的證明者市場和費用結構
 
+### 選擇性執行證明 {#optional-execution-proofs}
+
+zkEVM 團隊提出了 [EIP-8025](https://eips.ethereum.org/EIPS/eip-8025)（選擇性執行證明），作為用證明取代重新執行的第一步。選擇參與的證明者會產生每個區塊執行的證明，並在網路上共享。選擇驗證這些證明的節點可以在沒有執行層狀態的情況下檢查證明，但在這個選擇性階段，它們[仍然會重新執行每個區塊](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer)。經過驗證的證明只是一個額外的訊號：它不決定分叉選擇，且驗證者絕不能為了等待證明而延遲區塊驗證或驗證者投票。EIP-8025 不會改變共識有效性規則。讓證明取代重新執行將是後續的步驟，需要另外的提案。
+
+EIP-8025 曾被提議納入 Hegotá 升級，但被拒絕納入，這記錄在 Hegotá 規劃 EIP（[EIP-8081](https://eips.ethereum.org/EIPS/eip-8081)）中。它目前仍是草案，並未包含在任何已排定的升級中。
+
 ### 實作狀態 {#implementations}
 
-目前有幾個 zkVM 實作正在開發和測試中，用於以太坊區塊證明：
+[以太坊基金會的 zkVM 追蹤器](https://zkevm.ethereum.foundation/track)列出了符合其準備就緒標準的 zkVM，這些標準包括開源以及是通過其 ISA 合規性測試的 64 位元 RISC-V 機器。截至 2026 年 12 月，它列出了：
 
 | 實作 | 架構 |
 |----------------|--------------|
-| [OpenVM](https://github.com/openvm-org/openvm) | rv32im |
-| [RISC Zero](https://github.com/risc0/risc0) | rv32im |
-| [Airbender](https://github.com/matter-labs/zksync-airbender) | rv32im |
-| [Jolt](https://github.com/a16z/jolt) | rv32im |
-| [Zisk](https://github.com/0xPolygonHermez/zisk) | rv64ima |
+| [LambdaVM](https://github.com/yetanotherco/lambda_vm) | RV64IM_Zicclsm |
+| [OpenVM](https://github.com/openvm-org/openvm) | RV64IM_Zicclsm |
+| [ZisK](https://github.com/0xPolygonHermez/zisk) | RV64IMFDAC_Zicclsm |
 
-這些實作使用基於 RISC-V 的虛擬機來執行 EVM 位元組碼，然後產生正確執行的 ZK 證明。最新的測試結果和進度可在[以太坊基金會的 zkVM 追蹤器](https://zkevm.ethereum.foundation/zkvm-tracker)上查看。
+這些實作使用基於 RISC-V 的虛擬機來執行 EVM 位元組碼，然後產生正確執行的 ZK 證明。最新的測試結果可在追蹤器上查看，而這些及其他 zkVM 的證明效能則在 [Ethproofs](https://ethproofs.org/) 上進行追蹤。
 
 ## zkEVM 如何與其他升級配合 {#related-upgrades}
 
@@ -101,14 +105,14 @@ zkEVM 第一層 (L1) 驗證與其他幾個以太坊路線圖項目相關聯：
 
 - **新狀態樹**：分區二元樹（[EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)）被提議用來取代早期的 [Verkle 樹](/roadmap/verkle-trees/)設計，這將為無狀態驗證提供更小的見證資料，並且在設計上更容易證明
 - **[無狀態性](/roadmap/statelessness/)**：zkEVM 是一個關鍵的推動因素——有了執行的 ZK 證明，節點不需要完整的狀態就能驗證區塊
-- **[PBS](/roadmap/pbs/)**：區塊建構者可能會整合證明產生過程，或者可能會出現一個獨立的證明者市場
-- **[單槽最終性](/roadmap/single-slot-finality/)**：更快的證明產生可以透過密碼學保證實現單槽最終性
+- **[PBS](/roadmap/pbs/)**：包含在格蘭斯特丹（Glamsterdam）升級中的內建 PBS（[ePBS](/roadmap/glamsterdam/#epbs)）重構了時槽，讓證明者在區塊可用與驗證者投票截止時間之間獲得更多時間。區塊構建者也可能會整合證明產生過程，或者可能會出現一個獨立的證明者市場
+- **[更快的最終性](/roadmap/single-slot-finality/)**：更快的證明產生可以透過密碼學保證支援更快的最終性
 
 <Alert variant="warning">
 <AlertEmoji text="🧪" />
 <AlertContent>
 <AlertDescription>
-zkEVM 第一層 (L1) 驗證正處於積極研究階段，尚未整合到正式環境的以太坊客戶端中。
+zkEVM 第一層 (L1) 驗證正處於積極研究階段，尚未整合到正式環境的以太坊客戶端中。選擇性執行證明（EIP-8025）已被提議作為第一步，但尚未排定於網路升級中。
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -117,6 +121,8 @@ zkEVM 第一層 (L1) 驗證正處於積極研究階段，尚未整合到正式�
 
 - [zkEVM Foundation](https://zkevm.ethereum.foundation) - 官方以太坊基金會 zkEVM 研究中心
 - [Ethproofs](https://ethproofs.org/) - 追蹤即時證明以太坊的競賽
+- [EIP-8025：選擇性執行證明](https://eips.ethereum.org/EIPS/eip-8025) - 技術規範
+- [EIP-8025：將選擇性執行證明引入 Hegotá](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) - 以太坊基金會 zkEVM 團隊
 - [zkevm.fyi](https://zkevm.fyi) - 關於第一層 (L1) zkEVM 的技術書籍
 - [PSE zkEVM 規範](https://github.com/privacy-scaling-explorations/zkevm-specs) - 技術規範
 - [The Verge](https://vitalik.eth.limo/general/2024/10/23/futures4.html) - Vitalik 對驗證改進的概述

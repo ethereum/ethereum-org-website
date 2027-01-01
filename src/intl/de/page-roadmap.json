@@ -31,7 +31,7 @@
   "page-roadmap-danksharding-title": "Danksharding",
   "page-roadmap-danksharding-description": "Danksharding macht Layer-2-Rollups (L2) für Benutzer viel günstiger, indem Ethereum-Blöcken Daten-\"Blobs\" hinzugefügt werden.",
   "page-roadmap-single-slot-finality-title": "Single-Slot-Finalität",
-  "page-roadmap-single-slot-finality-description": "Anstatt fünfzehn Minuten zu warten, könnten Blöcke im selben Slot vorgeschlagen und endgültig gemacht werden. Dies ist bequemer für Apps und schwerer anzugreifen.",
+  "page-roadmap-single-slot-finality-description": "Anstatt etwa fünfzehn Minuten zu warten, könnten Blöcke in Sekunden endgültig gemacht werden. Dies ist bequemer für Apps und schwerer anzugreifen.",
   "page-roadmap-account-abstraction-title": "Kontoabstraktion",
   "page-roadmap-account-abstraction-description": "Kontoabstraktion ist eine Klasse von Upgrades, die Smart-Contract-Wallets nativ auf Ethereum unterstützen, anstatt komplexe Middleware verwenden zu müssen.",
   "page-roadmap-statelessness-title": "Zustandslosigkeit",

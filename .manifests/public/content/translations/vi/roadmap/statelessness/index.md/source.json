@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/statelessness/index.md",
-  "generatedAt": "2026-12-20T15:31:31.175Z",
-  "rootHash": "c428bef67e70",
+  "generatedAt": "2027-01-01T00:27:40.686Z",
+  "rootHash": "f04e355d075e",
   "tree": {
-    "contentHash": "5e71be93f0ef",
-    "anchorHash": "0678b88ac59e",
+    "contentHash": "0f0448493102",
+    "anchorHash": "3c7f59ea4da6",
     "children": {
       "frontmatter:title": {
         "contentHash": "cc2bc5908f84",
@@ -159,8 +159,8 @@
         ]
       },
       "statelessness-2": {
-        "contentHash": "722aed06cd6c",
-        "anchorHash": "ebe306c84bf9",
+        "contentHash": "24a5910d6a09",
+        "anchorHash": "f5a78f7cfd8d",
         "labelHash": "6c88f20571b1",
         "children": {
           "_label": {
@@ -172,8 +172,8 @@
             "anchorHash": "e3b0c44298fc"
           },
           "weak-statelessness": {
-            "contentHash": "88c8d1c6313b",
-            "anchorHash": "a75f82fd908b",
+            "contentHash": "392fcc4b1063",
+            "anchorHash": "c6a7a3d82c29",
             "labelHash": "ab0644f98a87",
             "children": {
               "_label": {
@@ -181,20 +181,20 @@
                 "anchorHash": "e3b0c44298fc"
               },
               "prose:3": {
-                "contentHash": "e4e8b5ac2d2d",
+                "contentHash": "f9d369287ff9",
                 "anchorHash": "e3b0c44298fc"
               },
               "link:0": {
-                "contentHash": "0b66605f93f8",
-                "anchorHash": "864ffba16f54"
+                "contentHash": "16a292f0501d",
+                "anchorHash": "6c9f8d2d0eb7"
               },
               "prose:4": {
-                "contentHash": "b60b4a07f0d9",
+                "contentHash": "02cae6812370",
                 "anchorHash": "e3b0c44298fc"
               },
               "link:1": {
-                "contentHash": "860168773b3c",
-                "anchorHash": "dbd9c3cd11b2"
+                "contentHash": "0b66605f93f8",
+                "anchorHash": "864ffba16f54"
               },
               "prose:5": {
                 "contentHash": "aa5ca6bb3f42",
@@ -241,12 +241,8 @@
                   "html-tag:0"
                 ]
               },
-              "prose:1": {
-                "contentHash": "9742221d67cd",
-                "anchorHash": "e3b0c44298fc"
-              },
               "prose:2": {
-                "contentHash": "02cae6812370",
+                "contentHash": "0f519d97a7de",
                 "anchorHash": "e3b0c44298fc"
               }
             },
@@ -260,9 +256,11 @@
               "link:2",
               "prose:6",
               "component:8",
-              "prose:1",
+              "prose:2",
               "link:0",
-              "prose:2"
+              "prose:3",
+              "link:1",
+              "prose:4"
             ]
           },
           "strong-statelessness": {
@@ -481,5 +479,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "0434b3a79565a46319c2450e3db22968335b18ce"
+  "sourceCommitSha": "15f4813ed6b2a95a33c831c11f57cbb72aaf6383"
 }

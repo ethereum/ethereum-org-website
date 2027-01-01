@@ -45,7 +45,7 @@ Cuando interactúa con una aplicación descentralizada (dapp) o un contrato inte
 Use estas herramientas para verificar y revocar aprobaciones:
 
 - [Revoke.cash](https://revoke.cash/): conecte su billetera para ver todas las aprobaciones activas y revocarlas
-- [Revokescout](https://revoke.blockscout.com/): verifique y revoque aprobaciones a través de Blockscout
+- [Revokescout](https://eth.blockscout.com/essential-dapps/revoke): verifique y revoque aprobaciones a través de Blockscout
 - [Etherscan Token Approval Checker](https://etherscan.io/tokenapprovalchecker): verifique y revoque aprobaciones a través de Etherscan
 
 <DocLink href="/guides/how-to-revoke-token-access/">
@@ -127,14 +127,10 @@ Denunciar sigue siendo valioso. Las denuncias ayudan a las autoridades policiale
 
 Las estafas de recuperación se dirigen específicamente a personas que ya han perdido fondos. Los estafadores monitorean las redes sociales en busca de personas que hablan sobre haber sido estafadas, y luego se comunican haciéndose pasar por "investigadores de la cadena de bloques" o "expertos en recuperación de cripto".
 
-Prometen rastrear y recuperar sus cripto robadas a cambio de una tarifa por adelantado. Después de que usted paga, desaparecen.
+Prometen rastrear y recuperar sus cripto robadas a cambio de una tarifa por adelantado. Después de que usted paga, desaparecen. Algunos se hacen pasar por la policía o agencias gubernamentales, o lo envían a sitios web falsos de denuncia de delitos, así que escriba usted mismo la dirección de un sitio de denuncia oficial en su navegador.
 
 **Ningún servicio legítimo puede revertir las transacciones de la cadena de bloques.** Cualquiera que prometa esto está mintiendo. Esta es una de las estafas de seguimiento más comunes.
 
 ## Tipos de estafas a las que debe prestar atención {#scam-types}
 
-Los estafadores reutilizan el mismo puñado de trucos, desde sorteos falsos e imitadores hasta trampas de firmas. Aprender a reconocerlos es la mejor manera de evitar ser un objetivo nuevamente.
-
-<DocLink href="/security/scams/">
-  Cómo detectar estafas de cripto
-</DocLink>
+Los estafadores reutilizan el mismo puñado de trucos, desde sorteos falsos e imitadores hasta trampas de firmas. Aprender a reconocerlos es la mejor manera de evitar ser un objetivo nuevamente: consulte [cómo detectar estafas de cripto](/security/scams/).

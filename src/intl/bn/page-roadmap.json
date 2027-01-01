@@ -31,7 +31,7 @@
   "page-roadmap-danksharding-title": "ড্যাঙ্কশার্ডিং",
   "page-roadmap-danksharding-description": "ড্যাঙ্কশার্ডিং ইথেরিয়াম ব্লকগুলিতে ডেটার \"ব্লব\" যোগ করে ব্যবহারকারীদের জন্য L2 রোলআপগুলিকে অনেক সস্তা করে তোলে।",
   "page-roadmap-single-slot-finality-title": "একক স্লট চূড়ান্তকরণ",
-  "page-roadmap-single-slot-finality-description": "পনেরো মিনিট অপেক্ষা করার পরিবর্তে, ব্লকগুলি একই স্লটে প্রস্তাবিত এবং চূড়ান্তকৃত হতে পারে। এটি অ্যাপগুলির জন্য আরও সুবিধাজনক এবং আক্রমণ করা কঠিন।",
+  "page-roadmap-single-slot-finality-description": "প্রায় পনেরো মিনিট অপেক্ষা করার পরিবর্তে, ব্লকগুলি কয়েক সেকেন্ডের মধ্যে চূড়ান্তকৃত হতে পারে। এটি অ্যাপগুলির জন্য আরও সুবিধাজনক এবং আক্রমণ করা কঠিন।",
   "page-roadmap-account-abstraction-title": "অ্যাকাউন্ট বিমূর্তকরণ",
   "page-roadmap-account-abstraction-description": "অ্যাকাউন্ট বিমূর্তকরণ হলো আপগ্রেডের একটি শ্রেণী যা জটিল মিডলওয়্যার ব্যবহার করার পরিবর্তে ইথেরিয়ামে নেটিভভাবে স্মার্ট কন্ট্রাক্ট ওয়ালেটগুলিকে সমর্থন করে।",
   "page-roadmap-statelessness-title": "স্টেটহীনতা",

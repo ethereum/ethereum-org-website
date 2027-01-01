@@ -31,7 +31,7 @@
   "page-roadmap-danksharding-title": "Danksharding",
   "page-roadmap-danksharding-description": "Danksharding sprawia, że rollupy warstwy 2 (L2) są znacznie tańsze dla użytkowników poprzez dodawanie „blobów” danych do bloków Ethereum.",
   "page-roadmap-single-slot-finality-title": "Ostateczność w pojedynczym slocie",
-  "page-roadmap-single-slot-finality-description": "Zamiast czekać piętnaście minut, bloki mogłyby być proponowane i sfinalizowane w tym samym slocie. Jest to wygodniejsze dla aplikacji i trudniejsze do zaatakowania.",
+  "page-roadmap-single-slot-finality-description": "Zamiast czekać około piętnastu minut, bloki mogłyby być sfinalizowane w kilka sekund. Jest to wygodniejsze dla aplikacji i trudniejsze do zaatakowania.",
   "page-roadmap-account-abstraction-title": "Abstrakcja konta",
   "page-roadmap-account-abstraction-description": "Abstrakcja konta to klasa aktualizacji, które natywnie wspierają portfele oparte na inteligentnych kontraktach w Ethereum, zamiast konieczności używania złożonego oprogramowania pośredniczącego.",
   "page-roadmap-statelessness-title": "Bezstanowość",

@@ -17,7 +17,7 @@ La Fondazione Ethereum si sta preparando per l'IA avanzata e [la minaccia dei co
 
 <ExpandableCard title="Oggi Ethereum è a rischio a causa dell'IA?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked is ethereum at risk from AI today?">
 
-Nessuna tecnica di IA nota pubblicamente può violare le firme che proteggono gli account di Ethereum e non c'è nulla che tu debba fare. Il rischio più vicino è nel software: l'IA sta rendendo i bug nel codice più facili da trovare, motivo per cui i team che costruiscono i client e le app di Ethereum stanno rafforzando il loro codice ora.
+Nessuna tecnica di IA nota pubblicamente può violare le firme che proteggono gli account di Ethereum e la maggior parte dei detentori di ETH non deve fare nulla a causa dell'IA. Il rischio più vicino è nel software: l'IA sta rendendo i bug nel codice più facili da trovare, motivo per cui i team che costruiscono i client e le app di Ethereum stanno rafforzando il loro codice ora. I ricercatori si aspettano inoltre che l'IA acceleri la ricerca che potrebbe alla fine indebolire la matematica alla base delle firme odierne. È previsto che i validatori passino prima a firme sicure contro i computer quantistici. Fino a quando non lo faranno, le penalità automatiche per i voti contrastanti dei validatori sono sospese dal 7 gennaio 2027, perché una singola firma di gruppo falsificata potrebbe essere utilizzata per penalizzare molti validatori contemporaneamente.&#x2060;<sup>[[12]](#further-reading)</sup>
 
 </ExpandableCard>
 
@@ -49,7 +49,7 @@ La risposta di Ethereum all'IA non è una singola funzionalità. È un impegno a
 
 ### Crittografia conservativa {#conservative-cryptography}
 
-La Fondazione Ethereum sta sostenendo il passaggio alla **crittografia basata su hash**, che si affida ad alcune delle matematiche più conservative e ben studiate disponibili. Ethereum dipende già dalla sicurezza delle funzioni di hash. I nuovi schemi di firma necessitano ancora di un'attenta revisione su come utilizzano tali funzioni e su come vengono implementati. I ricercatori della Fondazione Ethereum raccomandano Keccak-256, la funzione di hash che Ethereum utilizza fin dal lancio, per tutto questo lavoro, perché ha resistito ad anni di tentativi di violazione e ha ancora un ampio margine di sicurezza.&#x2060;<sup>[[4]](#further-reading)</sup>
+La Fondazione Ethereum sta sostenendo il passaggio alla **crittografia basata su hash**, che si affida ad alcune delle matematiche più conservative e ben studiate disponibili. Ethereum dipende già dalla sicurezza delle funzioni di hash. I nuovi schemi di firma necessitano ancora di un'attenta revisione su come utilizzano tali funzioni e su come vengono implementati. I ricercatori della Fondazione Ethereum raccomandano la famiglia di funzioni di hash Keccak per tutto questo lavoro, incluso Keccak-256, la funzione di hash che Ethereum utilizza fin dal lancio, perché Keccak ha resistito ad anni di tentativi di violazione e ha ancora un ampio margine di sicurezza.&#x2060;<sup>[[4]](#further-reading)</sup>
 
 La stessa mossa protegge dai computer quantistici, motivo per cui le due minacce condividono un unico piano. Le firme dei validatori, gli account utente e i dati che i [rollup](/glossary/#rollups) pubblicano passerebbero tutti a questo sistema, sebbene quale schema di firma utilizzeranno gli account sia ancora in fase di decisione. [Come Ethereum si sta preparando per i computer quantistici](/roadmap/security/quantum-resistance/#the-plan) spiega ogni parte in modo più dettagliato.
 
@@ -71,7 +71,8 @@ Ethereum funziona su [diversi client creati in modo indipendente](/developers/do
 
 ## Cosa significa questo per te {#what-this-means-for-you}
 
-- **Se detieni ETH:** non c'è nulla che tu debba fare oggi a causa di queste minacce. Se un aggiornamento successivo ti offrirà nuovi modi per proteggere il tuo account, il supporto varierà a seconda del portafoglio, quindi segui gli annunci ufficiali del tuo portafoglio. **Nessun aggiornamento ti richiederà mai di inviare i tuoi ETH a qualcuno o di condividere la tua frase di recupero.** Aspettati che i truffatori usino i titoli sull'IA e sulla crittografia violata per creare panico.
+- **Se detieni ETH:** la maggior parte dei detentori non deve fare nulla oggi a causa di queste minacce. Se un aggiornamento successivo ti offrirà nuovi modi per proteggere il tuo account, il supporto varierà a seconda del portafoglio, quindi segui gli annunci ufficiali del tuo portafoglio. **Nessun aggiornamento ti richiederà mai di inviare i tuoi ETH a qualcuno o di condividere la tua frase di recupero.** Aspettati che i truffatori usino i titoli sull'IA e sulla crittografia violata per creare panico.
+- **Se esegui un validatore:** mantieni aggiornato il software del tuo client e [controlla l'avviso attuale per i validatori](/staking/#validator-notice).
 - **L'IA ha cambiato anche le truffe.** Video deepfake, voci clonate e chatbot IA che rimandano a siti web falsi sono tutti in uso oggi. [Scopri come individuare le truffe cripto](/security/scams/).
 - **Se permetti agli agenti IA di usare il tuo portafoglio:** dai loro un account separato con solo i fondi di cui hanno bisogno e imposta limiti di spesa. [Scopri come gestire approvazioni e deleghe](/security/ethereum/#manage-approvals-permits-and-delegations).
 - **Se costruisci su Ethereum:** presumi che gli aggressori abbiano strumenti di IA in grado di leggere il tuo codice più velocemente di qualsiasi essere umano. Usa audit, metodi formali e bug bounty, e usa gli stessi strumenti di IA per cercare problemi prima che lo facciano gli aggressori. Se la tua app, rollup o ponte si basa su prove BN254, riesamina le sue difese ora.
@@ -119,6 +120,7 @@ No. "Post-IA" è un obiettivo, non una garanzia. I ricercatori di Ethlabs dietro
 9. [Pensieri iniziali su pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Una visione di Ethlabs sulle cronologie post-quantistiche e post-IA](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 11. [All Core Devs Execution call #252, 29 dicembre 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
+12. [Aggiornamento del livello di consenso per il 7 gennaio 2027: sospensione temporanea degli slashing automatici degli attestatori](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _Fondazione Ethereum_
 
 - [Preparare Ethereum per i computer quantistici](/roadmap/security/quantum-resistance/)
 - [Perché la sicurezza è importante](/security/)

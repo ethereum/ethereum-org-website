@@ -31,7 +31,7 @@
   "page-roadmap-danksharding-title": "丹克分片",
   "page-roadmap-danksharding-description": "丹克分片透過在以太坊區塊中加入「資料塊」，讓使用者使用第二層 (L2) 匯總的成本大幅降低。",
   "page-roadmap-single-slot-finality-title": "單槽最終性",
-  "page-roadmap-single-slot-finality-description": "區塊可以在同一個時槽中被提案並已定案，而不需要等待十五分鐘。這對應用程式來說更方便，且更難以被攻擊。",
+  "page-roadmap-single-slot-finality-description": "區塊可以在幾秒鐘內已定案，而不需要等待大約十五分鐘。這對應用程式來說更方便，且更難以被攻擊。",
   "page-roadmap-account-abstraction-title": "帳戶抽象化",
   "page-roadmap-account-abstraction-description": "帳戶抽象化是一類升級，能在以太坊上原生支援智能合約錢包，而不需要使用複雜的中介軟體。",
   "page-roadmap-statelessness-title": "無狀態性",

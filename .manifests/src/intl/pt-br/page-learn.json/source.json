@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-learn.json",
-  "generatedAt": "2026-12-01T04:25:25.207Z",
-  "rootHash": "dea78f23e2b4",
+  "generatedAt": "2027-01-01T00:21:32.392Z",
+  "rootHash": "c10e4a7769ed",
   "tree": {
-    "contentHash": "a3872b18531b",
-    "anchorHash": "52bb58e2682b",
+    "contentHash": "fe1ba39c1805",
+    "anchorHash": "c9b28a3b1db0",
     "children": {
       "about-ethereum-video-series": {
         "contentHash": "5560b6bc4617",
@@ -233,6 +233,10 @@
       },
       "additional-reading-security": {
         "contentHash": "a1c33d8a5544",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "additional-reading-pqai": {
+        "contentHash": "5956fe56cf5c",
         "anchorHash": "e3b0c44298fc"
       },
       "additional-reading-gas": {
@@ -546,6 +550,7 @@
       "additional-reading-how-to-create-an-ethereum-account",
       "additional-reading-how-to-use-a-wallet",
       "additional-reading-security",
+      "additional-reading-pqai",
       "additional-reading-gas",
       "additional-reading-bridges",
       "additional-reading-support",
@@ -611,5 +616,5 @@
       "the-daily-gwei-description"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "15f4813ed6b2a95a33c831c11f57cbb72aaf6383"
 }

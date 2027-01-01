@@ -37,7 +37,7 @@
   "page-find-wallet-sell-for-fiat": "Vender por efectivo",
   "page-find-wallet-sell-for-fiat-desc": "Vende cripto por dinero fiduciario directamente en la billetera \n *Nota: el retiro de cripto puede ser específico de la región",
   "page-find-wallet-network-support": "Soporte de red",
-  "page-find-wallet-notice-keystone": "Keystone reportó una brecha de seguridad en octubre de 2026. Si recibiste un dispositivo Keystone después del 20 de octubre de 2026, confirma con el soporte de Keystone que es genuino antes de usarlo. Compra solo directamente a Keystone.",
+  "page-find-wallet-notice-keystone": "Keystone reportó una brecha de seguridad en octubre de 2026. Un Keystone de un lote anterior recibido el 20 de octubre de 2026 o después podría ser falsificado incluso si pasa la verificación de autenticidad de Keystone, así que contacta al soporte de Keystone antes de usarlo. Keystone dice que reemplazará estos dispositivos. Compra solo directamente a Keystone.",
   "page-find-wallet-multisig": "Multifirma",
   "page-find-wallet-multisig-desc": "Billeteras que requieren múltiples firmas para autorizar una transacción",
   "page-find-wallet-social-recovery": "Recuperación social",

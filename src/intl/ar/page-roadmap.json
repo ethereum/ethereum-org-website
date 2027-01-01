@@ -31,7 +31,7 @@
   "page-roadmap-danksharding-title": "تجزئة دانك",
   "page-roadmap-danksharding-description": "تجعل تجزئة دانك تجميعات ⁦L2⁩ أرخص بكثير للمستخدمين عن طريق إضافة \"كتل بيانات\" إلى كتل إيثيريوم.",
   "page-roadmap-single-slot-finality-title": "نهائية الخانة الواحدة",
-  "page-roadmap-single-slot-finality-description": "بدلاً من الانتظار لمدة خمسة عشر دقيقة، يمكن اقتراح الكتل وجعلها نهائية في نفس الخانة. هذا أكثر ملاءمة للتطبيقات ويصعب مهاجمته.",
+  "page-roadmap-single-slot-finality-description": "بدلاً من الانتظار لحوالي خمس عشرة دقيقة، يمكن جعل الكتل نهائية في ثوانٍ. هذا أكثر ملاءمة للتطبيقات ويصعب مهاجمته.",
   "page-roadmap-account-abstraction-title": "تجريد الحساب",
   "page-roadmap-account-abstraction-description": "تجريد الحساب هو فئة من الترقيات التي تدعم محافظ العقود الذكية بشكل أصلي على إيثيريوم، بدلاً من الاضطرار إلى استخدام برمجيات وسيطة معقدة.",
   "page-roadmap-statelessness-title": "انعدام الحالة",

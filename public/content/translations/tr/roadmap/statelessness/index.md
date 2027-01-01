@@ -76,7 +76,7 @@ Durumsuzluk, bloğu doğrulamak için kullanılabilecek tanıklar oluşturabilme
 
 Blok teklifçileri, bir bloktaki işlemler tarafından değiştirilen durumun değerlerini kanıtlayan minimum veri kümesi olan "tanıklar" oluşturmak için durum verilerini kullanır. Diğer doğrulayıcılar durumu tutmaz, yalnızca durum kökünü (tüm durumun bir hash'i) depolarlar. Bir blok ve bir tanık alırlar ve bunları durum köklerini güncellemek için kullanırlar. Bu, doğrulayıcı bir düğümü son derece hafif hale getirir.
 
-Zayıf durumsuzluk ileri bir araştırma aşamasındadır, ancak küçük tanıkların eşler arasında aktarılabilmesi için teklifçi-oluşturucu ayrımına ve yeni bir durum ağacının uygulanmış olmasına dayanır. Bu, zayıf durumsuzluğun muhtemelen Ethereum Ana Ağı'ndan birkaç yıl uzakta olduğu anlamına gelir.
+Zayıf durumsuzluk ileri bir araştırma aşamasındadır, ancak küçük tanıkların eşler arasında aktarılabilmesi için Glamsterdam yükseltmesinde [ePBS](/roadmap/glamsterdam/#epbs) olarak dahil edilen teklifçi-oluşturucu ayrımına ve yeni bir durum ağacının uygulanmış olmasına dayanır. Bu, zayıf durumsuzluğun muhtemelen Ethereum Ana Ağı'ndan birkaç yıl uzakta olduğu anlamına gelir.
 
 [L1 doğrulaması için zkEVM](/roadmap/zkevm/), durumsuz doğrulamayı daha da geliştirebilecek tamamlayıcı bir teknolojidir. Doğrulayıcılar yalnızca tanıkları kontrol etmek yerine, tüm bloğun doğru bir şekilde yürütüldüğüne dair bir sıfır bilgi ispatı doğrulayabilir; bu da işlemleri yeniden yürütmeden kriptografik kesinlik sağlar.
 

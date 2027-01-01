@@ -31,9 +31,9 @@ Việc xác minh zkEVM biến đổi quá trình xác thực khối thành mô h
 
 1. **Thực thi**: Một trình chứng minh thực thi tất cả các giao dịch trong một khối, theo dõi mọi thay đổi trạng thái
 2. **Chứng minh**: Trình chứng minh tạo ra một bằng chứng mật mã học (một [SNARK hoặc STARK](/zero-knowledge-proofs/#types-of-zero-knowledge-proofs)) chứng thực cho tính chính xác của việc thực thi
-3. **Xác minh**: Các trình xác thực xác minh bằng chứng thay vì thực thi lại các giao dịch—điều này rẻ hơn đáng kể so với việc thực thi lại toàn bộ
+3. **Xác minh**: Các trình xác thực cuối cùng sẽ xác minh bằng chứng thay vì thực thi lại các giao dịch—điều này rẻ hơn đáng kể so với việc thực thi lại toàn bộ
 
-Đảm bảo bảo mật vẫn giữ nguyên: nếu việc thực thi không chính xác, sẽ không có bằng chứng hợp lệ nào có thể được tạo ra. Nhưng giờ đây, thay vì mọi nút phải thực hiện tính toán tốn kém, chỉ có trình chứng minh làm điều đó—và việc xác minh đủ rẻ để không hạn chế giới hạn gas.
+Đảm bảo bảo mật vẫn giữ nguyên: nếu việc thực thi không chính xác, sẽ không có bằng chứng hợp lệ nào có thể được tạo ra. Thay vì mọi nút phải thực hiện tính toán tốn kém, chỉ có trình chứng minh sẽ làm điều đó—và việc xác minh đủ rẻ để nó sẽ không hạn chế giới hạn gas.
 
 ### zkEVM Loại 1 {#type-1-zkevm}
 
@@ -66,7 +66,7 @@ Việc xác minh bằng chứng hoạt động trong thời gian không đổi b
 
 Thách thức chính đối với việc xác minh zkEVM L1 là tốc độ. Các khối Ethereum được tạo ra mỗi 12 giây, có nghĩa là các bằng chứng cần được tạo ra trong một khung thời gian tương tự để hữu ích cho sự đồng thuận.
 
-Các triển khai zkEVM hiện tại có thể mất từ vài phút đến vài giờ để chứng minh một khối duy nhất. Nghiên cứu tập trung vào việc thu hẹp khoảng cách này thông qua:
+Việc chứng minh đã trở nên nhanh hơn nhiều: một số trình chứng minh zkVM được theo dõi trên [Ethproofs](https://ethproofs.org/) đã chứng minh được các khối Mạng chính trong vòng chưa đầy 10 giây. Tuy nhiên, thời gian chứng minh không giống với việc sẵn sàng cho đồng thuận. Để các bằng chứng có ý nghĩa đối với đồng thuận, chúng cũng phải được tạo ra một cách đáng tin cậy cho mọi khối, được chia sẻ trên toàn mạng lưới và được xác minh kịp thời. Nghiên cứu hiện tập trung vào việc thu hẹp khoảng cách đó và làm cho việc chứng minh theo thời gian thực có chi phí phải chăng để chạy, thông qua:
 
 - **Song song hóa**: Phân phối công việc chứng minh trên nhiều máy tính
 - **Phần cứng chuyên dụng**: Thiết kế các mạch và phần cứng được tối ưu hóa cho việc chứng minh ZK
@@ -75,25 +75,29 @@ Các triển khai zkEVM hiện tại có thể mất từ vài phút đến vài
 
 ## Nghiên cứu và triển khai hiện tại {#current-research}
 
-Tổ chức Ethereum tài trợ cho nghiên cứu zkEVM thông qua nhóm [Privacy Stewards of Ethereum (PSE)](https://pse.dev/). Các hướng nghiên cứu chính bao gồm:
+[Nhóm zkEVM](https://zkevm.ethereum.foundation/) của Tổ chức Ethereum dẫn dắt công việc này. Các hướng nghiên cứu chính bao gồm:
 
 - **Chứng minh theo thời gian thực**: Tạo ra các bằng chứng khối đầy đủ trong các khe 12 giây
 - **Tích hợp máy khách**: Tiêu chuẩn hóa các giao diện giữa các máy khách thực thi và các trình chứng minh
 - **Khuyến khích kinh tế**: Thiết kế các thị trường trình chứng minh và cấu trúc phí bền vững
 
+### Bằng chứng thực thi tùy chọn {#optional-execution-proofs}
+
+Nhóm zkEVM đã đề xuất [EIP-8025](https://eips.ethereum.org/EIPS/eip-8025) (Bằng chứng thực thi tùy chọn) như một bước đầu tiên hướng tới việc thay thế việc thực thi lại bằng các bằng chứng. Các trình chứng minh chọn tham gia sẽ tạo ra các bằng chứng về việc thực thi của mỗi khối và chia sẻ chúng trên mạng lưới. Các nút chọn tham gia xác minh chúng có thể kiểm tra một bằng chứng mà không cần trạng thái lớp thực thi, nhưng trong giai đoạn tùy chọn này, chúng [vẫn thực thi lại mọi khối](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer). Một bằng chứng đã được xác minh chỉ là một tín hiệu bổ sung: nó không quyết định lựa chọn Phân nhánh và các trình xác thực không được trì hoãn việc xác thực khối hoặc chứng thực trong khi chờ đợi một bằng chứng. EIP-8025 không thay đổi các quy tắc hợp lệ của đồng thuận. Việc để các bằng chứng thay thế việc thực thi lại sẽ là một bước sau này cần một đề xuất riêng biệt.
+
+EIP-8025 đã được đề xuất cho bản nâng cấp Hegotá nhưng đã bị từ chối đưa vào, như được ghi lại trong EIP lập kế hoạch Hegotá ([EIP-8081](https://eips.ethereum.org/EIPS/eip-8081)). Nó vẫn là một bản nháp và không phải là một phần của bất kỳ bản nâng cấp nào đã được lên lịch.
+
 ### Tình trạng triển khai {#implementations}
 
-Một số triển khai zkVM đang được phát triển và thử nghiệm cho việc chứng minh khối Ethereum:
+[Trình theo dõi zkVM của Tổ chức Ethereum](https://zkevm.ethereum.foundation/track) liệt kê các zkVM đáp ứng các tiêu chí sẵn sàng của nó, bao gồm việc là mã nguồn mở và là một máy RISC-V 64-bit vượt qua các bài kiểm tra tuân thủ ISA của nó. Tính đến tháng 12 năm 2026, nó liệt kê:
 
 | Triển khai | Kiến trúc |
 |----------------|--------------|
-| [OpenVM](https://github.com/openvm-org/openvm) | rv32im |
-| [RISC Zero](https://github.com/risc0/risc0) | rv32im |
-| [Airbender](https://github.com/matter-labs/zksync-airbender) | rv32im |
-| [Jolt](https://github.com/a16z/jolt) | rv32im |
-| [Zisk](https://github.com/0xPolygonHermez/zisk) | rv64ima |
+| [LambdaVM](https://github.com/yetanotherco/lambda_vm) | RV64IM_Zicclsm |
+| [OpenVM](https://github.com/openvm-org/openvm) | RV64IM_Zicclsm |
+| [ZisK](https://github.com/0xPolygonHermez/zisk) | RV64IMFDAC_Zicclsm |
 
-Những triển khai này sử dụng các máy ảo dựa trên RISC-V để thực thi mã byte EVM, sau đó tạo ra các bằng chứng ZK về việc thực thi chính xác. Kết quả thử nghiệm và tiến độ cập nhật được theo dõi tại [trình theo dõi zkVM của Tổ chức Ethereum](https://zkevm.ethereum.foundation/zkvm-tracker).
+Những triển khai này sử dụng các máy ảo dựa trên RISC-V để thực thi mã byte EVM, sau đó tạo ra các bằng chứng ZK về việc thực thi chính xác. Kết quả thử nghiệm cập nhật có trên trình theo dõi và hiệu suất chứng minh cho các zkVM này và các zkVM khác được theo dõi trên [Ethproofs](https://ethproofs.org/).
 
 ## Cách zkEVM kết hợp với các bản nâng cấp khác {#related-upgrades}
 
@@ -101,14 +105,14 @@ Việc xác minh zkEVM L1 kết nối với một số hạng mục khác trong 
 
 - **Cây trạng thái mới**: Một cây nhị phân được phân vùng ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), được đề xuất thay thế cho thiết kế [cây Verkle](/roadmap/verkle-trees/) trước đó, sẽ cho phép các witness nhỏ hơn cho việc xác minh phi trạng thái và được thiết kế để dễ chứng minh hơn
 - **[Tính phi trạng thái](/roadmap/statelessness/)**: zkEVM là một yếu tố hỗ trợ chính—với các bằng chứng ZK về việc thực thi, các nút không cần toàn bộ trạng thái để xác minh các khối
-- **[PBS](/roadmap/pbs/)**: Những người xây dựng khối có khả năng tích hợp việc tạo bằng chứng, hoặc một thị trường trình chứng minh riêng biệt có thể xuất hiện
-- **[Tính chung cuộc trong một slot](/roadmap/single-slot-finality/)**: Việc tạo bằng chứng nhanh hơn có thể cho phép tính chung cuộc trong một slot với các đảm bảo về mật mã học
+- **[PBS](/roadmap/pbs/)**: PBS được tích hợp sẵn ([ePBS](/roadmap/glamsterdam/#epbs)), bao gồm trong bản nâng cấp Glamsterdam, cấu trúc lại khe để các trình chứng minh có thêm thời gian giữa lúc một khối trở nên khả dụng và thời hạn chứng thực. Các trình tạo block cũng có thể tích hợp việc tạo bằng chứng, hoặc một thị trường trình chứng minh riêng biệt có thể xuất hiện
+- **[Tính chung cuộc nhanh hơn](/roadmap/single-slot-finality/)**: Việc tạo bằng chứng nhanh hơn có thể hỗ trợ tính chung cuộc nhanh hơn với các đảm bảo về mật mã học
 
 <Alert variant="warning">
 <AlertEmoji text="🧪" />
 <AlertContent>
 <AlertDescription>
-Việc xác minh zkEVM L1 đang được tích cực nghiên cứu và chưa được tích hợp vào các máy khách Ethereum trong môi trường sản xuất.
+Việc xác minh zkEVM L1 đang được tích cực nghiên cứu và chưa được tích hợp vào các máy khách Ethereum trong môi trường sản xuất. Bằng chứng thực thi tùy chọn (EIP-8025) đã được đề xuất như một bước đầu tiên, nhưng chúng chưa được lên lịch cho một bản nâng cấp mạng lưới.
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -117,6 +121,8 @@ Việc xác minh zkEVM L1 đang được tích cực nghiên cứu và chưa đ�
 
 - [zkEVM Foundation](https://zkevm.ethereum.foundation) - Trung tâm nghiên cứu zkEVM chính thức của Tổ chức Ethereum
 - [Ethproofs](https://ethproofs.org/) - Theo dõi cuộc đua chứng minh Ethereum theo thời gian thực
+- [EIP-8025: Bằng chứng thực thi tùy chọn](https://eips.ethereum.org/EIPS/eip-8025) - Đặc tả kỹ thuật
+- [EIP-8025: mang bằng chứng thực thi tùy chọn đến Hegotá](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) - Nhóm zkEVM của EF
 - [zkevm.fyi](https://zkevm.fyi) - Sách kỹ thuật về zkEVM cho L1
 - [PSE zkEVM Specs](https://github.com/privacy-scaling-explorations/zkevm-specs) - Thông số kỹ thuật
 - [The Verge](https://vitalik.eth.limo/general/2024/10/23/futures4.html) - Tổng quan của Vitalik về các cải tiến xác minh

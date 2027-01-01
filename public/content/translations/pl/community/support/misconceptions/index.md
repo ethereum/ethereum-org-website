@@ -64,8 +64,4 @@ Mimo to, nikt z Ethereum ani ethereum.org nigdy:
 
 **Każdy, kto robi którąkolwiek z powyższych rzeczy, próbuje Cię oszukać.**
 
-Jeśli potrzebujesz pomocy, prawdziwe społeczności, które mogą Ci pomóc, są wymienione na [stronie wsparcia](/community/support/). Są to otwarte społeczności prowadzone przez wolontariuszy — nie oficjalne kanały wsparcia.
-
-<DocLink href="/security/scams/">
-  Jak rozpoznawać oszustwa krypto
-</DocLink>
+Jeśli potrzebujesz pomocy, prawdziwe społeczności, które mogą Ci pomóc, są wymienione na [stronie wsparcia](/community/support/). Są to otwarte społeczności prowadzone przez wolontariuszy — nie oficjalne kanały wsparcia. Aby rozpoznać inne sztuczki, zobacz [jak rozpoznawać oszustwa krypto](/security/scams/).

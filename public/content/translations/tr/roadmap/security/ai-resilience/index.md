@@ -17,7 +17,7 @@ Ethereum Vakfı, gelişmiş yapay zekaya ve [kuantum bilgisayarlardan gelen tehd
 
 <ExpandableCard title="Ethereum bugün yapay zeka riski altında mı?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked is ethereum at risk from AI today?">
 
-Herkese açık olarak bilinen hiçbir yapay zeka tekniği, Ethereum hesaplarını koruyan imzaları kıramaz ve yapmanız gereken hiçbir şey yoktur. Daha yakın risk yazılımdadır: Yapay zeka, koddaki hataları bulmayı kolaylaştırıyor, bu nedenle Ethereum'un istemcilerini ve uygulamalarını geliştiren ekipler şu anda kodlarını güçlendiriyor.
+Herkese açık olarak bilinen hiçbir yapay zeka tekniği, Ethereum hesaplarını koruyan imzaları kıramaz ve çoğu ETH sahibinin yapay zeka nedeniyle herhangi bir şey yapmasına gerek yoktur. Daha yakın risk yazılımdadır: Yapay zeka, koddaki hataları bulmayı kolaylaştırıyor, bu nedenle Ethereum'un istemcilerini ve uygulamalarını geliştiren ekipler şu anda kodlarını güçlendiriyor. Araştırmacılar ayrıca yapay zekanın, günümüz imzalarının arkasındaki matematiği eninde sonunda zayıflatabilecek araştırmaları hızlandırmasını bekliyor. Doğrulayıcıların ilk olarak kuantum güvenli imzalara geçmesi planlanıyor. Onlar geçene kadar, çelişen doğrulayıcı oyları için otomatik cezalar 7 Ocak 2027'den itibaren duraklatıldı, çünkü sahte bir grup imzası aynı anda birçok doğrulayıcıyı cezalandırmak için kullanılabilir.&#x2060;<sup>[[12]](#further-reading)</sup>
 
 </ExpandableCard>
 
@@ -49,7 +49,7 @@ Ethereum'un yapay zekaya yanıtı tek bir özellik değildir. Bu bir **güçlend
 
 ### Muhafazakar kriptografi {#conservative-cryptography}
 
-Ethereum Vakfı, mevcut en muhafazakar ve iyi çalışılmış matematiklerden bazılarına dayanan **hash tabanlı kriptografiye** geçişi savunuyor. Ethereum halihazırda hash fonksiyonlarının güvenliğine bağlıdır. Yeni imza şemalarının, bu fonksiyonları nasıl kullandıkları ve nasıl uygulandıkları konusunda hala dikkatli bir şekilde incelenmesi gerekiyor. Ethereum Vakfı araştırmacıları, tüm bu çalışmalar için Ethereum'un piyasaya sürülmesinden bu yana kullandığı hash fonksiyonu olan Keccak-256'yı önermektedir, çünkü onu kırmaya yönelik yıllarca süren girişimlere dayanmıştır ve hala geniş bir güvenlik marjına sahiptir.&#x2060;<sup>[[4]](#further-reading)</sup>
+Ethereum Vakfı, mevcut en muhafazakar ve iyi çalışılmış matematiklerden bazılarına dayanan **hash tabanlı kriptografiye** geçişi savunuyor. Ethereum halihazırda hash fonksiyonlarının güvenliğine bağlıdır. Yeni imza şemalarının, bu fonksiyonları nasıl kullandıkları ve nasıl uygulandıkları konusunda hala dikkatli bir şekilde incelenmesi gerekiyor. Ethereum Vakfı araştırmacıları, tüm bu çalışmalar için Ethereum'un piyasaya sürülmesinden bu yana kullandığı hash fonksiyonu olan Keccak-256 da dahil olmak üzere Keccak hash fonksiyonları ailesini önermektedir, çünkü Keccak onu kırmaya yönelik yıllarca süren girişimlere dayanmıştır ve hala geniş bir güvenlik marjına sahiptir.&#x2060;<sup>[[4]](#further-reading)</sup>
 
 Aynı hamle kuantum bilgisayarlara karşı da koruma sağlar, bu nedenle iki tehdit tek bir planı paylaşır. Doğrulayıcı imzaları, kullanıcı hesapları ve [toplamaların](/glossary/#rollups) yayınladığı verilerin tümü geçiş yapacaktır, ancak hesapların hangi imza şemasını kullanacağına henüz karar verilmemiştir. [Ethereum'un kuantum bilgisayarlara nasıl hazırlandığı](/roadmap/security/quantum-resistance/#the-plan) her bir bölümü daha ayrıntılı olarak açıklamaktadır.
 
@@ -71,7 +71,8 @@ Ethereum, herhangi birindeki bir hatanın verebileceği zararı sınırlamaya ya
 
 ## Bu sizin için ne anlama geliyor {#what-this-means-for-you}
 
-- **Eğer ETH tutuyorsanız:** bu tehditler nedeniyle bugün yapmanız gereken hiçbir şey yok. Daha sonraki bir yükseltme size hesabınızı güvence altına almanın yeni yollarını sunarsa, destek cüzdandan cüzdana değişecektir, bu nedenle cüzdanınızın resmi duyurularını takip edin. **Hiçbir yükseltme, ETH'nizi kimseye göndermenizi veya kurtarma ifadenizi paylaşmanızı gerektirmeyecektir.** Dolandırıcıların panik yaratmak için yapay zeka ve kırık kriptografi hakkındaki manşetleri kullanmasını bekleyin.
+- **Eğer ETH tutuyorsanız:** çoğu sahibin bu tehditler nedeniyle bugün yapması gereken hiçbir şey yok. Daha sonraki bir yükseltme size hesabınızı güvence altına almanın yeni yollarını sunarsa, destek cüzdandan cüzdana değişecektir, bu nedenle cüzdanınızın resmi duyurularını takip edin. **Hiçbir yükseltme, ETH'nizi kimseye göndermenizi veya kurtarma ifadenizi paylaşmanızı gerektirmeyecektir.** Dolandırıcıların panik yaratmak için yapay zeka ve kırık kriptografi hakkındaki manşetleri kullanmasını bekleyin.
+- **Eğer bir doğrulayıcı çalıştırıyorsanız:** istemci yazılımınızı güncel tutun ve [doğrulayıcılar için mevcut bildirimi kontrol edin](/staking/#validator-notice).
 - **Yapay zeka dolandırıcılıkları da değiştirdi.** Deepfake videolar, klonlanmış sesler ve sahte web sitelerine yönlendiren yapay zeka sohbet robotlarının tümü bugün kullanımdadır. [Kripto dolandırıcılıklarını nasıl tespit edeceğinizi öğrenin](/security/scams/).
 - **Yapay zeka aracılarının cüzdanınızı kullanmasına izin verirseniz:** onlara yalnızca ihtiyaç duydukları fonların bulunduğu ayrı bir hesap verin ve harcama limitleri belirleyin. [Onayları ve yetkilendirmeleri nasıl yöneteceğinizi öğrenin](/security/ethereum/#manage-approvals-permits-and-delegations).
 - **Ethereum üzerinde geliştirme yapıyorsanız:** saldırganların kodunuzu herhangi bir insandan daha hızlı okuyabilen yapay zeka araçlarına sahip olduğunu varsayın. Denetimleri, biçimsel yöntemleri ve hata ödüllerini kullanın ve saldırganlardan önce sorunları aramak için aynı yapay zeka araçlarını kullanın. Uygulamanız, rollup'ınız veya köprünüz BN254 ispatlarına dayanıyorsa, savunmasını şimdi yeniden inceleyin.
@@ -119,6 +120,7 @@ Hayır. "Yapay zeka sonrası" bir hedeftir, bir garanti değildir. 2027 planın�
 9. [pqai27 üzerine ilk düşünceler](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Kuantum sonrası ve yapay zeka sonrası zaman çizelgelerine Ethlabs bakışı](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 11. [All Core Devs Execution çağrısı #252, 29 Aralık 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
+12. [7 Ocak 2027 için mutabakat katmanı yükseltmesi: otomatik onaylayan kesintilerini geçici olarak duraklatma](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _Ethereum Vakfı_
 
 - [Ethereum'u kuantum bilgisayarlara hazırlamak](/roadmap/security/quantum-resistance/)
 - [Güvenlik neden önemlidir](/security/)

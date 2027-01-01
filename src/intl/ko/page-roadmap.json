@@ -31,7 +31,7 @@
   "page-roadmap-danksharding-title": "댕크샤딩",
   "page-roadmap-danksharding-description": "댕크샤딩은 이더리움 블록에 데이터 \"블롭\"을 추가하여 사용자가 L2 롤업을 훨씬 더 저렴하게 이용할 수 있게 해줍니다.",
   "page-roadmap-single-slot-finality-title": "단일 슬롯 완결성",
-  "page-roadmap-single-slot-finality-description": "15분을 기다리는 대신, 동일한 슬롯에서 블록이 제안되고 완결될 수 있습니다. 이는 앱에 더 편리하며 공격하기 어렵게 만듭니다.",
+  "page-roadmap-single-slot-finality-description": "약 15분을 기다리는 대신, 블록이 몇 초 만에 완결될 수 있습니다. 이는 앱에 더 편리하며 공격하기 어렵게 만듭니다.",
   "page-roadmap-account-abstraction-title": "계정 추상화",
   "page-roadmap-account-abstraction-description": "계정 추상화는 복잡한 미들웨어를 사용할 필요 없이 이더리움에서 스마트 컨트랙트 지갑을 기본적으로 지원하는 일련의 업그레이드입니다.",
   "page-roadmap-statelessness-title": "무상태성",

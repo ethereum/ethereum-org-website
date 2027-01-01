@@ -37,7 +37,7 @@
   "page-find-wallet-sell-for-fiat": "Jual untuk uang tunai",
   "page-find-wallet-sell-for-fiat-desc": "Jual kripto ke fiat langsung di dalam dompet \n *Catatan: penarikan kripto mungkin spesifik untuk wilayah tertentu",
   "page-find-wallet-network-support": "Dukungan jaringan",
-  "page-find-wallet-notice-keystone": "Keystone melaporkan pelanggaran keamanan pada bulan Oktober 2026. Jika Anda menerima perangkat Keystone setelah 20 Oktober 2026, konfirmasikan dengan dukungan Keystone bahwa perangkat tersebut asli sebelum menggunakannya. Hanya beli langsung dari Keystone.",
+  "page-find-wallet-notice-keystone": "Keystone melaporkan pelanggaran keamanan pada bulan Oktober 2026. Perangkat Keystone batch lama yang diterima pada atau setelah 20 Oktober 2026 bisa jadi palsu meskipun lolos pemeriksaan keaslian Keystone, jadi hubungi dukungan Keystone sebelum menggunakannya. Keystone menyatakan akan mengganti perangkat tersebut. Hanya beli langsung dari Keystone.",
   "page-find-wallet-multisig": "Multisig",
   "page-find-wallet-multisig-desc": "Dompet yang mewajibkan beberapa tanda tangan untuk mengotorisasi sebuah transaksi",
   "page-find-wallet-social-recovery": "Pemulihan sosial",

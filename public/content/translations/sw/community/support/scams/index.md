@@ -45,7 +45,7 @@ Unapotumia programu tumizi iliyogatuliwa (dapp) au mkataba mahiri, unaweza kuwa 
 Tumia zana hizi kuangalia na kubatilisha idhini:
 
 - [Revoke.cash](https://revoke.cash/): unganisha mkoba wako ili kuona idhini zote zinazotumika na kuzibatilisha
-- [Revokescout](https://revoke.blockscout.com/): angalia na ubatilishe idhini kupitia Blockscout
+- [Revokescout](https://eth.blockscout.com/essential-dapps/revoke): angalia na ubatilishe idhini kupitia Blockscout
 - [Kikagua Idhini ya Tokeni cha Etherscan](https://etherscan.io/tokenapprovalchecker): angalia na ubatilishe idhini kupitia Etherscan
 
 <DocLink href="/guides/how-to-revoke-token-access/">
@@ -127,14 +127,10 @@ Kuripoti bado ni muhimu. Ripoti husaidia vyombo vya sheria kufuatilia mitandao y
 
 Utapeli wa urejeshaji unalenga hasa watu ambao tayari wamepoteza fedha. Matapeli hufuatilia mitandao ya kijamii kwa watu wanaozungumza kuhusu kutapeliwa, kisha huwafikia wakijifanya kama "wachunguzi wa mnyororo wa vitalu" au "wataalamu wa kurejesha kripto."
 
-Wanaahidi kufuatilia na kurejesha kripto yako iliyoibiwa kwa ada ya mapema. Baada ya kulipa, wanatoweka.
+Wanaahidi kufuatilia na kurejesha kripto yako iliyoibiwa kwa ada ya mapema. Baada ya kulipa, wanatoweka. Baadhi hujifanya kuwa polisi au mashirika ya serikali, au kukutuma kwenye tovuti feki za kuripoti uhalifu, kwa hivyo andika anwani ya tovuti rasmi ya kuripoti kwenye kivinjari chako wewe mwenyewe.
 
 **Hakuna huduma halali inayoweza kubatilisha miamala ya mnyororo wa vitalu.** Yeyote anayeahidi hili anadanganya. Huu ni mojawapo ya utapeli wa ufuatiliaji wa kawaida sana.
 
 ## Jifunze kutambua utapeli mwingine {#scam-types}
 
-Matapeli hutumia tena mbinu zilezile chache, kuanzia zawadi feki na waigaji hadi mitego ya sahihi. Kujifunza kuzihusu ndiyo njia bora ya kuepuka kulengwa tena.
-
-<DocLink href="/security/scams/">
-  Jinsi ya kutambua utapeli wa kripto
-</DocLink>
+Matapeli hutumia tena mbinu zilezile chache, kuanzia zawadi feki na waigaji hadi mitego ya sahihi. Kujifunza kuzihusu ndiyo njia bora ya kuepuka kulengwa tena: tazama [jinsi ya kutambua utapeli wa kripto](/security/scams/).

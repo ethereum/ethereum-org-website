@@ -37,7 +37,7 @@
   "page-find-wallet-sell-for-fiat": "出售换取现金",
   "page-find-wallet-sell-for-fiat-desc": "直接在钱包中将加密货币出售为法币 \n *注意：提取加密货币可能受地区限制",
   "page-find-wallet-network-support": "网络支持",
-  "page-find-wallet-notice-keystone": "Keystone 在 2026 年 10 月报告了一起安全漏洞。如果你在 2026 年 10 月 20 日之后收到 Keystone 设备，请在使用前向 Keystone 客服确认其是否为正品。请仅直接从 Keystone 购买。",
+  "page-find-wallet-notice-keystone": "Keystone 在 2026 年 10 月报告了一起安全漏洞。在 2026 年 10 月 20 日或之后收到的旧批次 Keystone 即使通过了 Keystone 的正品验证也可能是伪造的，因此在使用前请联系 Keystone 客服。Keystone 表示将更换这些设备。请仅直接从 Keystone 购买。",
   "page-find-wallet-multisig": "多重签名",
   "page-find-wallet-multisig-desc": "要求多个签名来授权交易的钱包",
   "page-find-wallet-social-recovery": "社交恢复",

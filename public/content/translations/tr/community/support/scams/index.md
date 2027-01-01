@@ -45,7 +45,7 @@ Bir merkeziyetsiz uygulama (dapp) veya akıllı sözleşme ile etkileşime girdi
 Onayları kontrol etmek ve iptal etmek için şu araçları kullanın:
 
 - [Revoke.cash](https://revoke.cash/): tüm aktif onayları görmek ve iptal etmek için cüzdanınızı bağlayın
-- [Revokescout](https://revoke.blockscout.com/): Blockscout aracılığıyla onayları kontrol edin ve iptal edin
+- [Revokescout](https://eth.blockscout.com/essential-dapps/revoke): Blockscout aracılığıyla onayları kontrol edin ve iptal edin
 - [Etherscan Token Approval Checker](https://etherscan.io/tokenapprovalchecker): Etherscan aracılığıyla onayları kontrol edin ve iptal edin
 
 <DocLink href="/guides/how-to-revoke-token-access/">
@@ -127,14 +127,10 @@ Bildirimde bulunmak yine de değerlidir. Raporlar, kolluk kuvvetlerinin organize
 
 Kurtarma dolandırıcılıkları özellikle halihazırda fonlarını kaybetmiş kişileri hedef alır. Dolandırıcılar, dolandırıldığından bahseden kişiler için sosyal medyayı izler, ardından "blokzincir araştırmacıları" veya "kripto kurtarma uzmanları" kılığına girerek onlara ulaşır.
 
-Peşin bir ücret karşılığında çalınan kriptonuzu izlemeyi ve kurtarmayı vaat ederler. Siz ödeme yaptıktan sonra ortadan kaybolurlar.
+Peşin bir ücret karşılığında çalınan kriptonuzu izlemeyi ve kurtarmayı vaat ederler. Siz ödeme yaptıktan sonra ortadan kaybolurlar. Bazıları polis veya devlet kurumları gibi davranır veya sizi sahte suç bildirme web sitelerine yönlendirir, bu nedenle resmi bir bildirim sitesinin adresini tarayıcınıza kendiniz yazın.
 
 **Hiçbir meşru hizmet blokzincir işlemlerini geri alamaz.** Bunu vaat eden herkes yalan söylüyordur. Bu, en yaygın devam niteliğindeki dolandırıcılıklardan biridir.
 
 ## Dikkat edilmesi gereken dolandırıcılık türleri {#scam-types}
 
-Dolandırıcılar, sahte çekilişlerden ve taklitçilerden imza tuzaklarına kadar aynı birkaç numarayı tekrar kullanırlar. Bunları öğrenmek, tekrar hedef alınmaktan kaçınmanın en iyi yoludur.
-
-<DocLink href="/security/scams/">
-  Kripto dolandırıcılıkları nasıl tespit edilir
-</DocLink>
+Dolandırıcılar, sahte çekilişlerden ve taklitçilerden imza tuzaklarına kadar aynı birkaç numarayı tekrar kullanırlar. Bunları öğrenmek, tekrar hedef alınmaktan kaçınmanın en iyi yoludur: [kripto dolandırıcılıkları nasıl tespit edilir](/security/scams/) bölümüne bakın.

@@ -31,9 +31,9 @@ Weryfikacja zkEVM przekształca walidację bloku w model „1 z N”:
 
 1. **Wykonanie**: Prover wykonuje wszystkie transakcje w bloku, śledząc każdą zmianę stanu.
 2. **Dowodzenie**: Prover generuje kryptograficzny dowód ([SNARK lub STARK](/zero-knowledge-proofs/#types-of-zero-knowledge-proofs)), który poświadcza poprawność wykonania.
-3. **Weryfikacja**: Walidatory weryfikują dowód zamiast ponownie wykonywać transakcje — jest to drastycznie tańsze niż pełne ponowne wykonanie.
+3. **Weryfikacja**: Walidatory docelowo weryfikowałyby dowód zamiast ponownie wykonywać transakcje — jest to drastycznie tańsze niż pełne ponowne wykonanie.
 
-Gwarancja bezpieczeństwa pozostaje taka sama: jeśli wykonanie było niepoprawne, nie można wygenerować ważnego dowodu. Ale teraz, zamiast każdego węzła wykonującego kosztowne obliczenia, robi to tylko prover — a weryfikacja jest na tyle tania, że nie ogranicza limitu gazu.
+Gwarancja bezpieczeństwa pozostaje taka sama: jeśli wykonanie było niepoprawne, nie można wygenerować ważnego dowodu. Zamiast każdego węzła wykonującego kosztowne obliczenia, robiłby to tylko prover — a weryfikacja jest na tyle tania, że nie ograniczałaby limitu gazu.
 
 ### zkEVM typu 1 {#type-1-zkevm}
 
@@ -66,7 +66,7 @@ Weryfikacja dowodu działa w stałym czasie, niezależnie od złożoności bloku
 
 Głównym wyzwaniem dla weryfikacji zkEVM w L1 jest szybkość. Bloki Ethereum są produkowane co 12 sekund, co oznacza, że dowody muszą być generowane w podobnym przedziale czasowym, aby były użyteczne dla konsensusu.
 
-Obecne implementacje zkEVM mogą potrzebować od kilku minut do kilku godzin na udowodnienie pojedynczego bloku. Badania skupiają się na zniwelowaniu tej luki poprzez:
+Dowodzenie stało się znacznie szybsze: kilka proverów zkVM śledzonych na [Ethproofs](https://ethproofs.org/) wykazało zdolność do udowodnienia bloków Sieci głównej w czasie poniżej 10 sekund. Czas dowodzenia to jednak nie to samo, co gotowość do konsensusu. Aby dowody miały znaczenie dla konsensusu, muszą być również niezawodnie generowane dla każdego bloku, udostępniane w sieci i weryfikowane na czas. Badania skupiają się teraz na zniwelowaniu tej luki i sprawieniu, by dowodzenie w czasie rzeczywistym było przystępne cenowo, poprzez:
 
 - **Zrównoleglenie**: Rozdzielenie pracy związanej z dowodzeniem na wiele maszyn.
 - **Specjalistyczny sprzęt**: Projektowanie obwodów i sprzętu zoptymalizowanego pod kątem dowodzenia ZK.
@@ -75,25 +75,29 @@ Obecne implementacje zkEVM mogą potrzebować od kilku minut do kilku godzin na 
 
 ## Obecne badania i implementacje {#current-research}
 
-Fundacja Ethereum finansuje badania nad zkEVM za pośrednictwem zespołu [Privacy Stewards of Ethereum (PSE)](https://pse.dev/). Kluczowe ścieżki badawcze obejmują:
+[Zespół zkEVM](https://zkevm.ethereum.foundation/) Fundacji Ethereum kieruje tymi pracami. Kluczowe ścieżki badawcze obejmują:
 
 - **Dowodzenie w czasie rzeczywistym**: Generowanie pełnych dowodów bloków w ramach 12-sekundowych slotów.
 - **Integracja klientów**: Standaryzacja interfejsów między klientami wykonawczymi a proverami.
 - **Zachęty ekonomiczne**: Projektowanie zrównoważonych rynków proverów i struktur opłat.
 
+### Opcjonalne dowody wykonania {#optional-execution-proofs}
+
+Zespół zkEVM zaproponował [EIP-8025](https://eips.ethereum.org/EIPS/eip-8025) (Opcjonalne dowody wykonania) jako pierwszy krok w kierunku zastąpienia ponownego wykonania dowodami. Provery, które zdecydują się wziąć udział, generują dowody wykonania każdego bloku i udostępniają je w sieci. Węzły, które zdecydują się na ich weryfikację, mogą sprawdzić dowód bez stanu warstwy wykonawczej, ale w tej opcjonalnej fazie [nadal ponownie wykonują każdy blok](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer). Zweryfikowany dowód jest tylko dodatkowym sygnałem: nie determinuje wyboru rozwidlenia, a walidatory nie mogą opóźniać walidacji bloku ani poświadczenia w oczekiwaniu na niego. EIP-8025 nie zmienia reguł ważności konsensusu. Pozwolenie, by dowody zastąpiły ponowne wykonanie, byłoby późniejszym krokiem, który wymaga osobnej propozycji.
+
+EIP-8025 został zaproponowany dla aktualizacji Hegotá, ale został odrzucony, co odnotowano w EIP planowania Hegotá ([EIP-8081](https://eips.ethereum.org/EIPS/eip-8081)). Pozostaje on szkicem i nie jest częścią żadnej zaplanowanej aktualizacji.
+
 ### Status implementacji {#implementations}
 
-Kilka implementacji zkVM jest obecnie rozwijanych i testowanych pod kątem dowodzenia bloków Ethereum:
+[Tracker zkVM Fundacji Ethereum](https://zkevm.ethereum.foundation/track) wymienia zkVM, które spełniają jego kryteria gotowości, w tym bycie oprogramowaniem open source i 64-bitową maszyną RISC-V, która przechodzi testy zgodności ISA. Według stanu na grudzień 2026 r. wymienia on:
 
 | Implementacja | Architektura |
 |----------------|--------------|
-| [OpenVM](https://github.com/openvm-org/openvm) | rv32im |
-| [RISC Zero](https://github.com/risc0/risc0) | rv32im |
-| [Airbender](https://github.com/matter-labs/zksync-airbender) | rv32im |
-| [Jolt](https://github.com/a16z/jolt) | rv32im |
-| [Zisk](https://github.com/0xPolygonHermez/zisk) | rv64ima |
+| [LambdaVM](https://github.com/yetanotherco/lambda_vm) | RV64IM_Zicclsm |
+| [OpenVM](https://github.com/openvm-org/openvm) | RV64IM_Zicclsm |
+| [ZisK](https://github.com/0xPolygonHermez/zisk) | RV64IMFDAC_Zicclsm |
 
-Wykorzystują one maszyny wirtualne oparte na architekturze RISC-V do wykonywania kodu bajtowego EVM, a następnie generują dowody ZK poprawnego wykonania. Aktualne wyniki testów i postępy są śledzone w [trackerze zkVM Fundacji Ethereum](https://zkevm.ethereum.foundation/zkvm-tracker).
+Wykorzystują one maszyny wirtualne oparte na architekturze RISC-V do wykonywania kodu bajtowego EVM, a następnie generują dowody ZK poprawnego wykonania. Aktualne wyniki testów znajdują się w trackerze, a wydajność dowodzenia dla tych i innych zkVM jest śledzona na [Ethproofs](https://ethproofs.org/).
 
 ## Jak zkEVM łączy się z innymi aktualizacjami {#related-upgrades}
 
@@ -101,14 +105,14 @@ Weryfikacja zkEVM w L1 łączy się z kilkoma innymi elementami mapy drogowej Et
 
 - **Nowe drzewo stanu**: Partycjonowane drzewo binarne ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), zaproponowane w miejsce wcześniejszego projektu [drzewa Verkle](/roadmap/verkle-trees/), umożliwiłoby mniejsze dane świadka dla weryfikacji bezstanowej i jest zaprojektowane tak, aby było łatwiejsze do udowodnienia
 - **[Bezstanowość](/roadmap/statelessness/)**: zkEVM jest kluczowym elementem umożliwiającym jej wdrożenie — dzięki dowodom ZK z wykonania, węzły nie potrzebują pełnego stanu do weryfikacji bloków
-- **[PBS](/roadmap/pbs/)**: Budujący bloki mogliby potencjalnie zintegrować generowanie dowodów, lub mógłby powstać oddzielny rynek proverów
-- **[Ostateczność w pojedynczym slocie](/roadmap/single-slot-finality/)**: Szybsze generowanie dowodów mogłoby umożliwić ostateczność w pojedynczym slocie z gwarancjami kryptograficznymi
+- **[PBS](/roadmap/pbs/)**: Wbudowany PBS ([ePBS](/roadmap/glamsterdam/#epbs)), zawarty w aktualizacji Glamsterdam, restrukturyzuje slot, dzięki czemu provery zyskują więcej czasu między udostępnieniem bloku a terminem poświadczenia. Budowniczowie bloków mogliby również zintegrować generowanie dowodów, lub mógłby powstać oddzielny rynek proverów
+- **[Szybsza ostateczność](/roadmap/single-slot-finality/)**: Szybsze generowanie dowodów mogłoby wesprzeć szybszą ostateczność z gwarancjami kryptograficznymi
 
 <Alert variant="warning">
 <AlertEmoji text="🧪" />
 <AlertContent>
 <AlertDescription>
-Weryfikacja zkEVM w L1 jest w fazie aktywnych badań i nie została jeszcze zintegrowana z produkcyjnymi klientami Ethereum.
+Weryfikacja zkEVM w L1 jest w fazie aktywnych badań i nie została jeszcze zintegrowana z produkcyjnymi klientami Ethereum. Opcjonalne dowody wykonania (EIP-8025) zostały zaproponowane jako pierwszy krok, ale nie są zaplanowane w żadnej aktualizacji sieci.
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -117,7 +121,9 @@ Weryfikacja zkEVM w L1 jest w fazie aktywnych badań i nie została jeszcze zint
 
 - [zkEVM Foundation](https://zkevm.ethereum.foundation) – Oficjalne centrum badawcze zkEVM Fundacji Ethereum
 - [Ethproofs](https://ethproofs.org/) – Śledź wyścig o udowodnienie Ethereum w czasie rzeczywistym
+- [EIP-8025: Opcjonalne dowody wykonania](https://eips.ethereum.org/EIPS/eip-8025) – Specyfikacja techniczna
+- [EIP-8025: wprowadzenie opcjonalnych dowodów wykonania do Hegotá](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) – Zespół zkEVM Fundacji Ethereum
 - [zkevm.fyi](https://zkevm.fyi) – Książka techniczna o zkEVM dla L1
-- [PSE zkEVM Specs](https://github.com/privacy-scaling-explorations/zkevm-specs) – Specyfikacje techniczne
+- [Specyfikacje PSE zkEVM](https://github.com/privacy-scaling-explorations/zkevm-specs) – Specyfikacje techniczne
 - [The Verge](https://vitalik.eth.limo/general/2024/10/23/futures4.html) – Przegląd ulepszeń weryfikacji autorstwa Vitalika
 - [EF zkEVM Blog](https://zkevm.ethereum.foundation/blog) – Analiza wydajności od zespołu Fundacji Ethereum

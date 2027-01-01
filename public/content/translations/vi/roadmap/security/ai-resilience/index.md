@@ -17,7 +17,7 @@ Tổ chức Ethereum đang chuẩn bị cho AI tiên tiến và [mối đe dọa
 
 <ExpandableCard title="Hiện nay Ethereum có gặp rủi ro từ AI không?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked is ethereum at risk from AI today?">
 
-Không có kỹ thuật AI nào được biết đến công khai có thể phá vỡ các chữ ký bảo vệ tài khoản Ethereum, và bạn không cần phải làm gì cả. Rủi ro gần hơn nằm ở phần mềm: AI đang làm cho các lỗi trong mã dễ tìm thấy hơn, đó là lý do tại sao các nhóm xây dựng máy khách và ứng dụng của Ethereum hiện đang củng cố mã của họ.
+Không có kỹ thuật AI nào được biết đến công khai có thể phá vỡ các chữ ký bảo vệ tài khoản Ethereum, và hầu hết những người nắm giữ ETH không cần phải làm gì vì AI. Rủi ro gần hơn nằm ở phần mềm: AI đang làm cho các lỗi trong mã dễ tìm thấy hơn, đó là lý do tại sao các nhóm xây dựng máy khách và ứng dụng của Ethereum hiện đang củng cố mã của họ. Các nhà nghiên cứu cũng kỳ vọng AI sẽ đẩy nhanh quá trình nghiên cứu có thể làm suy yếu toán học đằng sau các chữ ký ngày nay. Các trình xác thực được lên kế hoạch chuyển sang các chữ ký an toàn lượng tử trước. Cho đến lúc đó, các hình phạt tự động đối với các phiếu bầu xung đột của trình xác thực sẽ bị tạm dừng từ ngày 7 tháng 1 năm 2027, bởi vì một chữ ký nhóm bị giả mạo có thể được sử dụng để phạt nhiều trình xác thực cùng một lúc.&#x2060;<sup>[[12]](#further-reading)</sup>
 
 </ExpandableCard>
 
@@ -49,7 +49,7 @@ Câu trả lời của Ethereum đối với AI không phải là một tính n�
 
 ### Mật mã học bảo thủ {#conservative-cryptography}
 
-Tổ chức Ethereum đang ủng hộ việc chuyển sang **mật mã học dựa trên mã băm**, dựa trên một số toán học bảo thủ và được nghiên cứu kỹ lưỡng nhất hiện có. Ethereum vốn đã phụ thuộc vào tính bảo mật của các hàm băm. Các lược đồ chữ ký mới vẫn cần được xem xét cẩn thận về cách chúng sử dụng các hàm đó và cách chúng được triển khai. Các nhà nghiên cứu của Tổ chức Ethereum đề xuất Keccak-256, hàm băm mà Ethereum đã sử dụng kể từ khi ra mắt, cho tất cả công việc này, bởi vì nó đã chịu đựng được nhiều năm nỗ lực phá vỡ và vẫn có biên độ an toàn lớn.&#x2060;<sup>[[4]](#further-reading)</sup>
+Tổ chức Ethereum đang ủng hộ việc chuyển sang **mật mã học dựa trên mã băm**, dựa trên một số toán học bảo thủ và được nghiên cứu kỹ lưỡng nhất hiện có. Ethereum vốn đã phụ thuộc vào tính bảo mật của các hàm băm. Các lược đồ chữ ký mới vẫn cần được xem xét cẩn thận về cách chúng sử dụng các hàm đó và cách chúng được triển khai. Các nhà nghiên cứu của Tổ chức Ethereum đề xuất họ hàm băm Keccak cho tất cả công việc này, bao gồm Keccak-256, hàm băm mà Ethereum đã sử dụng kể từ khi ra mắt, bởi vì Keccak đã chịu đựng được nhiều năm nỗ lực phá vỡ và vẫn có biên độ an toàn lớn.&#x2060;<sup>[[4]](#further-reading)</sup>
 
 Động thái tương tự cũng bảo vệ chống lại máy tính lượng tử, đó là lý do tại sao hai mối đe dọa này chia sẻ chung một kế hoạch. Các chữ ký của trình xác thực, tài khoản người dùng và dữ liệu mà các [bản cuộn](/glossary/#rollups) xuất bản đều sẽ chuyển đổi, mặc dù cơ chế chữ ký nào mà các tài khoản sẽ sử dụng vẫn đang được quyết định. [Cách Ethereum đang chuẩn bị cho máy tính lượng tử](/roadmap/security/quantum-resistance/#the-plan) giải thích chi tiết hơn về từng phần.
 
@@ -71,7 +71,8 @@ Ethereum chạy trên [một số máy khách được xây dựng độc lập]
 
 ## Điều này có ý nghĩa gì đối với bạn {#what-this-means-for-you}
 
-- **Nếu bạn nắm giữ ETH:** bạn không cần phải làm gì hôm nay vì những mối đe dọa này. Nếu một bản nâng cấp sau này cung cấp cho bạn những cách mới để bảo mật tài khoản của mình, sự hỗ trợ sẽ khác nhau tùy theo ví, vì vậy hãy theo dõi các thông báo chính thức từ ví của bạn. **Không có bản nâng cấp nào yêu cầu bạn gửi ETH của mình cho bất kỳ ai hoặc chia sẻ cụm từ khôi phục của bạn.** Hãy lường trước việc những kẻ lừa đảo sẽ sử dụng các tiêu đề về AI và mật mã học bị phá vỡ để tạo ra sự hoảng loạn.
+- **Nếu bạn nắm giữ ETH:** hầu hết những người nắm giữ không cần phải làm gì hôm nay vì những mối đe dọa này. Nếu một bản nâng cấp sau này cung cấp cho bạn những cách mới để bảo mật tài khoản của mình, sự hỗ trợ sẽ khác nhau tùy theo ví, vì vậy hãy theo dõi các thông báo chính thức từ ví của bạn. **Không có bản nâng cấp nào yêu cầu bạn gửi ETH của mình cho bất kỳ ai hoặc chia sẻ cụm từ khôi phục của bạn.** Hãy lường trước việc những kẻ lừa đảo sẽ sử dụng các tiêu đề về AI và mật mã học bị phá vỡ để tạo ra sự hoảng loạn.
+- **Nếu bạn chạy một trình xác thực:** hãy cập nhật phần mềm máy khách của bạn và [kiểm tra thông báo hiện tại dành cho các trình xác thực](/staking/#validator-notice).
 - **AI cũng đã làm thay đổi các trò lừa đảo.** Các video deepfake, giọng nói được nhân bản và các chatbot AI trỏ đến các trang web giả mạo đều đang được sử dụng hiện nay. [Tìm hiểu cách phát hiện các trò lừa đảo tiền mã hóa](/security/scams/).
 - **Nếu bạn để các tác nhân AI sử dụng ví của mình:** hãy cấp cho chúng một tài khoản riêng biệt chỉ với số tiền chúng cần và thiết lập giới hạn chi tiêu. [Tìm hiểu cách quản lý các phê duyệt và ủy quyền](/security/ethereum/#manage-approvals-permits-and-delegations).
 - **Nếu bạn xây dựng trên Ethereum:** hãy giả định rằng những kẻ tấn công có các công cụ AI có thể đọc mã của bạn nhanh hơn bất kỳ con người nào. Sử dụng các cuộc kiểm toán, các phương pháp hình thức và tiền thưởng tìm lỗi, đồng thời sử dụng chính các công cụ AI đó để tìm kiếm sự cố trước khi những kẻ tấn công làm điều đó. Nếu ứng dụng, rollup hoặc cầu nối của bạn dựa vào các bằng chứng BN254, hãy kiểm tra lại các hệ thống phòng thủ của nó ngay bây giờ.
@@ -119,6 +120,7 @@ Không. "Hậu AI" là một mục tiêu, không phải là một sự đảm b�
 9. [Những suy nghĩ ban đầu về pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Góc nhìn của Ethlabs về dòng thời gian hậu lượng tử và hậu AI](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 11. [Cuộc gọi All Core Devs Execution #252, ngày 29 tháng 12 năm 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
+12. [Bản nâng cấp lớp đồng thuận cho ngày 7 tháng 1 năm 2027: tạm dừng các hình phạt cắt giảm tự động đối với người chứng thực](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _Tổ chức Ethereum_
 
 - [Chuẩn bị cho Ethereum trước máy tính lượng tử](/roadmap/security/quantum-resistance/)
 - [Tại sao bảo mật lại quan trọng](/security/)

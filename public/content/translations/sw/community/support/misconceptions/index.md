@@ -64,8 +64,4 @@ Hata hivyo, hakuna mtu kutoka Ethereum au ethereum.org ambaye atawahi:
 
 **Mtu yeyote anayefanya lolote kati ya hayo hapo juu anajaribu kukutapeli.**
 
-Ikiwa unahitaji msaada, jamii halisi zinazoweza kusaidia zimeorodheshwa kwenye [ukurasa wa usaidizi](/community/support/). Hizi ni jamii wazi zinazoendeshwa na watu wa kujitolea—sio njia rasmi za usaidizi.
-
-<DocLink href="/security/scams/">
-  Jinsi ya kutambua ulaghai wa kripto
-</DocLink>
+Ikiwa unahitaji msaada, jamii halisi zinazoweza kusaidia zimeorodheshwa kwenye [ukurasa wa usaidizi](/community/support/). Hizi ni jamii wazi zinazoendeshwa na watu wa kujitolea—sio njia rasmi za usaidizi. Ili kutambua mbinu nyingine, tazama [jinsi ya kutambua ulaghai wa kripto](/security/scams/).

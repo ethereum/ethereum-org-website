@@ -76,7 +76,7 @@ Ubilahali unategemea wajengaji wa vitalu kudumisha nakala ya data kamili ya hali
 
 Wapendekezaji wa vitalu hutumia data ya hali kuunda "mashahidi" - seti ndogo ya data inayothibitisha thamani za hali zinazobadilishwa na miamala katika kitalu. Wathibitishaji wengine hawashikilii hali, wanahifadhi tu mzizi wa hali (heshi ya hali nzima). Wanapokea kitalu na shahidi na kuwatumia kusasisha mzizi wao wa hali. Hii inafanya nodi inayothibitisha kuwa nyepesi sana.
 
-Ubilahali dhaifu uko katika hali ya juu ya utafiti, lakini unategemea utengano wa mpendekezaji na mjengaji na mti mpya wa hali kuwa umetekelezwa ili mashahidi wadogo waweze kupitishwa kati ya marika. Hii inamaanisha ubilahali dhaifu labda uko miaka michache kutoka kwenye Mtandao Mkuu wa Ethereum.
+Ubilahali dhaifu uko katika hali ya juu ya utafiti, lakini unategemea utengano wa mpendekezaji na mjengaji, uliojumuishwa katika uboreshaji wa Glamsterdam kama [ePBS](/roadmap/glamsterdam/#epbs), na mti mpya wa hali kuwa umetekelezwa ili mashahidi wadogo waweze kupitishwa kati ya wenza. Hii inamaanisha ubilahali dhaifu labda uko miaka michache kutoka kwenye Mtandao Mkuu wa Ethereum.
 
 [zkEVM kwa uthibitishaji wa L1](/roadmap/zkevm/) ni teknolojia ya ziada ambayo inaweza kuboresha zaidi uthibitishaji wa ubilahali. Badala ya kuangalia tu mashahidi, wathibitishaji wanaweza kuthibitisha uthibitisho wa maarifa-sifuri kwamba kitalu kizima kilitekelezwa kwa usahihi—kutoa uhakika wa kriptografia bila kutekeleza upya miamala.
 
