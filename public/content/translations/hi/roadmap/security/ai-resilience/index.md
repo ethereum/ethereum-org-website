@@ -119,7 +119,7 @@ AI प्रतिरोध अपनी समयरेखा को [क्व
 8. [इथेरियम की पोस्ट-क्वांटम योजना](https://pq.ethereum.org/plan/) - _एथेरियम फाउंडेशन_
 9. [pqai27 पर प्रारंभिक विचार](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _माइक न्यूडर_
 10. [पोस्ट-क्वांटम और पोस्ट-AI समयसीमा पर एक Ethlabs का दृष्टिकोण](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
-11. [All Core Devs Execution कॉल #252, 29 दिसंबर 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
+11. [All Core Devs Execution call #252, 29 दिसंबर 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
 12. [7 जनवरी, 2027 के लिए सर्वसम्मति परत अपग्रेड: स्वचालित अनुप्रमाणक स्लैशिंग को अस्थायी रूप से रोकना](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _एथेरियम फाउंडेशन_
 
 - [क्वांटम कंप्यूटरों के लिए इथेरियम को तैयार करना](/roadmap/security/quantum-resistance/)
