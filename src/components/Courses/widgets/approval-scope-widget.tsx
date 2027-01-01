@@ -58,11 +58,7 @@ const ApprovalScopeWidget = ({ onAnswer, locked, reveal }: WidgetProps) => {
 
   // Share of the balance the swap uses, and what stays approved after it
   const usedPct = works ? (SWAP / BALANCE) * 100 : 0
-  const leftPct = unlimited
-    ? 100 - usedPct
-    : works
-      ? ((approved - SWAP) / BALANCE) * 100
-      : 0
+  const leftPct = left === null ? 100 - usedPct : (left / BALANCE) * 100
 
   const state = !works
     ? "fails"

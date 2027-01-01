@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
   Check,
   NotebookPen,
@@ -20,7 +20,7 @@ import { numberFormat } from "@/lib/utils/numbers"
 import { chunkyButton, chunkyButtonSecondary, chunkyTile } from "../theme"
 
 import type { WidgetProps } from "./types"
-import WidgetShell from "./widget-shell"
+import WidgetShell, { WidgetLoadError } from "./widget-shell"
 
 // Loaded on demand: keeps the key derivation code out of every other lesson
 const loadAccounts = () => import("viem/accounts")
@@ -100,13 +100,29 @@ const RestoreWalletWidget = ({ onComplete }: WidgetProps) => {
   const [restored, setRestored] = useState<Restored | null>(null)
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState("")
+  const [failed, setFailed] = useState(false)
+  // The pressed button often unmounts or is disabled while busy, so hand
+  // focus to the next action once that can take it
+  const [refocus, setRefocus] = useState(false)
+  const nextRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!refocus || busy) return
+    setRefocus(false)
+    nextRef.current?.focus()
+  }, [refocus, busy])
 
   const run = async (task: () => Promise<void>) => {
     setBusy(true)
+    setFailed(false)
     try {
       await task()
+    } catch {
+      setStatus("")
+      setFailed(true)
     } finally {
       setBusy(false)
+      setRefocus(true)
     }
   }
 
@@ -124,6 +140,7 @@ const RestoreWalletWidget = ({ onComplete }: WidgetProps) => {
 
   const lose = () => {
     setLost(true)
+    setRefocus(true)
     setStatus(t("page-courses-widget-restore-lost"))
   }
 
@@ -134,6 +151,7 @@ const RestoreWalletWidget = ({ onComplete }: WidgetProps) => {
     if (word !== wallet.phrase[typed.length])
       return setStatus(t("page-courses-widget-restore-miss", { word }))
     setTyped([...typed, index])
+    setRefocus(true)
     setStatus(t("page-courses-widget-restore-copied", { word }))
   }
 
@@ -171,6 +189,7 @@ const RestoreWalletWidget = ({ onComplete }: WidgetProps) => {
     return (
       <WidgetShell>
         <Button
+          ref={nextRef}
           variant="ghost"
           onClick={setUp}
           disabled={busy}
@@ -179,6 +198,7 @@ const RestoreWalletWidget = ({ onComplete }: WidgetProps) => {
           <Wallet />
           {t("page-courses-widget-restore-setup")}
         </Button>
+        <WidgetLoadError failed={failed} />
         <p className="m-0 text-sm text-body-medium">
           {t("page-courses-widget-restore-disclaimer")}
         </p>
@@ -230,7 +250,12 @@ const RestoreWalletWidget = ({ onComplete }: WidgetProps) => {
               </span>
               <Address value={wallet.address} />
             </p>
-            <Button variant="ghost" onClick={lose} className={chunkyButton}>
+            <Button
+              ref={nextRef}
+              variant="ghost"
+              onClick={lose}
+              className={chunkyButton}
+            >
               <Waves />
               {t("page-courses-widget-restore-lose")}
             </Button>
@@ -257,6 +282,7 @@ const RestoreWalletWidget = ({ onComplete }: WidgetProps) => {
                 <li key={i} className="m-0">
                   {restored ? (
                     <button
+                      ref={i === (restored.changedAt ?? 0) ? nextRef : null}
                       type="button"
                       disabled={busy}
                       onClick={() => change(i)}
@@ -303,9 +329,10 @@ const RestoreWalletWidget = ({ onComplete }: WidgetProps) => {
               <ul className="m-0 flex list-none flex-wrap gap-2">
                 {wallet.bank
                   .filter((index) => !typed.includes(index))
-                  .map((index) => (
+                  .map((index, i) => (
                     <li key={index} className="m-0">
                       <button
+                        ref={i === 0 ? nextRef : null}
                         type="button"
                         onClick={() => copy(index)}
                         className={cn(
@@ -323,6 +350,7 @@ const RestoreWalletWidget = ({ onComplete }: WidgetProps) => {
 
           {!restored && typed.length === wallet.phrase.length && (
             <Button
+              ref={nextRef}
               variant="ghost"
               onClick={restore}
               disabled={busy}
@@ -383,6 +411,8 @@ const RestoreWalletWidget = ({ onComplete }: WidgetProps) => {
           )}
         </section>
       )}
+
+      <WidgetLoadError failed={failed} />
 
       <p role="status" className="m-0 min-h-6">
         {status}

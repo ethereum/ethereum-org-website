@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/buttons/Button"
 import { chunkyButton, chunkyButtonSecondary } from "../theme"
 
 import type { WidgetProps } from "./types"
-import { widgetActions } from "./widget-shell"
+import { widgetActions, WidgetLoadError } from "./widget-shell"
 
 interface KeyPair {
   privateKey: `0x${string}`
@@ -27,11 +27,17 @@ const deriveAddress = async (privateKey: `0x${string}`) => {
 const KeyPairWidget = ({ onComplete }: WidgetProps) => {
   const t = useTranslations("page-courses")
   const [pair, setPair] = useState<KeyPair | null>(null)
+  const [failed, setFailed] = useState(false)
 
   const generate = async () => {
-    const { generatePrivateKey } = await import("viem/accounts")
-    const privateKey = generatePrivateKey()
-    setPair({ privateKey, address: await deriveAddress(privateKey) })
+    setFailed(false)
+    try {
+      const { generatePrivateKey } = await import("viem/accounts")
+      const privateKey = generatePrivateKey()
+      setPair({ privateKey, address: await deriveAddress(privateKey) })
+    } catch {
+      setFailed(true)
+    }
   }
 
   const tweak = async () => {
@@ -69,6 +75,8 @@ const KeyPairWidget = ({ onComplete }: WidgetProps) => {
           </Button>
         )}
       </div>
+
+      <WidgetLoadError failed={failed} />
 
       {pair && (
         <dl className="m-0 flex flex-col gap-3 font-mono text-sm">

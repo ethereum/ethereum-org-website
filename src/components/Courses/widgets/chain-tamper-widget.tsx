@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils/cn"
 import { chunkyButton } from "../theme"
 
 import type { WidgetProps } from "./types"
-import WidgetShell from "./widget-shell"
+import WidgetShell, { WidgetLoadError } from "./widget-shell"
 
 const GENESIS = `0x${"0".repeat(64)}`
 const COUNT = 3
@@ -39,6 +39,8 @@ const ChainTamperWidget = ({ onComplete }: WidgetProps) => {
   } | null>(null)
   const [relinks, setRelinks] = useState(0)
   const [done, setDone] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
 
   // Build the initial, correctly linked chain
   useEffect(() => {
@@ -49,12 +51,17 @@ const ChainTamperWidget = ({ onComplete }: WidgetProps) => {
         links.push(await hashBlock(i + 1, originals[i], links[i]))
       }
       if (active) setPrev(links)
-    })()
+    })().catch(() => active && setFailed(true))
     return () => {
       active = false
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [attempt])
+
+  const retry = () => {
+    setFailed(false)
+    setAttempt((n) => n + 1)
+  }
 
   useEffect(() => {
     if (!prev) return
@@ -75,6 +82,8 @@ const ChainTamperWidget = ({ onComplete }: WidgetProps) => {
       : null
   const shownHashes = computed?.values ?? null
 
+  // Until the hashing code arrives a link is neither whole nor broken
+  const loaded = !!prev && !!shownHashes
   const linked = (i: number) =>
     !!prev && !!shownHashes && (i === 0 || prev[i] === shownHashes[i - 1])
   const tampered = data.some((d, i) => d !== originals[i])
@@ -102,10 +111,12 @@ const ChainTamperWidget = ({ onComplete }: WidgetProps) => {
 
   return (
     <WidgetShell>
+      <WidgetLoadError failed={failed} onRetry={retry} />
       {/* Stacked top to bottom so each block gets the full width */}
       <ol className="m-0 flex list-none flex-col items-stretch">
         {data.map((value, i) => {
           const ok = linked(i)
+          const broken = loaded && !ok
           return (
             <li key={i} className="m-0 flex flex-col items-center">
               {i > 0 && (
@@ -115,20 +126,26 @@ const ChainTamperWidget = ({ onComplete }: WidgetProps) => {
                     "flex flex-col items-center transition-colors",
                     ok
                       ? "text-green-700 dark:text-green-400"
-                      : "text-error dark:text-red-400"
+                      : broken
+                        ? "text-error dark:text-red-400"
+                        : "text-body-medium"
                   )}
                 >
                   <span className="h-3 w-0.5 bg-current" />
                   <span
                     className={cn(
                       "grid place-items-center rounded-full p-1.5 text-white",
-                      ok ? "bg-green-700" : "bg-error"
+                      ok
+                        ? "bg-green-700"
+                        : broken
+                          ? "bg-error"
+                          : "bg-(--course)"
                     )}
                   >
-                    {ok ? (
-                      <Link2 className="size-5" />
-                    ) : (
+                    {broken ? (
                       <Unlink className="size-5" />
+                    ) : (
+                      <Link2 className="size-5" />
                     )}
                   </span>
                   <span className="h-3 w-0.5 bg-current" />
@@ -137,8 +154,9 @@ const ChainTamperWidget = ({ onComplete }: WidgetProps) => {
               <div
                 className={cn(
                   "flex w-full flex-col gap-3 rounded-2xl border-2 border-b-[6px] bg-background p-4 transition-colors",
-                  ok ? "border-(--course-soft)" : "border-error",
-                  !ok && "motion-safe:animate-[course-shake_0.35s_ease-in-out]"
+                  broken ? "border-error" : "border-(--course-soft)",
+                  broken &&
+                    "motion-safe:animate-[course-shake_0.35s_ease-in-out]"
                 )}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -155,7 +173,9 @@ const ChainTamperWidget = ({ onComplete }: WidgetProps) => {
                   >
                     {ok
                       ? t("page-courses-widget-chain-ok")
-                      : t("page-courses-widget-chain-broken")}
+                      : broken
+                        ? t("page-courses-widget-chain-broken")
+                        : null}
                   </span>
                 </div>
 
@@ -180,7 +200,7 @@ const ChainTamperWidget = ({ onComplete }: WidgetProps) => {
                   <div
                     className={cn(
                       "flex flex-col gap-0.5 rounded-lg bg-background-highlight px-3 py-2",
-                      !ok && "bg-error/10"
+                      broken && "bg-error/10"
                     )}
                   >
                     <dt className="font-bold text-body-medium">
@@ -190,7 +210,7 @@ const ChainTamperWidget = ({ onComplete }: WidgetProps) => {
                       dir="ltr"
                       className={cn(
                         "m-0 text-start font-mono whitespace-nowrap",
-                        !ok && "text-error line-through dark:text-red-400"
+                        broken && "text-error line-through dark:text-red-400"
                       )}
                     >
                       {prev ? short(prev[i]) : "…"}
@@ -209,7 +229,7 @@ const ChainTamperWidget = ({ onComplete }: WidgetProps) => {
                   </div>
                 </dl>
 
-                {!ok && (
+                {broken && (
                   <Button
                     variant="ghost"
                     onClick={() => relink(i)}

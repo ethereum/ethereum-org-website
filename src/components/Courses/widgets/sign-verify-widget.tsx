@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils/cn"
 import { chunkyButton, chunkyButtonSecondary, courseText } from "../theme"
 
 import type { WidgetProps } from "./types"
-import WidgetShell from "./widget-shell"
+import WidgetShell, { WidgetLoadError } from "./widget-shell"
 
 type Hex = `0x${string}`
 
@@ -145,18 +145,28 @@ const SignVerifyWidget = ({ onComplete }: WidgetProps) => {
   const [verified, setVerified] = useState(false)
   const [rejected, setRejected] = useState(false)
   const [done, setDone] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
 
   // Demo key, made in the browser; nothing here is ever sent anywhere
   useEffect(() => {
     let active = true
-    loadViem().then(([{ generatePrivateKey, privateKeyToAddress }]) => {
-      const key = generatePrivateKey()
-      if (active) setAccount({ key, address: privateKeyToAddress(key) })
-    })
+    loadViem().then(
+      ([{ generatePrivateKey, privateKeyToAddress }]) => {
+        const key = generatePrivateKey()
+        if (active) setAccount({ key, address: privateKeyToAddress(key) })
+      },
+      () => active && setFailed(true)
+    )
     return () => {
       active = false
     }
-  }, [])
+  }, [attempt])
+
+  const retry = () => {
+    setFailed(false)
+    setAttempt((n) => n + 1)
+  }
 
   // Checking uses only what was received: message, signature, address
   useEffect(() => {
@@ -273,6 +283,7 @@ const SignVerifyWidget = ({ onComplete }: WidgetProps) => {
           disabled={!!signed}
           onChange={(e) => setMessage(e.target.value)}
         />
+        <WidgetLoadError failed={failed} onRetry={retry} />
         {!signed ? (
           <Button
             variant="ghost"
