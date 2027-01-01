@@ -263,6 +263,14 @@ Here is a list of some of the most popular Ethereum node providers, feel free to
     - Unique API endpoints
     - Direct, technical support
 
+- [**NodeCache**](https://oculix.io/docs/nodecache/)
+  - [Docs](https://oculix.io/docs/nodecache/)
+  - Features
+    - Read-only caching layer for Ethereum JSON-RPC with per-method TTLs
+    - Caches high-volume queries (eth_getBalance, eth_call, eth_getBlockByNumber)
+    - Automatically forwards state-modifying write calls directly to upstream nodes
+    - Low-latency response times and reduced upstream node compute consumption
+
 - [**NodeReal MegaNode**](https://nodereal.io/)
   - [Docs](https://docs.nodereal.io/docs/introduction)
   - Features
