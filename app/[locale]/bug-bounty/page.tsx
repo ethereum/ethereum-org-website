@@ -518,6 +518,17 @@ export default async function Page(props: { params: Promise<Params> }) {
                 </p>
               </AlertContent>
             </Alert>
+            <Alert variant="update" className="max-w-3xl">
+              <AlertContent>
+                <p>
+                  {t.rich("pq-in-scope", {
+                    a: (chunks) => (
+                      <InlineLink href="#post-quantum">{chunks}</InlineLink>
+                    ),
+                  })}
+                </p>
+              </AlertContent>
+            </Alert>
 
             <Flex className="flex-wrap gap-8">
               <MarkdownCard
