@@ -84,11 +84,14 @@ const TrackRing = ({
   )
 }
 
-const scrollToTrack = (id: string) => {
+/** What the browser does for a `#id` link, but scrolling smoothly */
+const goToTrack = (id: string) => {
+  const target = document.getElementById(id)
+  if (!target) return
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  document
-    .getElementById(id)
-    ?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" })
+  window.history.replaceState(window.history.state, "", `#${id}`)
+  target.focus({ preventScroll: true })
+  target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" })
 }
 
 /**
@@ -112,6 +115,7 @@ const TrackNav = ({
   const { isLessonComplete, isExamPassed } = useCourseProgress()
   const [active, setActive] = useState<string | null>(null)
   const stripRef = useRef<HTMLUListElement>(null)
+  const pickedRef = useRef<string | null>(null)
   const [fade, setFade] = useState({ start: false, end: false })
   const rtl = isLangRightToLeft(locale as Lang)
 
@@ -215,8 +219,16 @@ const TrackNav = ({
               aria-current={id === active ? "location" : undefined}
               aria-labelledby={`${uid}-${id}-title ${uid}-${id}-count`}
               onClick={(event) => {
+                // Opening in a new tab or window stays the browser's
+                if (
+                  event.metaKey ||
+                  event.ctrlKey ||
+                  event.shiftKey ||
+                  event.altKey
+                )
+                  return
                 event.preventDefault()
-                scrollToTrack(id)
+                goToTrack(id)
               }}
               className={cn(
                 chip,
@@ -258,11 +270,20 @@ const TrackNav = ({
           align="end"
           collisionPadding={16}
           className="min-w-64"
+          // Closing returns focus to the trigger, so a pick is followed here
+          onCloseAutoFocus={(event) => {
+            if (!pickedRef.current) return
+            event.preventDefault()
+            goToTrack(pickedRef.current)
+            pickedRef.current = null
+          }}
         >
           {tracks.map(({ id, title, share, count, countLabel }) => (
             <DropdownMenuItem
               key={id}
-              onSelect={() => scrollToTrack(id)}
+              onSelect={() => {
+                pickedRef.current = id
+              }}
               aria-labelledby={`${uid}-${id}-menu-title ${uid}-${id}-menu-count`}
               className={cn("gap-3", id === active && "text-primary")}
             >

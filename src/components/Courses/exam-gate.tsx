@@ -21,6 +21,8 @@ import { numberFormat } from "@/lib/utils/numbers"
 
 import type { ExamStep, LessonStep, PageLink } from "@/data/courses"
 
+import { MAIN_CONTENT_ID } from "@/lib/constants"
+
 import { requestJson } from "../Account/api"
 import SignInDialog from "../Account/sign-in-dialog"
 import { useAccount } from "../Account/use-account"
@@ -125,8 +127,10 @@ const ExamGate = ({
     details?: React.ReactNode
   ) => (
     <main
+      id={MAIN_CONTENT_ID}
+      tabIndex={-1}
       style={lessonThemeStyle()}
-      className="mx-auto flex min-h-[60dvh] max-w-md flex-col items-center justify-center gap-4 px-page py-10 text-center"
+      className="mx-auto flex min-h-[60dvh] max-w-md scroll-mt-24 flex-col items-center justify-center gap-4 px-page py-10 text-center outline-none"
     >
       <div className="grid size-20 place-items-center rounded-full bg-(--course-soft) text-(--course-strong) dark:text-(--course-bright)">
         {icon}
@@ -155,12 +159,21 @@ const ExamGate = ({
     (status === "signed-in" && gate.kind === "loading")
   )
     return (
-      <main className="grid min-h-[60dvh] place-items-center">
+      <main
+        id={MAIN_CONTENT_ID}
+        tabIndex={-1}
+        className="grid min-h-[60dvh] scroll-mt-24 place-items-center outline-none"
+      >
         <Spinner />
       </main>
     )
 
-  if (status === "unavailable" || gate.kind === "unavailable")
+  // A request refused because the session ended also leaves the gate
+  // unavailable: once signed out, the sign-in screen below takes over
+  if (
+    status === "unavailable" ||
+    (status === "signed-in" && gate.kind === "unavailable")
+  )
     return frame(
       <ServerOff className={iconClass} aria-hidden />,
       t("page-courses-exam-unavailable-title"),

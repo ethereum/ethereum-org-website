@@ -1,6 +1,6 @@
 "use client"
 
-import { type ReactNode, useMemo, useState } from "react"
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react"
 import { useReducedMotion } from "motion/react"
 import { useTranslations } from "next-intl"
 
@@ -61,6 +61,21 @@ const OrderStep = ({
   const slots = step.items.map((_, idx) => value[idx] ?? "")
   const remaining = pool.filter((id) => !slots.includes(id))
 
+  // Moving a tile remounts it; move focus to the tile that came back or the
+  // next one in the pool so it isn't lost. Once every slot is filled the list
+  // takes it, so Enter still reaches Check
+  const slotsRef = useRef<HTMLOListElement>(null)
+  const poolRef = useRef<HTMLDivElement>(null)
+  const refocus = useRef<string | null>(null)
+  useEffect(() => {
+    if (refocus.current === null) return
+    const target =
+      poolRef.current?.querySelector<HTMLButtonElement>(refocus.current) ??
+      slotsRef.current
+    refocus.current = null
+    target?.focus()
+  }, [value])
+
   const commit = (next: string[]) => onChange(next)
 
   const place = (id: string, target: DropTarget) => {
@@ -84,7 +99,19 @@ const OrderStep = ({
 
   const placeFirstEmpty = (id: string) => {
     const idx = slots.indexOf("")
-    if (idx >= 0) place(id, idx)
+    if (idx < 0) return
+    refocus.current = "button"
+    place(id, idx)
+  }
+
+  const returnToPool = (id: string) => {
+    refocus.current = `[data-item="${id}"]`
+    place(id, POOL)
+  }
+
+  const reset = () => {
+    refocus.current = "button"
+    commit([])
   }
 
   const label = (id: string) => t(keyFor(`item-${id}`))
@@ -96,6 +123,7 @@ const OrderStep = ({
       // Keyed so a slot taking a new tile remounts instead of handing this
       // instance (and its layoutId) to another item
       key={id}
+      data-item={id}
       layoutId={reduceMotion ? undefined : `order-${id}`}
       disabled={locked}
       onClick={onClick}
@@ -135,7 +163,11 @@ const OrderStep = ({
       <h2 className={cn(stepPrompt, "mb-4")}>{t(keyFor("prompt"))}</h2>
       <StepHint className="mb-6">{t("page-courses-order-hint")}</StepHint>
 
-      <ol className="m-0 mb-6 flex list-none flex-col gap-2">
+      <ol
+        ref={slotsRef}
+        tabIndex={-1}
+        className="m-0 mb-6 flex list-none flex-col gap-2 outline-none"
+      >
         {slots.map((id, idx) => {
           const misplaced =
             status === "incorrect" && id && step.items[idx] !== id
@@ -144,7 +176,7 @@ const OrderStep = ({
             id ? (
               tile(
                 id,
-                () => place(id, POOL),
+                () => returnToPool(id),
                 cn(
                   misplaced &&
                     "border-error bg-error-light motion-safe:animate-[course-shake_0.35s_ease-in-out] dark:bg-error-dark",
@@ -160,6 +192,7 @@ const OrderStep = ({
       </ol>
 
       <div
+        ref={poolRef}
         data-drop-target={POOL}
         className={cn(
           "flex min-h-16 flex-wrap gap-2 rounded-2xl p-2 transition-[box-shadow]",
@@ -172,7 +205,7 @@ const OrderStep = ({
       </div>
 
       {slots.some(Boolean) && !locked && (
-        <Button variant="link" className="mt-4" onClick={() => commit([])}>
+        <Button variant="link" className="mt-4" onClick={reset}>
           {t("page-courses-order-reset")}
         </Button>
       )}

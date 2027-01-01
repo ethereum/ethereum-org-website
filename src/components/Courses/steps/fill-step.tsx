@@ -1,6 +1,6 @@
 "use client"
 
-import { Fragment, useMemo } from "react"
+import { Fragment, useEffect, useMemo, useRef } from "react"
 import { useTranslations } from "next-intl"
 
 import { Button } from "@/components/ui/buttons/Button"
@@ -34,6 +34,8 @@ export const isFillCorrect = (step: FillStepData, value: string[]) =>
 // finds exactly the `{bN}` placeholders
 const MARK = ""
 
+const NEXT_WORD = "button:not(:disabled)"
+
 const wordClasses = cn(
   chunkyTile,
   "min-h-11 px-4 py-1.5 font-semibold focus-visible:outline-4 focus-visible:outline-(--course-soft)",
@@ -52,16 +54,39 @@ const FillStep = ({ step, keyFor, value, onChange, status }: FillStepProps) => {
   const filled = step.blanks.map((_, i) => value[i] ?? "")
   const word = (id: string) => t(keyFor(`word-${id}`))
 
+  // The pressed word or blank unmounts or disables; move focus to the word
+  // that came back or the next one in the bank so it isn't lost. Once every
+  // blank is filled the sentence takes it, so Enter still reaches Check
+  const textRef = useRef<HTMLParagraphElement>(null)
+  const bankRef = useRef<HTMLUListElement>(null)
+  const refocus = useRef<string | null>(null)
+  useEffect(() => {
+    if (refocus.current === null) return
+    const target =
+      bankRef.current?.querySelector<HTMLButtonElement>(refocus.current) ??
+      textRef.current
+    refocus.current = null
+    target?.focus()
+  }, [value])
+
   const place = (id: string) => {
     const slot = filled.indexOf("")
     if (slot < 0) return
     const next = [...filled]
     next[slot] = id
+    refocus.current = NEXT_WORD
     onChange(next)
   }
 
-  const clear = (slot: number) =>
+  const clear = (slot: number) => {
+    refocus.current = `[data-word="${filled[slot]}"]`
     onChange(filled.map((id, i) => (i === slot ? "" : id)))
+  }
+
+  const reset = () => {
+    refocus.current = NEXT_WORD
+    onChange([])
+  }
 
   const parts = t(
     keyFor("text"),
@@ -75,7 +100,11 @@ const FillStep = ({ step, keyFor, value, onChange, status }: FillStepProps) => {
       <h2 className={cn(stepPrompt, "mb-4")}>{t(keyFor("prompt"))}</h2>
       <StepHint className="mb-6">{t("page-courses-fill-hint")}</StepHint>
 
-      <p className="mb-8 text-xl leading-[2.75]">
+      <p
+        ref={textRef}
+        tabIndex={-1}
+        className="mb-8 text-xl leading-[2.75] outline-none"
+      >
         {parts.map((part, k) => {
           if (k % 2 === 0) return <Fragment key={k}>{part}</Fragment>
           const slot = Number(part)
@@ -108,6 +137,7 @@ const FillStep = ({ step, keyFor, value, onChange, status }: FillStepProps) => {
       </p>
 
       <ul
+        ref={bankRef}
         aria-label={t("page-courses-fill-bank")}
         className="m-0 flex list-none flex-wrap gap-2"
       >
@@ -126,6 +156,7 @@ const FillStep = ({ step, keyFor, value, onChange, status }: FillStepProps) => {
               ) : (
                 <button
                   type="button"
+                  data-word={id}
                   className={wordClasses}
                   disabled={locked || !filled.includes("")}
                   onClick={() => place(id)}
@@ -139,7 +170,7 @@ const FillStep = ({ step, keyFor, value, onChange, status }: FillStepProps) => {
       </ul>
 
       {filled.some(Boolean) && !locked && (
-        <Button variant="link" className="mt-4" onClick={() => onChange([])}>
+        <Button variant="link" className="mt-4" onClick={reset}>
           {t("page-courses-order-reset")}
         </Button>
       )}

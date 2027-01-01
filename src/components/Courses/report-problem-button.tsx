@@ -1,6 +1,6 @@
 "use client"
 
-import { useId, useState } from "react"
+import { useId, useRef, useState } from "react"
 import { Flag } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import * as RadioGroup from "@radix-ui/react-radio-group"
@@ -51,8 +51,12 @@ const ReportProblemButton = ({
   const [note, setNote] = useState("")
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState<"saved" | "failed" | null>(null)
+  // Bumped on close, so a late response can't answer for the next report
+  const session = useRef(0)
 
   const reset = () => {
+    session.current++
+    setSending(false)
     setReason("")
     setNote("")
     setSent(null)
@@ -63,6 +67,7 @@ const ReportProblemButton = ({
   const send = async () => {
     if (!reason || sending) return
     setSending(true)
+    const current = session.current
     if (isTrackingEnabled())
       trackCustomEvent(
         {
@@ -78,6 +83,7 @@ const ReportProblemButton = ({
       reason,
       note,
     })
+    if (session.current !== current) return
     setSending(false)
     setSent(ok ? "saved" : "failed")
   }

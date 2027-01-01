@@ -100,7 +100,14 @@ const Page = async (props: { params: Promise<PageParams> }) => {
             </Suspense>
 
             {shown.map((track) => (
-              <Section key={track.id} id={track.id} scrollMargin="tabNav">
+              <Section
+                key={track.id}
+                id={track.id}
+                // Takes focus when TrackNav jumps to it
+                tabIndex={-1}
+                scrollMargin="tabNav"
+                className="outline-none"
+              >
                 <h2>{t(`page-courses-track-${track.id}-title`)}</h2>
                 <p>{t(`page-courses-track-${track.id}-description`)}</p>
                 {/* Suggested order, not a lock */}
