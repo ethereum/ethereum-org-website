@@ -15,6 +15,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { NodeStepDiagramProps } from "."
 import {
   getNodeAccessValues,
   getNodeAccessView,
@@ -24,33 +25,21 @@ import {
 import NodeClientsRig from "./rig"
 import { useNodeParts } from "./use-node-parts"
 
-/** Step 0 is idle; steps 1 to NODE_ACCESS_LAST_STEP. */
-const IDLE_STEP = 0
-
-interface NodeAccessPlayerProps {
-  /** Step to start on (0 = idle), for stories. */
-  initialStep?: number
-  /** Figure number on the page, if the page numbers its figures. */
-  fig?: number
-  className?: string
-}
-
 /**
  * The nodes.png replacement, on the shared node drawing: a wallet asks your
  * own node for a balance, sends a transaction through it, and your node
  * verifies a new block itself.
  */
 export function NodeAccessPlayer({
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: NodeAccessPlayerProps) {
+}: NodeStepDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
   const inView = useDiagramInView<HTMLDivElement>()
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, transport } = useStepPlayer({
     last: NODE_ACCESS_LAST_STEP,
     initial: initialStep,
     paused: !inView.visible,
@@ -98,14 +87,7 @@ export function NodeAccessPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={NODE_ACCESS_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="node-access transport"
         />
       }

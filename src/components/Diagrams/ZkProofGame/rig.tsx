@@ -7,9 +7,8 @@ import { cn } from "@/lib/utils/cn"
 import {
   AnatomyLabels,
   type AnatomyLabelSpot,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
+  ISO_POP_CLASS,
+  IsoSvg,
   type Point,
   r1,
 } from "../anatomy"
@@ -76,8 +75,6 @@ const pct = (n: number, of: number) => `${r1((n / of) * 100)}%`
 const CAVE_FILL = `M${CX + HALF},${JOIN_Y} A${R_OUT},${R_OUT} 0 1 0 ${CX - HALF},${JOIN_Y} V${MOUTH_Y} H${CX + HALF} Z M${CX + R_IN},${CY} A${R_IN},${R_IN} 0 1 0 ${CX - R_IN},${CY} A${R_IN},${R_IN} 0 1 0 ${CX + R_IN},${CY} Z`
 const CAVE_OUTLINE = `M${CX + HALF},${MOUTH_Y} V${JOIN_Y} A${R_OUT},${R_OUT} 0 1 0 ${CX - HALF},${JOIN_Y} V${MOUTH_Y}`
 
-const POP =
-  "origin-center animate-diagram-pop [transform-box:fill-box] motion-reduce:animate-none"
 const FLOW = "animate-diagram-flow motion-reduce:animate-none"
 const TAG =
   "absolute -translate-x-1/2 -translate-y-1/2 rounded-base border px-2 py-0.5 text-sm font-bold whitespace-nowrap rtl:translate-x-1/2"
@@ -125,16 +122,10 @@ function ZkProofGameRig({
   verdictText,
   className,
 }: ZkProofGameRigProps) {
-  const { state, dimmed } = usePartState(view.litPart)
+  const { state, part } = usePartState(view.litPart)
   const meterClipId = useId()
   const { round, outcome } = view
   const caught = outcome === "caught"
-
-  const part = (name: ZkProofGamePart) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
 
   const blockedSide = round && caught ? round.start : null
   const proverAt = useMemo(
@@ -211,7 +202,7 @@ function ZkProofGameRig({
       <g
         key={`${i}-${pipState}-${done && i === view.step - 1 ? runKey : ""}`}
         className={cn(
-          done && i === view.step - 1 && POP,
+          done && i === view.step - 1 && ISO_POP_CLASS,
           pipState === "skipped" && "opacity-40"
         )}
       >
@@ -256,13 +247,7 @@ function ZkProofGameRig({
 
   return (
     <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+      <IsoSvg width={W} height={H}>
         <g className="pointer-events-none">
           <path
             d={CAVE_FILL}
@@ -355,7 +340,7 @@ function ZkProofGameRig({
               proverState === "rest" ? "lit" : proverState
             )}
             className={cn(
-              view.step > 0 && POP,
+              view.step > 0 && ISO_POP_CLASS,
               caught && proverState !== "hover"
                 ? "stroke-diagram-revert"
                 : anatomyStroke(
@@ -422,7 +407,7 @@ function ZkProofGameRig({
           />
           <rect x={METER.x} y={VERDICT_Y - 16} width={METER.w} height={32} />
         </g>
-      </svg>
+      </IsoSvg>
 
       <div aria-hidden className="pointer-events-none absolute inset-0">
         {SIDES.map((side) => (

@@ -18,19 +18,9 @@ export interface RollupCostDiagramProps {
  * layer 2, the batch is posted to layer 1 as one transaction, and its cost
  * is split between everyone in it.
  */
-const RollupCostDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: RollupCostDiagramProps) => (
+const RollupCostDiagram = (props: RollupCostDiagramProps) => (
   <DiagramMessages prefix="rollup-cost">
-    <RollupCostPlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <RollupCostPlayer {...props} />
   </DiagramMessages>
 )
 

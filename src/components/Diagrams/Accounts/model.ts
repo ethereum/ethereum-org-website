@@ -110,7 +110,6 @@ export const ACCOUNTS_PARTS = [
 export type AccountsPart = (typeof ACCOUNTS_PARTS)[number]
 
 export interface AccountsView {
-  presetId: AccountsPresetId
   preset: AccountsPreset
   step: number
   motion: AccountsStep
@@ -120,7 +119,6 @@ export interface AccountsView {
   shownFields: AccountField[]
   addressShown: boolean
   litPart: AccountsPart | null
-  captionKey: string
 }
 
 const ACTIVE_FIELDS: Record<AccountsStep, AccountField[]> = {
@@ -150,7 +148,6 @@ export const getAccountsView = (
   const motion = ACCOUNTS_STEPS[step]
 
   return {
-    presetId,
     preset: ACCOUNTS_PRESETS[presetId],
     step,
     motion,
@@ -168,7 +165,6 @@ export const getAccountsView = (
         code: "code",
       } as const
     )[motion],
-    captionKey: accountsCaptionKey(presetId, motion),
   }
 }
 

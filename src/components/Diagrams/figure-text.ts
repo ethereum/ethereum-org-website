@@ -8,7 +8,6 @@ import { getEvmZonesValues } from "./EvmZones/model"
 import { getExAnteReorgValues } from "./ExAnteReorg/model"
 import { getGasEvmValues } from "./GasEvm/model"
 import { getGasperFinalityValues } from "./GasperFinality/model"
-import { getGasTxValues } from "./GasTx/model"
 import { getMerkleProofValues } from "./MerkleProof/model"
 import { getMevBoostValues } from "./MevBoost/model"
 import {
@@ -94,7 +93,7 @@ export const DIAGRAM_FIGURE_TEXT = {
   EvmZonesDiagram: { prefix: "evm-zones", values: getEvmZonesValues },
   ExAnteReorgDiagram: { prefix: "ex-ante-reorg", values: getExAnteReorgValues },
   GasEvmDiagram: { prefix: "gas-evm", values: getGasEvmValues },
-  GasTxDiagram: { prefix: "gas-tx", values: getGasTxValues },
+  GasTxDiagram: { prefix: "gas-tx", values: () => ({}) },
   GasperFinalityDiagram: {
     prefix: "gasper-finality",
     values: getGasperFinalityValues,

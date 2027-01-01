@@ -19,19 +19,9 @@ export interface ValidatorKeysDiagramProps {
  * signing key, paying out to a separate withdrawal address. Scenarios
  * compare 0x00, 0x01 and 0x02 withdrawal credentials.
  */
-const ValidatorKeysDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: ValidatorKeysDiagramProps) => (
+const ValidatorKeysDiagram = (props: ValidatorKeysDiagramProps) => (
   <DiagramMessages prefix="validator-keys">
-    <ValidatorKeysPlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <ValidatorKeysPlayer {...props} />
   </DiagramMessages>
 )
 
@@ -48,17 +38,9 @@ export interface KeyDerivationDiagramProps {
  * mnemonic derives a withdrawal key and a signing key per validator along
  * the EIP-2334 paths.
  */
-export const KeyDerivationDiagram = ({
-  initialStep,
-  fig,
-  className,
-}: KeyDerivationDiagramProps) => (
+export const KeyDerivationDiagram = (props: KeyDerivationDiagramProps) => (
   <DiagramMessages prefix="validator-keys">
-    <KeyDerivationPlayer
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <KeyDerivationPlayer {...props} />
   </DiagramMessages>
 )
 

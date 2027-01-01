@@ -15,6 +15,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { MevBoostDiagramProps } from "."
 import {
   getMevBoostValues,
   getMevBoostView,
@@ -25,32 +26,20 @@ import {
 } from "./model"
 import MevBoostRig from "./rig"
 
-/** Step 0 is idle; steps 1 to MEV_BOOST_LAST_STEP. */
-const IDLE_STEP = 0
-
-interface MevBoostPlayerProps {
-  /** Step to start on (0 = idle), for stories. */
-  initialStep?: number
-  /** Figure number on the page, if the page numbers its figures. */
-  fig?: number
-  className?: string
-}
-
 /**
  * The mev.png replacement: registration, builders' bids, the best header,
  * the proposer's blind signature and the relay publishing the block.
  */
 export function MevBoostPlayer({
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: MevBoostPlayerProps) {
+}: MevBoostDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
   const inView = useDiagramInView<HTMLDivElement>()
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, transport } = useStepPlayer({
     last: MEV_BOOST_LAST_STEP,
     initial: initialStep,
     paused: !inView.visible,
@@ -109,14 +98,7 @@ export function MevBoostPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={MEV_BOOST_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="mev-boost transport"
         />
       }

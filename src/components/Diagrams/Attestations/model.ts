@@ -101,11 +101,10 @@ export interface AttestationsView {
   /** Which pipes carry messages in this step. */
   flow: AttestationsFlow
   /** Slots after the attested slot where the new block stands, or null. */
-  blockSlot: number | null
+  inclusionDelay: number | null
   signed: number
   aggregates: number
   blockAttestations: number
-  inclusionDelay: number | null
   litPart: AttestationsPart | null
   /** The step's caption and status keys, minus the `-step-`/`-status-` part. */
   key: string
@@ -135,7 +134,6 @@ export const getAttestationsView = (
         include: "include",
       } as const
     )[motion],
-    blockSlot: included ? INCLUSION_DELAY[preset] : null,
     signed: step >= 1 ? SIGNED_TOTAL : 0,
     aggregates: step >= 3 ? AGGREGATE_COUNT : 0,
     blockAttestations: included ? BLOCK_ATTESTATION_COUNT : 0,

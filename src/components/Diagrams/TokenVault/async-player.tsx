@@ -16,6 +16,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { AsyncVaultDiagramProps } from "."
 import {
   ASYNC_LAST_STEP,
   ASYNC_PRESET_IDS,
@@ -28,18 +29,6 @@ import {
 import TokenVaultRig from "./rig"
 import { useVaultParts } from "./use-vault-parts"
 
-const IDLE_STEP = 0
-
-interface AsyncVaultPlayerProps {
-  /** `async`: the flow, with the strategy; `lifecycle`: the request's states. */
-  figure: "async" | "lifecycle"
-  initialPreset?: AsyncPresetId
-  /** Step to start on (0 = idle), for stories. */
-  initialStep?: number
-  fig?: number
-  className?: string
-}
-
 /**
  * The ERC-7540 figures: `async` replaces erc-7540-async-flow.svg (request,
  * the vault puts the assets to work, fulfillment, claim); `lifecycle`
@@ -49,10 +38,13 @@ interface AsyncVaultPlayerProps {
 export function AsyncVaultPlayer({
   figure,
   initialPreset = ASYNC_PRESET_IDS[0],
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: AsyncVaultPlayerProps) {
+}: AsyncVaultDiagramProps & {
+  /** `async`: the flow, with the strategy; `lifecycle`: the request's states. */
+  figure: "async" | "lifecycle"
+}) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
@@ -62,8 +54,7 @@ export function AsyncVaultPlayer({
   const prefix = `token-vault-${figure}`
 
   const [presetId, setPresetId] = useState<AsyncPresetId>(initialPreset)
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, reset, transport } = useStepPlayer({
     last,
     initial: initialStep,
     paused: !inView.visible,
@@ -168,14 +159,7 @@ export function AsyncVaultPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={last}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction={`${prefix} transport`}
         />
       }

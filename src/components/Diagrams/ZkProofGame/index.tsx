@@ -17,19 +17,9 @@ export interface ZkProofGameDiagramProps {
  * The page's magic-door cave story as a game: each round the verifier calls
  * a side, the prover comes out of it, and a faker's odds halve per round.
  */
-const ZkProofGameDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: ZkProofGameDiagramProps) => (
+const ZkProofGameDiagram = (props: ZkProofGameDiagramProps) => (
   <DiagramMessages prefix="zk-proof-game">
-    <ZkProofGamePlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <ZkProofGamePlayer {...props} />
   </DiagramMessages>
 )
 

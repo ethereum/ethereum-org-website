@@ -1,5 +1,4 @@
 import { memo, type ReactNode, useId } from "react"
-import { useTranslations } from "next-intl"
 
 import { cn } from "@/lib/utils/cn"
 
@@ -8,10 +7,8 @@ import {
   AnatomyLabels,
   type AnatomyLabelSpot,
   anatomyStroke,
-  DIAGRAM_SVG_FALLBACKS,
   ISO_DIM_CLASS,
   ISO_LEVEL_CLASS,
-  ISO_SVG_CLASS,
   IsoCylinder,
   IsoDefs,
   isoDetail,
@@ -20,7 +17,9 @@ import {
   isoProjection,
   isoShadow,
   IsoSolid,
+  IsoSvg,
   r1,
+  RevertedTag,
 } from "../anatomy"
 import { usePartState } from "../diagram-hover"
 
@@ -205,8 +204,6 @@ const SPOTS: AnatomyLabelSpot[] = [
   },
 ]
 
-const pct = (n: number, of: number) => `${r1((n / of) * 100)}%`
-
 interface GasTxRigProps {
   view: GasTxView
   /** Changes on every step or preset change, to restart one-shot animations. */
@@ -215,17 +212,9 @@ interface GasTxRigProps {
   labels: Record<GasTxPart, ReactNode>
   /** Translated one-line definition per part. */
   definitions: Record<GasTxPart, ReactNode>
-  className?: string
 }
 
-function GasTxRig({
-  view,
-  runKey,
-  labels,
-  definitions,
-  className,
-}: GasTxRigProps) {
-  const t = useTranslations("component-diagrams")
+function GasTxRig({ view, runKey, labels, definitions }: GasTxRigProps) {
   const id = useId()
   const { state, dimmed } = usePartState(view.litPart)
 
@@ -241,14 +230,8 @@ function GasTxRig({
   })
 
   return (
-    <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+    <div className="relative">
+      <IsoSvg width={W} height={H}>
         <IsoDefs id={SHADOW} />
         {GROUND_SHADOW}
         <g {...part("deck")}>
@@ -351,7 +334,7 @@ function GasTxRig({
             style={{ transform: `rotate(${-90 + 180 * view.meterLevel}deg)` }}
           />
         </g>
-      </svg>
+      </IsoSvg>
 
       <AnatomyLabels
         width={W}
@@ -365,21 +348,15 @@ function GasTxRig({
       {/* Out of gas: the call fails and its state changes are reverted. In
           step 3 the tag waits until the tank has drained. */}
       {view.reverted && (
-        <span
-          className="absolute -translate-x-1/2 -translate-y-1/2 animate-diagram-pop rounded-base border border-diagram-revert bg-diagram-entity-fill px-2 py-0.5 text-sm font-bold whitespace-nowrap text-diagram-revert motion-reduce:animate-none rtl:translate-x-1/2"
-          style={{
-            insetInlineStart: pct(REVERTED_AT[0], W),
-            top: pct(REVERTED_AT[1], H),
-            animationDelay: view.motion === "execute" ? "1400ms" : "0ms",
-          }}
-        >
-          {t("diagram-reverted")}
-        </span>
+        <RevertedTag
+          at={REVERTED_AT}
+          width={W}
+          height={H}
+          delay={view.motion === "execute" ? 1400 : 0}
+        />
       )}
     </div>
   )
 }
 
-// Memoised: the player re-renders on visibility and run state; the drawing
-// only needs to when its view, labels or hover state change.
 export default memo(GasTxRig)

@@ -17,19 +17,9 @@ export interface GasEvmDiagramProps {
  * transaction pays intrinsic gas, then each opcode of a short program draws
  * its cost from the gas supply while the stack, memory and storage change.
  */
-const GasEvmDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: GasEvmDiagramProps) => (
+const GasEvmDiagram = (props: GasEvmDiagramProps) => (
   <DiagramMessages prefix="gas-evm">
-    <GasEvmPlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <GasEvmPlayer {...props} />
   </DiagramMessages>
 )
 

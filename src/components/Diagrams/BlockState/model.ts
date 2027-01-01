@@ -119,7 +119,6 @@ export type BlockStatePart = (typeof BLOCK_STATE_PARTS)[number]
 export interface BlockStateView {
   step: number
   motion: BlockStateMotion
-  preset: BlockStatePresetId
   /** Balances after the transactions applied so far, in gwei. */
   balances: Record<BlockStateAccount, number>
   feesGwei: number
@@ -171,7 +170,6 @@ export const getBlockStateView = (
   return {
     step,
     motion,
-    preset,
     balances,
     feesGwei,
     bobNonceDelta,

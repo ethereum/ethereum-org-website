@@ -13,14 +13,14 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion"
  * the preset (e.g. a run that fails early).
  */
 export function useStepPlayer({
-  idle,
+  idle = 0,
   last,
   initial = idle,
   dwellMs = 2000,
   dwellReducedMs = 2400,
   paused = false,
 }: {
-  idle: number
+  idle?: number
   last: number
   initial?: number
   dwellMs?: number
@@ -67,13 +67,26 @@ export function useStepPlayer({
     setIsRunning(next < last)
   }
 
+  const reset = () => goTo(idle)
+
   return {
     step,
     isRunning,
     atEnd,
     run,
     goTo,
-    reset: () => goTo(idle),
+    reset,
+    /** The step props of `DiagramTransport`; readers count steps from 1. */
+    transport: {
+      current: step - idle,
+      total: last - idle,
+      onPrevious: () => goTo(step - 1),
+      onNext: () => goTo(step + 1),
+      onReset: reset,
+      canGoPrevious: step > idle + 1,
+      canGoNext: !atEnd,
+      canReset: step > idle,
+    },
     prefersReducedMotion,
   }
 }

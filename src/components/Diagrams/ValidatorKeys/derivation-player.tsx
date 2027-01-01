@@ -16,6 +16,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { KeyDerivationDiagramProps } from "."
 import {
   getKeyDerivationValues,
   getKeyDerivationView,
@@ -38,9 +39,6 @@ const breakable = (path: string): ReactNode =>
     </Fragment>
   ))
 
-/** Step 0 is idle; steps 1 to KEY_DERIVATION_LAST_STEP. */
-const IDLE_STEP = 0
-
 const PARTS = [
   "mnemonic",
   "master",
@@ -50,30 +48,21 @@ const PARTS = [
   "withdrawal",
 ] as const
 
-interface KeyDerivationPlayerProps {
-  /** Step to start on (0 = idle, 1-4), for stories. */
-  initialStep?: number
-  /** Figure number on the page, if the page numbers its figures. */
-  fig?: number
-  className?: string
-}
-
 /**
  * The multiple-keys.png replacement, on the validator keys drawing: the
  * mnemonic becomes the master key, which derives one withdrawal key per
  * validator and, below each, that validator's signing key.
  */
 export function KeyDerivationPlayer({
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: KeyDerivationPlayerProps) {
+}: KeyDerivationDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
   const inView = useDiagramInView<HTMLDivElement>()
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, transport } = useStepPlayer({
     last: KEY_DERIVATION_LAST_STEP,
     initial: initialStep,
     paused: !inView.visible,
@@ -120,14 +109,7 @@ export function KeyDerivationPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={KEY_DERIVATION_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="validator-keys-derive transport"
         />
       }

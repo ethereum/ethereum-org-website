@@ -445,3 +445,32 @@ export function AnatomyLabels({
     </div>
   )
 }
+
+/** "Reverted", popped in over the drawing at a point in viewBox units. */
+export function RevertedTag({
+  at,
+  width,
+  height,
+  delay = 0,
+}: {
+  at: Point
+  /** The drawing's viewBox size. */
+  width: number
+  height: number
+  /** ms before it appears, to follow a flow. */
+  delay?: number
+}) {
+  const t = useTranslations("component-diagrams")
+  return (
+    <span
+      className="absolute -translate-x-1/2 -translate-y-1/2 animate-diagram-pop rounded-base border border-diagram-revert bg-diagram-entity-fill px-2 py-0.5 text-sm font-bold whitespace-nowrap text-diagram-revert motion-reduce:animate-none rtl:translate-x-1/2"
+      style={{
+        insetInlineStart: pct(at[0], width),
+        top: pct(at[1], height),
+        animationDelay: `${delay}ms`,
+      }}
+    >
+      {t("diagram-reverted")}
+    </span>
+  )
+}

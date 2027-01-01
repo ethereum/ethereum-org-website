@@ -16,6 +16,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { NodeNetworksDiagramProps } from "."
 import {
   getNodeNetworksValues,
   getNodeNetworksView,
@@ -27,19 +28,6 @@ import {
 import NodeClientsRig from "./rig"
 import { useNodeParts } from "./use-node-parts"
 
-/** Step 0 is idle; steps 1 to the preset's last step. */
-const IDLE_STEP = 0
-
-interface NodeNetworksPlayerProps {
-  /** Scenario to start on, for stories. */
-  initialPreset?: NodeNetworksPreset
-  /** Step to start on (0 = idle), for stories. */
-  initialStep?: number
-  /** Figure number on the page, if the page numbers its figures. */
-  fig?: number
-  className?: string
-}
-
 /**
  * The networking-layer schematics' replacement, on the shared node drawing:
  * receiving a block and proposing one, step by step, with the network each
@@ -47,18 +35,17 @@ interface NodeNetworksPlayerProps {
  */
 export function NodeNetworksPlayer({
   initialPreset = "receive",
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: NodeNetworksPlayerProps) {
+}: NodeNetworksDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
   const inView = useDiagramInView<HTMLDivElement>()
   const [preset, setPreset] = useState<NodeNetworksPreset>(initialPreset)
   const last = nodeNetworksLastStep(preset)
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, reset, transport } = useStepPlayer({
     last,
     initial: initialStep,
     paused: !inView.visible,
@@ -119,14 +106,7 @@ export function NodeNetworksPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={last}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="node-networks transport"
         />
       }

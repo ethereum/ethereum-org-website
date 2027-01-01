@@ -1,3 +1,5 @@
+import type { ReactNode } from "react"
+
 import { cn } from "@/lib/utils/cn"
 
 import {
@@ -7,6 +9,7 @@ import {
   anatomyStroke,
   anatomyStrong,
   DIAGRAM_COLOR,
+  DIAGRAM_SVG_FALLBACKS,
 } from "./tokens"
 
 /*
@@ -51,6 +54,23 @@ export function isoProjection(originX: number, originY: number) {
   /** Polyline through world points at one height (pipes). */
   const path = (z: number, ...xy: [number, number][]) =>
     line(...xy.map(([x, y]) => P(x, y, z)))
+
+  /** A link's path, forward and back, through points at one height. */
+  const pathLink = (z: number, ...xy: [number, number][]) => ({
+    d: path(z, ...xy),
+    back: path(z, ...[...xy].reverse()),
+  })
+  const pointLink = (...ps: Point[]) => ({
+    d: line(...ps),
+    back: line(...[...ps].reverse()),
+  })
+
+  /** Quad on a front (y = const) face. */
+  const onFront = (y: number, x0: number, x1: number, z0: number, z1: number) =>
+    pts(P(x0, y, z0), P(x1, y, z0), P(x1, y, z1), P(x0, y, z1))
+  /** Quad on a top (z = const) face. */
+  const onTop = (z: number, x0: number, x1: number, y0: number, y1: number) =>
+    pts(P(x0, y0, z), P(x1, y0, z), P(x1, y1, z), P(x0, y1, z))
 
   const box = (
     x: number,
@@ -129,20 +149,69 @@ export function isoProjection(originX: number, originY: number) {
       P(x - pad, y + d + pad, z)
     )
 
-  return { P, pts, line, path, box, disc, cylinder, footprint }
+  /** For a plate of this size, a y just below its sloping front edge, clear
+   * of it across the width of a label centred on `x`. */
+  const belowPlate = (width: number, depth: number) => {
+    const [x0, y0] = P(0, depth, -8)
+    const [x1, y1] = P(width, depth, -8)
+    return (x: number, halfWidth = 48) => {
+      const at = Math.min(Math.max(x + halfWidth, x0), x1)
+      return r1(y0 + ((at - x0) / (x1 - x0)) * (y1 - y0) + 8)
+    }
+  }
+
+  return {
+    P,
+    pts,
+    line,
+    path,
+    pathLink,
+    pointLink,
+    onFront,
+    onTop,
+    box,
+    disc,
+    cylinder,
+    footprint,
+    belowPlate,
+  }
 }
 
 export type IsoProjection = ReturnType<typeof isoProjection>
 
 /**
  * Classes for the diagram's root `<svg>`: hairline strokes at any size
- * (1px, non-scaling), mirrored in RTL, never clipped. Also give the root
- * `data-anatomy-drawing` so AnatomyLabels keeps labels off its shapes. When
- * the diagram is off screen (`data-paused` on an ancestor) its animations
- * hold still.
+ * (1px, non-scaling), mirrored in RTL, never clipped. When the diagram is
+ * off screen (`data-paused` on an ancestor) its animations hold still.
  */
 export const ISO_SVG_CLASS =
   "block h-auto w-full overflow-visible text-diagram-line rtl:-scale-x-100 [stroke-width:1] [&_*]:[vector-effect:non-scaling-stroke] [[data-paused]_&_*]:[animation-play-state:paused]"
+
+/**
+ * The diagram's root `<svg>`, `width` by `height` viewBox units.
+ * `data-anatomy-drawing` lets AnatomyLabels keep labels off its shapes.
+ */
+export function IsoSvg({
+  width,
+  height,
+  children,
+}: {
+  width: number
+  height: number
+  children: ReactNode
+}) {
+  return (
+    <svg
+      aria-hidden
+      data-anatomy-drawing=""
+      viewBox={`0 0 ${width} ${height}`}
+      {...DIAGRAM_SVG_FALLBACKS}
+      className={ISO_SVG_CLASS}
+    >
+      {children}
+    </svg>
+  )
+}
 
 /** Classes for a moving level (tank liquid, meter needle): eased, 700ms. */
 export const ISO_LEVEL_CLASS =
@@ -151,6 +220,10 @@ export const ISO_LEVEL_CLASS =
 /** Classes for a part that dims while another part is hovered. */
 export const ISO_DIM_CLASS =
   "transition-opacity duration-200 motion-reduce:transition-none"
+
+/** Classes for a piece that pops in, scaling about its own centre. */
+export const ISO_POP_CLASS =
+  "origin-center animate-diagram-pop [transform-box:fill-box] motion-reduce:animate-none"
 
 /**
  * Shared defs for one drawing: the soft radial gradient every shadow uses.

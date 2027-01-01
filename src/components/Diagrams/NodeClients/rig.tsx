@@ -7,9 +7,6 @@ import {
   AnatomyLabels,
   type AnatomyLabelSpot,
   DIAGRAM_COLOR,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
   IsoDefs,
   isoDetail,
   IsoPipe,
@@ -17,7 +14,7 @@ import {
   isoProjection,
   isoShadow,
   IsoSolid,
-  type Point,
+  IsoSvg,
   r1,
 } from "../anatomy"
 import { usePartState } from "../diagram-hover"
@@ -27,7 +24,6 @@ import {
   type NodeLink,
   type NodePart,
   type NodeRigView,
-  POOL_SLOTS,
 } from "./model"
 
 /*
@@ -54,15 +50,11 @@ import {
 
 const { width: W, height: H } = NODE_CLIENTS_SIZE
 const PROJECTION = isoProjection(200, 90)
-const { P, pts, line, path, box, footprint } = PROJECTION
+const { P, line, box, footprint, onTop, pathLink, pointLink } = PROJECTION
 const D = isoDetail(PROJECTION)
 const SHADOW = "node-clients-shadow"
 
 type Box = [number, number, number, number, number, number]
-
-/** Quad on a top (z = const) face. */
-const onTop = (z: number, x0: number, x1: number, y0: number, y1: number) =>
-  pts(P(x0, y0, z), P(x1, y0, z), P(x1, y1, z), P(x0, y1, z))
 
 /* ---------- Geometry ---------- */
 
@@ -122,14 +114,6 @@ interface Link {
   d: string
   back: string
 }
-const pathLink = (z: number, ...xy: [number, number][]): Link => ({
-  d: path(z, ...xy),
-  back: path(z, ...[...xy].reverse()),
-})
-const pointLink = (...ps: Point[]): Link => ({
-  d: line(...ps),
-  back: line(...[...ps].reverse()),
-})
 /** A closed loop through the peers' centres, low enough to hide in them. */
 const meshLink = (at: [number, number][]) => {
   const centres = at.map(([x, y]): [number, number] => [
@@ -170,7 +154,7 @@ const POOL_CELLS = [
   onTop(39, 155, 162, 36, 43),
   onTop(39, 146, 153, 45, 52),
   onTop(39, 155, 162, 45, 52),
-].slice(0, POOL_SLOTS)
+]
 const EVM = box(168, 34, 34, 18, 18, 16)
 
 /* ---------- Static detail and shadows (built once, never re-rendered) ---------- */
@@ -358,7 +342,6 @@ interface NodeClientsRigProps {
   runKey: string
   labels: Record<NodePart, ReactNode>
   definitions: Record<NodePart, ReactNode>
-  className?: string
 }
 
 function NodeClientsRig({
@@ -366,14 +349,8 @@ function NodeClientsRig({
   runKey,
   labels,
   definitions,
-  className,
 }: NodeClientsRigProps) {
-  const { state, dimmed } = usePartState(view.litPart)
-  const part = (name: NodePart) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
+  const { state, part } = usePartState(view.litPart)
   const pipe = (name: NodeLink, owner: NodePart) => (
     <IsoPipe
       d={LINKS[name].d}
@@ -393,14 +370,8 @@ function NodeClientsRig({
   const entry = `color-mix(in oklab, ${DIAGRAM_COLOR.entity} 65%, ${DIAGRAM_COLOR.bg})`
 
   return (
-    <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+    <div className="relative">
+      <IsoSvg width={W} height={H}>
         <IsoDefs id={SHADOW} />
         {GROUND_SHADOWS}
 
@@ -557,7 +528,7 @@ function NodeClientsRig({
           <IsoSolid box={APP} hue="entity" state={state("app")} />
           {APP_DETAIL}
         </g>
-      </svg>
+      </IsoSvg>
 
       <AnatomyLabels
         width={W}
@@ -577,6 +548,4 @@ function NodeClientsRig({
   )
 }
 
-// Memoised: the player re-renders on visibility and run state; the drawing
-// only needs to when its view, labels or hover state change.
 export default memo(NodeClientsRig)

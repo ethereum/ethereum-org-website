@@ -5,9 +5,6 @@ import { cn } from "@/lib/utils/cn"
 import {
   AnatomyLabels,
   type AnatomyLabelSpot,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
   IsoDefs,
   isoDetail,
   IsoPipe,
@@ -15,6 +12,7 @@ import {
   isoProjection,
   isoShadow,
   IsoSolid,
+  IsoSvg,
 } from "../anatomy"
 import { usePartState } from "../diagram-hover"
 
@@ -230,12 +228,7 @@ function SourceVerifyRig({
   resultLabel,
   className,
 }: SourceVerifyRigProps) {
-  const { state, dimmed } = usePartState(view.litPart)
-  const part = (name: SourceVerifyPart) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
+  const { state, part } = usePartState(view.litPart)
   const pipe = (name: SourceVerifyLink, owner: SourceVerifyPart) => (
     <IsoPipe
       d={LINKS[name]}
@@ -252,13 +245,7 @@ function SourceVerifyRig({
 
   return (
     <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+      <IsoSvg width={W} height={H}>
         <IsoDefs id={SHADOW} />
         {SHADOWS}
 
@@ -345,7 +332,7 @@ function SourceVerifyRig({
           {VERIFIER_DETAIL}
         </g>
         {BADGE_KEEP_OUT}
-      </svg>
+      </IsoSvg>
 
       {view.result && resultLabel && (
         <span
@@ -377,6 +364,4 @@ function SourceVerifyRig({
   )
 }
 
-// Memoised: the player re-renders on visibility and run state; the drawing
-// only needs to when its view, labels or hover state change.
 export default memo(SourceVerifyRig)

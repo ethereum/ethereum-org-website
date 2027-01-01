@@ -18,19 +18,9 @@ export interface WebErasDiagramProps {
  * /web3/: each era's architecture, and who stores your data, who can lock
  * you out and where the money goes.
  */
-const WebErasDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: WebErasDiagramProps) => (
+const WebErasDiagram = (props: WebErasDiagramProps) => (
   <DiagramMessages prefix="web-eras">
-    <WebErasPlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <WebErasPlayer {...props} />
   </DiagramMessages>
 )
 

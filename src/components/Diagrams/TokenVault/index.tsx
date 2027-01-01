@@ -7,7 +7,7 @@ import {
 } from "./lazy-player"
 import type { AsyncPresetId, InterfacePresetId } from "./model"
 
-interface FigureProps {
+export interface FigureProps {
   /** Step to start on (0 = idle), for static stories. */
   initialStep?: number
   /** Figure number on the page, shown as "Fig. N" in the figure header. */
@@ -25,19 +25,9 @@ export interface VaultInterfaceDiagramProps extends FigureProps {
  * withdraw or redeem, the account's limit (max*), the preview, the call and
  * the conversion at the new rate, each with its scope and spec rule.
  */
-const VaultInterfaceDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: VaultInterfaceDiagramProps) => (
+const VaultInterfaceDiagram = (props: VaultInterfaceDiagramProps) => (
   <DiagramMessages prefix="token-vault">
-    <VaultInterfacePlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <VaultInterfacePlayer {...props} />
   </DiagramMessages>
 )
 
@@ -45,17 +35,9 @@ const VaultInterfaceDiagram = ({
  * Interactive replacement for `erc-4626-sync-flow.svg`, on the same drawing:
  * one deposit call, assets in and shares out in the same transaction.
  */
-export const VaultDepositDiagram = ({
-  initialStep,
-  fig,
-  className,
-}: FigureProps) => (
+export const VaultDepositDiagram = (props: FigureProps) => (
   <DiagramMessages prefix="token-vault">
-    <VaultDepositPlayer
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <VaultDepositPlayer {...props} />
   </DiagramMessages>
 )
 
@@ -68,20 +50,9 @@ export interface AsyncVaultDiagramProps extends FigureProps {
  * Interactive replacement for `erc-7540-async-flow.svg`: request, the vault
  * puts the assets to work, fulfillment at a new price, then the claim.
  */
-export const AsyncVaultDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: AsyncVaultDiagramProps) => (
+export const AsyncVaultDiagram = (props: AsyncVaultDiagramProps) => (
   <DiagramMessages prefix="token-vault">
-    <AsyncVaultPlayer
-      figure="async"
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <AsyncVaultPlayer {...props} figure="async" />
   </DiagramMessages>
 )
 
@@ -90,20 +61,9 @@ export const AsyncVaultDiagram = ({
  * pending, claimable and claimed, with what the vault's view functions
  * return at each state.
  */
-export const VaultRequestDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: AsyncVaultDiagramProps) => (
+export const VaultRequestDiagram = (props: AsyncVaultDiagramProps) => (
   <DiagramMessages prefix="token-vault">
-    <AsyncVaultPlayer
-      figure="lifecycle"
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <AsyncVaultPlayer {...props} figure="lifecycle" />
   </DiagramMessages>
 )
 

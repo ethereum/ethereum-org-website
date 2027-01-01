@@ -15,6 +15,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { NodeStepDiagramProps } from "."
 import {
   CLIENT_SETUP_LAST_STEP,
   CLIENT_SETUP_STEPS,
@@ -25,33 +26,21 @@ import {
 import NodeClientsRig from "./rig"
 import { useNodeParts } from "./use-node-parts"
 
-/** Step 0 is idle; steps 1 to CLIENT_SETUP_LAST_STEP. */
-const IDLE_STEP = 0
-
-interface ClientSetupPlayerProps {
-  /** Step to start on (0 = idle), for stories. */
-  initialStep?: number
-  /** Figure number on the page, if the page numbers its figures. */
-  fig?: number
-  className?: string
-}
-
 /**
  * The run-a-node diagram.png replacement, on the shared node drawing: the
  * connections a node operator configures, one per step, with their default
  * ports.
  */
 export function ClientSetupPlayer({
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: ClientSetupPlayerProps) {
+}: NodeStepDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
   const inView = useDiagramInView<HTMLDivElement>()
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, transport } = useStepPlayer({
     last: CLIENT_SETUP_LAST_STEP,
     initial: initialStep,
     paused: !inView.visible,
@@ -102,14 +91,7 @@ export function ClientSetupPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={CLIENT_SETUP_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="client-setup transport"
         />
       }

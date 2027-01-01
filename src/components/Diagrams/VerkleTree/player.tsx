@@ -17,6 +17,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { VerkleTreeDiagramProps } from "."
 import {
   getVerkleTreeValues,
   getVerkleTreeView,
@@ -30,18 +31,6 @@ import {
 } from "./model"
 import VerkleTreeRig from "./rig"
 
-/** Step 0 is idle; steps 1 to the preset's last step. */
-const IDLE_STEP = 0
-
-interface VerkleTreePlayerProps {
-  initialPreset?: VerkleTreePresetId
-  /** Step to start on (0 = idle), for stories. */
-  initialStep?: number
-  /** Figure number on the page, if the page numbers its figures. */
-  fig?: number
-  className?: string
-}
-
 /**
  * The verkle.png replacement: one key's lookup through the stem tree,
  * extension node, suffix tree and value halves, and the same lookup in a
@@ -49,10 +38,10 @@ interface VerkleTreePlayerProps {
  */
 export function VerkleTreePlayer({
   initialPreset = "verkle",
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: VerkleTreePlayerProps) {
+}: VerkleTreeDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
@@ -60,8 +49,7 @@ export function VerkleTreePlayer({
 
   const [presetId, setPresetId] = useState<VerkleTreePresetId>(initialPreset)
   const last = verkleTreeLastStep(presetId)
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, reset, transport } = useStepPlayer({
     last,
     initial: initialStep,
     paused: !inView.visible,
@@ -153,14 +141,7 @@ export function VerkleTreePlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={last}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="verkle-tree transport"
         />
       }

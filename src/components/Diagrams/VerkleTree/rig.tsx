@@ -9,9 +9,8 @@ import {
   type AnatomyLabelSpot,
   type AnatomyState,
   anatomyStroke,
-  DIAGRAM_SVG_FALLBACKS,
   ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
+  IsoSvg,
 } from "../anatomy"
 import { usePartState } from "../diagram-hover"
 
@@ -336,13 +335,7 @@ function VerkleTreeRig({
 
   return (
     <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+      <IsoSvg width={W} height={H}>
         {verkle ? (
           <>
             <g className="stroke-diagram-line-faint" strokeDasharray="2 4">
@@ -495,7 +488,7 @@ function VerkleTreeRig({
             </g>
           </>
         )}
-      </svg>
+      </IsoSvg>
 
       <div aria-hidden className="pointer-events-none absolute inset-0">
         {verkle ? (
@@ -574,6 +567,4 @@ function VerkleTreeRig({
   )
 }
 
-// Memoised: the player re-renders on visibility and run state; the drawing
-// only needs to when its view, labels or hover state change.
 export default memo(VerkleTreeRig)

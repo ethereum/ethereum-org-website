@@ -18,19 +18,9 @@ export interface SourceVerifyDiagramProps {
  * published sources, read the deployed code, compare the code, then the
  * metadata hashes, for an exact match, a match or no verification.
  */
-const SourceVerifyDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: SourceVerifyDiagramProps) => (
+const SourceVerifyDiagram = (props: SourceVerifyDiagramProps) => (
   <DiagramMessages prefix="source-verify">
-    <SourceVerifyPlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <SourceVerifyPlayer {...props} />
   </DiagramMessages>
 )
 

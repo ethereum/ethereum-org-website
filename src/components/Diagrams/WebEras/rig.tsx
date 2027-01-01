@@ -2,13 +2,7 @@ import { memo, type ReactNode } from "react"
 
 import { cn } from "@/lib/utils/cn"
 
-import {
-  AnatomyLabels,
-  type AnatomyLabelSpot,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
-} from "../anatomy"
+import { AnatomyLabels, type AnatomyLabelSpot, IsoSvg } from "../anatomy"
 import {
   anatomyFill,
   type AnatomyHue,
@@ -182,12 +176,7 @@ function WebErasRig({
   definitions,
   className,
 }: WebErasRigProps) {
-  const { state, dimmed } = usePartState(view.litPart)
-  const part = (name: WebErasPart) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
+  const { state, part } = usePartState(view.litPart)
   const { era } = view
   const links = ERA_LINKS[era](view.userNode)
   if (view.cut && !links.includes(view.cut)) links.push(view.cut)
@@ -204,13 +193,7 @@ function WebErasRig({
 
   return (
     <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+      <IsoSvg width={W} height={H}>
         <g className="pointer-events-none" fill="none">
           {links.map((id) =>
             id === view.cut ? (
@@ -440,7 +423,7 @@ function WebErasRig({
             })}
           </g>
         )}
-      </svg>
+      </IsoSvg>
 
       <AnatomyLabels
         width={W}

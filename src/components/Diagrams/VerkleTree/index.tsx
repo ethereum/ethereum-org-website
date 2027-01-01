@@ -18,19 +18,9 @@ export interface VerkleTreeDiagramProps {
  * stem tree, extension node, suffix tree and value halves, and the same
  * lookup in a hexary Merkle trie, to compare what each proof carries.
  */
-const VerkleTreeDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: VerkleTreeDiagramProps) => (
+const VerkleTreeDiagram = (props: VerkleTreeDiagramProps) => (
   <DiagramMessages prefix="verkle-tree">
-    <VerkleTreePlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <VerkleTreePlayer {...props} />
   </DiagramMessages>
 )
 

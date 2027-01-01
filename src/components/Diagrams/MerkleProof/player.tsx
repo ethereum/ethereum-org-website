@@ -18,6 +18,7 @@ import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
 import { cn } from "@/lib/utils/cn"
 
+import type { MerkleProofDiagramProps } from "."
 import {
   BIG_LEAVES,
   BIG_PROOF_SIZE,
@@ -34,35 +35,23 @@ import {
 } from "./model"
 import MerkleProofRig from "./rig"
 
-const IDLE_STEP = 0
-
-interface MerkleProofPlayerProps {
-  initialPreset?: MerkleProofPresetId
-  /** Step to start on (0 = idle), for stories. */
-  initialStep?: number
-  /** Figure number on the page, if the page numbers its figures. */
-  fig?: number
-  className?: string
-}
-
 /**
  * The tree.png and proof-c.png replacement: one value checked against the
  * stored root with its Merkle proof.
  */
 export function MerkleProofPlayer({
   initialPreset = "c",
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: MerkleProofPlayerProps) {
+}: MerkleProofDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
   const inView = useDiagramInView<HTMLDivElement>()
 
   const [presetId, setPresetId] = useState<MerkleProofPresetId>(initialPreset)
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, reset, transport } = useStepPlayer({
     last: MERKLE_PROOF_LAST_STEP,
     initial: initialStep,
     paused: !inView.visible,
@@ -161,14 +150,7 @@ export function MerkleProofPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={MERKLE_PROOF_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="merkle-proof transport"
         />
       }

@@ -119,8 +119,6 @@ export interface OptimisticRollupView {
   disputedSteps: number | null
   traceShown: boolean
   litPart: OptimisticRollupPart | null
-  /** The step's caption and status keys, minus the `-step-`/`-status-` part. */
-  key: string
 }
 
 const dayAt = (preset: OptimisticRollupPresetId, step: number) => {
@@ -132,9 +130,8 @@ const dayAt = (preset: OptimisticRollupPresetId, step: number) => {
 
 export const getOptimisticRollupView = (
   preset: OptimisticRollupPresetId,
-  requestedStep: number
+  step: number
 ): OptimisticRollupView => {
-  const step = Math.min(Math.max(requestedStep, 0), OPTIMISTIC_ROLLUP_LAST_STEP)
   const motion = MOTIONS[preset][step]
   const invalid = preset === "invalid"
   const posted = step >= 2
@@ -186,7 +183,6 @@ export const getOptimisticRollupView = (
         prove: "contracts",
       } as const
     )[motion],
-    key: motion,
   }
 }
 
@@ -271,15 +267,12 @@ export interface ZkRollupView {
   finality: ZkFinality
   withdrawal: ZkWithdrawal
   litPart: ZkRollupPart | null
-  /** The step's caption and status keys, minus the `-step-`/`-status-` part. */
-  key: string
 }
 
 export const getZkRollupView = (
   preset: ZkRollupPresetId,
-  requestedStep: number
+  step: number
 ): ZkRollupView => {
-  const step = Math.min(Math.max(requestedStep, 0), ZK_ROLLUP_LAST_STEP)
   const motion = ZK_MOTIONS[preset][step]
   const invalid = preset === "invalid"
   const posted = step >= 3
@@ -336,7 +329,6 @@ export const getZkRollupView = (
         revert: "state-root",
       } as const
     )[motion],
-    key: motion,
   }
 }
 

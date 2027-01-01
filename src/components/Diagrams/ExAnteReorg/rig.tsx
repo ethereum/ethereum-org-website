@@ -7,9 +7,7 @@ import {
   type AnatomyLabelSpot,
   anatomyStroke,
   DIAGRAM_COLOR,
-  DIAGRAM_SVG_FALLBACKS,
-  ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
+  ISO_POP_CLASS,
   IsoCylinder,
   IsoDefs,
   isoDetail,
@@ -18,6 +16,7 @@ import {
   isoProjection,
   isoShadow,
   IsoSolid,
+  IsoSvg,
   r1,
 } from "../anatomy"
 import { usePartState } from "../diagram-hover"
@@ -285,11 +284,8 @@ interface ExAnteReorgRigProps {
   runKey: string
   labels: Record<ExAnteReorgPart, ReactNode>
   definitions: Record<ExAnteReorgPart, ReactNode>
-  className?: string
 }
 
-const POP =
-  "animate-diagram-pop [transform-box:fill-box] [transform-origin:center] motion-reduce:animate-none"
 /** Withheld or orphaned: faded, its outline dashed. */
 const FADED = { opacity: 0.45, strokeDasharray: "3 3" } as const
 
@@ -300,14 +296,8 @@ function ExAnteReorgRig({
   runKey,
   labels,
   definitions,
-  className,
 }: ExAnteReorgRigProps) {
-  const { state, dimmed } = usePartState(view.litPart)
-  const part = (name: ExAnteReorgPart) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
+  const { state, part } = usePartState(view.litPart)
   const pops = (motion: ExAnteReorgView["motion"]) => view.motion === motion
   const faded = (block: "b" | "c") =>
     (block === "b" && view.bWithheld) || view.orphaned === block
@@ -363,14 +353,8 @@ function ExAnteReorgRig({
   )
 
   return (
-    <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+    <div className="relative">
+      <IsoSvg width={W} height={H}>
         <IsoDefs id={SHADOW} />
         {GROUND_SHADOW}
         <IsoPlate box={PLATE} />
@@ -404,7 +388,7 @@ function ExAnteReorgRig({
             <IsoPipe d={RAIL.c} state={state("c")} />
             <g
               key={pops("propose") ? runKey : "c"}
-              className={cn(pops("propose") && POP)}
+              className={cn(pops("propose") && ISO_POP_CLASS)}
               style={faded("c") ? FADED : undefined}
             >
               <IsoSolid box={C_BOX} hue="entity" state={state("c")} />
@@ -416,7 +400,7 @@ function ExAnteReorgRig({
           <g {...part("boost")}>
             <g
               key={pops("propose") ? runKey : "boost"}
-              className={cn(pops("propose") && POP)}
+              className={cn(pops("propose") && ISO_POP_CLASS)}
               style={pops("propose") ? { animationDelay: "400ms" } : undefined}
             >
               <IsoSolid box={BOOST_BOX} hue="entity" state="lit" />
@@ -426,7 +410,7 @@ function ExAnteReorgRig({
 
         {view.dParent === "c" && (
           <g {...part("d")}>
-            <g key={runKey} className={POP}>
+            <g key={runKey} className={ISO_POP_CLASS}>
               <IsoSolid box={D_BOX.c} hue="entity" state={state("d")} />
               {D_DETAIL.c}
             </g>
@@ -444,7 +428,9 @@ function ExAnteReorgRig({
             </g>
             <g
               key={pops("withhold") || pops("release") ? runKey : "b"}
-              className={cn((pops("withhold") || pops("release")) && POP)}
+              className={cn(
+                (pops("withhold") || pops("release")) && ISO_POP_CLASS
+              )}
               style={faded("b") ? FADED : undefined}
             >
               <IsoSolid box={B_BOX} hue="entity" state={state("b")} />
@@ -455,7 +441,7 @@ function ExAnteReorgRig({
 
         {view.dParent === "b" && (
           <g {...part("d")}>
-            <g key={runKey} className={POP}>
+            <g key={runKey} className={ISO_POP_CLASS}>
               <IsoSolid box={D_BOX.b} hue="entity" state={state("d")} />
               {D_DETAIL.b}
             </g>
@@ -484,7 +470,7 @@ function ExAnteReorgRig({
           <IsoSolid box={ATTACKER_BOX} hue="entity" state={state("attacker")} />
           {ATTACKER_DETAIL}
         </g>
-      </svg>
+      </IsoSvg>
 
       {/* Slot names under the ticks: notation, never translated. HTML, so
           they read the right way round in RTL. */}
@@ -515,6 +501,4 @@ function ExAnteReorgRig({
   )
 }
 
-// Memoised: the player re-renders on visibility and run state; the drawing
-// only needs to when its view, labels or hover state change.
 export default memo(ExAnteReorgRig)

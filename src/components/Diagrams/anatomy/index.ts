@@ -2,6 +2,7 @@ export { isoDetail } from "./detail"
 export {
   ISO_DIM_CLASS,
   ISO_LEVEL_CLASS,
+  ISO_POP_CLASS,
   ISO_SVG_CLASS,
   IsoCylinder,
   IsoDefs,
@@ -11,6 +12,7 @@ export {
   isoProjection,
   isoShadow,
   IsoSolid,
+  IsoSvg,
   type Point,
   r1,
 } from "./iso"
@@ -18,6 +20,7 @@ export {
   type AnatomyLabelPlacement,
   AnatomyLabels,
   type AnatomyLabelSpot,
+  RevertedTag,
 } from "./labels"
 export { DiagramStage } from "./stage"
 export {

@@ -8,9 +8,7 @@ import { DiagramHoverProvider, useHoverTargets } from "../diagram-hover"
 import {
   AnatomyLabels,
   type AnatomyLabelSpot,
-  DIAGRAM_SVG_FALLBACKS,
   DiagramStage,
-  ISO_SVG_CLASS,
   IsoCylinder,
   IsoDefs,
   isoDetail,
@@ -19,6 +17,7 @@ import {
   isoProjection,
   isoShadow,
   IsoSolid,
+  IsoSvg,
 } from "."
 
 const W = 420
@@ -116,13 +115,7 @@ function SceneDrawing({
   const hoverTargets = useHoverTargets()
   return (
     <div className="relative" {...hoverTargets}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+      <IsoSvg width={W} height={H}>
         <IsoDefs id={SHADOW} />
         {GROUND_SHADOW}
         <IsoPlate box={PLATE} />
@@ -146,7 +139,7 @@ function SceneDrawing({
           <IsoSolid box={CONTRACT} hue="entity" state={lit ? "lit" : "rest"} />
           {CONTRACT_DETAIL}
         </g>
-      </svg>
+      </IsoSvg>
       <AnatomyLabels
         width={W}
         height={H}

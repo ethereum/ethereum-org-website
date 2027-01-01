@@ -20,19 +20,9 @@ export interface BlockStateDiagramProps {
  * scenarios: all three succeed, or the second (a contract call) reverts and
  * still pays its fee and bumps the sender's nonce.
  */
-const BlockStateDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: BlockStateDiagramProps) => (
+const BlockStateDiagram = (props: BlockStateDiagramProps) => (
   <DiagramMessages prefix="block-state">
-    <BlockStatePlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <BlockStatePlayer {...props} />
   </DiagramMessages>
 )
 

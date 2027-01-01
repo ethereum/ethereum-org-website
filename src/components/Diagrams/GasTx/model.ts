@@ -56,8 +56,6 @@ export const GAS_TX_PART_STEP: Record<GasTxPart, GasTxStep> = {
 /** viewBox of the drawing. */
 export const GAS_TX_SIZE = { width: 500, height: 342 }
 
-export type GasTxOutcome = "success" | "out-of-gas"
-
 /** What is moving right now; `revert` replaces `return` when out of gas. */
 export type GasTxMotion = GasTxStep | "revert"
 
@@ -65,9 +63,6 @@ export interface GasTxView {
   gasLimit: number
   gasUsed: number
   gasReturned: number
-  outcome: GasTxOutcome
-  /** gasUsed / gasLimit, 0-1. */
-  burnRatio: number
   /** Index into GAS_TX_STEPS, or GAS_TX_IDLE_STEP. */
   stepIndex: number
   motion: GasTxMotion | null
@@ -111,24 +106,19 @@ const getLevels = (
   }
 }
 
-export const clampGasTxStep = (stepIndex: number) =>
-  Math.min(Math.max(stepIndex, GAS_TX_IDLE_STEP), GAS_TX_STEPS.length - 1)
-
 export const getGasTxView = (
   presetId: GasTxPresetId,
-  requestedStep: number
+  stepIndex: number
 ): GasTxView => {
   const { gasLimit, gasNeeded } = GAS_TX_PRESETS[presetId]
-  const outcome: GasTxOutcome = gasNeeded > gasLimit ? "out-of-gas" : "success"
+  const success = gasNeeded <= gasLimit
   const gasUsed = Math.min(gasNeeded, gasLimit)
-  const gasReturned = outcome === "success" ? gasLimit - gasUsed : 0
+  const gasReturned = success ? gasLimit - gasUsed : 0
   const burnRatio = gasUsed / gasLimit
 
-  const stepIndex = clampGasTxStep(requestedStep)
   const idle = stepIndex === GAS_TX_IDLE_STEP
   const isReached = (step: GasTxStep) =>
     idle || stepIndex >= GAS_TX_STEPS.indexOf(step)
-  const success = outcome === "success"
 
   const step = idle ? null : GAS_TX_STEPS[stepIndex]
   const motion: GasTxMotion | null =
@@ -153,8 +143,6 @@ export const getGasTxView = (
     gasLimit,
     gasUsed,
     gasReturned,
-    outcome,
-    burnRatio,
     stepIndex,
     motion,
     litPart: motion ? litParts[motion] : null,
@@ -173,6 +161,3 @@ export const getGasTxView = (
     captionKey: step ? captionKeys[step] : "gas-tx-step-idle",
   }
 }
-
-/** Values the figure's description quotes: none. */
-export const getGasTxValues = () => ({})

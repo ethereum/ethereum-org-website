@@ -12,10 +12,10 @@ import {
   anatomyStroke,
   anatomyStrong,
   DIAGRAM_COLOR,
-  DIAGRAM_SVG_FALLBACKS,
   ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
+  ISO_POP_CLASS,
   IsoDefs,
+  IsoSvg,
 } from "../anatomy"
 import { usePartState } from "../diagram-hover"
 
@@ -57,8 +57,6 @@ const FALL = TRAY_BASE - LOW_SHELF_BASE
 
 const pct = (value: number, of: number) => `${(value / of) * 100}%`
 
-const POP =
-  "origin-center animate-diagram-pop [transform-box:fill-box] motion-reduce:animate-none"
 const DROP =
   "animate-diagram-travel-y [transform-box:fill-box] motion-reduce:animate-none"
 const FALL_CLASS =
@@ -250,13 +248,7 @@ function VendingMachineRig({
       )}
     >
       <div className="relative @[640px]:w-[23rem] @[640px]:shrink-0">
-        <svg
-          aria-hidden
-          data-anatomy-drawing=""
-          viewBox={`0 0 ${W} ${H}`}
-          {...DIAGRAM_SVG_FALLBACKS}
-          className={ISO_SVG_CLASS}
-        >
+        <IsoSvg width={W} height={H}>
           <IsoDefs id={SHADOW} />
           <clipPath id={clipId}>
             {[WINDOW, TRAY].map(({ x, y, w, h }) => (
@@ -343,7 +335,7 @@ function VendingMachineRig({
                 key={`in-${runKey}`}
                 x={SLIT.x + SLIT.w / 2}
                 y={SLIT.y + SLIT.h / 2}
-                className={view.motion === "pay" ? POP : undefined}
+                className={view.motion === "pay" ? ISO_POP_CLASS : undefined}
               />
             )}
             <rect
@@ -411,7 +403,7 @@ function VendingMachineRig({
               </g>
             )}
           </g>
-        </svg>
+        </IsoSvg>
 
         <div aria-hidden className="pointer-events-none absolute inset-0">
           {view.chosen && (
@@ -482,7 +474,7 @@ function VendingMachineRig({
                   className={cn(
                     "flex size-4.5 shrink-0 items-center justify-center rounded-full border",
                     RULE_MARK[rule],
-                    rule !== "pending" && POP
+                    rule !== "pending" && ISO_POP_CLASS
                   )}
                 >
                   {RULE_ICON[rule]}

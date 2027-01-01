@@ -11,6 +11,7 @@ import {
   useState,
 } from "react"
 
+import { ISO_DIM_CLASS } from "./anatomy/iso"
 import type { AnatomyState } from "./anatomy/tokens"
 
 /*
@@ -46,15 +47,21 @@ export const useDiagramHover = () => useContext(DiagramHoverContext)
 
 /**
  * How to draw one part: hovered beats active, and while another part is
- * hovered this one dims.
+ * hovered this one dims. `part(id)` gives the props of a part's group.
  */
-export function usePartState(litPart: string | null) {
+export function usePartState<Part extends string>(litPart: Part | null) {
   const { hovered } = useDiagramHover()
+  const dimmed = (part: string) => hovered !== null && hovered !== part
   return {
     hovered,
     state: (part: string): AnatomyState =>
       hovered === part ? "hover" : litPart === part ? "lit" : "rest",
-    dimmed: (part: string) => hovered !== null && hovered !== part,
+    dimmed,
+    part: (part: Part) => ({
+      "data-part": part,
+      className: ISO_DIM_CLASS,
+      style: { opacity: dimmed(part) ? 0.7 : 1 },
+    }),
   }
 }
 

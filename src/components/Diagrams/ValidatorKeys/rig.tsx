@@ -5,9 +5,8 @@ import { cn } from "@/lib/utils/cn"
 import {
   AnatomyLabels,
   type AnatomyLabelSpot,
-  DIAGRAM_SVG_FALLBACKS,
   ISO_DIM_CLASS,
-  ISO_SVG_CLASS,
+  ISO_POP_CLASS,
   IsoDefs,
   isoDetail,
   IsoPipe,
@@ -15,6 +14,7 @@ import {
   isoProjection,
   isoShadow,
   IsoSolid,
+  IsoSvg,
 } from "../anatomy"
 import { usePartState } from "../diagram-hover"
 
@@ -309,9 +309,6 @@ interface ValidatorKeysRigProps {
   className?: string
 }
 
-const POP =
-  "animate-diagram-pop [transform-box:fill-box] [transform-origin:center] motion-reduce:animate-none"
-
 function ValidatorKeysRig({
   view,
   runKey,
@@ -319,12 +316,7 @@ function ValidatorKeysRig({
   definitions,
   className,
 }: ValidatorKeysRigProps) {
-  const { state, dimmed } = usePartState(view.litPart)
-  const part = (name: ValidatorKeysPart) => ({
-    "data-part": name,
-    className: ISO_DIM_CLASS,
-    style: { opacity: dimmed(name) ? 0.7 : 1 },
-  })
+  const { state, part, dimmed } = usePartState(view.litPart)
   const deposit = view.figure === "deposit"
   // A key pops in on the step that derives it.
   const pops = (motion: string) => view.motion === motion
@@ -374,13 +366,7 @@ function ValidatorKeysRig({
 
   return (
     <div className={cn("relative", className)}>
-      <svg
-        aria-hidden
-        data-anatomy-drawing=""
-        viewBox={`0 0 ${W} ${H}`}
-        {...DIAGRAM_SVG_FALLBACKS}
-        className={ISO_SVG_CLASS}
-      >
+      <IsoSvg width={W} height={H}>
         <IsoDefs id={SHADOW} />
         {GROUND_SHADOW}
         <IsoPlate box={PLATE} />
@@ -470,7 +456,7 @@ function ValidatorKeysRig({
             <IsoPipe d={TO_MASTER} state={state("master")} />
             <g
               key={pops("seed") ? runKey : "master"}
-              className={cn(pops("seed") && POP)}
+              className={cn(pops("seed") && ISO_POP_CLASS)}
             >
               <IsoSolid
                 box={box(...MASTER)}
@@ -511,7 +497,7 @@ function ValidatorKeysRig({
                 )}
                 <g
                   key={pops("signing") ? runKey : "signing"}
-                  className={cn(pops("signing") && POP)}
+                  className={cn(pops("signing") && ISO_POP_CLASS)}
                 >
                   <IsoSolid
                     box={SIGNING[i]}
@@ -520,7 +506,10 @@ function ValidatorKeysRig({
                   />
                 </g>
                 {view.slipsShown && (
-                  <g key={runKey} className={cn("pointer-events-none", POP)}>
+                  <g
+                    key={runKey}
+                    className={cn("pointer-events-none", ISO_POP_CLASS)}
+                  >
                     <IsoSolid box={SLIPS[i]} hue="entity" state="lit" />
                   </g>
                 )}
@@ -528,7 +517,7 @@ function ValidatorKeysRig({
             )}
             {view.balanceShown && (
               <g {...part("balance")}>
-                <g key={runKey} className={POP}>
+                <g key={runKey} className={ISO_POP_CLASS}>
                   <IsoSolid
                     box={BALANCE[i]}
                     hue="entity"
@@ -544,7 +533,7 @@ function ValidatorKeysRig({
                 )}
                 <g
                   key={pops("withdrawal") ? runKey : "withdrawal"}
-                  className={cn(pops("withdrawal") && POP)}
+                  className={cn(pops("withdrawal") && ISO_POP_CLASS)}
                 >
                   <IsoSolid
                     box={WITHDRAWAL[i]}
@@ -553,7 +542,10 @@ function ValidatorKeysRig({
                   />
                 </g>
                 {view.changeShown && (
-                  <g key={runKey} className={cn("pointer-events-none", POP)}>
+                  <g
+                    key={runKey}
+                    className={cn("pointer-events-none", ISO_POP_CLASS)}
+                  >
                     <IsoSolid box={CHANGE_SLIPS[i]} hue="entity" state="lit" />
                   </g>
                 )}
@@ -564,7 +556,7 @@ function ValidatorKeysRig({
 
         {/* The link's bus, in front of the validators. */}
         {linkShown && link(linkFront)}
-      </svg>
+      </IsoSvg>
 
       <AnatomyLabels
         width={W}
@@ -578,6 +570,4 @@ function ValidatorKeysRig({
   )
 }
 
-// Memoised: the player re-renders on visibility and run state; the drawing
-// only needs to when its view, labels or hover state change.
 export default memo(ValidatorKeysRig)

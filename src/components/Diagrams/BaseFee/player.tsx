@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/buttons/Button"
 
 import { numberFormat } from "@/lib/utils/numbers"
 
+import type { BaseFeeDiagramProps } from "."
 import {
   BASE_FEE_LAST_STEP,
   BASE_FEE_PARTS,
@@ -37,7 +38,6 @@ import {
 } from "./model"
 import BaseFeeRig from "./rig"
 
-const IDLE_STEP = 0
 const STEP_DWELL_MS = 1600
 const STEP_DWELL_REDUCED_MS = 2200
 // Count-ups tween whole numbers, so they count in the readouts' last digit.
@@ -45,24 +45,16 @@ const GWEI_STEPS = 10_000
 const ETH_STEPS = 1_000_000
 const STEP_BUTTON = "size-8 min-h-8 shrink-0 p-0"
 
-interface BaseFeePlayerProps {
-  initialPreset?: BaseFeePresetId
-  /** Step to start on (0 = idle), for stories. */
-  initialStep?: number
-  fig?: number
-  className?: string
-}
-
 /**
  * EIP-1559's base fee over consecutive blocks: each block's gas used, against
  * the target, sets the next block's base fee.
  */
 export function BaseFeePlayer({
   initialPreset = "spike",
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: BaseFeePlayerProps) {
+}: BaseFeeDiagramProps) {
   const t = useTranslations("component-diagrams")
   const locale = useLocale()
   const format = useDiagramFormat()
@@ -92,8 +84,7 @@ export function BaseFeePlayer({
 
   const [presetId, setPresetId] = useState<BaseFeePresetId>(initialPreset)
   const [units, setUnits] = useState(BASE_FEE_PRESETS[initialPreset])
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, reset, transport } = useStepPlayer({
     last: BASE_FEE_LAST_STEP,
     initial: initialStep,
     dwellMs: STEP_DWELL_MS,
@@ -250,14 +241,7 @@ export function BaseFeePlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={BASE_FEE_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="base-fee transport"
         />
       }

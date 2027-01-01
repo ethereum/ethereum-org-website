@@ -18,19 +18,9 @@ export interface GasperFinalityDiagramProps {
  * stake attesting to it against the two-thirds line, and the supermajority
  * links that justify one checkpoint and finalize the one before it.
  */
-const GasperFinalityDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: GasperFinalityDiagramProps) => (
+const GasperFinalityDiagram = (props: GasperFinalityDiagramProps) => (
   <DiagramMessages prefix="gasper-finality">
-    <GasperFinalityPlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <GasperFinalityPlayer {...props} />
   </DiagramMessages>
 )
 

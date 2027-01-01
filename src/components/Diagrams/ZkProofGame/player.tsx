@@ -19,6 +19,7 @@ import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
 import { numberFormat } from "@/lib/utils/numbers"
 
+import type { ZkProofGameDiagramProps } from "."
 import {
   getZkProofGameValues,
   getZkProofGameView,
@@ -31,26 +32,16 @@ import {
 } from "./model"
 import ZkProofGameRig from "./rig"
 
-const IDLE_STEP = 0
-
-interface ZkProofGamePlayerProps {
-  initialPreset?: ZkProofGamePresetId
-  /** Step to start on (0 = idle), for stories. */
-  initialStep?: number
-  fig?: number
-  className?: string
-}
-
 /**
  * The magic-door cave game: round by round, the verifier calls a side and
  * the prover must come out of it; a meter shows a faker's shrinking odds.
  */
 export function ZkProofGamePlayer({
   initialPreset = "faking",
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: ZkProofGamePlayerProps) {
+}: ZkProofGameDiagramProps) {
   const t = useTranslations("component-diagrams")
   const locale = useLocale()
   const format = useDiagramFormat()
@@ -66,8 +57,7 @@ export function ZkProofGamePlayer({
 
   const [presetId, setPresetId] = useState<ZkProofGamePresetId>(initialPreset)
   const last = lastStep(presetId)
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, reset, transport } = useStepPlayer({
     last,
     initial: initialStep,
     dwellMs: 2600,
@@ -164,14 +154,7 @@ export function ZkProofGamePlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={last}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="zk-proof-game transport"
         />
       }

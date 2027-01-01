@@ -16,6 +16,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { FigureProps } from "."
 import {
   getSyncView,
   getVaultDepositValues,
@@ -25,34 +26,25 @@ import {
 import TokenVaultRig from "./rig"
 import { useVaultParts } from "./use-vault-parts"
 
-const IDLE_STEP = 0
 /** The function the investor calls: code, never translated. */
 const DEPOSIT_FN = "deposit"
-
-interface VaultDepositPlayerProps {
-  /** Step to start on (0 = idle), for stories. */
-  initialStep?: number
-  fig?: number
-  className?: string
-}
 
 /**
  * The erc-4626-sync-flow.svg replacement: one deposit call sends the assets
  * in and the shares out, in the same transaction.
  */
 export function VaultDepositPlayer({
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: VaultDepositPlayerProps) {
+}: FigureProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
   const inView = useDiagramInView<HTMLDivElement>()
   const { labels, definitions, parts } = useVaultParts("sync")
 
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, transport } = useStepPlayer({
     last: SYNC_LAST_STEP,
     initial: initialStep,
     paused: !inView.visible,
@@ -97,14 +89,7 @@ export function VaultDepositPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={SYNC_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="token-vault-sync transport"
         />
       }
@@ -122,12 +107,12 @@ export function VaultDepositPlayer({
           rows={[
             {
               label: t("token-vault-readout-function"),
-              value: view.step > IDLE_STEP ? DEPOSIT_FN : none,
-              code: view.step > IDLE_STEP,
+              value: view.step > 0 ? DEPOSIT_FN : none,
+              code: view.step > 0,
             },
             {
               label: t("token-vault-readout-transactions"),
-              value: format(view.step > IDLE_STEP ? 1 : 0),
+              value: format(view.step > 0 ? 1 : 0),
             },
             {
               label: t("token-vault-readout-received"),

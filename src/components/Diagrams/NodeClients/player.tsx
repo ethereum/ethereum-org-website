@@ -15,6 +15,7 @@ import {
 } from "@/components/Diagrams/interactive-diagram"
 import { useStepPlayer } from "@/components/Diagrams/use-step-player"
 
+import type { NodeStepDiagramProps } from "."
 import {
   getNodeClientsValues,
   getNodeClientsView,
@@ -24,17 +25,6 @@ import {
 import NodeClientsRig from "./rig"
 import { useNodeParts } from "./use-node-parts"
 
-/** Step 0 is idle; steps 1 to NODE_CLIENTS_LAST_STEP. */
-const IDLE_STEP = 0
-
-interface NodeClientsPlayerProps {
-  /** Step to start on (0 = idle, 1-3), for stories. */
-  initialStep?: number
-  /** Figure number on the page, if the page numbers its figures. */
-  fig?: number
-  className?: string
-}
-
 /**
  * The eth1eth2client.png replacement: which client serves which API. An app
  * calls the execution client over JSON-RPC, then the consensus client over
@@ -42,16 +32,15 @@ interface NodeClientsPlayerProps {
  * Engine API while each gossips with its own peers.
  */
 export function NodeClientsPlayer({
-  initialStep = IDLE_STEP,
+  initialStep = 0,
   fig,
   className,
-}: NodeClientsPlayerProps) {
+}: NodeStepDiagramProps) {
   const t = useTranslations("component-diagrams")
   const format = useDiagramFormat()
   const text = useDiagramText()
   const inView = useDiagramInView<HTMLDivElement>()
-  const { step, isRunning, atEnd, run, goTo, reset } = useStepPlayer({
-    idle: IDLE_STEP,
+  const { step, isRunning, run, transport } = useStepPlayer({
     last: NODE_CLIENTS_LAST_STEP,
     initial: initialStep,
     paused: !inView.visible,
@@ -96,14 +85,7 @@ export function NodeClientsPlayer({
             onClick: run,
             disabled: isRunning,
           }}
-          current={view.step}
-          total={NODE_CLIENTS_LAST_STEP}
-          onPrevious={() => goTo(view.step - 1)}
-          onNext={() => goTo(view.step + 1)}
-          onReset={reset}
-          canGoPrevious={view.step > 1}
-          canGoNext={!atEnd}
-          canReset={view.step > IDLE_STEP}
+          {...transport}
           eventAction="node-clients transport"
         />
       }

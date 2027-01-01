@@ -33,7 +33,6 @@ const GWEI_PER_ETH = 1e9
 
 /** Fullness snaps to eighths of the limit (quarters of the target), so every change is a multiple of 3.125%. */
 export const UNITS = 8
-export const TARGET_UNITS = UNITS / ELASTICITY_MULTIPLIER
 const GAS_PER_UNIT = GAS_LIMIT / UNITS
 
 export const BLOCK_COUNT = 8
@@ -80,7 +79,6 @@ export interface BaseFeeBlock {
   gasUsed: number
   /** Gas used / target, 0-2. */
   ofTarget: number
-  baseFeeWei: number
   baseFeeGwei: number
   /** This block's base fee vs the previous block's, as a fraction. */
   change: number
@@ -88,8 +86,6 @@ export interface BaseFeeBlock {
   /** Built in the current step (drawn filled), or still to come. */
   built: boolean
 }
-
-export type BaseFeeTrend = "up" | "down" | "flat"
 
 export interface BaseFeeView {
   step: number
@@ -100,7 +96,6 @@ export interface BaseFeeView {
   nextGwei: number
   /** How many base fees are known: one more than the blocks built. */
   feesShown: number
-  trend: BaseFeeTrend | null
   litPart: BaseFeePart | null
   /** Caption and status key suffix. */
   key: string
@@ -143,7 +138,6 @@ export const getBaseFeeView = (
       units: u,
       gasUsed,
       ofTarget: gasUsed / GAS_TARGET,
-      baseFeeWei: fee,
       baseFeeGwei: fee / WEI_PER_GWEI,
       change,
       burnedEth: ((fee / WEI_PER_GWEI) * gasUsed) / GWEI_PER_ETH,
@@ -156,9 +150,9 @@ export const getBaseFeeView = (
   const nextGwei = fee / WEI_PER_GWEI
   const current = Math.max(step, 1)
   const newest = blocks[current - 1]
-  const trend: BaseFeeTrend | null =
+  const key =
     step === 0
-      ? null
+      ? "idle"
       : newest.gasUsed > GAS_TARGET
         ? "up"
         : newest.gasUsed < GAS_TARGET
@@ -171,9 +165,8 @@ export const getBaseFeeView = (
     blocks,
     nextGwei,
     feesShown: step + 1,
-    trend,
     litPart: step === 0 ? null : "base-fee",
-    key: trend ?? "idle",
+    key,
     ...feeScale(Math.max(nextGwei, ...blocks.map((b) => b.baseFeeGwei))),
   }
 }

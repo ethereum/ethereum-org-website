@@ -19,19 +19,9 @@ export interface ExAnteReorgDiagramProps {
  * honest block C appears, and honest block D builds on B, orphaning C. With
  * proposer boost, C keeps the head and B is orphaned instead.
  */
-const ExAnteReorgDiagram = ({
-  initialPreset,
-  initialStep,
-  fig,
-  className,
-}: ExAnteReorgDiagramProps) => (
+const ExAnteReorgDiagram = (props: ExAnteReorgDiagramProps) => (
   <DiagramMessages prefix="ex-ante-reorg">
-    <ExAnteReorgPlayer
-      initialPreset={initialPreset}
-      initialStep={initialStep}
-      fig={fig}
-      className={className}
-    />
+    <ExAnteReorgPlayer {...props} />
   </DiagramMessages>
 )
 

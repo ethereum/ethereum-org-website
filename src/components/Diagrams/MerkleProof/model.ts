@@ -118,7 +118,6 @@ export interface MerkleProofPresetData {
   /** Computed hash per level 1 to 3, short hex. */
   computedHex: string[]
   storedRootHex: string
-  matches: boolean
   /** role[level][index] for every node in the tree. */
   roles: MerkleNodeRole[][]
 }
@@ -156,7 +155,6 @@ const buildPreset = (id: MerkleProofPresetId): MerkleProofPresetData => {
     pathNames,
     computedHex,
     storedRootHex: shortHex(STORED_ROOT),
-    matches: !tampered,
     roles,
   }
 }
@@ -166,7 +164,6 @@ export const MERKLE_PROOF_PRESETS = Object.fromEntries(
 ) as Record<MerkleProofPresetId, MerkleProofPresetData>
 
 export interface MerkleProofView {
-  preset: MerkleProofPresetId
   step: number
   motion: MerkleProofMotion
   /** Caption and status key. */
@@ -191,14 +188,14 @@ export const getMerkleProofView = (
   const tamperedKey =
     data.tampered && (motion === "value" || motion === "compare")
   return {
-    preset,
     step,
     motion,
     key: tamperedKey ? `tampered-${motion}` : motion,
     litPart: LIT[motion],
     computed,
     currentHex: computed ? data.computedHex[computed - 1] : null,
-    result: motion === "compare" ? (data.matches ? "match" : "mismatch") : null,
+    result:
+      motion === "compare" ? (data.tampered ? "mismatch" : "match") : null,
   }
 }
 
