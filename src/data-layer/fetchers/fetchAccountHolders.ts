@@ -4,8 +4,6 @@ import { getGoogleAccessToken } from "../google"
 
 import { fetchRetry } from "./fetchRetry"
 
-export const FETCH_ACCOUNT_HOLDERS_TASK_ID = "fetch-account-holders"
-
 // Port of Dune query 6676254
 const QUERY = `
 SELECT APPROX_COUNT_DISTINCT(address) AS unique_addresses

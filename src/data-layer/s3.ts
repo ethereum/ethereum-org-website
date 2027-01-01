@@ -3,14 +3,6 @@
  *
  * Fetches external images and uploads them to S3 during data sync.
  * Returns S3 URLs for Next.js Image component (single whitelisted domain).
- *
- * Usage:
- *   const s3Url = await uploadToS3(externalUrl, 'apps/logos')
- *   if (!s3Url) {
- *     // Handle failure (use placeholder, skip image, etc.)
- *   }
- *
- * On failure, returns null so callers can handle explicitly.
  */
 
 import { createHash } from "crypto"
@@ -23,7 +15,6 @@ import {
 
 import { parallelBatch } from "./fetchers/fetchRetry"
 
-// Lazy init S3 client
 let s3Client: S3Client | null = null
 
 function getS3Client(): S3Client {
@@ -112,13 +103,9 @@ function getExtensionFromContentType(contentType: string): string | null {
 }
 
 function getExtensionFromUrl(url: string): string | null {
-  try {
-    const pathname = new URL(url).pathname
-    const ext = pathname.split(".").pop()?.toLowerCase()
-    return ext && ext in IMAGE_TYPES ? ext : null
-  } catch {
-    return null
-  }
+  const pathname = new URL(url).pathname
+  const ext = pathname.split(".").pop()?.toLowerCase()
+  return ext && ext in IMAGE_TYPES ? ext : null
 }
 
 function generateKey(prefix: string, url: string, ext: string): string {
@@ -195,7 +182,6 @@ export async function uploadToS3(
   prefix: string,
   customFilename?: string
 ): Promise<string | null> {
-  // Skip empty or invalid URLs
   if (!sourceUrl || !isValidImageUrl(sourceUrl)) {
     console.warn(`[S3] Invalid or empty URL: ${sourceUrl || "(empty)"}`)
     return null
@@ -263,7 +249,6 @@ export async function uploadToS3(
     }
   }
 
-  // Fetch the image first to get accurate Content-Type
   try {
     const response = await fetch(sourceUrl, {
       signal: AbortSignal.timeout(10_000),
@@ -332,7 +317,6 @@ export async function uploadToS3(
       return null
     }
 
-    // Upload to S3
     await s3.send(
       new PutObjectCommand({
         Bucket: bucket,
@@ -354,14 +338,11 @@ export async function uploadToS3(
 /**
  * Batch upload multiple images with bounded concurrency.
  *
- * @param urls - Array of external image URLs
- * @param prefix - S3 key prefix
  * @returns Array of S3 URLs (null for failed uploads), in input order
  */
 export async function uploadManyToS3(
   urls: string[],
-  prefix: string,
-  concurrency = 5
+  prefix: string
 ): Promise<(string | null)[]> {
-  return parallelBatch(urls, (url) => uploadToS3(url, prefix), concurrency)
+  return parallelBatch(urls, (url) => uploadToS3(url, prefix), 5)
 }

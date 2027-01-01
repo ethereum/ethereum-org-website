@@ -8,7 +8,7 @@ import { LATEST_RSS_WINDOW_DAYS, LATEST_SOURCES } from "@/data/latest/sources"
 
 import { uploadToS3 } from "../s3"
 
-import { fetchRetry } from "./fetchRetry"
+import { fetchRetry, sleep } from "./fetchRetry"
 
 export const FETCH_RSS_TASK_ID = "fetch-rss"
 
@@ -114,11 +114,8 @@ export async function fetchRSS(): Promise<RSSItem[][]> {
         ? linkReplace.to + link.slice(linkReplace.from.length)
         : link
 
-    // Add a small delay between requests to avoid rate limiting
-    // Skip delay for the first request
-    if (i > 0) {
-      await new Promise((resolve) => setTimeout(resolve, 500)) // 500ms delay
-    }
+    // Space out requests to avoid rate limiting
+    if (i > 0) await sleep(500)
 
     try {
       const response = (await fetchXml(url)) as RSSResult | AtomResult
@@ -237,16 +234,7 @@ export async function fetchRSS(): Promise<RSSItem[][]> {
       const errorMessage =
         error instanceof Error ? error.message : String(error)
 
-      // Log rate limiting as a warning (expected behavior)
-      if (
-        errorMessage.includes("429") ||
-        errorMessage.includes("Rate limited")
-      ) {
-        console.warn(`Rate limited for RSS feed ${url}. Skipping.`)
-      } else {
-        console.error(`Error fetching RSS feed ${url}:`, error)
-      }
-
+      console.warn(`Failed to fetch RSS feed ${url}:`, error)
       errors.push(`${url}: ${errorMessage}`)
       // Continue processing other feeds even if one fails
     }

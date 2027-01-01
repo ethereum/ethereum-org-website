@@ -14,8 +14,6 @@ export interface CoinGeckoCoinMarket {
 
 export type CoinGeckoCoinMarketResponse = CoinGeckoCoinMarket[]
 
-export const FETCH_STABLECOINS_DATA_TASK_ID = "fetch-stablecoins-data"
-
 /**
  * Fetch Ethereum stablecoins data from CoinGecko API.
  * Returns market data for stablecoins on Ethereum.

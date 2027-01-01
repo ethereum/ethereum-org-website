@@ -200,13 +200,7 @@ export const getDeveloperToolsData = createCachedGetter(
   CACHE_REVALIDATE_DAY
 )
 
-/**
- * Static-cached version of getDeveloperToolsData -- no revalidation.
- * Used by the force-static sitemap: a finite revalidate opts the route into
- * ISR, whose serverless re-render can't read public/content (excluded from the
- * function bundle), yielding a truncated/empty sitemap. Refreshes on deploy.
- * See: docs/solutions/integration-issues/netlify-isr-404-async-server-components.md
- */
+// Static: used by the force-static sitemap, which ISR would truncate; see getStaticAppsData
 export const getStaticDeveloperToolsData = createCachedGetter(
   dataLayer.getDeveloperToolsData,
   ["developer-tools-data-static"],
@@ -219,26 +213,14 @@ export const getAccountHolders = createCachedGetter(
   CACHE_REVALIDATE_DAY
 )
 
-/**
- * No revalidation: both consumers (/videos and /stories) are statically
- * generated and read public/content markdown at build time. A finite
- * revalidate would opt those routes into ISR, whose serverless re-render
- * can't read public/content (excluded from the function bundle), leaving
- * their content empty. Thumbnails refresh on deploy.
- * See: docs/solutions/integration-issues/netlify-isr-404-async-server-components.md
- */
+// Static: /videos and /stories read public/content at build time; see getStaticAppsData
 export const getVideoThumbnails = createCachedGetter(
   dataLayer.getVideoThumbnails,
   ["video-thumbnails"],
   false
 )
 
-/**
- * Static-cached version of getGitHubContributors — no revalidation.
- * Use this in static pages (e.g., md content pages via [...slug]) to avoid
- * opting them into ISR, which would cause 404s in the serverless environment
- * where public/content is not available.
- */
+// Static: used by md content pages via [...slug]; see getStaticAppsData
 export const getStaticGitHubContributors = createCachedGetter(
   dataLayer.getGitHubContributors,
   ["github-contributors-static"],

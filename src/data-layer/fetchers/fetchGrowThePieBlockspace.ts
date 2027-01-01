@@ -4,9 +4,6 @@ import { LAYER2_GROWTHEPIE_IDS } from "@/data/networks/growthepieIds"
 
 import { fetchRetry } from "./fetchRetry"
 
-export const FETCH_GROW_THE_PIE_BLOCKSPACE_TASK_ID =
-  "fetch-grow-the-pie-blockspace"
-
 type BlockspaceResponse = {
   chain_name: string
   overview: {

@@ -5,9 +5,7 @@ import curatedEditions from "@/data/events/editions.json"
 import curatedSeries from "@/data/events/series.json"
 
 import { uploadToS3 } from "../s3"
-import { get } from "../storage"
-
-export const FETCH_MEETUP_IMAGES_TASK_ID = "fetch-meetup-images"
+import { get, KEYS } from "../storage"
 
 const MEETUP_IMAGE_PREFIX = "community/meetups"
 
@@ -30,8 +28,7 @@ export async function fetchMeetupImages(): Promise<Record<string, string>> {
     ),
   ]
 
-  const previous =
-    (await get<Record<string, string>>(FETCH_MEETUP_IMAGES_TASK_ID)) ?? {}
+  const previous = (await get<Record<string, string>>(KEYS.MEETUP_IMAGES)) ?? {}
 
   console.log(`Starting meetup image sync for ${sources.length} images`)
 

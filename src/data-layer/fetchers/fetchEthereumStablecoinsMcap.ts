@@ -2,14 +2,9 @@ import type { MetricReturnData } from "@/lib/types"
 
 import { fetchRetry } from "./fetchRetry"
 
-export const FETCH_ETHEREUM_STABLECOINS_MCAP_TASK_ID =
-  "fetch-ethereum-stablecoins-mcap"
-
-export type LlamaStablecoinchainsResponseItem = {
+type LlamaStablecoinchainsResponseItem = {
   totalCirculatingUSD: Record<string, number>
   name: string
-  gecko_id?: string | null
-  tokenSymbol?: string | null
 }
 
 /**

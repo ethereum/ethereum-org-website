@@ -13,7 +13,8 @@ import type {
   RSSItem,
 } from "@/lib/types"
 
-import type { DeveloperToolsDataEnvelope } from "./fetchers/developer-tools/utils"
+import type { NormalizedDeveloperToolsData } from "@/lib/utils/developerToolsData"
+
 import type { BlobStats } from "./fetchers/fetchBlobStats"
 import type { CollectiblesData } from "./fetchers/fetchCollectibles"
 import type { DefiTvlShareData } from "./fetchers/fetchDefiTvlShare"
@@ -21,8 +22,6 @@ import type { GasPriceData } from "./fetchers/fetchGasPrice"
 import type { QuizStatsData } from "./fetchers/fetchQuizStats"
 import type { CoinGeckoCoinMarketResponse } from "./fetchers/fetchStablecoinsData"
 import { get, KEYS } from "./storage"
-
-export { KEYS }
 
 export const getEthPrice = () => get<EthPriceData>(KEYS.ETH_PRICE)
 export const getL2beatData = () => get<L2beatData>(KEYS.L2BEAT)
@@ -52,7 +51,7 @@ export const getTotalEthStakedData = () => get<MetricReturnData>(KEYS.TOTAL_ETH_
 export const getStakedPercentageData = () => get<MetricReturnData>(KEYS.STAKED_PERCENTAGE)
 export const getEventsData = () => get<EventItem[]>(KEYS.EVENTS)
 export const getMeetupImages = () => get<Record<string, string>>(KEYS.MEETUP_IMAGES)
-export const getDeveloperToolsData = () => get<DeveloperToolsDataEnvelope>(KEYS.DEVELOPER_TOOLS)
+export const getDeveloperToolsData = () => get<NormalizedDeveloperToolsData>(KEYS.DEVELOPER_TOOLS)
 export const getAccountHolders = () => get<MetricReturnData>(KEYS.ACCOUNT_HOLDERS)
 export const getGitHubContributors = () => get<GitHubContributorsData>(KEYS.GITHUB_CONTRIBUTORS)
 export const getVideoThumbnails = () => get<Record<string, string>>(KEYS.VIDEO_THUMBNAILS)

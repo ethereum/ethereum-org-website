@@ -55,13 +55,11 @@ function getBlobs() {
     )
   }
 
-  const storeName = process.env.BLOB_STORE_NAME || "data-layer"
-
   blobStore = getStore({
-    name: storeName,
+    name: process.env.BLOB_STORE_NAME || "data-layer",
     siteID,
     token,
-  } as Parameters<typeof getStore>[0])
+  })
 
   return blobStore
 }

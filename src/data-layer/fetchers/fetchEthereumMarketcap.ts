@@ -2,8 +2,6 @@ import type { MetricReturnData } from "@/lib/types"
 
 import { fetchRetry } from "./fetchRetry"
 
-export const FETCH_ETHEREUM_MARKETCAP_TASK_ID = "fetch-ethereum-marketcap"
-
 /**
  * Fetch Ethereum market cap data from CoinGecko API.
  * Returns the latest USD market cap data.

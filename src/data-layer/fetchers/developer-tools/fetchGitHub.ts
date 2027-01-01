@@ -145,15 +145,10 @@ async function requestRepoBatch(
 
 async function fetchReposBatch(
   repos: RepoInfo[],
+  token: string,
   budget: RateLimitBudget
 ): Promise<Map<string, GraphQLRepoResult>> {
   const results = new Map<string, GraphQLRepoResult>()
-  const token = process.env.GITHUB_TOKEN_READ_ONLY
-
-  if (repos.length === 0) return results
-  if (!token) {
-    throw new Error("GitHub token not set (GITHUB_TOKEN_READ_ONLY)")
-  }
 
   // An all-rejected batch would otherwise post an empty `query { }` and 400
   const batch = queryableRepos(repos)
@@ -224,7 +219,8 @@ function daysSince(dateIso: string | null): number | undefined {
 export async function fetchGitHub<T extends ToolWithRepoUrls>(
   appData: T[]
 ): Promise<ToolWithGitHubData<T>[]> {
-  if (!process.env.GITHUB_TOKEN_READ_ONLY) {
+  const token = process.env.GITHUB_TOKEN_READ_ONLY
+  if (!token) {
     throw new Error("GitHub token not set (GITHUB_TOKEN_READ_ONLY)")
   }
 
@@ -257,7 +253,7 @@ export async function fetchGitHub<T extends ToolWithRepoUrls>(
     const batch = allRepos.slice(i, i + BATCH_SIZE)
 
     try {
-      const batchResults = await fetchReposBatch(batch, budget)
+      const batchResults = await fetchReposBatch(batch, token, budget)
 
       for (const [href, data] of batchResults) {
         repoDataMap.set(href, data)

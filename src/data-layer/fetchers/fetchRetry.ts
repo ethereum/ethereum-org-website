@@ -49,19 +49,13 @@ const RETRY_BY_STATUS: RetryByStatus = {
 /**
  * Drop-in replacement for `fetch()` with built-in retry on transient errors.
  * Delegates to Trigger.dev's `retry.fetch` under the hood.
- *
- * Callers can override retry behavior for specific status codes:
- * ```ts
- * fetchRetry(url, { headers }, { "429": { strategy: "headers", ... } })
- * ```
  */
 export function fetchRetry(
   url: string | URL,
-  init?: RequestInit,
-  retryByStatus?: RetryByStatus
+  init?: RequestInit
 ): Promise<Response> {
   return retry.fetch(url, {
     ...init,
-    retry: { byStatus: { ...RETRY_BY_STATUS, ...retryByStatus } },
+    retry: { byStatus: RETRY_BY_STATUS },
   })
 }
