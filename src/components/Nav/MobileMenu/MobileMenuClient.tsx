@@ -12,6 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 import { cn } from "@/lib/utils/cn"
 import { trackCustomEvent } from "@/lib/utils/matomo"
+import { onIdle, preloadable } from "@/lib/utils/preloadable"
 import { isLangRightToLeft } from "@/lib/utils/translations"
 
 import { SECTION_LABELS, SITE_TITLE } from "@/lib/constants"
@@ -22,8 +23,10 @@ import { useCloseOnNavigate } from "@/hooks/useCloseOnNavigate"
 
 // Lazy-load the menu content to avoid including it in initial RSC payload
 // This saves ~82KB by not SSR'ing navigation data that's hidden behind a click
-const lazyImport = () => import("./MobileMenuContent")
-const MobileMenuContent = React.lazy(lazyImport)
+const menuContent = preloadable(
+  () => import("./MobileMenuContent"),
+  MobileMenuContentSkeleton
+)
 
 function MobileMenuContentSkeleton() {
   return (
@@ -78,22 +81,24 @@ const MobileMenuClient = ({ className }: MobileMenuClientProps) => {
   const side = isLangRightToLeft(locale as Lang) ? "right" : "left"
   const [open, setOpen] = useCloseOnNavigate()
   const triggerRef = React.useRef<HTMLButtonElement>(null)
-  // Track if menu has ever been opened to keep content loaded after first open
-  const [hasBeenOpened, setHasBeenOpened] = React.useState(false)
+  // The content mounts on the first open, then stays. Opening again before its
+  // chunk has loaded mounts it afresh, which retries a failed load.
+  const [mountKey, setMountKey] = React.useState(0)
 
   // Prefetch the menu chunk after the page is idle
-  React.useEffect(() => {
-    if (hasBeenOpened) return
-    if (typeof window.requestIdleCallback === "function") {
-      const id = window.requestIdleCallback(() => lazyImport())
-      return () => window.cancelIdleCallback(id)
-    }
-  }, [hasBeenOpened])
+  React.useEffect(
+    () =>
+      onIdle(() => {
+        // A failed prefetch is fetched again when the menu opens
+        menuContent.preload().catch(() => {})
+      }),
+    []
+  )
 
   const handleOpenChange = (nextOpen: boolean) => {
-    // Set hasBeenOpened synchronously to avoid an empty frame before the skeleton
-    if (nextOpen && !hasBeenOpened) {
-      setHasBeenOpened(true)
+    // Set synchronously to avoid an empty frame before the content
+    if (nextOpen && (mountKey === 0 || !menuContent.isLoaded())) {
+      setMountKey(mountKey + 1)
     }
     setOpen(nextOpen)
 
@@ -120,11 +125,13 @@ const MobileMenuClient = ({ className }: MobileMenuClientProps) => {
         className="flex flex-col"
         onOpenChange={handleOpenChange}
         triggerRef={triggerRef}
+        focusPanelFirst
         aria-label={SITE_TITLE}
         data-testid="mobile-menu-dialog"
       >
-        {hasBeenOpened && (
+        {mountKey > 0 && (
           <ErrorBoundary
+            key={mountKey}
             fallback={() => (
               <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
                 <p className="text-body-medium">{t("loading-error-refresh")}</p>
@@ -145,9 +152,7 @@ const MobileMenuClient = ({ className }: MobileMenuClientProps) => {
               </div>
             )}
           >
-            <React.Suspense fallback={<MobileMenuContentSkeleton />}>
-              <MobileMenuContent />
-            </React.Suspense>
+            <menuContent.Component />
           </ErrorBoundary>
         )}
       </PersistentPanel>

@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl"
 
 import { Skeleton } from "@/components/ui/skeleton"
 
+import { preloadable } from "@/lib/utils/preloadable"
+
 import type {
   CourseWidgetId,
   InteractiveStep as InteractiveStepData,
@@ -13,8 +15,6 @@ import type {
 import { stepPrompt } from "../theme"
 import type { WidgetAnswer, WidgetProps } from "../widgets/types"
 import WidgetShell from "../widgets/widget-shell"
-
-import { preloadable } from "@/lib/courses/preloadable"
 
 type WidgetModule =
   | ComponentType<WidgetProps>

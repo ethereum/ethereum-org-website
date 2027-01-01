@@ -2,12 +2,12 @@
 
 import { useEffect } from "react"
 
+import { preloadable } from "@/lib/utils/preloadable"
+
 import type { CourseArtId } from "@/data/courses"
 
 import type { CourseArtProps } from "./course-art"
 import { ArtFrame } from "./shared"
-
-import { preloadable } from "@/lib/courses/preloadable"
 
 const piece = (load: () => Promise<{ default: () => React.JSX.Element }>) =>
   preloadable(load, () => null)
