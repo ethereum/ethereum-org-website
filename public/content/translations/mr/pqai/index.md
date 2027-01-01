@@ -35,7 +35,7 @@ AI टूल्स लोकांना हजारो ओळींच्य�
 
 <Grid balanced={2}>
 
-<Card size="lg" title="क्वांटम कम्प्युटिंग" description="तुम्ही पेमेंट मंजूर केल्याचा पुरावा कोणीतरी बनावट बनवू शकेल का?" ctaLabel="क्वांटम प्रतिकाराबद्दल वाचा" href="/roadmap/security/quantum-resistance/" />
+<Card size="lg" title="क्वांटम कंप्युटिंग" description="तुम्ही पेमेंट मंजूर केल्याचा पुरावा कोणीतरी बनावट बनवू शकेल का?" ctaLabel="क्वांटम प्रतिकाराबद्दल वाचा" href="/roadmap/security/quantum-resistance/" />
 
 <Card size="lg" title="कृत्रिम बुद्धिमत्ता" description="तुमच्या पेमेंटवर प्रक्रिया करणाऱ्या सॉफ्टवेअरमध्ये कोणाला चूक सापडू शकेल का?" ctaLabel="AI लवचिकतेबद्दल वाचा" href="/roadmap/security/ai-resilience/" />
 
