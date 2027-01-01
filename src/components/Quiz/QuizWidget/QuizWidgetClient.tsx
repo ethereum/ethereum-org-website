@@ -140,6 +140,9 @@ const QuizWidget = ({
                       />
                       <QuizRadioGroup
                         answerStatus={answerStatus}
+                        currentQuestionAnswerChoice={
+                          currentQuestionAnswerChoice
+                        }
                         currentQuestionIndex={currentQuestionIndex}
                         questions={quizData.questions}
                         setCurrentQuestionAnswerChoice={

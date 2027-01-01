@@ -1,4 +1,5 @@
 import { type Dispatch, type SetStateAction, useMemo } from "react"
+import { useTranslations } from "next-intl"
 
 import type { AnswerChoice, Question, QuizKey, QuizStatus } from "@/lib/types"
 
@@ -8,6 +9,10 @@ import { Button } from "@/components/ui/buttons/Button"
 import { Center } from "@/components/ui/flex"
 
 import { trackCustomEvent } from "@/lib/utils/matomo"
+
+import { SITE_URL } from "@/lib/constants"
+
+import { shareOnTwitter } from "../utils"
 
 import type { AnswerStatus } from "./useQuizWidget"
 
@@ -50,6 +55,8 @@ export const QuizButtonGroup = ({
   setUserQuizProgress,
   setShowAnswer,
 }: QuizButtonGroupProps) => {
+  const t = useTranslations("learn-quizzes")
+
   const finishedQuiz = useMemo(
     () => userQuizProgress.length === questions.length! - 1,
     [questions.length, userQuizProgress.length]
@@ -64,14 +71,13 @@ export const QuizButtonGroup = ({
       eventName: "Twitter_share_quiz",
     })
 
-    const url = `https://ethereum.org${window.location.pathname}%23quiz`
-    const hashtags = ["ethereumquiz", "ethereum", "quiz"]
-    const tweet = `${encodeURI(
-      `I just took the "${title}" quiz on ethereum.org and scored ${numberOfCorrectAnswers} out of ${questions.length}! Try it yourself at ${url}`
-    )}`
-
-    window.open(
-      `https://twitter.com/intent/tweet?text=${tweet}&hashtags=${hashtags}`
+    shareOnTwitter(
+      t("share-quiz-tweet", {
+        title,
+        score: numberOfCorrectAnswers,
+        total: questions.length,
+        url: `${SITE_URL}${window.location.pathname}#quiz`,
+      })
     )
   }
 

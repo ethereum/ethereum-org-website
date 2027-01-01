@@ -48,6 +48,7 @@ const QuizItem = ({
   const locale = useLocale()
   const t = useTranslations("learn-quizzes")
   const tCommon = useTranslations("common")
+  const tCourses = useTranslations("page-courses")
 
   const title = titleId.startsWith(LEARN_QUIZZES_PREFIX)
     ? t(titleId.slice(LEARN_QUIZZES_PREFIX.length))
@@ -84,7 +85,9 @@ const QuizItem = ({
             <Tag>{`${numberOfQuestions} ${t("questions")}`}</Tag>
 
             {/* difficulty - label */}
-            <Tag status={LEVEL_STATUS[level]}>{level.toUpperCase()}</Tag>
+            <Tag status={LEVEL_STATUS[level]}>
+              {tCourses(`page-courses-level-${level}`)}
+            </Tag>
 
             {/* Top five by answers per question; see getPopularQuizIds */}
             {isPopular && <Tag status="tag">{t("popular")}</Tag>}

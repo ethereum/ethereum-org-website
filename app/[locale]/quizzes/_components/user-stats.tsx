@@ -2,8 +2,6 @@
 
 import { useLocale, useTranslations } from "next-intl"
 
-import type { QuizShareStats } from "@/lib/types"
-
 import { TrophyIcon } from "@/components/icons/quiz"
 import Twitter from "@/components/icons/twitter.svg"
 import { useLocalQuizData } from "@/components/Quiz/useLocalQuizData"
@@ -19,18 +17,9 @@ import { Progress } from "@/components/ui/progress"
 
 import { cn } from "@/lib/utils/cn"
 import { trackCustomEvent } from "@/lib/utils/matomo"
+import { getFullUrl } from "@/lib/utils/url"
 
 import { allQuizzesInOrder } from "@/data/quizzes"
-
-const handleShare = ({ score, total }: QuizShareStats) => {
-  shareOnTwitter({ score, total })
-
-  trackCustomEvent({
-    eventCategory: "quiz_hub_events",
-    eventAction: "Secondary button clicks",
-    eventName: "Twitter_share_stats",
-  })
-}
 
 /**
  * Client-only: the score lives in localStorage. Reads the same key as the quiz
@@ -47,6 +36,27 @@ const QuizzesUserStats = ({ className }: { className?: string }) => {
   const totalQuizzesNumber = allQuizzesInOrder.length
   const totalQuizzesPoints = getTotalQuizzesPoints()
 
+  const handleShare = () => {
+    const { score } = userStats
+    const url = getFullUrl(locale, "/quizzes/")
+
+    shareOnTwitter(
+      score > 0
+        ? t("share-total-score-tweet", {
+            score,
+            total: totalQuizzesPoints,
+            url,
+          })
+        : t("share-quiz-hub-tweet", { url })
+    )
+
+    trackCustomEvent({
+      eventCategory: "quiz_hub_events",
+      eventAction: "Secondary button clicks",
+      eventName: "Twitter_share_stats",
+    })
+  }
+
   return (
     <Stack
       className={cn(
@@ -57,15 +67,7 @@ const QuizzesUserStats = ({ className }: { className?: string }) => {
       <Flex className="items-center justify-between gap-4 max-sm:flex-col max-sm:items-stretch">
         <h2>{t("your-total")}</h2>
 
-        <Button
-          variant="outline"
-          onClick={() =>
-            handleShare({
-              score: userStats.score,
-              total: totalQuizzesPoints,
-            })
-          }
-        >
+        <Button variant="outline" onClick={handleShare}>
           <Twitter />
           {t("share-results")}
         </Button>

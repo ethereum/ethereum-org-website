@@ -25,6 +25,8 @@ const QUIZ_UI_KEYS = [
   "your-results",
   "score",
   "correct",
+  "incorrect",
+  "share-quiz-tweet",
   "questions",
 ]
 

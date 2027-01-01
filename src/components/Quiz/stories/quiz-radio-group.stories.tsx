@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl"
-import { expect, fireEvent, fn, within } from "storybook/test"
+import { fn } from "storybook/test"
 import type { Meta, StoryObj } from "@storybook/nextjs"
 
 import { QuizContent } from "../QuizWidget/QuizContent"
@@ -33,32 +33,17 @@ type Story = StoryObj<typeof meta>
 export const StartQuestion: Story = {
   args: {
     answerStatus: null,
+    currentQuestionAnswerChoice: null,
     currentQuestionIndex: 0,
     questions: layer2Questions,
     setCurrentQuestionAnswerChoice: fn(),
   },
 }
 
-const clickAnswer = async (
-  selectedId: `rollups-1-${string}`,
-  answers: HTMLElement[]
-) => {
-  const selectedAnswer = answers.find((answer) => answer.id === selectedId)
-
-  await expect(selectedAnswer).toBeInTheDocument()
-
-  await fireEvent.click(selectedAnswer!)
-}
-
 export const SelectedAnswer: Story = {
-  ...StartQuestion,
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-
-    const answers = canvas.getAllByTestId("quiz-question-answer")
-
-    // Click the first answer ("which is the correct answer")
-    await clickAnswer("rollups-1-a", answers)
+  args: {
+    ...StartQuestion.args,
+    currentQuestionAnswerChoice: { answerId: "rollups-1-a", isCorrect: true },
   },
 }
 
@@ -67,20 +52,12 @@ export const SelectedCorrectAnswer: Story = {
     ...SelectedAnswer.args,
     answerStatus: "correct",
   },
-  play: SelectedAnswer.play,
 }
 
 export const SelectedIncorrectAnswer: Story = {
   args: {
-    ...SelectedAnswer.args,
+    ...StartQuestion.args,
     answerStatus: "incorrect",
-  },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-
-    const answers = canvas.getAllByTestId("quiz-question-answer")
-
-    // Click the second answer ("which is the incorrect answer")
-    await clickAnswer("rollups-1-b", answers)
+    currentQuestionAnswerChoice: { answerId: "rollups-1-b", isCorrect: false },
   },
 }
