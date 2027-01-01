@@ -206,12 +206,12 @@ These libraries abstract away much of the complexity of interacting directly wit
 - [GitHub](https://github.com/Codex-Data)
 - [Discord](https://discord.com/invite/mFpUhT3vAq)
 
-**Covalent -** **_Enriched blockchain APIs for 200+ Chains._**
+**GoldRush -** **_Blockchain data APIs for Ethereum and 100+ chains._**
 
-- [covalenthq.com](https://www.covalenthq.com/)
-- [Documentation](https://goldrush.dev/docs/)
+- [goldrush.dev](https://goldrush.dev/)
+- [Documentation](https://goldrush.dev/docs/overview/)
 - [GitHub](https://github.com/covalenthq)
-- [Discord](https://www.covalenthq.com/discord/)
+- [Discord](https://discord.gg/8ZWgu2pWY4)
 
 
 ## Further reading {#further-reading}
