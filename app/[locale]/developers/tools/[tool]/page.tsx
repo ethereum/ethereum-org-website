@@ -22,7 +22,6 @@ import {
 } from "@/lib/utils/developerToolsData"
 import { getMetadata, truncateDescription } from "@/lib/utils/metadata"
 
-import CropsNativeTag from "../_components/CropsNativeTag"
 import ToolCard from "../_components/ToolCard"
 import ToolDetailHardNav from "../_components/ToolDetailHardNav"
 import { ToolLinkSections } from "../_components/ToolLinkRows"
@@ -40,11 +39,12 @@ type ToolPageParams = PageParams & { tool: string }
 const Page = async (props: { params: Promise<ToolPageParams> }) => {
   const { locale, tool: toolKey } = await props.params
 
-  const [data, { contributors }, t, tItem, toolDescriptions] =
+  const [data, { contributors }, t, tCommon, tItem, toolDescriptions] =
     await Promise.all([
       getDeveloperToolsData(),
       getAppPageContributorInfo("developers/tools", locale as Lang),
       getTranslations({ locale, namespace: "page-developers-tools" }),
+      getTranslations({ locale, namespace: "common" }),
       getTranslations({ locale, namespace: "component-catalog-item" }),
       getTranslations({
         locale,
@@ -72,16 +72,10 @@ const Page = async (props: { params: Promise<ToolPageParams> }) => {
     next,
   })
   if (tool.crops_native) {
-    const label = t("page-developers-tools-crops-native")
-    item.tags.push({
-      label,
-      node: (
-        <CropsNativeTag
-          label={label}
-          description={t("page-developers-tools-crops-native-description")}
-          infoLabel={t("page-developers-tools-crops-native-info-label")}
-        />
-      ),
+    item.infoRows.splice(1, 0, {
+      label: t("page-developers-tools-crops-native"),
+      value: tCommon("yes"),
+      tooltip: t("page-developers-tools-crops-native-description"),
     })
   }
 
