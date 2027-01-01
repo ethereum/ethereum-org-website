@@ -380,14 +380,16 @@ const CardBanner = React.forwardRef<HTMLDivElement, CardBannerProps>(
       ) {
         const child = React.Children.only(children)
         if (React.isValidElement<{ className?: string }>(child)) {
-          // Blurred background
+          // Blurred at 1/4 size, then scaled up to 110%. Looks like a full-size
+          // `scale-110 blur-xl`, which WebKit is too slow to paint while scrolling.
           const blurredBg = React.cloneElement(child, {
             className: cn(
               child.props.className,
-              "absolute inset-0 -z-10 scale-110 !object-cover blur-xl"
+              "absolute inset-0 -z-10 m-auto !size-1/4 !scale-[4.4] !object-cover blur-[6px]"
             ),
+            alt: "",
             "aria-hidden": true,
-          } as React.HTMLAttributes<HTMLElement>)
+          } as React.ImgHTMLAttributes<HTMLImageElement>)
           // Sharp foreground
           const sharpFg = React.cloneElement(child, {
             className: cn(child.props.className, "!object-contain"),
