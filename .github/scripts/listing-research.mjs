@@ -584,10 +584,26 @@ const STATUS = ["pass", "fail", "unknown"]
 const SOURCES = ["author", "independent", "repo"]
 const num = (v) => Number(String(v ?? "").replace(/\D/g, "")) || undefined
 const str = (v, n = 500) => String(v ?? "").slice(0, n)
+// Redaction can swallow the rest of a row, including a trailing source field.
+// Restore only the delimiters at a known boundary and leave the URL empty.
+function parseList(value) {
+  try {
+    return JSON.parse(value)
+  } catch (error) {
+    const repaired = value.replace(
+      /("url":)"\([a-z0-9.-]+\/redacted\)(?=,\{"(?:criterion|fact)":|$)/gi,
+      (match, prefix, offset) =>
+        prefix + (offset + match.length === value.length ? '""}]' : '""}')
+    )
+    if (repaired === value) throw error
+    return JSON.parse(repaired)
+  }
+}
+
 // Fails closed: a malformed list (e.g. JSON broken by URL redaction in transit) must not post as an empty one.
 const arr = (v, n = 15) => {
   if (v == null || v === "") return []
-  if (typeof v === "string") v = JSON.parse(v)
+  if (typeof v === "string") v = parseList(v)
   if (!Array.isArray(v))
     throw new Error(`expected a JSON array, got ${typeof v}`)
   return v.filter((x) => x != null).slice(0, n)
