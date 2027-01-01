@@ -131,6 +131,6 @@ Prometen rastrear y recuperar sus cripto robadas a cambio de una tarifa por adel
 
 **Ningún servicio legítimo puede revertir las transacciones de la cadena de bloques.** Cualquiera que prometa esto está mintiendo. Esta es una de las estafas de seguimiento más comunes.
 
-## Tipos de estafas a las que debe prestar atención {#scam-types}
+## Aprenda a detectar otras estafas {#scam-types}
 
 Los estafadores reutilizan el mismo puñado de trucos, desde sorteos falsos e imitadores hasta trampas de firmas. Aprender a reconocerlos es la mejor manera de evitar ser un objetivo nuevamente: consulte [cómo detectar estafas de cripto](/security/scams/).

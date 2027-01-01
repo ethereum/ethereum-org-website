@@ -105,7 +105,7 @@ zkEVM 一层网络 (L1) 验证与以太坊路线图中的其他几个项目相�
 
 - **新状态树**：分区二叉树（[EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)）被提议用来取代早期的 [Verkle 树](/roadmap/verkle-trees/)设计，它将为无状态验证提供更小的见证数据，并且在设计上更容易证明
 - **[无状态](/roadmap/statelessness/)**：zkEVM 是一个关键的推动因素——有了执行的 ZK 证明，节点不需要完整状态即可验证区块
-- **[PBS](/roadmap/pbs/)**：包含在格拉姆斯特丹升级中的协议内 PBS（[ePBS](/roadmap/glamsterdam/#epbs)）重构了时隙，以便证明者在区块可用和验证者投票截止时间之间获得更多时间。区块构建者也可能会整合证明生成，或者可能会出现一个独立的证明者市场
+- **[提议者-构建者分离 (PBS)](/roadmap/pbs/)**：包含在格拉姆斯特丹升级中的协议内 PBS（[ePBS](/roadmap/glamsterdam/#epbs)）重构了时隙，以便证明者在区块可用和验证者投票截止时间之间获得更多时间。区块构建者也可能会整合证明生成，或者可能会出现一个独立的证明者市场
 - **[更快的最终性](/roadmap/single-slot-finality/)**：更快的证明生成可以通过密码学保证支持更快的最终性
 
 <Alert variant="warning">

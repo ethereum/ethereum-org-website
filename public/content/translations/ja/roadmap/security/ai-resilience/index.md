@@ -119,7 +119,7 @@ AIのレジリエンスは、[量子耐性暗号への移行](/roadmap/security/
 8. [イーサリアムのポスト量子計画](https://pq.ethereum.org/plan/) - _イーサリアム財団_
 9. [pqai27に関する初期の考察](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [ポスト量子およびポストAIのタイムラインに関するEthlabsの見解](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
-11. [All Core Devs Execution call #252、2026年12月29日](https://forkcast.org/calls/acde/252/) - _Forkcast_
+11. [All Core Devs Execution call #252, 29 December 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
 12. [2027年1月7日のコンセンサス・レイヤーのアップグレード: アテスターの自動スラッシングの一時停止](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _イーサリアム財団_
 
 - [量子コンピュータに向けたイーサリアムの準備](/roadmap/security/quantum-resistance/)

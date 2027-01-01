@@ -119,7 +119,7 @@ AI నిరోధకత దాని కాలక్రమాన్ని [క�
 8. [ఎథీరియం యొక్క పోస్ట్-క్వాంటమ్ ప్లాన్](https://pq.ethereum.org/plan/) - _ఎథీరియం ఫౌండేషన్_
 9. [pqai27పై ప్రాథమిక ఆలోచనలు](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [పోస్ట్-క్వాంటం మరియు పోస్ట్-AI కాలక్రమాలపై Ethlabs వీక్షణ](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
-11. [ఆల్ కోర్ డెవ్స్ ఎగ్జిక్యూషన్ కాల్ #252, 29 డిసెంబర్ 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
+11. [All Core Devs Execution call #252, 29 December 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
 12. [జనవరి 7, 2027 కోసం ఏకాభిప్రాయ పొర అప్‌గ్రేడ్: ఆటోమేటిక్ అటెస్టర్ స్లాషింగ్‌లను తాత్కాలికంగా పాజ్ చేయడం](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _ఎథీరియం ఫౌండేషన్_
 
 - [క్వాంటం కంప్యూటర్ల కోసం ఎథీరియంను సిద్ధం చేయడం](/roadmap/security/quantum-resistance/)

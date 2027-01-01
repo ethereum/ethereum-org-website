@@ -45,7 +45,7 @@ Les deux font partie de la [feuille de route de sécurité d'Ethereum](/roadmap/
 
 ## Où puis-je suivre les travaux ? {#follow}
 
-La plupart des détenteurs n'ont aucune raison de déplacer des ETH à cause de l'informatique quantique aujourd'hui. Ne partagez jamais votre phrase de récupération avec quiconque proposant une mise à niveau, et [apprenez à repérer les arnaques](/security/scams/).
+La plupart des détenteurs n'ont aucune raison de déplacer des ETH à cause de l'informatique quantique aujourd'hui. Ne partagez jamais votre phrase de récupération avec quiconque propose une mise à niveau, et [apprenez à repérer les arnaques](/security/scams/).
 
 <Card size="lg" title="Suivre les travaux d'Ethereum sur la sécurité post-quantique et l'IA" description="Retrouvez les dernières recommandations pour votre rôle, le plan de mise en œuvre, les recherches et les réponses aux questions fréquentes sur pq.ethereum.org." ctaLabel="Trouver des recommandations pour votre situation" href="https://pq.ethereum.org/for-you/" />
 

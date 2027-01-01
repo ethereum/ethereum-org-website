@@ -31,7 +31,7 @@
   "page-roadmap-danksharding-title": "丹克分片",
   "page-roadmap-danksharding-description": "Danksharding 通过向以太坊区块添加数据“斑点”，使用户使用 L2 汇总的成本大大降低。",
   "page-roadmap-single-slot-finality-title": "单槽最终性",
-  "page-roadmap-single-slot-finality-description": "区块可以在几秒钟内已最终确定，而无需等待大约十五分钟。这对于应用来说更加方便，并且难以受到攻击。",
+  "page-roadmap-single-slot-finality-description": "区块可以在几秒钟内最终确定，而无需等待大约十五分钟。这对于应用来说更加方便，并且难以受到攻击。",
   "page-roadmap-account-abstraction-title": "账户抽象",
   "page-roadmap-account-abstraction-description": "账户抽象是一类在以太坊上原生支持智能合约钱包的升级，而无需使用复杂的中间件。",
   "page-roadmap-statelessness-title": "无状态",

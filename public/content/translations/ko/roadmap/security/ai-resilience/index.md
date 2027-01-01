@@ -119,7 +119,7 @@ AI 복원력은 [양자 안전 암호학으로의 전환](/roadmap/security/quan
 8. [이더리움의 포스트 양자 계획](https://pq.ethereum.org/plan/) - _이더리움 재단_
 9. [pqai27에 대한 초기 생각](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [포스트 양자 및 포스트 AI 타임라인에 대한 Ethlabs의 견해](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
-11. [All Core Devs Execution 회의 #252, 2026년 12월 29일](https://forkcast.org/calls/acde/252/) - _Forkcast_
+11. [All Core Devs Execution call #252, 29 December 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
 12. [2027년 1월 7일 합의 레이어 업그레이드: 자동 증명인 슬래싱 일시 중지](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _이더리움 재단_
 
 - [양자 컴퓨터에 대비하는 이더리움](/roadmap/security/quantum-resistance/)
