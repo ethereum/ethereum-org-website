@@ -2,9 +2,8 @@
 
 import dynamic from "next/dynamic"
 
-import Loading from "./loading"
-
-export default dynamic(() => import("./index"), {
-  ssr: false,
-  loading: Loading,
-})
+// A failed chunk must not reach the error page, which would replace the article
+export default dynamic(
+  () => import("./bars").catch(() => ({ default: () => null })),
+  { ssr: false }
+)
