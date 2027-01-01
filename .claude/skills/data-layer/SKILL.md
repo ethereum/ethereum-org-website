@@ -76,7 +76,7 @@ All transformations belong in the fetcher (`src/data-layer/fetchers/`).
 
 ### 2. KEYS is the single source of truth
 
-All task IDs are defined in `KEYS` in `storage.ts`. The getter in `index.ts` and the task tuple in `WEEKLY`/`DAILY`/`HOURLY` must use the same key.
+All task IDs are defined in `KEYS` in `storage.ts`. The getter in `index.ts` and the task tuple in `WEEKLY`/`DAILY`/`HOURLY` must use the same key. The exception is `GITHUB_CONTRIBUTORS_CACHE`, which `fetchGitHubContributors` reads and writes itself: no task, getter or mock file.
 
 ### 3. Expose via lib/data for caching
 

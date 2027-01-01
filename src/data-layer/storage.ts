@@ -11,6 +11,8 @@ export const KEYS = {
   APPS: "fetch-apps",
   COLLECTIBLES: "fetch-collectibles",
   GITHUB_CONTRIBUTORS: "fetch-github-contributors",
+  // Written and read only by fetchGitHubContributors: no task or getter
+  GITHUB_CONTRIBUTORS_CACHE: "fetch-github-contributors-cache",
   COMMUNITY_PICKS: "fetch-community-picks",
   DEVELOPER_TOOLS: "fetch-developer-tools",
   GFIS: "fetch-gfis",

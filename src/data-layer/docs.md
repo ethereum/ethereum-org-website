@@ -38,6 +38,8 @@ All transformations belong in the fetcher (`/fetchers`).
 
 All storage keys are defined in `KEYS` in `storage.ts`. The getter in `index.ts` and the task tuple in `DAILY`/`HOURLY` must use the same key.
 
+`GITHUB_CONTRIBUTORS_CACHE` is the exception: `fetchGitHubContributors` reads and writes it itself, so it has no task, getter or mock file.
+
 ### 3. Use `@/lib/data` for caching
 
 ```typescript
