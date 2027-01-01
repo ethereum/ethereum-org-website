@@ -2,6 +2,14 @@
 
 import { memo, type ReactNode, useId, useMemo } from "react"
 import { Check, Minus, X } from "lucide-react"
+import { Portal } from "@radix-ui/react-portal"
+
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 import { cn } from "@/lib/utils/cn"
 
@@ -17,7 +25,7 @@ import {
   ISO_SVG_CLASS,
   IsoDefs,
 } from "../anatomy"
-import { usePartState } from "../diagram-hover"
+import { useDiagramHover, usePartState } from "../diagram-hover"
 
 import {
   type RuleState,
@@ -185,6 +193,8 @@ function VendingMachineRig({
   className,
 }: VendingMachineRigProps) {
   const { state, dimmed } = usePartState(view.litPart)
+  const { hovered, setHovered } = useDiagramHover()
+  const rulesId = useId()
   const clipId = `vending-machine-openings-${useId()}`
 
   const part = (name: VendingMachinePart) => ({
@@ -452,7 +462,6 @@ function VendingMachineRig({
       </div>
 
       <div
-        aria-hidden
         {...part("rules")}
         className={cn(
           ISO_DIM_CLASS,
@@ -470,9 +479,32 @@ function VendingMachineRig({
             rulesState === "lit" ? "text-diagram-entity" : "text-body"
           )}
         >
-          {rulesTitle}
+          <TooltipProvider>
+            <Tooltip open={hovered === "rules"}>
+              <TooltipTrigger asChild>
+                <span
+                  tabIndex={0}
+                  aria-describedby={rulesId}
+                  onFocus={() => setHovered("rules")}
+                  onBlur={() => setHovered(null)}
+                  className="cursor-default rounded-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  {rulesTitle}
+                </span>
+              </TooltipTrigger>
+              {/* Never under the pointer's hit test, as in AnatomyLabels. */}
+              <Portal className="pointer-events-none">
+                <TooltipContent className="max-w-64 p-3">
+                  {definitions.rules}
+                </TooltipContent>
+              </Portal>
+            </Tooltip>
+          </TooltipProvider>
+          <span id={rulesId} className="sr-only">
+            {definitions.rules}
+          </span>
         </p>
-        <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+        <ul aria-hidden className="m-0 flex list-none flex-col gap-1.5 p-0">
           {rules.map(({ id, question }) => {
             const rule = view.rules[id]
             return (

@@ -314,6 +314,10 @@ function TokenVaultRig({
       ? (delayOf("assets") ?? 0) + FLOW_MS
       : 0
   const supplyDelay = (delayOf("shares") ?? 0) + FLOW_MS
+  // One-shot entrances: only on the step whose flow brings the piece in.
+  const minting = view.supply === "minted" && !!view.flows.shares
+  const requesting =
+    view.request === "pending" && !!(view.flows.assets || view.flows.shares)
   const { layout } = fig
   const slipState =
     view.request === "pending"
@@ -382,9 +386,14 @@ function TokenVaultRig({
           ))}
           {view.supply === "minted" && (
             <g
-              key={runKey}
-              className="animate-diagram-pop [transform-box:fill-box] motion-reduce:animate-none"
-              style={{ animationDelay: `${supplyDelay}ms` }}
+              key={minting ? runKey : "minted"}
+              className={cn(
+                minting &&
+                  "animate-diagram-pop [transform-box:fill-box] motion-reduce:animate-none"
+              )}
+              style={{
+                animationDelay: minting ? `${supplyDelay}ms` : undefined,
+              }}
             >
               <IsoSolid
                 box={fig.slabs[STACK_LAYERS]}
@@ -456,14 +465,13 @@ function TokenVaultRig({
                 }}
               >
                 <g
-                  key={view.request === "pending" ? runKey : "slip"}
+                  key={requesting ? runKey : "slip"}
                   className={cn(
-                    view.request === "pending" &&
+                    requesting &&
                       "animate-diagram-pop [transform-box:fill-box] motion-reduce:animate-none"
                   )}
                   style={{
-                    animationDelay:
-                      view.request === "pending" ? `${FLOW_MS}ms` : undefined,
+                    animationDelay: requesting ? `${FLOW_MS}ms` : undefined,
                   }}
                 >
                   <IsoSolid box={fig.slip} hue="entity" state={slipState} />

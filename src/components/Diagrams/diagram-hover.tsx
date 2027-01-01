@@ -65,12 +65,28 @@ const partAt = (target: EventTarget | null) =>
     : null
 
 /**
- * Pointer handlers for the element wrapping a drawing: a mouse or pen hover
- * follows the pointer; a tap selects a part until the next tap elsewhere.
+ * Ref and pointer handlers for the element wrapping a drawing: a mouse or pen
+ * hover follows the pointer; a tap selects a part until the next tap
+ * elsewhere, inside the drawing or out.
  */
 export function useHoverTargets() {
-  const { setHovered } = useDiagramHover()
+  const { hovered, setHovered } = useDiagramHover()
+  const ref = useRef<HTMLDivElement>(null)
+
+  // `pointerup`, not `pointerdown`: a scroll ends in `pointercancel`, so the
+  // definition stays open while the reader scrolls the page.
+  useEffect(() => {
+    if (hovered === null) return
+    const onPointerUp = (event: globalThis.PointerEvent) => {
+      if (event.target instanceof Node && !ref.current?.contains(event.target))
+        setHovered(null)
+    }
+    document.addEventListener("pointerup", onPointerUp)
+    return () => document.removeEventListener("pointerup", onPointerUp)
+  }, [hovered, setHovered])
+
   return {
+    ref,
     onPointerMove: (event: PointerEvent) => {
       if (event.pointerType !== "touch") setHovered(partAt(event.target))
     },
