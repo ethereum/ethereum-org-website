@@ -24,6 +24,7 @@ import { Section } from "@/components/ui/section"
 
 import { cn } from "@/lib/utils/cn"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
+import { formatDate } from "@/lib/utils/date"
 import { getMetadata } from "@/lib/utils/metadata"
 
 import consensusData from "@/data/consensus-bounty-hunters.json"
@@ -212,6 +213,10 @@ export default async function Page(props: { params: Promise<Params> }) {
     },
   ]
 
+  const pqMultiplierEnd = formatDate("2027-01-07", locale, {
+    timeZone: "UTC",
+  })
+
   const iconImageProps = (duotone?: boolean) => ({
     className: cn("w-[60px]", duotone && "dark:invert"),
     sizes: "60px",
@@ -222,9 +227,25 @@ export default async function Page(props: { params: Promise<Params> }) {
       <BugBountyJsonLD locale={locale} contributors={contributors} />
       <Alert variant="banner">
         <p>
-          {t.rich("glamsterdam-banner", {
+          {t.rich("scope-multiplier-banner", {
+            date: pqMultiplierEnd,
             a: (chunks) => (
-              <InlineLink href="#glamsterdam">{chunks}</InlineLink>
+              <InlineLink href="#post-quantum">{chunks}</InlineLink>
+            ),
+            xmssVrf: (chunks) => (
+              <InlineLink href="https://github.com/ethereum/eth-xmss-vrf">
+                {chunks}
+              </InlineLink>
+            ),
+            leanXmss: (chunks) => (
+              <InlineLink href="https://github.com/ethereum/lean-xmss-specs">
+                {chunks}
+              </InlineLink>
+            ),
+            sysAsm: (chunks) => (
+              <InlineLink href="https://github.com/ethereum/sys-asm/">
+                {chunks}
+              </InlineLink>
             ),
           })}
         </p>
@@ -273,6 +294,56 @@ export default async function Page(props: { params: Promise<Params> }) {
       />
 
       <MainArticle className="flow *:px-page! **:[:is(p,ul,ol)]:max-w-3xl">
+        <Section id="post-quantum">
+          <h2>{t("pq-title")}</h2>
+          <p>{t("pq-opening", { date: pqMultiplierEnd })}</p>
+          <h3>{t("pq-scope-title")}</h3>
+          <UnorderedList>
+            <ListItem>
+              {t.rich("pq-scope-lean-xmss", {
+                a: (chunks) => (
+                  <InlineLink href="https://github.com/ethereum/lean-xmss-specs">
+                    {chunks}
+                  </InlineLink>
+                ),
+              })}
+            </ListItem>
+            <ListItem>
+              {t.rich("pq-scope-xmss-vrf", {
+                a: (chunks) => (
+                  <InlineLink href="https://github.com/ethereum/eth-xmss-vrf">
+                    {chunks}
+                  </InlineLink>
+                ),
+              })}
+            </ListItem>
+            <ListItem>
+              {t.rich("pq-scope-contracts", {
+                eip: (chunks) => (
+                  <InlineLink href="https://eips.ethereum.org/EIPS/eip-8483">
+                    {chunks}
+                  </InlineLink>
+                ),
+                validators: (chunks) => (
+                  <InlineLink href="https://github.com/ethereum/sys-asm/tree/main/src/pq_validator_registrations">
+                    {chunks}
+                  </InlineLink>
+                ),
+                builders: (chunks) => (
+                  <InlineLink href="https://github.com/ethereum/sys-asm/tree/main/src/pq_builder_registrations">
+                    {chunks}
+                  </InlineLink>
+                ),
+              })}
+            </ListItem>
+          </UnorderedList>
+          <p>
+            {t.rich("pq-rules", {
+              a: (chunks) => <InlineLink href="#rules">{chunks}</InlineLink>,
+            })}
+          </p>
+        </Section>
+
         <Section id="glamsterdam">
           <h2>{t("glamsterdam-title")}</h2>
           <p>
@@ -298,7 +369,7 @@ export default async function Page(props: { params: Promise<Params> }) {
               <p>
                 {t.rich("glamsterdam-specs", {
                   a: (chunks) => (
-                    <InlineLink href="https://blog.ethereum.org/2026/09/17/glamsterdam-testnet-announcement#client-releases">
+                    <InlineLink href="https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#client-releases">
                       {chunks}
                     </InlineLink>
                   ),
@@ -442,6 +513,17 @@ export default async function Page(props: { params: Promise<Params> }) {
                       <InlineLink href="https://github.com/ethereum/consensus-specs/blob/master/specs/phase0/fast-confirmation.md">
                         {chunks}
                       </InlineLink>
+                    ),
+                  })}
+                </p>
+              </AlertContent>
+            </Alert>
+            <Alert variant="update" className="max-w-3xl">
+              <AlertContent>
+                <p>
+                  {t.rich("pq-in-scope", {
+                    a: (chunks) => (
+                      <InlineLink href="#post-quantum">{chunks}</InlineLink>
                     ),
                   })}
                 </p>
