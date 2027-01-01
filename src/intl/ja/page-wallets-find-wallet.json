@@ -37,7 +37,7 @@
   "page-find-wallet-sell-for-fiat": "法定通貨に換金",
   "page-find-wallet-sell-for-fiat-desc": "ウォレット内で直接暗号資産を法定通貨に換金する \n *注: 暗号資産の出金は地域によって異なる場合があります",
   "page-find-wallet-network-support": "ネットワークのサポート",
-  "page-find-wallet-notice-keystone": "Keystoneは2026年10月にセキュリティ侵害を報告しました。2026年10月20日以降にKeystoneデバイスを受け取った場合は、使用する前にKeystoneのサポートに正規品であることを確認してください。必ずKeystoneから直接購入してください。",
+  "page-find-wallet-notice-keystone": "Keystoneは2026年10月にセキュリティ侵害を報告しました。2026年10月20日以降に受け取った古いバッチのKeystoneは、Keystoneの正規品チェックを通過した場合でも偽造品である可能性があるため、使用する前にKeystoneのサポートに連絡してください。Keystoneはこれらのデバイスを交換するとしています。必ずKeystoneから直接購入してください。",
   "page-find-wallet-multisig": "マルチシグ",
   "page-find-wallet-multisig-desc": "トランザクションを承認するために複数の署名を必要とするウォレット",
   "page-find-wallet-social-recovery": "ソーシャル・リカバリー",

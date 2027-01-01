@@ -31,7 +31,7 @@
   "page-roadmap-danksharding-title": "ダンクシャーディング",
   "page-roadmap-danksharding-description": "ダンクシャーディングは、イーサリアムのブロックにデータの「ブロブ」を追加することで、ユーザーにとってレイヤー2 (L2) ロールアップをはるかに安価にします。",
   "page-roadmap-single-slot-finality-title": "シングル・スロット・ファイナリティ",
-  "page-roadmap-single-slot-finality-description": "15分待つ代わりに、同じスロット内でブロックが提案され、ファイナライズ済みになる可能性があります。これはアプリにとってより便利であり、攻撃を困難にします。",
+  "page-roadmap-single-slot-finality-description": "約15分待つ代わりに、数秒でブロックがファイナライズ済みになる可能性があります。これはアプリにとってより便利であり、攻撃を困難にします。",
   "page-roadmap-account-abstraction-title": "アカウント抽象化",
   "page-roadmap-account-abstraction-description": "アカウント抽象化は、複雑なミドルウェアを使用する代わりに、イーサリアム上でスマート・コントラクト・ウォレットをネイティブにサポートする一連のアップグレードです。",
   "page-roadmap-statelessness-title": "ステートレス性",
