@@ -36,6 +36,7 @@ import { Tag } from "@/components/ui/tag"
 
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getMetadata } from "@/lib/utils/metadata"
+import { numberFormat } from "@/lib/utils/numbers"
 import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
 
 import PageJsonLD from "./page-jsonld"
@@ -59,6 +60,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
 
   const t = await getTranslations("page-gas")
   const tCommunity = await getTranslations("page-community")
+  const nf = numberFormat(locale)
 
   const benefits = [
     {
@@ -279,25 +281,25 @@ const Page = async (props: { params: Promise<PageParams> }) => {
                     <TableCell>
                       {t("page-gas-table-item-1-transaction-type")}
                     </TableCell>
-                    <TableCell>21,000</TableCell>
+                    <TableCell>{nf.format(21000)}</TableCell>
                   </TableRow>
                   <TableRow>
                     <TableCell>
                       {t("page-gas-table-item-2-transaction-type")}
                     </TableCell>
-                    <TableCell>65,000</TableCell>
+                    <TableCell>{nf.format(65000)}</TableCell>
                   </TableRow>
                   <TableRow>
                     <TableCell>
                       {t("page-gas-table-item-3-transaction-type")}
                     </TableCell>
-                    <TableCell>84,904</TableCell>
+                    <TableCell>{nf.format(84904)}</TableCell>
                   </TableRow>
                   <TableRow>
                     <TableCell>
                       {t("page-gas-table-item-4-transaction-type")}
                     </TableCell>
-                    <TableCell>184,523</TableCell>
+                    <TableCell>{nf.format(184523)}</TableCell>
                   </TableRow>
                 </TableBody>
               </Table>

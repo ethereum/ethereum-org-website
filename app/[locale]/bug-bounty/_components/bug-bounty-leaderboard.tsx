@@ -1,11 +1,13 @@
 import { ExternalLink } from "lucide-react"
-import { getTranslations } from "next-intl/server"
+import { getLocale, getTranslations } from "next-intl/server"
 
 import Emoji from "@/components/Emoji"
 import { Avatar } from "@/components/ui/avatar"
 import { Flex } from "@/components/ui/flex"
 import { LinkBox, LinkOverlay } from "@/components/ui/link-box"
 import { List, ListItem } from "@/components/ui/list"
+
+import { numberFormat } from "@/lib/utils/numbers"
 
 import { GITHUB_URL, GITHUB_USERNAME_REGEX } from "@/lib/constants"
 
@@ -25,6 +27,7 @@ const BugBountyLeaderboard = async ({
   limit = 100,
 }: BugBountyLeaderboardProps) => {
   const t = await getTranslations("page-bug-bounty")
+  const nf = numberFormat(await getLocale())
 
   return (
     <List
@@ -60,7 +63,7 @@ const BugBountyLeaderboard = async ({
                 className="flex w-full items-center justify-between p-4 hover:bg-background-highlight hover:no-underline hover:shadow-primary"
                 key={idx}
               >
-                <div className="me-4 opacity-40">{idx + 1}</div>
+                <div className="me-4 opacity-40">{nf.format(idx + 1)}</div>
                 <Avatar
                   src={avatarImg}
                   name={avatarAlt}
@@ -91,7 +94,8 @@ const BugBountyLeaderboard = async ({
                   </LinkOverlay>
 
                   <div className="text-sm text-body-medium">
-                    {score} {t("page-upgrades-bug-bounty-leaderboard-points")}
+                    {nf.format(score)}{" "}
+                    {t("page-upgrades-bug-bounty-leaderboard-points")}
                   </div>
                 </Flex>
                 {emoji && <Emoji className="me-8 text-2xl" text={emoji} />}

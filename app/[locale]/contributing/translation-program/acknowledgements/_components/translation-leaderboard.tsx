@@ -1,6 +1,6 @@
 "use client"
 import { useState } from "react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 
 import Emoji from "@/components/Emoji"
 import { Image } from "@/components/Image"
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/buttons/Button"
 import { Flex } from "@/components/ui/flex"
 
 import { cn } from "@/lib/utils/cn"
+import { numberFormat } from "@/lib/utils/numbers"
 
 import type { TranslationLeaderboardRow } from "../utils"
 
@@ -118,6 +119,7 @@ const TranslationLeaderboard = ({
     updateFilterAmount(50)
   }
 
+  const nf = numberFormat(useLocale())
   const t = useTranslations(
     "page-contributing-translation-program-acknowledgements"
   )
@@ -199,7 +201,7 @@ const TranslationLeaderboard = ({
                     {emoji ? (
                       <Emoji className="me-4 text-[2rem]" text={emoji} />
                     ) : (
-                      <span className="opacity-40">{idx + 1}</span>
+                      <span className="opacity-40">{nf.format(idx + 1)}</span>
                     )}
                   </div>
                   <Flex className="me-8 flex-row items-center break-words">
@@ -220,7 +222,7 @@ const TranslationLeaderboard = ({
                     text=":writing:"
                     className="me-2 hidden text-2xl sm:block"
                   />
-                  {totalCosts}
+                  {nf.format(totalCosts)}
                 </Flex>
               </Flex>
             )

@@ -11,7 +11,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 
-import { formatSmallUSD } from "@/lib/utils/numbers"
+import { formatSmallUSD, numberFormat } from "@/lib/utils/numbers"
 
 interface GasTableLabels {
   transactionType: string
@@ -55,6 +55,8 @@ const GasTable = ({ labels, locale, initialData }: GasTableProps) => {
     return formatSmallUSD(costInUSD, locale)
   }
 
+  const nf = numberFormat(locale)
+
   return (
     <Table variant="highlight-first-column">
       <TableHeader>
@@ -68,21 +70,25 @@ const GasTable = ({ labels, locale, initialData }: GasTableProps) => {
         <TableRow>
           <TableCell>{labels.row1}</TableCell>
           <TableCell>{calculateCost(21000)}</TableCell>
-          <TableCell>21,000 gas</TableCell>
+          <TableCell>{nf.format(21000)} gas</TableCell>
         </TableRow>
         <TableRow>
           <TableCell>{labels.row2}</TableCell>
           <TableCell>
-            {calculateCost(125000)} - {calculateCost(150000)}
+            {calculateCost(100000)} - {calculateCost(150000)}
           </TableCell>
-          <TableCell>100,000 - 150,000 gas</TableCell>
+          <TableCell>
+            {nf.format(100000)} - {nf.format(150000)} gas
+          </TableCell>
         </TableRow>
         <TableRow>
           <TableCell>{labels.row3}</TableCell>
           <TableCell>
             {calculateCost(200000)} - {calculateCost(500000)}
           </TableCell>
-          <TableCell>200,000 - 500,000 gas</TableCell>
+          <TableCell>
+            {nf.format(200000)} - {nf.format(500000)} gas
+          </TableCell>
         </TableRow>
       </TableBody>
     </Table>
