@@ -5,6 +5,8 @@ import { cn } from "@/lib/utils/cn"
 
 import { Flex } from "../ui/flex"
 
+import { useHintAnimation } from "./Template"
+
 const MotionFlex = motion.create(Flex)
 
 type ClickAnimationProps = {
@@ -17,6 +19,7 @@ export const ClickAnimation = ({
   delay = 5000,
   children,
 }: ClickAnimationProps) => {
+  const isAnimated = useHintAnimation()
   const [visible, setVisible] = useState(false)
   useEffect(() => {
     const timeout = setTimeout(() => setVisible(true), delay)
@@ -43,8 +46,9 @@ export const ClickAnimation = ({
       data-testid="click-animation-el"
     >
       <MotionFlex
+        key={String(isAnimated)} // Remount, so a running infinite loop really ends
         className={cn("items-center", directionClass)}
-        animate={{ y }} // Slide up and down
+        animate={isAnimated ? { y } : undefined} // Slide up and down
         transition={transition}
       >
         <p className="m-0 text-xs lowercase italic">{children}</p>
@@ -54,7 +58,7 @@ export const ClickAnimation = ({
           viewBox="0 0 8 24"
           className="fill-current"
           initial={{ scaleY: 1, rotate }}
-          animate={{ scaleY: [1, 1.25, 1] }} // Arrow scales up and down
+          animate={isAnimated ? { scaleY: [1, 1.25, 1] } : undefined} // Arrow scales up and down
           transition={transition}
           height="1em"
           width="1em"
