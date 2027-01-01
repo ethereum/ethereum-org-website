@@ -58,14 +58,14 @@ summaryPoints:
 
 새로운 트리로 이동한다는 것은 이더리움의 기존 상태를 모두 변환하는 것을 의미합니다. [EIP-8347](https://eips.ethereum.org/EIPS/eip-8347)은 오프라인 마이그레이션을 제안합니다. 클라이언트는 완결된 앵커 블록의 상태를 새로운 트리로 변환한 다음, 블록 수준 액세스 목록([EIP-7928](https://eips.ethereum.org/EIPS/eip-7928))에 기록된 변경 사항을 재생하여 따라잡습니다. 이후 네트워크 업그레이드를 통해 상태 루트를 현재 트라이에서 이진 트리로 전환하게 됩니다.
 
-이 전환을 위해 예정된 네트워크 업그레이드는 없습니다. 상태 트리 제안은 [Hegotá 메타 EIP](https://eips.ethereum.org/EIPS/eip-8081)에 나열되어 있지 않습니다.
+이 전환을 위해 예정된 네트워크 업그레이드는 없습니다. 상태 트리 제안은 [헤고타 메타 EIP](https://eips.ethereum.org/EIPS/eip-8081)에 나열되어 있지 않습니다.
 
 ## 더 읽어보기 {#further-reading}
 
 - [EIP-8297: 분할된 이진 트리(Partitioned Binary Tree)](https://eips.ethereum.org/EIPS/eip-8297)
 - [EIP-8347: PBT로의 오프라인 상태 마이그레이션](https://eips.ethereum.org/EIPS/eip-8347)
 - [EIP-7864: 통합된 이진 트리를 사용하는 이더리움 상태](https://eips.ethereum.org/EIPS/eip-7864)
-- [Hegotá가 상태 로드맵에 미칠 수 있는 영향](https://ethresear.ch/t/how-hegota-can-influence-the-state-roadmap/25895)
+- [헤고타가 상태 로드맵에 미칠 수 있는 영향](https://ethresear.ch/t/how-hegota-can-influence-the-state-roadmap/25895)
 - [이더리움 상태의 미래](https://blog.ethereum.org/2025/12/16/future-of-state)
 - [EthCC[8]에서 기욤 발레(Guillaume Ballet)의 "원 완성하기: 이더리움에서 버클 트리에서 이진 트리로의 전환"](https://ethcc.io/archives/completing-the-circle-transitioning-from-verkle-to-binary-trees-in-ethereum)
 

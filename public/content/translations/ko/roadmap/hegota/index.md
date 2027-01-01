@@ -13,7 +13,7 @@ template: upgrade
 ## 수정된 계획 {#stages}
 
 1. **헤제 및 실행 계층 동반 업그레이드**: 검증자와 블록 빌더가 [포스트 양자 키를 등록](#heze)할 수 있도록 합니다. 동반 포크의 이름은 아직 정해지지 않았습니다. 메인넷 날짜는 정해지지 않았습니다. [Forkcast](https://forkcast.org/upgrade/heze/)는 결정된 사항이 아닌 작업 예상치로 2027년 1분기를 예상하고 있습니다.
-2. **이자르(Izar)**: PQ Orbit이라는 임시 설계를 통해 [검증자를 포스트 양자 서명으로 전환](/roadmap/security/quantum-resistance/#timeline)합니다. 합의 레이어만 변경될 가능성이 높습니다. 메인넷 날짜는 정해지지 않았습니다. [Forkcast](https://forkcast.org/upgrade/izar/) 역시 헤제 이후인 2027년 1분기를 작업 예상치로 예상하고 있습니다.
+2. **이자르**: PQ Orbit이라는 임시 설계를 통해 [검증자를 포스트 양자 서명으로 전환](/roadmap/security/quantum-resistance/#timeline)합니다. 합의 레이어만 변경될 가능성이 높습니다. 메인넷 날짜는 정해지지 않았습니다. [Forkcast](https://forkcast.org/upgrade/izar/) 역시 헤제 이후인 2027년 1분기를 작업 예상치로 예상하고 있습니다.
 3. **보고타**: [프레임 트랜잭션](#frame-transactions) 및 관련 계정 변경 사항을 실행 계층에 도입합니다. 12월 29일 회의에서 코어 개발자들은 2027년 1분기 말 또는 2분기 초를 작업 목표로 유지했습니다. 이는 확정된 날짜가 아닙니다. 이에 상응하는 합의 레이어 업그레이드가 예상되지만, 이름과 내용은 아직 확정되지 않았습니다.
 
 ## 헤제 및 동반 업그레이드에 계획된 변경 사항 {#heze}
@@ -33,7 +33,7 @@ template: upgrade
 
 `0x01` 또는 `0x02` 인출 자격 증명을 가진 검증자는 등록할 수 있습니다. 여전히 `0x00` 자격 증명을 가진 검증자는 먼저 실행 인출 자격 증명으로 전환해야 합니다.
 
-등록하지 않은 검증자에게 일어나는 일은 헤제가 아닌 이자르(Izar)에서 결정됩니다. [현재 이자르 초안(EIP-8558)](https://eips.ethereum.org/EIPS/eip-8558)은 완결된 등록이 있거나 다른 검증자로의 유효한 통합이 있는 경우에만 검증자를 활성 상태로 유지합니다. 다른 검증자들은 종료됩니다. `0x00` 자격 증명을 가진 종료된 검증자는 인출 주소가 없으므로 자금이 잠긴 상태로 유지됩니다. 등록 마감일과 지연 등록에 대한 규칙은 아직 열려 있습니다.
+등록하지 않은 검증자에게 일어나는 일은 헤제가 아닌 이자르에서 결정됩니다. [현재 이자르 초안(EIP-8558)](https://eips.ethereum.org/EIPS/eip-8558)은 완결된 등록이 있거나 다른 검증자로의 유효한 통합이 있는 경우에만 검증자를 활성 상태로 유지합니다. 다른 검증자들은 종료됩니다. `0x00` 자격 증명을 가진 종료된 검증자는 인출 주소가 없으므로 자금이 잠긴 상태로 유지됩니다. 등록 마감일과 지연 등록에 대한 규칙은 아직 열려 있습니다.
 
 등록은 아직 시작되지 않았습니다. [검증자를 위한 공지를 확인하세요](/staking/#validator-notice).
 
@@ -81,7 +81,7 @@ template: upgrade
 
 - [모든 코어 개발자 실행(All Core Devs Execution) 회의 #252](https://forkcast.org/calls/acde/252/) — 업그레이드를 분리하기로 한 2026년 12월 29일 결정
 - [EIP-8483 기술 사양](https://eips.ethereum.org/EIPS/eip-8483) — 포스트 양자 자료 등록
-- [EIP-8558 기술 사양](https://eips.ethereum.org/EIPS/eip-8558) — 이자르(Izar)의 초안 설계인 PQ Orbit
+- [EIP-8558 기술 사양](https://eips.ethereum.org/EIPS/eip-8558) — 이자르의 초안 설계인 PQ Orbit
 - [EIP-8141 기술 사양](https://eips.ethereum.org/EIPS/eip-8141) — 프레임 트랜잭션
 - Forkcast: [헤제](https://forkcast.org/upgrade/heze/), [이자르](https://forkcast.org/upgrade/izar/) 및 [보고타](https://forkcast.org/upgrade/bogota/) — 각 업그레이드에 대한 제안 및 테스트 마일스톤
 - [헤고타 메타 EIP(EIP-8081)](https://eips.ethereum.org/EIPS/eip-8081) — 원래 결합된 업그레이드의 범위

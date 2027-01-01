@@ -36,7 +36,7 @@ Ethereum, risk altındaki kısımları hash fonksiyonlarına dayalı yöntemlerl
 
 ### Hesapları korumak {#protecting-accounts}
 
-Planlanan bir yükseltme, cüzdanların kuantum dirençli olanlar da dahil olmak üzere yeni imza türleri eklemesine izin verecektir. Amaçlardan biri, insanların her token'ı yeni bir adrese taşımak yerine mevcut bir hesabı korumalarına ve nasıl güvence altına alındığını değiştirmelerine izin vermektir. Destek, cüzdanlar ve hesap türleri arasında değişiklik gösterecektir. Yeni bir imza türü eklemek tek başına yeterli değildir: hesabın orijinal anahtarının da yenisini atlayamaması için emekliye ayrılması gerekir. [Bogotá yükseltmesi için planlanan](/roadmap/hegota/#other-scheduled-changes) değişiklikler bunu mümkün kılmak üzere tasarlanmıştır. DeFi protokolleri ve köprüler gibi bazı uygulamaların da kendi güvenlik güncellemelerine ihtiyacı olabilir.
+Planlanan bir yükseltme, cüzdanların kuantum dirençli olanlar da dahil olmak üzere yeni imza türleri eklemesine izin verecektir. Amaçlardan biri, insanların her token'ı yeni bir adrese taşımak yerine mevcut bir hesabı korumalarına ve nasıl güvence altına alındığını değiştirmelerine izin vermektir. Destek, cüzdanlar ve hesap türleri arasında değişiklik gösterecektir. Yeni bir imza türü eklemek tek başına yeterli değildir: hesabın orijinal anahtarının da yenisini atlayamaması için emekliye ayrılması gerekir. [Bogota yükseltmesi için planlanan](/roadmap/hegota/#other-scheduled-changes) değişiklikler bunu mümkün kılmak üzere tasarlanmıştır. DeFi protokolleri ve köprüler gibi bazı uygulamaların da kendi güvenlik güncellemelerine ihtiyacı olabilir.
 
 ### Ağı korumak {#protecting-the-network}
 
@@ -62,7 +62,7 @@ Glamsterdam'dan sonraki yükseltmelerin kesinleşmiş tarihleri yoktur. Forkcast
   - Doğrulayıcılar, tek bir kanıtta birleştirilmeyen hash tabanlı leanXMSS imzalarıyla imzalarlar. Blokları yönetilebilir tutmak için, her [dönemde](/glossary/#epoch) yalnızca en büyük doğrulayıcılar ve geri kalanların dönüşümlü bir örneği oy kullanır.
   - Günümüzün doğrulayıcı anahtarları (BLS) kapatılır. Aktif kalabilmek için bir doğrulayıcının kesinleşmiş bir anahtar kaydına veya başka bir doğrulayıcıya geçerli bir birleştirmeye (consolidation) ihtiyacı vardır. Diğerleri çıkarılır. Kayıt için son tarih ve geç kayıt kuralları henüz netleşmedi.
   - Bugün hafif istemcilerin güvendiği senkronizasyon komitesi kaldırılır. Yerine neyin geçeceğine karar verilmemiştir.
-- **Bogotá (çalışma hedefi: 2027'nin ilk çeyreğinin sonu veya ikinci çeyreğinin başı)**: Çerçeve (frame) işlemleri ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), hesapların kuantum dirençli imzalara geçiş yapmasına olanak tanır. Hesaplar otomatik olarak taşınmaz ve cüzdanların önce destek eklemesi gerekir. Çekirdek geliştiriciler bu hedefi 29 Aralık çağrısında korudular, ancak bu kesinleşmiş bir tarih değildir.
+- **Bogota (çalışma hedefi: 2027'nin ilk çeyreğinin sonu veya ikinci çeyreğinin başı)**: Çerçeve (frame) işlemleri ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)), hesapların kuantum dirençli imzalara geçiş yapmasına olanak tanır. Hesaplar otomatik olarak taşınmaz ve cüzdanların önce destek eklemesi gerekir. Çekirdek geliştiriciler bu hedefi 29 Aralık çağrısında korudular, ancak bu kesinleşmiş bir tarih değildir.
 
 Bazı çalışmalar henüz bir yükseltmeye atanmamıştır:
 
@@ -89,9 +89,9 @@ Post-kuantum anahtar kaydı henüz yayında değil, bu nedenle bugün kaydedilec
 
 ### Ethereum üzerinde geliştirme yapıyorsanız {#developers}
 
-- `ecrecover`, izinler (permits) ve özel doğrulayıcılar dahil olmak üzere **sözleşmelerinizin imzaları doğruladığı her yeri denetleyin**. Bogotá için planlanan [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151), `ecrecover`'ın taşınan hesaplara nasıl davrandığını ve maliyetini değiştirir, bu nedenle sabit bir 3.000 gaz iletmeyin. Ayrı olarak incelemeniz gereken özel imza doğrulayıcılarını kapsamaz.
+- `ecrecover`, izinler (permits) ve özel doğrulayıcılar dahil olmak üzere **sözleşmelerinizin imzaları doğruladığı her yeri denetleyin**. Bogota için planlanan [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151), `ecrecover`'ın taşınan hesaplara nasıl davrandığını ve maliyetini değiştirir, bu nedenle sabit bir 3.000 gaz iletmeyin. Ayrı olarak incelemeniz gereken özel imza doğrulayıcılarını kapsamaz.
 - Taşınan hesaplara karşı **token izinlerini (EIP-2612) ve transfer yetkilendirmelerini (EIP-3009) test edin**.
-- **Sözleşmeleriniz `SELFDESTRUCT` kullanıyorsa**, [Bogotá için planlanan kuralı](/roadmap/hegota/#selfdestruct) kontrol edin. EIP-8141 taslağına göre, bir çerçeve işlemi gönderen ve kendini yok eden bir hesap, bakiyesi hala transfer edilirken nonce, kod ve depolamasını koruyacaktır. Diğer kullanımlar bugün olduğu gibi çalışmaya devam edecektir.
+- **Sözleşmeleriniz `SELFDESTRUCT` kullanıyorsa**, [Bogota için planlanan kuralı](/roadmap/hegota/#selfdestruct) kontrol edin. EIP-8141 taslağına göre, bir çerçeve işlemi gönderen ve kendini yok eden bir hesap, bakiyesi hala transfer edilirken nonce, kod ve depolamasını koruyacaktır. Diğer kullanımlar bugün olduğu gibi çalışmaya devam edecektir.
 
 [Geliştiriciler ve altyapı ekipleri için tam kılavuz](https://pq.ethereum.org/for-you/)
 

@@ -35,7 +35,7 @@ Tangu 2021, masasisho kwenye **tabaka la utekelezaji** yanapewa majina kulingana
 | Prague         | 2018              | IV            | 7 Mei 2025  |
 | Osaka          | 2019              | V             | 3 Des 2025  |
 | **Amsterdam**  | 2022              | Devconnect    | Bado - Inayofuata   |
-| _Bogotá_       | 2022              | VI            | Bado          |
+| _Bogota_       | 2022              | VI            | Bado          |
 | _Istanbul_     | 2023              | Devconnect    | Bado          |
 | _Bangkok_      | 2024              | VII           | Bado          |
 | _Buenos Aires_ | 2025              | Devconnect    | Bado          |
@@ -69,9 +69,9 @@ Masasisho ya utekelezaji na mwafaka awali yalizinduliwa kwa nyakati tofauti, lak
 | Prague            | Electra           | "Pectra"      |
 | Osaka             | Fulu              | "Fusaka"      |
 | Amsterdam         | Gloas             | "Glamsterdam" |
-| Bogotá            | Heze              | "Hegotá" (mpango wa awali) |
+| Bogota            | Heze              | "Hegotá" (mpango wa awali) |
 
-Bogotá na Heze awali zilipangwa kuanzishwa pamoja kama "Hegotá". Mnamo Desemba 29, 2026, wasanidi wakuu [walizitenganisha](/roadmap/hegota/#stages). Heze sasa imepangwa na mshirika wa tabaka la utekelezaji ambaye bado hana jina, ikifuatiwa na Izar. Bogotá inakuja baadaye.
+Bogota na Heze awali zilipangwa kuanzishwa pamoja kama "Hegotá". Mnamo Desemba 29, 2026, wasanidi wakuu [walizitenganisha](/roadmap/hegota/#stages). Heze sasa imepangwa na mshirika wa tabaka la utekelezaji ambaye bado hana jina, ikifuatiwa na Izar. Bogota inakuja baadaye.
 
 </ExpandableCard>
 

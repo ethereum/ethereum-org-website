@@ -96,7 +96,7 @@ WETH हे सर्वात स्वच्छ उदाहरण आहे. 
 - [पोस्ट-मॉर्टम: मे 2023 मुख्यनेट अंतिमत्व](https://medium.com/offchainlabs/post-mortem-report-ethereum-mainnet-finality-05-11-2023-95e271dfd8b2)
 - [mevwatch.info](https://www.mevwatch.info/)
 - [The Block: OFAC-अनुरूप ब्लॉक्स 27% पर्यंत घसरले](https://www.theblock.co/post/230179/ethereums-ofac-compliant-blocks-fall-to-27-marking-a-drop-in-protocol-level-censorship)
-- [Hegotá हेडलायनर प्रस्ताव: FOCIL (EIP-7805)](https://ethereum-magicians.org/t/hegota-headliner-proposal-focil-eip-7805/27604)
+- [हेगोटा हेडलायनर प्रस्ताव: FOCIL (EIP-7805)](https://ethereum-magicians.org/t/hegota-headliner-proposal-focil-eip-7805/27604)
 - [EIP-7805: फोर्क-चॉईस एन्फोर्स्ड इन्क्लूजन लिस्ट्स (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)
 - [EIP-8004: ऑनचेन एजंट ओळख](https://eips.ethereum.org/EIPS/eip-8004)
 - [coinbase/x402 GitHub](https://github.com/coinbase/x402)

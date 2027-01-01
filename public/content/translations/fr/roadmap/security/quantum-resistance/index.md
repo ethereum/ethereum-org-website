@@ -36,7 +36,7 @@ Ethereum prévoit de remplacer les parties à risque par des méthodes basées s
 
 ### Protéger les comptes {#protecting-accounts}
 
-Une mise à niveau prévue permettra aux portefeuilles d'ajouter de nouveaux types de signatures, y compris celles résistantes aux ordinateurs quantiques. L'un des objectifs est de permettre aux personnes de conserver un compte existant et de changer la façon dont il est sécurisé, au lieu de déplacer chaque jeton vers une nouvelle adresse. La prise en charge variera selon les portefeuilles et les types de comptes. L'ajout d'un nouveau type de signature ne suffit pas à lui seul : la clé d'origine du compte doit également être retirée afin qu'elle ne puisse pas contourner la nouvelle. Les changements [prévus pour la mise à niveau Bogotá](/roadmap/hegota/#other-scheduled-changes) sont conçus pour rendre cela possible. Certaines applications, telles que les protocoles DeFi et les ponts, pourraient également avoir besoin de leurs propres mises à jour de sécurité.
+Une mise à niveau prévue permettra aux portefeuilles d'ajouter de nouveaux types de signatures, y compris celles résistantes aux ordinateurs quantiques. L'un des objectifs est de permettre aux personnes de conserver un compte existant et de changer la façon dont il est sécurisé, au lieu de déplacer chaque jeton vers une nouvelle adresse. La prise en charge variera selon les portefeuilles et les types de comptes. L'ajout d'un nouveau type de signature ne suffit pas à lui seul : la clé d'origine du compte doit également être retirée afin qu'elle ne puisse pas contourner la nouvelle. Les changements [prévus pour la mise à niveau Bogota](/roadmap/hegota/#other-scheduled-changes) sont conçus pour rendre cela possible. Certaines applications, telles que les protocoles DeFi et les ponts, pourraient également avoir besoin de leurs propres mises à jour de sécurité.
 
 ### Protéger le réseau {#protecting-the-network}
 
@@ -62,7 +62,7 @@ Les mises à niveau après Glamsterdam n'ont pas de dates confirmées. Forkcast 
   - Les validateurs signent avec des signatures leanXMSS basées sur des hash, qui ne sont pas combinées en une seule preuve. Pour que les blocs restent gérables, seuls les plus grands validateurs et un échantillon rotatif des autres votent à chaque [époque](/glossary/#epoch).
   - Les clés de validateurs actuelles (BLS) sont désactivées. Pour rester actif, un validateur a besoin d'un enregistrement de clé finalisé ou d'une consolidation valide vers un autre validateur. Les autres sont retirés. La date limite d'enregistrement et les règles pour les enregistrements tardifs sont encore ouvertes.
   - Le comité de synchronisation, sur lequel s'appuient les clients légers aujourd'hui, est supprimé. Son remplacement n'a pas été décidé.
-- **Bogotá (objectif de travail : fin du premier trimestre ou début du deuxième trimestre 2027)** : Les transactions de trame ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)) permettent aux comptes d'opter pour des signatures résistantes aux ordinateurs quantiques. Les comptes ne sont pas déplacés automatiquement, et les portefeuilles doivent d'abord ajouter la prise en charge. Les développeurs principaux ont maintenu cet objectif lors de l'appel du 29 décembre, mais ce n'est pas une date confirmée.
+- **Bogota (objectif de travail : fin du premier trimestre ou début du deuxième trimestre 2027)** : Les transactions de trame ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)) permettent aux comptes d'opter pour des signatures résistantes aux ordinateurs quantiques. Les comptes ne sont pas déplacés automatiquement, et les portefeuilles doivent d'abord ajouter la prise en charge. Les développeurs principaux ont maintenu cet objectif lors de l'appel du 29 décembre, mais ce n'est pas une date confirmée.
 
 Certains travaux ne sont pas encore assignés à une mise à niveau :
 
@@ -89,9 +89,9 @@ L'enregistrement des clés post-quantiques n'est pas encore en ligne, il n'y a d
 
 ### Si vous développez sur Ethereum {#developers}
 
-- **Auditez chaque endroit où vos contrats vérifient des signatures**, y compris `ecrecover`, les autorisations (permits) et les vérificateurs personnalisés. L'[EIP-8151](https://eips.ethereum.org/EIPS/eip-8151), prévu pour Bogotá, modifie la façon dont `ecrecover` traite les comptes migrés et ce que cela coûte, alors ne transférez pas un montant fixe de 3 000 gaz. Il ne couvre pas les vérificateurs de signatures personnalisés, que vous devez examiner séparément.
+- **Auditez chaque endroit où vos contrats vérifient des signatures**, y compris `ecrecover`, les autorisations (permits) et les vérificateurs personnalisés. L'[EIP-8151](https://eips.ethereum.org/EIPS/eip-8151), prévu pour Bogota, modifie la façon dont `ecrecover` traite les comptes migrés et ce que cela coûte, alors ne transférez pas un montant fixe de 3 000 gaz. Il ne couvre pas les vérificateurs de signatures personnalisés, que vous devez examiner séparément.
 - **Testez les autorisations de jetons (EIP-2612) et les autorisations de transfert (EIP-3009)** par rapport aux comptes migrés.
-- **Si vos contrats utilisent `SELFDESTRUCT`**, vérifiez la [règle prévue pour Bogotá](/roadmap/hegota/#selfdestruct). Selon le brouillon de l'EIP-8141, un compte qui envoie une transaction de trame et se détruit conserverait son nonce, son code et son stockage, tandis que son solde est toujours transféré. Les autres utilisations continueraient de fonctionner comme elles le font aujourd'hui.
+- **Si vos contrats utilisent `SELFDESTRUCT`**, vérifiez la [règle prévue pour Bogota](/roadmap/hegota/#selfdestruct). Selon le brouillon de l'EIP-8141, un compte qui envoie une transaction de trame et se détruit conserverait son nonce, son code et son stockage, tandis que son solde est toujours transféré. Les autres utilisations continueraient de fonctionner comme elles le font aujourd'hui.
 
 [Guide complet pour les développeurs et les équipes d'infrastructure](https://pq.ethereum.org/for-you/)
 

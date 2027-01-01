@@ -58,14 +58,14 @@ summaryPoints:
 
 కొత్త ట్రీకి మారడం అంటే ఎథీరియం యొక్క ప్రస్తుత స్థితి అంతటినీ మార్చడం. [EIP-8347](https://eips.ethereum.org/EIPS/eip-8347) ఆఫ్‌లైన్ వలసను ప్రతిపాదిస్తుంది: క్లయింట్‌లు ఖరారైన యాంకర్ బ్లాక్ వద్ద స్థితిని కొత్త ట్రీగా మారుస్తాయి, ఆపై బ్లాక్-స్థాయి యాక్సెస్ జాబితాలలో ([EIP-7928](https://eips.ethereum.org/EIPS/eip-7928)) రికార్డ్ చేయబడిన మార్పులను రీప్లే చేయడం ద్వారా క్యాచ్ అప్ అవుతాయి. తదుపరి నెట్‌వర్క్ అప్‌గ్రేడ్ అప్పుడు స్థితి రూట్‌ను ప్రస్తుత ట్రై నుండి బైనరీ ట్రీకి మారుస్తుంది.
 
-ఈ మార్పు కోసం ఎలాంటి నెట్‌వర్క్ అప్‌గ్రేడ్ షెడ్యూల్ చేయబడలేదు. స్థితి-ట్రీ ప్రతిపాదన [Hegotá meta EIP](https://eips.ethereum.org/EIPS/eip-8081) లో జాబితా చేయబడలేదు.
+ఈ మార్పు కోసం ఎలాంటి నెట్‌వర్క్ అప్‌గ్రేడ్ షెడ్యూల్ చేయబడలేదు. స్థితి-ట్రీ ప్రతిపాదన [హెగోటా meta EIP](https://eips.ethereum.org/EIPS/eip-8081) లో జాబితా చేయబడలేదు.
 
 ## మరింత చదవడానికి {#further-reading}
 
 - [EIP-8297: విభజించబడిన బైనరీ ట్రీ](https://eips.ethereum.org/EIPS/eip-8297)
 - [EIP-8347: PBTకి ఆఫ్‌లైన్ స్థితి వలస](https://eips.ethereum.org/EIPS/eip-8347)
 - [EIP-7864: ఏకీకృత బైనరీ ట్రీని ఉపయోగించి ఎథీరియం స్థితి](https://eips.ethereum.org/EIPS/eip-7864)
-- [Hegotá స్థితి రోడ్‌మ్యాప్‌ను ఎలా ప్రభావితం చేయగలదు](https://ethresear.ch/t/how-hegota-can-influence-the-state-roadmap/25895)
+- [హెగోటా స్థితి రోడ్‌మ్యాప్‌ను ఎలా ప్రభావితం చేయగలదు](https://ethresear.ch/t/how-hegota-can-influence-the-state-roadmap/25895)
 - [ఎథీరియం యొక్క స్థితి యొక్క భవిష్యత్తు](https://blog.ethereum.org/2025/12/16/future-of-state)
 - [EthCC[8] వద్ద గిలౌమ్ బ్యాలెట్ ద్వారా "వృత్తాన్ని పూర్తి చేయడం: ఎథీరియంలో వెర్కిల్ నుండి బైనరీ ట్రీస్‌కు మారడం"](https://ethcc.io/archives/completing-the-circle-transitioning-from-verkle-to-binary-trees-in-ethereum)
 

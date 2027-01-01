@@ -58,14 +58,14 @@ summaryPoints:
 
 புதிய மரத்திற்கு மாறுவது என்பது எத்திரியத்தின் தற்போதைய நிலை அனைத்தையும் மாற்றுவதாகும். [EIP-8347](https://eips.ethereum.org/EIPS/eip-8347) ஆஃப்லைன் இடம்பெயர்வை முன்மொழிகிறது: கிளையண்டுகள் இறுதியாக்கப்பட்ட ஆங்கர் தொகுதியில் உள்ள நிலையைப் புதிய மரமாக மாற்றுகின்றன, பின்னர் தொகுதி அளவிலான அணுகல் பட்டியல்களில் ([EIP-7928](https://eips.ethereum.org/EIPS/eip-7928)) பதிவுசெய்யப்பட்ட மாற்றங்களை மீண்டும் இயக்குவதன் மூலம் தொடர்கின்றன. பின்னர் ஒரு பிணைய மேம்படுத்தல் நிலை ரூட்டை தற்போதைய ட்ரையிலிருந்து இரும மரத்திற்கு மாற்றும்.
 
-இந்த மாற்றத்திற்கு எந்தப் பிணைய மேம்படுத்தலும் திட்டமிடப்படவில்லை. நிலை-மர முன்மொழிவு [Hegotá meta EIP](https://eips.ethereum.org/EIPS/eip-8081) இல் பட்டியலிடப்படவில்லை.
+இந்த மாற்றத்திற்கு எந்தப் பிணைய மேம்படுத்தலும் திட்டமிடப்படவில்லை. நிலை-மர முன்மொழிவு [ஹெகோடா meta EIP](https://eips.ethereum.org/EIPS/eip-8081) இல் பட்டியலிடப்படவில்லை.
 
 ## மேலும் படிக்க {#further-reading}
 
 - [EIP-8297: பிரிக்கப்பட்ட இரும மரம்](https://eips.ethereum.org/EIPS/eip-8297)
 - [EIP-8347: PBT க்கான ஆஃப்லைன் நிலை இடம்பெயர்வு](https://eips.ethereum.org/EIPS/eip-8347)
 - [EIP-7864: ஒருங்கிணைந்த இரும மரத்தைப் பயன்படுத்தும் எத்திரியம் நிலை](https://eips.ethereum.org/EIPS/eip-7864)
-- [Hegotá நிலை வழிகாட்டியை எவ்வாறு பாதிக்கலாம்](https://ethresear.ch/t/how-hegota-can-influence-the-state-roadmap/25895)
+- [ஹெகோடா நிலை வழிகாட்டியை எவ்வாறு பாதிக்கலாம்](https://ethresear.ch/t/how-hegota-can-influence-the-state-roadmap/25895)
 - [எத்திரியத்தின் நிலையின் எதிர்காலம்](https://blog.ethereum.org/2025/12/16/future-of-state)
 - [EthCC[8] இல் கில்லூம் பாலே (Guillaume Ballet) வழங்கிய "வட்டத்தை நிறைவு செய்தல்: எத்திரியத்தில் வெர்கிளிலிருந்து இரும மரங்களுக்கு மாறுதல்"](https://ethcc.io/archives/completing-the-circle-transitioning-from-verkle-to-binary-trees-in-ethereum)
 

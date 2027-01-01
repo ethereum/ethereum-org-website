@@ -35,7 +35,7 @@ Depuis 2021, les mises à jour de la **couche d'exécution** sont nommées d'apr
 | Prague         | 2018              | IV            | 7 mai 2025   |
 | Osaka          | 2019              | V             | 3 déc. 2025  |
 | **Amsterdam**  | 2022              | Devconnect    | À déterminer - Suivante |
-| _Bogotá_       | 2022              | VI            | À déterminer |
+| _Bogota_       | 2022              | VI            | À déterminer |
 | _Istanbul_     | 2023              | Devconnect    | À déterminer |
 | _Bangkok_      | 2024              | VII           | À déterminer |
 | _Buenos Aires_ | 2025              | Devconnect    | À déterminer |
@@ -69,9 +69,9 @@ Les mises à jour d'exécution et de consensus ont d'abord été déployées à 
 | Prague            | Electra           | « Pectra »    |
 | Osaka             | Fulu              | « Fusaka »    |
 | Amsterdam         | Gloas             | « Glamsterdam » |
-| Bogotá            | Heze              | « Hegotá » (plan initial) |
+| Bogota            | Heze              | « Hegotá » (plan initial) |
 
-Bogotá et Heze devaient initialement être activées ensemble sous le nom de « Hegotá ». Le 29 décembre 2026, les développeurs principaux [les ont séparées](/roadmap/hegota/#stages). Heze est désormais prévue avec une mise à jour d'accompagnement sur la couche d'exécution qui n'a pas encore de nom, suivie d'Izar. Bogotá viendra plus tard.
+Bogota et Heze devaient initialement être activées ensemble sous le nom de « Hegotá ». Le 29 décembre 2026, les développeurs principaux [les ont séparées](/roadmap/hegota/#stages). Heze est désormais prévue avec une mise à jour d'accompagnement sur la couche d'exécution qui n'a pas encore de nom, suivie d'Izar. Bogota viendra plus tard.
 
 </ExpandableCard>
 

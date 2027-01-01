@@ -83,7 +83,7 @@ authors: ["निक्सो"]
 
 ## 2025 {#2025}
 
-### फोलू-ओसाका ("फुसाका") {#fusaka}
+### फुलु-ओसाका ("फुसाका") {#fusaka}
 
 <NetworkUpgradeSummary name="fusaka" />
 

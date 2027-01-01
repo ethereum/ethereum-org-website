@@ -13,7 +13,7 @@ A atualização Glamsterdam é apenas um único passo nos objetivos de desenvolv
 </AlertContent>
 </Alert>
 
-A próxima atualização Glamsterdam do [Ethereum](/) foi projetada para abrir caminho para a próxima geração de escalabilidade. Glamsterdam recebe esse nome a partir da combinação de "Amsterdam" (atualização da camada de execução, nomeada em homenagem a um local anterior da Devconnect) e "Gloas" (atualização da camada de consenso, nomeada em homenagem a uma estrela).
+A próxima atualização Glamsterdam do [Ethereum](/) foi projetada para abrir caminho para a próxima geração de escalabilidade. Glamsterdam recebe esse nome a partir da combinação de "Amsterdã" (atualização da camada de execução, nomeada em homenagem a um local anterior da Devconnect) e "Gloas" (atualização da camada de consenso, nomeada em homenagem a uma estrela).
 
 Glamsterdam está ativa na rede de teste Sepolia (desde 6 de outubro de 2026) e na [rede de teste Hoodi](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) (desde 15 de dezembro de 2026). **A ativação na Mainnet está programada para 26 de janeiro de 2027 às 14:40:23 UTC** (época 505.600). Acompanhe a [linha do tempo do Glamsterdam no Forkcast](https://forkcast.org/upgrade/glamsterdam) para ver o progresso.
 

@@ -96,7 +96,7 @@ Tornado Cash는 입금과 인출 사이의 온체인 연결을 끊는 프라이�
 - [사후 분석: 2023년 5월 메인넷 완결성](https://medium.com/offchainlabs/post-mortem-report-ethereum-mainnet-finality-05-11-2023-95e271dfd8b2)
 - [mevwatch.info](https://www.mevwatch.info/)
 - [The Block: OFAC 준수 블록 27%로 하락](https://www.theblock.co/post/230179/ethereums-ofac-compliant-blocks-fall-to-27-marking-a-drop-in-protocol-level-censorship)
-- [Hegotá 헤드라이너 제안: FOCIL (EIP-7805)](https://ethereum-magicians.org/t/hegota-headliner-proposal-focil-eip-7805/27604)
+- [헤고타 헤드라이너 제안: FOCIL (EIP-7805)](https://ethereum-magicians.org/t/hegota-headliner-proposal-focil-eip-7805/27604)
 - [EIP-7805: 포크 선택 강제 포함 목록 (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)
 - [EIP-8004: 온체인 에이전트 신원](https://eips.ethereum.org/EIPS/eip-8004)
 - [coinbase/x402 GitHub](https://github.com/coinbase/x402)

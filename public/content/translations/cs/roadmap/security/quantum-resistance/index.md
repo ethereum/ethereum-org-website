@@ -36,7 +36,7 @@ Ethereum plánuje nahradit ohrožené části metodami založenými na hashovac�
 
 ### Ochrana účtů {#protecting-accounts}
 
-Plánovaný upgrade umožní peněženkám přidat nové typy podpisů, včetně těch kvantově odolných. Jedním z cílů je, aby si lidé mohli ponechat stávající účet a změnit způsob jeho zabezpečení, místo aby přesouvali každý token na novou adresu. Podpora se bude lišit v závislosti na peněžence a typu účtu. Přidání nového typu podpisu samo o sobě nestačí: původní klíč účtu musí být také vyřazen, aby nemohl obejít ten nový. Změny [naplánované pro upgrade Bogotá](/roadmap/hegota/#other-scheduled-changes) jsou navrženy tak, aby to umožnily. Některé aplikace, jako jsou protokoly DeFi a mosty, mohou také potřebovat své vlastní bezpečnostní aktualizace.
+Plánovaný upgrade umožní peněženkám přidat nové typy podpisů, včetně těch kvantově odolných. Jedním z cílů je, aby si lidé mohli ponechat stávající účet a změnit způsob jeho zabezpečení, místo aby přesouvali každý token na novou adresu. Podpora se bude lišit v závislosti na peněžence a typu účtu. Přidání nového typu podpisu samo o sobě nestačí: původní klíč účtu musí být také vyřazen, aby nemohl obejít ten nový. Změny [naplánované pro upgrade Bogota](/roadmap/hegota/#other-scheduled-changes) jsou navrženy tak, aby to umožnily. Některé aplikace, jako jsou protokoly DeFi a mosty, mohou také potřebovat své vlastní bezpečnostní aktualizace.
 
 ### Ochrana sítě {#protecting-the-network}
 
@@ -62,7 +62,7 @@ Upgrady po Glamsterdamu nemají potvrzená data. Forkcast odhaduje první čtvrt
   - Validátoři podepisují pomocí podpisů leanXMSS založených na hashi, které nejsou spojeny do jednoho důkazu. Aby byly bloky zvládnutelné, v každé [epoše](/glossary/#epoch) hlasují pouze největší validátoři a rotující vzorek ostatních.
   - Dnešní klíče validátorů (BLS) jsou vypnuty. Aby validátor zůstal aktivní, potřebuje finalizovanou registraci klíče nebo platnou konsolidaci do jiného validátora. Ostatní jsou ukončeni. Uzávěrka registrace a pravidla pro pozdní registraci jsou stále otevřené.
   - Synchronizační komise, na kterou se dnes spoléhají lehcí klienti, je odstraněna. O její náhradě zatím nebylo rozhodnuto.
-- **Bogotá (pracovní cíl: konec prvního čtvrtletí nebo začátek druhého čtvrtletí 2027)**: Rámcové transakce ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)) umožní účtům přejít na kvantově odolné podpisy. Účty nejsou přesunuty automaticky a peněženky musí nejprve přidat podporu. Hlavní vývojáři tento cíl ponechali na hovoru 29. prosince, ale nejde o potvrzené datum.
+- **Bogota (pracovní cíl: konec prvního čtvrtletí nebo začátek druhého čtvrtletí 2027)**: Rámcové transakce ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)) umožní účtům přejít na kvantově odolné podpisy. Účty nejsou přesunuty automaticky a peněženky musí nejprve přidat podporu. Hlavní vývojáři tento cíl ponechali na hovoru 29. prosince, ale nejde o potvrzené datum.
 
 Některé práce zatím nejsou přiřazeny k žádnému upgradu:
 
@@ -89,9 +89,9 @@ Registrace postkvantových klíčů ještě není spuštěna, takže dnes není 
 
 ### Pokud stavíte na Ethereu {#developers}
 
-- **Auditujte každé místo, kde vaše kontrakty ověřují podpisy**, včetně `ecrecover`, povolení (permits) a vlastních ověřovatelů. [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151), plánovaný pro Bogotá, mění způsob, jakým `ecrecover` zachází s migrovanými účty a kolik to stojí, takže nepřeposílejte pevných 3 000 gas. Nezahrnuje vlastní ověřovatele podpisů, které musíte zkontrolovat samostatně.
+- **Auditujte každé místo, kde vaše kontrakty ověřují podpisy**, včetně `ecrecover`, povolení (permits) a vlastních ověřovatelů. [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151), plánovaný pro Bogotu, mění způsob, jakým `ecrecover` zachází s migrovanými účty a kolik to stojí, takže nepřeposílejte pevných 3 000 gas. Nezahrnuje vlastní ověřovatele podpisů, které musíte zkontrolovat samostatně.
 - **Otestujte povolení pro tokeny (EIP-2612) a autorizace převodů (EIP-3009)** proti migrovaným účtům.
-- **Pokud vaše kontrakty používají `SELFDESTRUCT`**, zkontrolujte [pravidlo plánované pro Bogotá](/roadmap/hegota/#selfdestruct). Podle konceptu EIP-8141 by si účet, který odešle rámcovou transakci a zničí se, ponechal svou nonce, kód a úložiště, zatímco jeho zůstatek by byl stále převeden. Ostatní použití by fungovala stejně jako dnes.
+- **Pokud vaše kontrakty používají `SELFDESTRUCT`**, zkontrolujte [pravidlo plánované pro Bogotu](/roadmap/hegota/#selfdestruct). Podle konceptu EIP-8141 by si účet, který odešle rámcovou transakci a zničí se, ponechal svou nonce, kód a úložiště, zatímco jeho zůstatek by byl stále převeden. Ostatní použití by fungovala stejně jako dnes.
 
 [Kompletní pokyny pro vývojáře a infrastrukturní týmy](https://pq.ethereum.org/for-you/)
 

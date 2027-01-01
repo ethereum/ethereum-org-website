@@ -13,7 +13,7 @@ template: upgrade
 </AlertContent>
 </Alert>
 
-تم تصميم ترقية غلامستردام القادمة لـ [إيثيريوم](/) لتمهيد الطريق للجيل القادم من التوسع. سُميت غلامستردام من مزيج من <span dir="ltr">"Amsterdam"</span> (ترقية طبقة التنفيذ، سُميت على اسم موقع سابق لـ <span dir="ltr">Devconnect</span>) و<span dir="ltr">"Gloas"</span> (ترقية طبقة الإجماع، سُميت على اسم نجم).
+تم تصميم ترقية غلامستردام القادمة لـ [إيثيريوم](/) لتمهيد الطريق للجيل القادم من التوسع. سُميت غلامستردام من مزيج من "أمستردام" (ترقية طبقة التنفيذ، سُميت على اسم موقع سابق لـ <span dir="ltr">Devconnect</span>) و"غلواس" (ترقية طبقة الإجماع، سُميت على اسم نجم).
 
 تم تفعيل غلامستردام على شبكة اختبار <span dir="ltr">Sepolia</span> (منذ 6 أكتوبر 2026) و[شبكة اختبار <span dir="ltr">Hoodi</span>](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule#glamsterdam-activation) (منذ 15 ديسمبر 2026). **من المقرر تفعيل الشبكة الرئيسية في 26 يناير 2027 الساعة <span dir="ltr">14:40:23 UTC</span>** (الحقبة <span dir="ltr">505,600</span>). تابع [الجدول الزمني لغلامستردام على <span dir="ltr">Forkcast</span>](https://forkcast.org/upgrade/glamsterdam) لمعرفة التقدم.
 

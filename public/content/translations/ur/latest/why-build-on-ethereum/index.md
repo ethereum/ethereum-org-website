@@ -96,7 +96,7 @@ Tornado Cash ایک رازداری کا مکسر کنٹریکٹ ہے جو ڈپا
 - [پوسٹ مارٹم: <span dir="ltr">May 2023</span> مین نیٹ حتمیت](https://medium.com/offchainlabs/post-mortem-report-ethereum-mainnet-finality-05-11-2023-95e271dfd8b2)
 - [mevwatch.info](https://www.mevwatch.info/)
 - [The Block: <span dir="ltr">OFAC</span> کے مطابق بلاکس گر کر <span dir="ltr">27%</span> رہ گئے](https://www.theblock.co/post/230179/ethereums-ofac-compliant-blocks-fall-to-27-marking-a-drop-in-protocol-level-censorship)
-- [Hegotá ہیڈ لائنر تجویز: <span dir="ltr">FOCIL</span> (<span dir="ltr">EIP-7805</span>)](https://ethereum-magicians.org/t/hegota-headliner-proposal-focil-eip-7805/27604)
+- [ہیگوٹا ہیڈ لائنر تجویز: <span dir="ltr">FOCIL</span> (<span dir="ltr">EIP-7805</span>)](https://ethereum-magicians.org/t/hegota-headliner-proposal-focil-eip-7805/27604)
 - [<span dir="ltr">EIP-7805</span>: فورک چوائس کے ذریعے نافذ کردہ شمولیت کی فہرستیں (<span dir="ltr">FOCIL</span>)](https://eips.ethereum.org/EIPS/eip-7805)
 - [<span dir="ltr">EIP-8004</span>: آن چین ایجنٹ کی شناخت](https://eips.ethereum.org/EIPS/eip-8004)
 - [کوائن بیس/x402 GitHub](https://github.com/coinbase/x402)
