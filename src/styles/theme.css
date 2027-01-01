@@ -230,13 +230,13 @@
   --animate-scroll-right: scroll-right 30s linear infinite;
   --animate-scroll-left-240: scroll-left 240s linear infinite;
   --animate-spin-30: spin 60s linear infinite;
-  --animate-counter-spin-30: spin 60s linear infinite reverse;
+  --animate-counter-spin-30: counter-spin 60s linear infinite;
   --animate-spin-21: spin 42s linear infinite;
-  --animate-counter-spin-21: spin 42s linear infinite reverse;
+  --animate-counter-spin-21: counter-spin 42s linear infinite;
   --animate-spin-18: spin 36s linear infinite;
-  --animate-counter-spin-18: spin 36s linear infinite reverse;
+  --animate-counter-spin-18: counter-spin 36s linear infinite;
   --animate-spin-9: spin 18s linear infinite;
-  --animate-counter-spin-9: spin 18s linear infinite reverse;
+  --animate-counter-spin-9: counter-spin 18s linear infinite;
   --animate-pulse-light: pulse-light 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-fade-in: fade-in 150ms ease-in-out;
   /* Diagrams: one-shot, never looping (see .claude/skills/devdocs-diagrams) */
@@ -267,6 +267,12 @@
   @keyframes spin {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
+  }
+
+  /* Not `spin ... reverse`: WebKit runs reversed animations on the main thread */
+  @keyframes counter-spin {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
   }
 
   @keyframes pulse-light {
