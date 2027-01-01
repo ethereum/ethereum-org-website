@@ -1,5 +1,6 @@
 import { type ReactNode } from "react"
 import { X } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import { Flex } from "../ui/flex"
 import {
@@ -22,6 +23,7 @@ export const NotificationPopover = ({
   title,
   ...restProps
 }: NotificationPopoverProps) => {
+  const t = useTranslations("common")
   return (
     <Popover>
       <PopoverTrigger asChild className="text-start">
@@ -35,7 +37,10 @@ export const NotificationPopover = ({
           <header className="mt-0.5 mb-2 flex-1 p-0 font-bold">
             {title || ""}
           </header>
-          <PopoverClose className="absolute end-2 top-1 ms-auto flex size-6 items-center justify-center text-xl leading-none">
+          <PopoverClose
+            className="absolute end-2 top-1 ms-auto flex size-6 items-center justify-center text-xl leading-none"
+            aria-label={t("close")}
+          >
             <X />
           </PopoverClose>
         </Flex>

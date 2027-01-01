@@ -49,20 +49,14 @@ export const WordSelectorButtons = ({
     setWordsSelected((prev) => prev + 1)
   }, [setWordsSelected])
 
-  const autocomplete = useCallback(() => {
-    const interval = setInterval(() => {
-      incrementWordsSelected()
-      if (wordsSelected >= words.length) {
-        clearInterval(interval)
-      }
-    }, DELAY_MULTIPLIER_MS)
-  }, [incrementWordsSelected, words.length, wordsSelected])
-
+  // Autocomplete the remaining words one at a time
   useEffect(() => {
-    if (wordsSelected === WORDS_REQUIRED) {
-      autocomplete()
+    if (wordsSelected < WORDS_REQUIRED || wordsSelected >= words.length) return
+    const timeout = setTimeout(incrementWordsSelected, DELAY_MULTIPLIER_MS)
+    return () => {
+      clearTimeout(timeout)
     }
-  }, [autocomplete, wordsSelected])
+  }, [incrementWordsSelected, words.length, wordsSelected])
 
   return (
     <div
