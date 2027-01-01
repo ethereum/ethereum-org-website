@@ -44,7 +44,7 @@ The example below illustrates how the offsetting works for a container with both
 
 ```
 
-`serialized` would have the following structure (each entry is one byte, written as an `int` for clarity):
+`serialized` would have the following structure (each entry is one byte and is written as an `int` for clarity):
 
 ```
 [37, 0, 0, 0, 55, 0, 0, 0, 16, 0, 0, 0, 22, 0, 0, 0, 1, 2, 3, 4]
