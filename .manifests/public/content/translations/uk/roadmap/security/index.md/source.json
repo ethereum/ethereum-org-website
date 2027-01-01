@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/roadmap/security/index.md",
-  "generatedAt": "2026-12-30T14:42:10.529Z",
-  "rootHash": "b668d4ae9b7c",
+  "generatedAt": "2027-01-01T00:24:22.040Z",
+  "rootHash": "804d0640fdcf",
   "tree": {
-    "contentHash": "965ea18cf99a",
-    "anchorHash": "fe02f7a9a787",
+    "contentHash": "231f9b9f43fa",
+    "anchorHash": "da80794d5d40",
     "children": {
       "frontmatter:title": {
         "contentHash": "9edb4b0e87b0",
@@ -111,7 +111,7 @@
         ]
       },
       "trustless-block-building": {
-        "contentHash": "b302d4e68ae1",
+        "contentHash": "f6b6e9823437",
         "anchorHash": "dad2b91b3449",
         "labelHash": "0b2053c7f15b",
         "children": {
@@ -144,23 +144,23 @@
             "anchorHash": "932587649fdb"
           },
           "prose:9": {
-            "contentHash": "2ef9dfb6791e",
+            "contentHash": "90aed19f25b4",
             "anchorHash": "e3b0c44298fc"
           },
           "link:3": {
-            "contentHash": "054f31527605",
+            "contentHash": "16a5f9b34130",
             "anchorHash": "cb9501741aff"
           },
           "prose:10": {
-            "contentHash": "feac95991953",
+            "contentHash": "27c18de0893e",
             "anchorHash": "e3b0c44298fc"
           },
           "link:4": {
-            "contentHash": "a13182fe2504",
+            "contentHash": "58efa6858e5c",
             "anchorHash": "8703aee78315"
           },
           "prose:11": {
-            "contentHash": "bdce1fc9c19b",
+            "contentHash": "cdb4ee2aea69",
             "anchorHash": "e3b0c44298fc"
           },
           "html-tag:5": {
@@ -224,15 +224,15 @@
         ]
       },
       "faster-finality": {
-        "contentHash": "0fae0a9e7a5c",
-        "anchorHash": "b85e87778876",
+        "contentHash": "5fecaecd6275",
+        "anchorHash": "74d10109e582",
         "labelHash": "575a0aef6750",
         "children": {
           "_label": {
             "contentHash": "575a0aef6750",
             "anchorHash": "e3b0c44298fc"
           },
-          "prose:2": {
+          "prose:9": {
             "contentHash": "b39ca8f00a65",
             "anchorHash": "e3b0c44298fc"
           },
@@ -240,21 +240,91 @@
             "contentHash": "fdd35782ccea",
             "anchorHash": "380d2118d094"
           },
-          "prose:3": {
-            "contentHash": "c42f67d6be25",
+          "prose:10": {
+            "contentHash": "82289ca8ae52",
             "anchorHash": "e3b0c44298fc"
           },
-          "html-tag:1": {
+          "link:1": {
+            "contentHash": "2a16b21ead0c",
+            "anchorHash": "76867220c7e1"
+          },
+          "prose:11": {
+            "contentHash": "7179140fe577",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:2": {
+            "contentHash": "36e987529810",
+            "anchorHash": "fcf744d2d284"
+          },
+          "prose:12": {
+            "contentHash": "6201111b83a0",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:3": {
+            "contentHash": "ff775e8499b9",
+            "anchorHash": "718579971e2e"
+          },
+          "prose:13": {
+            "contentHash": "07a4ce621d33",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:4": {
+            "contentHash": "30f8db3d023e",
+            "anchorHash": "0da9960e70bd"
+          },
+          "prose:14": {
+            "contentHash": "15229f76de24",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:5": {
+            "contentHash": "ae6e539375d0",
+            "anchorHash": "87b506f103b2"
+          },
+          "prose:15": {
+            "contentHash": "534a1444ad27",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:6": {
+            "contentHash": "9d94a3f64e32",
+            "anchorHash": "539a41e32497"
+          },
+          "prose:16": {
+            "contentHash": "353603314ac7",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:7": {
+            "contentHash": "356c240f9768",
+            "anchorHash": "767aecce2cc4"
+          },
+          "prose:17": {
+            "contentHash": "c0e43b4a24ae",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "html-tag:8": {
             "contentHash": "d1fea000b0db",
             "anchorHash": "16f1d9af5d1e"
           }
         },
         "childrenOrder": [
           "_label",
-          "prose:2",
+          "prose:9",
           "link:0",
-          "prose:3",
-          "html-tag:1"
+          "prose:10",
+          "link:1",
+          "prose:11",
+          "link:2",
+          "prose:12",
+          "link:3",
+          "prose:13",
+          "link:4",
+          "prose:14",
+          "link:5",
+          "prose:15",
+          "link:6",
+          "prose:16",
+          "link:7",
+          "prose:17",
+          "html-tag:8"
         ]
       },
       "resilient-validators": {
@@ -608,7 +678,7 @@
         ]
       },
       "current-progress": {
-        "contentHash": "be0415f6d5ef",
+        "contentHash": "c9d6bac430a7",
         "anchorHash": "b52ceb9b2eac",
         "labelHash": "46814fcae9de",
         "children": {
@@ -617,7 +687,7 @@
             "anchorHash": "e3b0c44298fc"
           },
           "prose:1": {
-            "contentHash": "c705aa01c8fa",
+            "contentHash": "c816d2202781",
             "anchorHash": "e3b0c44298fc"
           },
           "link:0": {
@@ -637,77 +707,87 @@
         ]
       },
       "further-reading": {
-        "contentHash": "b9fe55ce81ee",
-        "anchorHash": "2022d76de367",
+        "contentHash": "500dfb0b812f",
+        "anchorHash": "3e3a61043c34",
         "labelHash": "4082f515b2f4",
         "children": {
           "_label": {
             "contentHash": "4082f515b2f4",
             "anchorHash": "e3b0c44298fc"
           },
-          "prose:6": {
-            "contentHash": "3973e022e932",
-            "anchorHash": "e3b0c44298fc"
-          },
-          "link:0": {
-            "contentHash": "94420b18ee59",
-            "anchorHash": "ae0f811e27d3"
-          },
           "prose:7": {
             "contentHash": "3973e022e932",
             "anchorHash": "e3b0c44298fc"
           },
-          "link:1": {
-            "contentHash": "f958f4062786",
-            "anchorHash": "55621055e76d"
+          "link:0": {
+            "contentHash": "5956fe56cf5c",
+            "anchorHash": "78aaeb3a6cbc"
           },
           "prose:8": {
-            "contentHash": "302f67ff34c8",
-            "anchorHash": "e3b0c44298fc"
-          },
-          "link:2": {
-            "contentHash": "f475c8f49efb",
-            "anchorHash": "6f6a80286225"
-          },
-          "prose:9": {
-            "contentHash": "9b9ab5320b77",
-            "anchorHash": "e3b0c44298fc"
-          },
-          "link:3": {
-            "contentHash": "2396758419b4",
-            "anchorHash": "a79838d6539b"
-          },
-          "prose:10": {
-            "contentHash": "47eea7cb46f0",
-            "anchorHash": "e3b0c44298fc"
-          },
-          "link:4": {
-            "contentHash": "dcdc13d49500",
-            "anchorHash": "2d1e611ccfd5"
-          },
-          "prose:11": {
             "contentHash": "3973e022e932",
             "anchorHash": "e3b0c44298fc"
           },
+          "link:1": {
+            "contentHash": "94420b18ee59",
+            "anchorHash": "ae0f811e27d3"
+          },
+          "prose:9": {
+            "contentHash": "3973e022e932",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:2": {
+            "contentHash": "f958f4062786",
+            "anchorHash": "55621055e76d"
+          },
+          "prose:10": {
+            "contentHash": "302f67ff34c8",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:3": {
+            "contentHash": "f475c8f49efb",
+            "anchorHash": "6f6a80286225"
+          },
+          "prose:11": {
+            "contentHash": "9b9ab5320b77",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:4": {
+            "contentHash": "2396758419b4",
+            "anchorHash": "a79838d6539b"
+          },
+          "prose:12": {
+            "contentHash": "47eea7cb46f0",
+            "anchorHash": "e3b0c44298fc"
+          },
           "link:5": {
+            "contentHash": "dcdc13d49500",
+            "anchorHash": "2d1e611ccfd5"
+          },
+          "prose:13": {
+            "contentHash": "3973e022e932",
+            "anchorHash": "e3b0c44298fc"
+          },
+          "link:6": {
             "contentHash": "fa0ca2ac6d4e",
             "anchorHash": "f68a48502f68"
           }
         },
         "childrenOrder": [
           "_label",
-          "prose:6",
-          "link:0",
           "prose:7",
-          "link:1",
+          "link:0",
           "prose:8",
-          "link:2",
+          "link:1",
           "prose:9",
-          "link:3",
+          "link:2",
           "prose:10",
-          "link:4",
+          "link:3",
           "prose:11",
-          "link:5"
+          "link:4",
+          "prose:12",
+          "link:5",
+          "prose:13",
+          "link:6"
         ]
       }
     },
@@ -738,5 +818,5 @@
       "further-reading"
     ]
   },
-  "sourceCommitSha": "20e8450d9adf21c429993ad2aae9a67c24741bf1"
+  "sourceCommitSha": "15f4813ed6b2a95a33c831c11f57cbb72aaf6383"
 }
