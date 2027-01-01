@@ -81,6 +81,7 @@ Hoodi is a testnet for testing validating and staking. The Hoodi network is open
 ##### Faucets
 
 - [Chain Platform Hoodi Faucet](https://faucet.chainplatform.co/faucets/ethereum-hoodi/)
+- [Chainstack Hoodi Faucet](https://faucet.chainstack.com/hoodi-testnet-faucet)
 - [Hoodi Faucet](https://hoodi.ethpandaops.io/)
 - [OpenFaucet.org Hoodi Faucet](https://openfaucet.org/ethereum-hoodi)
 - [PoW Faucet](https://hoodi-faucet.pk910.de/)
