@@ -5,7 +5,7 @@ description: "Kuantum hesaplama ve yapay zekanın dijital güvenlik için nasıl
 lang: tr
 ---
 
-Bir arkadaşınıza 0.1 ETH gönderdiğinizi hayal edin. Bu basit ödemenin arkasında, cüzdanınız buna izin verdiğinizi kanıtlar ve Ethereum bunun kurallara uyduğunu kontrol eder.
+Bir arkadaşınıza 0,1 ETH gönderdiğinizi hayal edin. Bu basit ödemenin arkasında, cüzdanınız buna izin verdiğinizi kanıtlar ve Ethereum bunun kurallara uyduğunu kontrol eder.
 
 Kuantum hesaplama ve yapay zeka (AI), bu iki adımın arkasındaki bazı güvenlik varsayımlarını zayıflatabilir. Aynı sorular bankalar, tarayıcılar ve diğer dijital hizmetler için de geçerlidir.
 
@@ -37,7 +37,7 @@ Bu nedenle Ethereum'da bir değişiklik, bir cüzdan güncellemesi ve kendi hesa
 
 <Card size="lg" title="Kuantum hesaplama" description="Birisi, bir ödemeyi onayladığınıza dair kanıtı taklit edebilir mi?" ctaLabel="Kuantum direnci hakkında bilgi edinin" href="/roadmap/security/quantum-resistance/" />
 
-<Card size="lg" title="Yapay zeka" description="Birisi, ödemenizi işleyen yazılımda bir hata bulabilir mi?" ctaLabel="AI dayanıklılığı hakkında bilgi edinin" href="/roadmap/security/ai-resilience/" />
+<Card size="lg" title="Yapay zeka" description="Birisi, ödemenizi işleyen yazılımda bir hata bulabilir mi?" ctaLabel="Yapay zeka dayanıklılığı hakkında bilgi edinin" href="/roadmap/security/ai-resilience/" />
 
 </Grid>
 
@@ -47,7 +47,7 @@ Her ikisi de [Ethereum güvenlik yol haritasının](/roadmap/security/) bir par�
 
 Çoğu sahibin bugün kuantum hesaplama nedeniyle ETH taşıması için hiçbir nedeni yoktur. Bir yükseltme teklif eden hiç kimseyle kurtarma ifadenizi asla paylaşmayın ve [dolandırıcılıkları nasıl tespit edeceğinizi öğrenin](/security/scams/).
 
-<Card size="lg" title="Ethereum'un kuantum sonrası ve AI güvenlik çalışmalarını takip edin" description="pq.ethereum.org adresinde rolünüze uygun en güncel rehberi, uygulama planını, araştırmaları ve sıkça sorulan soruların yanıtlarını bulun." ctaLabel="Durumunuza uygun rehberliği bulun" href="https://pq.ethereum.org/for-you/" />
+<Card size="lg" title="Ethereum'un post-kuantum ve yapay zeka güvenlik çalışmalarını takip edin" description="pq.ethereum.org adresinde rolünüze uygun en güncel rehberi, uygulama planını, araştırmaları ve sıkça sorulan soruların yanıtlarını bulun." ctaLabel="Durumunuza uygun rehberliği bulun" href="https://pq.ethereum.org/for-you/" />
 
 - [Uygulama planı](https://pq.ethereum.org/plan/)
 - [Son güncellemeler](https://pq.ethereum.org/updates/)

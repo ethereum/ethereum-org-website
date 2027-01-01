@@ -106,7 +106,7 @@ Sedang berlangsung:
 Per Desember 2026:
 
 - **Pembuatan blok dan ketahanan terhadap penyensoran**: ePBS dan daftar akses tingkat blok telah aktif di testnet Sepolia dan Hoodi sebagai bagian dari Glamsterdam. FOCIL ditolak untuk Hegotá pada Desember 2026.
-- **Finalitas**: Finalitas yang lebih cepat sekarang hadir setelah pekerjaan pasca-kuantum. Pengembang inti mengesampingkan konsensus terpisah untuk jangka pendek pada Desember 2026, dan belum ada peningkatan untuk mempercepat finalitas yang dijadwalkan.
+- **Finalitas**: Finalitas yang lebih cepat kini menyusul setelah pekerjaan pasca-kuantum. Pengembang inti mengesampingkan konsensus terpisah untuk jangka pendek pada Desember 2026, dan belum ada peningkatan untuk mempercepat finalitas yang dijadwalkan.
 - **Ketahanan kuantum**: Pekerjaan pada tanda tangan validator pascakuantum dan bukti konsensus terus berlanjut. Lihat [kapan perubahan pascakuantum diharapkan tiba](/roadmap/security/quantum-resistance/#timeline).
 - **Penyederhanaan**: Pectra dan Fusaka telah dirilis; Glamsterdam dan Heze membawa putaran pembersihan berikutnya.
 

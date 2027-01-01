@@ -119,7 +119,7 @@ summaryPoints:
 8. [Постквантовий план Етеріуму](https://pq.ethereum.org/plan/) — _Фундація Ethereum_
 9. [Перші думки щодо pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) — _Mike Neuder_
 10. [Погляд Ethlabs на постквантову та пост-ШІ хронологію](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) — _Ethlabs_
-11. [Дзвінок All Core Devs Execution №252, 29 грудня 2026 року](https://forkcast.org/calls/acde/252/) - _Forkcast_
+11. [Дзвінок All Core Devs Execution #252, 29 грудня 2026 року](https://forkcast.org/calls/acde/252/) - _Forkcast_
 12. [Оновлення рівня консенсусу на 7 січня 2027 року: тимчасове призупинення автоматичних штрафів атестаторів](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _Фундація Ethereum_
 
 - [Підготовка Етеріуму до квантових комп'ютерів](/roadmap/security/quantum-resistance/)

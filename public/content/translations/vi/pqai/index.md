@@ -5,7 +5,7 @@ description: "Theo dõi một khoản thanh toán từ ví của bạn đến m�
 lang: vi
 ---
 
-Hãy tưởng tượng bạn gửi cho một người bạn 0.1 ETH. Đằng sau khoản thanh toán đơn giản đó, ví của bạn chứng minh bạn đã ủy quyền cho nó và Ethereum kiểm tra xem nó có tuân thủ các quy tắc hay không.
+Hãy tưởng tượng bạn gửi cho một người bạn 0,1 ETH. Đằng sau khoản thanh toán đơn giản đó, ví của bạn chứng minh bạn đã ủy quyền cho nó và Ethereum kiểm tra xem nó có tuân thủ các quy tắc hay không.
 
 Điện toán lượng tử và trí tuệ nhân tạo (AI) có thể làm suy yếu một số giả định bảo mật đằng sau cả hai bước này. Những câu hỏi tương tự cũng quan trọng đối với các ngân hàng, trình duyệt và các dịch vụ kỹ thuật số khác.
 

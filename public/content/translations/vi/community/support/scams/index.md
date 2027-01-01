@@ -127,7 +127,7 @@ Việc báo cáo vẫn có giá trị. Các báo cáo giúp cơ quan thực thi 
 
 Các vụ lừa đảo thu hồi tài sản đặc biệt nhắm vào những người đã bị mất tiền. Những kẻ lừa đảo theo dõi mạng xã hội để tìm những người đang nói về việc bị lừa đảo, sau đó tiếp cận và đóng giả làm "điều tra viên chuỗi khối" hoặc "chuyên gia thu hồi tiền mã hóa".
 
-Chúng hứa hẹn sẽ theo dõi và thu hồi số tiền mã hóa bị đánh cắp của bạn với một khoản phí trả trước. Sau khi bạn trả tiền, chúng sẽ biến mất. Một số kẻ giả danh cảnh sát hoặc các cơ quan chính phủ, hoặc gửi cho bạn các trang web báo cáo tội phạm giả mạo, vì vậy hãy tự mình nhập địa chỉ của một trang web báo cáo chính thức vào trình duyệt của bạn.
+Chúng hứa hẹn sẽ theo dõi và thu hồi số tiền mã hóa bị đánh cắp của bạn với một khoản phí trả trước. Sau khi bạn trả tiền, chúng sẽ biến mất. Một số kẻ giả danh cảnh sát hoặc các cơ quan chính phủ, hoặc dẫn bạn đến các trang web báo cáo tội phạm giả mạo, vì vậy hãy tự mình nhập địa chỉ của một trang web báo cáo chính thức vào trình duyệt của bạn.
 
 **Không có dịch vụ hợp pháp nào có thể đảo ngược các giao dịch chuỗi khối.** Bất kỳ ai hứa hẹn điều này đều đang nói dối. Đây là một trong những vụ lừa đảo tiếp nối phổ biến nhất.
 

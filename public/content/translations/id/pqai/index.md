@@ -5,7 +5,7 @@ description: Ikuti pembayaran dari dompet Anda ke jaringan Ethereum untuk meliha
 lang: id
 ---
 
-Bayangkan Anda mengirimkan 0.1 ETH kepada seorang teman. Di balik pembayaran sederhana tersebut, dompet Anda membuktikan bahwa Anda mengotorisasinya dan Ethereum memeriksa bahwa itu mengikuti aturan.
+Bayangkan Anda mengirimkan 0,1 ETH kepada seorang teman. Di balik pembayaran sederhana tersebut, dompet Anda membuktikan bahwa Anda mengotorisasinya dan Ethereum memeriksa bahwa itu mengikuti aturan.
 
 Komputasi kuantum dan kecerdasan buatan (AI) dapat melemahkan beberapa asumsi keamanan di balik kedua langkah ini. Pertanyaan yang sama juga berlaku untuk bank, peramban, dan layanan digital lainnya.
 

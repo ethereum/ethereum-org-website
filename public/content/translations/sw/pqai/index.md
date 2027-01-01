@@ -19,7 +19,7 @@ Hakuna kompyuta ya kwanta iliyoonyeshwa hadharani inayoweza kufanya hivi kwa aka
 
 ## Je, programu ilifuata sheria? {#software}
 
-Tuseme programu inagawanya bili ya chakula cha jioni. Unaidhinisha malipo moja na [mkataba mahiri](/smart-contracts/) unagawanya pesa kati ya marafiki watatu. Vipi ikiwa kosa la kukadiria linaacha baadhi ya pesa zikikwama kwenye mkataba?
+Tuseme programu inagawanya bili ya chakula cha jioni. Unaidhinisha malipo moja na [mkataba mahiri](/smart-contracts/) unagawanya pesa kati ya marafiki watatu. Vipi ikiwa kosa la kuzungusha nambari linaacha baadhi ya pesa zikikwama kwenye mkataba?
 
 Zana za AI zinaweza kusaidia watu kutafuta makosa kama haya kwenye maelfu ya mistari ya msimbo. Timu ya programu inaweza kujaribu matukio yasiyo ya kawaida kabla ya kutoa programu. Mshambuliaji anaweza kutumia zana zinazofanana kugundua kosa lile lile kwenye programu ambayo watu tayari wanatumia.
 
@@ -45,7 +45,7 @@ Zote mbili ni sehemu ya [ramani ya njia ya usalama ya Ethereum](/roadmap/securit
 
 ## Ninaweza kufuatilia wapi kazi hii? {#follow}
 
-Wamiliki wengi hawana sababu ya kuhamisha ETH kwa sababu ya kompyuta za kwanta leo. Kamwe usishiriki kirai cha kurejesha chako na mtu yeyote anayetoa toleo jipya, na [jifunze jinsi ya kugundua ulaghai](/security/scams/).
+Wamiliki wengi hawana sababu ya kuhamisha ETH kwa sababu ya kompyuta za kwanta leo. Kamwe usishiriki kirai chako cha kurejesha na mtu yeyote anayetoa uboreshaji, na [jifunze jinsi ya kugundua ulaghai](/security/scams/).
 
 <Card size="lg" title="Fuatilia kazi ya usalama ya Ethereum ya baada ya kwanta na AI" description="Pata mwongozo wa hivi punde kwa jukumu lako, mpango wa utekelezaji, utafiti na majibu kwa maswali ya kawaida kwenye pq.ethereum.org." ctaLabel="Pata mwongozo kwa hali yako" href="https://pq.ethereum.org/for-you/" />
 
