@@ -3,7 +3,7 @@
 import { solveChallenge } from "altcha-lib"
 import { deriveKey } from "altcha-lib/algorithms/web/pbkdf2"
 
-import { withTrailingSlash } from "@/lib/utils/api-path"
+import { fetchRepeatable, withTrailingSlash } from "@/lib/utils/api-path"
 
 import { authClient } from "@/lib/auth/client"
 
@@ -67,6 +67,18 @@ export interface ApiResult<T> {
   data: T | null
 }
 
+/**
+ * Sent again when they stall, as the server can take them twice: importing
+ * merges, a second exam start resumes the attempt and a used lesson token is
+ * refused
+ */
+const REPEATABLE = [
+  "/api/courses/progress",
+  "/api/courses/progress/import",
+  "/api/courses/exams/start",
+  "/api/courses/lessons/complete",
+]
+
 /** JSON request to a same-origin API; never throws on HTTP errors */
 export const requestJson = async <T>(
   path: string,
@@ -74,7 +86,8 @@ export const requestJson = async <T>(
   headers: Record<string, string> = {}
 ): Promise<ApiResult<T>> => {
   try {
-    const response = await fetch(withTrailingSlash(path), {
+    const send = REPEATABLE.includes(path) ? fetchRepeatable : fetch
+    const response = await send(withTrailingSlash(path), {
       method: body === undefined ? "GET" : "POST",
       headers: {
         "content-type": "application/json",
