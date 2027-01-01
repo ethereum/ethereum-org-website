@@ -75,6 +75,7 @@ const RadioCard = ({ value, children, checked, onChange }) => {
   return (
     <Button
       variant="ghost"
+      aria-pressed={checked}
       onClick={() => onChange(value)}
       className={cn(
         "m-2 mx-0 flex h-full w-full items-center justify-center rounded-full px-6 py-4 lg:mx-2 lg:w-auto",

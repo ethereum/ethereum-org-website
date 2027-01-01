@@ -1,6 +1,7 @@
 "use client"
 
 import { TrendingUp } from "lucide-react"
+import { useLocale, useTranslations } from "next-intl"
 import {
   Cell,
   Pie,
@@ -21,6 +22,9 @@ import {
   ChartContainer,
   ChartTooltip,
 } from "@/components/ui/chart"
+
+import { normalizeIntlSpaces } from "@/lib/utils/intl"
+import { numberToPercent } from "@/lib/utils/numbers"
 
 type PieChartDataPoint = { name: string; value: number }
 
@@ -74,7 +78,8 @@ const generateColor = (index: number): string => {
 // Utility function to validate and process data
 const processData = (
   data: PieChartDataPoint[],
-  minSlicePercentage: number = 1
+  minSlicePercentage: number,
+  otherLabel: string
 ): PieChartDataPoint[] => {
   const nonZeroData = data.filter((item) => item.value > 0)
 
@@ -93,7 +98,7 @@ const processData = (
   const processedData = [...mainItems]
   if (smallItems.length > 0) {
     const otherValue = smallItems.reduce((sum, item) => sum + item.value, 0)
-    processedData.push({ name: "Other", value: otherValue })
+    processedData.push({ name: otherLabel, value: otherValue })
   }
 
   return processedData
@@ -108,7 +113,13 @@ export function PieChart({
   showPercentage = true,
   minSlicePercentage = 0,
 }: PieChartProps) {
-  const processedData = processData(data, minSlicePercentage)
+  const t = useTranslations("page-developers-docs")
+  const locale = useLocale()
+  const processedData = processData(
+    data,
+    minSlicePercentage,
+    t("pie-chart-other")
+  )
 
   if (processedData.length === 0) {
     return (
@@ -122,8 +133,7 @@ export function PieChart({
           </CardHeader>
         )}
         <CardContent className="flex h-64 items-center justify-center">
-          {/* // TODO: Extract intl string */}
-          <CardParagraph>No data available</CardParagraph>
+          <CardParagraph>{t("pie-chart-no-data")}</CardParagraph>
         </CardContent>
       </Card>
     )
@@ -131,6 +141,14 @@ export function PieChart({
 
   // Calculate total for percentage display
   const total = processedData.reduce((sum, item) => sum + item.value, 0)
+
+  const formatPercentage = (value: number) =>
+    normalizeIntlSpaces(
+      numberToPercent(value / total, locale, {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      })
+    )
 
   // Custom tooltip content
   const customTooltipContent = ({
@@ -143,24 +161,18 @@ export function PieChart({
 
     if (typeof data.value !== "number") return null
 
-    const percentage = ((data.value / total) * 100).toFixed(1)
-
     return (
       <div className="rounded-lg border bg-background p-2 shadow-lg">
         <p className="font-medium">{data.name}</p>
         <p className="text-muted-foreground text-sm">
-          {showPercentage ? `${percentage}%` : data.value}
+          {showPercentage ? formatPercentage(data.value) : data.value}
         </p>
       </div>
     )
   }
 
   return (
-    <Card
-      className="w-full"
-      role="img"
-      aria-label={title ? `${title} pie chart` : "Pie chart"}
-    >
+    <Card className="w-full">
       <CardHeader className="!pt-0">
         {title && <CardTitle>{title}</CardTitle>}
         {description && <CardParagraph size="sm">{description}</CardParagraph>}
@@ -170,6 +182,8 @@ export function PieChart({
         {/* Stack the pie above the legend on mobile; centered side-by-side from `sm` up. */}
         <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-center sm:gap-10">
           <ChartContainer
+            role="img"
+            aria-label={title || t("pie-chart-label")}
             config={defaultChartConfig}
             // Square, fluid pie that scales with the container instead of a
             // fixed pixel radius (overrides ChartContainer's default aspect-video).
@@ -196,29 +210,26 @@ export function PieChart({
           </ChartContainer>
 
           <ul className="flex w-full max-w-[320px] flex-col gap-2.5">
-            {processedData.map((item, i) => {
-              const percentage = ((item.value / total) * 100).toFixed(1)
-              return (
-                <li
-                  key={item.name}
-                  className="flex items-center gap-2 text-sm/snug"
-                >
-                  <span
-                    aria-hidden
-                    className="size-3 shrink-0 rounded-xs"
-                    style={{ backgroundColor: generateColor(i) }}
-                  />
-                  <span className="min-w-0 flex-1 truncate" title={item.name}>
-                    {item.name}
+            {processedData.map((item, i) => (
+              <li
+                key={item.name}
+                className="flex items-center gap-2 text-sm/snug"
+              >
+                <span
+                  aria-hidden
+                  className="size-3 shrink-0 rounded-xs"
+                  style={{ backgroundColor: generateColor(i) }}
+                />
+                <span className="min-w-0 flex-1 truncate" title={item.name}>
+                  {item.name}
+                </span>
+                {showPercentage && (
+                  <span className="shrink-0 text-body-medium tabular-nums">
+                    {formatPercentage(item.value)}
                   </span>
-                  {showPercentage && (
-                    <span className="shrink-0 text-body-medium tabular-nums">
-                      {percentage}%
-                    </span>
-                  )}
-                </li>
-              )
-            })}
+                )}
+              </li>
+            ))}
           </ul>
         </div>
       </CardContent>

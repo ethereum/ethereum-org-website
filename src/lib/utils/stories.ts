@@ -88,6 +88,7 @@ const resolveStories = async (
           hasTranslation,
         }),
         storyOriginal: storyOriginal || null,
+        originalLocale,
         twitter: twitter || null,
         country: country || null,
         date: parseDate(date, locale),

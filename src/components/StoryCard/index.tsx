@@ -9,6 +9,7 @@ import { Button, ButtonLink } from "@/components/ui/buttons/Button"
 import { Card, CardContent } from "@/components/ui/card"
 
 import { cn } from "@/lib/utils/cn"
+import { getSocialPlatformName } from "@/lib/utils/url"
 
 type StoryCardProps = {
   story: Story
@@ -39,6 +40,7 @@ const StoryCard = ({
   showDate = true,
 }: StoryCardProps) => {
   const t = useTranslations("component-story-card")
+  const tItem = useTranslations("component-catalog-item")
   const [isFlipped, setIsFlipped] = useState(false)
   const [isExpanded, setIsExpanded] = useState(false)
   const [isFading, setIsFading] = useState(false)
@@ -86,7 +88,13 @@ const StoryCard = ({
                 hideArrow
                 className="text-sm"
               >
-                <Twitter className="text-xl text-body" />
+                <Twitter className="text-xl text-body" aria-hidden />
+                <span className="sr-only">
+                  {tItem("catalog-item-link-label", {
+                    name: story.name,
+                    platform: getSocialPlatformName(story.twitter),
+                  })}
+                </span>
               </ButtonLink>
             </div>
           )}
@@ -95,8 +103,10 @@ const StoryCard = ({
         <div className="flex flex-col gap-2">
           <div className="flex flex-col">
             <p
+              lang={showOriginal ? story.originalLocale : undefined}
+              dir={showOriginal ? "auto" : undefined}
               className={cn(
-                "mb-1 text-body",
+                "mb-1 whitespace-pre-line text-body",
                 expandable && !isExpanded && "line-clamp-3"
               )}
             >

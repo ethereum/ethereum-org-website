@@ -65,6 +65,7 @@ const TranslationBanner = () => {
       <Button
         variant="ghost"
         size="sm"
+        aria-label={t("close")}
         className="absolute inset-e-0 top-0 m-2 hover:text-primary"
         onClick={() => setIsOpen(false)}
       >

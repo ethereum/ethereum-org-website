@@ -96,11 +96,11 @@ const EXACT_PATH_ADDITIONAL_NAMESPACES: Record<string, string[]> = {
   "/": ["page-10-year-anniversary", "page-app-descriptions"],
   // Client-side StablecoinsTable from /stablecoins/
   "/organizations/enterprise/tokenization/": ["page-stablecoins"],
-  "/community/": ["component-story-card"],
+  "/community/": ["component-story-card", "component-catalog-item"],
   "/developers/": ["component-swiper"],
   "/roadmap/": ["component-swiper"],
   "/wallets/": ["component-wallet-simulator"],
-  "/what-are-apps/": ["component-story-card"],
+  "/what-are-apps/": ["component-story-card", "component-catalog-item"],
 }
 
 const PREFIX_PATH_ADDITIONAL_NAMESPACES: Array<[string, string[]]> = [
@@ -111,9 +111,14 @@ const PREFIX_PATH_ADDITIONAL_NAMESPACES: Array<[string, string[]]> = [
   ["/energy-consumption/", ["page-about"]],
   [
     "/10years/",
-    ["page-10-year-anniversary", "component-swiper", "component-story-card"],
+    [
+      "page-10-year-anniversary",
+      "component-swiper",
+      "component-story-card",
+      "component-catalog-item",
+    ],
   ],
-  ["/stories/", ["component-story-card"]],
+  ["/stories/", ["component-story-card", "component-catalog-item"]],
   [
     "/apps/",
     ["page-app-descriptions", "component-swiper", "component-catalog-item"],

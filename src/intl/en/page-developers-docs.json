@@ -149,5 +149,8 @@
   "page-calltocontribute-title": "Help us with this page",
   "banner-page-incomplete": "This page is incomplete and we'd love your help. Edit this page and add anything that you think might be useful to others.",
   "next": "Next",
+  "pie-chart-label": "Pie chart",
+  "pie-chart-no-data": "No data available",
+  "pie-chart-other": "Other",
   "previous": "Previous"
 }

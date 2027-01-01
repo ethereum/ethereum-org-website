@@ -1453,6 +1453,8 @@ export type Story = {
   /** Story copy resolved to the viewer's locale (falls back to English) */
   story: string
   storyOriginal: string | null
+  /** BCP-47 language code of `storyOriginal` */
+  originalLocale: string
   twitter: string | null
   country: string | null
   date: string

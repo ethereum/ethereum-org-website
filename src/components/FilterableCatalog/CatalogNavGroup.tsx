@@ -126,6 +126,7 @@ function NavItemGroup({
             key={child.id}
             variant="ghost"
             isSecondary
+            aria-pressed={selectedChildId === child.id}
             className={cn(
               childRowClasses,
               selectedChildId === child.id &&

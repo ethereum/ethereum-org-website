@@ -8,7 +8,7 @@ import { Tag } from "@/components/ui/tag"
 
 import { WHITEPAPER_EVOLUTION_KEYS } from "@/lib/constants"
 
-import { UnorderedList } from "../ui/list"
+import { ListItem, UnorderedList } from "../ui/list"
 import { Section } from "../ui/section"
 
 /**
@@ -64,12 +64,12 @@ const WhitepaperBridge = async () => {
           <p className="mb-4 text-sm font-semibold tracking-wide text-body-medium uppercase">
             {t("whats-changed")}
           </p>
-          <UnorderedList className="m-0 space-y-3">
+          <UnorderedList className="m-0">
             {WHITEPAPER_EVOLUTION_KEYS.map((key) => (
-              <Flex key={key} className="gap-3">
+              <ListItem key={key} className="flex gap-3">
                 <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success" />
                 <span className="flex-1 text-body-medium">{t(key)}</span>
-              </Flex>
+              </ListItem>
             ))}
           </UnorderedList>
         </CardContent>
