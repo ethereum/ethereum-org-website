@@ -1,20 +1,21 @@
 "use client"
 import { useState } from "react"
-import { ChevronRight } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
 import { useTranslations } from "next-intl"
 
 import type { ChildOnlyProp, TranslationKey } from "@/lib/types"
 import { DeveloperDocsLink } from "@/lib/interfaces"
 
+import { cn } from "@/lib/utils/cn"
+
 import docLinks from "@/data/developer-docs-links.yaml"
 
-import { Center, HStack } from "./ui/flex"
+import { HStack } from "./ui/flex"
 import { BaseLink, LinkProps } from "./ui/Link"
 import {
   BackToDevelopersLink,
-  dropdownIconContainerVariant,
   type NavLinkProps as SideNavLinkProps,
+  ToggleChevron,
 } from "./SideNav"
 
 // Traverse all links to find page id
@@ -49,7 +50,7 @@ const innerLinksVariants = {
 
 const LinkContainer = ({ children }: ChildOnlyProp) => {
   return (
-    <HStack className="w-full justify-between py-2 ps-2 pe-8 hover:bg-[ednBackground]">
+    <HStack className="w-full justify-between py-2 ps-2 pe-8 hover:bg-background">
       {children}
     </HStack>
   )
@@ -83,22 +84,19 @@ const NavLink = ({ item, path, toggle }: NavLinkProps) => {
               {t(item.id)}
             </SideNavLink>
           )}
-          {!item.href && (
-            <div
-              className="w-full cursor-pointer"
-              onClick={() => setIsOpen(!isOpen)}
-            >
-              {t(item.id)}
-            </div>
-          )}
-          <motion.div
-            className="flex cursor-pointer"
+          <button
+            type="button"
+            className={cn(
+              "flex items-center justify-between gap-2 text-start",
+              !item.href && "w-full"
+            )}
             onClick={() => setIsOpen(!isOpen)}
-            variants={dropdownIconContainerVariant}
-            animate={isOpen ? "open" : "closed"}
+            aria-expanded={isOpen}
+            aria-label={item.href ? t(item.id) : undefined}
           >
-            <ChevronRight className="h-6 w-6 text-body-medium" />
-          </motion.div>
+            {!item.href && t(item.id)}
+            <ToggleChevron isOpen={isOpen} />
+          </button>
         </LinkContainer>
         <motion.div
           className="ps-4 text-sm leading-relaxed font-normal"
@@ -132,34 +130,27 @@ export type SideNavMobileProps = {
 // TODO consolidate into SideNav
 const SideNavMobile = ({ path }: SideNavMobileProps) => {
   const t = useTranslations("page-developers-docs")
+  const tCommon = useTranslations("common")
 
   const [isOpen, setIsOpen] = useState<boolean>(false)
 
-  // Add trailing slash to path for docLinks match
-  const pageTitleId =
-    getPageTitleId(path + "/", docLinks) || ("Change page" as TranslationKey)
+  const pageTitleId = getPageTitleId(path, docLinks)
 
   return (
-    <div className="sticky top-[75px] z-sticky h-auto w-full bg-background-highlight lg:hidden">
-      <motion.div>
-        <Center
-          className="box-border cursor-pointer border-b bg-background-highlight px-8 py-4 font-medium text-primary"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          <div>{t(pageTitleId)}</div>
-          <motion.div
-            className="flex cursor-pointer"
-            variants={dropdownIconContainerVariant}
-            animate={isOpen ? "open" : "closed"}
-          >
-            <ChevronRight className="h-6 w-6 text-body-medium" />
-          </motion.div>
-        </Center>
-      </motion.div>
+    <div className="sticky top-[75px] z-sticky flex max-h-[calc(100dvh-75px)] w-full flex-col bg-background-highlight lg:hidden">
+      <button
+        type="button"
+        className="flex w-full shrink-0 items-center justify-center gap-2 border-b bg-background-highlight px-8 py-4 font-medium text-primary"
+        onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+      >
+        {pageTitleId ? t(pageTitleId) : tCommon("nav-developers-docs")}
+        <ToggleChevron isOpen={isOpen} />
+      </button>
       <AnimatePresence>
         {isOpen && (
           <motion.nav
-            className="max-h-[calc(100vh - 139px)] h-auto overflow-x-hidden overflow-y-scroll border-b p-2"
+            className="min-h-0 overflow-x-hidden overflow-y-auto border-b p-2"
             key="nav"
             initial={{ opacity: 0 }}
             animate={{

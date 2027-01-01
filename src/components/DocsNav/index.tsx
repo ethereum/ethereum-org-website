@@ -84,6 +84,7 @@ type DocsNavProps = {
 }
 
 const DocsNav = ({ contentNotTranslated }: DocsNavProps) => {
+  const t = useTranslations("page-developers-docs")
   const pathname = usePathname()
   // Construct array of all linkable documents in order recursively
   const docsArray: DocsArrayProps[] = []
@@ -108,10 +109,10 @@ const DocsNav = ({ contentNotTranslated }: DocsNavProps) => {
 
   // Find index that matches current page
   const slashedPathname = pathname.endsWith("/") ? pathname : `${pathname}/`
-  const currentIndex = Math.max(
-    docsArray.findIndex(({ href }) => href === slashedPathname),
-    0
+  const currentIndex = docsArray.findIndex(
+    ({ href }) => href === slashedPathname
   )
+  if (currentIndex === -1) return null
 
   // Extract previous and next doc based on current index +/- 1
   const previousDoc = currentIndex - 1 >= 0 ? docsArray[currentIndex - 1] : null
@@ -125,7 +126,7 @@ const DocsNav = ({ contentNotTranslated }: DocsNavProps) => {
         "mt-8 justify-between gap-4",
         "items-stretch"
       )}
-      aria-label="Paginate to document"
+      aria-label={`${t("previous")} / ${t("next")}`}
     >
       <CardLink
         docData={previousDoc}

@@ -1,5 +1,5 @@
 declare module "*developer-docs-links.yaml" {
-  import { DeveloperDocsLink } from "./src/types"
+  import { DeveloperDocsLink } from "@/lib/interfaces"
   const content: Array<DeveloperDocsLink>
   export default content
 }
