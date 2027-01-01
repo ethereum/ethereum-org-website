@@ -103,7 +103,7 @@ En cours :
 
 ## Progrès actuels {#current-progress}
 
-À la mi-2026 :
+En décembre 2026 :
 
 - **Construction de blocs et résistance à la censure** : L'ePBS et les listes d'accès au niveau du bloc sont en ligne sur les réseaux de test Sepolia et Hoodi dans le cadre de Glamsterdam. FOCIL a été refusé pour Hegotá en décembre 2026.
 - **Finalité** : Une finalité plus rapide vient désormais après les travaux post-quantiques. Les développeurs principaux ont écarté le consensus découplé à court terme en décembre 2026, et aucune mise à jour pour accélérer la finalité n'a été programmée.

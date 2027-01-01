@@ -37,7 +37,7 @@ Questo è il motivo per cui una modifica a Ethereum, un aggiornamento del portaf
 
 <Card size="lg" title="Informatica quantistica" description="Qualcuno potrebbe falsificare la prova che hai approvato un pagamento?" ctaLabel="Scopri di più sulla resistenza quantistica" href="/roadmap/security/quantum-resistance/" />
 
-<Card size="lg" title="Intelligenza artificiale" description="Qualcuno potrebbe trovare un errore nel software che elabora il tuo pagamento?" ctaLabel="Scopri di più sulla resilienza dell'IA" href="/roadmap/security/ai-resilience/" />
+<Card size="lg" title="Intelligenza artificiale" description="Qualcuno potrebbe trovare un errore nel software che elabora il tuo pagamento?" ctaLabel="Scopri di più sulla resilienza all'IA" href="/roadmap/security/ai-resilience/" />
 
 </Grid>
 

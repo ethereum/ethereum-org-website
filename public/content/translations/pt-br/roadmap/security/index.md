@@ -103,7 +103,7 @@ Em andamento:
 
 ## Progresso atual {#current-progress}
 
-Em meados de 2026:
+Em dezembro de 2026:
 
 - **Construção de blocos e resistência à censura**: ePBS e listas de acesso no nível do bloco estão ativas nas redes de teste Sepolia e Hoodi como parte da Glamsterdam. FOCIL foi recusado para Hegotá em dezembro de 2026.
 - **Finalidade**: A finalidade mais rápida agora vem após o trabalho pós-quântico. Os desenvolvedores principais descartaram o consenso desacoplado para o curto prazo em dezembro de 2026, e nenhuma atualização para acelerar a finalidade foi programada.

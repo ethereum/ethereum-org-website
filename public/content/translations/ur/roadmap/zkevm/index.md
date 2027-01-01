@@ -66,7 +66,7 @@ template: roadmap
 
 <span dir="ltr">zkEVM</span> لیئر ۱ (L1) کی توثیق کے لیے بنیادی چیلنج رفتار ہے۔ ایتھیریم بلاکس ہر 12 سیکنڈ میں تیار ہوتے ہیں، جس کا مطلب ہے کہ اتفاق رائے کے لیے کارآمد ہونے کے لیے ثبوتوں کو اسی ٹائم فریم کے اندر تیار کرنے کی ضرورت ہے۔
 
-ثابت کرنا بہت تیز ہو گیا ہے: [Ethproofs](https://ethproofs.org/) پر ٹریک کیے گئے کئی <span dir="ltr">zkVM</span> ثابت کنندگان نے <span dir="ltr">Mainnet</span> بلاکس کو <span dir="ltr">10</span> سیکنڈ سے کم وقت میں ثابت کرنے کا مظاہرہ کیا ہے۔ تاہم، ثابت کرنے کا وقت اتفاق رائے کے لیے تیار ہونے کے مترادف نہیں ہے۔ اتفاق رائے کے لیے ثبوتوں کی اہمیت کے لیے، انہیں ہر بلاک کے لیے قابل اعتماد طریقے سے تیار کیا جانا چاہیے، نیٹ ورک پر شیئر کیا جانا چاہیے اور وقت پر توثیق کی جانی چاہیے۔ اب تحقیق اس فرق کو ختم کرنے اور ریئل ٹائم ثابت کرنے کو چلانے کے لیے سستا بنانے پر مرکوز ہے، بذریعہ:
+ثابت کرنا بہت تیز ہو گیا ہے: [Ethproofs](https://ethproofs.org/) پر ٹریک کیے گئے کئی <span dir="ltr">zkVM</span> ثابت کنندگان نے مین نیٹ بلاکس کو <span dir="ltr">10</span> سیکنڈ سے کم وقت میں ثابت کرنے کا مظاہرہ کیا ہے۔ تاہم، ثابت کرنے کا وقت اتفاق رائے کے لیے تیار ہونے کے مترادف نہیں ہے۔ اتفاق رائے کے لیے ثبوتوں کی اہمیت کے لیے، انہیں ہر بلاک کے لیے قابل اعتماد طریقے سے تیار کیا جانا چاہیے، نیٹ ورک پر شیئر کیا جانا چاہیے اور وقت پر توثیق کی جانی چاہیے۔ اب تحقیق اس فرق کو ختم کرنے اور ریئل ٹائم ثابت کرنے کو چلانے کے لیے سستا بنانے پر مرکوز ہے، بذریعہ:
 
 - **متوازی کاری (Parallelization)**: ثابت کرنے کے کام کو متعدد مشینوں میں تقسیم کرنا
 - **مخصوص ہارڈویئر**: <span dir="ltr">ZK</span> ثابت کرنے کے لیے بہتر بنائے گئے سرکٹس اور ہارڈویئر ڈیزائن کرنا
@@ -93,9 +93,9 @@ template: roadmap
 
 | نفاذ | فن تعمیر |
 |----------------|--------------|
-| [LambdaVM](https://github.com/yetanotherco/lambda_vm) | <span dir="ltr">RV64IM_Zicclsm</span> |
-| [OpenVM](https://github.com/openvm-org/openvm) | <span dir="ltr">RV64IM_Zicclsm</span> |
-| [ZisK](https://github.com/0xPolygonHermez/zisk) | <span dir="ltr">RV64IMFDAC_Zicclsm</span> |
+| [<span dir="ltr">LambdaVM</span>](https://github.com/yetanotherco/lambda_vm) | <span dir="ltr">RV64IM_Zicclsm</span> |
+| [<span dir="ltr">OpenVM</span>](https://github.com/openvm-org/openvm) | <span dir="ltr">RV64IM_Zicclsm</span> |
+| [<span dir="ltr">ZisK</span>](https://github.com/0xPolygonHermez/zisk) | <span dir="ltr">RV64IMFDAC_Zicclsm</span> |
 
 یہ <span dir="ltr">EVM</span> بائٹ کوڈ پر عمل درآمد کرنے کے لیے <span dir="ltr">RISC-V</span> پر مبنی ورچوئل مشینیں استعمال کرتے ہیں، پھر درست عمل درآمد کے <span dir="ltr">ZK</span> ثبوت تیار کرتے ہیں۔ تازہ ترین ٹیسٹ کے نتائج ٹریکر پر موجود ہیں، اور ان اور دیگر <span dir="ltr">zkVMs</span> کے لیے ثابت کرنے کی کارکردگی کو [Ethproofs](https://ethproofs.org/) پر ٹریک کیا جاتا ہے۔
 
@@ -112,7 +112,7 @@ template: roadmap
 <AlertEmoji text="🧪" />
 <AlertContent>
 <AlertDescription>
-<span dir="ltr">zkEVM L1</span> کی توثیق پر فعال تحقیق جاری ہے اور اسے ابھی تک پروڈکشن ایتھیریم کلائنٹس میں ضم نہیں کیا گیا ہے۔ اختیاری عمل درآمد کے ثبوت (<span dir="ltr">EIP-8025</span>) کو پہلے قدم کے طور پر تجویز کیا گیا ہے، لیکن وہ نیٹ ورک اپ گریڈ کے لیے طے شدہ نہیں ہیں۔
+<span dir="ltr">zkEVM</span> لیئر ۱ (L1) کی توثیق پر فعال تحقیق جاری ہے اور اسے ابھی تک پروڈکشن ایتھیریم کلائنٹس میں ضم نہیں کیا گیا ہے۔ اختیاری عمل درآمد کے ثبوت (<span dir="ltr">EIP-8025</span>) کو پہلے قدم کے طور پر تجویز کیا گیا ہے، لیکن وہ نیٹ ورک اپ گریڈ کے لیے طے شدہ نہیں ہیں۔
 </AlertDescription>
 </AlertContent>
 </Alert>

@@ -103,7 +103,7 @@ Probíhá:
 
 ## Současný pokrok {#current-progress}
 
-K polovině roku 2026:
+K prosinci 2026:
 
 - **Tvorba bloků a odolnost vůči cenzuře**: ePBS a seznamy přístupů na úrovni bloku běží na testnetech Sepolia a Hoodi jako součást Glamsterdamu. FOCIL byl pro Hegotá v prosinci 2026 zamítnut.
 - **Finalita**: Rychlejší finalita nyní přichází na řadu až po postkvantové práci. Hlavní vývojáři v prosinci 2026 vyloučili oddělený konsensus pro blízkou budoucnost a žádný upgrade pro urychlení finality nebyl naplánován.

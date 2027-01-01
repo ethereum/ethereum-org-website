@@ -119,7 +119,7 @@ Ne. „Post-AI“ je cíl, nikoli záruka. Výzkumníci z Ethlabs, kteří stoj�
 8. [Postkvantový plán Etherea](https://pq.ethereum.org/plan/) - _Nadace Ethereum_
 9. [Prvotní myšlenky o pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Pohled Ethlabs na postkvantové a post-AI časové osy](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
-11. [All Core Devs Execution call #252, 29. prosince 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
+11. [Hovor All Core Devs Execution #252, 29. prosince 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
 12. [Upgrade vrstvy konsensu na 7. ledna 2027: dočasné pozastavení automatických penalizací atestátorů](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _Nadace Ethereum_
 
 - [Příprava Etherea na kvantové počítače](/roadmap/security/quantum-resistance/)

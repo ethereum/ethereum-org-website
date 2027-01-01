@@ -119,7 +119,7 @@ Não. "Pós-IA" é um objetivo, não uma garantia. Os pesquisadores da Ethlabs p
 8. [Plano pós-quântico do Ethereum](https://pq.ethereum.org/plan/) - _Fundação Ethereum_
 9. [Pensamentos iniciais sobre pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Uma visão da Ethlabs sobre os cronogramas pós-quânticos e pós-IA](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
-11. [Chamada All Core Devs Execution nº 252, 29 de dezembro de 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
+11. [Chamada All Core Devs Execution #252, 29 de dezembro de 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
 12. [Atualização da camada de consenso para 7 de janeiro de 2027: pausando temporariamente os slashings automáticos de atestadores](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _Fundação Ethereum_
 
 - [Preparando o Ethereum para computadores quânticos](/roadmap/security/quantum-resistance/)
