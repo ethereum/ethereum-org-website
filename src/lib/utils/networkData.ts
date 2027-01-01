@@ -79,7 +79,7 @@ export function compileNetworks(
       return {
         ...rollup,
         ...metricsFor(rollup.growthepieID, rollup.chainName, sources, wallets),
-        tvl: project.tvs.breakdown.total,
+        tvl: project?.tvs.breakdown.total ?? 0,
         networkMaturity: networkMaturity(project),
         blockspaceData: sources.blockspace?.[rollup.growthepieID] ?? null,
       }
