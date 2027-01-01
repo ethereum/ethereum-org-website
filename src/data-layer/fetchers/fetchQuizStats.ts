@@ -84,7 +84,10 @@ export async function fetchQuizStats(): Promise<QuizStatsData> {
       ...extraParams,
     })
 
-    const response = await fetchRetry(`${matomoUrl}/index.php?${params}`)
+    const response = await fetchRetry(`${matomoUrl}/index.php?${params}`, {
+      // Matomo can build these lifetime reports on request
+      timeoutInMs: 120_000,
+    })
 
     if (!response.ok) {
       throw new Error(
