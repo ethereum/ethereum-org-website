@@ -59,9 +59,8 @@ export default async function WalletsPageJsonLD({
         publisher: REFERENCE.ETHEREUM_FOUNDATION,
         about: {
           "@type": "Thing",
-          name: "Ethereum Wallets",
-          description:
-            "Complete guide to Ethereum wallets, types, features, and how to use them safely",
+          name: t("page-wallets-title"),
+          description: t("page-wallets-meta-description"),
         },
         dateModified: lastEditDate,
       },

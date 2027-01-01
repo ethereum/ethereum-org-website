@@ -382,7 +382,7 @@ export async function generateMetadata(props: {
     slug: ["layer-2", "learn"],
     title: t("page-layer-2-learn-meta-title"),
     description: t("page-layer-2-learn-description"),
-    image: "/images/layer-2/learn-hero.png",
+    image: "/images/network-column-rooftop-piping-construction.png",
   })
 }
 

@@ -79,9 +79,8 @@ export default async function TrillionDollarSecurityPageJsonLD({
         publisher: REFERENCE.ETHEREUM_FOUNDATION,
         about: {
           "@type": "Thing",
-          name: "Ethereum Security",
-          description:
-            "Comprehensive security analysis of Ethereum's trillion-dollar ecosystem",
+          name: t("page-trillion-dollar-security-title"),
+          description: t("page-trillion-dollar-security-meta-description"),
         },
       },
     ],

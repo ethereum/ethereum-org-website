@@ -8,7 +8,7 @@ import type { CatalogWallet } from "@/lib/utils/walletData"
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
 import { REFERENCE } from "@/lib/jsonld/references"
-import { WALLET_APPLICATION_CATEGORY } from "@/lib/jsonld/software"
+import { WALLET_APPLICATION_CATEGORY, walletOffer } from "@/lib/jsonld/software"
 
 type Persona = {
   id: string
@@ -92,11 +92,7 @@ export default async function PersonaPageJsonLD({
               }),
               url: wallet.url,
               ...WALLET_APPLICATION_CATEGORY,
-              offers: {
-                "@type": "Offer",
-                price: "0",
-                priceCurrency: "USD",
-              },
+              offers: walletOffer(wallet.fees),
             },
           }
         }),

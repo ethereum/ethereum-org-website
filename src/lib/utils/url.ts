@@ -138,12 +138,13 @@ export const normalizeUrlForJsonLd = (
   locale: string | Lang | undefined,
   pathWithoutLocale: string
 ): string => {
-  const path = locale
-    ? join(locale === DEFAULT_LOCALE ? "" : locale, pathWithoutLocale)
-    : pathWithoutLocale
-  const url = new URL(path, SITE_URL)
-  // Match the canonical URL (trailingSlash: true); files keep their extension
-  if (!url.pathname.endsWith("/") && !isFile(url.pathname)) url.pathname += "/"
+  const url = new URL(pathWithoutLocale, SITE_URL)
+  // Files are served once, with no locale prefix or trailing slash
+  if (isFile(url.pathname)) return url.toString()
+  if (locale && locale !== DEFAULT_LOCALE)
+    url.pathname = join(locale, url.pathname)
+  // Match the canonical URL (trailingSlash: true)
+  if (!url.pathname.endsWith("/")) url.pathname += "/"
   return url.toString()
 }
 

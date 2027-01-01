@@ -17,6 +17,8 @@ const cases: Array<
   ["en", "/assets/#brand", "https://ethereum.org/assets/#brand"],
   ["en", "/assets#brand", "https://ethereum.org/assets/#brand"],
   ["en", "/reports/report.pdf", "https://ethereum.org/reports/report.pdf"],
+  ["es", "/reports/report.pdf", "https://ethereum.org/reports/report.pdf"],
+  ["es", "/assets#brand", "https://ethereum.org/es/assets/#brand"],
   [
     undefined,
     "/images/wallets/wallet-hero.png",

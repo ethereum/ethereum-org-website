@@ -622,7 +622,7 @@ export async function generateMetadata({
     twitterDescription: t(
       "page-what-is-ethereum-network-twitter-meta-description"
     ),
-    image: "/images/what-is-ethereum-network.png",
+    image: "/images/what-is-ethereum-network/what-is-ethereum-network.png",
   })
 }
 

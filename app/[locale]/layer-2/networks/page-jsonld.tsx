@@ -76,29 +76,33 @@ export default async function Layer2NetworksPageJsonLD({
             additionalProperty: [
               {
                 "@type": "PropertyValue",
-                name: "Network Type",
+                name: t("page-layer-2-networks-network-type"),
                 value: network.networkType,
               },
               {
                 "@type": "PropertyValue",
-                name: "Maturity Level",
-                value: network.networkMaturity,
+                name: t("page-layer-2-networks-network-maturity"),
+                value: t(
+                  `page-layer-2-networks-${network.networkMaturity}-label`
+                ),
               },
               {
                 "@type": "PropertyValue",
-                name: "Total Value Locked (TVL)",
-                value: network.tvl ? `$${network.tvl.toLocaleString()}` : "N/A",
+                name: t("page-layer-2-networks-market-share"),
+                value: cards[index].tvl,
               },
+              ...(cards[index].txFee === null
+                ? []
+                : [
+                    {
+                      "@type": "PropertyValue",
+                      name: t("page-layer-2-networks-avg-transaction-fee"),
+                      value: cards[index].txFee,
+                    },
+                  ]),
               {
                 "@type": "PropertyValue",
-                name: "Daily Transaction Cost",
-                value: network.txCosts
-                  ? `$${network.txCosts.toFixed(2)}`
-                  : "N/A",
-              },
-              {
-                "@type": "PropertyValue",
-                name: "Supported Wallets",
+                name: t("page-layer-2-networks-wallet-support"),
                 value: cards[index].walletSupport,
               },
             ],

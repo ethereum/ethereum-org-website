@@ -5,7 +5,7 @@ import { FileContributor } from "@/lib/types"
 import PageJsonLD from "@/components/PageJsonLD"
 
 import {
-  type DeveloperTool,
+  type DeveloperToolWithCategory,
   getToolKey,
   getToolPrimaryUrl,
 } from "@/lib/utils/developerToolsData"
@@ -27,7 +27,7 @@ export default async function DevelopersToolsCategoryJsonLD({
   category: string
   categoryLabel: string
   categoryDescription: string
-  categoryTools: DeveloperTool[]
+  categoryTools: DeveloperToolWithCategory[]
   contributors: FileContributor[]
 }) {
   const t = await getTranslations({
@@ -83,7 +83,7 @@ export default async function DevelopersToolsCategoryJsonLD({
           item: {
             "@type": "SoftwareApplication",
             name: tool.name,
-            description: tool.description,
+            description: tool.descriptionStripped,
             // Prefer the tool's own site, fall back to its top repo, and as a
             // last resort its canonical page here (some tools have neither a
             // website nor a repo).

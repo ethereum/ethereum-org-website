@@ -11,7 +11,7 @@ import { getWalletPlatforms } from "@/lib/utils/walletData"
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
 import { REFERENCE } from "@/lib/jsonld/references"
-import { WALLET_APPLICATION_CATEGORY } from "@/lib/jsonld/software"
+import { WALLET_APPLICATION_CATEGORY, walletOffer } from "@/lib/jsonld/software"
 
 export default async function FindWalletPageJsonLD({
   locale,
@@ -89,11 +89,7 @@ export default async function FindWalletPageJsonLD({
               ...(os.length > 0 && {
                 operatingSystem: os.join(", "),
               }),
-              offers: {
-                "@type": "Offer",
-                price: "0",
-                priceCurrency: "USD",
-              },
+              offers: walletOffer(wallet.fees),
               additionalProperty: [
                 {
                   "@type": "PropertyValue",

@@ -54,7 +54,7 @@ export default async function DevelopersToolsToolJsonLD({
         "@type": "WebPage",
         "@id": url,
         name: tool.name,
-        description: tool.description,
+        description: tool.descriptionStripped,
         url: url,
         inLanguage: locale,
         contributor: contributorList,
@@ -74,7 +74,7 @@ export default async function DevelopersToolsToolJsonLD({
         "@type": "SoftwareApplication",
         "@id": `${url}#tool`,
         name: tool.name,
-        description: tool.description,
+        description: tool.descriptionStripped,
         ...(externalUrl ? { url: externalUrl } : {}),
         ...(tool.thumbnail_url || tool.banner_url
           ? { image: tool.thumbnail_url || tool.banner_url }

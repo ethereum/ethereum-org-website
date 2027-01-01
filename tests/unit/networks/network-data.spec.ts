@@ -9,6 +9,7 @@ import {
   getNextNetwork,
   getRelatedNetworks,
   MATURITY_KEY,
+  toNetworkCard,
   WALLET_KEY,
 } from "@/lib/utils/networkData"
 
@@ -57,6 +58,26 @@ test.describe("filterNetwork", () => {
     expect(filterNetwork(card("maturing", []), {}, "op stack")).toBe(true)
     expect(filterNetwork(card("maturing", []), {}, "starknet")).toBe(false)
   })
+})
+
+test("toNetworkCard never shows a tiny fee as zero", () => {
+  const getTxFee = (txCosts: number | null) =>
+    toNetworkCard(
+      {
+        ...NETWORKS[0],
+        chainName: "Arbitrum One",
+        feeToken: ["ETH"],
+        walletSlugs: [],
+        activeAddresses: null,
+        launchDate: null,
+        txCosts,
+      },
+      { locale: "en", description: "", walletsTotal: 0 }
+    ).txFee
+
+  expect(getTxFee(0.0002)).toBe("$0.00020")
+  expect(getTxFee(0.25)).toBe("$0.25")
+  expect(getTxFee(null)).toBeNull()
 })
 
 test("getNextNetwork wraps from the last to the first", () => {

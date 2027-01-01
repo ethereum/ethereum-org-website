@@ -18,6 +18,7 @@ export default async function IndexPageJsonLD({
   locale: Lang | undefined
 }) {
   const t = await getTranslations("page-index")
+  const tCommon = await getTranslations("common")
 
   const url = normalizeUrlForJsonLd(locale, "/")
 
@@ -45,8 +46,7 @@ export default async function IndexPageJsonLD({
         about: {
           "@type": "Thing",
           name: "Ethereum",
-          description:
-            "Ethereum is a global, open-source blockchain network with smart contract functionality, and a platform that powers digital ownership, decentralized finance (DeFi), and privacy-preserving applications.",
+          description: tCommon("site-description"),
           image: `${SITE_URL}/images/assets/eth-diamond-glyph.png`,
           sameAs: [
             "https://www.wikidata.org/wiki/Q16783523",

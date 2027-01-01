@@ -57,15 +57,14 @@ export default async function StartPageJsonLD({
         isPartOf: webPageId,
         headline: t("page-start-title"),
         description: t("page-start-meta-description"),
-        image: `${SITE_URL}/images/heroes/developers-hub-hero.jpg`,
+        image: `${SITE_URL}/images/heroes/developers-hub-hero.png`,
         author: [REFERENCE.ETHEREUM_COMMUNITY],
         publisher: REFERENCE.ETHEREUM_FOUNDATION,
         contributor: contributorList,
         about: {
           "@type": "Thing",
-          name: "Getting Started with Ethereum",
-          description:
-            "Beginner's guide to getting started with Ethereum, crypto wallets, and web3",
+          name: t("page-start-title"),
+          description: t("page-start-meta-description"),
         },
       },
     ],

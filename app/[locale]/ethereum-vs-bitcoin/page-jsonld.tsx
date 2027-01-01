@@ -22,6 +22,7 @@ export default async function EthereumVsBitcoinPageJsonLD({
   contributors: FileContributor[]
 }) {
   const t = await getTranslations("page-ethereum-vs-bitcoin")
+  const tCommon = await getTranslations("common")
 
   const url = normalizeUrlForJsonLd(locale, `/ethereum-vs-bitcoin/`)
 
@@ -70,14 +71,14 @@ export default async function EthereumVsBitcoinPageJsonLD({
           {
             "@type": "Thing",
             name: "Ethereum",
-            description:
-              "A decentralized platform for applications and digital economies powered by smart contracts",
+            description: tCommon("site-description"),
           },
           {
             "@type": "Thing",
             name: "Bitcoin",
-            description:
-              "A peer-to-peer digital currency system and the first decentralized cryptocurrency",
+            description: t
+              .raw("page-ethereum-vs-bitcoin-bitcoin-section-1")
+              .replace(/<[^>]*>/g, ""),
           },
         ],
         dateModified: lastEditDate,

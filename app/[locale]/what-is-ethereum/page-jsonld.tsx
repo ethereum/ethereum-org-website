@@ -22,6 +22,7 @@ export default async function WhatIsEthereumPageJsonLD({
   contributors: FileContributor[]
 }) {
   const t = await getTranslations("page-what-is-ethereum")
+  const tCommon = await getTranslations("common")
 
   const url = normalizeUrlForJsonLd(locale, `/what-is-ethereum/`)
 
@@ -66,8 +67,7 @@ export default async function WhatIsEthereumPageJsonLD({
         about: {
           "@type": "Thing",
           name: "Ethereum",
-          description:
-            "Comprehensive guide to Ethereum, its network, capabilities, and how it works",
+          description: tCommon("site-description"),
         },
         dateModified: lastEditDate,
       },

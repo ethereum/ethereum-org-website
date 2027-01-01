@@ -37,9 +37,8 @@ export default async function DepositContractJsonLD({
         reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
         about: {
           "@type": "Thing",
-          name: "Ethereum Deposit Contract",
-          description:
-            "Official Ethereum deposit contract address for staking validators",
+          name: t("page-staking-deposit-contract-meta-title"),
+          description: t("page-staking-deposit-contract-meta-desc"),
         },
       },
     ],

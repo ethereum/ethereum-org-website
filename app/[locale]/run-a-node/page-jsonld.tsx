@@ -65,9 +65,8 @@ export default async function RunANodePageJsonLD({
         publisher: REFERENCE.ETHEREUM_FOUNDATION,
         about: {
           "@type": "Thing",
-          name: "Running an Ethereum Node",
-          description:
-            "Guide to running your own Ethereum node, benefits, and requirements",
+          name: t("page-run-a-node-meta-title"),
+          description: t("page-run-a-node-meta-description"),
         },
         dateModified: lastEditDate,
       },

@@ -22,6 +22,7 @@ export default async function WhatIsTheEthereumNetworkPageJsonLD({
   contributors: FileContributor[]
 }) {
   const t = await getTranslations("page-what-is-the-ethereum-network")
+  const tCommon = await getTranslations("common")
 
   const url = normalizeUrlForJsonLd(locale, `/what-is-the-ethereum-network/`)
 
@@ -62,15 +63,14 @@ export default async function WhatIsTheEthereumNetworkPageJsonLD({
         isPartOf: webPageId,
         headline: t("page-what-is-ethereum-network-title"),
         description: t("page-what-is-ethereum-network-meta-description"),
-        image: `${SITE_URL}/images/what-is-ethereum-network.png`,
+        image: `${SITE_URL}/images/what-is-ethereum-network/what-is-ethereum-network.png`,
         author: [REFERENCE.ETHEREUM_COMMUNITY],
         publisher: REFERENCE.ETHEREUM_FOUNDATION,
         contributor: contributorList,
         about: {
           "@type": "Thing",
-          name: "Ethereum Network",
-          description:
-            "Comprehensive guide to the Ethereum network, including fees, staking, layer 2 solutions, and live network data",
+          name: tCommon("nav-ethereum-network-label"),
+          description: t("page-what-is-ethereum-network-meta-description"),
         },
         dateModified: lastEditDate,
       },

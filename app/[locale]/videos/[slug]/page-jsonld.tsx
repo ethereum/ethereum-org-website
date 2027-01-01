@@ -23,13 +23,13 @@ export default async function VideoPageJsonLD({
   const videoGalleryUrl = normalizeUrlForJsonLd(locale, "/videos/")
 
   // Resolve a known Person or Organization if one matches the author
-  // string. Otherwise fall back to an anonymous Person using the raw
-  // value.
+  // string. Otherwise fall back to the raw name with no type, since most
+  // unknown authors are channels or companies.
   const { authorGraphNodes } = resolveAuthorsFromFrontmatter(frontmatter.author)
   const creator =
     authorGraphNodes.length > 0
       ? { "@id": authorGraphNodes[0]["@id"] }
-      : { "@type": "Person" as const, name: frontmatter.author }
+      : { name: frontmatter.author }
 
   const videoObjectId = { "@id": `${url}#video` }
 

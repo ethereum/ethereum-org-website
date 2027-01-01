@@ -25,7 +25,10 @@ export default async function AppsCategoryJsonLD({
 }) {
   const t = await getTranslations("page-apps")
 
-  const url = normalizeUrlForJsonLd(locale, `/apps/categories/${categoryName}/`)
+  const url = normalizeUrlForJsonLd(
+    locale,
+    `/apps/categories/${category.slug}/`
+  )
   // Get apps for this category
   const categoryApps = appsData[categoryName] || []
 
@@ -51,7 +54,7 @@ export default async function AppsCategoryJsonLD({
         isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
         breadcrumb: await getBreadcrumbListJsonLd(
           locale,
-          `/apps/categories/${categoryName}`,
+          `/apps/categories/${category.slug}`,
           t(category.name)
         ),
         publisher: REFERENCE.ETHEREUM_FOUNDATION,

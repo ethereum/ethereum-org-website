@@ -59,7 +59,7 @@ export default async function Layer2LearnPageJsonLD({
         isPartOf: webPageId,
         headline: t("page-layer-2-learn-title"),
         description: t("page-layer-2-learn-description"),
-        image: `${SITE_URL}/images/layer-2/learn-hero.png`, // TODO: adjust value when the old theme breakpoints are removed (src/theme.ts)
+        image: `${SITE_URL}/images/network-column-rooftop-piping-construction.png`, // TODO: adjust value when the old theme breakpoints are removed (src/theme.ts)
         author: [REFERENCE.ETHEREUM_COMMUNITY],
         publisher: REFERENCE.ETHEREUM_FOUNDATION,
         contributor: contributorList,

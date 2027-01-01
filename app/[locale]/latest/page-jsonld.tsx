@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server"
+
 import type { BlogPost, FileContributor } from "@/lib/types"
 
 import PageJsonLD from "@/components/PageJsonLD"
@@ -17,6 +19,8 @@ export default async function BlogPageJsonLD({
   blogPosts: BlogPost[]
   contributors: FileContributor[]
 }) {
+  const t = await getTranslations("page-latest")
+
   const url = normalizeUrlForJsonLd(locale, "/latest/")
 
   const contributorList = contributors.map((contributor) => ({
@@ -39,9 +43,8 @@ export default async function BlogPageJsonLD({
       {
         "@type": "CollectionPage",
         "@id": url,
-        name: "Builder updates",
-        description:
-          "Builder resources, tools, and developments from the Ethereum ecosystem.",
+        name: t("page-latest-title"),
+        description: t("page-latest-meta-description"),
         url,
         inLanguage: locale,
         isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,

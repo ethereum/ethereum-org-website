@@ -22,6 +22,7 @@ export default async function StakingPageJsonLD({
   contributors: FileContributor[]
 }) {
   const t = await getTranslations("page-staking")
+  const tCommon = await getTranslations("common")
 
   const url = normalizeUrlForJsonLd(locale, `/staking/`)
 
@@ -65,9 +66,8 @@ export default async function StakingPageJsonLD({
         publisher: REFERENCE.ETHEREUM_FOUNDATION,
         about: {
           "@type": "Thing",
-          name: "Ethereum Staking",
-          description:
-            "Guide to staking ETH, earning rewards, and securing the Ethereum network",
+          name: tCommon("staking"),
+          description: t("page-staking-meta-description"),
         },
         dateModified: lastEditDate,
       },

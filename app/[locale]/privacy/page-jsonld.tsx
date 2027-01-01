@@ -22,6 +22,7 @@ export default async function PrivacyPageJsonLD({
   contributors: FileContributor[]
 }) {
   const t = await getTranslations("page-privacy")
+  const tCommon = await getTranslations("common")
 
   const url = normalizeUrlForJsonLd(locale, `/privacy/`)
 
@@ -66,15 +67,13 @@ export default async function PrivacyPageJsonLD({
         about: [
           {
             "@type": "Thing",
-            name: "Digital privacy",
-            description:
-              "The right to control your own personal data and decide who you share information about yourself with",
+            name: t("page-privacy-title"),
+            description: t("page-privacy-meta-description"),
           },
           {
             "@type": "Thing",
             name: "Ethereum",
-            description:
-              "A decentralized platform for applications and digital economies powered by smart contracts",
+            description: tCommon("site-description"),
           },
         ],
         dateModified: lastEditDate,
