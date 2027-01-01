@@ -41,7 +41,7 @@ To je důvod, proč změna v Ethereu, aktualizace peněženky a změna vašeho v
 
 </Grid>
 
-Obě jsou součástí [bezpečnostní roadmapy Etherea](/roadmap/security/).
+Obojí je součástí [bezpečnostní roadmapy Etherea](/roadmap/security/).
 
 ## Kde mohu tuto práci sledovat? {#follow}
 

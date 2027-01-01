@@ -35,9 +35,9 @@ Aus diesem Grund können eine Änderung an Ethereum, ein Wallet-Update und eine 
 
 <Grid balanced={2}>
 
-<Card size="lg" title="Quantencomputing" description="Könnte jemand den Beweis fälschen, dass du eine Zahlung genehmigt hast?" ctaLabel="Lies mehr über Quantenresistenz" href="/roadmap/security/quantum-resistance/" />
+<Card size="lg" title="Quantencomputing" description="Könnte jemand den Beweis fälschen, dass Sie eine Zahlung genehmigt haben?" ctaLabel="Lesen Sie mehr über Quantenresistenz" href="/roadmap/security/quantum-resistance/" />
 
-<Card size="lg" title="Künstliche Intelligenz" description="Könnte jemand einen Fehler in der Software finden, die deine Zahlung verarbeitet?" ctaLabel="Lies mehr über KI-Resilienz" href="/roadmap/security/ai-resilience/" />
+<Card size="lg" title="Künstliche Intelligenz" description="Könnte jemand einen Fehler in der Software finden, die Ihre Zahlung verarbeitet?" ctaLabel="Lesen Sie mehr über KI-Resilienz" href="/roadmap/security/ai-resilience/" />
 
 </Grid>
 
@@ -47,7 +47,7 @@ Beide sind Teil der [Ethereum-Sicherheits-Roadmap](/roadmap/security/).
 
 Die meisten Inhaber haben heute keinen Grund, ETH wegen Quantencomputing zu bewegen. Teilen Sie niemals Ihre Wiederherstellungsphrase mit jemandem, der ein Upgrade anbietet, und [lernen Sie, wie man Betrug erkennt](/security/scams/).
 
-<Card size="lg" title="Verfolge Ethereums Arbeit im Bereich Post-Quanten- und KI-Sicherheit" description="Finde die neuesten Leitfäden für deine Rolle, den Implementierungsplan, Forschungsergebnisse und Antworten auf häufige Fragen auf pq.ethereum.org." ctaLabel="Finde Leitfäden für deine Situation" href="https://pq.ethereum.org/for-you/" />
+<Card size="lg" title="Verfolgen Sie Ethereums Arbeit im Bereich Post-Quanten- und KI-Sicherheit" description="Finden Sie die neuesten Leitfäden für Ihre Rolle, den Implementierungsplan, Forschungsergebnisse und Antworten auf häufige Fragen auf pq.ethereum.org." ctaLabel="Finden Sie Leitfäden für Ihre Situation" href="https://pq.ethereum.org/for-you/" />
 
 - [Der Implementierungsplan](https://pq.ethereum.org/plan/)
 - [Neueste Updates](https://pq.ethereum.org/updates/)

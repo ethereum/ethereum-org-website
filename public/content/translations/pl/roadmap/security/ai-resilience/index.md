@@ -119,7 +119,7 @@ Nie. „Post-AI” to cel, a nie gwarancja. Badacze z Ethlabs stojący za planem
 8. [Plan postkwantowy Ethereum](https://pq.ethereum.org/plan/) – _Fundacja Ethereum_
 9. [Początkowe przemyślenia na temat pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) – _Mike Neuder_
 10. [Spojrzenie Ethlabs na osie czasu postkwantowe i post-AI](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) – _Ethlabs_
-11. [Spotkanie All Core Devs Execution #252, 29 grudnia 2026 r.](https://forkcast.org/calls/acde/252/) - _Forkcast_
+11. [All Core Devs Execution call #252, 29 grudnia 2026 r.](https://forkcast.org/calls/acde/252/) - _Forkcast_
 12. [Aktualizacja warstwy konsensusu na 7 stycznia 2027 r.: tymczasowe wstrzymanie automatycznych kar dla poświadczających](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _Fundacja Ethereum_
 
 - [Przygotowanie Ethereum na komputery kwantowe](/roadmap/security/quantum-resistance/)

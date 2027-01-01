@@ -124,6 +124,6 @@ Weryfikacja zkEVM w L1 jest w fazie aktywnych badań i nie została jeszcze zint
 - [EIP-8025: Opcjonalne dowody wykonania](https://eips.ethereum.org/EIPS/eip-8025) – Specyfikacja techniczna
 - [EIP-8025: wprowadzenie opcjonalnych dowodów wykonania do Hegotá](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) – Zespół zkEVM Fundacji Ethereum
 - [zkevm.fyi](https://zkevm.fyi) – Książka techniczna o zkEVM dla L1
-- [Specyfikacje PSE zkEVM](https://github.com/privacy-scaling-explorations/zkevm-specs) – Specyfikacje techniczne
+- [PSE zkEVM Specs](https://github.com/privacy-scaling-explorations/zkevm-specs) – Specyfikacje techniczne
 - [The Verge](https://vitalik.eth.limo/general/2024/10/23/futures4.html) – Przegląd ulepszeń weryfikacji autorstwa Vitalika
 - [EF zkEVM Blog](https://zkevm.ethereum.foundation/blog) – Analiza wydajności od zespołu Fundacji Ethereum

@@ -131,6 +131,6 @@ Slibují, že za poplatek předem vystopují a získají zpět vaše ukradené k
 
 **Žádná legitimní služba nemůže zvrátit transakce na blockchainu.** Každý, kdo to slibuje, lže. Jedná se o jeden z nejběžnějších následných podvodů.
 
-## Typy podvodů, na které si dát pozor {#scam-types}
+## Naučte se rozpoznat další podvody {#scam-types}
 
 Podvodníci znovu používají stejnou hrstku triků, od falešných rozdávání (giveaways) a vydávání se za někoho jiného až po pasti s podpisy. Naučit se je rozpoznat je nejlepší způsob, jak se vyhnout tomu, abyste se znovu stali terčem: podívejte se, [jak rozpoznat krypto podvody](/security/scams/).

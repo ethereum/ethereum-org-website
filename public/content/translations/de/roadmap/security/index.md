@@ -35,7 +35,7 @@ FOCIL wurde für [Hegotá](/roadmap/hegota/#focil) vorgeschlagen, das ursprüngl
 
 ## Schnellere Endgültigkeit {#faster-finality}
 
-Für Benutzer ist die [Endgültigkeit](/glossary/#finality) der Moment, in dem eine Transaktion dauerhaft wird, wenn ihre Umkehrung erfordern würde, dass ein Angreifer eine enorme Menge an gestakten ETH kontrolliert. Heute dauert die Endgültigkeit etwa 15 Minuten, und **Forscher wollen dies drastisch verkürzen**. Die Forschung hat mehrere Designs untersucht, darunter Single-Slot-Endgültigkeit, Three-Slot-Endgültigkeit und Minimmit, ein Protokoll, bei dem ein Block nach einer einzigen Abstimmungsrunde endgültig werden kann. Im September 2026 benannte das EF-Protokoll-Cluster den ["entkoppelten Konsens" (decoupled consensus)](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality), der die Endgültigkeit von der Blockproduktion trennt, als seine Designrichtung für schnellere Endgültigkeit. Die Post-Quanten-Sicherheit hat seitdem Priorität erhalten: Im Dezember 2026 haben die Core-Entwickler [den entkoppelten Konsens für die nahe Zukunft ausgeschlossen](https://forkcast.org/calls/acdc/193/) und [eine vorläufige post-quanten Änderung der Art und Weise, wie Validatoren abstimmen, gewählt](https://forkcast.org/calls/acdc/194/), als Hauptmerkmal des kommenden Izar-Upgrades. Endgültigkeit in Sekunden bleibt ein langfristiges Ziel auf der [Strawmap](https://strawmap.org/), und es ist noch kein Upgrade zur Beschleunigung der Endgültigkeit geplant.
+Für Benutzer ist die [Endgültigkeit](/glossary/#finality) der Moment, in dem eine Transaktion dauerhaft wird, wenn ihre Umkehrung erfordern würde, dass ein Angreifer eine enorme Menge an gestakten ETH kontrolliert. Heute dauert die Endgültigkeit etwa 15 Minuten, und **Forscher wollen dies drastisch verkürzen**. Die Forschung hat mehrere Designs untersucht, darunter Single-Slot-Endgültigkeit, Three-Slot-Endgültigkeit und Minimmit, ein Protokoll, bei dem ein Block nach einer einzigen Abstimmungsrunde endgültig werden kann. Im September 2026 benannte das EF-Protokoll-Cluster den [„entkoppelten Konsens“ (decoupled consensus)](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality), der die Endgültigkeit von der Blockproduktion trennt, als seine Designrichtung für schnellere Endgültigkeit. Die Post-Quanten-Sicherheit hat seitdem Priorität erhalten: Im Dezember 2026 haben die Core-Entwickler [den entkoppelten Konsens für die nahe Zukunft ausgeschlossen](https://forkcast.org/calls/acdc/193/) und [eine vorläufige Post-Quanten-Änderung der Art und Weise, wie Validatoren abstimmen, gewählt](https://forkcast.org/calls/acdc/194/), als Hauptmerkmal des kommenden Izar-Upgrades. Endgültigkeit in Sekunden bleibt ein langfristiges Ziel auf der [Strawmap](https://strawmap.org/), und es ist noch kein Upgrade zur Beschleunigung der Endgültigkeit geplant.
 
 Als Vorsichtsmaßnahme gegen gefälschte Validator-Signaturen sollen automatische Strafen (Slashing) für Validatoren, die widersprüchliche Stimmen signieren, im Mainnet vom 7. Januar 2027 an pausieren, bis das [Izar-Upgrade](/roadmap/security/quantum-resistance/#timeline) Validatoren auf quantensichere Signaturen umstellt ([EIP-8560](https://eips.ethereum.org/EIPS/eip-8560)). Die Menge an gestakten ETH, die benötigt wird, um widersprüchliche Blöcke endgültig zu machen, ändert sich nicht. Validatoren können weiterhin Stake verlieren, wenn sie zwei verschiedene Blöcke für denselben Slot vorschlagen, und die Community kann einen Angreifer weiterhin durch ein koordiniertes Upgrade bestrafen, wenn sie dem zustimmt. [Validatoren müssen ihre Clients vor dem 7. Januar 2027 aktualisieren](/staking/#validator-notice).
 
@@ -103,7 +103,7 @@ In Arbeit:
 
 ## Aktueller Fortschritt {#current-progress}
 
-Stand Mitte 2026:
+Stand Dezember 2026:
 
 - **Block-Erstellung und Zensurresistenz**: ePBS und Zugriffslisten auf Blockebene sind als Teil von Glamsterdam auf den Sepolia- und Hoodi-Testnetzen live. FOCIL wurde im Dezember 2026 für Hegotá abgelehnt.
 - **Endgültigkeit**: Schnellere Endgültigkeit kommt nun nach der Post-Quanten-Arbeit. Die Core-Entwickler haben den entkoppelten Konsens im Dezember 2026 für die nahe Zukunft ausgeschlossen, und es ist noch kein Upgrade zur Beschleunigung der Endgültigkeit geplant.
@@ -116,8 +116,8 @@ Kein Teil dieser Arbeit ist abgeschlossen, und alle Zeitpläne sind Schätzungen
 
 - [Wie Quantencomputing und KI die digitale Sicherheit verändern könnten](/pqai/)
 - [Forkcast: Tracker für Ethereum-Netzwerk-Upgrades](https://forkcast.org)
-- [Strawmap: ein Entwurf der Ethereum-L1-Roadmap](https://strawmap.org) - _EF Architecture_
-- [Post-Quanten-Ethereum](https://pq.ethereum.org) - _Ethereum Foundation_
+- [Strawmap: ein Entwurf der Ethereum Layer 1 (L1)-Roadmap](https://strawmap.org) - _EF Architecture_
+- [Post-Quantum Ethereum](https://pq.ethereum.org) - _Ethereum Foundation_
 - [Lean Ethereum Roadmap-Tracker](https://leanroadmap.org) - _ReamLabs_
 - [Proof-of-Stake und Endgültigkeit](/developers/docs/consensus-mechanisms/pos/#finality)
 - [Die EVM](/developers/docs/evm/)

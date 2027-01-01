@@ -127,10 +127,10 @@ Zgłaszanie jest nadal cenne. Zgłoszenia pomagają organom ścigania śledzić 
 
 Oszustwa na odzyskiwanie środków są wymierzone w osoby, które już straciły swoje fundusze. Oszuści monitorują media społecznościowe w poszukiwaniu osób mówiących o tym, że zostały oszukane, a następnie kontaktują się z nimi, podając się za „śledczych blockchain” lub „ekspertów od odzyskiwania krypto”.
 
-Obiecują wyśledzić i odzyskać Twoje skradzione krypto za opłatą z góry. Po zapłaceniu znikają. Niektórzy podszywają się pod policję lub agencje rządowe, albo odsyłają na fałszywe strony do zgłaszania przestępstw, dlatego samodzielnie wpisuj adres oficjalnej strony do zgłaszania w swojej przeglądarce.
+Obiecują wyśledzić i odzyskać Twoje skradzione krypto za opłatą z góry. Po zapłaceniu znikają. Niektórzy podszywają się pod policję lub agencje rządowe albo odsyłają na fałszywe strony do zgłaszania przestępstw, dlatego samodzielnie wpisuj adres oficjalnej strony do zgłaszania w swojej przeglądarce.
 
 **Żadna legalna usługa nie może cofnąć transakcji na blockchainie.** Każdy, kto to obiecuje, kłamie. Jest to jedno z najczęstszych oszustw wtórnych.
 
-## Rodzaje oszustw, na które należy uważać {#scam-types}
+## Naucz się rozpoznawać inne oszustwa {#scam-types}
 
 Oszuści wielokrotnie używają tych samych kilku sztuczek, od fałszywych rozdań (giveaways) i podszywania się pod inne osoby, po pułapki z podpisami. Poznanie ich to najlepszy sposób, aby uniknąć ponownego stania się celem: zobacz, [jak rozpoznać oszustwa krypto](/security/scams/).
