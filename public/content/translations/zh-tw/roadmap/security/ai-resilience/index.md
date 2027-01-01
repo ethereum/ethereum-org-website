@@ -119,7 +119,7 @@ AI 模型在正式環境軟體中發現錯誤的速度已經超過了人工審�
 8. [以太坊的後量子計畫](https://pq.ethereum.org/plan/) - _以太坊基金會_
 9. [關於 pqai27 的初步想法](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Ethlabs 對後量子和後 AI 時間表的看法](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
-11. [第 252 次核心開發者執行會議，2026 年 12 月 29 日](https://forkcast.org/calls/acde/252/) - _Forkcast_
+11. [All Core Devs Execution 會議 #252，2026 年 12 月 29 日](https://forkcast.org/calls/acde/252/) - _Forkcast_
 12. [2027 年 1 月 7 日的共識層升級：暫停自動證明人罰沒](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _以太坊基金會_
 
 - [為量子電腦準備以太坊](/roadmap/security/quantum-resistance/)

@@ -119,7 +119,7 @@ AI 模型在生产软件中发现漏洞的速度已经超过了人工审查的�
 8. [以太坊的后量子计划](https://pq.ethereum.org/plan/) - _以太坊基金会_
 9. [关于 pqai27 的初步想法](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Ethlabs 对后量子和后 AI 时间线的看法](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
-11. [核心开发者执行层会议 #252，2026 年 12 月 29 日](https://forkcast.org/calls/acde/252/) - _Forkcast_
+11. [All Core Devs Execution call #252，2026 年 12 月 29 日](https://forkcast.org/calls/acde/252/) - _Forkcast_
 12. [2027 年 1 月 7 日的共识层升级：暂时停止自动证明人罚没](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _以太坊基金会_
 
 - [让以太坊为量子计算机做好准备](/roadmap/security/quantum-resistance/)

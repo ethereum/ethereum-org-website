@@ -35,9 +35,9 @@ lang: zh
 
 <Grid balanced={2}>
 
-<Card size="lg" title="量子计算" description="有人能伪造您授权付款的证明吗？" ctaLabel="了解抗量子性" href="/roadmap/security/quantum-resistance/" />
+<Card size="lg" title="量子计算" description="有人能伪造你授权付款的证明吗？" ctaLabel="了解抗量子性" href="/roadmap/security/quantum-resistance/" />
 
-<Card size="lg" title="人工智能" description="有人能在处理您付款的软件中发现错误吗？" ctaLabel="了解 AI 弹性" href="/roadmap/security/ai-resilience/" />
+<Card size="lg" title="人工智能" description="有人能在处理你付款的软件中发现错误吗？" ctaLabel="了解 AI 韧性" href="/roadmap/security/ai-resilience/" />
 
 </Grid>
 
@@ -47,7 +47,7 @@ lang: zh
 
 如今，大多数持有者没有理由因为量子计算而转移 ETH。切勿与任何提供升级的人分享你的恢复短语，并[了解如何识别骗局](/security/scams/)。
 
-<Card size="lg" title="关注以太坊的后量子与 AI 安全工作" description="在 pq.ethereum.org 上查找针对您角色的最新指南、实施计划、研究以及常见问题解答。" ctaLabel="查找适合您情况的指南" href="https://pq.ethereum.org/for-you/" />
+<Card size="lg" title="关注以太坊的后量子与 AI 安全工作" description="在 pq.ethereum.org 上查找针对你角色的最新指南、实施计划、研究以及常见问题解答。" ctaLabel="查找适合你情况的指南" href="https://pq.ethereum.org/for-you/" />
 
 - [实施计划](https://pq.ethereum.org/plan/)
 - [最新动态](https://pq.ethereum.org/updates/)

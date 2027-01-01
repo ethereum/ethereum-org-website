@@ -35,7 +35,7 @@ FOCIL 被提議用於 [Hegotá](/roadmap/hegota/#focil)（原先計畫在格蘭�
 
 ## 更快的最終性 {#faster-finality}
 
-對使用者而言，[最終性](/glossary/#finality)是交易成為永久性記錄的時刻，此時若要撤銷該交易，將要求攻擊者控制巨額的質押 ETH。現今最終性大約需要 15 分鐘，而**研究人員希望大幅縮短這個時間**。研究已經探索了幾種設計，包括單時槽最終性、三時槽最終性以及 Minimmit（一種在單輪投票後即可將區塊定案的協定）。2026 年 9 月，以太坊基金會協定團隊將分離最終性與區塊生產的[「解耦共識」(decoupled consensus)](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality) 命名為其實現更快最終性的設計方向。此後，後量子安全成為了優先事項：2026 年 12 月，核心開發者[排除了短期內採用解耦共識的可能性](https://forkcast.org/calls/acdc/193/)，並[選擇了一項針對驗證者投票方式的過渡性後量子變更](https://forkcast.org/calls/acdc/194/)，作為即將到來的 Izar 升級的主要功能。幾秒鐘內的最終性仍然是 [strawmap](https://strawmap.org/) 上的一個長期目標，目前尚未安排任何加速最終性的升級。
+對使用者而言，[最終性](/glossary/#finality)是交易成為永久性記錄的時刻，此時若要撤銷該交易，將要求攻擊者控制巨額的質押 ETH。現今最終性大約需要 15 分鐘，而**研究人員希望大幅縮短這個時間**。研究已經探索了幾種設計，包括單時槽最終性、三時槽最終性以及 Minimmit（一種在單輪投票後即可將區塊定案的協定）。2026 年 9 月，以太坊基金會協定團隊將分離最終性與區塊生產的[「解耦共識」(decoupled consensus)](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality) 定為實現更快最終性的設計方向。此後，後量子安全成為了優先事項：2026 年 12 月，核心開發者[排除了短期內採用解耦共識的可能性](https://forkcast.org/calls/acdc/193/)，並[選擇了一項針對驗證者投票方式的過渡性後量子變更](https://forkcast.org/calls/acdc/194/)，作為即將到來的 Izar 升級的主要功能。幾秒鐘內的最終性仍然是 [strawmap](https://strawmap.org/) 上的一個長期目標，目前尚未安排任何加速最終性的升級。
 
 作為防範偽造驗證者簽章的預防措施，針對簽署衝突投票的驗證者的自動懲罰（罰沒）預定於 2027 年 1 月 7 日起在主網上暫停，直到 [Izar 升級](/roadmap/security/quantum-resistance/#timeline)將驗證者轉移至量子安全簽章（[EIP-8560](https://eips.ethereum.org/EIPS/eip-8560)）為止。將衝突區塊定案所需的質押 ETH 數量不會改變。驗證者如果為同一個時槽提案兩個不同的區塊，仍然會損失質押，且如果社群同意，仍然可以透過協調升級來懲罰攻擊者。[驗證者需要在 2027 年 1 月 7 日之前更新其客戶端](/staking/#validator-notice)。
 
