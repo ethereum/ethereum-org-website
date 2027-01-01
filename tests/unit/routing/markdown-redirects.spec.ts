@@ -89,6 +89,44 @@ test("pages with an agent copy resolve to it, in every form", () => {
   expect(resolve(gas, AGENT_PAGES)).toBeNull()
 })
 
+test("a page costs two rules, however many locales have a copy", () => {
+  // Every server instance compiles and tries each rule on its first requests.
+  const page = "developers/docs/gas"
+  const copies = LOCALES_CODES.map((code) =>
+    code === DEFAULT_LOCALE ? page : `translations/${code}/${page}`
+  )
+  expect(mdRedirects(copies).length - mdRedirects([]).length).toBe(2)
+
+  for (const [i, code] of LOCALES_CODES.entries()) {
+    expect(resolve(`/${code}/${page}.md`, copies)).toBe(
+      `/agent-md/${copies[i]}/index.md`
+    )
+  }
+})
+
+test("locales with different agent pages each keep their own", () => {
+  const pages = [
+    "nft",
+    "translations/es/nft",
+    "translations/fr/dao",
+    "translations/zh/dao",
+  ]
+  expect(resolve("/es/nft.md", pages)).toBe(
+    "/agent-md/translations/es/nft/index.md"
+  )
+  expect(resolve("/fr/nft.md", pages)).toBe(
+    "/content/translations/fr/nft/index.md"
+  )
+  expect(resolve("/zh/dao.md", pages)).toBe(
+    "/agent-md/translations/zh/dao/index.md"
+  )
+  // Not mistaken for zh, and a copy without an English one adds no English rule.
+  expect(resolve("/zh-tw/dao.md", pages)).toBe(
+    "/content/translations/zh-tw/dao/index.md"
+  )
+  expect(resolve("/dao.md", pages)).toBe("/content/dao/index.md")
+})
+
 test("non-markdown and unconfigured-locale paths are left alone", () => {
   expect(resolve("/smart-contracts.mdx")).toBeNull()
   expect(resolve("/smart-contracts/")).toBeNull()

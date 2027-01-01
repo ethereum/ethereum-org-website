@@ -205,35 +205,34 @@ module.exports = (phase) => {
       // Build a strict locale matcher from configured locales, minus the
       // default locale, which is served unprefixed
       const DEFAULT_LOCALE = "en"
-      const LOCALE_ALTS = i18nConfigJson
-        .map(({ code }) => code)
-        .filter((code) => code !== DEFAULT_LOCALE)
-        .join("|") // e.g. "es|fr|..."
+      const LOCALE_PATTERN = mdRedirects.localePattern(
+        i18nConfigJson
+          .map(({ code }) => code)
+          .filter((code) => code !== DEFAULT_LOCALE)
+      )
 
       // Helper function to generate English (no prefix) and locale-prefixed redirects
       const createRedirect = (source, destination, permanent = true) => {
         // For external URLs, don't modify the destination
         const isExternal = destination.startsWith("http")
 
-        // English / default-locale: no prefix in source or destination
-        const defaultRedirect = { source, destination, permanent }
-
+        // English / default-locale: optional prefix in source, none in destination.
         // On Netlify the proxy issues these redirects itself (resolvePathRoute);
         // these rules cover environments where Next's redirects run first.
-        const defaultLocaleRedirect = {
-          source: `/${DEFAULT_LOCALE}${source}`,
+        const defaultRedirect = {
+          source: `/:locale(${DEFAULT_LOCALE})?${source}`,
           destination,
           permanent,
         }
 
         // Locale-prefixed: only match allowed locales (prevents matching arbitrary segments)
         const localeRedirect = {
-          source: `/:locale(${LOCALE_ALTS})${source}`,
+          source: `/:locale(${LOCALE_PATTERN})${source}`,
           destination: isExternal ? destination : `/:locale${destination}`,
           permanent,
         }
 
-        return [defaultRedirect, defaultLocaleRedirect, localeRedirect]
+        return [defaultRedirect, localeRedirect]
       }
 
       return [

@@ -117,6 +117,42 @@ test("legacy sources redirect straight to their destination", () => {
   )
 })
 
+test("next.config.js sends legacy sources to the same place as the proxy", async () => {
+  const loadConfig = nextConfig as unknown as (
+    phase: string,
+    context: object
+  ) => Promise<NextConfig>
+  const config = await loadConfig(PHASE_PRODUCTION_BUILD, {})
+  const rules = (await config.redirects!()).map((rule) => ({
+    ...rule,
+    match: match<{ locale?: string }>(rule.source),
+  }))
+
+  for (const [source] of legacyRedirects) {
+    const path = source.replace(":path*", "a/b")
+    for (const prefix of ["", "/en", "/de", "/zh", "/zh-tw"]) {
+      const rule = rules.find((r) => r.match(`${prefix}${path}`))
+      expect(rule, `${prefix}${path}`).toBeDefined()
+      const { params } = rule!.match(`${prefix}${path}`) as {
+        params: { locale?: string }
+      }
+      expect(
+        redirect(
+          rule!.destination.replace(":locale", params.locale ?? ""),
+          rule!.permanent
+        ),
+        `${prefix}${path}`
+      ).toEqual(resolvePathRoute(`${prefix}${path}`))
+    }
+    for (const prefix of ["/xx", "/en/de", "/de/en", "/zh-cn"]) {
+      expect(
+        rules.some((r) => r.match(`${prefix}${path}`)),
+        `${prefix}${path}`
+      ).toBe(false)
+    }
+  }
+})
+
 test("every locale in i18n.config.json is recognized, whatever the build subset", () => {
   for (const { code } of i18nConfig) {
     const expected =
