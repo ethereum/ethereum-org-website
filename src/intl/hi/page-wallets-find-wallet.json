@@ -37,7 +37,7 @@
   "page-find-wallet-sell-for-fiat": "नकद के लिए बेचें",
   "page-find-wallet-sell-for-fiat-desc": "सीधे वॉलेट में क्रिप्टो को फिएट के लिए बेचें \n *नोट: क्रिप्टो निकालना क्षेत्र विशिष्ट हो सकता है",
   "page-find-wallet-network-support": "नेटवर्क समर्थन",
-  "page-find-wallet-notice-keystone": "Keystone ने अक्टूबर 2026 में सुरक्षा उल्लंघन की सूचना दी। यदि आपको 20 अक्टूबर 2026 के बाद कोई Keystone डिवाइस मिला है, तो इसका उपयोग करने से पहले Keystone सपोर्ट से पुष्टि करें कि यह असली है। केवल सीधे Keystone से ही खरीदें।",
+  "page-find-wallet-notice-keystone": "Keystone ने अक्टूबर 2026 में सुरक्षा उल्लंघन की सूचना दी। 20 अक्टूबर 2026 को या उसके बाद प्राप्त पुराने बैच का Keystone नकली हो सकता है, भले ही यह Keystone की प्रामाणिकता जांच पास कर ले, इसलिए इसका उपयोग करने से पहले Keystone सपोर्ट से संपर्क करें। Keystone का कहना है कि वह इन डिवाइसों को बदल देगा। केवल सीधे Keystone से ही खरीदें।",
   "page-find-wallet-multisig": "मल्टीसिग",
   "page-find-wallet-multisig-desc": "ऐसे वॉलेट जिन्हें लेन-देन को अधिकृत करने के लिए कई हस्ताक्षरों की आवश्यकता होती है",
   "page-find-wallet-social-recovery": "सामाजिक पुनर्प्राप्ति",
