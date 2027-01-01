@@ -37,7 +37,7 @@ const GasTable = ({ labels, locale, initialData }: GasTableProps) => {
   const [data, setData] = useState<GasEthPriceData | null>(initialData)
 
   useEffect(() => {
-    fetch("/api/gas-eth-price")
+    fetch("/api/gas-eth-price/")
       .then((res) => {
         if (!res.ok) return
         return res.json()
