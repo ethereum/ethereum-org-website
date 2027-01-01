@@ -24,7 +24,7 @@ export const LATEST_HIGHLIGHTS: LatestHighlight[] = [
     title: "Local Ethereum #17",
     description: "CROPS, CLARITY, and the Road Ahead.",
     image:
-      "https://substack-post-media.s3.amazonaws.com/public/images/97a8c107-1161-4e86-a875-d49a92e0de70_3148x2096.png",
+      "https://s3-dcl1.ethquokkaops.io/digital-studio-img/latest/thumbnails/37c15f66a6d2d28c.png",
     source: "Local Ethereum",
     date: "2026-06-04",
   },
