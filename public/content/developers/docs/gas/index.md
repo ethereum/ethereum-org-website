@@ -37,7 +37,7 @@ The `base fee` is set by the protocol—you have to pay at least this amount for
 
 A transaction that only pays the `base fee` is technically valid but unlikely to be included because it offers no incentive to the validators to choose it over any other transaction. The 'correct' `priority` fee is determined by the network usage at the time you send your transaction—if there is a lot of demand then you might have to set your `priority` fee higher, but when there is less demand you can pay less.
 
-For example, let's say Jordan has to pay Taylor 1 ETH. An ETH transfer requires 21,000 units of gas, and the base fee is 10 gwei. Jordan includes a tip of 2 gwei.
+For example, let's say Jordan has to pay Taylor 1 ETH. An ETH transfer to an existing account requires 21,000 units of gas, and the base fee is 10 gwei. Jordan includes a tip of 2 gwei.
 
 The total fee would now be equal to:
 
@@ -110,9 +110,9 @@ Although a transaction includes a limit, any gas not used in a transaction is re
 
 ## What is the gas limit? {#what-is-gas-limit}
 
-The gas limit refers to the maximum amount of gas you are willing to consume on a transaction. More complicated transactions involving [smart contracts](/developers/docs/smart-contracts/) require more computational work, so they require a higher gas limit than a simple payment. A standard ETH transfer requires a gas limit of 21,000 units of gas.
+The gas limit refers to the maximum amount of gas you are willing to consume on a transaction. More complicated transactions involving [smart contracts](/developers/docs/smart-contracts/) require more computational work, so they require a higher gas limit than a simple payment. A standard ETH transfer to an existing account requires a gas limit of 21,000 units of gas. After the [Glamsterdam upgrade](/roadmap/glamsterdam/#reduce-intrinsic-transaction-gas-costs) on January 26, 2027, sending ETH to an address that has never been used needs about 204,600. If a transfer to a new address doesn't include enough gas for this, it is still included in a block, but no ETH moves and you still pay the fee. Ask a node for an estimate for each transaction (`eth_estimateGas`), and don't write a fixed number into your code.
 
-For example, if you put a gas limit of 50,000 for a simple ETH transfer, the EVM would consume 21,000, and you would get back the remaining 29,000. However, if you specify too little gas, for example, a gas limit of 20,000 for a simple ETH transfer, the transaction will fail during the validation phase. It will be rejected before being included in a block, and no gas will be consumed. On the other hand, if a transaction runs out of gas during execution (e.g., a smart contract uses up all the gas halfway), the EVM will revert any changes, but all the gas provided will still be consumed for the work performed.
+For example, if you put a gas limit of 50,000 for a simple ETH transfer to an existing account, the EVM would consume 21,000, and you would get back the remaining 29,000. However, if you specify too little gas, for example, a gas limit of 20,000 for a simple ETH transfer to an existing account, the transaction will fail during the validation phase. It will be rejected before being included in a block, and no gas will be consumed. On the other hand, if a transaction runs out of gas during execution (e.g., a smart contract uses up all the gas halfway), the EVM will revert any changes, but all the gas provided will still be consumed for the work performed.
 
 ## Why can gas fees get so high? {#why-can-gas-fees-get-so-high}
 

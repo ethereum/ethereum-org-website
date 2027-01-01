@@ -149,9 +149,9 @@ On Ethereum there are a few different types of transactions:
 
 ### On gas {#on-gas}
 
-As mentioned, transactions cost [gas](/developers/docs/gas/) to execute. Simple transfer transactions require 21000 units of Gas.
+As mentioned, transactions cost [gas](/developers/docs/gas/) to execute. Sending ETH to an account that already exists takes 21,000 units of gas. After the [Glamsterdam upgrade](/roadmap/glamsterdam/) on January 26, 2027, sending ETH to an address that has never been used takes about 204,600.
 
-So for Bob to send Alice 1 ETH at a `baseFeePerGas` of 190 gwei and `maxPriorityFeePerGas` of 10 gwei, Bob will need to pay the following fee:
+So for Bob to send Alice, who already has an account, 1 ETH at a `baseFeePerGas` of 190 gwei and `maxPriorityFeePerGas` of 10 gwei, Bob will need to pay the following fee:
 
 ```
 (190 + 10) * 21000 = 4,200,000 gwei
