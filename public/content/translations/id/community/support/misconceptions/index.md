@@ -64,8 +64,4 @@ Meskipun demikian, tidak seorang pun dari Ethereum atau ethereum.org yang akan p
 
 **Siapa pun yang melakukan salah satu hal di atas sedang mencoba menipu Anda.**
 
-Jika Anda membutuhkan bantuan, komunitas nyata yang dapat membantu tercantum di [halaman dukungan](/community/support/). Ini adalah komunitas terbuka yang dijalankan oleh sukarelawan—bukan saluran dukungan resmi.
-
-<DocLink href="/security/scams/">
-  Cara mengenali penipuan kripto
-</DocLink>
+Jika Anda membutuhkan bantuan, komunitas nyata yang dapat membantu tercantum di [halaman dukungan](/community/support/). Ini adalah komunitas terbuka yang dijalankan oleh sukarelawan—bukan saluran dukungan resmi. Untuk mengenali trik lainnya, lihat [cara mengenali penipuan kripto](/security/scams/).

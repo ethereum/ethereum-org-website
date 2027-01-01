@@ -64,8 +64,4 @@ Přesto vás nikdo z Etherea ani z ethereum.org nikdy nebude:
 
 **Kdokoli, kdo dělá cokoli z výše uvedeného, se vás snaží podvést.**
 
-Pokud potřebujete pomoc, skutečné komunity, které vám mohou pomoci, jsou uvedeny na [stránce podpory](/community/support/). Jedná se o otevřené komunity vedené dobrovolníky – nikoli o oficiální kanály podpory.
-
-<DocLink href="/security/scams/">
-  Jak rozpoznat krypto podvody
-</DocLink>
+Pokud potřebujete pomoc, skutečné komunity, které vám mohou pomoci, jsou uvedeny na [stránce podpory](/community/support/). Jedná se o otevřené komunity vedené dobrovolníky – nikoli o oficiální kanály podpory. Chcete-li odhalit další triky, podívejte se, [jak rozpoznat krypto podvody](/security/scams/).

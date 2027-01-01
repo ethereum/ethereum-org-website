@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/community/support/misconceptions/index.md",
-  "generatedAt": "2026-12-10T11:45:46.832Z",
-  "rootHash": "c7040acea2f9",
+  "generatedAt": "2027-01-01T00:28:23.753Z",
+  "rootHash": "99edc926a79d",
   "tree": {
-    "contentHash": "4f796c6eda6c",
-    "anchorHash": "70eda3fd7c7a",
+    "contentHash": "529691ea443c",
+    "anchorHash": "181af4ef0b72",
     "children": {
       "frontmatter:title": {
         "contentHash": "a178ce455d60",
@@ -219,15 +219,15 @@
         ]
       },
       "no-support-team": {
-        "contentHash": "c8df15d2fc40",
-        "anchorHash": "b603955a88b6",
+        "contentHash": "835c0f675b09",
+        "anchorHash": "faae0a2d5084",
         "labelHash": "136b62dd62c8",
         "children": {
           "_label": {
             "contentHash": "136b62dd62c8",
             "anchorHash": "e3b0c44298fc"
           },
-          "prose:4": {
+          "prose:5": {
             "contentHash": "22b12f095e51",
             "anchorHash": "e3b0c44298fc"
           },
@@ -235,7 +235,7 @@
             "contentHash": "8e6a6cd85a73",
             "anchorHash": "05e131527bc2"
           },
-          "prose:5": {
+          "prose:6": {
             "contentHash": "d03502c43d74",
             "anchorHash": "e3b0c44298fc"
           },
@@ -243,7 +243,7 @@
             "contentHash": "d508c740742d",
             "anchorHash": "409c073c43c6"
           },
-          "prose:6": {
+          "prose:7": {
             "contentHash": "e3d645c8aa9a",
             "anchorHash": "e3b0c44298fc"
           },
@@ -251,7 +251,7 @@
             "contentHash": "b9b1fc1fe70d",
             "anchorHash": "780ebae014d8"
           },
-          "prose:7": {
+          "prose:8": {
             "contentHash": "1640b70bd299",
             "anchorHash": "e3b0c44298fc"
           },
@@ -259,41 +259,32 @@
             "contentHash": "7a4de051a145",
             "anchorHash": "35b4f72a770b"
           },
-          "prose:8": {
-            "contentHash": "0102dae317e1",
+          "prose:9": {
+            "contentHash": "8e9d17520eaa",
             "anchorHash": "e3b0c44298fc"
           },
-          "component:10": {
-            "contentHash": "6eabefb23688",
-            "anchorHash": "a527a31a1d82",
-            "children": {
-              "attr:href": {
-                "contentHash": "e3b0c44298fc",
-                "anchorHash": "12a5475159ef"
-              },
-              "prose:0": {
-                "contentHash": "16877fe403f7",
-                "anchorHash": "e3b0c44298fc"
-              }
-            },
-            "childrenOrder": [
-              "attr:href",
-              "prose:0"
-            ]
+          "link:4": {
+            "contentHash": "b494b4bafffe",
+            "anchorHash": "12a5475159ef"
+          },
+          "prose:10": {
+            "contentHash": "cdb4ee2aea69",
+            "anchorHash": "e3b0c44298fc"
           }
         },
         "childrenOrder": [
           "_label",
-          "prose:4",
-          "link:0",
           "prose:5",
-          "link:1",
+          "link:0",
           "prose:6",
-          "link:2",
+          "link:1",
           "prose:7",
-          "link:3",
+          "link:2",
           "prose:8",
-          "component:10"
+          "link:3",
+          "prose:9",
+          "link:4",
+          "prose:10"
         ]
       }
     },
@@ -307,5 +298,5 @@
       "no-support-team"
     ]
   },
-  "sourceCommitSha": "f65aa4eea7c4da76900d2689bc4652c17229cd12"
+  "sourceCommitSha": "15f4813ed6b2a95a33c831c11f57cbb72aaf6383"
 }

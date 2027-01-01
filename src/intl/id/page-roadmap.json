@@ -31,7 +31,7 @@
   "page-roadmap-danksharding-title": "Danksharding",
   "page-roadmap-danksharding-description": "Danksharding membuat rollup L2 jauh lebih murah bagi pengguna dengan menambahkan \"blob\" data ke blok Ethereum.",
   "page-roadmap-single-slot-finality-title": "Finalitas slot tunggal",
-  "page-roadmap-single-slot-finality-description": "Alih-alih menunggu selama lima belas menit, blok dapat diusulkan dan difinalisasi di slot yang sama. Ini lebih nyaman untuk aplikasi dan sulit untuk diserang.",
+  "page-roadmap-single-slot-finality-description": "Alih-alih menunggu sekitar lima belas menit, blok dapat difinalisasi dalam hitungan detik. Ini lebih nyaman untuk aplikasi dan sulit untuk diserang.",
   "page-roadmap-account-abstraction-title": "Abstraksi akun",
   "page-roadmap-account-abstraction-description": "Abstraksi akun adalah kelas pemutakhiran yang mendukung dompet kontrak pintar secara bawaan di Ethereum, daripada harus menggunakan middleware yang kompleks.",
   "page-roadmap-statelessness-title": "Ketiadaan state",

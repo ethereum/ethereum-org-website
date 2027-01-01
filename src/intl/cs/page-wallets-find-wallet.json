@@ -37,7 +37,7 @@
   "page-find-wallet-sell-for-fiat": "Prodat za hotovost",
   "page-find-wallet-sell-for-fiat-desc": "Prodávejte krypto za fiat měny přímo v peněžence \n *Poznámka: výběr krypta může být specifický pro daný region",
   "page-find-wallet-network-support": "Podpora sítí",
-  "page-find-wallet-notice-keystone": "Společnost Keystone nahlásila v říjnu 2026 narušení bezpečnosti. Pokud jste obdrželi zařízení Keystone po 20. říjnu 2026, před jeho použitím si u podpory Keystone ověřte, že je pravé. Nakupujte pouze přímo od společnosti Keystone.",
+  "page-find-wallet-notice-keystone": "Společnost Keystone nahlásila v říjnu 2026 narušení bezpečnosti. Zařízení Keystone ze starší šarže, které jste obdrželi 20. října 2026 nebo později, může být padělané, i když projde kontrolou pravosti Keystone, proto před jeho použitím kontaktujte podporu Keystone. Společnost Keystone uvádí, že tato zařízení vymění. Nakupujte pouze přímo od společnosti Keystone.",
   "page-find-wallet-multisig": "Multisig",
   "page-find-wallet-multisig-desc": "Peněženky, které k autorizaci transakce vyžadují více podpisů",
   "page-find-wallet-social-recovery": "Sociální obnova",

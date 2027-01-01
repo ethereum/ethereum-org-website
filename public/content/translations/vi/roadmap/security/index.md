@@ -23,7 +23,7 @@ Ethereum vốn đã là một nền tảng [hợp đồng thông minh](/glossary
 
 Hầu hết các khối Ethereum ngày nay được lắp ráp thông qua sự phân công lao động: các trình tạo block chuyên biệt xây dựng khối có giá trị nhất mà họ có thể, và [trình xác thực](/glossary/#validator) đến lượt sẽ đề xuất ưu đãi tốt nhất. Điều này giúp việc xây dựng khối chuyên nghiệp không tập trung [đặt cọc](/glossary/#staking) vào các nhà điều hành lớn nhất, nhưng kể từ năm 2022, nó đã dựa vào phần mềm ngoài giao thức mà mạng lưới không thể xác minh.
 
-**Việc tách biệt người đề xuất và người xây dựng được tích hợp sẵn (ePBS, hoặc EIP-7732)** đưa sự phân chia này vào giao thức, loại bỏ nhu cầu tin cậy các rơ-le (relay), những người trung gian bên thứ ba hiện đang chuyển các khối giữa người xây dựng và trình xác thực. ePBS là một phần của bản nâng cấp [Glamsterdam](/roadmap/glamsterdam/), đã hoạt động trên mạng thử nghiệm Sepolia kể từ ngày 6 tháng 10 năm 2026. Sự kích hoạt trên mạng thử nghiệm Hoodi được [lên lịch vào ngày 15 tháng 12 năm 2026 lúc 19:12:24 UTC](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule). Các nhà phát triển cốt lõi đã [dự kiến ngày 26 tháng 1 năm 2027 cho Mạng chính](https://forkcast.org/upgrade/glamsterdam), nếu bản nâng cấp Hoodi diễn ra suôn sẻ.
+**Việc tách biệt người đề xuất và người xây dựng được tích hợp sẵn (ePBS, hoặc EIP-7732)** đưa sự phân chia này vào giao thức, loại bỏ nhu cầu tin cậy các rơ-le (relay), những người trung gian bên thứ ba hiện đang chuyển các khối giữa người xây dựng và trình xác thực. ePBS là một phần của bản nâng cấp [Glamsterdam](/roadmap/glamsterdam/), đã hoạt động trên mạng thử nghiệm Sepolia kể từ ngày 6 tháng 10 năm 2026 và trên [mạng thử nghiệm Hoodi](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule) kể từ ngày 15 tháng 12 năm 2026. [Sự kích hoạt Mạng chính được lên lịch vào ngày 26 tháng 1 năm 2027](https://forkcast.org/upgrade/glamsterdam).
 
 <ButtonLink variant="outline" href="/roadmap/pbs/">Tìm hiểu thêm về tách biệt người đề xuất và người xây dựng</ButtonLink>
 
@@ -35,7 +35,9 @@ FOCIL đã được đề xuất cho [Hegotá](/roadmap/hegota/#focil), bản n�
 
 ## Tính chung cuộc nhanh hơn {#faster-finality}
 
-Đối với người dùng, [tính chung cuộc](/glossary/#finality) là thời điểm một giao dịch trở nên vĩnh viễn, khi việc đảo ngược nó sẽ khiến kẻ tấn công tiêu tốn một lượng lớn ETH đã đặt cọc. Ngày nay, tính chung cuộc mất khoảng 15 phút và **các nhà nghiên cứu muốn thu hẹp thời gian đó một cách đáng kể**. Công việc bắt đầu với tính chung cuộc một khe (single-slot finality), phát triển thành tính chung cuộc ba khe (three-slot finality), và hiện tiếp tục với Minimmit, một giao thức đồng thuận một vòng trong chương trình Lean Ethereum được giới thiệu vào tháng 7 năm 2025. Tính chung cuộc tính bằng giây là mục tiêu định hướng dài hạn trên dự thảo lộ trình, nhắm tới khoảng năm 2029. Đây vẫn là một nghiên cứu đang hoạt động và chưa có bản nâng cấp tính chung cuộc nào được chỉ định cho một đợt phân nhánh.
+Đối với người dùng, [tính chung cuộc](/glossary/#finality) là thời điểm một giao dịch trở nên vĩnh viễn, khi việc đảo ngược nó sẽ yêu cầu kẻ tấn công phải kiểm soát một lượng lớn ETH đã đặt cọc. Ngày nay, tính chung cuộc mất khoảng 15 phút và **các nhà nghiên cứu muốn thu hẹp thời gian đó một cách đáng kể**. Nghiên cứu đã khám phá một số thiết kế, bao gồm tính chung cuộc một khe, tính chung cuộc ba khe và Minimmit, một giao thức trong đó một khối có thể đạt trạng thái đã chung cuộc sau một vòng bỏ phiếu duy nhất. Vào tháng 9 năm 2026, nhóm Giao thức EF đã chỉ định ["đồng thuận tách rời"](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality), tách biệt tính chung cuộc khỏi việc sản xuất khối, làm hướng thiết kế cho tính chung cuộc nhanh hơn. Kể từ đó, bảo mật hậu lượng tử đã được ưu tiên: vào tháng 12 năm 2026, các nhà phát triển cốt lõi đã [loại trừ đồng thuận tách rời trong thời gian tới](https://forkcast.org/calls/acdc/193/) và [chọn một thay đổi hậu lượng tử tạm thời đối với cách các trình xác thực bỏ phiếu](https://forkcast.org/calls/acdc/194/) làm tính năng chính của bản nâng cấp Izar sắp tới. Tính chung cuộc tính bằng giây vẫn là mục tiêu dài hạn trên [strawmap](https://strawmap.org/) và chưa có bản nâng cấp nào để tăng tốc tính chung cuộc được lên lịch.
+
+Như một biện pháp phòng ngừa chống lại các chữ ký trình xác thực bị giả mạo, các hình phạt tự động (phạt cắt giảm) đối với các trình xác thực ký các phiếu bầu xung đột được lên lịch tạm dừng trên Mạng chính từ ngày 7 tháng 1 năm 2027 cho đến khi [bản nâng cấp Izar](/roadmap/security/quantum-resistance/#timeline) chuyển các trình xác thực sang các chữ ký an toàn lượng tử ([EIP-8560](https://eips.ethereum.org/EIPS/eip-8560)). Lượng ETH đã đặt cọc cần thiết để đạt trạng thái đã chung cuộc cho các khối xung đột không thay đổi. Các trình xác thực vẫn có thể mất khoản đặt cọc vì đề xuất hai khối khác nhau cho cùng một khe và cộng đồng vẫn có thể trừng phạt kẻ tấn công thông qua một bản nâng cấp phối hợp nếu họ đồng ý. [Các trình xác thực cần cập nhật máy khách của họ](/staking/#validator-notice) trước ngày 7 tháng 1 năm 2027.
 
 <ButtonLink variant="outline" href="/roadmap/single-slot-finality/">Tìm hiểu thêm về nghiên cứu tính chung cuộc nhanh hơn</ButtonLink>
 
@@ -104,7 +106,7 @@ Sự phức tạp tạo cơ hội cho các lỗi và lỗ hổng. Một phần c
 Tính đến tháng 12 năm 2026:
 
 - **Xây dựng khối và khả năng chống kiểm duyệt**: ePBS và danh sách truy cập cấp độ khối đang hoạt động trên các mạng thử nghiệm Sepolia và Hoodi như một phần của Glamsterdam. FOCIL đã bị từ chối cho Hegotá vào tháng 12 năm 2026.
-- **Tính chung cuộc**: Minimmit và công việc đồng thuận Lean Ethereum rộng lớn hơn vẫn đang được tích cực nghiên cứu và chưa được chỉ định phân nhánh.
+- **Tính chung cuộc**: Tính chung cuộc nhanh hơn hiện xếp sau công việc hậu lượng tử. Các nhà phát triển cốt lõi đã loại trừ đồng thuận tách rời trong thời gian tới vào tháng 12 năm 2026 và chưa có bản nâng cấp nào để tăng tốc tính chung cuộc được lên lịch.
 - **Khả năng kháng lượng tử**: Công việc về các chữ ký của trình xác thực hậu lượng tử và các bằng chứng đồng thuận vẫn tiếp tục. Xem [thời điểm dự kiến các thay đổi hậu lượng tử sẽ đến](/roadmap/security/quantum-resistance/#timeline).
 - **Đơn giản hóa**: Pectra và Fusaka đã được phát hành; Glamsterdam và Heze sẽ mang đến đợt dọn dẹp tiếp theo.
 
@@ -112,6 +114,7 @@ Chưa có phần nào của công việc này hoàn tất và tất cả các m�
 
 ## Đọc thêm {#further-reading}
 
+- [Cách điện toán lượng tử và AI có thể thay đổi bảo mật kỹ thuật số](/pqai/)
 - [Forkcast: Trình theo dõi nâng cấp mạng lưới Ethereum](https://forkcast.org)
 - [Strawmap: bản dự thảo lộ trình lớp 1 (L1) của Ethereum](https://strawmap.org) - _EF Architecture_
 - [Ethereum Hậu lượng tử](https://pq.ethereum.org) - _Tổ chức Ethereum_

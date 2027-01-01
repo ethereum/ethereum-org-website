@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-security-ethereum.json",
-  "generatedAt": "2026-12-30T14:34:26.086Z",
-  "rootHash": "2605f8f6b73f",
+  "generatedAt": "2027-01-01T00:19:37.813Z",
+  "rootHash": "ae43606e44e4",
   "tree": {
-    "contentHash": "26c3952f18d5",
+    "contentHash": "ebf942205e6e",
     "anchorHash": "b62ce1e55d91",
     "children": {
       "page-security-ethereum-meta-title": {
@@ -32,11 +32,11 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-security-ethereum-summary-item-1": {
-        "contentHash": "ceec90fd0488",
+        "contentHash": "40ad1cc347da",
         "anchorHash": "4b9f7d802648",
         "children": {
           "prose:0": {
-            "contentHash": "39f4329d98e3",
+            "contentHash": "105de7fe7a04",
             "anchorHash": "e3b0c44298fc"
           }
         }
@@ -98,7 +98,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-security-ethereum-phrase-never-share-description": {
-        "contentHash": "2b53bd72a869",
+        "contentHash": "3396dd2dbd5c",
         "anchorHash": "e3b0c44298fc"
       },
       "page-security-ethereum-phrase-offline-title": {
@@ -190,21 +190,21 @@
         }
       },
       "page-security-ethereum-hardware-criteria-4": {
-        "contentHash": "f8d1408325af",
+        "contentHash": "a9f7580ab5f8",
         "anchorHash": "4b9f7d802648",
         "children": {
           "prose:0": {
-            "contentHash": "b41d820c1409",
+            "contentHash": "530ce4b2ee2b",
             "anchorHash": "e3b0c44298fc"
           }
         }
       },
       "page-security-ethereum-hardware-picks": {
-        "contentHash": "08065f48fa22",
+        "contentHash": "63ce6957f6d8",
         "anchorHash": "4b9f7d802648",
         "children": {
           "prose:0": {
-            "contentHash": "df292fb9aedc",
+            "contentHash": "46b2d216b75e",
             "anchorHash": "e3b0c44298fc"
           }
         }
@@ -685,5 +685,5 @@
       "page-security-ethereum-pathway-scams-description"
     ]
   },
-  "sourceCommitSha": "20e8450d9adf21c429993ad2aae9a67c24741bf1"
+  "sourceCommitSha": "15f4813ed6b2a95a33c831c11f57cbb72aaf6383"
 }

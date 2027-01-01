@@ -31,9 +31,9 @@ zkEVM 검증은 블록 검증을 "1-of-N" 모델로 변환합니다.
 
 1. **실행**: 증명자는 블록 내의 모든 트랜잭션을 실행하여 모든 상태 변경을 추적합니다.
 2. **증명**: 증명자는 실행이 올바르다는 것을 증명하는 암호학적 증명([SNARK 또는 STARK](/zero-knowledge-proofs/#types-of-zero-knowledge-proofs))을 생성합니다.
-3. **검증**: 검증자는 트랜잭션을 재실행하는 대신 증명을 검증합니다. 이는 전체 재실행보다 훨씬 저렴합니다.
+3. **검증**: 검증자는 결국 트랜잭션을 재실행하는 대신 증명을 검증하게 됩니다. 이는 전체 재실행보다 훨씬 저렴합니다.
 
-보안 보장은 동일하게 유지됩니다. 실행이 올바르지 않으면 유효한 증명을 생성할 수 없습니다. 하지만 이제 모든 노드가 값비싼 연산을 수행하는 대신 증명자만 연산을 수행하며, 검증 비용이 충분히 저렴해져 가스 한도를 제한하지 않습니다.
+보안 보장은 동일하게 유지됩니다. 실행이 올바르지 않으면 유효한 증명을 생성할 수 없습니다. 모든 노드가 값비싼 연산을 수행하는 대신 증명자만 연산을 수행하게 되며, 검증 비용이 충분히 저렴해져 가스 한도를 제한하지 않습니다.
 
 ### 유형 1 zkEVM {#type-1-zkevm}
 
@@ -66,7 +66,7 @@ zkEVM 검증을 통해 검증자는 트랜잭션을 실행할 필요 없이 증�
 
 zkEVM L1 검증의 주요 과제는 속도입니다. 이더리움 블록은 12초마다 생성되므로, 합의에 유용하려면 비슷한 시간 내에 증명을 생성해야 합니다.
 
-현재 zkEVM 구현은 단일 블록을 증명하는 데 몇 분에서 몇 시간이 걸릴 수 있습니다. 연구는 다음을 통해 이 격차를 줄이는 데 중점을 둡니다.
+증명 속도가 훨씬 빨라졌습니다. [Ethproofs](https://ethproofs.org/)에서 추적하는 여러 zkVM 증명자는 10초 이내에 메인넷 블록을 증명하는 것을 시연했습니다. 하지만 증명 시간이 짧다고 해서 합의에 사용할 준비가 되었다는 뜻은 아닙니다. 증명이 합의에 의미를 가지려면 모든 블록에 대해 안정적으로 생성되고, 네트워크 전체에 공유되며, 제때 검증되어야 합니다. 현재 연구는 다음을 통해 이러한 격차를 줄이고 실시간 증명을 저렴하게 실행할 수 있도록 하는 데 중점을 둡니다.
 
 - **병렬화**: 여러 머신에 증명 작업을 분산합니다.
 - **특수 하드웨어**: 영지식 증명에 최적화된 회로 및 하드웨어를 설계합니다.
@@ -75,25 +75,29 @@ zkEVM L1 검증의 주요 과제는 속도입니다. 이더리움 블록은 12�
 
 ## 현재 연구 및 구현 {#current-research}
 
-이더리움 재단은 [이더리움 프라이버시 스튜어드(PSE, Privacy Stewards of Ethereum)](https://pse.dev/) 팀을 통해 zkEVM 연구에 자금을 지원합니다. 주요 연구 분야는 다음과 같습니다.
+이더리움 재단의 [zkEVM 팀](https://zkevm.ethereum.foundation/)이 이 작업을 주도합니다. 주요 연구 분야는 다음과 같습니다.
 
 - **실시간 증명**: 12초 슬롯 내에 전체 블록 증명을 생성합니다.
 - **클라이언트 통합**: 실행 클라이언트와 증명자 간의 인터페이스를 표준화합니다.
 - **경제적 인센티브**: 지속 가능한 증명자 시장 및 수수료 구조를 설계합니다.
 
+### 선택적 실행 증명 {#optional-execution-proofs}
+
+zkEVM 팀은 재실행을 증명으로 대체하기 위한 첫 번째 단계로 [EIP-8025](https://eips.ethereum.org/EIPS/eip-8025)(선택적 실행 증명)를 제안했습니다. 참여를 선택한 증명자는 각 블록의 실행에 대한 증명을 생성하고 네트워크에 공유합니다. 이를 검증하기로 선택한 노드는 실행 계층 상태 없이도 증명을 확인할 수 있지만, 이 선택적 단계에서는 [여전히 모든 블록을 재실행합니다](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer). 검증된 증명은 추가적인 신호일 뿐입니다. 포크 선택을 결정하지 않으며, 검증자는 증명을 기다리는 동안 블록 검증이나 검증자 투표를 지연시켜서는 안 됩니다. EIP-8025는 합의 유효성 규칙을 변경하지 않습니다. 증명이 재실행을 대체하도록 하는 것은 별도의 제안이 필요한 다음 단계가 될 것입니다.
+
+EIP-8025는 헤고타 업그레이드를 위해 제안되었지만, 헤고타 계획 EIP([EIP-8081](https://eips.ethereum.org/EIPS/eip-8081))에 기록된 대로 포함이 거부되었습니다. 이는 여전히 초안으로 남아 있으며 예정된 업그레이드의 일부가 아닙니다.
+
 ### 구현 상태 {#implementations}
 
-이더리움 블록 증명을 위해 여러 zkVM 구현이 개발 및 테스트되고 있습니다.
+[이더리움 재단의 zkVM 트래커](https://zkevm.ethereum.foundation/track)는 오픈 소스이며 ISA 규정 준수 테스트를 통과한 64비트 RISC-V 머신인 것을 포함하여 준비 기준을 충족하는 zkVM을 나열합니다. 2026년 12월 기준으로 다음이 나열되어 있습니다.
 
 | 구현 | 아키텍처 |
 |----------------|--------------|
-| [OpenVM](https://github.com/openvm-org/openvm) | rv32im |
-| [RISC Zero](https://github.com/risc0/risc0) | rv32im |
-| [Airbender](https://github.com/matter-labs/zksync-airbender) | rv32im |
-| [Jolt](https://github.com/a16z/jolt) | rv32im |
-| [Zisk](https://github.com/0xPolygonHermez/zisk) | rv64ima |
+| [LambdaVM](https://github.com/yetanotherco/lambda_vm) | RV64IM_Zicclsm |
+| [OpenVM](https://github.com/openvm-org/openvm) | RV64IM_Zicclsm |
+| [ZisK](https://github.com/0xPolygonHermez/zisk) | RV64IMFDAC_Zicclsm |
 
-이들은 RISC-V 기반 가상 머신을 사용하여 EVM 바이트코드를 실행한 다음, 올바른 실행에 대한 영지식 증명을 생성합니다. 최신 테스트 결과 및 진행 상황은 [이더리움 재단의 zkVM 트래커](https://zkevm.ethereum.foundation/zkvm-tracker)에서 추적할 수 있습니다.
+이들은 RISC-V 기반 가상 머신을 사용하여 EVM 바이트코드를 실행한 다음, 올바른 실행에 대한 영지식 증명을 생성합니다. 최신 테스트 결과는 트래커에 있으며, 이들과 다른 zkVM의 증명 성능은 [Ethproofs](https://ethproofs.org/)에서 추적할 수 있습니다.
 
 ## zkEVM과 다른 업그레이드의 관계 {#related-upgrades}
 
@@ -101,14 +105,14 @@ zkEVM L1 검증은 다른 여러 이더리움 로드맵 항목과 연결됩니�
 
 - **새로운 상태 트리**: 이전의 [버클 트리](/roadmap/verkle-trees/) 설계 대신 제안된 분할 이진 트리([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297))는 무상태 검증을 위해 더 작은 위트니스를 가능하게 하며 증명하기 더 쉽도록 설계되었습니다.
 - **[무상태성](/roadmap/statelessness/)**: zkEVM은 이를 가능하게 하는 핵심 요소입니다. 실행에 대한 영지식 증명을 통해 노드는 블록을 검증하기 위해 전체 상태가 필요하지 않습니다.
-- **[PBS](/roadmap/pbs/)**: 블록 빌더가 잠재적으로 증명 생성을 통합하거나, 별도의 증명자 시장이 나타날 수 있습니다.
-- **[단일 슬롯 완결성](/roadmap/single-slot-finality/)**: 더 빠른 증명 생성은 암호학적 보장과 함께 단일 슬롯 완결성을 가능하게 할 수 있습니다.
+- **[PBS](/roadmap/pbs/)**: 글램스테르담 업그레이드에 포함된 프로토콜 내장 PBS([ePBS](/roadmap/glamsterdam/#epbs))는 슬롯을 재구성하여 블록이 사용 가능해지는 시점과 검증자 투표 마감일 사이에 증명자가 더 많은 시간을 확보할 수 있도록 합니다. 블록 빌더가 증명 생성을 통합하거나, 별도의 증명자 시장이 나타날 수도 있습니다.
+- **[더 빠른 완결성](/roadmap/single-slot-finality/)**: 더 빠른 증명 생성은 암호학적 보장과 함께 더 빠른 완결성을 지원할 수 있습니다.
 
 <Alert variant="warning">
 <AlertEmoji text="🧪" />
 <AlertContent>
 <AlertDescription>
-zkEVM L1 검증은 활발히 연구 중이며 아직 프로덕션 이더리움 클라이언트에 통합되지 않았습니다.
+zkEVM L1 검증은 활발히 연구 중이며 아직 프로덕션 이더리움 클라이언트에 통합되지 않았습니다. 선택적 실행 증명(EIP-8025)이 첫 번째 단계로 제안되었지만, 네트워크 업그레이드 일정에는 포함되어 있지 않습니다.
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -117,6 +121,8 @@ zkEVM L1 검증은 활발히 연구 중이며 아직 프로덕션 이더리움 �
 
 - [zkEVM Foundation](https://zkevm.ethereum.foundation) - 공식 이더리움 재단 zkEVM 연구 허브
 - [Ethproofs](https://ethproofs.org/) - 실시간으로 이더리움을 증명하기 위한 경쟁 추적
+- [EIP-8025: 선택적 실행 증명](https://eips.ethereum.org/EIPS/eip-8025) - 기술 사양
+- [EIP-8025: 헤고타에 선택적 실행 증명 도입하기](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) - 이더리움 재단 zkEVM 팀
 - [zkevm.fyi](https://zkevm.fyi) - L1용 zkEVM에 대한 기술 서적
 - [PSE zkEVM Specs](https://github.com/privacy-scaling-explorations/zkevm-specs) - 기술 사양
 - [The Verge](https://vitalik.eth.limo/general/2024/10/23/futures4.html) - 비탈릭의 검증 개선 사항 개요

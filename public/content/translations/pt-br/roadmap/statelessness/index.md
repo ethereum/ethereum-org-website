@@ -76,7 +76,7 @@ A ausência de estado depende de construtores de blocos mantendo uma cópia dos 
 
 Os propositores de blocos usam os dados de estado para criar "testemunhas" - o conjunto mínimo de dados que prova os valores do estado que estão sendo alterados pelas transações em um bloco. Outros validadores não mantêm o estado, eles armazenam apenas a raiz de estado (um hash de todo o estado). Eles recebem um bloco e uma testemunha e os usam para atualizar sua raiz de estado. Isso torna um nó de validação extremamente leve.
 
-A ausência de estado fraca está em um estado avançado de pesquisa, mas depende da separação propositor-construtor e de uma nova árvore de estado a ser implementada para que pequenas testemunhas possam ser passadas entre pares. Isso significa que a ausência de estado fraca provavelmente está a alguns anos de distância da Rede Principal do Ethereum.
+A ausência de estado fraca está em um estado avançado de pesquisa, mas depende da separação propositor-construtor, incluída na atualização Glamsterdam como [ePBS](/roadmap/glamsterdam/#epbs), e de uma nova árvore de estado a ser implementada para que pequenas testemunhas possam ser passadas entre pares. Isso significa que a ausência de estado fraca provavelmente está a alguns anos de distância da Rede Principal do Ethereum.
 
 A [zkEVM para verificação de L1](/roadmap/zkevm/) é uma tecnologia complementar que pode aprimorar ainda mais a verificação sem estado. Em vez de apenas verificar testemunhas, os validadores podem verificar uma prova de conhecimento zero de que todo o bloco foi executado corretamente — fornecendo certeza criptográfica sem reexecutar as transações.
 

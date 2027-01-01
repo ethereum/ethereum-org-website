@@ -31,7 +31,7 @@
   "page-roadmap-danksharding-title": "Danksharding",
   "page-roadmap-danksharding-description": "Danksharding, Ethereum bloklarına veri \"blob\"ları ekleyerek Katman 2 (L2) toplamalarını kullanıcılar için çok daha ucuz hale getirir.",
   "page-roadmap-single-slot-finality-title": "Tek slot kesinliği",
-  "page-roadmap-single-slot-finality-description": "On beş dakika beklemek yerine, bloklar aynı slot içinde önerilebilir ve kesinleşmiş olabilir. Bu, uygulamalar için daha uygundur ve saldırılması zordur.",
+  "page-roadmap-single-slot-finality-description": "Yaklaşık on beş dakika beklemek yerine, bloklar saniyeler içinde kesinleşmiş olabilir. Bu, uygulamalar için daha uygundur ve saldırılması zordur.",
   "page-roadmap-account-abstraction-title": "Hesap soyutlama",
   "page-roadmap-account-abstraction-description": "Hesap soyutlama, karmaşık ara yazılımlar kullanmak zorunda kalmak yerine, Ethereum üzerinde yerel olarak akıllı sözleşme cüzdanlarını destekleyen bir yükseltme sınıfıdır.",
   "page-roadmap-statelessness-title": "Durumsuzluk",

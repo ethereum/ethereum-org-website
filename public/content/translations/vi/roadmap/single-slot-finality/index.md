@@ -1,15 +1,17 @@
 ---
 title: "Tính chung cuộc trong một slot"
-description: "Tính chung cuộc trong một slot có thể giảm thời gian đạt tính chung cuộc của Ethereum từ khoảng 15 phút xuống còn một khe duy nhất. Tìm hiểu cách thức hoạt động và những sự đánh đổi liên quan."
+description: "Tính chung cuộc trong một slot là một trong những đề xuất đầu tiên nhằm giảm thời gian đạt tính chung cuộc của Ethereum từ khoảng 15 phút xuống còn một khe duy nhất. Tìm hiểu cách thức hoạt động, những sự đánh đổi của nó và tình hình nghiên cứu tính chung cuộc nhanh hơn hiện nay."
 lang: vi
 template: roadmap
 ---
 
 Mất khoảng 15 phút để một khối [Ethereum](/) đạt tính chung cuộc. Tuy nhiên, chúng ta có thể làm cho cơ chế đồng thuận của Ethereum xác thực các khối hiệu quả hơn và giảm đáng kể thời gian đạt tính chung cuộc. Thay vì chờ đợi mười lăm phút, các khối có thể được đề xuất và đã chung cuộc trong cùng một khe. Khái niệm này được gọi là **tính chung cuộc trong một slot (SSF)**.
 
+SSF là một trong những thiết kế đầu tiên cho tính chung cuộc nhanh hơn. Kể từ đó, nghiên cứu cũng đã khám phá các thiết kế khác, chẳng hạn như tính chung cuộc trong ba khe (3SF) và Minimmit, một giao thức trong đó một khối có thể đạt tính chung cuộc sau một vòng bỏ phiếu duy nhất. Trang này giải thích các ý tưởng về SSF; [Tiến độ hiện tại](#current-progress) đề cập đến tình hình nghiên cứu tính chung cuộc nhanh hơn hiện nay.
+
 ## Tính chung cuộc là gì? {#what-is-finality}
 
-Trong cơ chế đồng thuận dựa trên Bằng chứng cổ phần (PoS) của Ethereum, tính chung cuộc đề cập đến sự đảm bảo rằng một khối không thể bị thay đổi hoặc xóa khỏi chuỗi khối mà không đốt ít nhất 33% tổng số ETH đã đặt cọc. Đây là bảo mật 'kinh tế mã hóa' vì sự tin cậy đến từ chi phí cực kỳ cao liên quan đến việc thay đổi thứ tự hoặc nội dung của chuỗi, điều này sẽ ngăn cản bất kỳ tác nhân kinh tế hợp lý nào cố gắng thực hiện việc đó.
+Trong cơ chế đồng thuận dựa trên Bằng chứng cổ phần của Ethereum, tính chung cuộc đề cập đến sự đảm bảo rằng một khối không thể bị thay đổi hoặc xóa khỏi chuỗi khối trừ khi kẻ tấn công kiểm soát ít nhất một phần ba tổng số ETH đã đặt cọc, mà việc phạt cắt giảm thông thường sẽ phá hủy. Đây là bảo mật 'kinh tế mã hóa' vì sự tin cậy đến từ chi phí cực kỳ cao liên quan đến việc thay đổi thứ tự hoặc nội dung của chuỗi, điều này sẽ ngăn cản bất kỳ tác nhân kinh tế hợp lý nào cố gắng thực hiện việc đó.
 
 ## Tại sao lại hướng tới tính chung cuộc nhanh hơn? {#why-aim-for-quicker-finality}
 
@@ -36,7 +38,7 @@ Với thiết kế cơ chế hiện tại, để giảm thời gian đạt tính
 
 Cơ chế đồng thuận hiện tại kết hợp các chứng thực từ nhiều trình xác thực, được gọi là các ủy ban, để giảm số lượng tin nhắn mà mỗi trình xác thực phải xử lý để xác thực một khối. Mọi trình xác thực đều có cơ hội chứng thực trong mỗi kỷ nguyên (32 khe) nhưng trong mỗi khe, chỉ một tập hợp con các trình xác thực, được gọi là một 'ủy ban' thực hiện chứng thực. Họ làm như vậy bằng cách chia thành các mạng con trong đó một vài trình xác thực được chọn làm 'người tổng hợp'. Mỗi người tổng hợp đó kết hợp tất cả các chữ ký mà họ thấy từ các trình xác thực khác trong mạng con của họ thành một chữ ký tổng hợp duy nhất. Người tổng hợp bao gồm số lượng đóng góp cá nhân lớn nhất sẽ chuyển chữ ký tổng hợp của họ cho người đề xuất khối, người này sẽ đưa nó vào khối cùng với chữ ký tổng hợp từ các ủy ban khác.
 
-Quá trình này cung cấp đủ dung lượng cho mọi trình xác thực bỏ phiếu trong mỗi kỷ nguyên, bởi vì `32 slots * 64 committees * 256 validators per committee = 524,288 validators per epoch`. Tại thời điểm viết bài (tháng 2 năm 2023) có khoảng 513.000 trình xác thực đang hoạt động.
+Điều này mang lại cho mỗi trình xác thực đang hoạt động một cơ hội để bỏ phiếu trong mỗi kỷ nguyên. Giao thức xáo trộn lại toàn bộ tập hợp trình xác thực đang hoạt động thành các ủy ban trong mỗi kỷ nguyên và phân bổ chúng trên 32 khe, với tối đa 64 ủy ban mỗi khe, do đó các ủy ban sẽ lớn hơn khi tập hợp trình xác thực tăng lên. Sự đánh đổi là phiếu bầu của một trình xác thực chỉ được tính một lần mỗi kỷ nguyên, và số lượng chữ ký phải được tổng hợp và xử lý tăng lên cùng với tập hợp trình xác thực. Khi trang này được viết lần đầu vào tháng 2 năm 2023, có khoảng 513.000 trình xác thực đang hoạt động.
 
 Trong cơ chế này, mọi trình xác thực chỉ có thể bỏ phiếu cho một khối bằng cách phân phối các chứng thực của họ trong toàn bộ kỷ nguyên. Tuy nhiên, có những cách tiềm năng để cải thiện cơ chế sao cho _mọi trình xác thực đều có cơ hội chứng thực trong mọi khe_.
 </ExpandableCard>
@@ -53,13 +55,21 @@ Cơ chế đồng thuận ngày nay dựa trên sự liên kết chặt chẽ gi
 
 ## Các vấn đề còn tồn đọng {#outstanding-issues}
 
-Vấn đề với việc mở rộng quy mô tổng hợp bằng cách tăng số lượng trình xác thực trên mỗi mạng con là nó dẫn đến tải trọng lớn hơn trên mạng lưới ngang hàng. Vấn đề với việc thêm các lớp tổng hợp là nó khá phức tạp để thiết kế và làm tăng độ trễ (tức là có thể mất nhiều thời gian hơn để người đề xuất khối nhận được thông tin từ tất cả các người tổng hợp mạng con). Cũng chưa rõ cách giải quyết kịch bản có nhiều trình xác thực đang hoạt động trên mạng lưới hơn mức có thể xử lý khả thi trong mỗi khe, ngay cả với tính năng tổng hợp chữ ký BLS. Một giải pháp tiềm năng là, vì tất cả các trình xác thực đều chứng thực trong mọi khe và không có ủy ban nào theo SSF, giới hạn 32 ETH đối với số dư hiệu dụng có thể được loại bỏ hoàn toàn, nghĩa là các nhà điều hành quản lý nhiều trình xác thực có thể hợp nhất khoản đặt cọc của họ và chạy ít trình xác thực hơn, giảm số lượng tin nhắn mà các nút xác thực phải xử lý để tính toán cho toàn bộ tập hợp trình xác thực. Điều này dựa vào việc những người đặt cọc lớn đồng ý hợp nhất các trình xác thực của họ. Cũng có thể áp đặt một giới hạn cố định về số lượng trình xác thực hoặc số lượng ETH đã đặt cọc tại bất kỳ thời điểm nào. Tuy nhiên, điều này yêu cầu một số cơ chế để quyết định trình xác thực nào được phép tham gia và trình xác thực nào không, điều này dễ tạo ra các tác động phụ không mong muốn.
+Vấn đề với việc mở rộng quy mô tổng hợp bằng cách tăng số lượng trình xác thực trên mỗi mạng con là nó dẫn đến tải trọng lớn hơn trên mạng lưới ngang hàng. Vấn đề với việc thêm các lớp tổng hợp là nó khá phức tạp để thiết kế và làm tăng độ trễ (tức là có thể mất nhiều thời gian hơn để người đề xuất khối nhận được thông tin từ tất cả các người tổng hợp mạng con). Cũng chưa rõ cách giải quyết kịch bản có nhiều trình xác thực đang hoạt động trên mạng lưới hơn mức có thể xử lý khả thi trong mỗi khe, ngay cả với tính năng tổng hợp chữ ký BLS. Một giải pháp tiềm năng là, vì tất cả các trình xác thực đều chứng thực trong mọi khe và không có ủy ban nào theo SSF, giới hạn 32 ETH đối với số dư hiệu dụng có thể được loại bỏ hoàn toàn, nghĩa là các nhà điều hành quản lý nhiều trình xác thực có thể hợp nhất khoản đặt cọc của họ và chạy ít trình xác thực hơn, giảm số lượng tin nhắn mà các nút xác thực phải xử lý để tính toán cho toàn bộ tập hợp trình xác thực. Điều này dựa vào việc những người đặt cọc lớn đồng ý hợp nhất các trình xác thực của họ. [Bản nâng cấp Pectra](/roadmap/pectra/maxeb/) đã thực hiện bước đầu tiên theo hướng này vào tháng 5 năm 2025 bằng cách nâng số dư hiệu dụng tối đa lên 2048 ETH, do đó các nhà điều hành có thể hợp nhất một số trình xác thực thành một, điều này làm giảm số lượng trình xác thực và các chứng thực mà các nút phải xử lý. Cũng có thể áp đặt một giới hạn cố định về số lượng trình xác thực hoặc số lượng ETH đã đặt cọc tại bất kỳ thời điểm nào. Tuy nhiên, điều này yêu cầu một số cơ chế để quyết định trình xác thực nào được phép tham gia và trình xác thực nào không, điều này dễ tạo ra các tác động phụ không mong muốn.
 
 ## Tiến độ hiện tại {#current-progress}
 
-SSF đang trong giai đoạn nghiên cứu. Dự kiến sẽ mất vài năm nữa mới có thể ra mắt, có khả năng là sau các bản nâng cấp quan trọng khác như một cây trạng thái mới (hiện được đề xuất dưới dạng cây nhị phân phân vùng trong [EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)) và [danksharding](/roadmap/danksharding/).
+Không có bản nâng cấp nào triển khai SSF như được mô tả trên trang này được lên lịch. Nghiên cứu về tính chung cuộc nhanh hơn đã khám phá một số thiết kế, bao gồm tính chung cuộc trong ba khe (3SF), mà [lộ trình Lean Ethereum](https://leanroadmap.org/) liệt kê dưới mục tính chung cuộc nhanh hơn, và [Minimmit](https://arxiv.org/abs/2508.10862), một giao thức trong đó một khối có thể đạt tính chung cuộc sau một vòng bỏ phiếu duy nhất.
+
+Vào tháng 9 năm 2026, [hướng thiết kế](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality) của nhóm EF Protocol là tách biệt tính chung cuộc khỏi việc sản xuất khối và xây dựng lại lớp đồng thuận xung quanh một chuỗi có sẵn và một công cụ tính chung cuộc (finality gadget), một thiết kế được gọi là "đồng thuận tách biệt" (decoupled consensus). Khi đó, nó là ứng cử viên hàng đầu để dẫn đầu I\*, bản nâng cấp hiện có tên là Izar. Kể từ đó, các ưu tiên đã thay đổi: vào tháng 11 năm 2026, EF đã đưa bảo mật hậu lượng tử trở thành ưu tiên hàng đầu và cho biết các tính năng khác sẽ phải chờ ([nguồn](https://blog.ethereum.org/2026/11/23/pqai-0)). Vào tháng 12 năm 2026, các nhà phát triển cốt lõi đã [loại trừ đồng thuận tách biệt trong thời gian tới](https://forkcast.org/calls/acdc/193/) và [chọn PQ Orbit](https://forkcast.org/calls/acdc/194/) ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)), một thay đổi hậu lượng tử tạm thời đối với cách các trình xác thực bỏ phiếu, làm tính năng chính của Izar. Không có bản nâng cấp nào để tăng tốc tính chung cuộc được lên lịch cho bất kỳ đợt phân nhánh nào.
+
+Tính chung cuộc trong vài giây vẫn là một mục tiêu dài hạn trên [strawmap](https://strawmap.org/), bản dự thảo lộ trình cho các đợt phân nhánh sắp tới của Ethereum.
 
 ## Đọc thêm {#further-reading}
 
 - [Vitalik nói về SSF tại EDCON 2022](https://www.youtube.com/watch?v=nPgUKNPWXNI)
 - [Ghi chú của Vitalik: Các con đường tiến tới tính chung cuộc trong một slot](https://notes.ethereum.org/@vbuterin/single_slot_finality)
+- [Lộ trình Lean Ethereum](https://leanroadmap.org/)
+- [Minimmit: Tính chung cuộc nhanh với các khối thậm chí còn nhanh hơn](https://arxiv.org/abs/2508.10862)
+- [strawmap.org](https://strawmap.org/) - _EF Architecture_
+- [EF Protocol: Các ưu tiên hiện tại và mới nổi](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality) - _Ethereum Foundation_

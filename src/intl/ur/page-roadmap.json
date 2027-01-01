@@ -31,7 +31,7 @@
   "page-roadmap-danksharding-title": "ڈینک شارڈنگ",
   "page-roadmap-danksharding-description": "Danksharding ایتھیریم بلاکس میں ڈیٹا کے \"بلابز\" شامل کر کے صارفین کے لیے L2 رول اپس کو بہت سستا بناتی ہے۔",
   "page-roadmap-single-slot-finality-title": "سنگل سلاٹ حتمیت",
-  "page-roadmap-single-slot-finality-description": "پندرہ منٹ انتظار کرنے کے بجائے، بلاکس کو ایک ہی سلاٹ میں تجویز اور حتمی شکل دی جا سکتی ہے۔ یہ ایپس کے لیے زیادہ آسان ہے اور اس پر حملہ کرنا مشکل ہے۔",
+  "page-roadmap-single-slot-finality-description": "تقریباً پندرہ منٹ انتظار کرنے کے بجائے، بلاکس کو سیکنڈوں میں حتمی شکل دی جا سکتی ہے۔ یہ ایپس کے لیے زیادہ آسان ہے اور اس پر حملہ کرنا مشکل ہے۔",
   "page-roadmap-account-abstraction-title": "اکاؤنٹ کی تجرید",
   "page-roadmap-account-abstraction-description": "اکاؤنٹ کی تجرید اپ گریڈز کی ایک ایسی قسم ہے جو پیچیدہ مڈل ویئر استعمال کرنے کے بجائے، ایتھیریم پر مقامی طور پر سمارٹ کنٹریکٹ بٹوے کو سپورٹ کرتی ہے۔",
   "page-roadmap-statelessness-title": "غیر حالتی کیفیت",

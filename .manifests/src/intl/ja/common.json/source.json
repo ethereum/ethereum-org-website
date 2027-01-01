@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/common.json",
-  "generatedAt": "2026-12-30T14:34:50.235Z",
-  "rootHash": "50e849014a0a",
+  "generatedAt": "2027-01-01T00:21:44.904Z",
+  "rootHash": "95e0eb186280",
   "tree": {
-    "contentHash": "caf1ec7f51ca",
-    "anchorHash": "c982afe4a53f",
+    "contentHash": "da84282c950c",
+    "anchorHash": "1cb5f7c4ac63",
     "children": {
       "7702": {
         "contentHash": "caa43aab9927",
@@ -1930,6 +1930,10 @@
         "contentHash": "f72b4371e7b0",
         "anchorHash": "e3b0c44298fc"
       },
+      "pqai": {
+        "contentHash": "2478780b67b6",
+        "anchorHash": "e3b0c44298fc"
+      },
       "prediction-markets": {
         "contentHash": "3b50eae8b6b6",
         "anchorHash": "e3b0c44298fc"
@@ -2777,6 +2781,7 @@
       "payments-page",
       "pbs",
       "pools",
+      "pqai",
       "prediction-markets",
       "privacy",
       "privacy-policy",
@@ -2878,5 +2883,5 @@
       "zkevm"
     ]
   },
-  "sourceCommitSha": "20e8450d9adf21c429993ad2aae9a67c24741bf1"
+  "sourceCommitSha": "15f4813ed6b2a95a33c831c11f57cbb72aaf6383"
 }

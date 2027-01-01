@@ -1,10 +1,10 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-roadmap.json",
-  "generatedAt": "2026-12-30T14:33:46.081Z",
-  "rootHash": "bac3306ac419",
+  "generatedAt": "2027-01-01T00:21:17.603Z",
+  "rootHash": "cf4a5c536049",
   "tree": {
-    "contentHash": "b9dad9cb22c2",
+    "contentHash": "c5b6932e9d54",
     "anchorHash": "bcd7e38e5470",
     "children": {
       "page-roadmap-title": {
@@ -198,7 +198,7 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-roadmap-single-slot-finality-description": {
-        "contentHash": "256032109765",
+        "contentHash": "f2d2711ab84f",
         "anchorHash": "e3b0c44298fc"
       },
       "page-roadmap-account-abstraction-title": {
@@ -970,5 +970,5 @@
       "page-roadmap-eip-status-considered"
     ]
   },
-  "sourceCommitSha": "20e8450d9adf21c429993ad2aae9a67c24741bf1"
+  "sourceCommitSha": "15f4813ed6b2a95a33c831c11f57cbb72aaf6383"
 }

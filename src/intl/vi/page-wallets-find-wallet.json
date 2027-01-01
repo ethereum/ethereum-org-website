@@ -37,7 +37,7 @@
   "page-find-wallet-sell-for-fiat": "Bán lấy tiền mặt",
   "page-find-wallet-sell-for-fiat-desc": "Bán tiền mã hóa sang tiền pháp định trực tiếp trong ví \n *Lưu ý: việc rút tiền mã hóa có thể tùy thuộc vào từng khu vực",
   "page-find-wallet-network-support": "Hỗ trợ mạng lưới",
-  "page-find-wallet-notice-keystone": "Keystone đã báo cáo một sự cố vi phạm bảo mật vào tháng 10 năm 2026. Nếu bạn nhận được thiết bị Keystone sau ngày 20 tháng 10 năm 2026, hãy xác nhận với bộ phận hỗ trợ của Keystone rằng đó là thiết bị chính hãng trước khi sử dụng. Chỉ mua trực tiếp từ Keystone.",
+  "page-find-wallet-notice-keystone": "Keystone đã báo cáo một sự cố vi phạm bảo mật vào tháng 10 năm 2026. Một thiết bị Keystone thuộc lô cũ nhận được vào hoặc sau ngày 20 tháng 10 năm 2026 có thể là hàng giả ngay cả khi nó vượt qua quá trình kiểm tra tính xác thực của Keystone, vì vậy hãy liên hệ với bộ phận hỗ trợ của Keystone trước khi sử dụng. Keystone cho biết họ sẽ thay thế các thiết bị này. Chỉ mua trực tiếp từ Keystone.",
   "page-find-wallet-multisig": "Đa chữ ký",
   "page-find-wallet-multisig-desc": "Các ví yêu cầu nhiều chữ ký để ủy quyền một giao dịch",
   "page-find-wallet-social-recovery": "Khôi phục xã hội",

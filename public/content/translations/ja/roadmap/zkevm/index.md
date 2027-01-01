@@ -31,9 +31,9 @@ zkEVMの検証は、ブロック検証を「1-of-N」モデルに変換します
 
 1. **実行**: プルーバーがブロック内のすべてのトランザクションを実行し、すべての状態の変更を追跡します。
 2. **証明**: プルーバーは、実行の正確性を証明する暗号証明（[SNARKまたはSTARK](/zero-knowledge-proofs/#types-of-zero-knowledge-proofs)）を生成します。
-3. **検証**: バリデータはトランザクションを再実行する代わりに証明を検証します。これは完全な再実行よりも劇的に低コストです。
+3. **検証**: バリデーターは最終的に、トランザクションを再実行する代わりに証明を検証するようになります。これは完全な再実行よりも劇的に低コストです。
 
-セキュリティの保証は変わりません。実行が正しくない場合、有効な証明は生成されません。しかし現在では、すべてのノードが高コストな計算を行う代わりに、プルーバーのみがそれを行います。そして、検証はガス・リミットを制限しないほど十分に低コストです。
+セキュリティの保証は変わりません。実行が正しくない場合、有効な証明は生成されません。すべてのノードが高コストな計算を行う代わりに、プルーバーのみがそれを行うようになります。そして、検証はガス・リミットを制限しないほど十分に低コストです。
 
 ### タイプ1のzkEVM {#type-1-zkevm}
 
@@ -66,7 +66,7 @@ zkEVMの検証により、バリデータはトランザクションを実行す
 
 zkEVMによるL1検証の主な課題は速度です。イーサリアムのブロックは12秒ごとに生成されるため、コンセンサスに役立てるには、証明も同様の枠内で生成される必要があります。
 
-現在のzkEVMの実装では、単一のブロックを証明するのに数分から数時間かかる場合があります。研究では、以下の方法でこのギャップを埋めることに焦点を当てています。
+証明ははるかに高速になりました。[Ethproofs](https://ethproofs.org/)で追跡されているいくつかのzkVMプルーバーは、メインネットのブロックを10秒未満で証明できることを実証しています。しかし、証明時間が短いことは、コンセンサスの準備ができていることと同じではありません。証明がコンセンサスにとって意味を持つためには、すべてのブロックに対して確実に生成され、ネットワーク全体で共有され、時間内に検証される必要があります。現在の研究は、以下の方法を通じて、このギャップを埋め、リアルタイムの証明を手頃なコストで実行できるようにすることに焦点を当てています。
 
 - **並列化**: 証明作業を複数のマシンに分散させる
 - **専用ハードウェア**: ZK証明に最適化された回路とハードウェアの設計
@@ -75,25 +75,29 @@ zkEVMによるL1検証の主な課題は速度です。イーサリアムのブ�
 
 ## 現在の研究と実装 {#current-research}
 
-イーサリアム財団は、[Privacy Stewards of Ethereum (PSE)](https://pse.dev/)チームを通じてzkEVMの研究に資金を提供しています。主な研究分野は以下の通りです。
+イーサリアム財団の[zkEVMチーム](https://zkevm.ethereum.foundation/)がこの取り組みを主導しています。主な研究分野は以下の通りです。
 
 - **リアルタイム証明**: 12秒のスロット内で完全なブロック証明を生成する
 - **クライアント統合**: 実行クライアントとプルーバー間のインターフェースの標準化
 - **経済的インセンティブ**: 持続可能なプルーバー市場と手数料体系の設計
 
+### 任意の実行証明 {#optional-execution-proofs}
+
+zkEVMチームは、再実行を証明に置き換えるための第一歩として、[EIP-8025](https://eips.ethereum.org/EIPS/eip-8025) (任意の実行証明) を提案しました。参加を選択したプルーバーは、各ブロックの実行の証明を生成し、ネットワーク上で共有します。それらの検証をオプトインしたノードは、実行レイヤーの状態なしで証明を確認できますが、この任意のフェーズでは[依然としてすべてのブロックを再実行します](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer)。検証された証明は追加のシグナルにすぎません。フォークの選択を決定するものではなく、バリデーターは証明を待つ間にブロック検証やアテステーションを遅らせてはなりません。EIP-8025はコンセンサスの有効性ルールを変更しません。証明に再実行を置き換えさせることは、別の提案を必要とする後のステップになります。
+
+EIP-8025はヘゴタのアップグレードに向けて提案されましたが、ヘゴタの計画EIP ([EIP-8081](https://eips.ethereum.org/EIPS/eip-8081)) に記録されているように、組み込みは拒否されました。これはドラフトのままであり、予定されているアップグレードの一部ではありません。
+
 ### 実装状況 {#implementations}
 
-イーサリアムのブロック証明のために、いくつかのzkVM実装が開発およびテストされています。
+[イーサリアム財団のzkVMトラッカー](https://zkevm.ethereum.foundation/track)には、オープンソースであることや、ISAコンプライアンステストに合格した64ビットのRISC-Vマシンであることなど、準備基準を満たすzkVMがリストされています。2026年12月現在、以下がリストされています。
 
 | 実装 | アーキテクチャ |
 |----------------|--------------|
-| [OpenVM](https://github.com/openvm-org/openvm) | rv32im |
-| [RISC Zero](https://github.com/risc0/risc0) | rv32im |
-| [Airbender](https://github.com/matter-labs/zksync-airbender) | rv32im |
-| [Jolt](https://github.com/a16z/jolt) | rv32im |
-| [Zisk](https://github.com/0xPolygonHermez/zisk) | rv64ima |
+| [LambdaVM](https://github.com/yetanotherco/lambda_vm) | RV64IM_Zicclsm |
+| [OpenVM](https://github.com/openvm-org/openvm) | RV64IM_Zicclsm |
+| [ZisK](https://github.com/0xPolygonHermez/zisk) | RV64IMFDAC_Zicclsm |
 
-これらはRISC-Vベースの仮想マシンを使用してEVMバイトコードを実行し、正しい実行のZK証明を生成します。最新のテスト結果と進捗状況は、[イーサリアム財団のzkVMトラッカー](https://zkevm.ethereum.foundation/zkvm-tracker)で追跡されています。
+これらはRISC-Vベースの仮想マシンを使用してEVMバイトコードを実行し、正しい実行のZK証明を生成します。最新のテスト結果はトラッカーにあり、これらや他のzkVMの証明パフォーマンスは[Ethproofs](https://ethproofs.org/)で追跡されています。
 
 ## zkEVMと他のアップグレードとの関係 {#related-upgrades}
 
@@ -101,14 +105,14 @@ zkEVMのL1検証は、イーサリアムのロードマップにある他のい�
 
 - **新しい状態ツリー**: 以前の[Verkleツリー](/roadmap/verkle-trees/)設計の代わりに提案された分割バイナリツリー（[EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)）は、ステートレス検証のためのより小さなウィットネスを可能にし、証明がより容易になるように設計されています。
 - **[ステートレス性](/roadmap/statelessness/)**: zkEVMは重要な実現要素です。実行のZK証明があれば、ノードはブロックを検証するために完全な状態を必要としません。
-- **[PBS](/roadmap/pbs/)**: ブロックビルダーが証明生成を統合する可能性や、独立したプルーバー市場が出現する可能性があります。
-- **[シングル・スロット・ファイナリティ](/roadmap/single-slot-finality/)**: 証明生成の高速化により、暗号学的な保証を伴うシングル・スロット・ファイナリティが可能になる可能性があります。
+- **[PBS](/roadmap/pbs/)**: グラムステルダムのアップグレードに含まれるEnshrined PBS ([ePBS](/roadmap/glamsterdam/#epbs)) は、ブロックが利用可能になってからアテステーションの期限までの間にプルーバーがより多くの時間を確保できるように、スロットを再構築します。ブロック・ビルダーが証明生成を統合する可能性や、独立したプルーバー市場が出現する可能性もあります。
+- **[より高速なファイナリティ](/roadmap/single-slot-finality/)**: 証明生成の高速化により、暗号学的な保証を伴うより高速なファイナリティをサポートできる可能性があります。
 
 <Alert variant="warning">
 <AlertEmoji text="🧪" />
 <AlertContent>
 <AlertDescription>
-zkEVMのL1検証は現在活発に研究されており、本番環境のイーサリアムクライアントにはまだ統合されていません。
+zkEVMのL1検証は現在活発に研究されており、本番環境のイーサリアムクライアントにはまだ統合されていません。任意の実行証明 (EIP-8025) が第一歩として提案されていますが、ネットワークのアップグレードには予定されていません。
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -117,6 +121,8 @@ zkEVMのL1検証は現在活発に研究されており、本番環境のイー�
 
 - [zkEVM Foundation](https://zkevm.ethereum.foundation) - イーサリアム財団の公式zkEVM研究ハブ
 - [Ethproofs](https://ethproofs.org/) - リアルタイムでのイーサリアム証明に向けた競争の追跡
+- [EIP-8025: 任意の実行証明](https://eips.ethereum.org/EIPS/eip-8025) - 技術仕様
+- [EIP-8025: ヘゴタへの任意の実行証明の導入](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) - EF zkEVMチーム
 - [zkevm.fyi](https://zkevm.fyi) - L1向けzkEVMに関する技術書
 - [PSE zkEVM Specs](https://github.com/privacy-scaling-explorations/zkevm-specs) - 技術仕様
 - [The Verge](https://vitalik.eth.limo/general/2024/10/23/futures4.html) - ヴィタリックによる検証改善の概要

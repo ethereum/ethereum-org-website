@@ -17,7 +17,7 @@ Die Ethereum Foundation bereitet sich gemeinsam auf fortschrittliche KI und [die
 
 <ExpandableCard title="Ist Ethereum heute durch KI gefährdet?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked is ethereum at risk from AI today?">
 
-Keine öffentlich bekannte KI-Technik kann die Signaturen knacken, die Ethereum-Konten schützen, und Sie müssen nichts tun. Das nähere Risiko liegt in der Software: KI macht es einfacher, Fehler im Code zu finden, weshalb die Teams, die Ethereums Clients und Apps entwickeln, ihren Code jetzt härten.
+Keine öffentlich bekannte KI-Technik kann die Signaturen knacken, die Ethereum-Konten schützen, und die meisten ETH-Halter müssen wegen KI nichts tun. Das nähere Risiko liegt in der Software: KI macht es einfacher, Fehler im Code zu finden, weshalb die Teams, die Ethereums Clients und Apps entwickeln, ihren Code jetzt härten. Forscher erwarten auch, dass KI Forschung beschleunigen wird, die letztendlich die Mathematik hinter den heutigen Signaturen schwächen könnte. Es ist geplant, dass Validatoren zuerst zu quantensicheren Signaturen wechseln. Bis dahin sind automatische Strafen für widersprüchliche Validator-Stimmen ab dem 7. Januar 2027 pausiert, da eine gefälschte Gruppensignatur verwendet werden könnte, um viele Validatoren auf einmal zu bestrafen.&#x2060;<sup>[[12]](#further-reading)</sup>
 
 </ExpandableCard>
 
@@ -49,7 +49,7 @@ Ethereums Antwort auf KI ist kein einzelnes Feature. Es ist ein Bekenntnis zur *
 
 ### Konservative Kryptographie {#conservative-cryptography}
 
-Die Ethereum Foundation befürwortet einen Wechsel zu **Hash-basierter Kryptographie**, die auf einigen der konservativsten und am besten untersuchten verfügbaren mathematischen Grundlagen beruht. Ethereum ist bereits von der Sicherheit von Hashfunktionen abhängig. Die neuen Signaturschemata erfordern dennoch eine sorgfältige Überprüfung, wie sie diese Funktionen nutzen und wie sie implementiert sind. Forscher der Ethereum Foundation empfehlen Keccak-256, die Hashfunktion, die Ethereum seit dem Start verwendet, für all diese Arbeiten, da sie jahrelangen Versuchen, sie zu knacken, standgehalten hat und immer noch eine große Sicherheitsmarge aufweist.&#x2060;<sup>[[4]](#further-reading)</sup>
+Die Ethereum Foundation befürwortet einen Wechsel zu **Hash-basierter Kryptographie**, die auf einigen der konservativsten und am besten untersuchten verfügbaren mathematischen Grundlagen beruht. Ethereum ist bereits von der Sicherheit von Hashfunktionen abhängig. Die neuen Signaturschemata erfordern dennoch eine sorgfältige Überprüfung, wie sie diese Funktionen nutzen und wie sie implementiert sind. Forscher der Ethereum Foundation empfehlen die Keccak-Familie von Hashfunktionen für all diese Arbeiten, einschließlich Keccak-256, der Hashfunktion, die Ethereum seit dem Start verwendet, da Keccak jahrelangen Versuchen, ihn zu knacken, standgehalten hat und immer noch eine große Sicherheitsmarge aufweist.&#x2060;<sup>[[4]](#further-reading)</sup>
 
 Derselbe Schritt schützt vor Quantencomputern, weshalb sich die beiden Bedrohungen einen Plan teilen. Validator-Signaturen, Benutzerkonten und die Daten, die [Rollups](/glossary/#rollups) veröffentlichen, würden alle umgestellt werden, obwohl noch entschieden wird, welches Signaturschema Konten verwenden werden. [Wie sich Ethereum auf Quantencomputer vorbereitet](/roadmap/security/quantum-resistance/#the-plan) erklärt jeden Teil im Detail.
 
@@ -71,7 +71,8 @@ Ethereum läuft auf [mehreren unabhängig entwickelten Clients](/developers/docs
 
 ## Was das für Sie bedeutet {#what-this-means-for-you}
 
-- **Wenn Sie ETH halten:** Sie müssen heute wegen dieser Bedrohungen nichts tun. Wenn ein späteres Upgrade Ihnen neue Möglichkeiten bietet, Ihr Konto zu sichern, wird die Unterstützung je nach Wallet variieren. Verfolgen Sie daher die offiziellen Ankündigungen Ihrer Wallet. **Kein Upgrade wird jemals von Ihnen verlangen, Ihre ETH an jemanden zu senden oder Ihre Wiederherstellungsphrase zu teilen.** Gehen Sie davon aus, dass Betrüger Schlagzeilen über KI und geknackte Kryptographie nutzen werden, um Panik zu schüren.
+- **Wenn Sie ETH halten:** Die meisten Halter müssen heute wegen dieser Bedrohungen nichts tun. Wenn ein späteres Upgrade Ihnen neue Möglichkeiten bietet, Ihr Konto zu sichern, wird die Unterstützung je nach Wallet variieren. Verfolgen Sie daher die offiziellen Ankündigungen Ihrer Wallet. **Kein Upgrade wird jemals von Ihnen verlangen, Ihre ETH an jemanden zu senden oder Ihre Wiederherstellungsphrase zu teilen.** Gehen Sie davon aus, dass Betrüger Schlagzeilen über KI und geknackte Kryptographie nutzen werden, um Panik zu schüren.
+- **Wenn Sie einen Validator betreiben:** Halten Sie Ihre Client-Software auf dem neuesten Stand und [prüfen Sie den aktuellen Hinweis für Validatoren](/staking/#validator-notice).
 - **KI hat auch Betrugsmaschen verändert.** Deepfake-Videos, geklonte Stimmen und KI-Chatbots, die auf gefälschte Websites verweisen, sind heute alle im Einsatz. [Erfahren Sie, wie Sie Krypto-Betrug erkennen](/security/scams/).
 - **Wenn Sie KI-Agenten Ihre Wallet nutzen lassen:** Geben Sie ihnen ein separates Konto mit nur den Mitteln, die sie benötigen, und legen Sie Ausgabelimits fest. [Erfahren Sie, wie Sie Freigaben und Delegationen verwalten](/security/ethereum/#manage-approvals-permits-and-delegations).
 - **Wenn Sie auf Ethereum entwickeln:** Gehen Sie davon aus, dass Angreifer KI-Tools haben, die Ihren Code schneller lesen können als jeder Mensch. Nutzen Sie Audits, formale Methoden und Bug Bounties und verwenden Sie dieselben KI-Tools, um nach Problemen zu suchen, bevor Angreifer es tun. Wenn Ihre App, Ihr Rollup oder Ihre Brücke auf BN254-Beweisen beruht, überprüfen Sie jetzt deren Schutzmaßnahmen.
@@ -119,6 +120,7 @@ Nein. „Post-KI“ ist ein Ziel, keine Garantie. Die Ethlabs-Forscher hinter de
 9. [Initial thoughts on pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [An Ethlabs view on post-quantum and post-AI timelines](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 11. [All Core Devs Execution call #252, 29 December 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
+12. [Consensus layer upgrade for January 7, 2027: temporarily pausing automatic attester slashings](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _Ethereum Foundation_
 
 - [Ethereum auf Quantencomputer vorbereiten](/roadmap/security/quantum-resistance/)
 - [Warum Sicherheit wichtig ist](/security/)

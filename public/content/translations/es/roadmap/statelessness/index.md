@@ -76,7 +76,7 @@ La ausencia de estado depende de que los constructores de bloques mantengan una 
 
 Los proponentes de bloques utilizan los datos del estado para crear "testigos": el conjunto mínimo de datos que prueban los valores del estado que están siendo cambiados por las transacciones en un bloque. Otros validadores no mantienen el estado, solo almacenan la raíz del estado (un hash de todo el estado). Reciben un bloque y un testigo y los usan para actualizar su raíz del estado. Esto hace que un nodo validador sea extremadamente ligero.
 
-La ausencia de estado débil se encuentra en un estado avanzado de investigación, pero depende de que se hayan implementado la separación proponente-constructor (PBS) y un nuevo árbol de estado para que se puedan pasar pequeños testigos entre pares. Esto significa que la ausencia de estado débil probablemente esté a unos años de distancia de la red principal de Ethereum.
+La ausencia de estado débil se encuentra en un estado avanzado de investigación, pero depende de que se hayan implementado la separación proponente-constructor, incluida en la actualización Glamsterdam como [ePBS](/roadmap/glamsterdam/#epbs), y un nuevo árbol de estado para que se puedan pasar pequeños testigos entre pares. Esto significa que la ausencia de estado débil probablemente esté a unos años de distancia de la red principal de Ethereum.
 
 La [zkEVM para la verificación L1](/roadmap/zkevm/) es una tecnología complementaria que podría mejorar aún más la verificación sin estado. En lugar de solo verificar testigos, los validadores podrían verificar una prueba de conocimiento cero de que todo el bloque se ejecutó correctamente, proporcionando certeza criptográfica sin volver a ejecutar las transacciones.
 

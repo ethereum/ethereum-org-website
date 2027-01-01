@@ -31,7 +31,7 @@
   "page-roadmap-danksharding-title": "Danksharding",
   "page-roadmap-danksharding-description": "Danksharding výrazně zlevňuje rollupy na L2 pro uživatele přidáním datových „blobů“ do bloků Etherea.",
   "page-roadmap-single-slot-finality-title": "Jednoslotová finalita",
-  "page-roadmap-single-slot-finality-description": "Místo patnáctiminutového čekání by mohly být bloky navrženy a finalizovány ve stejném slotu. To je pohodlnější pro aplikace a obtížnější na napadení.",
+  "page-roadmap-single-slot-finality-description": "Místo zhruba patnáctiminutového čekání by mohly být bloky finalizovány během několika sekund. To je pohodlnější pro aplikace a obtížnější na napadení.",
   "page-roadmap-account-abstraction-title": "Abstrakce účtu",
   "page-roadmap-account-abstraction-description": "Abstrakce účtu je třída vylepšení, která nativně podporují peněženky s chytrými kontrakty na Ethereu, místo aby bylo nutné používat složitý middleware.",
   "page-roadmap-statelessness-title": "Bezstavovost",

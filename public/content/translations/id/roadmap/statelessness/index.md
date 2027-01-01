@@ -76,7 +76,7 @@ Ketiadaan state bergantung pada pembangun blok yang memelihara salinan data stat
 
 Pengusul blok menggunakan data state untuk membuat "saksi" - kumpulan data minimal yang membuktikan nilai state yang diubah oleh transaksi dalam sebuah blok. Validator lain tidak menyimpan state, mereka hanya menyimpan akar state (hash dari seluruh state). Mereka menerima blok dan saksi dan menggunakannya untuk memperbarui akar state mereka. Hal ini membuat node validasi menjadi sangat ringan.
 
-Ketiadaan state lemah berada dalam tahap penelitian lanjutan, tetapi bergantung pada pemisahan pengusul-pembangun (PBS) dan pohon state baru yang telah diimplementasikan sehingga saksi kecil dapat diteruskan di antara rekan. Ini berarti ketiadaan state lemah mungkin masih beberapa tahun lagi dari Mainnet Ethereum.
+Ketiadaan state lemah berada dalam tahap penelitian lanjutan, tetapi bergantung pada pemisahan pengusul-pembangun, yang disertakan dalam peningkatan Glamsterdam sebagai [ePBS](/roadmap/glamsterdam/#epbs), dan pohon state baru yang telah diimplementasikan sehingga saksi kecil dapat diteruskan di antara rekan. Ini berarti ketiadaan state lemah mungkin masih beberapa tahun lagi dari Mainnet Ethereum.
 
 [zkEVM untuk verifikasi L1](/roadmap/zkevm/) adalah teknologi pelengkap yang dapat lebih meningkatkan verifikasi tanpa state. Alih-alih hanya memeriksa saksi, validator dapat memverifikasi bukti tanpa pengetahuan bahwa seluruh blok dieksekusi dengan benar—memberikan kepastian kriptografi tanpa mengeksekusi ulang transaksi.
 

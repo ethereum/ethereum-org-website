@@ -37,7 +37,7 @@
   "page-find-wallet-sell-for-fiat": "البيع مقابل النقد",
   "page-find-wallet-sell-for-fiat-desc": "بيع الكريبتو مقابل العملات الورقية مباشرة في المحفظة \n *ملاحظة: قد يكون سحب الكريبتو متاحًا في مناطق محددة فقط",
   "page-find-wallet-network-support": "دعم الشبكة",
-  "page-find-wallet-notice-keystone": "أبلغت Keystone عن اختراق أمني في أكتوبر 2026. إذا استلمت جهاز Keystone بعد 20 أكتوبر 2026، فتأكد من فريق دعم Keystone أنه أصلي قبل استخدامه. لا تشترِ إلا من Keystone مباشرة.",
+  "page-find-wallet-notice-keystone": "أبلغت Keystone عن اختراق أمني في أكتوبر 2026. قد يكون جهاز Keystone من دفعة قديمة تم استلامه في 20 أكتوبر 2026 أو بعده مزيفًا حتى لو اجتاز فحص الأصالة الخاص بـ Keystone، لذا تواصل مع فريق دعم Keystone قبل استخدامه. تقول Keystone إنها ستستبدل هذه الأجهزة. لا تشترِ إلا من Keystone مباشرة.",
   "page-find-wallet-multisig": "متعدد التوقيعات",
   "page-find-wallet-multisig-desc": "المحافظ التي تتطلب توقيعات متعددة لتفويض معاملة",
   "page-find-wallet-social-recovery": "استرداد اجتماعي",

@@ -37,7 +37,7 @@
   "page-find-wallet-sell-for-fiat": "Nakit için sat",
   "page-find-wallet-sell-for-fiat-desc": "Doğrudan cüzdan içinde kriptoyu itibari paraya satın \n *Not: kripto çekme bölgeye özgü olabilir",
   "page-find-wallet-network-support": "Ağ desteği",
-  "page-find-wallet-notice-keystone": "Keystone, Ekim 2026'da bir güvenlik ihlali bildirdi. 20 Ekim 2026'dan sonra bir Keystone cihazı aldıysanız, kullanmadan önce orijinal olduğunu Keystone destek ekibiyle doğrulayın. Yalnızca doğrudan Keystone'dan satın alın.",
+  "page-find-wallet-notice-keystone": "Keystone, Ekim 2026'da bir güvenlik ihlali bildirdi. 20 Ekim 2026'da veya sonrasında teslim alınan eski üretim bir Keystone, Keystone'un orijinallik kontrolünden geçse bile sahte olabilir, bu nedenle kullanmadan önce Keystone destek ekibiyle iletişime geçin. Keystone, bu cihazları değiştireceğini belirtiyor. Yalnızca doğrudan Keystone'dan satın alın.",
   "page-find-wallet-multisig": "Çoklu imza",
   "page-find-wallet-multisig-desc": "Bir işleme yetki vermek için birden fazla imza gerektiren cüzdanlar",
   "page-find-wallet-social-recovery": "Sosyal kurtarma",

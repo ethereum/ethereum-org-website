@@ -23,7 +23,7 @@ Evet. Ethereum 2015'ten bu yana kesintisiz olarak çalışmaktadır. Bu sayfadak
 
 Bugün çoğu Ethereum bloğu bir işbölümü yoluyla bir araya getirilmektedir: uzmanlaşmış oluşturucular yapabilecekleri en değerli bloğu inşa eder ve sırası gelen [doğrulayıcı](/glossary/#validator) en iyi teklifi sunar. Bu, profesyonel blok oluşturmanın [stake](/glossary/#staking)'i en büyük operatörler arasında yoğunlaştırmasını engeller, ancak 2022'den bu yana ağın doğrulayamadığı protokol dışı yazılımlara dayanmaktadır.
 
-**Protokole dahil edilmiş teklifçi-oluşturucu ayrımı (ePBS veya EIP-7732)**, bu ayrımı protokole taşıyarak, şu anda oluşturucular ve doğrulayıcılar arasında blokları ileten üçüncü taraf aracılar olan aktarıcılara güvenme ihtiyacını ortadan kaldırır. ePBS, 6 Ekim 2026'dan beri Sepolia test ağında yayında olan [Glamsterdam](/roadmap/glamsterdam/) güncellemesinin bir parçasıdır. Hoodi test ağında etkinleştirmenin [15 Aralık 2026 saat 19:12:24 UTC'de yapılması planlanmaktadır](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule). Çekirdek geliştiriciler, Hoodi güncellemesi sorunsuz geçerse [Ana Ağ için geçici olarak 26 Ocak 2027 tarihini belirlediler](https://forkcast.org/upgrade/glamsterdam).
+**Protokole dahil edilmiş teklifçi-oluşturucu ayrımı (ePBS veya EIP-7732)**, bu ayrımı protokole taşıyarak, şu anda oluşturucular ve doğrulayıcılar arasında blokları ileten üçüncü taraf aracılar olan aktarıcılara güvenme ihtiyacını ortadan kaldırır. ePBS, 6 Ekim 2026'dan beri Sepolia test ağında ve 15 Aralık 2026'dan beri [Hoodi test ağında](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule) yayında olan [Glamsterdam](/roadmap/glamsterdam/) güncellemesinin bir parçasıdır. [Ana Ağ etkinleştirmesinin 26 Ocak 2027'de yapılması planlanmaktadır](https://forkcast.org/upgrade/glamsterdam).
 
 <ButtonLink variant="outline" href="/roadmap/pbs/">Teklifçi-oluşturucu ayrımı hakkında daha fazla bilgi</ButtonLink>
 
@@ -35,7 +35,9 @@ FOCIL, başlangıçta Glamsterdam'dan sonra planlanan birleşik güncelleme olan
 
 ## Daha hızlı kesinlik {#faster-finality}
 
-Kullanıcılar için [kesinlik](/glossary/#finality), bir işlemin kalıcı hale geldiği ve onu geri almanın bir saldırgana muazzam miktarda stake edilmiş ETH'ye mal olacağı andır. Bugün kesinlik yaklaşık 15 dakika sürmektedir ve **araştırmacılar bunu önemli ölçüde kısaltmak istemektedir**. Çalışmalar tek slot kesinliği olarak başladı, üç slot kesinliğine evrildi ve şimdi Temmuz 2025'te tanıtılan Lean Ethereum programında tek turlu bir mutabakat protokolü olan Minimmit olarak devam etmektedir. Saniyeler içinde kesinlik, taslak yol haritasında kabaca 2029'u hedefleyen uzun vadeli bir kutup yıldızıdır. Bu aktif bir araştırma olmaya devam etmektedir ve henüz hiçbir kesinlik güncellemesi bir çatallanmaya atanmamıştır.
+Kullanıcılar için [kesinlik](/glossary/#finality), bir işlemin kalıcı hale geldiği ve onu geri almanın bir saldırganın muazzam miktarda stake edilmiş ETH'yi kontrol etmesini gerektireceği andır. Bugün kesinlik yaklaşık 15 dakika sürmektedir ve **araştırmacılar bunu önemli ölçüde kısaltmak istemektedir**. Araştırmalar, tek slot kesinliği, üç slot kesinliği ve bir bloğun tek bir oylama turundan sonra kesinleşebildiği bir protokol olan Minimmit dahil olmak üzere çeşitli tasarımları incelemiştir. Eylül 2026'da EF Protokol kümesi, kesinliği blok üretiminden ayıran ["ayrıştırılmış mutabakatı" (decoupled consensus)](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality) daha hızlı kesinlik için tasarım yönü olarak belirledi. O zamandan beri post-kuantum güvenliği öncelik kazandı: Aralık 2026'da çekirdek geliştiriciler [yakın vade için ayrıştırılmış mutabakatı reddettiler](https://forkcast.org/calls/acdc/193/) ve yaklaşan Izar güncellemesinin ana özelliği olarak [doğrulayıcıların oy verme şekline yönelik geçici bir post-kuantum değişikliği seçtiler](https://forkcast.org/calls/acdc/194/). Saniyeler içinde kesinlik, [taslak yol haritasında (strawmap)](https://strawmap.org/) uzun vadeli bir hedef olmaya devam etmektedir ve kesinliği hızlandırmak için henüz hiçbir güncelleme planlanmamıştır.
+
+Sahte doğrulayıcı imzalarına karşı bir önlem olarak, çelişkili oyları imzalayan doğrulayıcılar için otomatik cezaların (kesinti), 7 Ocak 2027'den [Izar güncellemesinin](/roadmap/security/quantum-resistance/#timeline) doğrulayıcıları kuantum güvenli imzalara ([EIP-8560](https://eips.ethereum.org/EIPS/eip-8560)) taşımasına kadar Ana Ağ'da duraklatılması planlanmaktadır. Çelişkili blokları kesinleştirmek için gereken stake edilmiş ETH miktarı değişmez. Doğrulayıcılar aynı slot için iki farklı blok teklif ettiklerinde hala stake kaybedebilirler ve topluluk, eğer kabul ederse, koordineli bir güncelleme yoluyla bir saldırganı hala cezalandırabilir. [Doğrulayıcıların istemcilerini](/staking/#validator-notice) 7 Ocak 2027'den önce güncellemeleri gerekmektedir.
 
 <ButtonLink variant="outline" href="/roadmap/single-slot-finality/">Daha hızlı kesinlik araştırmaları hakkında daha fazla bilgi</ButtonLink>
 
@@ -104,7 +106,7 @@ Devam edenler:
 Aralık 2026 itibarıyla:
 
 - **Blok oluşturma ve sansür direnci**: ePBS ve blok düzeyinde erişim listeleri, Glamsterdam'ın bir parçası olarak Sepolia ve Hoodi test ağlarında yayındadır. FOCIL, Aralık 2026'da Hegotá için reddedildi.
-- **Kesinlik**: Minimmit ve daha geniş kapsamlı Lean Ethereum mutabakat çalışmaları, henüz bir çatallanma ataması olmaksızın aktif araştırmada kalmaya devam etmektedir.
+- **Kesinlik**: Daha hızlı kesinlik artık post-kuantum çalışmalarından sonra gelmektedir. Çekirdek geliştiriciler Aralık 2026'da yakın vade için ayrıştırılmış mutabakatı reddettiler ve kesinliği hızlandırmak için hiçbir güncelleme planlanmadı.
 - **Kuantum direnci**: Kuantum sonrası doğrulayıcı imzaları ve mutabakat ispatları üzerindeki çalışmalar devam etmektedir. [Kuantum sonrası değişikliklerin ne zaman gelmesinin beklendiğine](/roadmap/security/quantum-resistance/#timeline) göz atın.
 - **Basitleştirme**: Pectra ve Fusaka yayınlandı; Glamsterdam ve Heze bir sonraki temizlik turunu taşıyor.
 
@@ -112,6 +114,7 @@ Bu çalışmaların hiçbir kısmı tamamlanmamıştır ve tüm zaman çizelgele
 
 ## Daha fazla okuma {#further-reading}
 
+- [Kuantum hesaplama ve yapay zeka dijital güvenliği nasıl değiştirebilir?](/pqai/)
 - [Forkcast: Ethereum ağ güncelleme takipçisi](https://forkcast.org)
 - [Strawmap: taslak bir Ethereum L1 yol haritası](https://strawmap.org) - _EF Architecture_
 - [Kuantum Sonrası Ethereum](https://pq.ethereum.org) - _Ethereum Vakfı_

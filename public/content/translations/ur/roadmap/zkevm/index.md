@@ -31,9 +31,9 @@ template: roadmap
 
 1. **عمل درآمد**: ایک ثابت کنندہ بلاک میں موجود تمام ٹرانزیکشنز پر عمل درآمد کرتا ہے، اور ہر حالت کی تبدیلی کو ٹریک کرتا ہے
 2. **ثابت کرنا**: ثابت کنندہ ایک کرپٹوگرافک ثبوت (ایک [<span dir="ltr">SNARK</span> یا <span dir="ltr">STARK</span>](/zero-knowledge-proofs/#types-of-zero-knowledge-proofs)) تیار کرتا ہے جو عمل درآمد کی درستگی کی تصدیق کرتا ہے
-3. **توثیق**: توثیق کار ٹرانزیکشنز کو دوبارہ عمل میں لانے کے بجائے ثبوت کی توثیق کرتے ہیں—یہ مکمل دوبارہ عمل درآمد سے ڈرامائی طور پر سستا ہے
+3. **توثیق**: توثیق کار بالآخر ٹرانزیکشنز کو دوبارہ عمل میں لانے کے بجائے ثبوت کی توثیق کریں گے—یہ مکمل دوبارہ عمل درآمد سے ڈرامائی طور پر سستا ہے
 
-سیکیورٹی کی ضمانت وہی رہتی ہے: اگر عمل درآمد غلط تھا، تو کوئی درست ثبوت تیار نہیں کیا جا سکتا۔ لیکن اب، ہر نوڈ کے مہنگے حساب کتاب کرنے کے بجائے، صرف ثابت کنندہ ایسا کرتا ہے—اور توثیق اتنی سستی ہے کہ یہ گیس کی حد کو محدود نہیں کرتی۔
+سیکیورٹی کی ضمانت وہی رہتی ہے: اگر عمل درآمد غلط تھا، تو کوئی درست ثبوت تیار نہیں کیا جا سکتا۔ ہر نوڈ کے مہنگے حساب کتاب کرنے کے بجائے، صرف ثابت کنندہ ایسا کرے گا—اور توثیق اتنی سستی ہے کہ یہ گیس کی حد کو محدود نہیں کرے گی۔
 
 ### <span dir="ltr">Type 1 zkEVMs</span> {#type-1-zkevm}
 
@@ -66,7 +66,7 @@ template: roadmap
 
 <span dir="ltr">zkEVM</span> لیئر ۱ (L1) کی توثیق کے لیے بنیادی چیلنج رفتار ہے۔ ایتھیریم بلاکس ہر 12 سیکنڈ میں تیار ہوتے ہیں، جس کا مطلب ہے کہ اتفاق رائے کے لیے کارآمد ہونے کے لیے ثبوتوں کو اسی ٹائم فریم کے اندر تیار کرنے کی ضرورت ہے۔
 
-موجودہ <span dir="ltr">zkEVM</span> کے نفاذ میں ایک ہی بلاک کو ثابت کرنے میں منٹوں سے لے کر گھنٹوں تک کا وقت لگ سکتا ہے۔ تحقیق اس فرق کو ختم کرنے پر مرکوز ہے بذریعہ:
+ثابت کرنا بہت تیز ہو گیا ہے: [Ethproofs](https://ethproofs.org/) پر ٹریک کیے گئے کئی <span dir="ltr">zkVM</span> ثابت کنندگان نے مین نیٹ بلاکس کو <span dir="ltr">10</span> سیکنڈ سے کم وقت میں ثابت کرنے کا مظاہرہ کیا ہے۔ تاہم، ثابت کرنے کا وقت اتفاق رائے کے لیے تیار ہونے کے مترادف نہیں ہے۔ اتفاق رائے کے لیے ثبوتوں کی اہمیت کے لیے، انہیں ہر بلاک کے لیے قابل اعتماد طریقے سے تیار کیا جانا چاہیے، نیٹ ورک پر شیئر کیا جانا چاہیے اور وقت پر توثیق کی جانی چاہیے۔ اب تحقیق اس فرق کو ختم کرنے اور ریئل ٹائم ثابت کرنے کو چلانے کے لیے سستا بنانے پر مرکوز ہے، بذریعہ:
 
 - **متوازی کاری (Parallelization)**: ثابت کرنے کے کام کو متعدد مشینوں میں تقسیم کرنا
 - **مخصوص ہارڈویئر**: <span dir="ltr">ZK</span> ثابت کرنے کے لیے بہتر بنائے گئے سرکٹس اور ہارڈویئر ڈیزائن کرنا
@@ -75,25 +75,29 @@ template: roadmap
 
 ## موجودہ تحقیق اور نفاذ {#current-research}
 
-ایتھیریم فاؤنڈیشن [<span dir="ltr">Privacy Stewards of Ethereum (PSE)</span>](https://pse.dev/) ٹیم کے ذریعے <span dir="ltr">zkEVM</span> تحقیق کے لیے فنڈز فراہم کرتی ہے۔ اہم تحقیقی ٹریکس میں شامل ہیں:
+ایتھیریم فاؤنڈیشن کی [<span dir="ltr">zkEVM</span> ٹیم](https://zkevm.ethereum.foundation/) اس کام کی قیادت کرتی ہے۔ اہم تحقیقی ٹریکس میں شامل ہیں:
 
 - **ریئل ٹائم ثابت کرنا**: 12 سیکنڈ کے سلاٹس کے اندر مکمل بلاک ثبوت تیار کرنا
 - **کلائنٹ انضمام**: عمل درآمد کرنے والے کلائنٹس اور ثابت کنندگان کے درمیان انٹرفیس کو معیاری بنانا
 - **اقتصادی مراعات**: پائیدار ثابت کنندہ مارکیٹوں اور فیس کے ڈھانچے کو ڈیزائن کرنا
 
+### اختیاری عمل درآمد کے ثبوت {#optional-execution-proofs}
+
+<span dir="ltr">zkEVM</span> ٹیم نے دوبارہ عمل درآمد کو ثبوتوں سے بدلنے کی جانب پہلے قدم کے طور پر [<span dir="ltr">EIP-8025</span>](https://eips.ethereum.org/EIPS/eip-8025) (اختیاری عمل درآمد کے ثبوت) کی تجویز پیش کی۔ وہ ثابت کنندگان جو حصہ لینے کا انتخاب کرتے ہیں، ہر بلاک کے عمل درآمد کے ثبوت تیار کرتے ہیں اور انہیں نیٹ ورک پر شیئر کرتے ہیں۔ وہ نوڈس جو ان کی توثیق کرنے کا انتخاب کرتے ہیں، عمل درآمد کی تہہ کی حالت کے بغیر ثبوت کی جانچ کر سکتے ہیں، لیکن اس اختیاری مرحلے میں وہ [اب بھی ہر بلاک کو دوبارہ عمل میں لاتے ہیں](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer)۔ ایک تصدیق شدہ ثبوت صرف ایک اضافی سگنل ہے: یہ فورک کے انتخاب کا تعین نہیں کرتا، اور توثیق کاروں کو اس کا انتظار کرتے ہوئے بلاک کی توثیق یا تصدیق میں تاخیر نہیں کرنی چاہیے۔ <span dir="ltr">EIP-8025</span> اتفاق رائے کی درستگی کے قواعد کو تبدیل نہیں کرتا ہے۔ ثبوتوں کو دوبارہ عمل درآمد کی جگہ لینے دینا ایک بعد کا قدم ہوگا جس کے لیے ایک الگ تجویز کی ضرورت ہے۔
+
+<span dir="ltr">EIP-8025</span> کو ہیگوٹا اپ گریڈ کے لیے تجویز کیا گیا تھا لیکن اسے شامل کرنے سے انکار کر دیا گیا، جیسا کہ ہیگوٹا پلاننگ <span dir="ltr">EIP</span> ([<span dir="ltr">EIP-8081</span>](https://eips.ethereum.org/EIPS/eip-8081)) میں درج ہے۔ یہ ایک مسودہ ہی ہے اور کسی بھی طے شدہ اپ گریڈ کا حصہ نہیں ہے۔
+
 ### نفاذ کی حیثیت {#implementations}
 
-ایتھیریم بلاک ثابت کرنے کے لیے کئی <span dir="ltr">zkVM</span> کے نفاذ تیار اور ٹیسٹ کیے جا رہے ہیں:
+[ایتھیریم فاؤنڈیشن کا <span dir="ltr">zkVM</span> ٹریکر](https://zkevm.ethereum.foundation/track) ان <span dir="ltr">zkVMs</span> کی فہرست دیتا ہے جو اس کی تیاری کے معیار پر پورا اترتے ہیں، جن میں اوپن سورس ہونا اور ایک <span dir="ltr">64-bit RISC-V</span> مشین ہونا شامل ہے جو اپنے <span dir="ltr">ISA</span> تعمیل کے ٹیسٹ پاس کرتی ہے۔ دسمبر <span dir="ltr">2026</span> تک، اس میں درج ذیل شامل ہیں:
 
 | نفاذ | فن تعمیر |
 |----------------|--------------|
-| [<span dir="ltr">OpenVM</span>](https://github.com/openvm-org/openvm) | <span dir="ltr">rv32im</span> |
-| [<span dir="ltr">RISC Zero</span>](https://github.com/risc0/risc0) | <span dir="ltr">rv32im</span> |
-| [<span dir="ltr">Airbender</span>](https://github.com/matter-labs/zksync-airbender) | <span dir="ltr">rv32im</span> |
-| [<span dir="ltr">Jolt</span>](https://github.com/a16z/jolt) | <span dir="ltr">rv32im</span> |
-| [<span dir="ltr">Zisk</span>](https://github.com/0xPolygonHermez/zisk) | <span dir="ltr">rv64ima</span> |
+| [<span dir="ltr">LambdaVM</span>](https://github.com/yetanotherco/lambda_vm) | <span dir="ltr">RV64IM_Zicclsm</span> |
+| [<span dir="ltr">OpenVM</span>](https://github.com/openvm-org/openvm) | <span dir="ltr">RV64IM_Zicclsm</span> |
+| [<span dir="ltr">ZisK</span>](https://github.com/0xPolygonHermez/zisk) | <span dir="ltr">RV64IMFDAC_Zicclsm</span> |
 
-یہ <span dir="ltr">EVM</span> بائٹ کوڈ پر عمل درآمد کرنے کے لیے <span dir="ltr">RISC-V</span> پر مبنی ورچوئل مشینیں استعمال کرتے ہیں، پھر درست عمل درآمد کے <span dir="ltr">ZK</span> ثبوت تیار کرتے ہیں۔ تازہ ترین ٹیسٹ کے نتائج اور پیشرفت کو [ایتھیریم فاؤنڈیشن کے <span dir="ltr">zkVM</span> ٹریکر](https://zkevm.ethereum.foundation/zkvm-tracker) پر ٹریک کیا جاتا ہے۔
+یہ <span dir="ltr">EVM</span> بائٹ کوڈ پر عمل درآمد کرنے کے لیے <span dir="ltr">RISC-V</span> پر مبنی ورچوئل مشینیں استعمال کرتے ہیں، پھر درست عمل درآمد کے <span dir="ltr">ZK</span> ثبوت تیار کرتے ہیں۔ تازہ ترین ٹیسٹ کے نتائج ٹریکر پر موجود ہیں، اور ان اور دیگر <span dir="ltr">zkVMs</span> کے لیے ثابت کرنے کی کارکردگی کو [Ethproofs](https://ethproofs.org/) پر ٹریک کیا جاتا ہے۔
 
 ## <span dir="ltr">zkEVM</span> دیگر اپ گریڈز کے ساتھ کیسے فٹ بیٹھتا ہے {#related-upgrades}
 
@@ -101,14 +105,14 @@ template: roadmap
 
 - **نیا حالت کا ٹری**: ایک منقسم بائنری ٹری ([<span dir="ltr">EIP-8297</span>](https://eips.ethereum.org/EIPS/eip-8297))، جسے پہلے کے [<span dir="ltr">Verkle tree</span>](/roadmap/verkle-trees/) ڈیزائن کی جگہ تجویز کیا گیا ہے، غیر حالتی توثیق کے لیے چھوٹے شواہد کو ممکن بنائے گا اور اسے ثابت کرنے میں آسان بنانے کے لیے ڈیزائن کیا گیا ہے
 - **[غیر حالتی کیفیت](/roadmap/statelessness/)**: <span dir="ltr">zkEVM</span> ایک کلیدی فعال کنندہ ہے—عمل درآمد کے <span dir="ltr">ZK</span> ثبوتوں کے ساتھ، نوڈز کو بلاکس کی توثیق کرنے کے لیے مکمل حالت کی ضرورت نہیں ہوتی
-- **[<span dir="ltr">PBS</span>](/roadmap/pbs/)**: بلاک بنانے والے ممکنہ طور پر ثبوت کی تیاری کو ضم کر سکتے ہیں، یا ایک الگ ثابت کنندہ مارکیٹ ابھر سکتی ہے
-- **[سنگل سلاٹ حتمیت](/roadmap/single-slot-finality/)**: تیز تر ثبوت کی تیاری کرپٹوگرافک ضمانتوں کے ساتھ سنگل سلاٹ حتمیت کو ممکن بنا سکتی ہے
+- **[<span dir="ltr">PBS</span>](/roadmap/pbs/)**: گلیمسٹرڈیم اپ گریڈ میں شامل، اینشرائنڈ <span dir="ltr">PBS</span> ([<span dir="ltr">ePBS</span>](/roadmap/glamsterdam/#epbs)) سلاٹ کی تشکیل نو کرتا ہے تاکہ ثابت کنندگان کو بلاک کے دستیاب ہونے اور تصدیق کی آخری تاریخ کے درمیان زیادہ وقت مل سکے۔ بلاک بلڈرز ثبوت کی تیاری کو بھی ضم کر سکتے ہیں، یا ایک الگ ثابت کنندہ مارکیٹ ابھر سکتی ہے
+- **[تیز تر حتمیت](/roadmap/single-slot-finality/)**: تیز تر ثبوت کی تیاری کرپٹوگرافک ضمانتوں کے ساتھ تیز تر حتمیت کی حمایت کر سکتی ہے
 
 <Alert variant="warning">
 <AlertEmoji text="🧪" />
 <AlertContent>
 <AlertDescription>
-<span dir="ltr">zkEVM</span> لیئر ۱ (L1) کی توثیق پر فعال تحقیق جاری ہے اور اسے ابھی تک پروڈکشن ایتھیریم کلائنٹس میں ضم نہیں کیا گیا ہے۔
+<span dir="ltr">zkEVM</span> لیئر ۱ (L1) کی توثیق پر فعال تحقیق جاری ہے اور اسے ابھی تک پروڈکشن ایتھیریم کلائنٹس میں ضم نہیں کیا گیا ہے۔ اختیاری عمل درآمد کے ثبوت (<span dir="ltr">EIP-8025</span>) کو پہلے قدم کے طور پر تجویز کیا گیا ہے، لیکن وہ نیٹ ورک اپ گریڈ کے لیے طے شدہ نہیں ہیں۔
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -117,6 +121,8 @@ template: roadmap
 
 - [<span dir="ltr">zkEVM Foundation</span>](https://zkevm.ethereum.foundation) - ایتھیریم فاؤنڈیشن کا آفیشل <span dir="ltr">zkEVM</span> ریسرچ ہب
 - [<span dir="ltr">Ethproofs</span>](https://ethproofs.org/) - ایتھیریم کو ریئل ٹائم میں ثابت کرنے کی دوڑ کو ٹریک کریں
+- [<span dir="ltr">EIP-8025: Optional Execution Proofs</span>](https://eips.ethereum.org/EIPS/eip-8025) - تکنیکی تفصیلات
+- [<span dir="ltr">EIP-8025: bringing optional execution proofs to Hegotá</span>](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) - <span dir="ltr">EF zkEVM</span> ٹیم
 - [<span dir="ltr">zkevm.fyi</span>](https://zkevm.fyi) - لیئر ۱ (L1) کے لیے <span dir="ltr">zkEVM</span> پر تکنیکی کتاب
 - [<span dir="ltr">PSE zkEVM Specs</span>](https://github.com/privacy-scaling-explorations/zkevm-specs) - تکنیکی خصوصیات
 - [<span dir="ltr">The Verge</span>](https://vitalik.eth.limo/general/2024/10/23/futures4.html) - توثیق کی بہتریوں کا وٹالک (Vitalik) کا جائزہ

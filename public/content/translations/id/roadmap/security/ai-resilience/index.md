@@ -17,7 +17,7 @@ Yayasan Ethereum sedang mempersiapkan AI tingkat lanjut dan [ancaman dari komput
 
 <ExpandableCard title="Apakah Ethereum terancam oleh AI saat ini?" eventCategory="/roadmap/security/ai-resilience" eventName="clicked is ethereum at risk from AI today?">
 
-Tidak ada teknik AI yang diketahui publik yang dapat membobol tanda tangan yang melindungi akun Ethereum, dan tidak ada yang perlu Anda lakukan. Risiko yang lebih dekat ada pada perangkat lunak: AI membuat bug dalam kode lebih mudah ditemukan, itulah sebabnya tim yang membangun klien dan aplikasi Ethereum sedang memperkuat kode mereka sekarang.
+Tidak ada teknik AI yang diketahui publik yang dapat membobol tanda tangan yang melindungi akun Ethereum, dan sebagian besar pemegang ETH tidak perlu melakukan apa pun karena AI. Risiko yang lebih dekat ada pada perangkat lunak: AI membuat bug dalam kode lebih mudah ditemukan, itulah sebabnya tim yang membangun klien dan aplikasi Ethereum sedang memperkuat kode mereka sekarang. Para peneliti juga memperkirakan AI akan mempercepat penelitian yang pada akhirnya dapat melemahkan matematika di balik tanda tangan saat ini. Validator direncanakan untuk beralih ke tanda tangan aman-kuantum terlebih dahulu. Hingga mereka melakukannya, penalti otomatis untuk suara validator yang bertentangan dijeda mulai 7 Januari 2027, karena satu tanda tangan grup yang dipalsukan dapat digunakan untuk menghukum banyak validator sekaligus.&#x2060;<sup>[[12]](#further-reading)</sup>
 
 </ExpandableCard>
 
@@ -49,7 +49,7 @@ Jawaban Ethereum terhadap AI bukanlah fitur tunggal. Ini adalah komitmen terhada
 
 ### Kriptografi konservatif {#conservative-cryptography}
 
-Yayasan Ethereum menganjurkan peralihan ke **kriptografi berbasis hash**, yang bergantung pada beberapa matematika paling konservatif dan dipelajari dengan baik yang tersedia. Ethereum sudah bergantung pada keamanan fungsi hash. Skema tanda tangan yang baru masih memerlukan peninjauan yang cermat tentang bagaimana mereka menggunakan fungsi-fungsi tersebut dan bagaimana mereka diimplementasikan. Para peneliti Yayasan Ethereum merekomendasikan Keccak-256, fungsi hash yang telah digunakan Ethereum sejak peluncuran, untuk semua pekerjaan ini, karena telah bertahan dari upaya pembobolan selama bertahun-tahun dan masih memiliki margin keamanan yang luas.&#x2060;<sup>[[4]](#further-reading)</sup>
+Yayasan Ethereum menganjurkan peralihan ke **kriptografi berbasis hash**, yang bergantung pada beberapa matematika paling konservatif dan dipelajari dengan baik yang tersedia. Ethereum sudah bergantung pada keamanan fungsi hash. Skema tanda tangan yang baru masih memerlukan peninjauan yang cermat tentang bagaimana mereka menggunakan fungsi-fungsi tersebut dan bagaimana mereka diimplementasikan. Para peneliti Yayasan Ethereum merekomendasikan keluarga fungsi hash Keccak untuk semua pekerjaan ini, termasuk Keccak-256, fungsi hash yang telah digunakan Ethereum sejak peluncuran, karena Keccak telah bertahan dari upaya pembobolan selama bertahun-tahun dan masih memiliki margin keamanan yang luas.&#x2060;<sup>[[4]](#further-reading)</sup>
 
 Langkah yang sama melindungi dari komputer kuantum, itulah sebabnya kedua ancaman tersebut berbagi satu rencana. Tanda tangan validator, akun pengguna, dan data yang dipublikasikan oleh [rollup](/glossary/#rollups) semuanya akan beralih, meskipun skema tanda tangan mana yang akan digunakan akun masih diputuskan. [Bagaimana Ethereum bersiap menghadapi komputer kuantum](/roadmap/security/quantum-resistance/#the-plan) menjelaskan setiap bagian secara lebih rinci.
 
@@ -71,7 +71,8 @@ Ethereum berjalan pada [beberapa klien yang dibangun secara independen](/develop
 
 ## Apa artinya ini bagi Anda {#what-this-means-for-you}
 
-- **Jika Anda memegang ETH:** tidak ada yang perlu Anda lakukan saat ini karena ancaman-ancaman ini. Jika peningkatan di kemudian hari memberi Anda cara baru untuk mengamankan akun Anda, dukungan akan bervariasi berdasarkan dompet, jadi ikuti pengumuman resmi dompet Anda. **Tidak ada peningkatan yang akan pernah mewajibkan Anda untuk mengirim ETH Anda kepada siapa pun atau membagikan frasa pemulihan Anda.** Waspadalah terhadap penipu yang menggunakan berita utama tentang AI dan kriptografi yang rusak untuk menciptakan kepanikan.
+- **Jika Anda memegang ETH:** sebagian besar pemegang tidak perlu melakukan apa pun saat ini karena ancaman-ancaman ini. Jika peningkatan di kemudian hari memberi Anda cara baru untuk mengamankan akun Anda, dukungan akan bervariasi berdasarkan dompet, jadi ikuti pengumuman resmi dompet Anda. **Tidak ada peningkatan yang akan pernah mewajibkan Anda untuk mengirim ETH Anda kepada siapa pun atau membagikan frasa pemulihan Anda.** Waspadalah terhadap penipu yang menggunakan berita utama tentang AI dan kriptografi yang rusak untuk menciptakan kepanikan.
+- **Jika Anda menjalankan validator:** perbarui perangkat lunak klien Anda dan [periksa pemberitahuan saat ini untuk validator](/staking/#validator-notice).
 - **AI juga telah mengubah penipuan.** Video deepfake, kloning suara, dan chatbot AI yang mengarahkan ke situs web palsu semuanya digunakan saat ini. [Pelajari cara mengenali penipuan kripto](/security/scams/).
 - **Jika Anda membiarkan agen AI menggunakan dompet Anda:** beri mereka akun terpisah yang hanya berisi dana yang mereka butuhkan, dan tetapkan batas pengeluaran. [Pelajari cara mengelola persetujuan dan delegasi](/security/ethereum/#manage-approvals-permits-and-delegations).
 - **Jika Anda membangun di Ethereum:** asumsikan penyerang memiliki alat AI yang dapat membaca kode Anda lebih cepat daripada manusia mana pun. Gunakan audit, metode formal, dan bug bounty, serta gunakan alat AI yang sama untuk mencari masalah sebelum penyerang melakukannya. Jika aplikasi, rollup, atau jembatan Anda bergantung pada bukti BN254, periksa kembali pertahanannya sekarang.
@@ -119,6 +120,7 @@ Tidak. "Pasca-AI" adalah sebuah tujuan, bukan jaminan. Para peneliti Ethlabs di 
 9. [Pemikiran awal tentang pqai27](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [Pandangan Ethlabs tentang linimasa pasca-kuantum dan pasca-AI](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
 11. [Panggilan All Core Devs Execution #252, 29 Desember 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
+12. [Peningkatan lapisan konsensus untuk 7 Januari 2027: menjeda sementara pemotongan pemberi atestasi otomatis](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _Yayasan Ethereum_
 
 - [Mempersiapkan Ethereum untuk komputer kuantum](/roadmap/security/quantum-resistance/)
 - [Mengapa keamanan itu penting](/security/)
