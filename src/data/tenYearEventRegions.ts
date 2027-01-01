@@ -549,13 +549,6 @@ const tenYearEventRegions: Record<
         countryFlag: "🇸🇰",
       },
       {
-        host: "EPFL",
-        eventLink: "TBDhttps://lu.ma/8njndqrw",
-        city: "Lausanne",
-        country: "Switzerland",
-        countryFlag: "🇨🇭",
-      },
-      {
         host: "Kyiv Ethereum Community",
         eventLink: "https://lu.ma/c8lzm78l",
         city: "Kyiv",
@@ -611,13 +604,6 @@ const tenYearEventRegions: Record<
         city: "Amsterdam",
         country: "Netherlands",
         countryFlag: "🇳🇱",
-      },
-      {
-        host: "10 Years of Ethereum: ETH Slovenia Celebration Party",
-        eventLink: "https://www.meetup.com/ethereum-slovenia/events/308604528",
-        city: "Ljubljana ",
-        country: "Slovenia",
-        countryFlag: "🇸🇮",
       },
       {
         host: "Ethereum 10Y Anniversary Zug",
@@ -920,13 +906,6 @@ const tenYearEventRegions: Record<
         countryFlag: "🇦🇺",
       },
       {
-        host: "10 Years of Ethereum - Sydney’s Pitch Night",
-        eventLink: "https://lu.ma/qx0g2942",
-        city: "Redfern",
-        country: "Australia",
-        countryFlag: "🇦🇺",
-      },
-      {
         host: "Ethereum 10Y Anniversary New Zealand",
         eventLink: "https://lu.ma/ethereum-10y-newzealand",
         city: "Christchurch",
@@ -985,7 +964,7 @@ const tenYearEventRegions: Record<
         eventLink: "https://lu.ma/2eekstuy",
         city: "Ho Chi Minh city",
         country: "Vietnam",
-        countryFlag: "🇻��",
+        countryFlag: "🇻🇳",
       },
       {
         host: "10 years of ETHEREUM HA NOI",
