@@ -8,7 +8,7 @@
   "pq-scope-xmss-vrf": "<a>eth-xmss-vrf</a>: leanXMSS 및 leanVRF의 Rust 구현과 해당 언어 바인딩.",
   "pq-scope-contracts": "sys-asm의 <eip>EIP-8483</eip> 사전 등록 컨트랙트: <validators>검증자</validators> 및 <builders>빌더</builders> 컨트랙트.",
   "pq-in-scope": "<a>포스트 양자 대상</a>은 버그 바운티 프로그램의 범위에 포함됩니다: eth-xmss-vrf, lean-xmss-specs 및 sys-asm의 EIP-8483 사전 등록 컨트랙트.",
-  "pq-rules": "5배 승수는 위의 대상에만 적용됩니다. 낮음(Low), 중간(Medium), 높음(High), 심각(Critical) 수준의 발견 사항이 범위에 포함됩니다. 기존 <a>버그 바운티 규칙</a>은 계속 적용됩니다.",
+  "pq-rules": "5배 승수는 위의 대상에만 적용됩니다. 낮음, 보통, 높음, 치명적 수준의 발견 사항이 범위에 포함됩니다. 기존 <a>버그 바운티 규칙</a>은 계속 적용됩니다.",
   "glamsterdam-title": "글램스테르담 버그 바운티",
   "glamsterdam-opening": "글램스테르담 업그레이드가 범위에 포함됩니다. 클라이언트 릴리스가 <a>이더리움 재단 블로그</a>에 발표되었으며, 글램스테르담 사양 및 EIP와 함께 아래의 보상 승수 적용 대상이 됩니다.",
   "glamsterdam-scope": "아래의 특별 규칙 및 승수는 글램스테르담 업그레이드와 관련된 버그에만 적용됩니다. 연구자들은 최신 불안정(unstable) 클라이언트 브랜치를 대상으로 해야 하며, 기존 이슈 및 풀 리퀘스트를 확인해야 합니다. 열려 있는 이슈나 풀 리퀘스트에서 이미 다루고 있는 버그는 대상에서 제외됩니다.",

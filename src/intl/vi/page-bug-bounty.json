@@ -1,11 +1,11 @@
 {
   "fcr-scope": "<a>Quy tắc xác nhận nhanh</a> hiện nằm trong phạm vi của Chương trình tiền thưởng lỗi.",
-  "scope-multiplier-banner": "Phần thưởng tiền thưởng lỗi 5× chậm nhất cho đến {date} đối với <xmssVrf>eth-xmss-vrf</xmssVrf>, <leanXmss>lean-xmss-specs</leanXmss> và các hợp đồng đăng ký trước EIP-8483 trong <sysAsm>sys-asm</sysAsm>. <a>Xem phạm vi và phần thưởng</a>.",
+  "scope-multiplier-banner": "Tiền thưởng lỗi 5× cho đến chậm nhất là {date} đối với <xmssVrf>eth-xmss-vrf</xmssVrf>, <leanXmss>lean-xmss-specs</leanXmss> và các hợp đồng đăng ký trước EIP-8483 trong <sysAsm>sys-asm</sysAsm>. <a>Xem phạm vi và phần thưởng</a>.",
   "pq-title": "Tiền thưởng lỗi hậu lượng tử",
   "pq-opening": "Lược đồ chữ ký hậu lượng tử của Ethereum, việc triển khai nó và các hợp đồng để đăng ký khóa hậu lượng tử nằm trong phạm vi với hệ số nhân phần thưởng 5× cho đến {date}, 23:59 UTC, hoặc cho đến khi các hợp đồng EIP-8483 được triển khai chính thức, tùy điều kiện nào đến trước.",
   "pq-scope-title": "Mục tiêu",
   "pq-scope-lean-xmss": "<a>lean-xmss-specs</a>: đặc tả leanXMSS, các bằng chứng bảo mật của nó và các triển khai tham chiếu.",
-  "pq-scope-xmss-vrf": "<a>eth-xmss-vrf</a>: triển khai Rust của leanXMSS và leanVRF, cùng với các ràng buộc ngôn ngữ của nó.",
+  "pq-scope-xmss-vrf": "<a>eth-xmss-vrf</a>: triển khai Rust của leanXMSS và leanVRF, cùng với các liên kết ngôn ngữ của nó.",
   "pq-scope-contracts": "Các hợp đồng đăng ký trước <eip>EIP-8483</eip> trong sys-asm: các hợp đồng <validators>trình xác thực</validators> và <builders>trình xây dựng</builders>.",
   "pq-in-scope": "Các <a>mục tiêu hậu lượng tử</a> nằm trong phạm vi của Chương trình tiền thưởng lỗi: eth-xmss-vrf, lean-xmss-specs và các hợp đồng đăng ký trước EIP-8483 trong sys-asm.",
   "pq-rules": "Hệ số nhân 5× chỉ áp dụng cho các mục tiêu ở trên. Các phát hiện ở mức Thấp, Trung bình, Cao và Nghiêm trọng đều nằm trong phạm vi. Các <a>quy tắc của chương trình tiền thưởng lỗi</a> hiện tại tiếp tục áp dụng.",
