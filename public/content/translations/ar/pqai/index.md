@@ -37,7 +37,7 @@ lang: ar
 
 <Card size="lg" title="الحوسبة الكمومية" description="هل يمكن لشخص ما تزوير الدليل على أنك منحت موافقة على عملية دفع؟" ctaLabel="اقرأ عن المقاومة الكمومية" href="/roadmap/security/quantum-resistance/" />
 
-<Card size="lg" title="الذكاء الاصطناعي" description="هل يمكن لشخص ما العثور على خطأ في البرنامج الذي يعالج عملية الدفع الخاصة بك؟" ctaLabel="اقرأ عن مرونة AI" href="/roadmap/security/ai-resilience/" />
+<Card size="lg" title="الذكاء الاصطناعي" description="هل يمكن لشخص ما العثور على خطأ في البرنامج الذي يعالج عملية الدفع الخاصة بك؟" ctaLabel="اقرأ عن مرونة الذكاء الاصطناعي" href="/roadmap/security/ai-resilience/" />
 
 </Grid>
 
@@ -47,7 +47,7 @@ lang: ar
 
 ليس لدى معظم حاملي العملات أي سبب لنقل <span dir="ltr">ETH</span> بسبب الحوسبة الكمومية اليوم. لا تشارك أبدًا عبارة الاسترداد الخاصة بك مع أي شخص يعرض ترقية، و[تعلم كيف تكتشف عمليات الاحتيال](/security/scams/).
 
-<Card size="lg" title="تابع أعمال أمان إيثيريوم لمرحلة ما بعد الكم وAI" description="ابحث عن أحدث الإرشادات الخاصة بدورك، وخطة التنفيذ، والأبحاث، والإجابات عن الأسئلة الشائعة على pq.ethereum.org." ctaLabel="ابحث عن إرشادات لحالتك" href="https://pq.ethereum.org/for-you/" />
+<Card size="lg" title="تابع أعمال أمان إيثيريوم لمرحلة ما بعد الكم والذكاء الاصطناعي" description="ابحث عن أحدث الإرشادات الخاصة بدورك، وخطة التنفيذ، والأبحاث، والإجابات عن الأسئلة الشائعة على pq.ethereum.org." ctaLabel="ابحث عن إرشادات لحالتك" href="https://pq.ethereum.org/for-you/" />
 
 - [خطة التنفيذ](https://pq.ethereum.org/plan/)
 - [آخر التحديثات](https://pq.ethereum.org/updates/)

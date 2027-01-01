@@ -119,7 +119,7 @@ AI தாக்குதல் தாங்குதிறன் அதன் �
 8. [எத்திரியத்தின் குவாண்டம்-பிந்தைய திட்டம்](https://pq.ethereum.org/plan/) - _எத்தீரியம் அறக்கட்டளை_
 9. [pqai27 பற்றிய ஆரம்ப எண்ணங்கள்](https://hackmd.io/@mikeneuder/thoughts-on-pqai27) - _Mike Neuder_
 10. [குவாண்டம்-பிந்தைய மற்றும் AI-பிந்தைய காலவரிசைகள் குறித்த Ethlabs பார்வை](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351) - _Ethlabs_
-11. [All Core Devs Execution அழைப்பு #252, 29 டிசம்பர் 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
+11. [All Core Devs Execution call #252, டிசம்பர் 29, 2026](https://forkcast.org/calls/acde/252/) - _Forkcast_
 12. [ஜனவரி 7, 2027-க்கான கருத்தொருமிப்பு அடுக்கு மேம்படுத்தல்: தானியங்கி சான்றளிப்பவர் அபராதங்களைத் தற்காலிகமாக இடைநிறுத்துதல்](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727) - _எத்தீரியம் அறக்கட்டளை_
 
 - [குவாண்டம் கணினிகளுக்காக எத்திரியத்தை தயார்படுத்துதல்](/roadmap/security/quantum-resistance/)
