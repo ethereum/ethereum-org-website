@@ -145,3 +145,38 @@ test.describe("objects already on our S3 host", () => {
     )
   })
 })
+
+test("refuses private addresses", async () => {
+  const originalEndpoint = process.env.S3_ENDPOINT
+  const originalFetch = globalThis.fetch
+  const hosts = [
+    "127.0.0.1",
+    "10.1.2.3",
+    "172.31.0.1",
+    "192.168.1.1",
+    "169.254.169.254",
+    "[::1]",
+    "[fd12::1]",
+    "[febf::1]",
+    "[::ffff:127.0.0.1]",
+  ]
+  const allowed = ["93.184.216.34", "[2606:4700::1111]"]
+  globalThis.fetch = (async () =>
+    new Response(null, { status: 503 })) as typeof fetch
+
+  try {
+    // Pointing the endpoint at the host itself makes a URL that passes the
+    // check come back untouched, so null can only mean it was refused.
+    for (const host of [...hosts, ...allowed]) {
+      process.env.S3_ENDPOINT = `https://${host}`
+      const url = `https://${host}/a.png`
+      expect(await uploadToS3(url, "test"), host).toBe(
+        allowed.includes(host) ? url : null
+      )
+    }
+  } finally {
+    globalThis.fetch = originalFetch
+    if (originalEndpoint === undefined) delete process.env.S3_ENDPOINT
+    else process.env.S3_ENDPOINT = originalEndpoint
+  }
+})

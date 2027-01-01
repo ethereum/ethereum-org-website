@@ -65,3 +65,8 @@ export function fetchRetry(
     retry: { byStatus: { ...RETRY_BY_STATUS, ...retryByStatus } },
   })
 }
+
+/** Auth for CoinGecko. A header, because Trigger.dev traces record every request URL. */
+export const coinGeckoHeaders = (): Record<string, string> => ({
+  "x-cg-demo-api-key": process.env.COINGECKO_API_KEY ?? "",
+})

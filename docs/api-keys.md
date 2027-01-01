@@ -4,10 +4,10 @@
 
 This project uses two separate `.env.local` files:
 
-| File                        | Purpose                                                                           |
-| --------------------------- | --------------------------------------------------------------------------------- |
-| `.env.local` (root)         | Main Next.js app (Algolia, Etherscan, Matomo, etc.)                               |
-| `src/data-layer/.env.local` | Data-layer module and Trigger.dev tasks (CoinGecko, Beaconcha.in, Dune, S3, etc.) |
+| File                        | Purpose                                                                                      |
+| --------------------------- | -------------------------------------------------------------------------------------------- |
+| `.env.local` (root)         | Main Next.js app (Algolia, Matomo, etc.)                                                     |
+| `src/data-layer/.env.local` | Data-layer module and Trigger.dev tasks (CoinGecko, Beaconcha.in, Dune, Etherscan, S3, etc.) |
 
 Some variables like `GITHUB_TOKEN_READ_ONLY` and Sentry config are shared and should be set in both files.
 
@@ -31,14 +31,21 @@ We recommend setting this up when running the project locally, as we use the Git
 GITHUB_TOKEN_READ_ONLY=48f84de812090000demo00000000697cf6e6a059
 ```
 
-### 2. Add Etherscan API token (free)
+---
+
+## Data Layer API Keys
+
+Only needed to run the data tasks locally with `pnpm trigger:dev`.
+
+### 1. Add Etherscan API token (free)
 
 > - [Create an account](https://etherscan.io/) on Etherscan
 > - Navigate to your Account Settings page
 > - In the sidebar, click on 'API-KEYs' and add a new token
-> - Copy & paste your API-Key Token from Etherscan into `.env.local`
+> - In local repo root directory: Make a copy of `src/data-layer/.env.example` and name it `src/data-layer/.env.local`
+> - Copy & paste your API-Key Token from Etherscan into `src/data-layer/.env.local`
 
 ```sh
-# .env.local Example:
+# src/data-layer/.env.local Example:
 ETHERSCAN_API_KEY=K6NUTARFJZJCIXHF1F1E1YGJZ8RQ29BE4U
 ```

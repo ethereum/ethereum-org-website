@@ -7,6 +7,7 @@ import { isValidDate } from "@/lib/utils/date"
 import { LATEST_RSS_WINDOW_DAYS, LATEST_SOURCES } from "@/data/latest/sources"
 
 import { uploadToS3 } from "../s3"
+import { get } from "../storage"
 
 import { fetchRetry } from "./fetchRetry"
 
@@ -50,17 +51,39 @@ async function fetchXml(url: string): Promise<Record<string, unknown>> {
   })
 }
 
+const NAMED_ENTITIES: Record<string, string> = {
+  nbsp: " ",
+  lt: "<",
+  gt: ">",
+  apos: "'",
+  quot: '"',
+  lsquo: "‘",
+  rsquo: "’",
+  ldquo: "“",
+  rdquo: "”",
+  ndash: "–",
+  mdash: "—",
+  hellip: "…",
+}
+
+function decodeEntity(entity: string, body: string): string {
+  if (!body.startsWith("#")) return NAMED_ENTITIES[body] ?? entity
+  const codePoint = /^#x/i.test(body)
+    ? parseInt(body.slice(2), 16)
+    : parseInt(body.slice(1), 10)
+  // fromCodePoint throws past the Unicode range, which would drop the feed
+  return codePoint > 0 && codePoint <= 0x10ffff
+    ? String.fromCodePoint(codePoint)
+    : entity
+}
+
 /** Strip HTML/markup to a plain-text excerpt suitable for a card. */
-function toExcerpt(raw?: string): string | undefined {
+export function toExcerpt(raw?: string): string | undefined {
   if (!raw) return undefined
   const text = raw
     .replace(/<[^>]*>/g, " ") // drop tags
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&") // first, so double-escaped entities decode too
+    .replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, decodeEntity)
     .replace(/\s+/g, " ")
     .trim()
   if (!text) return undefined
@@ -78,7 +101,8 @@ function toExcerpt(raw?: string): string | undefined {
  * per-source display cap). Items are filtered to a trailing window of
  * LATEST_RSS_WINDOW_DAYS at fetch time so the window self-rolls daily and the
  * stored payload stays bounded. Each item carries its source's publication
- * category and a plain-text description excerpt.
+ * category and a plain-text description excerpt. A source whose feed fails
+ * keeps its stored items that are still inside the window.
  */
 export async function fetchRSS(): Promise<RSSItem[][]> {
   console.log(
@@ -89,6 +113,7 @@ export async function fetchRSS(): Promise<RSSItem[][]> {
   const withinWindow = (date: string) =>
     isValidDate(date) && new Date(date).getTime() >= cutoff
 
+  const previous = (await get<RSSItem[][]>(FETCH_RSS_TASK_ID)) ?? []
   const allItems: RSSItem[][] = []
   const errors: string[] = []
 
@@ -249,11 +274,17 @@ export async function fetchRSS(): Promise<RSSItem[][]> {
 
       errors.push(`${url}: ${errorMessage}`)
       // Continue processing other feeds even if one fails
+      const storedItems = previous
+        .flat()
+        .filter(
+          (item) => item.sourceFeedUrl === url && withinWindow(item.pubDate)
+        )
+      if (storedItems.length > 0) allItems.push(storedItems)
     }
   }
 
-  const successCount = allItems.length
   const totalCount = LATEST_SOURCES.length
+  const successCount = totalCount - errors.length
 
   console.log("Successfully fetched RSS feeds data", {
     successCount,

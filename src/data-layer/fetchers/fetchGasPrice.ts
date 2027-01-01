@@ -8,6 +8,10 @@ export interface GasPriceData {
 export async function fetchGasPrice(): Promise<GasPriceData> {
   const etherscanApiKey = process.env.ETHERSCAN_API_KEY
 
+  if (!etherscanApiKey) {
+    throw new Error("Etherscan API key not set (ETHERSCAN_API_KEY)")
+  }
+
   console.log("Starting gas price data fetch")
 
   const response = await fetchRetry(
