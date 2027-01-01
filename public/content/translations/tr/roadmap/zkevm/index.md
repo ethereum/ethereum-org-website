@@ -31,9 +31,9 @@ zkEVM doğrulaması, blok doğrulamayı "N'de 1" modeline dönüştürür:
 
 1. **Yürütme**: Bir kanıtlayıcı, bir bloktaki tüm işlemleri yürüterek her durum değişikliğini izler
 2. **Kanıtlama**: Kanıtlayıcı, yürütmenin doğruluğunu onaylayan kriptografik bir ispat (bir [SNARK veya STARK](/zero-knowledge-proofs/#types-of-zero-knowledge-proofs)) üretir
-3. **Doğrulama**: Doğrulayıcılar işlemleri yeniden yürütmek yerine ispatı doğrular; bu, tam bir yeniden yürütmeden çok daha ucuzdur
+3. **Doğrulama**: Doğrulayıcılar işlemleri yeniden yürütmek yerine eninde sonunda ispatı doğrulayacaktır; bu, tam bir yeniden yürütmeden çok daha ucuzdur
 
-Güvenlik garantisi aynı kalır: yürütme yanlışsa, geçerli bir ispat üretilemez. Ancak şimdi, her düğümün pahalı hesaplamalar yapması yerine, bunu yalnızca kanıtlayıcı yapar ve doğrulama, gaz limitini kısıtlamayacak kadar ucuzdur.
+Güvenlik garantisi aynı kalır: yürütme yanlışsa, geçerli bir ispat üretilemez. Her düğümün pahalı hesaplamalar yapması yerine, bunu yalnızca kanıtlayıcı yapacaktır ve doğrulama, gaz limitini kısıtlamayacak kadar ucuzdur.
 
 ### Tip 1 zkEVM'ler {#type-1-zkevm}
 
@@ -66,7 +66,7 @@ Kanıtlamanın kendisinin, mevcut doğrulayıcı donanımından daha büyük, ö
 
 zkEVM L1 doğrulaması için temel zorluk hızdır. Ethereum blokları her 12 saniyede bir üretilir, bu da ispatların mutabakat için yararlı olabilmesi adına benzer bir zaman diliminde üretilmesi gerektiği anlamına gelir.
 
-Mevcut zkEVM uygulamalarının tek bir bloğu kanıtlaması dakikalar ila saatler sürebilir. Araştırmalar bu açığı şunlar aracılığıyla kapatmaya odaklanmaktadır:
+Kanıtlamak çok daha hızlı hale geldi: [Ethproofs](https://ethproofs.org/) üzerinde takip edilen birkaç zkVM kanıtlayıcısı, Ana Ağ bloklarını 10 saniyenin altında kanıtladığını gösterdi. Ancak kanıtlanma süresi, mutabakat için hazır olmakla aynı şey değildir. İspatların mutabakat için önemli olması adına, her blok için güvenilir bir şekilde üretilmeleri, ağ genelinde paylaşılmaları ve zamanında doğrulanmaları da gerekir. Araştırmalar artık bu açığı kapatmaya ve gerçek zamanlı kanıtlamayı çalıştırmayı uygun maliyetli hale getirmeye şunlar aracılığıyla odaklanmaktadır:
 
 - **Paralelleştirme**: Kanıtlama işini birden fazla makineye dağıtmak
 - **Özel donanım**: ZK kanıtlama için optimize edilmiş devreler ve donanımlar tasarlamak
@@ -75,25 +75,29 @@ Mevcut zkEVM uygulamalarının tek bir bloğu kanıtlaması dakikalar ila saatle
 
 ## Mevcut araştırmalar ve uygulamalar {#current-research}
 
-Ethereum Vakfı, zkEVM araştırmalarını [Privacy Stewards of Ethereum (PSE)](https://pse.dev/) ekibi aracılığıyla finanse etmektedir. Temel araştırma alanları şunları içerir:
+Ethereum Vakfı'nın [zkEVM ekibi](https://zkevm.ethereum.foundation/) bu çalışmaya öncülük etmektedir. Temel araştırma alanları şunları içerir:
 
 - **Gerçek zamanlı kanıtlama**: 12 saniyelik slotlar içinde tam blok ispatları üretmek
 - **İstemci entegrasyonu**: Yürütme istemcileri ve kanıtlayıcılar arasındaki arayüzleri standartlaştırmak
 - **Ekonomik teşvikler**: Sürdürülebilir kanıtlayıcı piyasaları ve ücret yapıları tasarlamak
 
+### İsteğe bağlı yürütme ispatları {#optional-execution-proofs}
+
+zkEVM ekibi, yeniden yürütmeyi ispatlarla değiştirme yolunda ilk adım olarak [EIP-8025](https://eips.ethereum.org/EIPS/eip-8025) (İsteğe Bağlı Yürütme İspatları) teklifini sundu. Katılmayı seçen kanıtlayıcılar, her bloğun yürütülmesine dair ispatlar üretir ve bunları ağda paylaşır. Bunları doğrulamayı tercih eden düğümler, yürütme katmanı durumu olmadan bir ispatı kontrol edebilir, ancak bu isteğe bağlı aşamada [yine de her bloğu yeniden yürütürler](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer). Doğrulanmış bir ispat yalnızca ekstra bir sinyaldir: çatallanma seçimini belirlemez ve doğrulayıcılar bir ispatı beklerken blok doğrulama veya onay işlemlerini geciktirmemelidir. EIP-8025, mutabakat geçerlilik kurallarını değiştirmez. İspatların yeniden yürütmenin yerini almasına izin vermek, ayrı bir teklif gerektiren daha sonraki bir adım olacaktır.
+
+EIP-8025, Hegotá yükseltmesi için teklif edildi ancak Hegotá planlama EIP'sinde ([EIP-8081](https://eips.ethereum.org/EIPS/eip-8081)) kaydedildiği üzere dahil edilmesi reddedildi. Bir taslak olarak kalmaya devam etmektedir ve planlanmış herhangi bir yükseltmenin parçası değildir.
+
 ### Uygulama durumu {#implementations}
 
-Ethereum blok kanıtlaması için çeşitli zkVM uygulamaları geliştirilmekte ve test edilmektedir:
+[Ethereum Vakfı'nın zkVM izleyicisi](https://zkevm.ethereum.foundation/track), açık kaynaklı olmak ve ISA uyumluluk testlerini geçen 64 bitlik bir RISC-V makinesi olmak gibi hazırlık kriterlerini karşılayan zkVM'leri listeler. Aralık 2026 itibarıyla şunları listelemektedir:
 
 | Uygulama | Mimari |
 |----------------|--------------|
-| [OpenVM](https://github.com/openvm-org/openvm) | rv32im |
-| [RISC Zero](https://github.com/risc0/risc0) | rv32im |
-| [Airbender](https://github.com/matter-labs/zksync-airbender) | rv32im |
-| [Jolt](https://github.com/a16z/jolt) | rv32im |
-| [Zisk](https://github.com/0xPolygonHermez/zisk) | rv64ima |
+| [LambdaVM](https://github.com/yetanotherco/lambda_vm) | RV64IM_Zicclsm |
+| [OpenVM](https://github.com/openvm-org/openvm) | RV64IM_Zicclsm |
+| [ZisK](https://github.com/0xPolygonHermez/zisk) | RV64IMFDAC_Zicclsm |
 
-Bunlar, EVM baytkodunu yürütmek için RISC-V tabanlı sanal makineler kullanır ve ardından doğru yürütmenin ZK ispatlarını üretir. Güncel test sonuçları ve ilerleme, [Ethereum Vakfı'nın zkVM izleyicisinde](https://zkevm.ethereum.foundation/zkvm-tracker) takip edilmektedir.
+Bunlar, EVM baytkodunu yürütmek için RISC-V tabanlı sanal makineler kullanır ve ardından doğru yürütmenin ZK ispatlarını üretir. Güncel test sonuçları izleyicide yer almaktadır ve bunlar ile diğer zkVM'ler için kanıtlayıcı performansı [Ethproofs](https://ethproofs.org/) üzerinde takip edilmektedir.
 
 ## zkEVM diğer güncellemelerle nasıl uyum sağlar {#related-upgrades}
 
@@ -101,14 +105,14 @@ zkEVM L1 doğrulaması, diğer birkaç Ethereum yol haritası öğesiyle bağlan
 
 - **Yeni durum ağacı**: Önceki [Verkle ağacı](/roadmap/verkle-trees/) tasarımının yerine önerilen bölümlenmiş bir ikili ağaç ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), durumsuz doğrulama için daha küçük tanıklara olanak tanıyacak ve kanıtlanması daha kolay olacak şekilde tasarlanmıştır
 - **[Durumsuzluk](/roadmap/statelessness/)**: zkEVM kilit bir etkendir; yürütmenin ZK ispatları sayesinde, düğümlerin blokları doğrulamak için tam duruma ihtiyacı kalmaz
-- **[PBS](/roadmap/pbs/)**: Blok oluşturucular ispat üretimini potansiyel olarak entegre edebilir veya ayrı bir kanıtlayıcı piyasası ortaya çıkabilir
-- **[Tek slot kesinliği](/roadmap/single-slot-finality/)**: Daha hızlı ispat üretimi, kriptografik garantilerle tek slot kesinliğine olanak tanıyabilir
+- **[PBS](/roadmap/pbs/)**: Glamsterdam yükseltmesine dahil edilen yerleşik PBS ([ePBS](/roadmap/glamsterdam/#epbs)), bir bloğun kullanılabilir hale gelmesi ile onay son tarihi arasında kanıtlayıcıların daha fazla zaman kazanması için slot yapısını yeniden düzenler. Blok oluşturucular ispat üretimini de entegre edebilir veya ayrı bir kanıtlayıcı piyasası ortaya çıkabilir
+- **[Daha hızlı kesinlik](/roadmap/single-slot-finality/)**: Daha hızlı ispat üretimi, kriptografik garantilerle daha hızlı kesinliği destekleyebilir
 
 <Alert variant="warning">
 <AlertEmoji text="🧪" />
 <AlertContent>
 <AlertDescription>
-zkEVM L1 doğrulaması aktif araştırma aşamasındadır ve henüz üretimdeki Ethereum istemcilerine entegre edilmemiştir.
+zkEVM L1 doğrulaması aktif araştırma aşamasındadır ve henüz üretimdeki Ethereum istemcilerine entegre edilmemiştir. İsteğe bağlı yürütme ispatları (EIP-8025) ilk adım olarak teklif edilmiştir, ancak bir ağ yükseltmesi için planlanmamıştır.
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -117,6 +121,8 @@ zkEVM L1 doğrulaması aktif araştırma aşamasındadır ve henüz üretimdeki 
 
 - [zkEVM Foundation](https://zkevm.ethereum.foundation) - Resmi Ethereum Vakfı zkEVM araştırma merkezi
 - [Ethproofs](https://ethproofs.org/) - Ethereum'u gerçek zamanlı olarak kanıtlama yarışını takip edin
+- [EIP-8025: İsteğe Bağlı Yürütme İspatları](https://eips.ethereum.org/EIPS/eip-8025) - Teknik şartname
+- [EIP-8025: Hegotá'ya isteğe bağlı yürütme ispatlarını getirmek](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) - EF zkEVM ekibi
 - [zkevm.fyi](https://zkevm.fyi) - L1 için zkEVM üzerine teknik kitap
 - [PSE zkEVM Specs](https://github.com/privacy-scaling-explorations/zkevm-specs) - Teknik özellikler
 - [The Verge](https://vitalik.eth.limo/general/2024/10/23/futures4.html) - Vitalik'in doğrulama iyileştirmelerine genel bakışı
