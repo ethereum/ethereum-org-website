@@ -26,7 +26,7 @@ const HorizontalCard = ({
     <div className={cn("flex items-center gap-8", className)} {...props}>
       <Emoji text={emoji} className={cn("text-5xl", emojiClassName)} />
       <div className="shrink grow-0 basis-3/4 space-y-2">
-        <p className="text-lg">{title}</p>
+        {title && <p className="text-lg">{title}</p>}
         <p>{description}</p>
         {children}
       </div>

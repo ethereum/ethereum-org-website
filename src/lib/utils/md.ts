@@ -168,16 +168,21 @@ export function stripMarkdown(
   preserveNewlines?: boolean
 ): string {
   let result = text
-    // Remove bold/italic (**text** or __text__)
-    .replace(/(\*\*|__)(.*?)\1/g, "$2")
-    // Remove italic (*text* or _text_)
-    .replace(/(\*|_)(.*?)\1/g, "$2")
+    // Remove bold (**text** or __text__), then italic (*text* or _text_).
+    // Underscores only count at word edges, so names like eth_call survive.
+    .replace(/\*\*(.*?)\*\*/g, "$1")
+    .replace(
+      /(?<![\p{L}\p{N}_])__(?=\S)(.+?)(?<=\S)__(?![\p{L}\p{N}_])/gu,
+      "$1"
+    )
+    .replace(/\*(.*?)\*/g, "$1")
+    .replace(/(?<![\p{L}\p{N}_])_(?=\S)(.+?)(?<=\S)_(?![\p{L}\p{N}_])/gu, "$1")
     // Remove inline code (`code`)
     .replace(/`([^`]+)`/g, "$1")
-    // Remove links [text](url) -> text
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     // Remove images ![alt](url) -> empty
     .replace(/!\[([^\]]*)\]\([^)]+\)/g, "")
+    // Remove links [text](url) -> text (empty when the link only held an image)
+    .replace(/\[([^\]]*)\]\([^)]+\)/g, "$1")
     // Remove headings (# text)
     .replace(/^#{1,6}\s+/gm, "")
     // Remove list markers (- or * or 1.)

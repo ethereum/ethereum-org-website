@@ -108,7 +108,9 @@ const CardList = ({
         <LinkBox key={id || idx} className={itemClasses}>
           <Row
             {...listItem}
-            customEventOptions={customEventOptions}
+            customEventOptions={
+              listItem.customEventOptions ?? customEventOptions
+            }
             imageWidth={imageWidth}
           />
         </LinkBox>

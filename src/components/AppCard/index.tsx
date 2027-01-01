@@ -166,10 +166,23 @@ const AppCard = React.forwardRef<HTMLDivElement, AppCardProps>(
               nameClassName
             )}
           >
-            {name}
-            {/* Beside the name, not where BaseLink appends it -- after the
-                last child, which on a card is the foot of the tag list */}
-            {href && isExternal(href) && <ExternalLinkIcon />}
+            {/* Only the name is the link, so the description toggle isn't nested
+                in it; the overlay keeps the whole card clickable. The focus ring
+                sits on the overlay because the line clamp would clip it here. */}
+            {href ? (
+              <LinkOverlay
+                href={href}
+                hideArrow
+                scroll={href.startsWith("?") ? false : undefined}
+                className="text-inherit no-underline before:rounded-xl focus-visible:outline-none focus-visible:before:outline-2 focus-visible:before:-outline-offset-2 focus-visible:before:outline-primary-hover"
+                matomoEvent={customEventOptions}
+              >
+                {name}
+                {isExternal(href) && <ExternalLinkIcon />}
+              </LinkOverlay>
+            ) : (
+              name
+            )}
           </p>
 
           {/* Description - shown if description is provided */}
@@ -212,15 +225,7 @@ const AppCard = React.forwardRef<HTMLDivElement, AppCardProps>(
         className={cn(appCardVariants({ hover }), className)}
         {...props}
       >
-        <LinkOverlay
-          href={href}
-          hideArrow
-          scroll={href?.startsWith("?") ? false : undefined}
-          className="no-underline"
-          matomoEvent={customEventOptions}
-        >
-          {innerContent}
-        </LinkOverlay>
+        {innerContent}
       </LinkBox>
     )
   }

@@ -320,7 +320,7 @@
 }
 .DocSearch-Hit[aria-selected="true"] a {
   --docsearch-hit-active-color: hsla(var(--background));
-  @apply border-transparent bg-primary-hover shadow-[4px_4px_0_0_var(--primary-visited)];
+  @apply border-transparent bg-primary-hover shadow-[4px_4px_0_0_var(--color-primary-visited)];
 }
 
 /* A child row is a section of the page named directly above it, so it reads as part of

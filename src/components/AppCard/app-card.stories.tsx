@@ -309,19 +309,19 @@ export const HighlightCardCover = {
         Banner with fit=&quot;cover&quot; - image fills and may crop
       </p>
       <LinkBox className="group w-full rounded-xl p-3 hover:bg-background-highlight">
+        {/* Banner image - cover crops to fill */}
+        <CardBanner fit="cover" background="accent-a" className="mb-2">
+          <Image src={uniLogo} alt="App banner" width={400} height={200} />
+        </CardBanner>
+        {/* Description */}
+        <div className="mb-4">
+          <TruncatedText>
+            Uniswap is a decentralized exchange protocol that allows users to
+            swap tokens without intermediaries. It uses an automated market
+            maker model for liquidity provision.
+          </TruncatedText>
+        </div>
         <LinkOverlay href="/apps/uniswap" className="no-underline">
-          {/* Banner image - cover crops to fill */}
-          <CardBanner fit="cover" background="accent-a" className="mb-2">
-            <Image src={uniLogo} alt="App banner" width={400} height={200} />
-          </CardBanner>
-          {/* Description */}
-          <div className="mb-4">
-            <TruncatedText>
-              Uniswap is a decentralized exchange protocol that allows users to
-              swap tokens without intermediaries. It uses an automated market
-              maker model for liquidity provision.
-            </TruncatedText>
-          </div>
           {/* Static AppCard (no href - parent handles link) */}
           <AppCard
             name="Uniswap"
@@ -345,19 +345,19 @@ export const HighlightCardContain = {
         background
       </p>
       <LinkBox className="group w-full rounded-xl p-3 hover:bg-background-highlight">
+        {/* Banner image - contain shows full image with blur bg */}
+        <CardBanner fit="contain" background="accent-a" className="mb-2">
+          <Image src={uniLogo} alt="App banner" width={400} height={200} />
+        </CardBanner>
+        {/* Description */}
+        <div className="mb-4">
+          <TruncatedText>
+            Uniswap is a decentralized exchange protocol that allows users to
+            swap tokens without intermediaries. It uses an automated market
+            maker model for liquidity provision.
+          </TruncatedText>
+        </div>
         <LinkOverlay href="/apps/uniswap" className="no-underline">
-          {/* Banner image - contain shows full image with blur bg */}
-          <CardBanner fit="contain" background="accent-a" className="mb-2">
-            <Image src={uniLogo} alt="App banner" width={400} height={200} />
-          </CardBanner>
-          {/* Description */}
-          <div className="mb-4">
-            <TruncatedText>
-              Uniswap is a decentralized exchange protocol that allows users to
-              swap tokens without intermediaries. It uses an automated market
-              maker model for liquidity provision.
-            </TruncatedText>
-          </div>
           {/* Static AppCard (no href - parent handles link) */}
           <AppCard
             name="Uniswap"

@@ -57,7 +57,7 @@ type Slide = {
   comparison: ComparisonData
 }
 
-function useSlides(): Slide[] {
+function useSlides(eventCategory: string): Slide[] {
   const t = useTranslations("page-index")
   const locale = useLocale()
 
@@ -111,7 +111,7 @@ function useSlides(): Slide[] {
             href="/stablecoins/"
             className="no-underline"
             customEventOptions={{
-              eventCategory: "Homepage",
+              eventCategory,
               eventAction: "section_click",
               eventName: "savings_carousel/stablecoins_inline",
             }}
@@ -350,7 +350,7 @@ const SavingsCarousel = ({
   eventCategory = "Homepage",
 }: SavingsCarouselProps) => {
   const t = useTranslations("page-index")
-  const slides = useSlides()
+  const slides = useSlides(eventCategory)
   const [activeIndex, setActiveIndex] = useState(0)
 
   const handleSlideChange = (swiper: SwiperType) => {

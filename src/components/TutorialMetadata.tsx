@@ -63,7 +63,7 @@ const TutorialMetadata = ({
       )}
       <Flex
         className={cn(
-          "text-text300 mb-6 flex-wrap gap-4 text-sm",
+          "mb-6 flex-wrap gap-4 text-sm text-body-medium",
           hasTopRow && "-mt-4"
         )}
       >
@@ -99,7 +99,7 @@ const TutorialMetadata = ({
         </div>
       </Flex>
       {address && (
-        <Flex className="text-text300 -mt-4 mb-6 flex-wrap text-sm">
+        <Flex className="-mt-4 mb-6 flex-wrap text-sm text-body-medium">
           <CopyToClipboard text={address}>
             {(isCopied) => (
               <div className="cursor-pointer overflow-hidden bg-background-highlight px-1 font-mono text-sm text-ellipsis text-primary hover:bg-primary-hover hover:text-body-inverse">

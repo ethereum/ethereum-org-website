@@ -21,6 +21,26 @@ const AppsHighlight = ({ apps, matomoCategory }: AppsHighlightProps) => {
       key={index}
       className="group w-full rounded-xl p-3 hover:bg-background-highlight"
     >
+      <div className="relative mb-2 aspect-[2/1] w-full">
+        <Image
+          src={app.bannerImage}
+          alt={`${app.name} application banner showing the main interface`}
+          fill
+          sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 991px) calc(50vw - 24px), 492px"
+          className="rounded-xl object-cover"
+        />
+      </div>
+      <div className="mb-4">
+        <TruncatedText
+          matomoEvent={{
+            eventCategory: matomoCategory,
+            eventAction: "highlights_show_more",
+            eventName: `app description ${app.name}`,
+          }}
+        >
+          {app.description}
+        </TruncatedText>
+      </div>
       <LinkOverlay
         href={`/apps/${slugify(app.name)}`}
         className="no-underline"
@@ -30,26 +50,6 @@ const AppsHighlight = ({ apps, matomoCategory }: AppsHighlightProps) => {
           eventName: `app name ${app.name}`,
         }}
       >
-        <div className="relative mb-2 aspect-[2/1] w-full">
-          <Image
-            src={app.bannerImage}
-            alt={`${app.name} application banner showing the main interface`}
-            fill
-            sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 991px) calc(50vw - 24px), 492px"
-            className="rounded-xl object-cover"
-          />
-        </div>
-        <div className="mb-4">
-          <TruncatedText
-            matomoEvent={{
-              eventCategory: matomoCategory,
-              eventAction: "highlights_show_more",
-              eventName: `app description ${app.name}`,
-            }}
-          >
-            {app.description}
-          </TruncatedText>
-        </div>
         <AppCard
           name={app.name}
           thumbnail={app.image}

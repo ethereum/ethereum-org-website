@@ -72,17 +72,6 @@ const CatalogItemGallery = ({
                 })
               }}
             >
-              {/* Blurred low-res backdrop fills the letterbox left by object-contain.
-                  Decorative, so it stays out of the accessibility tree. */}
-              <Image
-                src={screenshot}
-                alt=""
-                aria-hidden
-                width={640}
-                height={360}
-                sizes="64px"
-                className="absolute inset-0 -z-10 size-full scale-110 object-cover blur-xl"
-              />
               <Image
                 src={screenshot}
                 alt={t("catalog-item-gallery-screenshot-alt", {
@@ -94,6 +83,18 @@ const CatalogItemGallery = ({
                 height={360}
                 sizes="(max-width: 640px) 356px, 622px"
                 className="h-(--tile-h) w-auto max-w-[calc(var(--tile-h)*16/9)] object-contain"
+              />
+              {/* Blurred low-res backdrop fills the letterbox left by object-contain.
+                  Decorative, so it stays out of the accessibility tree. Must follow the
+                  sharp image: Swiper only preloads the first lazy image in a slide. */}
+              <Image
+                src={screenshot}
+                alt=""
+                aria-hidden
+                width={640}
+                height={360}
+                sizes="64px"
+                className="absolute inset-0 -z-10 size-full scale-110 object-cover blur-xl"
               />
             </button>
           </SwiperSlide>
