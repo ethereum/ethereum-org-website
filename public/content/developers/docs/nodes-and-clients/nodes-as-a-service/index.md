@@ -196,6 +196,14 @@ Here is a list of some of the most popular Ethereum node providers, feel free to
     - Automated updates
     - Technical support
 
+- [**Holosol**](https://holosol.xyz/)
+  - [Docs](https://github.com/staccDOTsol/holosol-iaas#readme)
+  - Features
+    - Multichain EVM and Solana support
+    - Pay-per-request pricing with no account required
+    - Free trial tier for testing
+    - Open-source gateway and MIT client adapters
+
 - [**InfStones**](https://infstones.com/)
   - Features
     - Free tier option
