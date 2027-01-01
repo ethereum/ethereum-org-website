@@ -604,10 +604,9 @@ test.describe("URL redaction in transit", () => {
       })
       expect(urls).toEqual([])
       expect(productSites(item)).toEqual([])
-      expect(result.criteria.map((c) => c.note)).toEqual([
-        "no public source",
-        "no public source",
-      ])
+      expect(
+        result.criteria.map((c) => ("note" in c ? c.note : undefined))
+      ).toEqual(["no public source", "no public source"])
       expect(result.facts).toEqual([])
     })
   }
