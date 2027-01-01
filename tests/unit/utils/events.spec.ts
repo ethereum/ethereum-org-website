@@ -8,10 +8,16 @@ import {
   formatEventDate,
   getEventLocation,
   isSchemaEvent,
+  matchesEventSearch,
   mergeEvents,
   toSchemaDate,
 } from "@/lib/utils/events"
-import { parseLocationToContinent } from "@/lib/utils/geography"
+import {
+  CONTINENT_COUNTRIES,
+  getCountryCode,
+  localizeLocation,
+  parseLocationToContinent,
+} from "@/lib/utils/geography"
 
 import curatedEditions from "@/data/events/editions.json"
 import { validateCuratedEvents } from "@/data/events/schema"
@@ -677,6 +683,36 @@ test.describe("parseLocationToContinent", () => {
     )
     expect(parseLocationToContinent("Vilnius, Lithuania")).toBe("europe")
     expect(parseLocationToContinent(null)).toBeNull()
+  })
+})
+
+test.describe("getCountryCode", () => {
+  test("knows every country in the continent mapping", () => {
+    const unknown = Object.values(CONTINENT_COUNTRIES)
+      .flat()
+      .filter((country) => !getCountryCode(country))
+    expect(unknown).toEqual([])
+    expect(localizeLocation("Chisinau, Moldova", "it")).not.toContain("Moldova")
+  })
+})
+
+test.describe("matchesEventSearch", () => {
+  const fields = ["Devcon Mumbai", "Mumbai, भारत", null, "conference"]
+
+  test("matches queries in any script", () => {
+    expect(matchesEventSearch(fields, "भारत")).toBe(true)
+    expect(matchesEventSearch(["ETHTokyo", "Tokyo, 日本"], "日本")).toBe(true)
+    expect(matchesEventSearch(["Москва"], "москва")).toBe(true)
+    for (const query of ["東京", "Москва", "مؤتمر", "भरत"])
+      expect(matchesEventSearch(fields, query)).toBe(false)
+  })
+
+  test("ignores case, punctuation and surrounding space", () => {
+    expect(matchesEventSearch(fields, " DEVCON,  mumbai ")).toBe(true)
+  })
+
+  test("a query with nothing to search for matches nothing", () => {
+    expect(matchesEventSearch(fields, "?!")).toBe(false)
   })
 })
 

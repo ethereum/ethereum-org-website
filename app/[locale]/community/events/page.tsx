@@ -28,7 +28,7 @@ import { Tag } from "@/components/ui/tag"
 import { cn } from "@/lib/utils/cn"
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getLocaleYear } from "@/lib/utils/date"
-import { mapEventTranslations } from "@/lib/utils/events"
+import { getEventKey, mapEventTranslations } from "@/lib/utils/events"
 import { getMetadata } from "@/lib/utils/metadata"
 import { getRequiredNamespacesForPage } from "@/lib/utils/translations"
 
@@ -155,7 +155,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
             <EdgeScrollContainer>
               {highlightedConferences.map((event) => (
                 <EdgeScrollItem
-                  key={event.id}
+                  key={getEventKey(event)}
                   asChild
                   className="ms-6 w-[calc(100%-4rem)] max-w-md md:min-w-96 md:flex-1 lg:max-w-[33%]"
                 >
@@ -282,7 +282,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
             <Grid columns={3}>
               {meetups.slice(0, 6).map((event) => (
                 <EventCard
-                  key={event.id}
+                  key={getEventKey(event)}
                   event={event}
                   variant="grid"
                   locale={locale}
@@ -366,7 +366,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
               <div className="size-44 shrink-0">
                 <Image
                   src={organizerImage}
-                  alt="Planning an event"
+                  alt=""
                   sizes="11rem"
                   className="object-contain"
                 />

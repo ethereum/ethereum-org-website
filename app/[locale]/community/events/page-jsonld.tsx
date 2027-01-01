@@ -16,17 +16,19 @@ import { REFERENCE } from "@/lib/jsonld/references"
 
 function buildHubSchemaNodes(
   hub: (typeof communityHubs)[number],
-  description: string
+  t: Awaited<ReturnType<typeof getTranslations>>
 ) {
   const schema = communityHubSchemas[hub.id]
   if (!schema) return []
+
+  const description = t(hub.descriptionKey)
 
   const placeId = `#hub-location-${hub.id}`
   const seriesId = `#coworking-series-${hub.id}`
 
   const serviceNode = {
     "@type": "Service" as const,
-    name: "Ethereum Community Coworking and Events",
+    name: t("page-events-meta-hub-service"),
     description,
     provider: REFERENCE.ETHEREUM_FOUNDATION,
     areaServed: {
@@ -38,7 +40,9 @@ function buildHubSchemaNodes(
   const placeNode: Record<string, unknown> = {
     "@type": "Place" as const,
     "@id": placeId,
-    name: schema.hubName ?? `Ethereum Community Hub (${hub.location})`,
+    name: schema.hubNameKey
+      ? t(schema.hubNameKey)
+      : `${t("page-events-meta-ethereum-community-hub")} (${hub.location})`,
   }
 
   if (schema.address) {
@@ -68,8 +72,8 @@ function buildHubSchemaNodes(
   const eventNode = {
     "@type": ["EventSeries", "Event"] as const,
     "@id": seriesId,
-    name: schema.eventSeriesName ?? "Open Ethereum Coworking Hours",
-    description: schema.eventDescription,
+    name: t(schema.eventSeriesNameKey ?? "page-events-meta-coworking-name"),
+    description,
     startDate:
       schema.schedule.startDate ?? new Date().toISOString().split("T")[0],
     isAccessibleForFree: true,
@@ -117,7 +121,7 @@ export default async function EventsJsonLD({
   }))
 
   const hubSchemaNodes = communityHubs.flatMap((hub) =>
-    buildHubSchemaNodes(hub, t(hub.descriptionKey))
+    buildHubSchemaNodes(hub, t)
   )
 
   const jsonLd = {

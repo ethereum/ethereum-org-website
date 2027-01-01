@@ -188,6 +188,7 @@ const COUNTRY_NAME_ALIASES: Record<string, string> = {
   "Hong Kong SAR": "Hong Kong",
   England: "United Kingdom",
   Korea: "South Korea",
+  Moldova: "Moldova, Republic of",
   UK: "United Kingdom",
 }
 

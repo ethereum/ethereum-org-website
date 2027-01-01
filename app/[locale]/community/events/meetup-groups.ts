@@ -1,7 +1,10 @@
+import { getTranslations } from "next-intl/server"
+
 import type { EventItem, MeetupGroup } from "@/lib/types"
 
+import { mapEventTranslations } from "@/lib/utils/events"
 import {
-  localizeLocation,
+  isOnlineLocation,
   parseLocationToContinent,
 } from "@/lib/utils/geography"
 import { slugify } from "@/lib/utils/url"
@@ -20,7 +23,6 @@ const resolveMeetupImage = (
 
 function transformMeetupGroup(
   group: MeetupGroup,
-  locale: string,
   imageMap: Record<string, string>
 ): EventItem {
   return {
@@ -29,19 +31,21 @@ function transformMeetupGroup(
     bannerImage: resolveMeetupImage(group.bannerImage, imageMap),
     startTime: "",
     endTime: null,
-    location: localizeLocation(group.location, locale),
+    location: group.location,
     link: group.link,
     tags: ["meetup"],
     id: slugify(`${group.title}-${group.location}`),
     eventTypes: ["group"],
-    isOnline: false,
+    isOnline: isOnlineLocation(group.location),
     continent: parseLocationToContinent(group.location),
   }
 }
 
 export async function getMeetupGroups(locale: string): Promise<EventItem[]> {
   const imageMap = (await getMeetupImages()) ?? {}
-  return (communityMeetups as MeetupGroup[])
-    .map((group) => transformMeetupGroup(group, locale, imageMap))
+  const t = await getTranslations("page-community-events")
+  const groups = (communityMeetups as MeetupGroup[])
+    .map((group) => transformMeetupGroup(group, imageMap))
     .sort((a, b) => a.title.localeCompare(b.title))
+  return mapEventTranslations(groups, t, locale)
 }

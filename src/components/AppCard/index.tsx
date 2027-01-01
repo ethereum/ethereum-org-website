@@ -217,7 +217,7 @@ const AppCard = React.forwardRef<HTMLDivElement, AppCardProps>(
           hideArrow
           scroll={href?.startsWith("?") ? false : undefined}
           className="no-underline"
-          matomoEvent={customEventOptions}
+          customEventOptions={customEventOptions}
         >
           {innerContent}
         </LinkOverlay>

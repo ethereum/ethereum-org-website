@@ -1,3 +1,5 @@
+import type { CommunityHubId } from "./community-hubs"
+
 const WEEKDAYS = [
   "https://schema.org/Monday",
   "https://schema.org/Tuesday",
@@ -7,11 +9,10 @@ const WEEKDAYS = [
 ] as const
 
 export type CommunityHubSchemaData = {
-  /** Override for Place name. Default: "Ethereum Community Hub ({location})" */
-  hubName?: string
-  /** Override for EventSeries name. Default: "Open Ethereum Coworking Hours" */
-  eventSeriesName?: string
-  eventDescription: string
+  /** Translation key overriding the default Place name */
+  hubNameKey?: string
+  /** Translation key overriding the default EventSeries name */
+  eventSeriesNameKey?: string
   address?: {
     streetAddress?: string
     addressLocality: string
@@ -37,15 +38,13 @@ export type CommunityHubSchemaData = {
  * Used to generate JSON-LD Service + Place + EventSeries schemas
  * for regional search discovery.
  *
- * Keys must match hub IDs in community-hubs.ts.
  * hub.location is used as areaServed city name (no need to duplicate here).
- * hubName defaults to "Ethereum Community Hub ({location})" if omitted.
- * eventSeriesName defaults to "Open Ethereum Coworking Hours" if omitted.
+ * Names are keys in the page-community-events namespace.
  */
-export const communityHubSchemas: Record<string, CommunityHubSchemaData> = {
+export const communityHubSchemas: Partial<
+  Record<CommunityHubId, CommunityHubSchemaData>
+> = {
   london: {
-    eventDescription:
-      "Open community coworking for Ethereum builders at Encode Hub in London.",
     address: {
       streetAddress: "41 Pitfield St",
       addressLocality: "London",
@@ -64,10 +63,8 @@ export const communityHubSchemas: Record<string, CommunityHubSchemaData> = {
   },
 
   berlin: {
-    hubName: "Ethereum Foundation Office (Berlin)",
-    eventSeriesName: "Ethereum Community Hub Berlin -- Co-working Wednesdays",
-    eventDescription:
-      "Every Wednesday the Ethereum Foundation office opens for builders, researchers, creators, students, and explorers to co-work, connect, and collaborate.",
+    hubNameKey: "page-events-meta-hub-name-berlin",
+    eventSeriesNameKey: "page-events-meta-coworking-name-berlin",
     address: {
       addressLocality: "Berlin",
       addressCountry: "DE",
@@ -82,8 +79,6 @@ export const communityHubSchemas: Record<string, CommunityHubSchemaData> = {
   },
 
   "hong-kong": {
-    eventDescription:
-      "Open community coworking for Ethereum builders at DoBe Hub in Hong Kong.",
     address: {
       streetAddress: "83 King Lam St",
       addressLocality: "Cheung Sha Wan",
@@ -100,7 +95,6 @@ export const communityHubSchemas: Record<string, CommunityHubSchemaData> = {
   },
 
   rome: {
-    eventDescription: "Open community coworking for Ethereum builders in Rome.",
     address: {
       streetAddress: "Largo Dino Frisullo",
       addressLocality: "Rome",
@@ -114,8 +108,6 @@ export const communityHubSchemas: Record<string, CommunityHubSchemaData> = {
   },
 
   lagos: {
-    eventDescription:
-      "Open community coworking for Ethereum builders at Web3Bridge in Lagos.",
     address: {
       streetAddress: "25 Talabi Ademola Street, Abadek Avenue, Ogunlewe St",
       addressLocality: "Igbogbo Ikorodu",

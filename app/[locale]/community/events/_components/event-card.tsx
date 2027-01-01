@@ -47,7 +47,7 @@ function EventCardGrid({
         href={event.link}
         className="no-underline"
         hideArrow
-        matomoEvent={customEventOptions}
+        customEventOptions={customEventOptions}
       >
         <div className="flex gap-3">
           <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-tint-body">
@@ -103,13 +103,13 @@ function EventCardHighlight({
         href={event.link}
         className="space-y-6 text-body no-underline"
         hideArrow
-        matomoEvent={customEventOptions}
+        customEventOptions={customEventOptions}
       >
         <div className="relative h-50 w-full overflow-hidden rounded-xl bg-tint-body">
           {bannerSrc && !bannerError ? (
             <Image
               src={bannerSrc}
-              alt={`${event.title} banner`}
+              alt=""
               fill
               className="object-cover"
               sizes="(max-width: 768px) calc(100vw - 4rem), (max-width: 992px) 384px, 33vw"

@@ -24,7 +24,7 @@ const AppsHighlight = ({ apps, matomoCategory }: AppsHighlightProps) => {
       <LinkOverlay
         href={`/apps/${slugify(app.name)}`}
         className="no-underline"
-        matomoEvent={{
+        customEventOptions={{
           eventCategory: matomoCategory,
           eventAction: "highlights",
           eventName: `app name ${app.name}`,
