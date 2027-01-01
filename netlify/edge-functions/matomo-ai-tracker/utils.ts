@@ -22,17 +22,14 @@ export const formatMatomoDateTime = (date: Date): string => {
 // functions, so request.url arrives post-rewrite. Map internal rewrite shapes
 // back to the public URL: the "as-needed" default-locale prefix
 // (/en/learn -> /learn) and A/B variant routes
-// (/en/ab-code/<code>/<path> -> /<path>).
+// (/en/<path>/ab-code/<code>/ -> /<path>/).
 export const normalizeTrackedUrl = (rawUrl: string): string => {
   const url = new URL(rawUrl)
   let pathname = url.pathname
   if (pathname === "/en" || pathname.startsWith("/en/")) {
     pathname = pathname.slice(3) || "/"
   }
-  const abMatch = pathname.match(/^\/ab-code\/[^/]+(\/.*)?$/)
-  if (abMatch) {
-    pathname = abMatch[1] || "/"
-  }
+  pathname = pathname.replace(/\/ab-code\/[^/]+\/?$/, "/")
   if (pathname !== url.pathname) {
     url.pathname = pathname
   }

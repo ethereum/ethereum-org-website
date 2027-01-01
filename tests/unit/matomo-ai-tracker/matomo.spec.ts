@@ -65,7 +65,7 @@ test.describe("buildMatomoPayload", () => {
   test("records the normalized public URL for internal rewrites", () => {
     const response = new Response(null, { status: 200 })
     const payload = buildMatomoPayload(
-      new Request("https://example.com/en/ab-code/abc123/learn/", {
+      new Request("https://example.com/en/learn/ab-code/abc123/", {
         headers: { "user-agent": "AgentX" },
       }),
       response,

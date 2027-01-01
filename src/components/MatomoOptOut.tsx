@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { push } from "@socialgouv/matomo-next"
 
 import { clearMatomoOptOutCache, MATOMO_LS_KEY } from "@/lib/utils/matomo"
 
@@ -30,6 +31,10 @@ const MatomoOptOut = () => {
     // Save selection to localStorage
     localStorage.setItem(MATOMO_LS_KEY, String(!checked))
     clearMatomoOptOutCache()
+    // Matomo tracks link clicks itself. Unlike `optUserOut` this sets no cookie
+    // that could outlive an opt-in; opting in resumes on the next page load, as
+    // giving consent here would send the clicks held back while opted out.
+    if (!checked) push(["requireConsent"])
   }
   return (
     <div className="mt-8 mb-4 flex flex-col rounded border border-body-light bg-background p-6">

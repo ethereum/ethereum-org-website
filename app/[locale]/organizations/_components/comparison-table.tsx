@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server"
 import type { ReactNode } from "react"
 
 import {
@@ -20,6 +21,7 @@ export type ComparisonRow = {
 type ComparisonTableProps = {
   /** sr-only `<caption>`; keep distinct from the visible `<h2>` above */
   caption: string
+  /** Header of the leading column; defaults to a generic "Criteria" */
   rowHeader?: ReactNode
   /** Excludes the leading criterion column */
   columns: ReactNode[]
@@ -29,7 +31,7 @@ type ComparisonTableProps = {
   className?: string
 }
 
-const ComparisonTable = ({
+const ComparisonTable = async ({
   caption,
   rowHeader,
   columns,
@@ -37,6 +39,7 @@ const ComparisonTable = ({
   surface = "page",
   className,
 }: ComparisonTableProps) => {
+  const t = await getTranslations("page-organizations")
   const onTint = surface === "tint"
 
   return (
@@ -47,7 +50,9 @@ const ComparisonTable = ({
       <TableCaption className="sr-only">{caption}</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead scope="col">{rowHeader}</TableHead>
+          <TableHead scope="col">
+            {rowHeader ?? t("page-organizations-compare-col-criteria")}
+          </TableHead>
           {columns.map((column, idx) => (
             <TableHead key={idx} scope="col">
               {column}

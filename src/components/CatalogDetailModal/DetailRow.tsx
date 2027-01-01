@@ -44,7 +44,7 @@ const DetailRow = ({
       <span>{label}</span>
       {tooltip && (
         <Tooltip nested content={<p className="text-body">{tooltip}</p>}>
-          <Info className="size-4 shrink-0" />
+          <Info className="size-4 shrink-0" aria-label={tooltip} />
         </Tooltip>
       )}
     </div>

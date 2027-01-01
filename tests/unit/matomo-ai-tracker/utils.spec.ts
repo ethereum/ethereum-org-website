@@ -31,10 +31,12 @@ test.describe("utils", () => {
     expect(normalizeTrackedUrl("https://x.org/en")).toBe("https://x.org/")
     expect(normalizeTrackedUrl("https://x.org/en/")).toBe("https://x.org/")
     // A/B variant rewrite
-    expect(normalizeTrackedUrl("https://x.org/en/ab-code/abc123/learn/")).toBe(
-      "https://x.org/learn/"
-    )
-    expect(normalizeTrackedUrl("https://x.org/en/ab-code/abc123")).toBe(
+    expect(
+      normalizeTrackedUrl(
+        "https://x.org/en/wallets/find-wallet/ab-code/abc123/?a=1"
+      )
+    ).toBe("https://x.org/wallets/find-wallet/?a=1")
+    expect(normalizeTrackedUrl("https://x.org/en/ab-code/abc123/")).toBe(
       "https://x.org/"
     )
     // untouched: non-default locales, lookalike paths, query strings

@@ -1,7 +1,9 @@
+import { AppWindowMac } from "lucide-react"
+
 import { AppData } from "@/lib/types"
 
 import AppCard from "@/components/AppCard"
-import { Image } from "@/components/Image"
+import { ImageWithFallback } from "@/components/Image/ImageWithFallback"
 import { LinkBox, LinkOverlay } from "@/components/ui/link-box"
 import TruncatedText from "@/components/ui/TruncatedText"
 
@@ -31,12 +33,17 @@ const AppsHighlight = ({ apps, matomoCategory }: AppsHighlightProps) => {
         }}
       >
         <div className="relative mb-2 aspect-[2/1] w-full">
-          <Image
+          <ImageWithFallback
             src={app.bannerImage}
             alt={`${app.name} application banner showing the main interface`}
             fill
             sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 991px) calc(50vw - 24px), 492px"
             className="rounded-xl object-cover"
+            fallback={
+              <div className="flex size-full items-center justify-center rounded-xl bg-tint-body text-body-medium">
+                <AppWindowMac className="size-16" />
+              </div>
+            }
           />
         </div>
         <div className="mb-4">

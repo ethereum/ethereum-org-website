@@ -41,7 +41,7 @@ const SpeedRunCard = ({
     <Image
       className="pointer-events-none absolute z-hide h-full w-screen object-cover object-[75%_50%]"
       src={speedRunEthereumImage}
-      alt="SpeedRunEthereum banner"
+      alt=""
       sizes="(max-width: 768px) 100vw, 50vw"
     />
 

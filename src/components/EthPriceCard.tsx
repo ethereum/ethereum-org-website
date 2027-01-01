@@ -62,7 +62,10 @@ const EthPriceCard = ({
       <h4 className="m-0 flex items-center text-sm leading-xs font-medium tracking-wider uppercase">
         {t("eth-current-price")}&nbsp;
         <Tooltip content={tooltipContent}>
-          <Info className="size-[0.875em] text-sm" />
+          <Info
+            className="size-[0.875em] text-sm"
+            aria-label={`${t("data-provided-by")} coingecko.com`}
+          />
         </Tooltip>
       </h4>
 

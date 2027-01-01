@@ -139,7 +139,7 @@ Use standard HTML elements with Tailwind classes for layouts:
 Use shadcn/ui components for interactive elements:
 
 ```tsx
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/buttons/Button"
 
 ;<Button variant="outline" size="sm">
   Click me

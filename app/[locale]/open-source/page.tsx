@@ -93,6 +93,9 @@ import torBannerImg from "@/public/images/open-source/tor-project-banner.png"
 import ubuntuImg from "@/public/images/open-source/ubuntu.png"
 import vlcImg from "@/public/images/open-source/vlc.png"
 
+// Daily, so the app rotation advances between deploys
+export const revalidate = 86400
+
 // `ExpandableCard` hard-prefixes its category with "ExpandableCard", so the
 // leading underscore is what keeps the reported value readable.
 const TRACK_CATEGORY_SUFFIX = "_open_source"
@@ -719,7 +722,7 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
   const gnuOrgLocaleMap: Partial<Record<Lang, string>> = {
     en: "en",
     de: "de",
-    ar: "fa",
+    ar: "ar",
     fr: "fr",
     it: "it",
     ja: "ja",
@@ -729,7 +732,7 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
     tr: "tr",
     uk: "uk",
     zh: "zh-cn",
-    "zh-tw": "zh-cn",
+    "zh-tw": "zh-tw",
   }
 
   return (
@@ -1346,7 +1349,7 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
             <ListItem>
               {t.rich("page-open-source-reference-gnu-definition", {
                 link: linkTo(
-                  `https://www.gnu.org/philosophy/free-sw.html.${gnuOrgLocaleMap[locale] ?? "en"}`,
+                  `https://www.gnu.org/philosophy/free-sw.${gnuOrgLocaleMap[locale] ?? "en"}.html`,
                   sections.resources.id,
                   "The Free Software Definition"
                 ),

@@ -171,7 +171,10 @@ const WalletDetailModal = ({
                         nested
                         content={<p className="text-body">{feature.tooltip}</p>}
                       >
-                        <Info className="size-4 shrink-0 text-body-medium" />
+                        <Info
+                          className="size-4 shrink-0 text-body-medium"
+                          aria-label={feature.tooltip}
+                        />
                       </Tooltip>
                     </span>
                     {partial && (
