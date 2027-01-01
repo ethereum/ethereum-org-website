@@ -29,7 +29,8 @@ interface PersistentPanelProps {
  * - Lazy mount: only renders after first open
  * - Stays mounted: avoids re-render cost on subsequent opens
  * - Animated: slide-in/out transitions work correctly
- * - Accessible: escape key, overlay click, scroll lock, focus trap, aria attributes
+ * - Accessible: escape key, overlay click, scroll lock, focus trap, aria attributes,
+ *   inert while closed
  */
 const PersistentPanel = ({
   open,
@@ -116,11 +117,13 @@ const PersistentPanel = ({
     prevShowContentRef.current = showContent
 
     if (showContent && !wasVisible && contentRef.current) {
-      // Panel became visible: focus first element
-      const firstFocusable = contentRef.current.querySelector<HTMLElement>(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-      )
-      firstFocusable?.focus()
+      // Panel became visible: focus first element, or the panel itself while
+      // its content is still loading
+      const focusTarget =
+        contentRef.current.querySelector<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        ) ?? contentRef.current
+      focusTarget.focus()
     } else if (!showContent && wasVisible) {
       // Panel became hidden: restore focus to trigger
       // This runs AFTER FocusScope trapped becomes false
@@ -165,6 +168,7 @@ const PersistentPanel = ({
         <div
           ref={contentRef}
           className={contentClasses}
+          inert={!showContent}
           role="dialog"
           aria-modal="true"
           aria-label={ariaLabel}

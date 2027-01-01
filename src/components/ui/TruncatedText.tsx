@@ -48,9 +48,6 @@ const TruncatedText = ({
               }
             : {}
         }
-        onClick={() =>
-          matomoEvent && !isExpanded && trackCustomEvent(matomoEvent)
-        }
       >
         {children}
       </p>
@@ -61,6 +58,7 @@ const TruncatedText = ({
           onClick={(e) => {
             e.preventDefault()
             e.stopPropagation()
+            if (matomoEvent && !isExpanded) trackCustomEvent(matomoEvent)
             setIsExpanded(!isExpanded)
           }}
           className="relative z-10 mt-1 h-auto p-0 text-sm no-underline"

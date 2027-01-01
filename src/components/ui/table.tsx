@@ -8,12 +8,12 @@ import { cn } from "@/lib/utils/cn"
 
 const baseStyles = {
   th: "text-start border-b border-body text-body normal-case align-bottom p-4 text-sm font-semibold whitespace-normal break-words",
-  tr: "not-[:last-of-type]:[&_th]:border-e-2 not-[:last-of-type]:[&_th]:border-e-background not-[:last-of-type]:[&_td]:border-e-2 not-[:last-of-type]:[&_td]:border-e-background",
+  tr: "[&_td]:not-last:border-e-2 [&_td]:not-last:border-e-background [&_th]:not-last:border-e-2 [&_th]:not-last:border-e-background",
   td: "p-4 text-sm align-top whitespace-normal break-words",
   tbody: "[&_tr]:align-top [&_tr:hover]:bg-background-highlight",
 }
 
-const stripedTbody = "even:[&_tr]:bg-background-highlight"
+const stripedTbody = "[&_tr]:even:bg-background-highlight"
 
 const tableVariants = tv({
   slots: {

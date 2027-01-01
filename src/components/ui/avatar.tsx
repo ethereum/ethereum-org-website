@@ -146,6 +146,25 @@ const Avatar = React.forwardRef<
     .map((n) => n[0])
     .join("")
 
+  const picture =
+    src && !hasError ? (
+      <Image
+        className="object-fill"
+        width={128}
+        height={128}
+        sizes="4rem"
+        src={src}
+        alt={name}
+        quality={100}
+        onError={() => setHasError(true)}
+      />
+    ) : (
+      // Beside a visible label the initials only repeat the name
+      <AvatarFallback aria-hidden={label ? true : undefined}>
+        {fallbackInitials}
+      </AvatarFallback>
+    )
+
   if (label) {
     const _direction: "flex-col-reverse" | "flex-row-reverse" =
       direction === "row" ? "flex-row-reverse" : "flex-col-reverse"
@@ -163,22 +182,8 @@ const Avatar = React.forwardRef<
           >
             <BaseLink {...commonLinkProps}>{label}</BaseLink>
           </LinkOverlay>
-          <AvatarBase size={size}>
-            {src && !hasError ? (
-              <Image
-                className="object-fill"
-                width={128}
-                height={128}
-                sizes="4rem"
-                src={src}
-                alt={name}
-                quality={100}
-                onError={() => setHasError(true)}
-              />
-            ) : (
-              <AvatarImage />
-            )}
-            <AvatarFallback>{fallbackInitials}</AvatarFallback>
+          <AvatarBase size={size} className={className}>
+            {picture}
           </AvatarBase>
         </Center>
       </LinkBox>
@@ -188,21 +193,7 @@ const Avatar = React.forwardRef<
   return (
     <AvatarBase ref={ref} size={size} className={className} asChild>
       <BaseLink title={dataTest} {...commonLinkProps}>
-        {src && !hasError ? (
-          <Image
-            className="object-fill"
-            width={128}
-            height={128}
-            sizes="4rem"
-            src={src}
-            alt={name}
-            quality={100}
-            onError={() => setHasError(true)}
-          />
-        ) : (
-          <AvatarImage />
-        )}
-        <AvatarFallback>{fallbackInitials}</AvatarFallback>
+        {picture}
       </BaseLink>
     </AvatarBase>
   )

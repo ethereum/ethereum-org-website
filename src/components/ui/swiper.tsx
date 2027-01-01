@@ -109,19 +109,22 @@ const SwiperNavigation = React.forwardRef<
     prevLabel?: string
     nextLabel?: string
   }
->(({ prevLabel, nextLabel, ...props }, ref) => (
-  <SwiperNavContainer ref={ref} {...props}>
-    <SwiperPrevButton
-      data-testid="swiper-prev-button"
-      aria-label={prevLabel ?? "Previous slide"}
-    />
-    <SwiperPaginationDots data-testid="swiper-pagination-dots" />
-    <SwiperNextButton
-      data-testid="swiper-next-button"
-      aria-label={nextLabel ?? "Next slide"}
-    />
-  </SwiperNavContainer>
-))
+>(({ prevLabel, nextLabel, ...props }, ref) => {
+  const t = useTranslations("component-swiper")
+  return (
+    <SwiperNavContainer ref={ref} {...props}>
+      <SwiperPrevButton
+        data-testid="swiper-prev-button"
+        aria-label={prevLabel ?? t("swiper-previous-slide")}
+      />
+      <SwiperPaginationDots data-testid="swiper-pagination-dots" />
+      <SwiperNextButton
+        data-testid="swiper-next-button"
+        aria-label={nextLabel ?? t("swiper-next-slide")}
+      />
+    </SwiperNavContainer>
+  )
+})
 SwiperNavigation.displayName = "SwiperNavigation"
 
 const variants = cva("!flex gap-y-6", {
@@ -139,17 +142,12 @@ const variants = cva("!flex gap-y-6", {
 export type SwiperProps = SwiperReactProps & VariantProps<typeof variants>
 const Swiper = React.forwardRef<SwiperRef, SwiperProps>(
   ({ className, children, navigationPlacement, ...props }, ref) => {
-    const t = useTranslations("component-swiper")
     return (
       <SwiperReact
         ref={ref}
         navigation={{
           nextEl: ".ui-swiper-button-next",
           prevEl: ".ui-swiper-button-prev",
-        }}
-        a11y={{
-          prevSlideMessage: t("swiper-previous-slide"),
-          nextSlideMessage: t("swiper-next-slide"),
         }}
         pagination={{
           clickable: true,
