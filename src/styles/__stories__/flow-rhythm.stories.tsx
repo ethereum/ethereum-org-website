@@ -4,20 +4,12 @@ import Blockquote from "@/components/ui/blockquote"
 import { Button } from "@/components/ui/buttons/Button"
 
 /**
- * Flow Rhythm -- POC for the typography & spacing unification effort.
- *
- * Renders a representative article inside a `.flow` container so the vertical
- * rhythm can be eyeballed and locked. One base unit (--space: 16px mobile /
- * 24px desktop); every gap is a multiple of it, all margin-top:
- *   - 1x default (heading->content, p->p, p->list, image->p)
- *   - 2x above a subsection heading (h3/h4) and above a CTA group
- *   - 3x above a section boundary (h1/h2, or a <section> element)
- *   - 0.5x between list items
+ * A representative article inside a `.flow` container, to check the vertical
+ * rhythm described in
+ * .claude/skills/design-system/references/spacing-typography.md
  *
  * View at the `md` (mobile) and `2xl` (desktop) viewports to confirm the
  * single-variable rescale.
- *
- * Spec: .claude/skills/design-system/references/typography-spacing-flow-spec.md
  */
 const meta = {
   title: "Design System / Typography / FlowRhythm",
@@ -109,8 +101,8 @@ export const KitchenSink: Story = {
 
       <h2>A section with buttons</h2>
       <p>
-        Some final copy before a call to action. The button group below follows
-        as an ordinary block at the 1x default.
+        Some final copy before a call to action. The button group below sits 2x
+        under this paragraph.
       </p>
 
       <div data-flow="cta" className="flex flex-col gap-4 md:flex-row">
@@ -126,8 +118,8 @@ export const KitchenSink: Story = {
           A <code className="text-[1em]">&lt;section&gt;</code> with buttons
         </h2>
         <p>
-          Some final copy before a call to action. The button group below
-          follows as an ordinary block at the 1x default.
+          Some final copy before a call to action. The button group below sits
+          2x under this paragraph.
         </p>
         <ul>
           <li>First item in an unordered list</li>
@@ -145,8 +137,8 @@ export const KitchenSink: Story = {
 
       <h2>A closing section with buttons</h2>
       <p>
-        Some final copy before a call to action. The button group below follows
-        as an ordinary block at the 1x default.
+        Some final copy before a call to action. The button group below sits 2x
+        under this paragraph.
       </p>
 
       <div data-flow="cta" className="flex flex-col gap-4 md:flex-row">

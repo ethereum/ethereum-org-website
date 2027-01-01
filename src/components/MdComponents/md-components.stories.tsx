@@ -25,7 +25,6 @@ const {
   h3: Heading3,
   h4: Heading4,
   FeaturedText,
-  Divider,
   hr: HR,
 } = MdComponentSet
 
@@ -51,7 +50,6 @@ export const MdComponents: StoryObj = {
         <Para />
         <Heading4>Heading4</Heading4>
         <Para />
-        <Divider />
         <HR />
         <FeaturedText>Feature Text</FeaturedText>
       </div>

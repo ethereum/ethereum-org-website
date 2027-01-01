@@ -297,7 +297,6 @@ export function toolToCatalogItem(
 
   return {
     kind: "tool",
-    slug: getToolKey(tool),
     name: tool.name,
     logo: tool.thumbnail_url || undefined,
     banner: tool.banner_url || undefined,

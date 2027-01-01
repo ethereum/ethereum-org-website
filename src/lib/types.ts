@@ -311,7 +311,6 @@ export type LocaleDisplayInfo = {
   sourceName: string
   targetName: string
   englishName: string
-  isBrowserDefault?: boolean
 }
 
 /**
@@ -1574,7 +1573,6 @@ export interface CatalogItemLink {
 
 export interface CatalogItem {
   kind: CatalogItemKind
-  slug: string
   name: string
   logo?: string | StaticImageData
   banner?: string | StaticImageData

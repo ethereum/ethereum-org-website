@@ -20,8 +20,6 @@ const quizStats: QuizStatsByQuiz = {
 
 /**
  * This story also renders the `QuizItem` component.
- *
- * Creating a separate story for this subcomponent is arguably unnecessary.
  */
 
 const meta = {
@@ -43,11 +41,6 @@ const meta = {
     quizStats,
     popularQuizIds: getPopularQuizIds(quizStats),
   },
-} satisfies Meta<typeof QuizzesListComponent>
-
-export default meta
-
-export const Default: StoryObj<typeof meta> = {
   render: (args) => {
     const t = useTranslations("learn-quizzes")
     return (
@@ -58,11 +51,14 @@ export const Default: StoryObj<typeof meta> = {
       />
     )
   },
-}
+} satisfies Meta<typeof QuizzesListComponent>
+
+export default meta
+
+export const Default: StoryObj<typeof meta> = {}
 
 export const OneCompletedQuiz: StoryObj<typeof meta> = {
   args: {
-    ...meta.args,
     userStats: {
       average: [100],
       score: 4,
@@ -71,15 +67,5 @@ export const OneCompletedQuiz: StoryObj<typeof meta> = {
         "what-is-ethereum": [true, 5],
       },
     },
-  },
-  render: (args) => {
-    const t = useTranslations("learn-quizzes")
-    return (
-      <QuizzesListComponent
-        {...args}
-        headingId={t(args.headingId)}
-        descriptionId={t(args.descriptionId)}
-      />
-    )
   },
 }

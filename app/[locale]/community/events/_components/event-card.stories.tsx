@@ -2,8 +2,6 @@ import type { Meta, StoryObj } from "@storybook/nextjs"
 
 import type { EventItem } from "@/lib/types"
 
-import { VStack } from "@/components/ui/flex"
-
 import EventCard from "./event-card"
 
 const meta = {
@@ -82,21 +80,4 @@ export const HighlightBrokenImageFallback: Story = {
     variant: "highlight",
     locale: "en",
   },
-}
-
-export const FallbackComparison: Story = {
-  args: {
-    event: brokenEvent,
-    variant: "grid",
-    showTypeTag: true,
-    locale: "en",
-  },
-  render: () => (
-    <VStack className="gap-6">
-      <EventCard event={baseEvent} variant="grid" showTypeTag locale="en" />
-      <EventCard event={brokenEvent} variant="grid" showTypeTag locale="en" />
-      <EventCard event={baseEvent} variant="highlight" locale="en" />
-      <EventCard event={brokenEvent} variant="highlight" locale="en" />
-    </VStack>
-  ),
 }

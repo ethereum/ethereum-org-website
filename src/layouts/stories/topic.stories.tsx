@@ -11,6 +11,7 @@ import {
   CONTRIBUTORS,
   LANG,
   LAST_EDIT,
+  PageWidthDecorator,
   TOC_ITEMS,
 } from "./fixtures"
 
@@ -30,13 +31,7 @@ const meta = {
       },
     },
   },
-  decorators: [
-    (Story) => (
-      <div className="mx-auto max-w-screen-2xl">
-        <Story />
-      </div>
-    ),
-  ],
+  decorators: [PageWidthDecorator],
 } satisfies Meta<typeof TopicLayout>
 
 export default meta

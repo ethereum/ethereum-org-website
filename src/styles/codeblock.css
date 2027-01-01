@@ -21,19 +21,15 @@
   line-height: 1.55;
 }
 
+/* The top padding keeps the first line clear of the overlaid language
+   watermark / copy button. */
 .codeblock-shiki .shiki {
   margin: 0;
-  padding: 0.875rem 1rem;
+  padding: 1.75rem 1rem 0.875rem;
   width: fit-content;
   min-width: 100%;
   overflow: visible;
   tab-size: 2;
-}
-
-/* When corner UI is overlaid, give the first line headroom so it never sits
-   underneath the language watermark / copy button. */
-.codeblock-shiki.has-corner .shiki {
-  padding-top: 1.75rem;
 }
 
 /* Trim shiki's trailing empty line. */

@@ -38,32 +38,15 @@ export const useLanguagePicker = (languages: LocaleDisplayInfo[]) => {
 
   // Sort languages client-side to prioritize browser preference
   const sortedLanguages = useMemo<LocaleDisplayInfo[]>(() => {
-    return [...languages]
-      .map((displayInfo) => {
-        const isBrowserDefault = intlLocalePreferences.includes(
-          displayInfo.localeOption
-        )
-        return {
-          ...displayInfo,
-          isBrowserDefault,
-        }
-      })
-      .sort((a, b) => {
-        const aPreferenceIndex = intlLocalePreferences.indexOf(a.localeOption)
-        const bPreferenceIndex = intlLocalePreferences.indexOf(b.localeOption)
+    const rank = ({ localeOption }: LocaleDisplayInfo) => {
+      const index = intlLocalePreferences.indexOf(localeOption)
+      return index === -1 ? intlLocalePreferences.length : index
+    }
 
-        // First, sort by browser preferences (all browser preferences come first)
-        if (a.isBrowserDefault && !b.isBrowserDefault) return -1
-        if (!a.isBrowserDefault && b.isBrowserDefault) return 1
-
-        // If both are browser preferences, sort by preference order
-        if (a.isBrowserDefault && b.isBrowserDefault) {
-          return aPreferenceIndex - bPreferenceIndex
-        }
-
-        // Otherwise, sort alphabetically by source name using localeCompare
-        return a.sourceName.localeCompare(b.sourceName, locale)
-      })
+    return [...languages].sort(
+      (a, b) =>
+        rank(a) - rank(b) || a.sourceName.localeCompare(b.sourceName, locale)
+    )
   }, [languages, intlLocalePreferences, locale])
 
   return { languages: sortedLanguages }

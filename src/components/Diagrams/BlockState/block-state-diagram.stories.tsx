@@ -11,7 +11,7 @@ const meta = {
   parameters: {
     layout: "padded",
     // No Chromatic snapshots: the anatomy and shell stories cover the visuals.
-    chromatic: { disableSnapshot: true, modes: { lg: { viewport: "lg" } } },
+    chromatic: { disableSnapshot: true },
     docs: {
       description: {
         component:
@@ -63,11 +63,6 @@ export const Rtl: Story = {
 export const Mobile: Story = {
   globals: { viewport: { value: "base", isRotated: false } },
   args: { initialStep: 2 },
-  parameters: {
-    chromatic: {
-      modes: { lg: { disable: true }, base: { viewport: "base" } },
-    },
-  },
 }
 
 /** Focusing a label highlights its part and shows its definition in the status line. */
@@ -77,9 +72,4 @@ export const HoverPart: Story = {
     const label = await within(canvasElement).findByText("Block")
     label.focus()
   },
-}
-
-export const HoverPartDark: Story = {
-  ...HoverPart,
-  globals: { theme: "dark" },
 }

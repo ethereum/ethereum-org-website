@@ -13,11 +13,7 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     layout: "none",
-    chromatic: {
-      modes: {
-        ...langViewportModes,
-      },
-    },
+    chromatic: { modes: langViewportModes },
   },
   decorators: [
     (Story) => (

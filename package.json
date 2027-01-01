@@ -153,7 +153,6 @@
     "@playwright/test": "^1.52.0",
     "@sentry/nextjs": "^10.75.2",
     "@storybook/addon-docs": "10.6.5",
-    "@storybook/addon-links": "10.6.5",
     "@storybook/addon-themes": "10.6.5",
     "@storybook/nextjs": "10.6.5",
     "@svgr/webpack": "^8.1.0",

@@ -18,7 +18,6 @@ const rows: StablecoinsTableRow[] = (
   symbol,
   type,
   marketCap,
-  peg: "USD",
   url: "https://ethereum.org/stablecoins/",
 }))
 

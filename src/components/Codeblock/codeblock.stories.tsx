@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Syntax-highlighted code block with Copy and Show all / Show less controls. `bash` blocks suppress line numbers. Pass `fromHomepage` to render without the top bar (no copy, no collapse).",
+          "Syntax-highlighted code block with Copy and Show all / Show less controls. `bash` blocks suppress line numbers.",
       },
     },
   },
@@ -95,26 +95,9 @@ export const Bash: Story = {
 export const Collapsible: Story = {
   args: {
     codeLanguage: "language-solidity",
-    allowCollapse: true,
     children: Array.from(
       { length: 40 },
       (_, i) => `    uint256 line${i} = ${i};`
     ).join("\n"),
-  },
-}
-
-export const NoCollapse: Story = {
-  args: {
-    codeLanguage: "language-solidity",
-    allowCollapse: false,
-    children: solidityExample,
-  },
-}
-
-export const FromHomepage: Story = {
-  args: {
-    codeLanguage: "language-solidity",
-    fromHomepage: true,
-    children: solidityExample,
   },
 }

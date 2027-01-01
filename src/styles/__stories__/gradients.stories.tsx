@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils/cn"
  *   /N                 base opacity % (default 5); each stop adds a fixed offset
  *   from-* to-*        native Tailwind stop positions
  *   gradient-reverse           flip direction 180deg
- *   gradient-use-light/-dark   force one mode's intensity across both modes
+ *   gradient-use-light         force the light intensity across both modes
  *   [--grad-*]                 inline one-off tweak (stop offset or --grad-angle)
  *
  * Named design gradients (bg-linear-primary/-secondary/-tertiary,
@@ -167,13 +167,12 @@ export const Direction: Story = {
 export const ModeIntensity: Story = {
   render: () => (
     <Section
-      title="gradient-use-light / gradient-use-dark"
-      cols={3}
+      title="gradient-use-light"
+      cols={2}
       hint="Force one mode's intensity in both modes. Toggle the Storybook theme to compare -- use-light softens the boosted dark wash when it hurts text contrast."
     >
       <Swatch classes="bg-tint-accent-a/15" />
       <Swatch classes="bg-tint-accent-a/15 gradient-use-light" />
-      <Swatch classes="bg-tint-accent-a/15 gradient-use-dark" />
     </Section>
   ),
 }

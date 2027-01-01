@@ -31,7 +31,7 @@ export const WithEditPath: Story = {
     docs: {
       description: {
         story:
-          "`editPath` points the GitHub link at a specific source file rather than the slug-derived default.",
+          "`editPath` is the GitHub URL of the page source. Without it no edit link renders.",
       },
     },
   },
@@ -40,18 +40,6 @@ export const WithEditPath: Story = {
     editPath:
       "https://github.com/ethereum/ethereum-org-website/tree/dev/public/content/developers/docs/intro-to-ethereum/index.md",
   },
-}
-
-export const EditButtonHidden: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "`hideEditButton` drops the GitHub link -- used on pages whose source isn't editable in this repo.",
-      },
-    },
-  },
-  args: { slug: "/developers/docs/intro-to-ethereum/", hideEditButton: true },
 }
 
 export const Translated: Story = {

@@ -10,10 +10,4 @@ const meta = {
 
 export default meta
 
-const data = {}
-
-export const Basic: StoryObj<typeof meta> = {
-  args: {
-    data,
-  },
-}
+export const Basic: StoryObj<typeof meta> = {}

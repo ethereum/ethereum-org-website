@@ -25,7 +25,6 @@ export const MoreInfoPopover: StoryObj<typeof meta> = {
     isFirstStep: false,
     children: "I am info",
   },
-  render: (args) => <MoreInfoPopoverComponent {...args} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
 

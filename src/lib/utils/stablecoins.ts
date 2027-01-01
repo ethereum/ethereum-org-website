@@ -26,12 +26,11 @@ export const buildStablecoinRows = (
     })
     .filter((coin) => coin.market_cap >= MIN_MARKET_CAP_USD)
     .sort((a, b) => b.market_cap - a.market_cap)
-    .map(({ market_cap, name, image, type, url, peg, symbol }) => ({
+    .map(({ market_cap, name, image, type, url, symbol }) => ({
       name,
       image,
       type,
       url,
-      peg,
       symbol,
       marketCap: formatter.format(market_cap),
     }))

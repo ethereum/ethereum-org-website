@@ -1,18 +1,11 @@
 import { pickBy } from "lodash"
-import type { SVGProps } from "react"
 import { fn } from "storybook/test"
 import type { Meta, StoryObj } from "@storybook/nextjs"
 
 import { viewportModes } from "@/storybook/modes"
 
 import { Explanation as ExplanationComponent } from "../Explanation"
-import SendReceiveIconSvg from "../icons/send-receive.svg"
-
-// Create a wrapper component that matches the expected interface
-const SendReceiveIcon = (props: SVGProps<SVGElement>) => (
-  <SendReceiveIconSvg {...props} />
-)
-SendReceiveIcon.displayName = "SendReceiveIcon"
+import { SendReceiveIcon } from "../icons"
 
 const meta = {
   title: "Components / Features / Simulator / Explanation",

@@ -230,15 +230,10 @@
   --grad-rev: 180deg;
 }
 
-/* Force one mode's intensity across both modes (e.g. soften dark for contrast).
-   use-dark reads the family's own dark set, so it tracks fade's inversion. */
+/* Force one mode's intensity across both modes (e.g. soften dark for contrast). */
 @utility gradient-use-light {
   --grad-from: var(--grad-light-from);
   --grad-to: var(--grad-light-to);
-}
-@utility gradient-use-dark {
-  --grad-from: var(--grad-dark-from);
-  --grad-to: var(--grad-dark-to);
 }
 
 /* 1px gradient-border ring: color from the name, radius from an optional

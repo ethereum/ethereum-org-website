@@ -1,8 +1,5 @@
-import { pickBy } from "lodash"
 import { within } from "storybook/test"
 import type { Meta, StoryObj } from "@storybook/nextjs"
-
-import { viewportModes } from "@/storybook/modes"
 
 import GasTxDiagram from "."
 
@@ -14,12 +11,7 @@ const meta = {
   parameters: {
     layout: "padded",
     // No Chromatic snapshots: the anatomy and shell stories cover the visuals.
-    chromatic: {
-      disableSnapshot: true,
-      modes: pickBy(viewportModes, (args) =>
-        ["base", "lg"].includes(args.viewport)
-      ),
-    },
+    chromatic: { disableSnapshot: true },
     docs: {
       description: {
         component:
@@ -106,9 +98,4 @@ export const HoverPart: Story = {
     const label = await within(canvasElement).findByText("Gas supply")
     label.focus()
   },
-}
-
-export const HoverPartDark: Story = {
-  ...HoverPart,
-  globals: { theme: "dark" },
 }

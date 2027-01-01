@@ -62,7 +62,6 @@ const Page = async (props: { params: Promise<NetworkPageParams> }) => {
 
   const item: CatalogItem = {
     kind: "network",
-    slug: network.slug,
     name: network.name,
     logo: network.logo,
     screenshots: [],

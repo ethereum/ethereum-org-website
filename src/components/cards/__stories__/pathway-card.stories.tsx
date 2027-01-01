@@ -71,9 +71,6 @@ export const WithoutBanner: Story = {
 
 export const Rtl: Story = {
   args: WithBadge.args,
-  parameters: {
-    direction: "rtl",
-  },
   decorators: [
     (Story) => (
       <div dir="rtl" className="w-full max-w-2xl">

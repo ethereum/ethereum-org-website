@@ -160,7 +160,6 @@
   --color-border: hsla(var(--border));
   --color-border-high-contrast: hsla(var(--border-high-contrast));
   --color-border-low-contrast: hsla(var(--border-low-contrast));
-  --color-border-hover: hsla(var(--border-hover));
 
   /* Colors: primary */
   --color-primary: hsla(var(--primary));

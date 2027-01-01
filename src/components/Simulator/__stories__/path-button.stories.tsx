@@ -28,5 +28,4 @@ export const PathButton: StoryObj<typeof meta> = {
     },
     handleClick: fn(),
   },
-  render: (args) => <PathButtonComponent {...args} />,
 }

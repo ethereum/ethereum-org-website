@@ -18,9 +18,7 @@ const getValidChildrenForCodeblock = (child: unknown): string | undefined => {
 }
 
 export type CodeblockProps = React.HTMLAttributes<HTMLDivElement> & {
-  allowCollapse?: boolean
   codeLanguage: string
-  fromHomepage?: boolean
 }
 
 const LANGUAGE_LABELS: Record<string, string> = {
@@ -48,9 +46,7 @@ const LANGUAGE_LABELS: Record<string, string> = {
 
 const Codeblock = async ({
   children,
-  allowCollapse = true,
   codeLanguage,
-  fromHomepage = false,
   className,
 }: CodeblockProps) => {
   const codeText = React.Children.toArray(children)
@@ -82,10 +78,8 @@ const Codeblock = async ({
       html={html}
       codeText={codeText}
       languageLabel={languageLabel}
-      allowCollapse={allowCollapse}
       shouldShowLineNumbers={shouldShowLineNumbers}
       totalLines={totalLines}
-      fromHomepage={fromHomepage}
       className={className}
     />
   )

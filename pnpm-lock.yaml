@@ -309,9 +309,6 @@ importers:
       '@storybook/addon-docs':
         specifier: 10.6.5
         version: 10.6.5(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(storybook@10.6.5(@types/react@19.2.14)(bufferutil@4.0.9)(prettier@3.5.3)(react@19.2.4)(utf-8-validate@5.0.10))
-      '@storybook/addon-links':
-        specifier: 10.6.5
-        version: 10.6.5(@types/react@19.2.14)(react@19.2.4)(storybook@10.6.5(@types/react@19.2.14)(bufferutil@4.0.9)(prettier@3.5.3)(react@19.2.4)(utf-8-validate@5.0.10))
       '@storybook/addon-themes':
         specifier: 10.6.5
         version: 10.6.5(storybook@10.6.5(@types/react@19.2.14)(bufferutil@4.0.9)(prettier@3.5.3)(react@19.2.4)(utf-8-validate@5.0.10))
@@ -4639,18 +4636,6 @@ packages:
       storybook: ^10.6.5
     peerDependenciesMeta:
       '@types/react':
-        optional: true
-
-  '@storybook/addon-links@10.6.5':
-    resolution: {integrity: sha512-O0DN6C3tRmrpMRZIuMD2SDLAgS02zI7Yca0h4RBiBKPxm7i6a9lwc7gqrZ9HCJHVFbfapub0bhj7BD3FK0XDsA==}
-    peerDependencies:
-      '@types/react': ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-      react: ^19.2.4
-      storybook: ^10.6.5
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-      react:
         optional: true
 
   '@storybook/addon-themes@10.6.5':
@@ -16550,14 +16535,6 @@ snapshots:
       '@types/react': 19.2.14
     transitivePeerDependencies:
       - '@types/react-dom'
-
-  '@storybook/addon-links@10.6.5(@types/react@19.2.14)(react@19.2.4)(storybook@10.6.5(@types/react@19.2.14)(bufferutil@4.0.9)(prettier@3.5.3)(react@19.2.4)(utf-8-validate@5.0.10))':
-    dependencies:
-      '@storybook/global': 5.0.0
-      storybook: 10.6.5(@types/react@19.2.14)(bufferutil@4.0.9)(prettier@3.5.3)(react@19.2.4)(utf-8-validate@5.0.10)
-    optionalDependencies:
-      '@types/react': 19.2.14
-      react: 19.2.4
 
   '@storybook/addon-themes@10.6.5(storybook@10.6.5(@types/react@19.2.14)(bufferutil@4.0.9)(prettier@3.5.3)(react@19.2.4)(utf-8-validate@5.0.10))':
     dependencies:
