@@ -1,0 +1,92 @@
+{
+  "version": 2,
+  "locale": "vi",
+  "translatedAt": "2027-01-01T00:26:35.298Z",
+  "englishManifestHash": "4fb11d443e76",
+  "placeholderOrder": [
+    "LINK-ebb665",
+    "LINK-9c82d9",
+    "COMPONENT-ccba45",
+    "COMPONENT-73e989",
+    "LINK-f7cdba",
+    "LINK-571dde",
+    "COMPONENT-889140",
+    "LINK-ba72d4",
+    "LINK-7cc7c1",
+    "LINK-57f504"
+  ],
+  "placeholderMap": {
+    "COMPONENT-ccba45": {
+      "type": "component",
+      "values": {
+        "componentName": "Card",
+        "size": "lg",
+        "href": "/roadmap/security/quantum-resistance/"
+      }
+    },
+    "COMPONENT-73e989": {
+      "type": "component",
+      "values": {
+        "componentName": "Card",
+        "size": "lg",
+        "href": "/roadmap/security/ai-resilience/"
+      }
+    },
+    "COMPONENT-889140": {
+      "type": "component",
+      "values": {
+        "componentName": "Card",
+        "size": "lg",
+        "href": "https://pq.ethereum.org/for-you/"
+      }
+    },
+    "LINK-ebb665": {
+      "type": "link",
+      "values": {
+        "url": "/wallets/"
+      }
+    },
+    "LINK-9c82d9": {
+      "type": "link",
+      "values": {
+        "url": "/smart-contracts/"
+      }
+    },
+    "LINK-f7cdba": {
+      "type": "link",
+      "values": {
+        "url": "/roadmap/security/"
+      }
+    },
+    "LINK-571dde": {
+      "type": "link",
+      "values": {
+        "url": "/security/scams/"
+      }
+    },
+    "LINK-ba72d4": {
+      "type": "link",
+      "values": {
+        "url": "https://pq.ethereum.org/plan/"
+      }
+    },
+    "LINK-7cc7c1": {
+      "type": "link",
+      "values": {
+        "url": "https://pq.ethereum.org/updates/"
+      }
+    },
+    "LINK-57f504": {
+      "type": "link",
+      "values": {
+        "url": "https://pq.ethereum.org/faq/"
+      }
+    }
+  },
+  "sections": {
+    "_all": {
+      "translatedAt": "2027-01-01T00:26:35.298Z",
+      "status": "success"
+    }
+  }
+}

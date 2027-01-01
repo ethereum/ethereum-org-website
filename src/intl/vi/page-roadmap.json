@@ -31,7 +31,7 @@
   "page-roadmap-danksharding-title": "danksharding",
   "page-roadmap-danksharding-description": "danksharding làm cho các bản cuộn L2 trở nên rẻ hơn nhiều đối với người dùng bằng cách thêm các \"khối dữ liệu\" vào các khối Ethereum.",
   "page-roadmap-single-slot-finality-title": "tính chung cuộc trong một slot",
-  "page-roadmap-single-slot-finality-description": "Thay vì phải chờ mười lăm phút, các khối có thể được đề xuất và đã chung cuộc trong cùng một khe. Điều này thuận tiện hơn cho các ứng dụng và khó bị tấn công hơn.",
+  "page-roadmap-single-slot-finality-description": "Thay vì phải chờ khoảng mười lăm phút, các khối có thể đã chung cuộc trong vài giây. Điều này thuận tiện hơn cho các ứng dụng và khó bị tấn công hơn.",
   "page-roadmap-account-abstraction-title": "trừu tượng hóa tài khoản",
   "page-roadmap-account-abstraction-description": "trừu tượng hóa tài khoản là một lớp các bản nâng cấp hỗ trợ các ví hợp đồng thông minh một cách nguyên bản trên Ethereum, thay vì phải sử dụng phần mềm trung gian phức tạp.",
   "page-roadmap-statelessness-title": "tính phi trạng thái",
