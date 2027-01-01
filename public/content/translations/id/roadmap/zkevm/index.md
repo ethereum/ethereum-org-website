@@ -31,9 +31,9 @@ Verifikasi zkEVM mengubah validasi blok menjadi model "1-dari-N":
 
 1. **Eksekusi**: Seorang pembukti mengeksekusi semua transaksi dalam sebuah blok, melacak setiap perubahan state
 2. **Pembuktian**: Pembukti menghasilkan bukti kriptografis (sebuah [SNARK atau STARK](/zero-knowledge-proofs/#types-of-zero-knowledge-proofs)) yang membuktikan kebenaran eksekusi tersebut
-3. **Verifikasi**: Validator memverifikasi bukti alih-alih mengeksekusi ulang transaksi—ini secara dramatis lebih murah daripada eksekusi ulang penuh
+3. **Verifikasi**: Validator pada akhirnya akan memverifikasi bukti alih-alih mengeksekusi ulang transaksi—ini secara dramatis lebih murah daripada eksekusi ulang penuh
 
-Jaminan keamanannya tetap sama: jika eksekusi tidak benar, tidak ada bukti valid yang dapat dihasilkan. Namun sekarang, alih-alih setiap node melakukan komputasi yang mahal, hanya pembukti yang melakukannya—dan verifikasi cukup murah sehingga tidak membatasi batas gas.
+Jaminan keamanannya tetap sama: jika eksekusi tidak benar, tidak ada bukti valid yang dapat dihasilkan. Alih-alih setiap node melakukan komputasi yang mahal, hanya pembukti yang akan melakukannya—dan verifikasi cukup murah sehingga tidak akan membatasi batas gas.
 
 ### zkEVM Tipe 1 {#type-1-zkevm}
 
@@ -66,7 +66,7 @@ Verifikasi bukti beroperasi dalam waktu konstan terlepas dari kompleksitas blok.
 
 Tantangan utama untuk verifikasi L1 zkEVM adalah kecepatan. Blok Ethereum diproduksi setiap 12 detik, yang berarti bukti perlu dihasilkan dalam jangka waktu yang sama agar berguna untuk konsensus.
 
-Implementasi zkEVM saat ini dapat memakan waktu beberapa menit hingga berjam-jam untuk membuktikan satu blok. Penelitian berfokus pada menutup kesenjangan ini melalui:
+Pembuktian telah menjadi jauh lebih cepat: beberapa pembukti zkVM yang dilacak di [Ethproofs](https://ethproofs.org/) telah mendemonstrasikan pembuktian blok Mainnet dalam waktu kurang dari 10 detik. Namun, waktu pembuktian tidak sama dengan kesiapan untuk konsensus. Agar bukti menjadi penting untuk konsensus, bukti tersebut juga harus diproduksi secara andal untuk setiap blok, dibagikan ke seluruh jaringan, dan diverifikasi tepat waktu. Penelitian sekarang berfokus pada menutup kesenjangan tersebut dan membuat pembuktian waktu nyata terjangkau untuk dijalankan, melalui:
 
 - **Paralelisasi**: Mendistribusikan pekerjaan pembuktian ke beberapa mesin
 - **Perangkat keras khusus**: Merancang sirkuit dan perangkat keras yang dioptimalkan untuk pembuktian ZK
@@ -75,25 +75,29 @@ Implementasi zkEVM saat ini dapat memakan waktu beberapa menit hingga berjam-jam
 
 ## Penelitian dan implementasi saat ini {#current-research}
 
-Yayasan Ethereum mendanai penelitian zkEVM melalui tim [Privacy Stewards of Ethereum (PSE)](https://pse.dev/). Jalur penelitian utama meliputi:
+[Tim zkEVM](https://zkevm.ethereum.foundation/) Yayasan Ethereum memimpin pekerjaan ini. Jalur penelitian utama meliputi:
 
 - **Pembuktian waktu nyata**: Menghasilkan bukti blok penuh dalam slot 12 detik
 - **Integrasi klien**: Menstandarkan antarmuka antara klien eksekusi dan pembukti
 - **Insentif ekonomi**: Merancang pasar pembukti dan struktur biaya yang berkelanjutan
 
+### Bukti eksekusi opsional {#optional-execution-proofs}
+
+Tim zkEVM mengusulkan [EIP-8025](https://eips.ethereum.org/EIPS/eip-8025) (Bukti Eksekusi Opsional) sebagai langkah pertama menuju penggantian eksekusi ulang dengan bukti. Pembukti yang memilih untuk mengambil bagian menghasilkan bukti dari eksekusi setiap blok dan membagikannya di jaringan. Node yang memilih untuk memverifikasinya dapat memeriksa bukti tanpa state lapisan eksekusi, tetapi dalam fase opsional ini mereka [masih mengeksekusi ulang setiap blok](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer). Bukti yang diverifikasi hanyalah sinyal tambahan: ini tidak menentukan pilihan percabangan, dan validator tidak boleh menunda validasi blok atau atestasi saat menunggu bukti tersebut. EIP-8025 tidak mengubah aturan validitas konsensus. Membiarkan bukti menggantikan eksekusi ulang akan menjadi langkah selanjutnya yang membutuhkan proposal terpisah.
+
+EIP-8025 diusulkan untuk peningkatan Hegotá tetapi ditolak untuk disertakan, seperti yang tercatat dalam EIP perencanaan Hegotá ([EIP-8081](https://eips.ethereum.org/EIPS/eip-8081)). Ini tetap menjadi draf dan bukan bagian dari peningkatan terjadwal mana pun.
+
 ### Status implementasi {#implementations}
 
-Beberapa implementasi zkVM sedang dikembangkan dan diuji untuk pembuktian blok Ethereum:
+[Pelacak zkVM Yayasan Ethereum](https://zkevm.ethereum.foundation/track) mencantumkan zkVM yang memenuhi kriteria kesiapannya, yang mencakup sumber terbuka dan menjadi mesin RISC-V 64-bit yang lulus uji kepatuhan ISA-nya. Pada Desember 2026, pelacak ini mencantumkan:
 
 | Implementasi | Arsitektur |
 |----------------|--------------|
-| [OpenVM](https://github.com/openvm-org/openvm) | rv32im |
-| [RISC Zero](https://github.com/risc0/risc0) | rv32im |
-| [Airbender](https://github.com/matter-labs/zksync-airbender) | rv32im |
-| [Jolt](https://github.com/a16z/jolt) | rv32im |
-| [Zisk](https://github.com/0xPolygonHermez/zisk) | rv64ima |
+| [LambdaVM](https://github.com/yetanotherco/lambda_vm) | RV64IM_Zicclsm |
+| [OpenVM](https://github.com/openvm-org/openvm) | RV64IM_Zicclsm |
+| [ZisK](https://github.com/0xPolygonHermez/zisk) | RV64IMFDAC_Zicclsm |
 
-Ini menggunakan mesin virtual berbasis RISC-V untuk mengeksekusi kode bita EVM, kemudian menghasilkan bukti ZK dari eksekusi yang benar. Hasil pengujian dan kemajuan terbaru dilacak di [pelacak zkVM Yayasan Ethereum](https://zkevm.ethereum.foundation/zkvm-tracker).
+Ini menggunakan mesin virtual berbasis RISC-V untuk mengeksekusi kode bita EVM, kemudian menghasilkan bukti ZK dari eksekusi yang benar. Hasil pengujian terbaru ada di pelacak, dan kinerja pembuktian untuk ini dan zkVM lainnya dilacak di [Ethproofs](https://ethproofs.org/).
 
 ## Bagaimana zkEVM cocok dengan peningkatan lainnya {#related-upgrades}
 
@@ -101,14 +105,14 @@ Verifikasi L1 zkEVM terhubung dengan beberapa item peta jalan Ethereum lainnya:
 
 - **Pohon state baru**: Pohon biner terpartisi ([EIP-8297](https://eips.ethereum.org/EIPS/eip-8297)), yang diusulkan sebagai pengganti desain [pohon Verkle](/roadmap/verkle-trees/) sebelumnya, akan memungkinkan saksi (witness) yang lebih kecil untuk verifikasi ketiadaan state dan dirancang agar lebih mudah dibuktikan
 - **[Ketiadaan state](/roadmap/statelessness/)**: zkEVM adalah pendorong utama—dengan bukti eksekusi ZK, node tidak memerlukan state penuh untuk memverifikasi blok
-- **[PBS](/roadmap/pbs/)**: Pembangun blok berpotensi mengintegrasikan pembuatan bukti, atau pasar pembukti yang terpisah dapat muncul
-- **[Finalitas Slot Tunggal](/roadmap/single-slot-finality/)**: Pembuatan bukti yang lebih cepat dapat memungkinkan finalitas slot tunggal dengan jaminan kriptografis
+- **[PBS](/roadmap/pbs/)**: PBS yang diabadikan ([ePBS](/roadmap/glamsterdam/#epbs)), yang disertakan dalam peningkatan Glamsterdam, merestrukturisasi slot sehingga pembukti mendapatkan lebih banyak waktu antara blok yang tersedia dan tenggat waktu atestasi. Pembangun blok juga dapat mengintegrasikan pembuatan bukti, atau pasar pembukti yang terpisah dapat muncul
+- **[Finalitas yang lebih cepat](/roadmap/single-slot-finality/)**: Pembuatan bukti yang lebih cepat dapat mendukung finalitas yang lebih cepat dengan jaminan kriptografis
 
 <Alert variant="warning">
 <AlertEmoji text="🧪" />
 <AlertContent>
 <AlertDescription>
-Verifikasi L1 zkEVM sedang dalam penelitian aktif dan belum diintegrasikan ke dalam klien Ethereum produksi.
+Verifikasi L1 zkEVM sedang dalam penelitian aktif dan belum diintegrasikan ke dalam klien Ethereum produksi. Bukti eksekusi opsional (EIP-8025) telah diusulkan sebagai langkah pertama, tetapi tidak dijadwalkan untuk peningkatan jaringan.
 </AlertDescription>
 </AlertContent>
 </Alert>
@@ -117,6 +121,8 @@ Verifikasi L1 zkEVM sedang dalam penelitian aktif dan belum diintegrasikan ke da
 
 - [zkEVM Foundation](https://zkevm.ethereum.foundation) - Pusat penelitian zkEVM resmi Yayasan Ethereum
 - [Ethproofs](https://ethproofs.org/) - Lacak perlombaan untuk membuktikan Ethereum secara waktu nyata
+- [EIP-8025: Bukti Eksekusi Opsional](https://eips.ethereum.org/EIPS/eip-8025) - Spesifikasi teknis
+- [EIP-8025: membawa bukti eksekusi opsional ke Hegotá](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) - Tim zkEVM EF
 - [zkevm.fyi](https://zkevm.fyi) - Buku teknis tentang zkEVM untuk L1
 - [Spesifikasi zkEVM PSE](https://github.com/privacy-scaling-explorations/zkevm-specs) - Spesifikasi teknis
 - [The Verge](https://vitalik.eth.limo/general/2024/10/23/futures4.html) - Tinjauan Vitalik tentang peningkatan verifikasi

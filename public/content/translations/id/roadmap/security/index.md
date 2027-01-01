@@ -23,7 +23,7 @@ Ya. Ethereum telah berjalan terus-menerus sejak 2015 tanpa waktu henti (downtime
 
 Sebagian besar blok Ethereum saat ini dirakit melalui pembagian kerja: pembangun khusus menyusun blok paling bernilai yang mereka bisa, dan [validator](/glossary/#validator) yang mendapat giliran akan mengusulkan penawaran terbaik. Hal ini mencegah pembangunan blok profesional memusatkan [stake](/glossary/#staking) di antara operator terbesar, tetapi sejak 2022 hal ini bergantung pada perangkat lunak di luar protokol yang tidak dapat diverifikasi oleh jaringan.
 
-**Pemisahan pengusul-pembangun yang tertanam (ePBS, atau EIP-7732)** memindahkan pemisahan ini ke dalam protokol, menghilangkan kebutuhan untuk memercayai relai, perantara pihak ketiga yang saat ini meneruskan blok antara pembangun dan validator. ePBS adalah bagian dari peningkatan [Glamsterdam](/roadmap/glamsterdam/), yang telah aktif di testnet Sepolia sejak 6 Oktober 2026. Aktivasi di testnet Hoodi [dijadwalkan pada 15 Desember 2026 pukul 19:12:24 UTC](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule). Pengembang inti telah [menetapkan secara tentatif 26 Januari 2027 untuk Mainnet](https://forkcast.org/upgrade/glamsterdam), jika peningkatan Hoodi berjalan lancar.
+**Pemisahan pengusul-pembangun yang tertanam (ePBS, atau EIP-7732)** memindahkan pemisahan ini ke dalam protokol, menghilangkan kebutuhan untuk memercayai relai, perantara pihak ketiga yang saat ini meneruskan blok antara pembangun dan validator. ePBS adalah bagian dari peningkatan [Glamsterdam](/roadmap/glamsterdam/), yang telah aktif di testnet Sepolia sejak 6 Oktober 2026 dan di [testnet Hoodi](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule) sejak 15 Desember 2026. [Aktivasi Mainnet dijadwalkan pada 26 Januari 2027](https://forkcast.org/upgrade/glamsterdam).
 
 <ButtonLink variant="outline" href="/roadmap/pbs/">Lebih lanjut tentang pemisahan pengusul-pembangun</ButtonLink>
 
@@ -35,7 +35,9 @@ FOCIL diusulkan untuk [Hegotá](/roadmap/hegota/#focil), peningkatan gabungan ya
 
 ## Finalitas yang lebih cepat {#faster-finality}
 
-Bagi pengguna, [finalitas](/glossary/#finality) adalah momen ketika sebuah transaksi menjadi permanen, ketika membalikkannya akan memakan biaya ETH yang di-stake dalam jumlah sangat besar bagi penyerang. Saat ini finalitas memakan waktu sekitar 15 menit, dan **para peneliti ingin menyusutkannya secara drastis**. Pekerjaan ini dimulai sebagai finalitas slot tunggal, berevolusi menjadi finalitas tiga slot, dan sekarang berlanjut sebagai Minimmit, protokol konsensus satu putaran dalam program Lean Ethereum yang diperkenalkan pada Juli 2025. Finalitas dalam hitungan detik adalah tujuan jangka panjang pada draf peta jalan, yang menargetkan sekitar tahun 2029. Ini tetap menjadi penelitian aktif, dan belum ada peningkatan finalitas yang ditetapkan untuk suatu percabangan.
+Bagi pengguna, [finalitas](/glossary/#finality) adalah momen ketika sebuah transaksi menjadi permanen, ketika membalikkannya akan mensyaratkan penyerang untuk mengendalikan ETH yang di-stake dalam jumlah sangat besar. Saat ini finalitas memakan waktu sekitar 15 menit, dan **para peneliti ingin menyusutkannya secara drastis**. Penelitian telah mengeksplorasi beberapa desain, termasuk finalitas slot tunggal, finalitas tiga slot, dan Minimmit, sebuah protokol di mana sebuah blok dapat difinalisasi setelah satu putaran pemungutan suara. Pada September 2026, klaster Protokol EF menamai ["konsensus terpisah"](https://blog.ethereum.org/2026/09/07/protocol-priorities#fast-finality), yang memisahkan finalitas dari produksi blok, sebagai arah desainnya untuk finalitas yang lebih cepat. Keamanan pasca-kuantum sejak itu menjadi prioritas: pada Desember 2026, pengembang inti [mengesampingkan konsensus terpisah untuk jangka pendek](https://forkcast.org/calls/acdc/193/) dan [memilih perubahan pasca-kuantum sementara pada cara validator memberikan suara](https://forkcast.org/calls/acdc/194/) sebagai fitur utama dari peningkatan Izar yang akan datang. Finalitas dalam hitungan detik tetap menjadi tujuan jangka panjang pada [strawmap](https://strawmap.org/), dan belum ada peningkatan untuk mempercepat finalitas yang dijadwalkan.
+
+Sebagai tindakan pencegahan terhadap tanda tangan validator yang dipalsukan, penalti otomatis (pemotongan) untuk validator yang menandatangani suara yang bertentangan dijadwalkan untuk dijeda di Mainnet dari 7 Januari 2027 hingga [peningkatan Izar](/roadmap/security/quantum-resistance/#timeline) memindahkan validator ke tanda tangan yang aman dari kuantum ([EIP-8560](https://eips.ethereum.org/EIPS/eip-8560)). Jumlah ETH yang di-stake yang dibutuhkan untuk memfinalisasi blok yang bertentangan tidak berubah. Validator masih dapat kehilangan stake karena mengusulkan dua blok yang berbeda untuk slot yang sama, dan komunitas masih dapat menghukum penyerang melalui peningkatan terkoordinasi jika disetujui. [Validator perlu memperbarui klien mereka](/staking/#validator-notice) sebelum 7 Januari 2027.
 
 <ButtonLink variant="outline" href="/roadmap/single-slot-finality/">Lebih lanjut tentang penelitian finalitas yang lebih cepat</ButtonLink>
 
@@ -104,7 +106,7 @@ Sedang berlangsung:
 Per Desember 2026:
 
 - **Pembuatan blok dan ketahanan terhadap penyensoran**: ePBS dan daftar akses tingkat blok telah aktif di testnet Sepolia dan Hoodi sebagai bagian dari Glamsterdam. FOCIL ditolak untuk Hegotá pada Desember 2026.
-- **Finalitas**: Minimmit dan pekerjaan konsensus Lean Ethereum yang lebih luas tetap dalam penelitian aktif tanpa penetapan percabangan apa pun.
+- **Finalitas**: Finalitas yang lebih cepat sekarang hadir setelah pekerjaan pasca-kuantum. Pengembang inti mengesampingkan konsensus terpisah untuk jangka pendek pada Desember 2026, dan belum ada peningkatan untuk mempercepat finalitas yang dijadwalkan.
 - **Ketahanan kuantum**: Pekerjaan pada tanda tangan validator pascakuantum dan bukti konsensus terus berlanjut. Lihat [kapan perubahan pascakuantum diharapkan tiba](/roadmap/security/quantum-resistance/#timeline).
 - **Penyederhanaan**: Pectra dan Fusaka telah dirilis; Glamsterdam dan Heze membawa putaran pembersihan berikutnya.
 
@@ -112,6 +114,7 @@ Belum ada bagian dari pekerjaan ini yang selesai, dan semua garis waktu adalah p
 
 ## Bacaan lebih lanjut {#further-reading}
 
+- [Bagaimana komputasi kuantum dan AI dapat mengubah keamanan digital](/pqai/)
 - [Forkcast: Pelacak peningkatan jaringan Ethereum](https://forkcast.org)
 - [Strawmap: draf peta jalan L1 Ethereum](https://strawmap.org) - _Arsitektur EF_
 - [Ethereum Pascakuantum](https://pq.ethereum.org) - _Yayasan Ethereum_
