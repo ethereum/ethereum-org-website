@@ -64,8 +64,4 @@ Detto questo, nessuno di Ethereum o ethereum.org:
 
 **Chiunque faccia una delle cose sopra elencate sta cercando di truffarti.**
 
-Se hai bisogno di aiuto, le vere community che possono assisterti sono elencate nella [pagina di supporto](/community/support/). Si tratta di community aperte e gestite da volontari, non di canali di supporto ufficiali.
-
-<DocLink href="/security/scams/">
-  Come riconoscere le truffe cripto
-</DocLink>
+Se hai bisogno di aiuto, le vere community che possono assisterti sono elencate nella [pagina di supporto](/community/support/). Si tratta di community aperte e gestite da volontari, non di canali di supporto ufficiali. Per riconoscere altri trucchi, vedi [come riconoscere le truffe cripto](/security/scams/).

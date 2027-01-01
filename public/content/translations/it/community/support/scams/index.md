@@ -45,7 +45,7 @@ Quando interagisci con un'applicazione decentralizzata (dapp) o uno smart contra
 Usa questi strumenti per controllare e revocare le approvazioni:
 
 - [Revoke.cash](https://revoke.cash/): connetti il tuo portafoglio per vedere tutte le approvazioni attive e revocarle
-- [Revokescout](https://revoke.blockscout.com/): controlla e revoca le approvazioni tramite Blockscout
+- [Revokescout](https://eth.blockscout.com/essential-dapps/revoke): controlla e revoca le approvazioni tramite Blockscout
 - [Etherscan Token Approval Checker](https://etherscan.io/tokenapprovalchecker): controlla e revoca le approvazioni tramite Etherscan
 
 <DocLink href="/guides/how-to-revoke-token-access/">
@@ -127,14 +127,10 @@ Segnalare è comunque utile. Le segnalazioni aiutano le forze dell'ordine a rint
 
 Le truffe di recupero prendono di mira specificamente le persone che hanno già perso dei fondi. I truffatori monitorano i social media in cerca di persone che parlano di essere state truffate, per poi contattarle spacciandosi per "investigatori della blockchain" o "esperti di recupero cripto".
 
-Promettono di rintracciare e recuperare le tue cripto rubate in cambio di una commissione anticipata. Dopo aver pagato, scompaiono.
+Promettono di rintracciare e recuperare le tue cripto rubate in cambio di una commissione anticipata. Dopo aver pagato, scompaiono. Alcuni si fingono polizia o agenzie governative, o ti indirizzano a falsi siti web per la segnalazione di reati, quindi digita tu stesso l'indirizzo di un sito di segnalazione ufficiale nel tuo browser.
 
 **Nessun servizio legittimo può annullare le transazioni sulla blockchain.** Chiunque prometta questo sta mentendo. Questa è una delle truffe successive più comuni.
 
 ## Impara a riconoscere altre truffe {#scam-types}
 
-I truffatori riutilizzano la stessa manciata di trucchi, dai falsi giveaway e gli imitatori alle trappole delle firme. Impararli è il modo migliore per evitare di essere presi di mira di nuovo.
-
-<DocLink href="/security/scams/">
-  Come riconoscere le truffe cripto
-</DocLink>
+I truffatori riutilizzano la stessa manciata di trucchi, dai falsi giveaway e gli imitatori alle trappole delle firme. Impararli è il modo migliore per evitare di essere presi di mira di nuovo: vedi [come riconoscere le truffe cripto](/security/scams/).
