@@ -827,7 +827,9 @@ export type WalletFeeType =
   | "buy"
   | "buy-sell"
   | "staking"
+  | "shield"
   | "shield-unshield"
+  | "unshield"
   | "device"
   /** One-off: renders the whole "Free tier, paid plans from {usd}/month" template */
   | "free-tier-plans"
@@ -840,6 +842,7 @@ export type WalletFeeQualifier =
   | "of-rewards"
   | "per-card"
   | "lower-with-premium"
+  | "swchan-holder-discounts"
   | "tpt-holder-discounts"
   /** Requires `qualifierPercent` */
   | "stablecoins"
