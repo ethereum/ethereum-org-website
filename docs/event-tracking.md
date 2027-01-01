@@ -16,7 +16,7 @@ Event tracking is a great way to validate our design decisions and assumptions. 
 
 ethereum.org uses Matomo, an open-source alternative to Google Analytics, allowing us to protect user privacy by not sharing any analytics with third parties.
 
-We implemented Matomo using the [JavaScript tracking client](https://developer.matomo.org/guides/tracking-javascript-guide) via the [`@socialgouv/matomo-next`](https://github.com/SocialGouv/matomo-next) package.
+We implemented Matomo using the [JavaScript tracking client](https://developer.matomo.org/guides/tracking-javascript-guide), loaded by `src/components/Matomo.tsx` with the helpers in `src/lib/utils/matomo.ts`.
 
 ## What to measure?
 

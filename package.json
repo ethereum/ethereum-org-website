@@ -83,7 +83,6 @@
     "@radix-ui/react-tooltip": "^1.2.8",
     "@rainbow-me/rainbowkit": "^2.2.3",
     "@sentry/nextjs": "^10.75.2",
-    "@socialgouv/matomo-next": "^1.8.0",
     "@tailwindcss/postcss": "^4.2.2",
     "@tanstack/react-query": "^5.66.7",
     "@tanstack/react-virtual": "^3.13.12",

@@ -1,9 +1,9 @@
 "use client"
 
 import { useEffect } from "react"
-import { push } from "@socialgouv/matomo-next"
 
 import { IS_PREVIEW_DEPLOY, IS_PROD } from "@/lib/utils/env"
+import { push } from "@/lib/utils/matomo"
 
 import { ABTestAssignment } from "@/lib/ab-testing/types"
 

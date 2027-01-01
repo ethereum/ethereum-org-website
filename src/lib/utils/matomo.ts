@@ -1,5 +1,3 @@
-import { push } from "@socialgouv/matomo-next"
-
 import type { MatomoEventOptions } from "@/lib/types"
 
 import { IS_PROD } from "./env"
@@ -26,6 +24,36 @@ export const clearMatomoOptOutCache = () => {
 /** False when events would be dropped: dev builds, Do Not Track, or opt-out */
 export const isTrackingEnabled = (): boolean =>
   IS_PROD && navigator.doNotTrack !== "1" && !isOptedOut()
+
+export const push = (args: unknown[]): void => {
+  window._paq ??= []
+  window._paq.push(args)
+}
+
+type InitOptions = {
+  url: string
+  siteId: string
+  onInitialization: () => void
+}
+
+export const init = ({ url, siteId, onInitialization }: InitOptions): void => {
+  if (!url) {
+    console.warn("Matomo disabled, please provide matomo url")
+    return
+  }
+
+  onInitialization()
+  push(["trackPageView"])
+  push(["enableLinkTracking"])
+  push(["setTrackerUrl", `${url}/matomo.php`])
+  push(["setSiteId", siteId])
+
+  const script = document.createElement("script")
+  script.async = true
+  script.src = `${url}/matomo.js`
+  const firstScript = document.getElementsByTagName("script")[0]
+  firstScript.parentNode?.insertBefore(script, firstScript)
+}
 
 const scheduleIdleCallback =
   typeof window !== "undefined" &&
