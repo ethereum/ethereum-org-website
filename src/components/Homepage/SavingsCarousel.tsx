@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { motion, useAnimationControls } from "motion/react"
+import { useState } from "react"
+import { motion } from "motion/react"
 import { useLocale, useTranslations } from "next-intl"
 import type { Swiper as SwiperType } from "swiper"
 import { SwiperSlide } from "swiper/react"
@@ -174,7 +174,7 @@ type SavingsCarouselProps = {
 type ComparisonCardProps = {
   item: ComparisonItem
   variant: "default" | "primary"
-  controls: ReturnType<typeof useAnimationControls>
+  isActive: boolean
   initial: { opacity: number; x?: number; y: number }
   transition: { duration: number; delay: number; ease: "easeOut" }
   className?: string
@@ -183,7 +183,7 @@ type ComparisonCardProps = {
 const ComparisonCard = ({
   item,
   variant,
-  controls,
+  isActive,
   initial,
   transition,
   className,
@@ -193,7 +193,16 @@ const ComparisonCard = ({
   return (
     <motion.div
       initial={initial}
-      animate={controls}
+      animate={
+        isActive
+          ? { opacity: 1, x: 0, y: 0 }
+          : {
+              opacity: 0,
+              x: isPrimary ? -30 : -20,
+              y: isPrimary ? 15 : 10,
+              transition: { duration: 0 },
+            }
+      }
       transition={transition}
       className={className}
     >
@@ -236,20 +245,6 @@ const SlideContent = ({
   eventCategory,
 }: SlideContentProps) => {
   const comparison = slide.comparison
-  const traditionalControls = useAnimationControls()
-  const ethereumControls = useAnimationControls()
-
-  useEffect(() => {
-    if (isActive) {
-      // Mobile: animate Y only; Desktop: animate X and Y
-      traditionalControls.start({ opacity: 1, x: 0, y: 0 })
-      ethereumControls.start({ opacity: 1, x: 0, y: 0 })
-    } else {
-      // Desktop uses x offset, mobile doesn't (hidden via CSS anyway)
-      traditionalControls.set({ opacity: 0, x: -20, y: 10 })
-      ethereumControls.set({ opacity: 0, x: -30, y: 15 })
-    }
-  }, [isActive, traditionalControls, ethereumControls])
 
   return (
     <div className="flex w-full flex-col gap-8 md:flex-row md:items-center md:justify-between md:gap-16">
@@ -284,14 +279,14 @@ const SlideContent = ({
           <ComparisonCard
             item={comparison.traditional}
             variant="default"
-            controls={traditionalControls}
+            isActive={isActive}
             initial={{ opacity: 0, y: 10 }}
             transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
           />
           <ComparisonCard
             item={comparison.ethereum}
             variant="primary"
-            controls={ethereumControls}
+            isActive={isActive}
             initial={{ opacity: 0, y: 15 }}
             transition={{ duration: 0.5, delay: 0.35, ease: "easeOut" }}
           />
@@ -325,7 +320,7 @@ const SlideContent = ({
             <ComparisonCard
               item={comparison.traditional}
               variant="default"
-              controls={traditionalControls}
+              isActive={isActive}
               initial={{ opacity: 0, x: -20, y: 10 }}
               transition={{ duration: 0.5, delay: 0.3, ease: "easeOut" }}
               className="ms-4 w-[357px]"
@@ -333,7 +328,7 @@ const SlideContent = ({
             <ComparisonCard
               item={comparison.ethereum}
               variant="primary"
-              controls={ethereumControls}
+              isActive={isActive}
               initial={{ opacity: 0, x: -30, y: 15 }}
               transition={{ duration: 0.6, delay: 0.45, ease: "easeOut" }}
               className="w-[339px]"

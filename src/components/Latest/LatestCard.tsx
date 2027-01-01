@@ -1,4 +1,7 @@
+import { useLocale, useTranslations } from "next-intl"
 import type { ReactNode } from "react"
+
+import type { LatestArticle } from "@/lib/types"
 
 import { Image } from "@/components/Image"
 import { ImageWithFallback } from "@/components/Image/ImageWithFallback"
@@ -11,7 +14,10 @@ import {
   type CardProps,
   CardTitle,
 } from "@/components/ui/card"
-import { Tag } from "@/components/ui/tag"
+import { Tag, TagsInlineText } from "@/components/ui/tag"
+
+import { formatDate } from "@/lib/utils/date"
+import { getArticleByline } from "@/lib/utils/latestByline"
 
 import fallbackThumbnail from "@/public/images/eth-glyph-thumbnail.png"
 
@@ -90,5 +96,47 @@ const LatestCard = ({
     </CardContent>
   </Card>
 )
+
+/** `LatestCard` filled from a merged-stream article. */
+export const ArticleCard = ({
+  article,
+  eventCategory,
+}: {
+  article: LatestArticle
+  eventCategory: string
+}) => {
+  const t = useTranslations("page-latest")
+  const locale = useLocale()
+
+  return (
+    <LatestCard
+      href={article.href}
+      title={article.title}
+      image={article.image}
+      byline={getArticleByline(article)}
+      description={article.description}
+      tags={article.tags}
+      meta={
+        <TagsInlineText
+          variant="light"
+          className="uppercase"
+          list={[
+            article.date
+              ? formatDate(article.date, locale, { month: "short" })
+              : undefined,
+            article.timeToRead
+              ? t("page-latest-minute-read", { minutes: article.timeToRead })
+              : undefined,
+          ]}
+        />
+      }
+      customEventOptions={{
+        eventCategory,
+        eventAction: "click",
+        eventName: article.title,
+      }}
+    />
+  )
+}
 
 export default LatestCard

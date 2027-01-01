@@ -199,7 +199,6 @@
     "storybook-next-intl": "10.1.1",
     "tailwindcss": "^4.2.2",
     "trigger.dev": "4.3.3",
-    "tsconfig-paths-webpack-plugin": "4.1.0",
     "tsx": "^4.20.6",
     "typescript": "^5.5.2",
     "unified": "^10.0.0",

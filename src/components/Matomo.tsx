@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef } from "react"
 import { usePathname } from "next/navigation"
 import { init, push } from "@socialgouv/matomo-next"
 
@@ -16,7 +16,7 @@ let matomoInitialized = false
 export default function Matomo() {
   const pathname = usePathname()
 
-  const [previousPath, setPreviousPath] = useState("")
+  const previousPath = useRef("")
 
   useEffect(() => {
     if (!matomoInitialized && !isOptedOut()) {
@@ -52,28 +52,20 @@ export default function Matomo() {
       return
     }
 
-    if (!previousPath) {
-      return setPreviousPath(pathname)
-    }
+    const referrer = previousPath.current
+    previousPath.current = pathname
+    // Equal when Strict Mode runs the effect twice
+    if (!referrer || referrer === pathname || isOptedOut()) return
 
-    if (isOptedOut()) return setPreviousPath(pathname)
-
-    push(["setReferrerUrl", previousPath])
+    push(["setReferrerUrl", referrer])
     push(["setCustomUrl", pathname])
     push(["deleteCustomVariables", "page"])
-    setPreviousPath(pathname)
     // In order to ensure that the page title had been updated,
     // we delayed pushing the tracking to the next tick.
     setTimeout(() => {
       push(["setDocumentTitle", document.title])
       push(["trackPageView"])
     })
-    /**
-     * This is because we don't want to track previousPath
-     * could be a if (previousPath === pathname) return; instead
-     * But be sure to not send the tracking twice
-     */
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname])
 
   return <></>

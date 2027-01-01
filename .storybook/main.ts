@@ -1,6 +1,5 @@
 import path from "path"
 
-import TsconfigPathsPlugin from "tsconfig-paths-webpack-plugin"
 import type { StorybookConfig } from "@storybook/nextjs"
 
 /**
@@ -48,16 +47,8 @@ const config: StorybookConfig = {
     config.module.rules = config.module.rules || []
 
     if (config.resolve) {
-      config.resolve.plugins = [
-        ...(config.resolve.plugins || []),
-        new TsconfigPathsPlugin({
-          extensions: config.resolve.extensions,
-        }),
-      ]
-
       config.resolve.alias = {
         ...config.resolve.alias,
-        "@/storybook/*": path.resolve(process.cwd(), ".storybook"),
         // Async server components render in the browser here, where the real
         // helpers throw. See the shim's header for why this is a swap, not a
         // fake. `$` keeps it an exact-request match.

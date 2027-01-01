@@ -40,119 +40,77 @@ const EnergyConsumptionChart = () => {
   const isClient = useIsClient()
   const isRtl = isLangRightToLeft(locale as Lang)
 
+  const rows = {
+    dataCenters: {
+      name: t("energy-consumption-chart-global-data-centers-label"),
+      amount: 190,
+      color: "#FF0000",
+    },
+    btcPow: {
+      name: t("energy-consumption-chart-btc-pow-label"),
+      amount: 149,
+      color: "#D7B14A",
+    },
+    goldMining: {
+      name: t("energy-consumption-gold-mining-cbeci-label"),
+      amount: 131,
+      color: "#D7B14A",
+    },
+    gaming: {
+      name: t("energy-consumption-chart-gaming-us-label"),
+      amount: 34,
+      color: "#71BB8A",
+    },
+    ethPow: {
+      name: t("energy-consumption-chart-eth-pow-label"),
+      amount: 21,
+      color: "#C1B6F5",
+    },
+    google: {
+      name: "Google",
+      amount: 19,
+      color: "#E50914",
+    },
+    netflix: {
+      name: t("energy-consumption-chart-netflix-label"),
+      amount: 0.457,
+      color: "#E50914",
+    },
+    paypal: {
+      name: t("energy-consumption-chart-paypal-label"),
+      amount: 0.26,
+      color: "#C1B6F5",
+    },
+    airbnb: {
+      name: t("energy-consumption-chart-airbnb-label"),
+      amount: 0.02,
+      color: "#E50914",
+    },
+    ethPos: {
+      name: t("energy-consumption-chart-eth-pos-label"),
+      amount: 0.0026,
+      color: "#C1B6F5",
+    },
+  }
+
   // chart rawData, according to different breakpoints
   let rawData = useBreakpointValue({
     base: [
-      {
-        name: t("energy-consumption-chart-global-data-centers-label"),
-        amount: 190,
-        color: "#FF0000",
-      },
-      {
-        name: t("energy-consumption-chart-btc-pow-label"),
-        amount: 149,
-        color: "#F2A900",
-      },
-      {
-        name: t("energy-consumption-chart-gaming-us-label"),
-        amount: 34,
-        color: "#71BB8A",
-      },
-      {
-        name: t("energy-consumption-chart-eth-pow-label"),
-        amount: 21,
-        color: "#C1B6F5",
-      },
-      {
-        name: t("energy-consumption-chart-eth-pos-label"),
-        amount: 0.0026,
-        color: "#C1B6F5",
-      },
+      rows.dataCenters,
+      { ...rows.btcPow, color: "#F2A900" },
+      rows.gaming,
+      rows.ethPow,
+      rows.ethPos,
     ],
     sm: [
-      {
-        name: t("energy-consumption-chart-global-data-centers-label"),
-        amount: 190,
-        color: "#FF0000",
-      },
-      {
-        name: t("energy-consumption-chart-btc-pow-label"),
-        amount: 149,
-        color: "#D7B14A",
-      },
-      {
-        name: t("energy-consumption-gold-mining-cbeci-label"),
-        amount: 131,
-        color: "#F2A900",
-      },
-      {
-        name: t("energy-consumption-chart-eth-pow-label"),
-        amount: 21,
-        color: "#C1B6F5",
-      },
-      {
-        name: t("energy-consumption-chart-netflix-label"),
-        amount: 0.457,
-        color: "#E50914",
-      },
-      {
-        name: t("energy-consumption-chart-eth-pos-label"),
-        amount: 0.0026,
-        color: "#C1B6F5",
-      },
+      rows.dataCenters,
+      rows.btcPow,
+      { ...rows.goldMining, color: "#F2A900" },
+      rows.ethPow,
+      rows.netflix,
+      rows.ethPos,
     ],
-    md: [
-      {
-        name: t("energy-consumption-chart-global-data-centers-label"),
-        amount: 190,
-        color: "#FF0000",
-      },
-      {
-        name: t("energy-consumption-chart-btc-pow-label"),
-        amount: 149,
-        color: "#D7B14A",
-      },
-      {
-        name: t("energy-consumption-gold-mining-cbeci-label"),
-        amount: 131,
-        color: "#D7B14A",
-      },
-      {
-        name: t("energy-consumption-chart-gaming-us-label"),
-        amount: 34,
-        color: "#71BB8A",
-      },
-      {
-        name: t("energy-consumption-chart-eth-pow-label"),
-        amount: 21,
-        color: "#C1B6F5",
-      },
-      {
-        name: "Google",
-        amount: 19,
-        color: "#E50914",
-      },
-      {
-        name: t("energy-consumption-chart-netflix-label"),
-        amount: 0.457,
-        color: "#E50914",
-      },
-      {
-        name: t("energy-consumption-chart-paypal-label"),
-        amount: 0.26,
-        color: "#C1B6F5",
-      },
-      {
-        name: t("energy-consumption-chart-airbnb-label"),
-        amount: 0.02,
-        color: "#E50914",
-      },
-      {
-        name: t("energy-consumption-chart-eth-pos-label"),
-        amount: 0.0026,
-        color: "#C1B6F5",
-      },
-    ],
+    md: Object.values(rows),
   })
 
   // reverse data if RTL

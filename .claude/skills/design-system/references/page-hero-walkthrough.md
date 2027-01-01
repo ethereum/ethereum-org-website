@@ -16,7 +16,7 @@ If none of these fit, **stop and ask**. Don't invent a new hero. Always import `
 
 ## Step 2: Compose
 
-Prop order convention (include only what's present, matching the component's argument order): `breadcrumbs`, `eyebrow`, `heroImg` **or** `heroComponent`, `title`, `description`, `buttons`, `blurDataURL`, `variant`, `className`.
+Prop order convention (include only what's present, matching the component's argument order): `breadcrumbs`, `eyebrow`, `heroImg` **or** `heroComponent`, `title`, `description`, `buttons`, `variant`, `className`.
 
 ### `PageHero` with breadcrumbs (most common)
 
