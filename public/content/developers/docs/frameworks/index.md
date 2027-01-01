@@ -133,7 +133,7 @@ Before diving into frameworks, we recommend you first read through our introduct
 
 **Wake -** **_All-in-one Python framework for contracts testing, fuzzing, deployment, vulnerability scanning and code navigation._**
 
-- [Homepage](https://getwake.io/)
+- [Homepage](https://ackee.xyz/wake/docs/latest/)
 - [Documentation](https://ackeeblockchain.com/wake/docs/latest/)
 - [GitHub](https://github.com/Ackee-Blockchain/wake)
 - [VS Code Extension](https://marketplace.visualstudio.com/items?itemName=AckeeBlockchain.tools-for-solidity)
