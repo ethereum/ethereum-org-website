@@ -20,9 +20,6 @@ export const isExternal = (href: string): boolean =>
   href.includes("ipfs://") ||
   isDiscordInvite(href)
 
-export const isGlossary = (href: string): boolean =>
-  href.includes("glossary") && href.includes("#")
-
 export const isPdf = (href: string): boolean => /\.pdf(?:$|\?)/i.test(href)
 
 export const isFile = (href: string): boolean => extname(href).length > 0
@@ -42,15 +39,8 @@ export const cleanPath = (path: string): string => path.replace(/[$#].+$/, "")
  * External data sources (translations, event feeds) sometimes emit insecure
  * ethereum.org URLs that trip SEO crawlers with a mixed-protocol warning.
  */
-export const normalizeHref = (href: string): string => {
-  if (
-    href.startsWith("http://") &&
-    /^http:\/\/([^/]*\.)?ethereum\.org(\/|$)/.test(href)
-  ) {
-    return href.replace(/^http:\/\//, "https://")
-  }
-  return href
-}
+export const normalizeHref = (href: string): string =>
+  href.replace(/^http:(?=\/\/([^/]*\.)?ethereum\.org(\/|$))/, "https:")
 
 export const isHrefActive = (
   href: string,
@@ -104,23 +94,21 @@ export const getFirstSegment = (pathname: string): string => {
 /**
  * Converts a string to a URL-friendly slug
  * @param text - The text to convert (e.g., "Governance/DAO", "Bridge Aave 1", "Hello world")
- * @param options.unicode - Keep non-Latin letters and skip URI encoding, for
- * element ids built from translated text (e.g., "我如何赚取奖励？" -> "我如何赚取奖励")
+ * @param options.unicode - Keep non-Latin letters, for element ids built
+ * from translated text (e.g., "我如何赚取奖励？" -> "我如何赚取奖励")
  * @returns URL slug (e.g., "governance-dao", "bridge-aave-1", "hello-world")
  */
 export const slugify = (
   text: string,
   { unicode }: { unicode?: boolean } = {}
-): string => {
-  const slug = text
+): string =>
+  text
     .toLowerCase()
     .trim()
     .replace(unicode ? /[^\p{L}\p{M}\p{N}\s-]/gu : /[^a-z0-9\s-]/g, "") // Remove special characters except spaces and hyphens
     .replace(/\s+/g, "-") // Replace spaces with hyphens
     .replace(/-+/g, "-") // Replace multiple hyphens with single hyphen
     .replace(/^-|-$/g, "") // Remove leading/trailing hyphens
-  return unicode ? slug : encodeURIComponent(slug)
-}
 
 /**
  * Converts an internal locale code to a valid BCP 47 language tag.

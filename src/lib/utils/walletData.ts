@@ -1,9 +1,8 @@
-import { union } from "lodash"
-
 import type {
   CatalogItemLink,
   ChainName,
   NonEVMChainName,
+  TranslateFn,
   Wallet,
   WalletData,
 } from "@/lib/types"
@@ -14,7 +13,6 @@ import { getLanguageCodeName, safeLocale } from "@/lib/utils/intl"
 import { stripMarkdown } from "@/lib/utils/md"
 import { numberFormat } from "@/lib/utils/numbers"
 import { seededShuffle } from "@/lib/utils/random"
-import { capitalize } from "@/lib/utils/string"
 import { slugify, toCatalogItemLink } from "@/lib/utils/url"
 import {
   formatWalletFees,
@@ -35,14 +33,6 @@ import {
 } from "@/data/wallets/features"
 import { WALLET_PERSONAS, type WalletPersonaId } from "@/data/wallets/personas"
 import walletsData from "@/data/wallets/wallet-data"
-
-export {
-  isWalletPersonaId,
-  PERSONA_TITLE_KEYS,
-  WALLET_PERSONA_IDS,
-  WALLET_PERSONAS,
-  type WalletPersonaId,
-} from "@/data/wallets/personas"
 
 /** For JSON-LD `operatingSystem`. */
 export function getWalletPlatforms(wallet: WalletData): string[] {
@@ -91,13 +81,6 @@ export function getWalletNetworks(wallets: WalletData[]): WalletNetwork[] {
     .sort((a, b) => b.count - a.count || a.id.localeCompare(b.id))
 }
 
-export function getWalletLanguageCodes(wallets: WalletData[]): string[] {
-  return wallets.reduce(
-    (acc, wallet) => union(acc, wallet.languages_supported),
-    [] as string[]
-  )
-}
-
 export type WalletLanguageOption = {
   code: string
   name: string
@@ -109,10 +92,10 @@ export function getWalletLanguageOptions(
   wallets: WalletData[],
   locale: string
 ): WalletLanguageOption[] {
-  return getWalletLanguageCodes(wallets)
+  return [...new Set(wallets.flatMap((w) => w.languages_supported))]
     .map((code) => ({
       code,
-      name: capitalize(getLanguageCodeName(code, locale) ?? code),
+      name: getLanguageCodeName(code, locale),
       count: wallets.filter((wallet) =>
         (wallet.languages_supported as string[]).includes(code)
       ).length,
@@ -163,7 +146,7 @@ export type CatalogWalletCard = Pick<
 export const toCatalogCard = (
   wallet: CatalogWallet,
   // Fees are formatted here so the ~20 fee intl keys never reach the client.
-  intl: { t: WalletTranslator; locale: string }
+  intl: { t: TranslateFn; locale: string }
 ): CatalogWalletCard => ({
   slug: wallet.slug,
   name: wallet.name,
@@ -198,11 +181,6 @@ export const toCatalogCard = (
   }),
 })
 
-type WalletTranslator = (
-  key: string,
-  values?: Record<string, string | number>
-) => string
-
 /** Translator bound to `page-wallet-descriptions`. */
 export type WalletDescriptions = {
   has: (key: string) => boolean
@@ -225,7 +203,7 @@ export const getWalletSocialLinks = (wallet: WalletData): CatalogItemLink[] =>
  */
 export function buildWalletMetaDescription(
   wallet: CatalogWallet,
-  t: WalletTranslator,
+  t: TranslateFn,
   locale: string
 ): string | undefined {
   const devices = getDeviceLabels(wallet.devices, buildDeviceLabels(t))

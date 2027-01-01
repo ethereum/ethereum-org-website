@@ -1,28 +1,10 @@
-type HashOptions = {
-  algorithm?: AlgorithmIdentifier
-  length?: number
-}
-
-/**
- * Calculates the hash value of a given buffer using the specified algorithm.
- * Defaults to using SHA-256. Length option can be used to truncate the result.
- * @param buffer - The buffer to calculate the hash from.
- * @param options - The options for the hash calculation (e.g., algorithm, length).
- * @returns A promise that resolves to the hash value as a string.
- */
+/** Short fingerprint of a buffer: the last 8 hex characters of its SHA-1. */
 export const getHashFromBuffer = async (
-  buffer: BufferSource,
-  options?: HashOptions
+  buffer: BufferSource
 ): Promise<string> => {
-  const hashBuffer = await crypto.subtle.digest(
-    options?.algorithm || "SHA-256",
-    buffer
-  )
-  const hashArray = Array.from(new Uint8Array(hashBuffer))
-  const hashString = hashArray
+  const hashBuffer = await crypto.subtle.digest("SHA-1", buffer)
+  return Array.from(new Uint8Array(hashBuffer))
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("")
-  return options?.length
-    ? hashString.slice(-Math.abs(options.length))
-    : hashString
+    .slice(-8)
 }

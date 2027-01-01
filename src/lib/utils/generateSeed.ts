@@ -2051,30 +2051,23 @@ export const WORDLISTS = {
   ],
 } as const
 
-export const generateSeedWithoutChecksum = (
-  length: number = 12,
-  characterLimit: number = 5
-): Array<string> => {
-  const lang = "en" as const
-  const words = WORDLISTS[lang].filter((word) => word.length <= characterLimit)
-  return Array(length)
-    .fill(0)
-    .map(() => words[Math.floor(Math.random() * words.length)])
-}
+const NON_BIP39_WORDS = [
+  "fake",
+  "none",
+  "nope",
+  "back",
+  "stop",
+  "halt",
+  "cease",
+]
 
-const NON_BIP39_WORDS = {
-  en: ["fake", "none", "nope", "back", "stop", "halt", "cease"],
-}
+const pickWord = (words: string[]) =>
+  words[Math.floor(Math.random() * words.length)]
 
-export const generateInvalidSafeSeed = (
-  length: number = 12,
-  characterLimit: number = 5
-): Array<string> => {
-  const lang = "en" as const
-  const unsafeSeed = generateSeedWithoutChecksum(length, characterLimit)
-  const trimmedSeed = unsafeSeed.slice(0, unsafeSeed.length - 1)
-  const words = NON_BIP39_WORDS[lang]
-  const randomSafeWord = words[Math.floor(Math.random() * words.length)]
-  trimmedSeed.push(randomSafeWord)
-  return trimmedSeed
+export const generateInvalidSafeSeed = (): Array<string> => {
+  const words = WORDLISTS.en.filter((word) => word.length <= 5)
+  return [
+    ...Array.from({ length: 11 }, () => pickWord(words)),
+    pickWord(NON_BIP39_WORDS),
+  ]
 }

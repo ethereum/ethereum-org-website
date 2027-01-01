@@ -12,10 +12,13 @@ import {
   getCatalogWallets,
   getLastUpdatedDisplay,
   getWalletsByPersona,
+} from "@/lib/utils/walletData"
+
+import {
   isWalletPersonaId,
   WALLET_PERSONA_IDS,
   WALLET_PERSONAS,
-} from "@/lib/utils/walletData"
+} from "@/data/wallets/personas"
 
 import WalletsPageBody from "../../_components/WalletsPageBody"
 

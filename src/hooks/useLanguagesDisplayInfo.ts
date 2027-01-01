@@ -5,14 +5,9 @@ import { useLocale, useTranslations } from "next-intl"
 
 import type { Lang, LocaleDisplayInfo } from "@/lib/types"
 
-import { filterRealLocales } from "@/lib/utils/translations"
-
 import { LOCALES_CODES } from "@/lib/constants"
 
 import { localeToDisplayInfo } from "@/lib/nav/localeToDisplayInfo"
-
-// Pre-filtered locales
-const FILTERED_LOCALES = filterRealLocales(LOCALES_CODES)
 
 /**
  * Client-side hook to generate language display information
@@ -25,9 +20,7 @@ export const useLanguagesDisplayInfo = (): LocaleDisplayInfo[] => {
   const t = useTranslations("common")
 
   return useMemo(() => {
-    if (!FILTERED_LOCALES?.length) return []
-
-    return (FILTERED_LOCALES as Lang[]).map((localeOption) => {
+    return (LOCALES_CODES as Lang[]).map((localeOption) => {
       return localeToDisplayInfo(localeOption, locale as Lang, t)
     })
   }, [locale, t])

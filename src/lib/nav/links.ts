@@ -4,7 +4,6 @@ import type { Lang, LocaleDisplayInfo } from "@/lib/types"
 
 import type { NavSections } from "@/components/Nav/types"
 
-import { filterRealLocales } from "@/lib/utils/translations"
 import { isUpgradeShipped } from "@/lib/utils/upgrades"
 
 import { upgrades } from "@/data/upgrades"
@@ -13,9 +12,6 @@ import { LOCALES_CODES } from "@/lib/constants"
 
 import { buildNavigation, NAV_UPGRADES } from "@/lib/nav/buildNavigation"
 import { localeToDisplayInfo } from "@/lib/nav/localeToDisplayInfo"
-
-// Pre-filtered locales for server use
-const FILTERED_LOCALES = filterRealLocales(LOCALES_CODES)
 
 /**
  * Server-side function to generate language display information
@@ -27,10 +23,7 @@ export const getLanguagesDisplayInfo = async (): Promise<
   const locale = await getLocale()
   const t = await getTranslations("common")
 
-  // Early return if no locales
-  if (!FILTERED_LOCALES?.length) return []
-
-  return (FILTERED_LOCALES as Lang[]).map((localeOption) => {
+  return (LOCALES_CODES as Lang[]).map((localeOption) => {
     return localeToDisplayInfo(localeOption, locale as Lang, t)
   })
 }

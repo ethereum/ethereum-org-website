@@ -42,12 +42,9 @@ export function toIsoDuration(duration: string): string {
 
 type DurationUnit = "y" | "mo" | "w" | "d" | "h" | "m" | "s" | "ms"
 
-export type DurationFormatOptions = {
+type DurationFormatOptions = {
   units?: DurationUnit[]
   round?: boolean
-  largest?: number
-  delimiter?: string
-  spacer?: string
 }
 
 // humanize-duration names some languages differently than our locale codes

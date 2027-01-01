@@ -1,54 +1,24 @@
 import type { MaturityLevel } from "@/lib/types"
 
-const getMaturityPoints = (l2beatData) => {
+const RISK_POINTS: Record<string, Record<string, number>> = {
+  "Sequencer Failure": { good: 1, warning: 0.5 },
+  "State Validation": { good: 1, warning: 0.5 },
+  "Data Availability": { good: 1 },
+  "Exit Window": { good: 1, warning: 0.5 },
+  "Proposer Failure": { good: 1, warning: 0.5 },
+}
+
+const getMaturityPoints = (l2beatData): number => {
   if (!l2beatData?.risks) return 0
 
-  const data = l2beatData.risks.reduce((acc, curr) => {
-    return {
-      ...acc,
-      [curr.name]: curr.sentiment,
-    }
-  }, {})
+  const sentiments = Object.fromEntries(
+    l2beatData.risks.map(({ name, sentiment }) => [name, sentiment])
+  )
 
-  let maturityPoints = 0
-
-  if (data["Sequencer Failure"] === "good") {
-    maturityPoints += 1
-  }
-
-  if (data["Sequencer Failure"] === "warning") {
-    maturityPoints += 0.5
-  }
-
-  if (data["State Validation"] === "good") {
-    maturityPoints += 1
-  }
-
-  if (data["State Validation"] === "warning") {
-    maturityPoints += 0.5
-  }
-
-  if (data["Data Availability"] === "good") {
-    maturityPoints += 1
-  }
-
-  if (data["Exit Window"] === "good") {
-    maturityPoints += 1
-  }
-
-  if (data["Exit Window"] === "warning") {
-    maturityPoints += 0.5
-  }
-
-  if (data["Proposer Failure"] === "good") {
-    maturityPoints += 1
-  }
-
-  if (data["Proposer Failure"] === "warning") {
-    maturityPoints += 0.5
-  }
-
-  return maturityPoints
+  return Object.entries(RISK_POINTS).reduce(
+    (total, [name, points]) => total + (points[sentiments[name]] ?? 0),
+    0
+  )
 }
 
 export const networkMaturity = (l2beatData): MaturityLevel => {

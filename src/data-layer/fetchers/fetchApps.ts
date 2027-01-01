@@ -52,19 +52,6 @@ export async function fetchApps(): Promise<Record<string, AppData[]>> {
 
   console.log(`Found ${appCategorySheetNames.length} app category sheets`)
 
-  const appsOfTheWeek = await fetchRetry(
-    `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/App%20of%20the%20day!A2:C?majorDimension=ROWS`,
-    { headers }
-  )
-
-  if (!appsOfTheWeek.ok) {
-    console.warn(
-      `Failed to fetch from sheet Apps of the day: ${appsOfTheWeek.status} ${appsOfTheWeek.statusText}`
-    )
-  }
-
-  const appsOfTheWeekData = await appsOfTheWeek.json()
-
   const result: Record<string, AppData[]> = {}
 
   // Fetch and process data from each sheet
@@ -124,7 +111,6 @@ export async function fetchApps(): Promise<Record<string, AppData[]>> {
           lastUpdated: row[23] || "",
           ready: row[24]?.toLowerCase(),
           devconnect: row[25]?.toLowerCase(),
-          ...parseAppOfTheWeekDate(row[0], appsOfTheWeekData),
         }
 
         return appData as unknown as AppData
@@ -202,17 +188,4 @@ function parseCommaSeparated(value: string): string[] {
     .split(",")
     .map((item) => item.trim())
     .filter(Boolean)
-}
-
-const parseAppOfTheWeekDate = (
-  appName: string,
-  appsOfTheWeekData: { values: Array<[string, string, string]> }
-): { appOfTheWeekStartDate: Date | null; appOfTheWeekEndDate: Date | null } => {
-  const appOfTheWeek = appsOfTheWeekData.values.find(
-    (app: [string, string, string]) => app[0] === appName
-  )
-  return {
-    appOfTheWeekStartDate: appOfTheWeek ? new Date(appOfTheWeek[1]) : null,
-    appOfTheWeekEndDate: appOfTheWeek ? new Date(appOfTheWeek[2]) : null,
-  }
 }
