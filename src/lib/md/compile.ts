@@ -7,8 +7,9 @@ import { getPlaiceholder } from "plaiceholder"
 import remarkSlug from "rehype-slug"
 import remarkGfm from "remark-gfm"
 import remarkHeadingId from "remark-heading-id"
+import { parse } from "yaml"
 
-import { Frontmatter, Layout, TocNodeType } from "../types"
+import { Frontmatter, TocNodeType } from "../types"
 
 import { escapeHeadingIds } from "@/lib/md/escapeHeadingIds"
 import rehypeImg from "@/lib/md/rehypeImg"
@@ -84,14 +85,9 @@ export const compile = async ({
   }
 }
 
-export const extractLayoutFromMarkdown = async (
-  markdown: string
-): Promise<Layout | undefined> => {
-  const source = escapeHeadingIds(markdown)
-
-  const { frontmatter } = await compileMDX<Frontmatter>({
-    source,
-    options: { parseFrontmatter: true },
-  })
-  return frontmatter.template
+// Same block and YAML parser as compileMDX. gray-matter's differ: it turns dates
+// into Date objects and keeps a stray "\r" in files with Windows line endings.
+export const parseFrontmatter = (markdown: string) => {
+  const block = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1]
+  return (parse(block ?? "") ?? {}) as Frontmatter
 }

@@ -9,7 +9,7 @@ import { getLocaleTimestamp } from "@/lib/utils/time"
 
 import { getLayoutFromSlug } from "../utils/layout"
 
-import { compile, extractLayoutFromMarkdown } from "./compile"
+import { compile, parseFrontmatter } from "./compile"
 import { importMd } from "./import"
 
 interface GetPageDataParams {
@@ -44,7 +44,7 @@ export async function getPageData({
   // Determine layout first to finalize list of components
   const layout =
     layoutFromProps ||
-    (await extractLayoutFromMarkdown(markdown)) ||
+    parseFrontmatter(markdown).template ||
     getLayoutFromSlug(slug)
 
   const components: MDXRemoteProps["components"] = {

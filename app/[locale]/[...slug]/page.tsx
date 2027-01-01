@@ -21,12 +21,25 @@ import { componentsMapping, layoutMapping, TopicLayout } from "@/layouts"
 import { getPageData } from "@/lib/md/data"
 import { getMdMetadata } from "@/lib/md/metadata"
 
+let cachedValidPaths: SlugPageParams[] | undefined
+
+// In production the files can't change, so walk the content tree once per
+// process. An empty list may be a failed read, so it is not kept.
+const getValidPaths = async () => {
+  if (cachedValidPaths) return cachedValidPaths
+  const validPaths = (await generateStaticParams()) as SlugPageParams[]
+  if (process.env.NODE_ENV === "production" && validPaths.length) {
+    cachedValidPaths = validPaths
+  }
+  return validPaths
+}
+
 export default async function Page(props: { params: Promise<SlugPageParams> }) {
   const params = await props.params
   const { locale, slug: slugArray } = params
 
   // Check if this specific path is in our valid paths
-  const validPaths = (await generateStaticParams()) as SlugPageParams[]
+  const validPaths = await getValidPaths()
   const isValidPath = checkPathValidity(validPaths, params)
 
   if (!isValidPath) notFound()
