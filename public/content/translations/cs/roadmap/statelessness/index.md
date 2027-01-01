@@ -76,7 +76,7 @@ Bezstavovost spoléhá na to, že tvůrci bloků udržují kopii úplných dat s
 
 Navrhovatelé bloků používají data stavu k vytvoření „svědků“ – minimální sady dat, která dokazuje hodnoty stavu, jež jsou měněny transakcemi v bloku. Ostatní validátoři neuchovávají stav, ukládají pouze kořen stavu (hash celého stavu). Přijmou blok a svědka a použijí je k aktualizaci svého kořene stavu. Díky tomu je ověřovací uzel extrémně nenáročný.
 
-Slabá bezstavovost je v pokročilé fázi výzkumu, ale spoléhá na to, že bude implementováno oddělení navrhovatele a tvůrce (PBS) a nový strom stavu, aby bylo možné mezi peery předávat malé svědky. To znamená, že slabá bezstavovost je pravděpodobně ještě několik let vzdálena od nasazení na Ethereum Mainnet.
+Slabá bezstavovost je v pokročilé fázi výzkumu, ale spoléhá na to, že bude implementováno oddělení navrhovatele a tvůrce, zahrnuté v upgradu Glamsterdam jako [ePBS](/roadmap/glamsterdam/#epbs), a nový strom stavu, aby bylo možné mezi peery předávat malé svědky. To znamená, že slabá bezstavovost je pravděpodobně ještě několik let vzdálena od nasazení na Ethereum Mainnet.
 
 [zkEVM pro ověřování L1](/roadmap/zkevm/) je doplňková technologie, která by mohla dále vylepšit bezstavové ověřování. Namísto pouhé kontroly svědků by validátoři mohli ověřit důkaz s nulovou znalostí, že celý blok byl proveden správně – což poskytuje kryptografickou jistotu bez nutnosti opětovného provádění transakcí.
 
