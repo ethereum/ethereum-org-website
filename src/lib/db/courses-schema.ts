@@ -91,6 +91,7 @@ export const courseExamAnswer = pgTable(
     questionId: text("question_id").notNull(),
     optionIds: text("option_ids").array().notNull(),
     correct: boolean("correct").notNull(),
+    // The slot the save used (`answerSlot`), not the time it arrived
     answeredAt: timestamp("answered_at", { withTimezone: true })
       .defaultNow()
       .notNull(),

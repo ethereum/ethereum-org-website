@@ -1,7 +1,8 @@
 /**
  * Course Mastery's daily limit follows the learner's own calendar day, and
- * switching time zones can't stack extra days. Attempts close after a while,
- * answers compare as sets, and the key must grade every question.
+ * switching time zones can't stack extra days. Answers keep to a minimum pace
+ * and compare as sets, attempts close after a while, and the key must grade
+ * every question.
  */
 
 import { expect, test } from "@playwright/test"
@@ -9,9 +10,11 @@ import { expect, test } from "@playwright/test"
 import type { Course } from "../../../src/data/courses"
 import { examKeyCovers } from "../../../src/lib/courses/exam-key"
 import {
+  answerSlot,
   EXAM_ATTEMPT_TTL_MS,
   examAttemptExpired,
   examAttemptsLeft,
+  MIN_ANSWER_MS,
   resumableAttempt,
   samePicks,
 } from "../../../src/lib/courses/rules"
@@ -92,6 +95,38 @@ test.describe("samePicks", () => {
     expect(samePicks(["a"], ["a", "b"])).toBe(false)
     expect(samePicks(["a", "b", "c"], ["a", "b"])).toBe(false)
     expect(samePicks([], ["a"])).toBe(false)
+  })
+})
+
+test.describe("answerSlot", () => {
+  const start = at("2026-11-13T10:00:00Z")
+  const later = (ms: number) => new Date(start.getTime() + ms)
+  /** The last slot used by saves at these times, all of them allowed */
+  const save = (times: number[]) =>
+    times.reduce((previous, ms) => {
+      const { slot, waitMs } = answerSlot(previous, later(ms))
+      expect(waitMs).toBe(0)
+      return slot
+    }, start)
+
+  test("the first save opens a slot after the start, to the millisecond", () => {
+    expect(answerSlot(start, start).waitMs).toBe(MIN_ANSWER_MS)
+    expect(answerSlot(start, later(MIN_ANSWER_MS - 1)).waitMs).toBe(1)
+    expect(answerSlot(start, later(MIN_ANSWER_MS)).waitMs).toBe(0)
+  })
+
+  test("held-up saves catch up at once, never ahead of the pace", () => {
+    const now = 5 * MIN_ANSWER_MS
+    const latest = save([now, now, now, now, now])
+    expect(answerSlot(latest, later(now)).waitMs).toBe(MIN_ANSWER_MS)
+  })
+
+  test("n saves use n slots, whether steady, late or all at the end", () => {
+    const steady = Array.from({ length: 16 }, (_, i) => (i + 1) * MIN_ANSWER_MS)
+    const end = steady[15]
+    const late = steady.map((ms) => Math.min(ms + 10_000, end))
+    for (const times of [steady, late, steady.map(() => end)])
+      expect(save(times)).toEqual(later(end))
   })
 })
 
