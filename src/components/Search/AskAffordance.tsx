@@ -77,13 +77,18 @@ const AskAffordance = () => {
     setActiveSource(null)
   }
 
+  // The panel's targets go with it, or the arrow keys and Enter would still reach them.
+  const dismiss = () => {
+    setTargets([])
+    setActiveSource(null)
+    setAsked("")
+  }
+
   const clear = () => {
     clearTimeout(retryTimer.current)
     setRetryable(false)
     setQuery("")
-    setTargets([])
-    setActiveSource(null)
-    setAsked("")
+    dismiss()
   }
 
   const disabled = !query || (query === asked && !retryable)
@@ -222,7 +227,7 @@ const AskAffordance = () => {
           <AskPanel
             key={`${attempt}:${asked}`}
             query={asked}
-            onDismiss={() => setAsked("")}
+            onDismiss={dismiss}
             onRetryable={handleRetryable}
             onTargets={handleTargets}
             activeTarget={activeSource}

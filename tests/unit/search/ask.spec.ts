@@ -23,6 +23,7 @@ import {
   sectionsFromLlmsText,
   withLeads,
 } from "../../../app/api/ask/grounding"
+import { POST } from "../../../app/api/ask/route"
 
 const record = (url: string, content: string) => ({
   url,
@@ -555,6 +556,31 @@ test.describe("scrubQuery", () => {
     expect(scrubQuery(phrase)).toBe("[redacted seed phrase]")
   })
 
+  test("redacts a recovery phrase pasted as a list", () => {
+    const words =
+      "legal winner thank year wave sausage worth useful legal winner thank yellow".split(
+        " "
+      )
+    const numbered = (separator: string) =>
+      words.map((word, i) => `${i + 1}. ${word}`).join(separator)
+    const redacted = "[redacted seed phrase]"
+    expect(scrubQuery(numbered(" "))).toBe(`1. ${redacted}`)
+    expect(scrubQuery(numbered("\n"))).toBe(`1. ${redacted}`)
+    expect(scrubQuery(words.map((w, i) => `${i + 1}\n${w}`).join("\n"))).toBe(
+      `1\n${redacted}`
+    )
+    expect(scrubQuery(words.join(","))).toBe(redacted)
+    expect(scrubQuery(`is ${words.join(", ")}, scammed?`)).toBe(
+      `is ${redacted}, scammed?`
+    )
+  })
+
+  test("leaves eleven wordlist words alone", () => {
+    const short =
+      "legal,winner,thank,year,wave,sausage,worth,useful,legal,winner,thank"
+    expect(scrubQuery(short)).toBe(short)
+  })
+
   test("leaves a twelve-word question that is not a phrase alone", () => {
     // Matched against the wordlist, so ordinary words at a phrase length survive.
     const question =
@@ -652,5 +678,204 @@ test.describe("sibling site sections", () => {
     expect(
       rankSections(sections, "validators quatum keys", 1, "quantum")[0].url
     ).toBe("https://pq.example/b")
+  })
+})
+
+test.describe("POST /api/ask", () => {
+  const env = { ...process.env }
+  const realFetch = globalThis.fetch
+  const realError = console.error
+  let logged = 0
+
+  test.beforeEach(() => {
+    Object.assign(process.env, {
+      NEXT_PUBLIC_TYPESENSE_HOST: "search.test",
+      TYPESENSE_SEARCH_KEY: "key",
+      INFERENCE_URL: "https://inference.test",
+      INFERENCE_API_KEY: "key",
+      INFERENCE_CHAT_MODEL: "model",
+    })
+    logged = 0
+    console.error = () => {
+      logged += 1
+    }
+  })
+
+  test.afterEach(() => {
+    process.env = { ...env }
+    globalThis.fetch = realFetch
+    console.error = realError
+  })
+
+  const found = (path = "/staking/") =>
+    Response.json({
+      results: [
+        {
+          hits: [
+            {
+              document: {
+                url: `https://ethereum.org${path}`,
+                content: "Staking is depositing ETH.",
+                "hierarchy.lvl0": "Staking",
+              },
+            },
+          ],
+        },
+      ],
+    })
+
+  const none = () => Response.json({ results: [{ hits: [] }] })
+  const down = () => new Response("Unavailable", { status: 503 })
+
+  type SearchParams = { q: string; group_by?: string }
+
+  const ask = (
+    search: (params: SearchParams) => Response,
+    chunks: object[] = [],
+    q = "how does staking work"
+  ) => {
+    globalThis.fetch = async (input, init) =>
+      String(input).startsWith("https://search.test")
+        ? search(JSON.parse(String(init?.body)).searches[0])
+        : new Response(
+            chunks
+              .map(
+                (choice) => `data: ${JSON.stringify({ choices: [choice] })}\n`
+              )
+              .join("")
+          )
+    return POST(
+      new Request("https://ethereum.org/api/ask/", {
+        method: "POST",
+        body: JSON.stringify({ q }),
+      })
+    )
+  }
+
+  const say = (...parts: string[]) =>
+    parts.map((content) => ({ delta: { content } }))
+
+  const read = async (response: Response) => {
+    const events = (await response.text())
+      .trim()
+      .split("\n")
+      .map((line) => JSON.parse(line))
+    return {
+      text: events
+        .filter(({ type }) => type === "token")
+        .map(({ value }) => value)
+        .join(""),
+      last: events[events.length - 1],
+    }
+  }
+
+  test("a failing search backend is an error, not a missing page", async () => {
+    const failures = [
+      () => new Response("Forbidden", { status: 401 }),
+      () => Response.json({ results: [{ code: 404, error: "Not found." }] }),
+    ]
+    for (const failure of failures) {
+      logged = 0
+      expect((await ask(failure)).status).toBe(502)
+      expect(logged).toBeGreaterThan(0)
+    }
+  })
+
+  test("one failed search keeps what the other one found", async () => {
+    const question = "how does staking work"
+    const isAsked = ({ q }: SearchParams) => q === question
+    for (const fails of [
+      isAsked,
+      (params: SearchParams) => !params.group_by && !isAsked(params),
+    ]) {
+      logged = 0
+      const response = await ask(
+        (params) => (fails(params) ? down() : found()),
+        say("Staking is"),
+        question
+      )
+      expect(response.status).toBe(200)
+      expect((await read(response)).last.type).toBe("sources")
+      expect(logged).toBe(1)
+
+      const empty = await ask(
+        (params) => (fails(params) ? down() : none()),
+        [],
+        question
+      )
+      expect(empty.status).toBe(502)
+    }
+  })
+
+  test("one failed search keeps a topic page the other one found", async () => {
+    const question = "is my wallet quantum safe"
+    const path = matchReferral(question)!.ground![0]
+    const isOpening = ({ q }: SearchParams) => q === "*"
+    for (const fails of [
+      isOpening,
+      (params: SearchParams) => !isOpening(params),
+    ]) {
+      const response = await ask(
+        (params) => {
+          if (!params.group_by) return none()
+          return fails(params) ? down() : found(path)
+        },
+        say("Not yet."),
+        question
+      )
+      expect(response.status).toBe(200)
+      expect((await read(response)).text).toBe("Not yet.")
+    }
+  })
+
+  test("a payment app question gets the country picker in an outage", async () => {
+    const response = await ask(down, [], "bridge from binance")
+    expect(response.status).toBe(422)
+    expect((await response.json()).code).toBe("buy-route")
+  })
+
+  test("a search that matches nothing is still a no-match", async () => {
+    const response = await ask(none)
+    expect(response.status).toBe(422)
+    expect((await response.json()).code).toBe("no-match")
+  })
+
+  test("says so when the answer ran into the length limit", async () => {
+    const whole = await read(await ask(() => found(), say("Staking is")))
+    expect(whole.last.type).toBe("sources")
+
+    const cut = await read(
+      await ask(
+        () => found(),
+        [...say("Staking is"), { delta: {}, finish_reason: "length" }]
+      )
+    )
+    expect(cut.text).toBe("Staking is")
+    expect(cut.last).toEqual({ type: "error", code: "truncated" })
+  })
+
+  test("keeps a transaction hash split at an address's length", async () => {
+    const head = `0x${"a1".repeat(20)}`
+    const tail = "b2".repeat(12)
+    const { text, last } = await read(
+      await ask(() => found(), say("The hash ", head, tail, " is final."))
+    )
+    expect(text).toBe(`The hash ${head}${tail} is final.`)
+    expect(last.type).toBe("sources")
+  })
+
+  test("never sends a wallet address, wherever the chunks fall", async () => {
+    const address = `0x${"a1".repeat(20)}`
+    for (const parts of [
+      ["Send to ", address],
+      ["Send to ", address, " now."],
+      ["Send to ", `${address}.`],
+      ["Send to ", address, "_ now."],
+      ["Send to ", `${address}xyz`],
+    ]) {
+      const { text, last } = await read(await ask(() => found(), say(...parts)))
+      expect(text).toBe("Send to ")
+      expect(last).toEqual({ type: "error", code: "address" })
+    }
   })
 })
