@@ -52,7 +52,6 @@ import IconReserves from "@/public/images/resources/reserves.png"
 import IconRollupWtf from "@/public/images/resources/rollup-wtf.png"
 import IconRwa from "@/public/images/resources/rwa.png"
 import IconStablecoinsWtf from "@/public/images/resources/stablecoins-wtf.png"
-import IconSupermajority from "@/public/images/resources/supermajority.png"
 import IconTxCity from "@/public/images/resources/txcity.png"
 import IconUltrasoundMoney from "@/public/images/resources/ultrasound-money.png"
 import IconVisaOnchainAnalytics from "@/public/images/resources/visa-onchain-analytcs.png"
@@ -496,14 +495,6 @@ export const getResources = async ({
           ),
           href: "https://clientdiversity.org",
           imgSrc: IconEthGlyphEOrg,
-        },
-        {
-          title: "Super Majority",
-          description: t(
-            "page-resources-network-resilience-supermajority-description"
-          ),
-          href: "https://supermajority.info",
-          imgSrc: IconSupermajority,
         },
       ],
     },
