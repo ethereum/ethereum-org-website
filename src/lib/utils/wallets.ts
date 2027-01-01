@@ -7,7 +7,6 @@ import {
 import { safeShuffle } from "@/lib/utils/random"
 import { capitalize } from "@/lib/utils/string"
 
-import { newToCrypto } from "@/data/wallets/new-to-crypto"
 import walletsData from "@/data/wallets/wallet-data"
 
 import type { WalletFee, WalletFeeAmount, WalletLanguage } from "../types"
@@ -27,7 +26,7 @@ export const getNonSupportedLocaleWallets = (locale: string) =>
   )
 
 export const getNewToCryptoWallets = () => {
-  return walletsData.filter((wallet) => newToCrypto.includes(wallet.name))
+  return walletsData.filter((wallet) => wallet.new_to_crypto)
 }
 
 // Get a list of wallet supported languages with native title

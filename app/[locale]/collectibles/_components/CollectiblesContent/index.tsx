@@ -28,6 +28,7 @@ const ADDRESS_STATS_API = `${COLLECTIBLES_BASE_URL}/api/stats/`
 
 const CollectiblesContent = ({ badges }: CollectiblesPageProps) => {
   const t = useTranslations("page-collectibles")
+  const tCommon = useTranslations("common")
 
   const currentYear = new Date().getFullYear().toString()
 
@@ -53,7 +54,7 @@ const CollectiblesContent = ({ badges }: CollectiblesPageProps) => {
   const { address, isConnected } = useAccount()
 
   const {
-    data: addressBadges = [],
+    data: addressBadges,
     error,
     isLoading,
   } = useQuery({
@@ -71,7 +72,7 @@ const CollectiblesContent = ({ badges }: CollectiblesPageProps) => {
 
   const badgesWithOwned = useMemo((): BadgeWithOwned[] => {
     return badges.map((badge) => {
-      const addressBadge = addressBadges.find((b) => b.id === badge.id)
+      const addressBadge = addressBadges?.find((b) => b.id === badge.id)
       return {
         ...badge,
         owned: addressBadge ? true : false,
@@ -109,7 +110,7 @@ const CollectiblesContent = ({ badges }: CollectiblesPageProps) => {
         )}
         {error && (
           <div className="text-body-medium text-red-500">
-            Error fetching address badges
+            {tCommon("loading-error-refresh")}
           </div>
         )}
       </div>
@@ -145,11 +146,14 @@ const CollectiblesContent = ({ badges }: CollectiblesPageProps) => {
           badges={badgesWithOwned.filter(
             (badge) => String(badge.year) === currentYear
           )}
-          address={address}
+          address={addressBadges && address}
         />
 
         <CollectiblesPreviousYears
-          badges={isMounted() && isConnected ? addressBadges : badges}
+          badges={
+            isMounted() && isConnected && addressBadges ? addressBadges : badges
+          }
+          isLoading={isLoading}
         />
       </div>
     </div>
