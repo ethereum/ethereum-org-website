@@ -129,14 +129,20 @@ const withdrawalsTabComparison: AgentTagWriter = (_, text) => {
 }
 
 // The card shows the first sentence of the description, like the component.
+// Videos without a youtubeId (X posts) link to their video page instead.
 const videoWatch: AgentTagWriter = async ({ slug, startTime }, text) => {
   const { frontmatter, content } = await getVideoData(slug, text.locale)
+  const { title, description, youtubeId } = frontmatter
   const start = Number(startTime) > 0 ? `&t=${Number(startTime)}` : ""
+  const videoHref = `/videos/${slug}/`
+  const t = (key: string) => text.t("page-videos", key)
   return blocks([
-    `▶ [${frontmatter.title}](https://www.youtube.com/watch?v=${frontmatter.youtubeId}${start})`,
-    frontmatter.description.split(/(?<=\.)\s/)[0],
-    !!content.trim() &&
-      `[${text.t("page-videos", "page-videos-watch-with-transcript")}](/videos/${slug}/)`,
+    `▶ [${title}](${youtubeId ? `https://www.youtube.com/watch?v=${youtubeId}${start}` : videoHref})`,
+    description.split(/(?<=\.)\s/)[0],
+    youtubeId
+      ? !!content.trim() &&
+        `[${t("page-videos-watch-with-transcript")}](${videoHref})`
+      : `[${t("page-videos-watch-video")}](${videoHref})`,
   ])
 }
 

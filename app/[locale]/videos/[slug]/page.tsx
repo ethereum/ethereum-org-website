@@ -1,3 +1,4 @@
+import { Play } from "lucide-react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getTranslations } from "next-intl/server"
@@ -6,6 +7,7 @@ import type { VideoData } from "@/lib/types"
 
 import Breadcrumbs from "@/components/Breadcrumbs"
 import ContentFeedback from "@/components/ContentFeedback"
+import { Image } from "@/components/Image"
 import MainArticle from "@/components/MainArticle"
 import { htmlElements } from "@/components/MdComponents"
 import {
@@ -14,6 +16,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { BaseLink } from "@/components/ui/Link"
 import YouTube from "@/components/YouTube"
 
 import { formatDate } from "@/lib/utils/date"
@@ -53,13 +56,39 @@ const VideoLandingPage = async (props: {
             label={frontmatter.breadcrumb || slug.replaceAll("-", " ")}
           />
 
-          <div className="sticky top-24 z-10 md:static">
-            <YouTube
-              id={frontmatter.youtubeId}
-              title={frontmatter.title}
-              className="max-w-full"
-            />
-          </div>
+          {frontmatter.youtubeId ? (
+            <div className="sticky top-24 z-10 md:static">
+              <YouTube
+                id={frontmatter.youtubeId}
+                title={frontmatter.title}
+                className="max-w-full"
+              />
+            </div>
+          ) : (
+            frontmatter.tweetId && (
+              // A link, not an embed: X must not be contacted before a click
+              <BaseLink
+                href={`https://x.com/i/status/${frontmatter.tweetId}`}
+                hideArrow
+                className="group flex aspect-video items-end justify-center overflow-hidden rounded-xl bg-background-highlight pb-4 no-underline md:pb-8"
+              >
+                {frontmatter.customThumbnailUrl && (
+                  <Image
+                    src={frontmatter.customThumbnailUrl}
+                    alt=""
+                    fill
+                    priority
+                    sizes="(max-width: 896px) 100vw, 896px"
+                    className="object-cover"
+                  />
+                )}
+                <span className="relative flex items-center gap-2 rounded-full bg-primary-action px-6 py-3 font-bold text-white transition-colors group-hover:bg-primary-action-hover">
+                  <Play className="size-5 fill-current" aria-hidden />
+                  {t("page-videos-watch-on-x")}
+                </span>
+              </BaseLink>
+            )
+          )}
 
           <h1 className="mt-space text-h4">{frontmatter.title}</h1>
 

@@ -348,6 +348,12 @@ test("a video reads as its title, first sentence and transcript link", async () 
   await expect(write('<VideoWatch slug="no-such-video" />')).rejects.toThrow()
 })
 
+test("a video hosted on X links to its video page, not YouTube", async () => {
+  expect(await write('<VideoWatch slug="devcon-8-mumbai-recap" />')).toMatch(
+    /^▶ \[.+\]\(\/videos\/devcon-8-mumbai-recap\/\)\n\n[^\n]+\.\n\n\[Watch the video\]\(\/videos\/devcon-8-mumbai-recap\/\)$/
+  )
+})
+
 test("an EIP tag reads as its status, or nothing", async () => {
   expect(await write('<EipTag upgrade="glamsterdam" id={7732} />')).toMatch(
     /^_.+ inclusion_$|^_Included_$/
