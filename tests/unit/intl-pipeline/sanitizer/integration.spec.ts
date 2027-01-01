@@ -194,6 +194,127 @@ test.describe("Integration Tests", () => {
     })
   })
 
+  test.describe("processMarkdownFile against English", () => {
+    const run = (locale: string, english: string, translated: string) =>
+      processMarkdownFile(
+        `public/content/translations/${locale}/x/index.md`,
+        translated,
+        new Map([["public/content/x/index.md", english]])
+      ).content
+    const ltr = (s: string) => `<span dir="ltr">${s}</span>`
+
+    test("wraps whole values only for RTL locales", () => {
+      for (const [input, expected] of [
+        ["ب 1,000 USDC", "ب 1,000 USDC"],
+        ["ب $1,000 USDC", `ب ${ltr("$1,000")} USDC`],
+        ["في 2023 ETHGlobal", "في 2023 ETHGlobal"],
+        ["ب 50 MBit/s", "ب 50 MBit/s"],
+        [`${ltr("100")} USDC`, `${ltr("100")} USDC`],
+        [`${ltr("100")} USD`, ltr("100 USD")],
+        [`${ltr("2023")}\n\nETH هنا`, `${ltr("2023")}\n\nETH هنا`],
+        ["6. USD هنا", "6. USD هنا"],
+        ["شبكات L2s هنا", "شبكات L2s هنا"],
+        ["رموز ERC-20s هنا", "رموز ERC-20s هنا"],
+        ["ب 2-3TB هنا", `ب ${ltr("2-3TB")} هنا`],
+        ["إصدار 5.x هنا", `إصدار ${ltr("5.x")} هنا`],
+        ["ب $83,656,418 هنا", `ب ${ltr("$83,656,418")} هنا`],
+        ["ب 10,000,000,000 ETH", `ب ${ltr("10,000,000,000 ETH")}`],
+        ["ب 1,000,000 WEI", "ب 1,000,000 WEI"],
+        ["ب 1,000.50 هنا", `ب ${ltr("1,000.50")} هنا`],
+      ]) {
+        for (const locale of ["ar", "ur"])
+          expect(run(locale, "Text", input)).toBe(expected)
+      }
+    })
+
+    test("gives repeated headings their own ids", () => {
+      expect(
+        run("es", "## A {#one}\n\nx\n\n## A {#two}", "## B\n\nx\n\n## B")
+      ).toBe("## B {#one}\n\nx\n\n## B {#two}")
+    })
+
+    test("repairs every line with a broken code span", () => {
+      const english = "Use `<Foo a>` now\n\nUse `<Bar b>` now"
+      expect(run("es", english, "Usa `<Foo a> ya\n\nUsa `<Bar b> ya")).toBe(
+        "Usa `<Foo a>` ya\n\nUsa `<Bar b>` ya"
+      )
+      expect(run("es", english, "Usa `<Foo` a>` ya\n\nUsa `<Bar` b>` ya")).toBe(
+        "Usa `<Foo a>` ya\n\nUsa `<Bar b>` ya"
+      )
+    })
+
+    test("keeps dollar amounts when it rewrites frontmatter", () => {
+      const fm = (tag: string, text: string) =>
+        `---\ntitle: T\ndescription: ${text}\ntags: ["${tag}"]\nlang: es\n---\n\nx`
+      expect(
+        run("es", fm("solidity", "Raises $17M"), fm("solidez", "Recauda $17M"))
+      ).toBe(fm("Solidity", "Recauda $17M"))
+      expect(
+        run("es", fm("a", "Assets (RWA) $17M"), fm("a", "Activos () $17M"))
+      ).toBe(fm("a", "Activos (RWA) $17M"))
+    })
+
+    test("quotes a frontmatter value that opens with a quoted word", () => {
+      const fm = (title: string) => `---\ntitle: ${title}\nlang: de\n---\n\nx`
+      for (const [title, expected] of [
+        ['"A" gegen "ü"', '"\\"A\\" gegen \\"ü\\""'],
+        ['"A" gegen "B"', '"\\"A\\" gegen \\"B\\""'],
+        ['"Der \\"A\\" Text"', '"Der \\"A\\" Text"'],
+        ["'L''été'", "'L''été'"],
+        ["'the users' keys'", "'the users' keys'"],
+      ]) {
+        expect(run("de", fm("T"), fm(title))).toBe(fm(expected))
+      }
+    })
+
+    test("pairs numbered placeholders from left to right", () => {
+      const english = "<strong>a</strong> b <strong>c</strong>"
+      expect(run("es", english, "<0>a</0> b <0>c</0>")).toBe(english)
+      expect(run("es", english, "</0>a<0> b </0>c<0>")).toBe(english)
+    })
+
+    test("leaves an HTML link alone when no markdown link is missing", () => {
+      const english = 'See [a](/wallets/) `x` <a href="/wallets/">b</a>.'
+      const translated = 'Ver [a](/wallets/) `x` <a href="/wallets/">b</a>.'
+      expect(run("es", english, translated)).toBe(translated)
+      // One markdown link lost: the attribute is still not the place to fix
+      const lost = 'Ver a `x` <a href="/wallets/">b</a>.'
+      expect(run("es", english, lost)).toBe(lost)
+    })
+
+    test("removes only the stray closing tag", () => {
+      for (const [input, expected] of [
+        ["a</em> b <em>c\nd</em> e", "a b <em>c\nd</em> e"],
+        ["Usa `</em>` para cerrar</em> eso", "Usa `</em>` para cerrar eso"],
+        ["- a\n    - foo</em> bar... baz", "- a\n    - foo bar... baz"],
+        ["uno </em> dos", "uno dos"],
+      ]) {
+        expect(run("es", "Text", input)).toBe(expected)
+      }
+    })
+
+    test("does not escape code in an indented fence", () => {
+      const code = "1. x\n\n    ```js\n    if (a <5) return <></>\n    ```"
+      expect(run("es", code, code)).toBe(code)
+    })
+
+    test("leaves correct exponents, footnotes and bold labels alone", () => {
+      for (const text of [
+        "2<sup>256</sup> y 2<sup>56</sup>",
+        "x<sup>[1](#a), [2](#b)</sup>",
+        "**Rango:** de 0 a 2\\*\\*256 - 1.",
+      ]) {
+        expect(run("es", text, text)).toBe(text)
+      }
+    })
+
+    test("joins a split link but not code or a bracketed note", () => {
+      const text = "Vea `a[i] (x)`, `a[i] (/x)` y [1] (nota)."
+      expect(run("es", text, text)).toBe(text)
+      expect(run("es", "[a](/b/)", "[a] (/b/)")).toBe("[a](/b/)")
+    })
+  })
+
   test.describe("processJsonFile", () => {
     test("escapes an apostrophe that would swallow an ICU tag", () => {
       const content = '{"key": "l\'<strong>NFT</strong>"}'

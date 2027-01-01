@@ -27,9 +27,9 @@ root_cause: |
 resolution: |
   Added fixCrossScriptPunctuation() that replaces CJK ideographic full stop U+3002
   with locale-appropriate equivalents outside code fences:
-  - ar/ur: U+06D4 (Arabic full stop)
+  - ur: U+06D4 (Urdu full stop)
   - hi/mr/bn: U+0964 (Devanagari danda)
-  - Latin/Cyrillic/other non-CJK: ASCII period
+  - Latin/Cyrillic/Arabic/other non-CJK: ASCII period
   - CJK locales (ja, ko, zh, zh-tw): no-op (U+3002 is correct)
   Wired into both processMarkdownFile and processJsonFile pipelines, placed before
   detectCrossScriptContamination so warnings reflect post-fix state.
@@ -81,7 +81,7 @@ Locale mapping:
 
 | Locale Group | Replacement | Unicode |
 |-------------|-------------|---------|
-| ar, ur | Arabic full stop | U+06D4 |
+| ur | Urdu full stop | U+06D4 |
 | hi, mr, bn | Devanagari danda | U+0964 |
 | ja, ko, zh, zh-tw | No-op (correct) | U+3002 |
 | All other | ASCII period | U+002E |
