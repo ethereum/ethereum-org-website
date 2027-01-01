@@ -17,6 +17,15 @@ type AppSecurityNotice = {
   unlisted?: boolean
 }
 
+/** Subcategory tag in the page language, or the raw tag if it has no key yet. */
+export const translateSubcategory = (
+  t: { (key: string): string; has: (key: string) => boolean },
+  tag: string
+) => {
+  const key = `subcategory-${slugify(tag)}`
+  return t.has(key) ? t(key) : tag
+}
+
 const BN254_LINKS = {
   advisory: {
     href: "https://blog.ethereum.org/2026/12/06/bn254-security-warning",

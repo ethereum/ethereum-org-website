@@ -92,6 +92,8 @@
   "page-what-is-ether-gas-table-transaction-type": "Transaction type",
   "page-what-is-ether-gas-table-typical-cost-range": "Live cost range",
   "page-what-is-ether-gas-table-estimated-gas-units": "Estimated gas units",
+  "page-what-is-ether-gas-table-gas-amount": "{amount} gas",
+  "page-what-is-ether-gas-table-gas-range": "{min} - {max} gas",
   "page-what-is-ether-gas-table-row-1-1": "ETH transfers",
   "page-what-is-ether-gas-table-row-2-1": "Swapping tokens",
   "page-what-is-ether-gas-table-row-3-1": "Complex DeFi/NFT transactions"

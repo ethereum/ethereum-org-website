@@ -30,6 +30,10 @@ function videoPath(slug: string, locale: string): string {
   )
 }
 
+/** First sentence of a description, in any locale's full stop (`。` takes no space). */
+export const getFirstSentence = (description: string): string =>
+  description.split(/(?<=[.।۔])\s|(?<=。)/)[0]
+
 /**
  * Read and parse a video's index.md file for a given slug and locale.
  * Returns the full frontmatter and markdown body content.

@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/buttons/Button"
 import TagFilter from "@/components/ui/tag-filter"
 
 import { trackCustomEvent } from "@/lib/utils/matomo"
+import { slugify } from "@/lib/utils/url"
 
 type CommunityStoriesProps = {
   stories: Story[]
@@ -26,6 +27,12 @@ const parseCategories = (raw?: string) =>
 
 const CommunityStories = ({ stories }: CommunityStoriesProps) => {
   const tCommon = useTranslations("common")
+  const t = useTranslations("component-story-card")
+
+  const getCategoryLabel = (category: string) => {
+    const key = `category-${slugify(category)}`
+    return t.has(key) ? t(key) : category
+  }
 
   // Distinct categories as [label, count] entries, sorted by frequency and
   // deduped case-insensitively (the data has casing drift, e.g. "Self-custody"
@@ -86,6 +93,7 @@ const CommunityStories = ({ stories }: CommunityStoriesProps) => {
           tags={tagCounts}
           value={selectedTags}
           onChange={handleTagsChange}
+          getLabel={getCategoryLabel}
         />
       )}
 

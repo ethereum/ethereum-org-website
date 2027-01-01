@@ -18,6 +18,8 @@ export const EXACT_PATH_NAMESPACE_MAP: Record<string, string> = {
   "/collectibles/": "page-collectibles",
   "/contributing/translation-program/acknowledgements/":
     "page-contributing-translation-program-acknowledgements",
+  "/contributing/translation-program/translatathon/leaderboard/":
+    "page-contributing-translation-program-acknowledgements",
   "/contributing/translation-program/contributors/":
     "page-contributing-translation-program-contributors",
   "/ethereum-history-founder-and-ownership/":

@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import { useTranslations } from "next-intl"
 
 import type { ChildOnlyProp } from "@/lib/types"
 
@@ -21,17 +22,17 @@ const Width40 = (props: ChildOnlyProp) => (
 )
 
 export default function TabbedSection() {
+  const t = useTranslations("template-usecase")
+  const withLabel = t("template-usecase-restaking-with")
+  const withoutLabel = t("template-usecase-restaking-without")
+
   return (
     <>
       <Width60>
         <Tabs defaultValue="withRestaking" className="w-full max-w-4xl">
           <TabsList className="mb-6 flex">
-            <TabsTrigger value="withRestaking">
-              A world with restaking
-            </TabsTrigger>
-            <TabsTrigger value="withoutRestaking">
-              A world without restaking
-            </TabsTrigger>
+            <TabsTrigger value="withRestaking">{withLabel}</TabsTrigger>
+            <TabsTrigger value="withoutRestaking">{withoutLabel}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="withRestaking">
@@ -39,13 +40,13 @@ export default function TabbedSection() {
               {/* Light Mode Image */}
               <Image
                 src={withRestakingLight}
-                alt="Restaking diagram light mode"
+                alt={withLabel}
                 className="block dark:hidden"
               />
               {/* Dark Mode Image */}
               <Image
                 src={withRestakingDark}
-                alt="Restaking diagram dark mode"
+                alt={withLabel}
                 className="hidden dark:block"
               />
             </div>
@@ -56,13 +57,13 @@ export default function TabbedSection() {
               {/* Light Mode Image */}
               <Image
                 src={withoutRestakingLight}
-                alt="Restaking diagram light mode"
+                alt={withoutLabel}
                 className="block dark:hidden"
               />
               {/* Dark Mode Image */}
               <Image
                 src={withoutRestakingDark}
-                alt="Restaking diagram dark mode"
+                alt={withoutLabel}
                 className="hidden dark:block"
               />
             </div>

@@ -192,7 +192,11 @@ const Page = async (props: { params: Promise<PageParams> }) => {
             {t("page-contributing-translation-program-acknowledgements-cert-3")}
           </p>
           <Flex className="justify-center">
-            <ThemedCertificate />
+            <ThemedCertificate
+              alt={t(
+                "page-contributing-translation-program-acknowledgements-cert-alt"
+              )}
+            />
           </Flex>
         </Section>
 

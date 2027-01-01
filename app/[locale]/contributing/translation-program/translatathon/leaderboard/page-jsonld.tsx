@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server"
+
 import { FileContributor } from "@/lib/types"
 
 import PageJsonLD from "@/components/PageJsonLD"
@@ -15,6 +17,11 @@ export default async function TranslatathonLeaderboardJsonLD({
   contributors: FileContributor[]
   locale: string
 }) {
+  const t = await getTranslations({
+    locale,
+    namespace: "page-contributing-translation-program-acknowledgements",
+  })
+
   const url = normalizeUrlForJsonLd(
     locale,
     `/contributing/translation-program/translatathon/leaderboard/`
@@ -33,9 +40,12 @@ export default async function TranslatathonLeaderboardJsonLD({
       {
         "@type": "WebPage",
         "@id": url,
-        name: "2025 Ethereum.org Translatathon Leaderboard",
-        description:
-          "Leaderboard for the 2025 Ethereum.org Translatathon showing translation progress and participant rankings",
+        name: t(
+          "page-contributing-translation-program-acknowledgements-translatathon-leaderboard-title"
+        ),
+        description: t(
+          "page-contributing-translation-program-acknowledgements-translatathon-leaderboard-description"
+        ),
         url,
         inLanguage: locale,
         contributor: contributorList,

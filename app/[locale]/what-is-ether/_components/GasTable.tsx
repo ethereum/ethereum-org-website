@@ -20,6 +20,9 @@ interface GasTableLabels {
   row1: string
   row2: string
   row3: string
+  row1GasUnits: string
+  row2GasUnits: string
+  row3GasUnits: string
 }
 
 interface GasEthPriceData {
@@ -68,21 +71,21 @@ const GasTable = ({ labels, locale, initialData }: GasTableProps) => {
         <TableRow>
           <TableCell>{labels.row1}</TableCell>
           <TableCell>{calculateCost(21000)}</TableCell>
-          <TableCell>21,000 gas</TableCell>
+          <TableCell>{labels.row1GasUnits}</TableCell>
         </TableRow>
         <TableRow>
           <TableCell>{labels.row2}</TableCell>
           <TableCell>
             {calculateCost(125000)} - {calculateCost(150000)}
           </TableCell>
-          <TableCell>100,000 - 150,000 gas</TableCell>
+          <TableCell>{labels.row2GasUnits}</TableCell>
         </TableRow>
         <TableRow>
           <TableCell>{labels.row3}</TableCell>
           <TableCell>
             {calculateCost(200000)} - {calculateCost(500000)}
           </TableCell>
-          <TableCell>200,000 - 500,000 gas</TableCell>
+          <TableCell>{labels.row3GasUnits}</TableCell>
         </TableRow>
       </TableBody>
     </Table>

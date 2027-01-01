@@ -25,6 +25,7 @@ import { Section } from "@/components/ui/section"
 
 import { getAppPageContributorInfo } from "@/lib/utils/contributors"
 import { getMetadata } from "@/lib/utils/metadata"
+import { numberFormat } from "@/lib/utils/numbers"
 import { getIdFromHash } from "@/lib/utils/url"
 
 import GasTable from "./_components/GasTable"
@@ -43,6 +44,7 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
   const { locale } = params
 
   const t = await getTranslations("page-what-is-ether")
+  const formatGas = (units: number) => numberFormat(locale).format(units)
 
   const [
     { contributors, lastEditDate, lastEditLocaleTimestamp },
@@ -379,6 +381,17 @@ const Page = async (props: { params: Promise<{ locale: Lang }> }) => {
               row1: t("page-what-is-ether-gas-table-row-1-1"),
               row2: t("page-what-is-ether-gas-table-row-2-1"),
               row3: t("page-what-is-ether-gas-table-row-3-1"),
+              row1GasUnits: t("page-what-is-ether-gas-table-gas-amount", {
+                amount: formatGas(21000),
+              }),
+              row2GasUnits: t("page-what-is-ether-gas-table-gas-range", {
+                min: formatGas(100000),
+                max: formatGas(150000),
+              }),
+              row3GasUnits: t("page-what-is-ether-gas-table-gas-range", {
+                min: formatGas(200000),
+                max: formatGas(500000),
+              }),
             }}
             locale={locale}
             initialData={gasTableInitialData}

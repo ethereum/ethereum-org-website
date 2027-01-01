@@ -6,7 +6,7 @@ import type { AgentTagWriter, AgentText, StakingPage } from "@/lib/types"
 
 import { formatDateTime, getValidDate } from "@/lib/utils/date"
 import { storyText } from "@/lib/utils/stories"
-import { getVideoData } from "@/lib/utils/videos"
+import { getFirstSentence, getVideoData } from "@/lib/utils/videos"
 
 import networkUpgradeSummaryData, {
   UPGRADE_CHAIN_LINKS,
@@ -134,7 +134,7 @@ const videoWatch: AgentTagWriter = async ({ slug, startTime }, text) => {
   const start = Number(startTime) > 0 ? `&t=${Number(startTime)}` : ""
   return blocks([
     `▶ [${frontmatter.title}](https://www.youtube.com/watch?v=${frontmatter.youtubeId}${start})`,
-    frontmatter.description.split(/(?<=\.)\s/)[0],
+    getFirstSentence(frontmatter.description),
     !!content.trim() &&
       `[${text.t("page-videos", "page-videos-watch-with-transcript")}](/videos/${slug}/)`,
   ])

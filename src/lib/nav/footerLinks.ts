@@ -14,7 +14,7 @@ export const buildFooterLinkSections = (
       { href: "/wallets/", text: t("ethereum-wallets") },
       { href: "/web3/", text: t("web3") },
       { href: "/smart-contracts/", text: t("smart-contracts") },
-      { href: "/gas/", text: "Gas fees" },
+      { href: "/gas/", text: t("gas") },
       { href: "/run-a-node/", text: t("run-a-node") },
       { href: "/security/", text: t("security") },
       { href: "/quizzes/", text: t("quizzes-title") },

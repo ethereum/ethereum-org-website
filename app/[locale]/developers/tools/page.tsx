@@ -47,10 +47,8 @@ const Page = async (props: { params: Promise<PageParams> }) => {
   )
   const countByCategory = countTools(allTools, "categoryId")
   const countBySubcategory = countTools(allTools, "subcategory_id")
-  const { categoryLabels, subcategoryLabels } = buildToolLabels(
-    t,
-    normalized.taxonomy
-  )
+  const { categoryLabels, categoryDescriptions, subcategoryLabels } =
+    buildToolLabels(t, normalized.taxonomy)
 
   return (
     <>
@@ -59,6 +57,7 @@ const Page = async (props: { params: Promise<PageParams> }) => {
         contributors={contributors}
         categories={categories}
         categoryLabels={categoryLabels}
+        categoryDescriptions={categoryDescriptions}
       />
       <PageHero
         breadcrumbs={{ slug: "/developers/tools" }}

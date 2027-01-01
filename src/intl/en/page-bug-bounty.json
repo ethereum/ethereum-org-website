@@ -13,7 +13,7 @@
   "glamsterdam-rewards-low": "Low-severity Glamsterdam findings do not receive rewards during the 0.5× window. Eligibility is based on validated severity.",
   "glamsterdam-timing": "Upgrade dates are subject to change.",
   "glamsterdam-rules": "The existing <a>bug bounty rules</a> continue to apply to Glamsterdam reports. All reports unrelated to Glamsterdam follow the normal bug bounty submission rules.",
-  "page-upgrades-bug-bounty-annotated-specs": "annotated spec",
+  "page-upgrades-bug-bounty-annotated-specs-by": "{author}'s annotated spec",
   "page-upgrades-bug-bounty-annotations": "It might be helpful to check out the following annotations:",
   "page-upgrades-bug-bounty-client-bugs": "Client bugs",
   "page-upgrades-bug-bounty-client-bugs-desc": "Clients run the Ethereum Network, and they need to follow the logic set out in the specification and be secure against potential attacks. The bugs we want to find are related to the implementation of the protocol.",

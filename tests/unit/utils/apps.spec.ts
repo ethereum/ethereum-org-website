@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test"
 
-import { getAppSecurityNotice, isAppDiscoverable } from "@/lib/utils/apps"
+import {
+  getAppSecurityNotice,
+  isAppDiscoverable,
+  translateSubcategory,
+} from "@/lib/utils/apps"
 import { slugify } from "@/lib/utils/url"
 
 test("Tornado Cash is hidden from discovery but still has an advisory", () => {
@@ -62,3 +66,14 @@ for (const name of [
     )
   })
 }
+
+test("Subcategory tags are translated, unknown ones keep the raw tag", () => {
+  const messages: Record<string, string> = {
+    "subcategory-lending-and-borrowing": "Préstamos",
+  }
+  const t = Object.assign((key: string) => messages[key], {
+    has: (key: string) => key in messages,
+  })
+  expect(translateSubcategory(t, "Lending and borrowing")).toBe("Préstamos")
+  expect(translateSubcategory(t, "Brand new tag")).toBe("Brand new tag")
+})

@@ -116,9 +116,6 @@ test.describe("dynamic routes are in getDynamicIntlPagePaths()", () => {
 })
 
 test.describe("UI pages map to their own namespace", () => {
-  const ENGLISH_ONLY = [
-    "/contributing/translation-program/translatathon/leaderboard/",
-  ]
   // Prefixes whose subpages intentionally share the section namespace.
   const SHARED_PREFIXES = ["/community/events/", "/courses/"]
 
@@ -127,7 +124,6 @@ test.describe("UI pages map to their own namespace", () => {
     .filter(
       (p) => !existsSync(path.join(REPO_ROOT, "public/content", p, "index.md"))
     )
-    .filter((p) => !ENGLISH_ONLY.includes(p))
 
   test("UI pages are discovered", () => {
     expect(uiPages.length).toBeGreaterThan(50)

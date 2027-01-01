@@ -2,7 +2,10 @@ import path from "path"
 
 import { expect, test } from "@playwright/test"
 
+import { slugify } from "@/lib/utils/url"
+
 import questionBank from "@/data/quizzes/questionBank"
+import tenYearStories from "@/data/tenYearStories"
 
 import {
   loadEnglishMessages,
@@ -76,5 +79,15 @@ test.describe("translation keys", () => {
     expect(keys.size).toBeGreaterThan(100)
     const missing = [...keys].filter((k) => !(k in messages["learn-quizzes"]))
     expect(missing).toEqual([])
+  })
+
+  test("every community story category has a filter label", () => {
+    const missing = tenYearStories
+      .flatMap(({ category }) => category.split(","))
+      .map((category) => category.trim())
+      .filter(Boolean)
+      .map((category) => `category-${slugify(category)}`)
+      .filter((key) => !(key in messages["component-story-card"]))
+    expect([...new Set(missing)]).toEqual([])
   })
 })
