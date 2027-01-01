@@ -64,8 +64,4 @@ Cela dit, personne d'Ethereum ou d'ethereum.org ne fera jamais l'une des choses 
 
 **Toute personne faisant l'une de ces choses essaie de vous arnaquer.**
 
-Si vous avez besoin d'aide, les véritables communautés qui peuvent vous assister sont répertoriées sur la [page de support](/community/support/). Il s'agit de communautés ouvertes et gérées par des bénévoles, et non de canaux de support officiels.
-
-<DocLink href="/security/scams/">
-  Comment repérer les arnaques crypto
-</DocLink>
+Si vous avez besoin d'aide, les véritables communautés qui peuvent vous assister sont répertoriées sur la [page de support](/community/support/). Il s'agit de communautés ouvertes et gérées par des bénévoles, et non de canaux de support officiels. Pour reconnaître d'autres pièges, consultez [comment repérer les arnaques crypto](/security/scams/).

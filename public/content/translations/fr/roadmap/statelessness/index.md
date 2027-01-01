@@ -76,7 +76,7 @@ L'absence d'état repose sur le fait que les constructeurs de blocs conservent u
 
 Les proposants de blocs utilisent les données d'état pour créer des « témoins » - l'ensemble minimal de données qui prouvent les valeurs de l'état qui sont modifiées par les transactions dans un bloc. Les autres validateurs ne détiennent pas l'état, ils ne stockent que la racine d'état (un hash de l'état complet). Ils reçoivent un bloc et un témoin et les utilisent pour mettre à jour leur racine d'état. Cela rend un nœud de validation extrêmement léger.
 
-L'absence d'état faible est à un stade de recherche avancé, mais elle repose sur la mise en œuvre de la séparation proposant-constructeur (PBS) et d'un nouvel arbre d'état afin que de petits témoins puissent être transmis entre pairs. Cela signifie que l'absence d'état faible est probablement à quelques années du réseau principal Ethereum.
+L'absence d'état faible est à un stade de recherche avancé, mais elle repose sur la mise en œuvre de la séparation proposant-constructeur, incluse dans la mise à niveau Glamsterdam sous le nom d'[ePBS](/roadmap/glamsterdam/#epbs), et d'un nouvel arbre d'état afin que de petits témoins puissent être transmis entre pairs. Cela signifie que l'absence d'état faible est probablement à quelques années du réseau principal Ethereum.
 
 Le [zkEVM pour la vérification L1](/roadmap/zkevm/) est une technologie complémentaire qui pourrait encore améliorer la vérification sans état. Au lieu de simplement vérifier les témoins, les validateurs pourraient vérifier une preuve à divulgation nulle de connaissance que le bloc entier a été exécuté correctement, offrant une certitude cryptographique sans réexécuter les transactions.
 
