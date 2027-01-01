@@ -3,7 +3,7 @@
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react"
 import { ThumbsDown, ThumbsUp } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
-import Markdown from "react-markdown"
+import Markdown, { type Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
 
 import { BaseLink } from "@/components/ui/Link"
@@ -262,6 +262,39 @@ const AskPanel = ({
   const buyCount = buyRoute ? 1 : 0
   const offset = buyCount + (followup ? 1 : 0) + (referral ? 1 : 0)
 
+  // Stable between chunks: a new `a` component remounts every link in the answer, which
+  // drops focus and any click in progress.
+  const markdownComponents = useMemo<Components>(
+    () => ({
+      a: ({ href, children }) => {
+        if (isCitation(href, children, sources))
+          return (
+            <sup className="text-xs">
+              <BaseLink
+                href={href ?? "#"}
+                hideArrow
+                className="text-primary! hover:underline!"
+              >
+                {children}
+              </BaseLink>
+            </sup>
+          )
+        // Any other link keeps its words and loses its destination.
+        if (!isAllowedAnswerLink(href, referral?.url)) return <>{children}</>
+        return (
+          <BaseLink
+            href={href ?? "#"}
+            hideArrow
+            className="text-primary! underline!"
+          >
+            {children}
+          </BaseLink>
+        )
+      },
+    }),
+    [sources, referral]
+  )
+
   // Records the question and the cited paths, not the prose: bad answers have almost
   // always been bad grounding.
   const rate = (helpful: boolean) => {
@@ -362,34 +395,7 @@ const AskPanel = ({
               "br",
             ]}
             unwrapDisallowed
-            components={{
-              a: ({ href, children }) => {
-                if (isCitation(href, children, sources))
-                  return (
-                    <sup className="text-xs">
-                      <BaseLink
-                        href={href ?? "#"}
-                        hideArrow
-                        className="text-primary! hover:underline!"
-                      >
-                        {children}
-                      </BaseLink>
-                    </sup>
-                  )
-                // Any other link keeps its words and loses its destination.
-                if (!isAllowedAnswerLink(href, referral?.url))
-                  return <>{children}</>
-                return (
-                  <BaseLink
-                    href={href ?? "#"}
-                    hideArrow
-                    className="text-primary! underline!"
-                  >
-                    {children}
-                  </BaseLink>
-                )
-              },
-            }}
+            components={markdownComponents}
           >
             {withCitationLinks(headingsAsBold(closeEmDashes(answer)), sources)}
           </Markdown>
