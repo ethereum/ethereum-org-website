@@ -290,25 +290,15 @@ Hapa kuna orodha ya baadhi ya watoa huduma maarufu wa nodi za Ethereum, jisikie 
     - Meneja wa Akaunti ya Kibinafsi
     - Nodi za pamoja, za kumbukumbu, za chelezo na maalum
 
-- [**Pocket Network**](https://www.pokt.network/)
-  - [Nyaraka](https://docs.pokt.network/)
+- [**Pocket Network**](https://pocket.network/)
+  - [Nyaraka](https://docs.pocket.network/)
   - Vipengele
-    - Itifaki ya RPC Iliyogatuliwa na Soko
-    - Kiwango cha Bure cha Maombi Milioni 1 Kwa Siku (kwa kila kituo cha mwisho, upeo 2)
-    - Mpango wa Pre-Stake+ (ikiwa unahitaji zaidi ya maombi milioni 1 kwa siku)
-    - Minyororo ya vitalu 15+ Inayotumika
-    - Nodi 6400+ zinazopata POKT kwa kuhudumia programu tumizi
-    - Nodi ya Kumbukumbu, Nodi ya Kumbukumbu yenye Kufuatilia, na Usaidizi wa Nodi ya Mtandao wa Majaribio
-    - Anuwai ya Wateja wa Nodi ya Mtandao Mkuu wa Ethereum
-    - Hakuna Sehemu Moja ya Kushindwa
-    - Hakuna Muda wa Kupumzika
-    - Tokenomics ya Gharama Nafuu Inayokaribia Sifuri (weka dhamana ya POKT mara moja kwa kipimo data cha mtandao)
-    - Hakuna gharama za kila mwezi zilizozama, geuza miundombinu yako kuwa rasilimali
-    - Usawazishaji wa Mzigo uliojengwa ndani ya Itifaki
-    - Ongeza idadi ya maombi kwa siku na nodi kwa saa bila kikomo kadiri unavyoendelea
-    - Chaguo la faragha zaidi, linalostahimili udhibiti
-    - Usaidizi wa vitendo wa mjenzi
-    - Dashibodi na uchanganuzi wa [Pocket Portal](https://bit.ly/ETHorg_POKTportal)
+    - Mtandao wa RPC uliogatuliwa unaohudumiwa na watoa huduma huru
+    - Vituo vya mwisho vya umma vya bure, visivyo na ufunguo vyenye vikomo vya viwango vilivyochapishwa
+    - Mtandao Mkuu wa Ethereum, Sepolia, na matabaka ya 2 ikiwa ni pamoja na Arbitrum, Base, Optimism, Linea, Scroll, na zkSync Era
+    - Usaidizi wa data ya kumbukumbu
+    - Maombi huelekezwa njia mbadala kuepuka matatizo kiotomatiki
+    - [Lango la API la umma](https://api.pocket.network/)
 
 - [**QuickNode**](https://www.quicknode.com)
   - [Nyaraka](https://www.quicknode.com/docs/)

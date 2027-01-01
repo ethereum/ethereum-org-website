@@ -29,7 +29,7 @@ lang: zh-tw
 
 然而，合法的代幣通常會發布其原始碼，因此為了顯得合法，詐騙代幣的作者有時也會這樣做。[wARB](https://etherscan.io/token/0xb047c8032b99841713b8e3872f06cf32beb27b82#code) 就是那些公開原始碼的代幣之一，這讓我們更容易了解它。
 
-雖然合約部署者可以選擇是否發布原始碼，但他們_不能_發布錯誤的原始碼。區塊鏈瀏覽器會獨立編譯提供的原始碼，如果沒有得到完全相同的位元組碼，它就會拒絕該原始碼。[你可以在 Etherscan 網站上閱讀更多相關資訊](https://etherscan.io/verifyContract)。
+雖然合約部署者可以選擇是否發布原始碼，但他們<em>不能</em>發布錯誤的原始碼。區塊鏈瀏覽器會獨立編譯提供的原始碼，如果沒有得到完全相同的位元組碼，它就會拒絕該原始碼。[你可以在 Etherscan 網站上閱讀更多相關資訊](https://etherscan.io/verifyContract)。
 
 ## 與合法 ERC-20 代幣的比較 {#compare-legit-erc20}
 
@@ -231,7 +231,7 @@ ERC-20 合約應該有一個用於授權額度的 [`approve` 函式](/developers
 
 ### 程式碼品質問題 {#code-quality-issues}
 
-這些程式碼品質問題並不能_證明_這段程式碼是詐騙，但它們讓它看起來很可疑。像 Arbitrum 這樣有組織的公司通常不會發布這麼糟糕的程式碼。
+這些程式碼品質問題並不能<em>證明</em>這段程式碼是詐騙，但它們讓它看起來很可疑。像 Arbitrum 這樣有組織的公司通常不會發布這麼糟糕的程式碼。
 
 #### `mount` 函式 {#the-mount-function}
 
@@ -301,7 +301,7 @@ ERC-20 合約應該有一個用於授權額度的 [`approve` 函式](/developers
     }
 ```
 
-`auth` 和 `approver` 比較合理，因為它們會檢查合約是否由 `contract_owner` 呼叫。我們預期某些特權操作（例如鑄造）會限制在該帳戶。然而，有兩個執行_完全相同事情_的獨立函式有什麼意義？
+`auth` 和 `approver` 比較合理，因為它們會檢查合約是否由 `contract_owner` 呼叫。我們預期某些特權操作（例如鑄造）會限制在該帳戶。然而，有兩個執行<em>完全相同事情</em>的獨立函式有什麼意義？
 
 ## 我們可以自動偵測什麼？ {#what-can-we-detect-automatically}
 
@@ -457,7 +457,7 @@ console.log(testResults)
 
 ## 結論 {#conclusion}
 
-自動偵測 ERC-20 詐騙會遇到[偽陰性](https://en.wikipedia.org/wiki/False_positives_and_false_negatives#False_negative_error)的問題，因為詐騙可以使用一個完全正常的 ERC-20 代幣合約，只是它不代表任何真實的東西。因此，你應該始終嘗試_從可信來源取得代幣地址_。
+自動偵測 ERC-20 詐騙會遇到[偽陰性](https://en.wikipedia.org/wiki/False_positives_and_false_negatives#False_negative_error)的問題，因為詐騙可以使用一個完全正常的 ERC-20 代幣合約，只是它不代表任何真實的東西。因此，你應該始終嘗試<em>從可信來源取得代幣地址</em>。
 
 自動偵測在某些情況下會有所幫助，例如去中心化金融 (DeFi) 領域，那裡有許多代幣且需要自動處理。但一如既往，[買家須自行承擔風險 (caveat emptor)](https://www.investopedia.com/terms/c/caveatemptor.asp)，請自行做好研究，並鼓勵你的使用者也這樣做。
 

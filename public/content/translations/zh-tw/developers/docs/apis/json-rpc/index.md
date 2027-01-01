@@ -699,7 +699,7 @@ curl -X POST --data '{"jsonrpc":"2.0", "method": "eth_getStorageAt", "params": [
 
 ### eth_getTransactionCount {#eth-gettransactioncount}
 
-傳回從某個地址_發送_的交易數量。
+傳回從某個地址<em>發送</em>的交易數量。
 
 <ButtonLink size="sm" variant="outline" href="https://ethereum-json-rpc.com/?method=eth_getTransactionCount">
   在遊樂場中嘗試端點
@@ -1390,7 +1390,7 @@ params: ["0x85d995eba9763907fdf35cd2034144dd9d53ce32cbec21349d4b12823c6860c5"]
 - `logsBloom`：`DATA`，256 位元組 - 供輕客戶端快速擷取相關日誌的布隆過濾器。
 - `type`：`QUANTITY` - 交易類型的整數，`0x0` 為傳統交易，`0x1` 為存取清單類型，`0x2` 為動態費用。
 
-它還會回傳_以下其中一項_：
+它還會回傳<em>以下其中一項</em>：
 
 - `root`：`DATA` 32 位元組的交易後狀態根（拜占庭升級前）
 - `status`：`QUANTITY` 為 `1`（成功）或 `0`（失敗）
@@ -1658,7 +1658,7 @@ params: [
   - `blockNumber`: `QUANTITY` - 包含該日誌的區塊號碼。當其為待處理時為 `null`。當其為待處理的日誌時為 `null`。
   - `address`: `DATA`，20 位元組 - 產生此日誌的來源地址。
   - `data`: `DATA` - 可變長度的非索引日誌資料。（在 _Solidity_ 中：零個或多個 32 位元組的非索引日誌參數。）
-  - `topics`: `Array of DATA` - 包含 0 到 4 個 32 位元組 `DATA` 的索引日誌參數陣列。（在 _Solidity_ 中：第一個主題是事件簽章的_雜湊_（例如 `Deposit(address,bytes32,uint256)`），除非您使用 `anonymous` 說明符宣告該事件。）
+  - `topics`: `Array of DATA` - 包含 0 到 4 個 32 位元組 `DATA` 的索引日誌參數陣列。（在 _Solidity_ 中：第一個主題是事件簽章的<em>雜湊</em>（例如 `Deposit(address,bytes32,uint256)`），除非您使用 `anonymous` 說明符宣告該事件。）
 
 - **範例**
 

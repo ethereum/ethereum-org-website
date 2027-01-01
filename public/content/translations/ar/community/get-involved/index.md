@@ -108,7 +108,6 @@ lang: ar
 - [قائمة وظائف الكريبتو](https://cryptojobslist.com/ethereum-jobs)
 - [لوحة وظائف Bankless](https://www.bankless.com/jobs)
 - [وظائف Web3](https://web3.career)
-- [Web3 Army](https://web3army.xyz/)
 - [وظائف Crypto Valley](https://cryptovalley.jobs/)
 - [وظائف إيثيريوم](https://startup.jobs/ethereum-jobs)
 

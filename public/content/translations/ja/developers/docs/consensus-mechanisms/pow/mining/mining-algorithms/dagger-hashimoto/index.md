@@ -266,7 +266,7 @@ _役に立ったコミュニティ・リソースをご存知ですか？この�
 
 `produce_dag`関数は偏りのない乱数を生成する必要はありませんが、潜在的な脅威として、`seed**i % P`がごくわずかな値しか取らないことが挙げられます。これにより、パターンを認識しているマイナーが、そうでないマイナーよりも有利になる可能性があります。
 
-これを回避するために、数論の結果を利用します。[_安全素数 (Safe Prime)_](https://en.wikipedia.org/wiki/Safe_prime)は、`(P-1)/2`も素数となるような素数`P`として定義されます。[乗法群](https://en.wikipedia.org/wiki/Multiplicative_group_of_integers_modulo_n)`ℤ/nℤ`の要素`x`の_位数 (order)_ は、次を満たす最小の`m`として定義されます。<pre>xᵐ mod P ≡ 1</pre>
+これを回避するために、数論の結果を利用します。[_安全素数 (Safe Prime)_](https://en.wikipedia.org/wiki/Safe_prime)は、`(P-1)/2`も素数となるような素数`P`として定義されます。[乗法群](https://en.wikipedia.org/wiki/Multiplicative_group_of_integers_modulo_n)`ℤ/nℤ`の要素`x`の<em>位数 (order)</em> は、次を満たす最小の`m`として定義されます。<pre>xᵐ mod P ≡ 1</pre>
 これらの定義に基づき、次のことが成り立ちます。
 
 > 観察1. `x`を安全素数`P`の乗法群`ℤ/Pℤ`の要素とします。`x mod P ≠ 1 mod P`かつ`x mod P ≠ P-1 mod P`である場合、`x`の位数は`P-1`または`(P-1)/2`のいずれかになります。

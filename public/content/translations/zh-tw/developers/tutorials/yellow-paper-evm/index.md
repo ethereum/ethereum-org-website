@@ -55,7 +55,7 @@ EVM 還有一個獨立的非揮發性**儲存 (storage)** 模型，作為系統�
 只有兩種情況會從記憶體中執行程式碼：
 
 - 當一個合約建立另一個合約時（使用 [`CREATE`](https://www.evm.codes/#f0) 或 [`CREATE2`](https://www.evm.codes/#f5)），合約建構函式的程式碼來自記憶體。
-- 在建立_任何_合約期間，建構函式程式碼會執行，然後傳回實際合約的程式碼，這也是來自記憶體。
+- 在建立<em>任何</em>合約期間，建構函式程式碼會執行，然後傳回實際合約的程式碼，這也是來自記憶體。
 
 異常執行 (exceptional execution) 一詞是指導致目前合約執行停止的異常情況。
 
@@ -85,7 +85,7 @@ EVM 還有一個獨立的非揮發性**儲存 (storage)** 模型，作為系統�
 
 函數 _C<sub>mem</sub>_ 在方程式 328 中定義：_C<sub>mem</sub>(a) = G<sub>memory</sub> × a + ⌊a<sup>2</sup> ÷ 512⌋_。_⌊x⌋_ 是底函數 (floor function)，這是一個給定一個值，傳回不大於該值的最大整數的函數。例如，_⌊2.5⌋ = ⌊2⌋ = 2_。當 _a < √512_ 時，_a<sup>2</sup> < 512_，底函數的結果為零。因此，對於前 22 個字組（704 個位元組），成本會隨著所需記憶體字組的數量呈線性上升。超過該點後，_⌊a<sup>2</sup> ÷ 512⌋_ 為正值。當所需的記憶體夠高時，燃料 (gas) 成本與記憶體數量的平方成正比。
 
-**請注意**，這些因素只會影響_固有_的燃料成本——它沒有考慮決定終端使用者需要支付多少費用的費用市場或給驗證者的提示——這只是在 EVM 上執行特定操作的原始成本。
+**請注意**，這些因素只會影響<em>固有</em>的燃料成本——它沒有考慮決定終端使用者需要支付多少費用的費用市場或給驗證者的提示——這只是在 EVM 上執行特定操作的原始成本。
 
 [閱讀更多關於燃料的資訊](/developers/docs/gas/)。
 ## 9.3 執行環境 {#93-execution-env}
@@ -157,10 +157,10 @@ EVM 還有一個獨立的非揮發性**儲存 (storage)** 模型，作為系統�
   堆疊反向溢位 (Stack underflow)，堆疊中沒有足夠的項目供目前的操作碼使用。
 
 - **_w = JUMP ∧ μ<sub>s</sub>[0]∉D(I<sub>b</sub>)_**
-  操作碼是 [`JUMP`](https://www.evm.codes/#56)，且地址不是 [`JUMPDEST`](https://www.evm.codes/#5b)。跳轉_只有_在目的地是 [`JUMPDEST`](https://www.evm.codes/#5b) 時才有效。
+  操作碼是 [`JUMP`](https://www.evm.codes/#56)，且地址不是 [`JUMPDEST`](https://www.evm.codes/#5b)。跳轉<em>只有</em>在目的地是 [`JUMPDEST`](https://www.evm.codes/#5b) 時才有效。
 
 - **_w = JUMPI ∧ μ<sub>s</sub>[1]≠0 ∧ μ<sub>s</sub>[0] ∉ D(I<sub>b</sub>)_**
-  操作碼是 [`JUMPI`](https://www.evm.codes/#57)，條件為真（非零）因此應該發生跳轉，且地址不是 [`JUMPDEST`](https://www.evm.codes/#5b)。跳轉_只有_在目的地是 [`JUMPDEST`](https://www.evm.codes/#5b) 時才有效。
+  操作碼是 [`JUMPI`](https://www.evm.codes/#57)，條件為真（非零）因此應該發生跳轉，且地址不是 [`JUMPDEST`](https://www.evm.codes/#5b)。跳轉<em>只有</em>在目的地是 [`JUMPDEST`](https://www.evm.codes/#5b) 時才有效。
 
 - **_w = RETURNDATACOPY ∧ μ<sub>s</sub>[1]+μ<sub>s</sub>[2]>|| μ<sub>o</sub> ||_**
   操作碼是 [`RETURNDATACOPY`](https://www.evm.codes/#3e)。在這個操作碼中，堆疊元素 _μ<sub>s</sub>[1]_ 是從傳回資料緩衝區讀取的偏移量，而堆疊元素 _μ<sub>s</sub>[2]_ 是資料的長度。當你嘗試讀取超出傳回資料緩衝區末端時，就會發生此條件。請注意，對於呼叫資料或程式碼本身並沒有類似的條件。當你嘗試讀取超出這些緩衝區的末端時，你只會得到零。

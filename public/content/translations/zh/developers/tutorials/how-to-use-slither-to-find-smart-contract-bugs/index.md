@@ -198,7 +198,7 @@ for(uint i; i < range; ++i){
 }
 ```
 
-你的分析将需要知道何时停止。这里有两种主要策略：(1) 对每个节点迭代有限次数，(2) 计算所谓的_不动点 (fixpoint)_。不动点基本上意味着分析该节点不会提供任何有意义的信息。
+你的分析将需要知道何时停止。这里有两种主要策略：(1) 对每个节点迭代有限次数，(2) 计算所谓的<em>不动点 (fixpoint)</em>。不动点基本上意味着分析该节点不会提供任何有意义的信息。
 
 使用不动点的一个示例可以在重入检测器中找到：Slither 探索节点，并寻找外部调用、对存储的写入和读取。一旦它达到不动点（[reentrancy.py#L312-L319](https://github.com/crytic/slither/blob/eef5df948b8992eff85786b6b0bb4a193933e2c9/slither/detectors/reentrancy/reentrancy.py#L312-L319)），它就会停止探索，并通过不同的重入模式（[reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py)、[reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py)、[reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)）分析结果以查看是否存在重入。
 

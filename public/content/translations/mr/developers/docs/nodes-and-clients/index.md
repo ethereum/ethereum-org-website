@@ -269,7 +269,7 @@ Grandine हे GPL-3.0 परवान्यांतर्गत Rust मध�
 - सर्वात जलद समक्रमण रणनीती, सध्या इथरियम मेननेटमध्ये डीफॉल्ट आहे.
 - सुरक्षेशी तडजोड न करता भरपूर डिस्क वापर आणि नेटवर्क बँडविड्थ वाचवते.
 
-[स्नॅप समक्रमणाबद्दल अधिक](https://github.com/ethereum/devp2p/blob/master/caps/snap.md).
+[स्नॅप समक्रमणाबद्दल अधिक](https://github.com/ethereum/network-specs/blob/master/execution/snap.md).
 
 #### लाईट समक्रमण {#light-sync}
 

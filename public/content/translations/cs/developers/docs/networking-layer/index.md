@@ -29,7 +29,7 @@ Oba stacky fungují paralelně. Stack pro objevování přivádí do sítě nov�
 
 Objevování je proces hledání dalších uzlů v síti. To je inicializováno pomocí malé sady zaváděcích uzlů (uzlů, jejichž adresy jsou [pevně zakódovány](https://github.com/ethereum/go-ethereum/blob/master/params/bootnodes.go) v klientovi, takže je lze okamžitě najít a připojit klienta k peerům). Tyto zaváděcí uzly existují pouze proto, aby představily nový uzel skupině peerů – to je jejich jediný účel, neúčastní se běžných úkolů klienta, jako je synchronizace řetězce, a používají se pouze při úplně prvním spuštění klienta.
 
-Protokol používaný pro interakce mezi uzlem a zaváděcím uzlem je upravená forma [Kademlia](https://medium.com/coinmonks/a-brief-overview-of-kademlia-and-its-use-in-various-decentralized-platforms-da08a7f72b8f), která používá [distribuovanou hashovací tabulku](https://en.wikipedia.org/wiki/Distributed_hash_table) ke sdílení seznamů uzlů. Každý uzel má verzi této tabulky obsahující informace potřebné k připojení k jeho nejbližším peerům. Tato „blízkost“ není geografická – vzdálenost je definována podobností ID uzlu. Tabulka každého uzlu je pravidelně obnovována jako bezpečnostní prvek. Například v protokolu pro objevování [discv5](https://github.com/ethereum/devp2p/tree/master/discv5) mohou uzly také posílat „reklamy“, které zobrazují podprotokoly podporované klientem, což umožňuje peerům vyjednávat o protokolech, které mohou oba použít ke komunikaci.
+Protokol používaný pro interakce mezi uzlem a zaváděcím uzlem je upravená forma [Kademlia](https://medium.com/coinmonks/a-brief-overview-of-kademlia-and-its-use-in-various-decentralized-platforms-da08a7f72b8f), která používá [distribuovanou hashovací tabulku](https://en.wikipedia.org/wiki/Distributed_hash_table) ke sdílení seznamů uzlů. Každý uzel má verzi této tabulky obsahující informace potřebné k připojení k jeho nejbližším peerům. Tato „blízkost“ není geografická – vzdálenost je definována podobností ID uzlu. Tabulka každého uzlu je pravidelně obnovována jako bezpečnostní prvek. Například v protokolu pro objevování [discv5](https://github.com/ethereum/network-specs/tree/master/discovery/discv5) mohou uzly také posílat „reklamy“, které zobrazují podprotokoly podporované klientem, což umožňuje peerům vyjednávat o protokolech, které mohou oba použít ke komunikaci.
 
 Objevování začíná hrou PING-PONG. Úspěšný PING-PONG „sváže“ nový uzel se zaváděcím uzlem. Počáteční zpráva, která upozorní zaváděcí uzel na existenci nového uzlu vstupujícího do sítě, je `PING`. Tento `PING` obsahuje zahašované informace o novém uzlu, zaváděcím uzlu a časové razítko vypršení platnosti. Zaváděcí uzel přijme `PING` a vrátí `PONG` obsahující hash `PING`. Pokud se hashe `PING` a `PONG` shodují, pak je spojení mezi novým uzlem a zaváděcím uzlem ověřeno a říká se, že jsou „svázány“.
 
@@ -41,7 +41,7 @@ Jakmile nový uzel obdrží od zaváděcího uzlu seznam sousedů, zahájí s ka
 start client --> connect to bootnode --> bond to bootnode --> find neighbours --> bond to neighbours
 ```
 
-Exekuční klienti v současnosti používají protokol pro objevování [Discv4](https://github.com/ethereum/devp2p/blob/master/discv4.md) a probíhá aktivní snaha o migraci na protokol [discv5](https://github.com/ethereum/devp2p/tree/master/discv5).
+Exekuční klienti v současnosti používají protokol pro objevování [Discv4](https://github.com/ethereum/network-specs/blob/master/discovery/discv4/discv4.md) a probíhá aktivní snaha o migraci na protokol [discv5](https://github.com/ethereum/network-specs/tree/master/discovery/discv5).
 
 #### ENR: Záznamy uzlů Etherea (Ethereum Node Records) {#enr}
 
@@ -53,7 +53,7 @@ UDP nepodporuje žádnou kontrolu chyb, opětovné odesílání neúspěšných 
 
 ### devp2p {#devp2p}
 
-devp2p je sám o sobě celý stack protokolů, které Ethereum implementuje k vytvoření a udržování peer-to-peer sítě. Poté, co nové uzly vstoupí do sítě, se jejich interakce řídí protokoly ve stacku [devp2p](https://github.com/ethereum/devp2p). Všechny tyto protokoly běží nad TCP a zahrnují transportní protokol RLPx, wire protokol a několik podprotokolů. [RLPx](https://github.com/ethereum/devp2p/blob/master/rlpx.md) je protokol, který řídí zahajování, ověřování a udržování relací mezi uzly. RLPx kóduje zprávy pomocí rekurzivní předpony délky (RLP), což je velmi prostorově efektivní metoda kódování dat do minimální struktury pro odesílání mezi uzly.
+devp2p je sám o sobě celý stack protokolů, které Ethereum implementuje k vytvoření a udržování peer-to-peer sítě. Poté, co nové uzly vstoupí do sítě, se jejich interakce řídí protokoly ve stacku [devp2p](https://github.com/ethereum/devp2p). Všechny tyto protokoly běží nad TCP a zahrnují transportní protokol RLPx, wire protokol a několik podprotokolů. [RLPx](https://github.com/ethereum/network-specs/blob/master/transport/rlpx.md) je protokol, který řídí zahajování, ověřování a udržování relací mezi uzly. RLPx kóduje zprávy pomocí rekurzivní předpony délky (RLP), což je velmi prostorově efektivní metoda kódování dat do minimální struktury pro odesílání mezi uzly.
 
 Relace RLPx mezi dvěma uzly začíná počátečním kryptografickým handshake. To zahrnuje odeslání ověřovací zprávy uzlem, která je následně ověřena peerem. Při úspěšném ověření peer vygeneruje zprávu o potvrzení ověření, kterou vrátí iniciačnímu uzlu. Jedná se o proces výměny klíčů, který umožňuje uzlům komunikovat soukromě a bezpečně. Úspěšný kryptografický handshake pak spustí odeslání zprávy „hello“ oběma uzly navzájem „po drátě“ (on the wire). Wire protokol je iniciován úspěšnou výměnou zpráv hello.
 
@@ -73,19 +73,19 @@ Spolu se zprávami hello může wire protokol také odeslat zprávu „disconnec
 
 #### Wire protokol {#wire-protocol}
 
-Jakmile jsou peery připojeny a byla zahájena relace RLPx, wire protokol definuje, jak peery komunikují. Původně wire protokol definoval tři hlavní úkoly: synchronizaci řetězce, šíření bloku a výměnu transakcí. Jakmile však Ethereum přešlo na důkaz podílem (PoS), šíření bloku a synchronizace řetězce se staly součástí vrstvy konsensu. Výměna transakcí je stále v kompetenci exekučních klientů. Výměna transakcí označuje výměnu čekajících transakcí mezi uzly, aby tvůrci bloků mohli některé z nich vybrat pro zahrnutí do dalšího bloku. Podrobné informace o těchto úkolech jsou k dispozici [zde](https://github.com/ethereum/devp2p/blob/master/caps/eth.md). Klienti, kteří podporují tyto podprotokoly, je zpřístupňují prostřednictvím [JSON-RPC](/developers/docs/apis/json-rpc/).
+Jakmile jsou peery připojeny a byla zahájena relace RLPx, wire protokol definuje, jak peery komunikují. Původně wire protokol definoval tři hlavní úkoly: synchronizaci řetězce, šíření bloku a výměnu transakcí. Jakmile však Ethereum přešlo na důkaz podílem (PoS), šíření bloku a synchronizace řetězce se staly součástí vrstvy konsensu. Výměna transakcí je stále v kompetenci exekučních klientů. Výměna transakcí označuje výměnu čekajících transakcí mezi uzly, aby tvůrci bloků mohli některé z nich vybrat pro zahrnutí do dalšího bloku. Podrobné informace o těchto úkolech jsou k dispozici [zde](https://github.com/ethereum/network-specs/blob/master/execution/eth.md). Klienti, kteří podporují tyto podprotokoly, je zpřístupňují prostřednictvím [JSON-RPC](/developers/docs/apis/json-rpc/).
 
 #### les (lehký podprotokol Etherea) {#les}
 
-Toto je minimální protokol pro synchronizaci lehkých klientů. Tradičně se tento protokol používal zřídka, protože plné uzly musí poskytovat data lehkým klientům bez jakékoliv motivace. Výchozím chováním exekučních klientů je neposkytovat data lehkých klientů přes les. Více informací je k dispozici ve [specifikaci](https://github.com/ethereum/devp2p/blob/master/caps/les.md) les.
+Toto je minimální protokol pro synchronizaci lehkých klientů. Tradičně se tento protokol používal zřídka, protože plné uzly musí poskytovat data lehkým klientům bez jakékoliv motivace. Výchozím chováním exekučních klientů je neposkytovat data lehkých klientů přes les. Více informací je k dispozici ve [specifikaci](https://github.com/ethereum/network-specs/blob/277ceb399c15df86efb17d51eb58200c26879784/caps/les.md) les.
 
 #### Snap {#snap}
 
-[Snap protokol](https://github.com/ethereum/devp2p/blob/master/caps/snap.md#ethereum-snapshot-protocol-snap) je volitelné rozšíření, které umožňuje peerům vyměňovat si snímky nedávných stavů, což umožňuje peerům ověřovat data účtů a úložišť, aniž by museli stahovat mezilehlé uzly Merkle trie.
+[Snap protokol](https://github.com/ethereum/network-specs/blob/master/execution/snap.md#ethereum-snapshot-protocol-snap) je volitelné rozšíření, které umožňuje peerům vyměňovat si snímky nedávných stavů, což umožňuje peerům ověřovat data účtů a úložišť, aniž by museli stahovat mezilehlé uzly Merkle trie.
 
 #### Wit (protokol svědků) {#wit}
 
-[Protokol svědků](https://github.com/ethereum/devp2p/blob/master/caps/wit.md#ethereum-witness-protocol-wit) je volitelné rozšíření, které umožňuje výměnu svědků stavu mezi peery, což pomáhá synchronizovat klienty na špičku řetězce.
+[Protokol svědků](https://github.com/ethereum/network-specs/blob/277ceb399c15df86efb17d51eb58200c26879784/caps/wit.md#ethereum-witness-protocol-wit) je volitelné rozšíření, které umožňuje výměnu svědků stavu mezi peery, což pomáhá synchronizovat klienty na špičku řetězce.
 
 #### Whisper {#whisper}
 

@@ -4,7 +4,7 @@ description: "工作量證明共識協定及其在以太坊中作用的解釋。
 lang: zh-tw
 ---
 
-[以太坊](/)網路最初使用的共識機制包含**[工作量證明 (PoW)](/developers/docs/consensus-mechanisms/pow)**。這允許以太坊網路的節點對記錄在以太坊區塊鏈上的所有資訊狀態達成共識，並防止某些類型的經濟攻擊。然而，以太坊在 2022 年關閉了工作量證明，並開始改用[權益證明 (PoS)](/developers/docs/consensus-mechanisms/pos)。
+[以太坊](/)網路最初使用的共識機制包含<strong>[工作量證明 (PoW)](/developers/docs/consensus-mechanisms/pow)</strong>。這允許以太坊網路的節點對記錄在以太坊區塊鏈上的所有資訊狀態達成共識，並防止某些類型的經濟攻擊。然而，以太坊在 2022 年關閉了工作量證明，並開始改用[權益證明 (PoS)](/developers/docs/consensus-mechanisms/pos)。
 
 <Alert variant="update">
 <AlertEmoji text=":wave:"/>

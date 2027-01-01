@@ -158,10 +158,10 @@ EVM에는 시스템 상태의 일부로 유지되는 별도의 비휘발성 **�
   스택 언더플로, 현재 연산 코드에 대해 스택에 항목이 충분하지 않습니다.
 
 - **_w = JUMP ∧ μ<sub>s</sub>[0]∉D(I<sub>b</sub>)_**
-  연산 코드가 [`JUMP`](https://www.evm.codes/#56)이고 주소가 [`JUMPDEST`](https://www.evm.codes/#5b)가 아닙니다. 점프는 목적지가 [`JUMPDEST`](https://www.evm.codes/#5b)일 때_만_ 유효합니다.
+  연산 코드가 [`JUMP`](https://www.evm.codes/#56)이고 주소가 [`JUMPDEST`](https://www.evm.codes/#5b)가 아닙니다. 점프는 목적지가 [`JUMPDEST`](https://www.evm.codes/#5b)일 때<em>만</em> 유효합니다.
 
 - **_w = JUMPI ∧ μ<sub>s</sub>[1]≠0 ∧ μ<sub>s</sub>[0] ∉ D(I<sub>b</sub>)_**
-  연산 코드가 [`JUMPI`](https://www.evm.codes/#57)이고, 조건이 참(0이 아님)이므로 점프가 발생해야 하며, 주소가 [`JUMPDEST`](https://www.evm.codes/#5b)가 아닙니다. 점프는 목적지가 [`JUMPDEST`](https://www.evm.codes/#5b)일 때_만_ 유효합니다.
+  연산 코드가 [`JUMPI`](https://www.evm.codes/#57)이고, 조건이 참(0이 아님)이므로 점프가 발생해야 하며, 주소가 [`JUMPDEST`](https://www.evm.codes/#5b)가 아닙니다. 점프는 목적지가 [`JUMPDEST`](https://www.evm.codes/#5b)일 때<em>만</em> 유효합니다.
 
 - **_w = RETURNDATACOPY ∧ μ<sub>s</sub>[1]+μ<sub>s</sub>[2]>|| μ<sub>o</sub> ||_**
   연산 코드는 [`RETURNDATACOPY`](https://www.evm.codes/#3e)입니다. 이 연산 코드에서 스택 요소 <em>μ<sub>s</sub>[1]</em>은 반환 데이터 버퍼에서 읽을 오프셋이고, 스택 요소 <em>μ<sub>s</sub>[2]</em>는 데이터의 길이입니다. 이 조건은 반환 데이터 버퍼의 끝을 넘어 읽으려고 할 때 발생합니다. 콜 데이터나 코드 자체에는 이와 유사한 조건이 없다는 점에 유의하세요. 해당 버퍼의 끝을 넘어 읽으려고 하면 0만 반환됩니다.

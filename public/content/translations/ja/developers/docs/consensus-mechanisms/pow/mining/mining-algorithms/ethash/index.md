@@ -97,7 +97,7 @@ def mkcache(cache_size, seed):
     return o
 ```
 
-キャッシュの生成プロセスでは、まず32 MBのメモリを順次満たし、次に[_Strict Memory Hard Hashing Functions_ (2014)](http://www.hashcash.org/papers/memohash.pdf)に記載されているSergio Demian Lernerの_RandMemoHash_アルゴリズムを3パス（`CACHE_ROUNDS`）実行します。出力は、524288個の64バイト値のセットになります。
+キャッシュの生成プロセスでは、まず32 MBのメモリを順次満たし、次に[_Strict Memory Hard Hashing Functions_ (2014)](http://www.hashcash.org/papers/memohash.pdf)に記載されているSergio Demian Lernerの<em>RandMemoHash</em>アルゴリズムを3パス（`CACHE_ROUNDS`）実行します。出力は、524288個の64バイト値のセットになります。
 
 ## データ集約関数 {#date-aggregation-function}
 

@@ -316,7 +316,7 @@
   "receipt-term": "Stvrzenka",
   "receipt-definition": "Data vrácená klientem Etherea, která představují výsledek konkrétní <a href=\"/glossary/#transaction\">transakce</a>, včetně <a href=\"/glossary/#hash\">hashe</a> transakce, čísla jejího <a href=\"/glossary/#block\">bloku</a>, množství spotřebovaného <a href=\"/glossary/#gas\">gasu</a> a v případě nasazení <a href=\"/glossary/#smart-contract\">chytrého kontraktu</a> také <a href=\"/glossary/#address\">adresu</a> kontraktu.",
   "recovery-phrase-term": "Seed fráze / obnovovací fráze",
-  "recovery-phrase-definition": "Seznam slov, který obdržíte při vytváření digitální peněženky. Funguje jako heslo, které vám pomůže získat zpět přístup k vaší peněžence, pokud jej ztratíte, a zajistí, že nepřijdete o své digitální peníze nebo tokeny.",
+  "recovery-phrase-definition": "Seznam slov, který dokáže obnovit přístup k účtům v peněžence. Kdokoli, kdo tuto frázi zná, ji může použít, proto ji udržujte v tajnosti. <a href=\"/security/ethereum/#protect-your-recovery-phrase\">Přečtěte si, jak chránit svou obnovovací frázi</a>.",
   "re-entrancy-attack-term": "Re-entrancy útok",
   "re-entrancy-attack-definition": "Útok, který spočívá v tom, že kontrakt útočníka volá funkci kontraktu oběti takovým způsobem, že během provádění oběť znovu rekurzivně zavolá kontrakt útočníka. To může vést například ke krádeži prostředků přeskočením částí kontraktu oběti, které aktualizují zůstatky nebo počítají částky pro výběr. <a href=\"/developers/docs/smart-contracts/security/#reentrancy\">Více o re-entrancy</a>.",
   "reward-term": "Odměna",

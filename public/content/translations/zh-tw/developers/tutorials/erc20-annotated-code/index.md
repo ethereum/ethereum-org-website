@@ -31,7 +31,7 @@ published: 2021-03-09
 
 如果你是一位經驗豐富的程式設計師，你可能記得在 [Java](https://www.w3schools.com/java/java_interface.asp) 甚至 [C 標頭檔](https://gcc.gnu.org/onlinedocs/cpp/Header-Files.html)中看過類似的結構。
 
-這是來自 OpenZeppelin 的 [ERC-20 介面](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v3.3.0/contracts/token/ERC20/IERC20.sol)定義。它是將[人類可讀的標準](https://eips.ethereum.org/EIPS/eip-20)轉換為 Solidity 程式碼。當然，介面本身並不定義_如何_做任何事情。這將在下面的合約原始碼中解釋。
+這是來自 OpenZeppelin 的 [ERC-20 介面](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v3.3.0/contracts/token/ERC20/IERC20.sol)定義。它是將[人類可讀的標準](https://eips.ethereum.org/EIPS/eip-20)轉換為 Solidity 程式碼。當然，介面本身並不定義<em>如何</em>做任何事情。這將在下面的合約原始碼中解釋。
 
 &nbsp;
 
@@ -460,7 +460,7 @@ contract ERC20 is Context, IERC20 {
     }
 ```
 
-我們使用內部函式來盡量減少發生狀態改變的地方。_任何_改變狀態的函式都是潛在的安全風險，需要進行安全稽核。這樣我們出錯的機會就更少了。
+我們使用內部函式來盡量減少發生狀態改變的地方。<em>任何</em>改變狀態的函式都是潛在的安全風險，需要進行安全稽核。這樣我們出錯的機會就更少了。
 
 #### transferFrom 函式 {#transferfrom}
 

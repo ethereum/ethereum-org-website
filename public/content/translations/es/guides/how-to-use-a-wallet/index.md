@@ -21,12 +21,12 @@ Tu dirección es como la dirección de tu casa: necesitas decirle a la gente cu�
 
 Necesitas proporcionar tu dirección pública a quien quiera enviarte dinero. Muchas aplicaciones de billetera te permiten copiar tu dirección o mostrar un código QR para escanear y facilitar su uso. Evita escribir cualquier dirección de Ethereum manualmente. Esto puede llevar fácilmente a errores tipográficos y a la pérdida de fondos.
 
-Diferentes aplicaciones pueden variar o usar un lenguaje diferente, pero deberían guiarte a través de un proceso similar si estás intentando transferir fondos.
+Diferentes aplicaciones pueden variar o usar un lenguaje diferente, pero deberían guiarte a través de un proceso similar si estás intentando recibir cripto.
 
 1. Abre tu aplicación de billetera.
 2. Haz clic en "Recibir" (o una opción con palabras similares).
 3. Copia tu dirección de Ethereum al portapapeles.
-4. Proporciona al remitente tu dirección de recepción de Ethereum.
+4. Comparte tu dirección de recepción y el nombre de la red con el remitente.
 
 ## Enviar criptomonedas {#send-cryptocurrency}
 
@@ -73,6 +73,14 @@ Tu dirección será la misma en todos los proyectos de Ethereum. No necesitas re
 </Alert>
 
 ## Preguntas frecuentes {#frequently-asked-questions}
+
+### ¿Qué es una frase semilla? {#what-is-a-seed-phrase}
+
+Una frase semilla, también llamada frase de recuperación, es una lista de palabras que puede restaurar el acceso a tus cuentas. Nunca necesitas compartirla para recibir ETH o conectarte a una aplicación. [Aprende cómo proteger tu frase de recuperación](/security/ethereum/#protect-your-recovery-phrase).
+
+### ¿Qué pasa si pierdo mi frase de recuperación? {#lost-recovery-phrase}
+
+Si aún tienes acceso a tu billetera, revisa sus opciones de respaldo antes de cerrar sesión o eliminar la aplicación. Si la frase era tu único método de recuperación y ya no tienes acceso, el soporte no puede restablecerla por ti. Para evitar depender de una sola frase, [consulta billeteras con otras opciones de recuperación](/security/ethereum/#go-beyond-a-single-key).
 
 ### Si poseo una dirección de ETH, ¿poseo la misma dirección en otras cadenas de bloques? {#if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains}
 

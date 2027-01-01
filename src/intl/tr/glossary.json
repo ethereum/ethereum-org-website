@@ -316,7 +316,7 @@
   "receipt-term": "Makbuz",
   "receipt-definition": "Belirli bir <a href=\"/glossary/#transaction\">işlemin</a> sonucunu temsil etmek üzere bir Ethereum istemcisi tarafından döndürülen ve işlemin bir <a href=\"/glossary/#hash\">hash'ini</a>, <a href=\"/glossary/#block\">blok</a> numarasını, kullanılan <a href=\"/glossary/#gas\">gaz</a> miktarını ve bir <a href=\"/glossary/#smart-contract\">akıllı sözleşme</a> dağıtılması durumunda sözleşmenin <a href=\"/glossary/#address\">adresini</a> içeren veri.",
   "recovery-phrase-term": "Kurtarma ifadesi",
-  "recovery-phrase-definition": "Dijital bir cüzdan oluşturduğunuzda size verilen bir kelime listesi. Erişiminizi kaybetmeniz durumunda cüzdanınıza tekrar girmenize yardımcı olabilecek bir şifre gibi davranarak dijital paranızı veya token'larınızı kaybetmemenizi sağlar.",
+  "recovery-phrase-definition": "Bir cüzdandaki hesaplara erişimi geri kazandırabilen bir kelime listesi. Bu ifadeye sahip olan herkes onu kullanabilir, bu nedenle gizli tutun. <a href=\"/security/ethereum/#protect-your-recovery-phrase\">Kurtarma ifadenizi nasıl koruyacağınızı öğrenin</a>.",
   "re-entrancy-attack-term": "Yeniden giriş saldırısı",
   "re-entrancy-attack-definition": "Saldırgan bir sözleşmenin, kurban sözleşmenin bir fonksiyonunu, yürütme sırasında kurbanın saldırgan sözleşmeyi özyineli olarak tekrar çağıracağı şekilde çağırmasından oluşan bir saldırı. Bu, örneğin kurban sözleşmenin bakiyeleri güncelleyen veya çekim miktarlarını sayan kısımlarını atlayarak fonların çalınmasıyla sonuçlanabilir. <a href=\"/developers/docs/smart-contracts/security/#reentrancy\">Yeniden giriş hakkında daha fazla bilgi</a>.",
   "reward-term": "Ödül",

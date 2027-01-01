@@ -187,6 +187,7 @@
   "error-page-description": "يمكنك مساعدتنا في التحسين من خلال الإبلاغ عن هذه المشكلة في <a href='https://github.com/ethereum/ethereum-org-website/issues/new?label%3A%22bug%20%F0%9F%90%9B%22&template=bug_report.yaml'>مستودع ⁦GitHub⁩ الخاص بنا</a>.",
   "error-page-home-link": "العودة إلى الصفحة الرئيسية",
   "esp": "برنامج دعم النظام البيئي",
+  "eth-convert-to-usd": "تحويل ⁦ETH⁩ إلى دولار أمريكي",
   "eth-current-price": "السعر الحالي لـ ⁦ETH⁩ (بالدولار الأمريكي)",
   "ethereum": "إيثيريوم",
   "ethereum-brand-assets": "أصول العلامة التجارية لإيثيريوم",

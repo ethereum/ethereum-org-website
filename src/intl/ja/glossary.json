@@ -316,7 +316,7 @@
   "receipt-term": "レシート",
   "receipt-definition": "特定の<a href=\"/glossary/#transaction\">トランザクション</a>の結果を表すためにイーサリアムのクライアントから返されるデータ。これには、トランザクションの<a href=\"/glossary/#hash\">ハッシュ</a>、その<a href=\"/glossary/#block\">ブロック</a>番号、使用された<a href=\"/glossary/#gas\">ガス</a>の量、および<a href=\"/glossary/#smart-contract\">スマート・コントラクト</a>のデプロイの場合はコントラクトの<a href=\"/glossary/#address\">アドレス</a>が含まれます。",
   "recovery-phrase-term": "シード・フレーズ／リカバリー・フレーズ",
-  "recovery-phrase-definition": "デジタルウォレットを作成する際に提供される単語のリストです。アクセスできなくなった場合にウォレットを復元するためのパスワードのように機能し、デジタルマネーやトークンを失わないようにします。",
+  "recovery-phrase-definition": "ウォレット内のアカウントへのアクセスを復元できる単語のリストです。このフレーズを知っている人なら誰でも使用できるため、秘密にしてください。<a href=\"/security/ethereum/#protect-your-recovery-phrase\">リカバリー・フレーズを保護する方法をご覧ください</a>。",
   "re-entrancy-attack-term": "リエントランシー攻撃",
   "re-entrancy-attack-definition": "攻撃者のコントラクトが被害者のコントラクトの関数を呼び出し、その実行中に被害者が攻撃者のコントラクトを再帰的に再度呼び出すようにする攻撃です。これにより、例えば、残高を更新したり引き出し額を計算したりする被害者コントラクトの一部をスキップして、資金を盗むことができます。<a href=\"/developers/docs/smart-contracts/security/#reentrancy\">リエントランシー攻撃の詳細</a>。",
   "reward-term": "報酬",

@@ -255,7 +255,7 @@ React 元件的 JSX <em>必須</em>回傳單一 HTML 元件。當我們有多個
           <hr />
 ```
 
-JSX 遵循 XML 標準，這比 HTML 更嚴格。如果標籤沒有對應的結束標籤，它_必須_在末尾有一個斜線 (`/`) 來終止它。
+JSX 遵循 XML 標準，這比 HTML 更嚴格。如果標籤沒有對應的結束標籤，它<em>必須</em>在末尾有一個斜線 (`/`) 來終止它。
 
 這裡我們有兩個這樣的標籤，`<Greeter />`（它實際上包含與合約對話的 HTML 程式碼）和[用於水平線的 `<hr />`](https://www.w3schools.com/tags/tag_hr.asp)。
 
@@ -273,7 +273,7 @@ JSX 遵循 XML 標準，這比 HTML 更嚴格。如果標籤沒有對應的結�
       {connection.status !== 'connected' && (
 ```
 
-如果我們_未_連線，則顯示連線到錢包的必要選項。
+如果我們<em>未</em>連線，則顯示連線到錢包的必要選項。
 
 ```tsx
         <div>
@@ -349,7 +349,7 @@ let greeterABI = [
 `Greeter` 合約的 ABI。
 如果你同時開發合約和 UI，你通常會將它們放在同一個儲存庫中，並將 Solidity 編譯器產生的 ABI 作為應用程式中的檔案使用。然而，這裡不需要這樣做，因為合約已經開發完成且不會變更。
 
-我們使用 [`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions) 告訴 TypeScript 這是一個_真正的_常數。通常，當你在 JavaScript 中指定 `const x = {"a": 1}` 時，你可以變更 `x` 中的值，你只是不能對其進行賦值。
+我們使用 [`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions) 告訴 TypeScript 這是一個<em>真正的</em>常數。通常，當你在 JavaScript 中指定 `const x = {"a": 1}` 時，你可以變更 `x` 中的值，你只是不能對其進行賦值。
 
 ```tsx
 type AddressPerBlockchainType = {
@@ -548,7 +548,7 @@ React 的 [`useState` Hook](https://www.w3schools.com/react/react_usestate.asp) 
 
 1. 使用 [`eth_estimateGas`](/developers/docs/apis/json-rpc/#eth-estimategas) 將交易發送到區塊鏈中的節點。
 2. 等待節點的回應。
-3. 收到回應後，要求使用者透過錢包簽署交易。此步驟_必須_在收到節點回應後發生，因為在簽署之前會向使用者顯示交易的燃料成本。
+3. 收到回應後，要求使用者透過錢包簽署交易。此步驟<em>必須</em>在收到節點回應後發生，因為在簽署之前會向使用者顯示交易的燃料成本。
 4. 等待使用者授權。
 5. 再次發送交易，這次使用 [`eth_sendRawTransaction`](/developers/docs/apis/json-rpc/#eth-sendrawtransaction)。
 

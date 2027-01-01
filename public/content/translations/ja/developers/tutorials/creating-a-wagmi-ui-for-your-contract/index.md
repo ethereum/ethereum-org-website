@@ -226,7 +226,7 @@ Reactフックの[`useEffect`](https://react.dev/reference/react/useEffect)を�
     <>
 ```
 
-ReactコンポーネントのJSXは、単一のHTMLコンポーネントを返す_必要があります_。複数のコンポーネントがあり、それらすべてをラップするコンテナが必要ない場合は、空のコンポーネント（`<> ... </>`）を使用してそれらを単一のコンポーネントに結合します。
+ReactコンポーネントのJSXは、単一のHTMLコンポーネントを返す<em>必要があります</em>。複数のコンポーネントがあり、それらすべてをラップするコンテナが必要ない場合は、空のコンポーネント（`<> ... </>`）を使用してそれらを単一のコンポーネントに結合します。
 
 ```tsx
       <h2>Connection</h2>
@@ -255,7 +255,7 @@ ReactコンポーネントのJSXは、単一のHTMLコンポーネントを返�
           <hr />
 ```
 
-JSXはHTMLよりも厳密なXML標準に従います。タグに対応する終了タグがない場合は、終了させるために最後にスラッシュ（`/`）を付ける_必要があります_。
+JSXはHTMLよりも厳密なXML標準に従います。タグに対応する終了タグがない場合は、終了させるために最後にスラッシュ（`/`）を付ける<em>必要があります</em>。
 
 ここにはそのようなタグが2つあります。`<Greeter />`（実際にコントラクトと通信するHTMLコードが含まれています）と、[水平線用の`<hr />`](https://www.w3schools.com/tags/tag_hr.asp)です。
 
@@ -273,7 +273,7 @@ JSXはHTMLよりも厳密なXML標準に従います。タグに対応する終�
       {connection.status !== 'connected' && (
 ```
 
-接続されて_いない_場合は、ウォレットに接続するために必要なオプションを表示します。
+接続されて<em>いない</em>場合は、ウォレットに接続するために必要なオプションを表示します。
 
 ```tsx
         <div>
@@ -349,7 +349,7 @@ let greeterABI = [
 `Greeter`コントラクトのABIです。
 コントラクトとUIを同時に開発している場合、通常はそれらを同じリポジトリに配置し、Solidityコンパイラによって生成されたABIをアプリケーション内のファイルとして使用します。ただし、ここではコントラクトがすでに開発されており変更されないため、その必要はありません。
 
-[`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions)を使用して、これが_真の_定数であることをTypeScriptに伝えます。通常、JavaScriptで`const x = {"a": 1}`と指定した場合、`x`の値を変更することはできますが、代入することはできません。
+[`as const`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions)を使用して、これが<em>真の</em>定数であることをTypeScriptに伝えます。通常、JavaScriptで`const x = {"a": 1}`と指定した場合、`x`の値を変更することはできますが、代入することはできません。
 
 ```tsx
 type AddressPerBlockchainType = {
@@ -548,7 +548,7 @@ ABIが`as const`として宣言されているため、Wagmiはイベントフ�
 
 1. [`eth_estimateGas`](/developers/docs/apis/json-rpc/#eth-estimategas)を使用して、ブロックチェーン内のノードにトランザクションを送信します。
 2. ノードからの応答を待ちます。
-3. 応答を受信したら、ウォレットを通じてトランザクションに署名するようにユーザーに求めます。ユーザーは署名する前にトランザクションのガス代を表示されるため、このステップはノードの応答を受信した後に実行する_必要があります_。
+3. 応答を受信したら、ウォレットを通じてトランザクションに署名するようにユーザーに求めます。ユーザーは署名する前にトランザクションのガス代を表示されるため、このステップはノードの応答を受信した後に実行する<em>必要があります</em>。
 4. ユーザーが承認するのを待ちます。
 5. 今度は[`eth_sendRawTransaction`](/developers/docs/apis/json-rpc/#eth-sendrawtransaction)を使用して、トランザクションを再度送信します。
 

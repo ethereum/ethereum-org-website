@@ -108,7 +108,6 @@ Das Ethereum-Ökosystem hat es sich zur Aufgabe gemacht, öffentliche Güter und
 - [Crypto Jobs List](https://cryptojobslist.com/ethereum-jobs)
 - [Bankless-Jobbörse](https://www.bankless.com/jobs)
 - [Web3 Jobs](https://web3.career)
-- [Web3 Army](https://web3army.xyz/)
 - [Crypto Valley Jobs](https://cryptovalley.jobs/)
 - [Ethereum Jobs](https://startup.jobs/ethereum-jobs)
 

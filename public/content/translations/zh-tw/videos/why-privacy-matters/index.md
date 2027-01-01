@@ -13,7 +13,7 @@ author: TED
 breadcrumb: "隱私"
 ---
 
-這是一場由**格倫·格林沃爾德（Glenn Greenwald）**發表的 TED 演講。他是最早查看並報導愛德華·史諾登（Edward Snowden）機密文件的記者之一。他在演講中闡述了為什麼隱私對每個人都很重要，並駁斥了只有做了虧心事的人才需要擔心大規模監控的論點。演講結束後，TED 的布魯諾·朱薩尼（Bruno Giussani）與他進行了問答。
+這是一場由<strong>格倫·格林沃爾德（Glenn Greenwald）</strong>發表的 TED 演講。他是最早查看並報導愛德華·史諾登（Edward Snowden）機密文件的記者之一。他在演講中闡述了為什麼隱私對每個人都很重要，並駁斥了只有做了虧心事的人才需要擔心大規模監控的論點。演講結束後，TED 的布魯諾·朱薩尼（Bruno Giussani）與他進行了問答。
 
 *本逐字稿是 TED 發布的[原始影片逐字稿](https://www.youtube.com/watch?v=pcSlowAhvUk)的無障礙副本。為了提高可讀性，內容經過了輕微的編輯。*
 

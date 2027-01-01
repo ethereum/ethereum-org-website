@@ -290,25 +290,15 @@ Ecco un elenco di alcuni dei fornitori di nodi Ethereum più popolari, sentiti l
     - Account manager personale
     - Nodi condivisi, di archivio, di backup e dedicati
 
-- [**Pocket Network**](https://www.pokt.network/)
-  - [Documentazione](https://docs.pokt.network/)
+- [**Pocket Network**](https://pocket.network/)
+  - [Documentazione](https://docs.pocket.network/)
   - Funzionalità
-    - Protocollo RPC decentralizzato e marketplace
-    - Livello gratuito di 1 milione di richieste al giorno (per endpoint, max 2)
-    - Programma Pre-Stake+ (se hai bisogno di più di 1 milione di richieste al giorno)
-    - Oltre 15 blockchain supportate
-    - Oltre 6400 nodi che guadagnano POKT per servire le applicazioni
-    - Supporto per nodi di archivio, nodi di archivio con tracciamento e nodi di testnet
-    - Diversità dei client dei nodi della Mainnet di Ethereum
-    - Nessun singolo punto di errore
-    - Zero tempi di inattività
-    - Tokenomics conveniente quasi a zero (metti in staking POKT una volta per la larghezza di banda della rete)
-    - Nessun costo irrecuperabile mensile, trasforma la tua infrastruttura in un asset
-    - Bilanciamento del carico integrato nel protocollo
-    - Scala all'infinito il numero di richieste al giorno e di nodi all'ora in base alle tue esigenze
-    - L'opzione più privata e resistente alla censura
-    - Supporto pratico per gli sviluppatori
-    - Dashboard e analisi di [Pocket Portal](https://bit.ly/ETHorg_POKTportal)
+    - Rete RPC decentralizzata servita da fornitori indipendenti
+    - Endpoint pubblici gratuiti e senza chiavi con limiti di frequenza pubblicati
+    - Mainnet di Ethereum, Sepolia e layer 2 tra cui Arbitrum, Base, Optimism, Linea, Scroll e zkSync Era
+    - Supporto per i dati di archivio
+    - Le richieste aggirano automaticamente i problemi
+    - [Portale API pubblico](https://api.pocket.network/)
 
 - [**QuickNode**](https://www.quicknode.com)
   - [Documentazione](https://www.quicknode.com/docs/)

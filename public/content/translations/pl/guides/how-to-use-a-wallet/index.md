@@ -21,12 +21,12 @@ Twój adres jest jak adres domowy: musisz powiedzieć ludziom, jaki on jest, aby
 
 Musisz podać swój adres publiczny każdemu, kto chce wysłać Ci pieniądze. Wiele aplikacji portfeli pozwala skopiować adres lub wyświetlić kod QR do zeskanowania w celu ułatwienia obsługi. Unikaj ręcznego wpisywania jakiegokolwiek adresu Ethereum. Może to łatwo doprowadzić do błędów przy przepisywaniu i utraty środków.
 
-Różne aplikacje mogą się różnić lub używać innego języka, ale powinny przeprowadzić Cię przez podobny proces, jeśli próbujesz wykonać transfer środków.
+Różne aplikacje mogą się różnić lub używać innego języka, ale powinny przeprowadzić Cię przez podobny proces, jeśli próbujesz otrzymać krypto.
 
 1. Otwórz aplikację swojego portfela.
 2. Kliknij „Odbierz” (lub podobnie brzmiącą opcję).
 3. Skopiuj swój adres Ethereum do schowka.
-4. Podaj nadawcy swój adres odbiorczy Ethereum.
+4. Udostępnij nadawcy swój adres odbiorczy oraz nazwę sieci.
 
 ## Wysyłanie kryptowaluty {#send-cryptocurrency}
 
@@ -73,6 +73,14 @@ Twój adres będzie taki sam we wszystkich projektach Ethereum. Nie musisz rejes
 </Alert>
 
 ## Często zadawane pytania {#frequently-asked-questions}
+
+### Czym jest fraza seed? {#what-is-a-seed-phrase}
+
+Fraza seed, nazywana również frazą odzyskiwania, to lista słów, która pozwala przywrócić dostęp do Twoich kont. Nigdy nie musisz jej udostępniać, aby otrzymać ETH lub połączyć się z aplikacją. [Dowiedz się, jak chronić swoją frazę odzyskiwania](/security/ethereum/#protect-your-recovery-phrase).
+
+### Co jeśli zgubię moją frazę odzyskiwania? {#lost-recovery-phrase}
+
+Jeśli nadal masz dostęp do swojego portfela, sprawdź jego opcje kopii zapasowej przed wylogowaniem się lub usunięciem aplikacji. Jeśli fraza była Twoją jedyną metodą odzyskiwania i nie masz już dostępu, pomoc techniczna nie może jej dla Ciebie zresetować. Aby uniknąć polegania na pojedynczej frazie, [zobacz portfele z innymi opcjami odzyskiwania](/security/ethereum/#go-beyond-a-single-key).
 
 ### Czy jeśli posiadam adres ETH, to posiadam ten sam adres na innych blockchainach? {#if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains}
 

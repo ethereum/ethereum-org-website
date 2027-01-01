@@ -187,6 +187,7 @@
   "error-page-description": "Bu sorunu <a href='https://github.com/ethereum/ethereum-org-website/issues/new?label%3A%22bug%20%F0%9F%90%9B%22&template=bug_report.yaml'>GitHub depomuzda</a> bildirerek gelişmemize yardımcı olabilirsiniz.",
   "error-page-home-link": "Ana sayfaya dön",
   "esp": "Ekosistem Destek Programı",
+  "eth-convert-to-usd": "ETH'yi USD'ye çevir",
   "eth-current-price": "Güncel ETH fiyatı (USD)",
   "ethereum": "Ethereum",
   "ethereum-brand-assets": "Ethereum marka varlıkları",

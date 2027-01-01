@@ -12,7 +12,7 @@ lang: zh
 
 有效的设计不仅仅是创建具有视觉吸引力的用户界面。它还包括深入了解用户的需求、目标和驱动因素。因此，我们强烈建议所有设计师采用一种设计流程，例如[**双钻模型 (double diamond process)**](<https://en.wikipedia.org/wiki/Double_Diamond_(design_process_model)>)，以确保他们的工作是深思熟虑且有目的性的。
 
-如果你想了解当前最紧迫的用户体验痛点是什么，请查看这份**[当前用户体验问题图谱](https://ethux.design/)**。
+如果你想了解当前最紧迫的用户体验痛点是什么，请查看这份<strong>[当前用户体验问题图谱](https://ethux.design/)</strong>。
 
 - [Web3 需要更多用户体验研究员和设计师](https://blog.akasha.org/akasha-conversations-9-web3-needs-more-ux-researchers-and-designers) - 当前设计成熟度概述
 - [Web3 用户体验研究简明指南](https://uxplanet.org/a-complete-guide-to-ux-research-for-web-3-0-products-d6bead20ebb1) - 关于如何进行研究的简明指南

@@ -316,7 +316,7 @@
   "receipt-term": "Tanda terima",
   "receipt-definition": "Data yang dikembalikan oleh klien Ethereum untuk mewakili hasil dari <a href=\"/glossary/#transaction\">transaksi</a> tertentu, termasuk <a href=\"/glossary/#hash\">hash</a> dari transaksi tersebut, nomor <a href=\"/glossary/#block\">blok</a>-nya, jumlah <a href=\"/glossary/#gas\">gas</a> yang digunakan, dan, dalam kasus penyebaran <a href=\"/glossary/#smart-contract\">kontrak pintar</a>, <a href=\"/glossary/#address\">alamat</a> dari kontrak tersebut.",
   "recovery-phrase-term": "Frasa benih/frasa pemulihan",
-  "recovery-phrase-definition": "Daftar kata yang diberikan kepada Anda saat Anda membuat dompet digital. Ini bertindak seperti kata sandi yang dapat membantu Anda masuk kembali ke dompet Anda jika Anda kehilangan akses, memastikan Anda tidak kehilangan uang digital atau token Anda.",
+  "recovery-phrase-definition": "Daftar kata yang dapat memulihkan akses ke akun di dalam dompet. Siapa pun yang memiliki frasa tersebut dapat menggunakannya, jadi jaga kerahasiaannya. <a href=\"/security/ethereum/#protect-your-recovery-phrase\">Pelajari cara melindungi frasa pemulihan Anda</a>.",
   "re-entrancy-attack-term": "Serangan re-entrancy",
   "re-entrancy-attack-definition": "Serangan yang terdiri dari kontrak penyerang yang memanggil fungsi kontrak korban sedemikian rupa sehingga selama eksekusi, korban memanggil kontrak penyerang lagi secara rekursif. Hal ini dapat mengakibatkan, misalnya, pencurian dana dengan melewati bagian dari kontrak korban yang memperbarui saldo atau menghitung jumlah penarikan. <a href=\"/developers/docs/smart-contracts/security/#reentrancy\">Lebih lanjut tentang re-entrancy</a>.",
   "reward-term": "Imbalan",

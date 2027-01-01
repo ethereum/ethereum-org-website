@@ -270,7 +270,7 @@ Snap sync cũng xác minh Chuỗi theo từng khối. Tuy nhiên, thay vì bắt
 - Chiến lược đồng bộ hóa nhanh nhất, hiện là mặc định trong Mạng chính Ethereum.
 - Tiết kiệm nhiều dung lượng đĩa và băng thông mạng lưới mà không làm giảm tính bảo mật.
 
-[Tìm hiểu thêm về snap sync](https://github.com/ethereum/devp2p/blob/master/caps/snap.md).
+[Tìm hiểu thêm về snap sync](https://github.com/ethereum/network-specs/blob/master/execution/snap.md).
 
 #### Đồng bộ hóa nhẹ {#light-sync}
 

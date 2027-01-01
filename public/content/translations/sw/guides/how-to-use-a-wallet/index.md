@@ -21,12 +21,12 @@ Anwani yako ni kama anwani yako ya nyumbani: unahitaji kuwaambia watu ni nini il
 
 Unahitaji kumpa mtu yeyote anayetaka kukutumia pesa anwani yako ya umma. Programu nyingi za mkoba hukuruhusu kunakili anwani yako au kuonyesha msimbo wa QR ili kuchanganua kwa matumizi rahisi. Epuka kuandika anwani yoyote ya Ethereum wewe mwenyewe. Hii inaweza kusababisha makosa ya kiuandishi kwa urahisi na kupoteza fedha.
 
-Programu tofauti zinaweza kutofautiana au kutumia lugha tofauti, lakini zinapaswa kukupitisha kwenye mchakato sawa ikiwa unajaribu kufanya hamisho la fedha.
+Programu tofauti zinaweza kutofautiana au kutumia lugha tofauti, lakini zinapaswa kukupitisha kwenye mchakato sawa ikiwa unajaribu kupokea kripto.
 
 1. Fungua programu yako ya mkoba.
 2. Bofya "Pokea" (au chaguo lenye maneno sawa).
 3. Nakili anwani yako ya Ethereum kwenye ubao wa kunakili.
-4. Mpe mtumaji anwani yako ya kupokea ya Ethereum.
+4. Shiriki anwani yako ya kupokea na jina la mtandao na mtumaji.
 
 ## Kutuma sarafu-fiche {#send-cryptocurrency}
 
@@ -73,6 +73,14 @@ Anwani yako itakuwa sawa katika miradi yote ya Ethereum. Huhitaji kujisajili kib
 </Alert>
 
 ## Maswali yanayoulizwa mara kwa mara {#frequently-asked-questions}
+
+### Kirai cha mbegu ni nini? {#what-is-a-seed-phrase}
+
+Kirai cha mbegu, ambacho pia huitwa kirai cha kurejesha, ni orodha ya maneno inayoweza kurejesha ufikiaji wa akaunti zako. Huhitaji kamwe kukishiriki ili kupokea ETH au kuunganisha kwenye programu. [Jifunze jinsi ya kulinda kirai chako cha kurejesha](/security/ethereum/#protect-your-recovery-phrase).
+
+### Je, ikiwa nitapoteza kirai changu cha kurejesha? {#lost-recovery-phrase}
+
+Ikiwa bado una ufikiaji wa mkoba wako, angalia chaguo zake za kuhifadhi nakala kabla ya kutoka au kuondoa programu. Ikiwa kirai hicho kilikuwa njia yako pekee ya kurejesha na huna ufikiaji tena, usaidizi hauwezi kukuwekea upya. Ili kuepuka kutegemea kirai kimoja, [tazama mikoba yenye chaguo zingine za kurejesha](/security/ethereum/#go-beyond-a-single-key).
 
 ### Ikiwa ninamiliki anwani ya ETH, je, ninamiliki anwani sawa kwenye minyororo ya vitalu mingine? {#if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains}
 

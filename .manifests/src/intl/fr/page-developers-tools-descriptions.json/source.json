@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-developers-tools-descriptions.json",
-  "generatedAt": "2026-12-15T23:03:17.060Z",
-  "rootHash": "2321bdbc8c67",
+  "generatedAt": "2026-12-22T15:07:55.050Z",
+  "rootHash": "722ebe070d8b",
   "tree": {
-    "contentHash": "3809f56e3719",
-    "anchorHash": "2db5f3de4574",
+    "contentHash": "0d73ac981ff4",
+    "anchorHash": "68f6e242a9a9",
     "children": {
       "tool-0x-description": {
         "contentHash": "252d71004992",
@@ -871,6 +871,10 @@
         "contentHash": "614a2452233b",
         "anchorHash": "e3b0c44298fc"
       },
+      "tool-kestrova-description": {
+        "contentHash": "90af0fbbb732",
+        "anchorHash": "e3b0c44298fc"
+      },
       "tool-keypo-cli-description": {
         "contentHash": "22789889bb46",
         "anchorHash": "e3b0c44298fc"
@@ -1379,6 +1383,10 @@
         "contentHash": "cd6d4d4719df",
         "anchorHash": "e3b0c44298fc"
       },
+      "tool-safetocall-description": {
+        "contentHash": "8386f952e084",
+        "anchorHash": "e3b0c44298fc"
+      },
       "tool-sc-auditor-description": {
         "contentHash": "96cf8b062e8c",
         "anchorHash": "e3b0c44298fc"
@@ -1617,6 +1625,10 @@
       },
       "tool-substreams-description": {
         "contentHash": "9b6970fdb011",
+        "anchorHash": "e3b0c44298fc"
+      },
+      "tool-swapper-finance-description": {
+        "contentHash": "855b0b1816bc",
         "anchorHash": "e3b0c44298fc"
       },
       "tool-swiftnodes-description": {
@@ -2097,6 +2109,7 @@
       "tool-k256-rustcrypto-description",
       "tool-kaleido-description",
       "tool-kernel-zerodev-description",
+      "tool-kestrova-description",
       "tool-keypo-cli-description",
       "tool-kontrol-formal-verification-tool-based-on-foundry-and-kevm-description",
       "tool-kurtosis-description",
@@ -2224,6 +2237,7 @@
       "tool-safe-smart-account-gnosis-safe-description",
       "tool-safe-transaction-service-description",
       "tool-safe7579-rhinestone-description",
+      "tool-safetocall-description",
       "tool-sc-auditor-description",
       "tool-scaffold-eth-2-description",
       "tool-scopelint-description",
@@ -2284,6 +2298,7 @@
       "tool-subquery-description",
       "tool-subsquid-sqd-description",
       "tool-substreams-description",
+      "tool-swapper-finance-description",
       "tool-swiftnodes-description",
       "tool-swiss-knifexyz-description",
       "tool-synpress-description",
@@ -2351,5 +2366,5 @@
       "tool-zktls-tlsnotary-description"
     ]
   },
-  "sourceCommitSha": "e45d895f1ac398c665474d00a92eb74c84151302"
+  "sourceCommitSha": "c1b381c89dc2311d9a64201a8a8501264fc9bca1"
 }

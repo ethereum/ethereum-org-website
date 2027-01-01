@@ -21,12 +21,12 @@ Vaše adresa je jako adresa vašeho bydliště: musíte lidem říct, jaká je, 
 
 Tomu, kdo vám chce poslat peníze, musíte poskytnout svou veřejnou adresu. Mnoho aplikací peněženek vám umožňuje zkopírovat vaši adresu nebo zobrazit QR kód k naskenování pro snazší použití. Vyhněte se ručnímu přepisování jakékoli Ethereum adresy. To může snadno vést k překlepům a ztrátě prostředků.
 
-Různé aplikace se mohou lišit nebo používat jiný jazyk, ale pokud se snažíte o převod prostředků, měly by vás provést podobným procesem.
+Různé aplikace se mohou lišit nebo používat jiný jazyk, ale pokud se snažíte přijmout krypto, měly by vás provést podobným procesem.
 
 1. Otevřete aplikaci své peněženky.
 2. Klikněte na „Přijmout“ (nebo podobně formulovanou možnost).
 3. Zkopírujte svou Ethereum adresu do schránky.
-4. Poskytněte odesílateli svou přijímací Ethereum adresu.
+4. Sdílejte s odesílatelem svou přijímací adresu a název sítě.
 
 ## Odesílání kryptoměny {#send-cryptocurrency}
 
@@ -73,6 +73,14 @@ Vaše adresa bude ve všech Ethereum projektů stejná. Nemusíte se registrovat
 </Alert>
 
 ## Často kladené dotazy {#frequently-asked-questions}
+
+### Co je to seed fráze? {#what-is-a-seed-phrase}
+
+Seed fráze, nazývaná také obnovovací fráze, je seznam slov, který dokáže obnovit přístup k vašim účtům. Nikdy ji nemusíte sdílet, abyste mohli přijímat ETH nebo se připojit k aplikaci. [Přečtěte si, jak chránit svou obnovovací frázi](/security/ethereum/#protect-your-recovery-phrase).
+
+### Co když ztratím svou obnovovací frázi? {#lost-recovery-phrase}
+
+Pokud máte stále přístup ke své peněžence, zkontrolujte její možnosti zálohování, než se odhlásíte nebo aplikaci odstraníte. Pokud byla fráze vaší jedinou metodou obnovy a vy už nemáte přístup, podpora ji za vás nemůže resetovat. Abyste se nespoléhali pouze na jedinou frázi, [podívejte se na peněženky s jinými možnostmi obnovy](/security/ethereum/#go-beyond-a-single-key).
 
 ### Pokud vlastním ETH adresu, vlastním stejnou adresu i na jiných blockchainech? {#if-i-own-an-eth-address-do-i-own-the-same-address-on-other-blockchains}
 

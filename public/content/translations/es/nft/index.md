@@ -1,42 +1,38 @@
 ---
 title: Tokens no fungibles (NFT)
-metaTitle: "¿Qué son los NFT? | Beneficios y uso"
-description: "¿Qué son los NFT? Aprende cómo los tokens no fungibles demuestran la propiedad de arte digital, coleccionables, entradas y más en Ethereum, y cómo mantenerte seguro al usarlos."
+metaTitle: "¿Qué es un NFT? Significado, ejemplos y cómo funcionan los NFT"
+description: "Aprende cómo funcionan los tokens no fungibles en Ethereum, qué significa poseer un NFT y cómo verificar el token, sus metadatos y los derechos que lo acompañan."
 lang: es
 template: use-cases
 sidebarDepth: 2
 image: /images/infrastructure_transparent.png
 alt: "Un logotipo de Eth mostrado a través de un holograma."
 summaryPoints:
-  - "Una forma de representar cualquier cosa única como un activo basado en Ethereum."
-  - "Los NFT están dando más poder que nunca a los creadores de contenido."
-  - "Impulsados por contratos inteligentes en la cadena de bloques de Ethereum."
+  - "Un NFT es un token distinto que puede representar un artículo como una entrada o un coleccionable."
+  - "Puedes verificar quién posee un token en Ethereum."
+  - "Los derechos que acompañan al token dependen de los términos del proyecto."
 ---
 
-## ¿Qué son los NFT? {#what-are-nfts}
+## ¿Qué es un NFT? {#what-are-nfts}
 
-Los NFT son tokens que son **individualmente únicos**. Cada NFT tiene propiedades diferentes (no fungible) y su escasez es demostrable. Esto es diferente de los tokens como [ETH](/glossary/#ether) u otros tokens basados en [Ethereum](/) como USDC, donde cada token es idéntico y tiene las mismas propiedades ("fungible"). No te importa qué billete de dólar específico (o ETH) tienes en tu billetera, porque todos son idénticos y valen lo mismo. Sin embargo, _sí_ te importa qué NFT específico posees, porque todos tienen propiedades individuales que los distinguen de los demás ("no fungibles").
+Un NFT (token no fungible) es un token digital que puedes distinguir de otros tokens. Piensa en dos entradas de concierto para el mismo espectáculo. Una te da el asiento A1 y la otra te da el asiento B4. Incluso si cuestan lo mismo, intercambiarlas cambia dónde te sientas.
 
-La singularidad de cada NFT permite la tokenización de cosas como arte, coleccionables o incluso bienes raíces, donde un NFT único y específico representa un artículo digital o del mundo real único y específico. La propiedad de un activo es verificable públicamente en la [cadena de bloques](/glossary/#blockchain) de Ethereum.
+En comparación, un [ETH](/glossary/#ether) es intercambiable con otro ETH. Esta propiedad se llama **fungibilidad**.
 
 <VideoWatch slug="learn-nfts-and-defi" />
 
-## El internet de los activos {#internet-of-assets}
+## ¿Qué posees cuando compras un NFT? {#internet-of-assets}
 
-Los NFT y Ethereum resuelven algunos de los problemas que existen en el internet de hoy. A medida que todo se vuelve más digital, existe la necesidad de replicar las propiedades de los artículos físicos, como la escasez, la singularidad y la prueba de propiedad, de una manera que no esté controlada por una organización central. Por ejemplo, con los NFT, puedes poseer un archivo de música mp3 en todas las aplicaciones basadas en Ethereum y no estar atado a la aplicación de música específica de una empresa como Spotify o Apple Music. Puedes poseer un nombre de usuario de redes sociales que puedes vender o intercambiar, pero que un proveedor de plataforma **no puede quitarte arbitrariamente**.
+En Ethereum, puedes verificar qué dirección posee un token. Para una entrada, el organizador decide qué tokens otorgan la admisión. Para obras de arte, poseer el token no te otorga automáticamente los derechos de autor o el permiso para vender impresiones. Verifica la licencia antes de usar la obra.
 
-Así es como se ve un internet de NFT en comparación con el internet que la mayoría de nosotros usamos hoy en día...
+### ¿Qué puedes verificar? {#nft-comparison}
 
-### Una comparación {#nft-comparison}
-
-| Un internet de NFT                                                                                                         | El internet de hoy                                                                                                                                     |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **¡Eres dueño de tus activos!** Solo tú puedes venderlos o intercambiarlos.                                                                    | **Alquilas un activo** de alguna organización y te lo pueden quitar.                                                                            |
-| Los NFT son **digitalmente únicos**, no hay dos NFT iguales.                                                                    | **A menudo, una copia no se puede distinguir** del original.                                                                                   |
-| La propiedad de un NFT se almacena en la cadena de bloques para que cualquiera pueda **verificarla públicamente**.                                                   | El acceso a los registros de propiedad de los artículos digitales está **controlado por instituciones**: debes confiar en su palabra.                                 |
-| Los NFT son [contratos inteligentes](/glossary/#smart-contract) en Ethereum. ¡Esto significa que **se pueden usar fácilmente en otros contratos inteligentes** y aplicaciones en Ethereum! | Las empresas con artículos digitales generalmente **requieren su propia infraestructura de "jardín vallado"**.                                                                 |
-| Los **creadores de contenido pueden vender su trabajo en cualquier lugar** y pueden acceder a un mercado global.                                           | Los creadores dependen de la infraestructura y distribución de las plataformas que utilizan. Estas a menudo están sujetas a términos de uso y **restricciones geográficas**. |
-| Los creadores de NFT **pueden conservar los derechos de propiedad** sobre su propio trabajo y programar regalías directamente en el contrato del NFT.     | Las plataformas, como los **servicios de transmisión de música, retienen la mayor parte de las ganancias de las ventas**.                                                                |
+| Pregunta | Dónde verificar |
+| --- | --- |
+| ¿Qué token ERC-721 es este? | Verifica la red, la dirección del contrato y el ID del token. Diferentes contratos pueden usar el mismo ID. |
+| ¿Quién lo emitió? | Compara la dirección del contrato con la publicada por el creador u organizador. Cualquiera puede copiar el nombre de una colección. |
+| ¿Dónde está la obra de arte? | Los metadatos del token pueden incluir la imagen o apuntar a un archivo almacenado en otro lugar. Un archivo puede dejar de estar disponible incluso mientras el token permanece en Ethereum. |
+| ¿Puedo transferirlo? | Verifica las reglas del contrato y cualquier restricción que el emisor imponga sobre el uso del artículo. |
 
 ## ¿Para qué se utilizan los NFT? {#nft-use-cases}
 

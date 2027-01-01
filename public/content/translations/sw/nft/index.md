@@ -1,42 +1,38 @@
 ---
 title: Tokeni zisizoweza kubadilishana (NFT)
-metaTitle: NFT ni nini? | Faida na matumizi
-description: NFT ni nini? Jifunze jinsi tokani zisizobadilishika zinavyothibitisha umiliki wa sanaa ya kidijitali, vitu vya kukusanywa, tiketi na zaidi kwenye Ethereum, na jinsi ya kuwa salama wakati wa kuzitumia.
+metaTitle: NFT ni nini? Maana, mifano na jinsi NFT zinavyofanya kazi
+description: Jifunze jinsi tokani zisizobadilishika zinavyofanya kazi kwenye Ethereum, kumiliki NFT kunamaanisha nini, na jinsi ya kuangalia tokeni, data fafanuzi yake na haki zinazokuja nayo.
 lang: sw
 template: use-cases
 sidebarDepth: 2
 image: /images/infrastructure_transparent.png
 alt: Nembo ya Eth ikionyeshwa kupitia hologramu.
 summaryPoints:
-  - "Njia ya kuwakilisha kitu chochote cha kipekee kama rasilimali inayotegemea Ethereum."
-  - "NFT zinawapa waundaji wa maudhui nguvu zaidi kuliko hapo awali."
-  - "Inawezeshwa na mikataba mahiri kwenye mnyororo wa vitalu wa Ethereum."
+  - "NFT ni tokeni tofauti inayoweza kuwakilisha kitu kama vile tiketi au kikusanywa."
+  - "Unaweza kuangalia nani anashikilia tokeni kwenye Ethereum."
+  - "Haki zinazokuja na tokeni zinategemea masharti ya mradi."
 ---
 
 ## NFT ni nini? {#what-are-nfts}
 
-NFT ni tokeni ambazo ni **za kipekee kibinafsi**. Kila NFT ina sifa tofauti (isiyoweza kubadilishana) na ni adimu kwa uthibitisho. Hii ni tofauti na tokeni kama vile [ETH](/glossary/#ether) au tokeni nyingine zinazotegemea [Ethereum](/) kama USDC ambapo kila tokeni inafanana na ina sifa sawa ('inayoweza kubadilishana'). Hujali ni noti gani hasa ya dola (au ETH) uliyo nayo kwenye mkoba wako, kwa sababu zote zinafanana na zina thamani sawa. Hata hivyo, _unajali_ ni NFT gani hasa unayomiliki, kwa sababu zote zina sifa za kibinafsi zinazozitofautisha na nyingine ('zisizoweza kubadilishana').
+NFT (tokani isiyobadilishika) ni tokeni ya kidijitali unayoweza kuitofautisha na tokeni nyingine. Fikiria tiketi mbili za tamasha moja. Moja inakupa kiti A1 na nyingine inakupa kiti B4. Hata kama zinagharimu sawa, kuzibadilisha kunabadilisha mahali unapokaa.
 
-Upekee wa kila NFT unawezesha uundaji wa tokeni wa vitu kama sanaa, vitu vya kukusanywa, au hata mali isiyohamishika, ambapo NFT moja mahususi ya kipekee inawakilisha kitu fulani mahususi cha kipekee cha ulimwengu halisi au cha kidijitali. Umiliki wa rasilimali unaweza kuthibitishwa hadharani kwenye [mnyororo wa vitalu](/glossary/#blockchain) wa Ethereum.
+Kwa kulinganisha, [ETH](/glossary/#ether) moja inaweza kubadilishwa na ETH nyingine. Sifa hii inaitwa **ubadilishikaji**.
 
 <VideoWatch slug="learn-nfts-and-defi" />
 
-## Mtandao wa rasilimali {#internet-of-assets}
+## Unamiliki nini unaponunua NFT? {#internet-of-assets}
 
-NFT na Ethereum zinatatua baadhi ya matatizo yaliyopo kwenye mtandao leo. Kadiri kila kitu kinavyozidi kuwa cha kidijitali, kuna hitaji la kunakili sifa za vitu halisi kama vile uhaba, upekee, na uthibitisho wa umiliki kwa njia ambayo haidhibitiwi na shirika kuu. Kwa mfano, ukiwa na NFT, unaweza kumiliki faili la muziki la mp3 kwenye programu zote zinazotegemea Ethereum na kutofungwa na programu mahususi ya muziki ya kampuni moja kama Spotify au Apple Music. Unaweza kumiliki jina la mtandao wa kijamii ambalo unaweza kuuza au kubadilisha, lakini **haliwezi kuchukuliwa kutoka kwako kiholela** na mtoa huduma wa jukwaa.
+Kwenye Ethereum, unaweza kuangalia ni anwani ipi inashikilia tokeni. Kwa tiketi, mratibu anaamua ni tokeni zipi zinazotoa idhini ya kuingia. Kwa kazi ya sanaa, kumiliki tokeni hakukupi hakimiliki au ruhusa ya kuuza nakala zilizochapishwa moja kwa moja. Angalia leseni kabla ya kutumia kazi hiyo.
 
-Hivi ndivyo mtandao wa NFT unavyoonekana ukilinganishwa na mtandao ambao wengi wetu tunautumia leo...
+### Unaweza kuthibitisha nini? {#nft-comparison}
 
-### Ulinganisho {#nft-comparison}
-
-| Mtandao wa NFT                                                                                                         | Mtandao wa leo                                                                                                                                     |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Unamiliki rasilimali zako!** Ni wewe tu unayeweza kuziuza au kuzibadilisha.                                                                    | **Unakodisha rasilimali** kutoka kwa shirika fulani na inaweza kuchukuliwa kutoka kwako.                                                                            |
-| NFT ni **za kipekee kidijitali**, hakuna NFT mbili zinazofanana.                                                                    | **Nakala mara nyingi haiwezi kutofautishwa** na asili.                                                                                   |
-| Umiliki wa NFT umehifadhiwa kwenye mnyororo wa vitalu ili mtu yeyote **athibitishe hadharani**.                                                   | Ufikiaji wa rekodi za umiliki wa vitu vya kidijitali **unadhibitiwa na taasisi** – lazima ukubaliane na neno lao.                                 |
-| NFT ni [mikataba mahiri](/glossary/#smart-contract) kwenye Ethereum. Hii inamaanisha **zinaweza kutumika kwa urahisi katika mikataba mahiri mingine** na programu kwenye Ethereum! | Kampuni zilizo na vitu vya kidijitali kwa kawaida **zinahitaji miundombinu yao wenyewe iliyofungwa**.                                                                 |
-| **Waundaji wa maudhui wanaweza kuuza kazi zao popote** na wanaweza kufikia soko la kimataifa.                                           | Waundaji wanategemea miundombinu na usambazaji wa majukwaa wanayotumia. Haya mara nyingi yanategemea masharti ya matumizi na **vikwazo vya kijiografia**. |
-| Waundaji wa NFT **wanaweza kuhifadhi haki za umiliki** juu ya kazi zao wenyewe, na kupanga mirabaha moja kwa moja kwenye mkataba wa NFT.     | Majukwaa, kama vile **huduma za kutiririsha muziki, huhifadhi faida kubwa kutokana na mauzo**.                                                                |
+| Swali | Mahali pa kuangalia |
+| --- | --- |
+| Hii ni tokeni gani ya ERC-721? | Angalia mtandao, anwani ya mkataba na kitambulisho cha tokeni. Mikataba tofauti inaweza kutumia kitambulisho sawa. |
+| Nani aliitoa? | Linganisha anwani ya mkataba na ile iliyochapishwa na muundaji au mratibu. Mtu yeyote anaweza kunakili jina la mkusanyiko. |
+| Kazi ya sanaa iko wapi? | Data fafanuzi ya tokeni inaweza kujumuisha picha au kuelekeza kwenye faili iliyohifadhiwa kwingine. Faili inaweza kukosa kupatikana hata wakati tokeni inabaki kwenye Ethereum. |
+| Je, ninaweza kuihamisha? | Angalia sheria za mkataba na vizuizi vyovyote ambavyo mtoaji anaweka kwenye matumizi ya kitu hicho. |
 
 ## NFT zinatumika kwa ajili gani? {#nft-use-cases}
 

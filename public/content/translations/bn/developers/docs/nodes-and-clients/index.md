@@ -270,7 +270,7 @@ Grandine হলো GPL-3.0 লাইসেন্সের অধীনে Rust-�
 - দ্রুততম সিঙ্কিং কৌশল, বর্তমানে ইথেরিয়াম মেইননেটে ডিফল্ট।
 - নিরাপত্তা বিসর্জন না দিয়ে প্রচুর ডিস্ক ব্যবহার এবং নেটওয়ার্ক ব্যান্ডউইথ বাঁচায়।
 
-[স্ন্যাপ সিঙ্কিং সম্পর্কে আরও জানুন](https://github.com/ethereum/devp2p/blob/master/caps/snap.md)।
+[স্ন্যাপ সিঙ্কিং সম্পর্কে আরও জানুন](https://github.com/ethereum/network-specs/blob/master/execution/snap.md)।
 
 #### লাইট সিঙ্কিং {#light-sync}
 

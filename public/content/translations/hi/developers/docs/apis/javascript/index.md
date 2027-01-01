@@ -38,7 +38,7 @@ const provider = new ethers.BrowserProvider(window.ethereum)
 // मेटामास्क प्लगइन लेनदेन पर हस्ताक्षर करने की भी अनुमति देता है ताकि
 // ईथर भेजा जा सके और ब्लॉकचेन के भीतर स्थिति बदलने के लिए भुगतान किया जा सके।
 // इसके लिए, हमें अकाउंट हस्ताक्षरकर्ता की आवश्यकता है...
-const signer = provider.getSigner()
+const signer = await provider.getSigner()
 ```
 
 **Web3js का उदाहरण**
@@ -102,20 +102,18 @@ walletMnemonic.address
 walletMnemonic.privateKey
 // '0x1da6847600b0ee25e9ad9a52abbd786dd2502fa4005dd5af9310b7cc7a3b25db'
 walletMnemonic.publicKey
-// '0x04b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd04829ae61cdba4b3b1978ac5fc64f5cc2f4350e35a108a9c9a92a81200a60cd64'
+// '0x02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd0'
 
 // वॉलेट निमोनिक
-walletMnemonic.mnemonic
-// {
-//   locale: 'en',
-//   path: 'm/44\'/60\'/0\'/0/0',
-//   phrase: 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
-// }
+walletMnemonic.mnemonic.phrase
+// 'announce room limb pattern dry unit scale effort smooth jazz weasel alcohol'
+walletMnemonic.path
+// "m/44'/60'/0'/0/0"
 
 // नोट: निजी कुंजी के साथ बनाए गए वॉलेट में
 //       निमोनिक नहीं होता है (व्युत्पत्ति इसे रोकती है)
 walletPrivateKey.mnemonic
-// null
+// undefined
 
 // एक संदेश पर हस्ताक्षर करना
 walletMnemonic.signMessage("Hello World")
@@ -123,28 +121,28 @@ walletMnemonic.signMessage("Hello World")
 
 tx = {
   to: "0x8ba1f109551bD432803012645Ac136ddd64DBA72",
-  value: utils.parseEther("1.0"),
+  value: ethers.parseEther("1.0"),
 }
 
 // एक लेनदेन पर हस्ताक्षर करना
 walletMnemonic.signTransaction(tx)
-// { Promise: '0xf865808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a7640000801ca0918e294306d177ab7bd664f5e141436563854ebe0a3e523b9690b4922bbb52b8a01181612cec9c431c4257a79b8c9f0c980a2c49bb5a0e6ac52949163eeb565dfc' }
+// { Promise: '0x02f8688080808080948ba1f109551bd432803012645ac136ddd64dba72880de0b6b3a764000080c080a0f5b9b3b097e22480f26ca6e6d56e0ee71796afedd6e45b7c0fb7344463d79edda04cff58fbce3dbcbff50a113fe0114898bf2e31d9ae802731322cf2b7130b0903' }
 
 // connect विधि एक नया इंस्टेंस लौटाती है
 // एक प्रदाता से जुड़े वॉलेट का
 wallet = walletMnemonic.connect(provider)
 
 // नेटवर्क को क्वेरी करना
-wallet.getBalance()
-// { Promise: { BigNumber: "42" } }
-wallet.getTransactionCount()
-// { Promise: 0 }
+await provider.getBalance(wallet.address)
+// 42n
+await wallet.getNonce()
+// 0
 
 // ईथर भेजना
 wallet.sendTransaction(tx)
 ```
 
-[पूरे दस्तावेज़ पढ़ें](https://docs.ethers.io/v5/api/signer/#Wallet)
+[पूरे दस्तावेज़ पढ़ें](https://docs.ethers.org/v6/api/wallet/)
 
 एक बार सेट अप हो जाने के बाद आप यह कर सकेंगे:
 
@@ -226,11 +224,11 @@ ETH मान डिफ़ॉल्ट रूप से Wei में होत�
 ```js
 // किसी अकाउंट का बैलेंस प्राप्त करें (पते या ENS नाम द्वारा)
 balance = await provider.getBalance("ethers.eth")
-// { BigNumber: "2337132817842795605" }
+// 2337132817842795605n
 
 // अक्सर आपको उपयोगकर्ता के लिए आउटपुट को फ़ॉर्मेट करने की आवश्यकता होगी
 // जो मानों को ईथर में देखना पसंद करते हैं (Wei के बजाय)
-ethers.utils.formatEther(balance)
+ethers.formatEther(balance)
 // '2.337132817842795605'
 ```
 
@@ -247,7 +245,7 @@ ethers.utils.formatEther(balance)
 **Ethers.js -** **_JavaScript और TypeScript में संपूर्ण इथेरियम वॉलेट कार्यान्वयन और उपयोगिताएँ।_**
 
 - [Ethers.js होम](https://ethers.org/)
-- [दस्तावेज़](https://docs.ethers.io)
+- [दस्तावेज़](https://docs.ethers.org/v6/)
 - [GitHub](https://github.com/ethers-io/ethers.js)
 
 **The Graph -** **_इथेरियम और IPFS डेटा को अनुक्रमित (index) करने और GraphQL का उपयोग करके इसे क्वेरी करने के लिए एक प्रोटोकॉल।_**

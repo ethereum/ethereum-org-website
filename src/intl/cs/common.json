@@ -187,6 +187,7 @@
   "error-page-description": "Můžete nám pomoci se zlepšit nahlášením tohoto problému v našem <a href='https://github.com/ethereum/ethereum-org-website/issues/new?label%3A%22bug%20%F0%9F%90%9B%22&template=bug_report.yaml'>repozitáři na GitHubu</a>.",
   "error-page-home-link": "Návrat na domovskou stránku",
   "esp": "Program na podporu ekosystému (ESP)",
+  "eth-convert-to-usd": "Převést ETH na USD",
   "eth-current-price": "Aktuální cena ETH (USD)",
   "ethereum": "Ethereum",
   "ethereum-brand-assets": "Značka a loga Etherea",

@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/developers/docs/apis/javascript/index.md",
-  "generatedAt": "2026-11-27T10:03:34.091Z",
-  "rootHash": "541faf012538",
+  "generatedAt": "2026-12-22T23:16:23.563Z",
+  "rootHash": "e3e32df7cef9",
   "tree": {
-    "contentHash": "4a1604435727",
-    "anchorHash": "f203f3771f14",
+    "contentHash": "00b531ac6edd",
+    "anchorHash": "27d526a33ff5",
     "children": {
       "frontmatter:title": {
         "contentHash": "e0b3e7eb7935",
@@ -114,8 +114,8 @@
         ]
       },
       "library-features": {
-        "contentHash": "dadfe01388a6",
-        "anchorHash": "1d3dc52c0e32",
+        "contentHash": "ab6122b9f6b6",
+        "anchorHash": "b47fe43c7b72",
         "labelHash": "39525d8fcabc",
         "children": {
           "_label": {
@@ -124,7 +124,7 @@
           },
           "connect-to-ethereum-nodes": {
             "contentHash": "7b957aaca1f0",
-            "anchorHash": "2e63edc8cc1a",
+            "anchorHash": "db36d9b886fc",
             "labelHash": "c592d1882d51",
             "children": {
               "_label": {
@@ -181,7 +181,7 @@
               },
               "code-fence:13": {
                 "contentHash": "e3b0c44298fc",
-                "anchorHash": "d1fd800f3ea2"
+                "anchorHash": "874e86242d97"
               },
               "prose:0": {
                 "contentHash": "69cb1daf6609",
@@ -248,8 +248,8 @@
             ]
           },
           "wallet-functionality": {
-            "contentHash": "3e851fe5a4cd",
-            "anchorHash": "a3294235cb2b",
+            "contentHash": "5f9990fd2dab",
+            "anchorHash": "0761af240b28",
             "labelHash": "8d8ec29d629d",
             "children": {
               "_label": {
@@ -297,7 +297,7 @@
                 "anchorHash": "e3b0c44298fc"
               },
               "code-comment:11": {
-                "contentHash": "80953f67aa84",
+                "contentHash": "4130d1a45d9a",
                 "anchorHash": "e3b0c44298fc"
               },
               "code-comment:12": {
@@ -305,84 +305,72 @@
                 "anchorHash": "e3b0c44298fc"
               },
               "code-comment:13": {
-                "contentHash": "021fb596db81",
+                "contentHash": "ec6ad5aec0d4",
                 "anchorHash": "e3b0c44298fc"
               },
               "code-comment:14": {
-                "contentHash": "882e5b093bc0",
+                "contentHash": "fb5e5c46ac53",
                 "anchorHash": "e3b0c44298fc"
               },
               "code-comment:15": {
-                "contentHash": "6dea40a63caa",
-                "anchorHash": "e3b0c44298fc"
-              },
-              "code-comment:16": {
-                "contentHash": "806931652389",
-                "anchorHash": "e3b0c44298fc"
-              },
-              "code-comment:17": {
-                "contentHash": "d10b36aa74a5",
-                "anchorHash": "e3b0c44298fc"
-              },
-              "code-comment:18": {
                 "contentHash": "97d14c95fc23",
                 "anchorHash": "e3b0c44298fc"
               },
-              "code-comment:19": {
+              "code-comment:16": {
                 "contentHash": "bfb4281d3be5",
                 "anchorHash": "e3b0c44298fc"
               },
-              "code-comment:20": {
-                "contentHash": "74234e98afe7",
+              "code-comment:17": {
+                "contentHash": "eb045d78d273",
                 "anchorHash": "e3b0c44298fc"
               },
-              "code-comment:21": {
+              "code-comment:18": {
                 "contentHash": "7cdbc1d5c1e2",
                 "anchorHash": "e3b0c44298fc"
               },
-              "code-comment:22": {
+              "code-comment:19": {
                 "contentHash": "195774278ef7",
                 "anchorHash": "e3b0c44298fc"
               },
-              "code-comment:23": {
+              "code-comment:20": {
                 "contentHash": "1937bfdb93bc",
                 "anchorHash": "e3b0c44298fc"
               },
-              "code-comment:24": {
-                "contentHash": "7f4ec9386816",
+              "code-comment:21": {
+                "contentHash": "ea619ce4e56c",
                 "anchorHash": "e3b0c44298fc"
               },
-              "code-comment:25": {
+              "code-comment:22": {
                 "contentHash": "5ffe994fa05a",
                 "anchorHash": "e3b0c44298fc"
               },
-              "code-comment:26": {
+              "code-comment:23": {
                 "contentHash": "808f063899f3",
                 "anchorHash": "e3b0c44298fc"
               },
-              "code-comment:27": {
+              "code-comment:24": {
                 "contentHash": "0e266be919e5",
                 "anchorHash": "e3b0c44298fc"
               },
-              "code-comment:28": {
-                "contentHash": "1777564de07d",
+              "code-comment:25": {
+                "contentHash": "5054ca9b12bf",
                 "anchorHash": "e3b0c44298fc"
               },
-              "code-comment:29": {
-                "contentHash": "e8ad2809f505",
+              "code-comment:26": {
+                "contentHash": "5feceb66ffc8",
                 "anchorHash": "e3b0c44298fc"
               },
-              "code-comment:30": {
+              "code-comment:27": {
                 "contentHash": "8adee3cd6a1f",
                 "anchorHash": "e3b0c44298fc"
               },
-              "code-fence:31": {
+              "code-fence:28": {
                 "contentHash": "e3b0c44298fc",
-                "anchorHash": "84e4cf329f14"
+                "anchorHash": "5468be4ced2b"
               },
               "link:0": {
                 "contentHash": "d0af2b4538e6",
-                "anchorHash": "701eeb4ed21a"
+                "anchorHash": "f49fc8df9a42"
               },
               "prose:1": {
                 "contentHash": "f1d40cc713f7",
@@ -418,10 +406,7 @@
               "code-comment:25",
               "code-comment:26",
               "code-comment:27",
-              "code-comment:28",
-              "code-comment:29",
-              "code-comment:30",
-              "code-fence:31",
+              "code-fence:28",
               "link:0",
               "prose:1"
             ]
@@ -458,8 +443,8 @@
             ]
           },
           "utility-functions": {
-            "contentHash": "9397103326d0",
-            "anchorHash": "20d44f5e7abf",
+            "contentHash": "37ead8dedec8",
+            "anchorHash": "1bed1f858ad3",
             "labelHash": "0bcbd6a488b7",
             "children": {
               "_label": {
@@ -483,7 +468,7 @@
                 "anchorHash": "e3b0c44298fc"
               },
               "code-comment:5": {
-                "contentHash": "1cc58b2aea61",
+                "contentHash": "191cef0d306c",
                 "anchorHash": "e3b0c44298fc"
               },
               "code-comment:6": {
@@ -500,7 +485,7 @@
               },
               "code-fence:9": {
                 "contentHash": "e3b0c44298fc",
-                "anchorHash": "8dd738a6cb44"
+                "anchorHash": "5404bbcc708c"
               },
               "link:0": {
                 "contentHash": "c761c19ea635",
@@ -543,7 +528,7 @@
       },
       "available-libraries": {
         "contentHash": "c8ac5fc9c0df",
-        "anchorHash": "0aabcd7580ad",
+        "anchorHash": "d05f11268cf1",
         "labelHash": "0abf8d6a7ada",
         "children": {
           "_label": {
@@ -580,7 +565,7 @@
           },
           "link:3": {
             "contentHash": "c205924de0fe",
-            "anchorHash": "b76c812edc77"
+            "anchorHash": "24b47bf2445d"
           },
           "prose:28": {
             "contentHash": "3973e022e932",
@@ -930,5 +915,5 @@
       "tutorials"
     ]
   },
-  "sourceCommitSha": "20100c97b6cc086b525d20c680156c40512d38cc"
+  "sourceCommitSha": "1173265228c12d89c19a72c512b0a84b5cacdcc1"
 }

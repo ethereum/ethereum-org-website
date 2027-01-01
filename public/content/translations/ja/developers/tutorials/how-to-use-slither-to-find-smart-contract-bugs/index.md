@@ -198,7 +198,7 @@ for(uint i; i < range; ++i){
 }
 ```
 
-解析はいつ停止するかを知る必要があります。ここには2つの主な戦略があります。(1) 各ノードを有限回反復する、(2) いわゆる_不動点（fixpoint）_を計算する。不動点とは、基本的にこのノードを解析しても意味のある情報が得られないことを意味します。
+解析はいつ停止するかを知る必要があります。ここには2つの主な戦略があります。(1) 各ノードを有限回反復する、(2) いわゆる<em>不動点（fixpoint）</em>を計算する。不動点とは、基本的にこのノードを解析しても意味のある情報が得られないことを意味します。
 
 使用される不動点の例は、リエントランシー検出器で見つけることができます。Slitherはノードを探索し、外部呼び出し、ストレージへの書き込みと読み取りを探します。不動点（[reentrancy.py#L312-L319](https://github.com/crytic/slither/blob/eef5df948b8992eff85786b6b0bb4a193933e2c9/slither/detectors/reentrancy/reentrancy.py#L312-L319)）に達すると、探索を停止し、結果を解析して、さまざまなリエントランシーパターン（[reentrancy_benign.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_benign.py)、[reentrancy_read_before_write.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_read_before_write.py)、[reentrancy_eth.py](https://github.com/crytic/slither/blob/b275bcc824b1b932310cf03b6bfb1a1fef0ebae1/slither/detectors/reentrancy/reentrancy_eth.py)）を通じてリエントランシーが存在するかどうかを確認します。
 

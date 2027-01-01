@@ -269,7 +269,7 @@ As sincronizações snap também verificam a cadeia bloco a bloco. No entanto, e
 - Estratégia de sincronização mais rápida, atualmente padrão na Rede Principal do Ethereum (Mainnet).
 - Economiza muito uso de disco e largura de banda de rede sem sacrificar a segurança.
 
-[Mais sobre snap sync](https://github.com/ethereum/devp2p/blob/master/caps/snap.md).
+[Mais sobre snap sync](https://github.com/ethereum/network-specs/blob/master/execution/snap.md).
 
 #### Sincronização leve {#light-sync}
 

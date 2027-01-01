@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "public/content/developers/docs/nodes-and-clients/index.md",
-  "generatedAt": "2026-12-07T23:01:58.998Z",
-  "rootHash": "4ad639fbb6be",
+  "generatedAt": "2026-12-22T15:04:35.138Z",
+  "rootHash": "447b97494d9e",
   "tree": {
     "contentHash": "107ff03db2b3",
-    "anchorHash": "177c20f5beff",
+    "anchorHash": "8b05802309b8",
     "children": {
       "frontmatter:title": {
         "contentHash": "0e034426d05b",
@@ -1320,7 +1320,7 @@
       },
       "sync-modes": {
         "contentHash": "d6b541b622bd",
-        "anchorHash": "5ac984c3a0f2",
+        "anchorHash": "4a2a140e9ce0",
         "labelHash": "548de9dfea2c",
         "children": {
           "_label": {
@@ -1333,7 +1333,7 @@
           },
           "execution-layer-sync-modes": {
             "contentHash": "5625845013a2",
-            "anchorHash": "a0eb7d78c0b5",
+            "anchorHash": "24008db307ca",
             "labelHash": "d3ff178c73f7",
             "children": {
               "_label": {
@@ -1394,7 +1394,7 @@
               },
               "snap-sync": {
                 "contentHash": "fd9d84de0cf1",
-                "anchorHash": "45b01268ed3b",
+                "anchorHash": "c5971e0edaf4",
                 "labelHash": "6617120f9d7a",
                 "children": {
                   "_label": {
@@ -1407,7 +1407,7 @@
                   },
                   "link:0": {
                     "contentHash": "7ddcc6e94b04",
-                    "anchorHash": "75bcde69582c"
+                    "anchorHash": "ff6535a7ff7c"
                   },
                   "prose:2": {
                     "contentHash": "cdb4ee2aea69",
@@ -1671,5 +1671,5 @@
       "related-tutorials"
     ]
   },
-  "sourceCommitSha": "123db8aaaebd2e9779991a66efc17ad17f59689f"
+  "sourceCommitSha": "c1b381c89dc2311d9a64201a8a8501264fc9bca1"
 }

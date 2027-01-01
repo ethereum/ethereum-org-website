@@ -269,7 +269,7 @@ Grandine은 GPL-3.0 라이선스에 따라 Rust로 작성된 합의 클라이언
 - 가장 빠른 동기화 전략으로, 현재 이더리움 메인넷의 기본값입니다.
 - 보안을 희생하지 않으면서 많은 디스크 사용량과 네트워크 대역폭을 절약합니다.
 
-[스냅 동기화에 대한 자세한 내용](https://github.com/ethereum/devp2p/blob/master/caps/snap.md).
+[스냅 동기화에 대한 자세한 내용](https://github.com/ethereum/network-specs/blob/master/execution/snap.md).
 
 #### 라이트 동기화 {#light-sync}
 

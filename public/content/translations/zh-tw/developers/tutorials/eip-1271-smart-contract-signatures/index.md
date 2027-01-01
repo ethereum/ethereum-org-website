@@ -35,7 +35,7 @@ published: 2023-01-12
 
 您的以太坊帳戶（即您的外部擁有的帳戶 (EOA)）有一把與之關聯的私鑰，當網站或 dapp 要求您提供簽章時（例如「使用以太坊登入」），通常就是使用這把私鑰。
 
-應用程式可以使用 viem 或 ethers.js 等函式庫來[驗證您建立的簽章](https://viem.sh/docs/actions/public/verifyMessage)，而[無需知道您的私鑰](https://en.wikipedia.org/wiki/Public-key_cryptography)，並確信_您_就是建立該簽章的人。
+應用程式可以使用 viem 或 ethers.js 等函式庫來[驗證您建立的簽章](https://viem.sh/docs/actions/public/verifyMessage)，而[無需知道您的私鑰](https://en.wikipedia.org/wiki/Public-key_cryptography)，並確信<em>您</em>就是建立該簽章的人。
 
 > 事實上，因為 EOA 數位簽章使用公鑰密碼學，所以它們可以在**鏈下**產生和驗證！這就是免燃料 DAO 投票的運作方式——不需要在鏈上提交投票，而是可以使用密碼學函式庫在鏈下建立和驗證數位簽章。
 
@@ -47,7 +47,7 @@ EIP-1271 旨在解決的問題是：如果智能合約沒有可以納入簽章�
 
 智能合約沒有可用於簽署訊息的私鑰。那麼我們該如何判斷簽章是否真實？
 
-嗯，一個想法是我們可以直接_詢問_智能合約該簽章是否真實！
+嗯，一個想法是我們可以直接<em>詢問</em>智能合約該簽章是否真實！
 
 EIP-1271 所做的就是將這種「詢問」智能合約給定簽章是否有效的想法標準化。
 

@@ -140,7 +140,7 @@ def calc_dataset(full_size, cache):
 
 ## 主循环 {#main-loop}
 
-现在，我们指定类似“hashimoto”的主循环，我们在其中聚合来自完整数据集的数据，以便为特定的区块头和随机数生成最终值。在下面的代码中，`header` 表示_截断的_区块头的 RLP 表示形式的 SHA3-256 _哈希_，即不包括 **mixHash** 和 **nonce** 字段的区块头。`nonce` 是大端序的 64 位无符号整数的八个字节。因此 `nonce[::-1]` 是该值的八字节小端序表示形式：
+现在，我们指定类似“hashimoto”的主循环，我们在其中聚合来自完整数据集的数据，以便为特定的区块头和随机数生成最终值。在下面的代码中，`header` 表示<em>截断的</em>区块头的 RLP 表示形式的 SHA3-256 _哈希_，即不包括 **mixHash** 和 **nonce** 字段的区块头。`nonce` 是大端序的 64 位无符号整数的八个字节。因此 `nonce[::-1]` 是该值的八字节小端序表示形式：
 
 ```python
 def hashimoto(header, nonce, full_size, dataset_lookup):

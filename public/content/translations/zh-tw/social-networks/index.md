@@ -102,21 +102,21 @@ summaryPoints:
 
 - Audius 已與 **[TikTok 建立合作夥伴關係](https://audius.co/tiktok)**，將 Web3 功能帶給主流受眾，並允許藝術家透過區塊鏈技術將其內容變現。
 
-- 該平台的技術細節可在其**[白皮書](https://whitepaper.audius.co/)**中找到，展示了他們如何建立在以太坊的基礎設施之上。
+- 該平台的技術細節可在其<strong>[白皮書](https://whitepaper.audius.co/)</strong>中找到，展示了他們如何建立在以太坊的基礎設施之上。
 
 ### Sorare 夢幻體育 {#sorare}
 
-- **[Sorare](https://sorare.com/)** 是一個**[建立在以太坊上的夢幻體育平台](https://sorare.com/help/a/4402888626577/what-is-a-sorare-wallet)**，允許使用者收集、交易和使用官方 NFT 球員卡進行遊戲。
+- **[Sorare](https://sorare.com/)** 是一個<strong>[建立在以太坊上的夢幻體育平台](https://sorare.com/help/a/4402888626577/what-is-a-sorare-wallet)</strong>，允許使用者收集、交易和使用官方 NFT 球員卡進行遊戲。
 
 - 球員卡是以太坊區塊鏈上可驗證的 NFT，該平台的智能合約可以在 **[Etherscan](https://eth.blockscout.com/address/0x629a673a8242c2ac4b7b8c5d8735fbeac21a6205?tab=contract)** 上檢視。
 
-- Sorare 將傳統的夢幻體育遊戲玩法與數位資產的區塊鏈所有權結合，為主流體育迷帶來了**[以太坊資金](https://sorare.com/help/a/10969733392797/what-network-should-i-use-to-fund-my-eth-wallet)**功能。
+- Sorare 將傳統的夢幻體育遊戲玩法與數位資產的區塊鏈所有權結合，為主流體育迷帶來了<strong>[以太坊資金](https://sorare.com/help/a/10969733392797/what-network-should-i-use-to-fund-my-eth-wallet)</strong>功能。
 
 ### 推特/X（加密貨幣小費） {#twitter}
 
 **[推特](https://x.com)**（現為 X）已透過多種方式整合區塊鏈技術，以增強創作者變現和數位身分驗證：
 
-- **加密貨幣小費**：該平台整合了**[以太坊小費](https://help.x.com/en/using-x/tips)**功能，讓使用者能透過 Strike 等基於以太坊的錢包發送付款。
+- **加密貨幣小費**：該平台整合了<strong>[以太坊小費](https://help.x.com/en/using-x/tips)</strong>功能，讓使用者能透過 Strike 等基於以太坊的錢包發送付款。
 
 透過整合區塊鏈功能，X 正在彌合 Web2 社群體驗與去中心化數位所有權之間的差距。
 

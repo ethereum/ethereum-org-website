@@ -269,7 +269,7 @@ Snap sync juga memverifikasi rantai blok demi blok. Namun, alih-alih memulai dar
 - Strategi sinkronisasi tercepat, saat ini menjadi default di Mainnet Ethereum.
 - Menghemat banyak penggunaan disk dan bandwidth jaringan tanpa mengorbankan keamanan.
 
-[Lebih lanjut tentang snap sync](https://github.com/ethereum/devp2p/blob/master/caps/snap.md).
+[Lebih lanjut tentang snap sync](https://github.com/ethereum/network-specs/blob/master/execution/snap.md).
 
 #### Sinkronisasi ringan {#light-sync}
 

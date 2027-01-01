@@ -53,7 +53,7 @@ contentPreview=''>
 
 - **正当な所有者**: 詐欺トークンはしばしば、本物のトークンの正当な保有者であると予想されるアドレスに、かなりの残高をエアドロップします。
 
-  たとえば、もう一度`wARB`を見てみましょう。[トークンの約16%](https://eth.blockscout.com/token/0xb047c8032b99841713b8e3872f06cf32beb27b82?tab=holders)は、パブリックタグが[Arbitrum Foundation: Deployer](https://eth.blockscout.com/address/0x1C8db745ABe3C8162119b9Ef2c13864Cd1FDD72F)であるアドレスによって保持されています。これは偽のアドレスでは_なく_、実際に[イーサリアム・メインネットに本物のARBコントラクトをデプロイした](https://eth.blockscout.com/tx/0x242b50ab4fe9896cb0439cfe6e2321d23feede7eeceb31aa2dbb46fc06ed2670)アドレスです。
+  たとえば、もう一度`wARB`を見てみましょう。[トークンの約16%](https://eth.blockscout.com/token/0xb047c8032b99841713b8e3872f06cf32beb27b82?tab=holders)は、パブリックタグが[Arbitrum Foundation: Deployer](https://eth.blockscout.com/address/0x1C8db745ABe3C8162119b9Ef2c13864Cd1FDD72F)であるアドレスによって保持されています。これは偽のアドレスでは<em>なく</em>、実際に[イーサリアム・メインネットに本物のARBコントラクトをデプロイした](https://eth.blockscout.com/tx/0x242b50ab4fe9896cb0439cfe6e2321d23feede7eeceb31aa2dbb46fc06ed2670)アドレスです。
 
   アドレスのERC-20残高はERC-20コントラクトのストレージの一部であるため、コントラクトの開発者が望む任意の値にコントラクトで指定することができます。また、正当なユーザーがそれらの詐欺トークンを処分できないように、コントラクトが送金を禁止することも可能です。
 
@@ -90,6 +90,6 @@ contentPreview=''>
 世界に価値がある限り、それを自分のために盗もうとする詐欺師が存在し、分散型の世界では自分以外に自分を守ってくれる人はいません。正当なトークンと詐欺を見分けるために、以下のポイントを覚えておいてください。
 
 - 詐欺トークンは正当なトークンになりすまし、同じ名前やシンボルなどを使用する可能性があります。
-- 詐欺トークンは同じコントラクトアドレスを使用することは_できません_。
+- 詐欺トークンは同じコントラクトアドレスを使用することは<em>できません</em>。
 - 正当なトークンのアドレスの最良の情報源は、そのトークンを発行している組織です。
 - それができない場合は、[ユニスワップ](https://app.uniswap.org/#/swap)や[Blockscout](https://eth.blockscout.com/)などの人気のある信頼できるアプリケーションを使用できます。

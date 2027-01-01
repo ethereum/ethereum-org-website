@@ -80,7 +80,7 @@ sourceUrl: https://github.com/crytic/building-secure-contracts/blob/master/devel
 
 - **既知の深刻なバグがない、最近のSolidity 0.8.xリリースを使用する。** Solidity 0.8はデフォルトで算術演算のオーバーフローとアンダーフローをチェックしますが、古いバージョンでは新しいコンパイラのセキュリティチェックが欠落しています。Slitherの[solcバージョンの推奨事項](https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity)を参照してください。
 - **コンパイルには安定版リリースを使用し、警告のチェックには最新リリースを使用する。** 最新のコンパイラバージョンでコードに問題が報告されていないことを確認してください。ただし、Solidityのリリースサイクルは早く、コンパイラのバグの歴史があるため、数日前にリリースされたばかりのバージョンでのデプロイは避けてください。選択したバージョンの[既知のコンパイラバグのリスト](https://docs.soliditylang.org/en/latest/bugs.html)を確認してください。
-- **インラインアセンブリを使用しない。** アセンブリにはEVMの専門知識が必要です。イエロー・ペーパーを_完全に理解_していない場合は、EVMコードを書かないでください。
+- **インラインアセンブリを使用しない。** アセンブリにはEVMの専門知識が必要です。イエロー・ペーパーを<em>完全に理解</em>していない場合は、EVMコードを書かないでください。
 
 ## デプロイガイドライン {#deployment-guidelines}
 

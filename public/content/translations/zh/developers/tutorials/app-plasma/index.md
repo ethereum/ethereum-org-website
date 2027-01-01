@@ -155,7 +155,7 @@ bbup -v 0.87.0
 
 3. 打开带有钱包的浏览器。
 
-4. 在钱包中，输入新的助记词。请注意，这将删除你现有的助记词，因此_请确保你已备份_。
+4. 在钱包中，输入新的助记词。请注意，这将删除你现有的助记词，因此<em>请确保你已备份</em>。
 
    助记词是 `test test test test test test test test test test test junk`，这是 anvil 的默认测试助记词。
 
@@ -314,7 +314,7 @@ Viem 将公钥作为 65 字节的十六进制字符串提供给我们。第一�
 
 然而，Noir 期望以两个字节数组的形式获取此信息，一个用于 `x`，一个用于 `y`。在客户端这里解析它比作为零知识证明的一部分更容易。
 
-请注意，这通常是零知识证明中的良好实践。零知识证明内部的代码成本很高，因此任何可以在零知识证明外部完成的处理_都应该_在零知识证明外部完成。
+请注意，这通常是零知识证明中的良好实践。零知识证明内部的代码成本很高，因此任何可以在零知识证明外部完成的处理<em>都应该</em>在零知识证明外部完成。
 
 ```tsx
 signature=${hexToArray(signature.slice(2,-2))}
@@ -437,7 +437,7 @@ fn flatten_accounts(accounts: [Account; ACCOUNT_NUMBER]) -> [Field; FLAT_ACCOUNT
     let mut flat: [Field; FLAT_ACCOUNT_FIELDS*ACCOUNT_NUMBER] = [0; FLAT_ACCOUNT_FIELDS*ACCOUNT_NUMBER];
 ```
 
-这是指定可变变量（即_不是_常量）的方法。Noir 中的变量必须始终具有值，因此我们将此变量初始化为全零。
+这是指定可变变量（即<em>不是</em>常量）的方法。Noir 中的变量必须始终具有值，因此我们将此变量初始化为全零。
 
 ```
     for i in 0..ACCOUNT_NUMBER {

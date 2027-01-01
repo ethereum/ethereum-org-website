@@ -187,6 +187,7 @@
   "error-page-description": "Vous pouvez nous aider à nous améliorer en signalant ce problème sur notre <a href='https://github.com/ethereum/ethereum-org-website/issues/new?label%3A%22bug%20%F0%9F%90%9B%22&template=bug_report.yaml'>dépôt GitHub</a>.",
   "error-page-home-link": "Retourner à la page d'accueil",
   "esp": "Programme de soutien à l'écosystème (ESP)",
+  "eth-convert-to-usd": "Convertir ETH en USD",
   "eth-current-price": "Prix actuel de l'ETH (USD)",
   "ethereum": "Ethereum",
   "ethereum-brand-assets": "Ressources de marque Ethereum",

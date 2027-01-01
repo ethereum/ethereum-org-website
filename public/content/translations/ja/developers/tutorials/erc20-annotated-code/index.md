@@ -31,7 +31,7 @@ ERC-20のような標準の目的は、ウォレットや分散型取引所な�
 
 経験豊富なプログラマーであれば、[Java](https://www.w3schools.com/java/java_interface.asp)や[C言語のヘッダーファイル](https://gcc.gnu.org/onlinedocs/cpp/Header-Files.html)で同様の構造を見たことがあるかもしれません。
 
-これはOpenZeppelinによる[ERC-20インターフェース](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v3.3.0/contracts/token/ERC20/IERC20.sol)の定義です。これは、[人間が読める標準](https://eips.ethereum.org/EIPS/eip-20)をSolidityコードに翻訳したものです。もちろん、インターフェース自体は_どのように_何かを行うかを定義するものではありません。それは以下のコントラクトのソースコードで説明されています。
+これはOpenZeppelinによる[ERC-20インターフェース](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v3.3.0/contracts/token/ERC20/IERC20.sol)の定義です。これは、[人間が読める標準](https://eips.ethereum.org/EIPS/eip-20)をSolidityコードに翻訳したものです。もちろん、インターフェース自体は<em>どのように</em>何かを行うかを定義するものではありません。それは以下のコントラクトのソースコードで説明されています。
 
 &nbsp;
 
@@ -206,7 +206,7 @@ import "../../math/SafeMath.sol";
 ```
 
 - `GSN/Context.sol`は、イーサを持たないユーザーがブロックチェーンを使用できるようにするシステムである[OpenGSN](https://opengsn.org/)を使用するために必要な定義です。これは古いバージョンであることに注意してください。OpenGSNと統合したい場合は、[こちらのチュートリアルを使用してください](https://docs.opengsn.org/javascript-client/tutorial.html)。
-- [SafeMathライブラリ](https://docs.openzeppelin.com/contracts/3.x/api/math#SafeMath)は、Solidityバージョン**&lt;0.8.0**での算術オーバーフロー/アンダーフローを防ぎます。Solidity ≥0.8.0では、算術演算はオーバーフロー/アンダーフロー時に自動的にリバートされるため、SafeMathは不要です。このコントラクトは、古いコンパイラバージョンとの下位互換性のためにSafeMathを使用しています。
+- [SafeMathライブラリ](https://docs.openzeppelin.com/contracts/3.x/api/math#SafeMath)は、Solidityバージョン<strong>&lt;0.8.0</strong>での算術オーバーフロー/アンダーフローを防ぎます。Solidity ≥0.8.0では、算術演算はオーバーフロー/アンダーフロー時に自動的にリバートされるため、SafeMathは不要です。このコントラクトは、古いコンパイラバージョンとの下位互換性のためにSafeMathを使用しています。
 
 &nbsp;
 
@@ -462,7 +462,7 @@ Solidity 0.7.0以降、コンストラクタの可視性（`public` または `i
     }
 ```
 
-状態の変更が発生する場所の数を最小限に抑えるために、内部関数を使用します。状態を変更する_あらゆる_関数は、セキュリティ監査が必要な潜在的なセキュリティリスクとなります。この方法により、間違いを犯す可能性を減らすことができます。
+状態の変更が発生する場所の数を最小限に抑えるために、内部関数を使用します。状態を変更する<em>あらゆる</em>関数は、セキュリティ監査が必要な潜在的なセキュリティリスクとなります。この方法により、間違いを犯す可能性を減らすことができます。
 
 #### transferFrom関数 {#transferfrom}
 
@@ -768,7 +768,7 @@ B:
 
 - _ブロックチェーン上に秘密はありません_。スマート・コントラクトがアクセスできる情報はすべて、全世界に公開されています。
 - 自分自身のトランザクションの順序は制御できますが、他人のトランザクションがいつ発生するかは制御できません。これが、アローワンスの変更が危険になり得る理由です。なぜなら、消費者が両方のアローワンスの合計を消費できるようになるからです。
-- `uint256`型の値はラップアラウンドします。言い換えれば、_0-1=2^256-1_となります。それが望ましくない動作である場合は、それをチェックする必要があります（または、代わりに行ってくれるSafeMathライブラリを使用します）。これは[Solidity 0.8.0](https://docs.soliditylang.org/en/breaking/080-breaking-changes.html)で変更されたことに注意してください。
+- `uint256`型の値はラップアラウンドします。言い換えれば、<em>0-1=2^256-1</em>となります。それが望ましくない動作である場合は、それをチェックする必要があります（または、代わりに行ってくれるSafeMathライブラリを使用します）。これは[Solidity 0.8.0](https://docs.soliditylang.org/en/breaking/080-breaking-changes.html)で変更されたことに注意してください。
 - 特定のタイプの状態変更はすべて特定の場所で行います。これにより監査が容易になるからです。これが、例えば`approve`、`transferFrom`、`increaseAllowance`、および`decreaseAllowance`から呼び出される`_approve`が存在する理由です。
 - 状態の変更はアトミックであるべきであり、その途中に他のアクションを含めるべきではありません（`_transfer`で見られるように）。これは、状態の変更中は状態が不整合になるためです。例えば、送信者の残高から差し引いてから受信者の残高に追加するまでの間、存在するトークンは本来あるべき数よりも少なくなります。その間に操作、特に別のコントラクトへの呼び出しがある場合、これが悪用される可能性があります。
 

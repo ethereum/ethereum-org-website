@@ -1,11 +1,11 @@
 {
   "version": 2,
   "sourceFile": "src/intl/en/page-wallets.json",
-  "generatedAt": "2026-12-01T04:28:17.944Z",
-  "rootHash": "a39016678b9f",
+  "generatedAt": "2026-12-22T15:09:07.022Z",
+  "rootHash": "923dd7cdf6b1",
   "tree": {
-    "contentHash": "4df3639a3336",
-    "anchorHash": "edf6b293fd9c",
+    "contentHash": "2650a63e1215",
+    "anchorHash": "75aa7a9c1467",
     "children": {
       "page-wallets-accounts-addresses": {
         "contentHash": "45d710500e0f",
@@ -219,7 +219,7 @@
         ]
       },
       "page-wallets-seed-phrase-desc": {
-        "contentHash": "794994b08ebc",
+        "contentHash": "a4db1b067143",
         "anchorHash": "e3b0c44298fc"
       },
       "page-wallets-seed-phrase-example": {
@@ -231,8 +231,22 @@
         "anchorHash": "e3b0c44298fc"
       },
       "page-wallets-seed-phrase-write-down": {
-        "contentHash": "50111a391e24",
-        "anchorHash": "e3b0c44298fc"
+        "contentHash": "8a934af9ec6f",
+        "anchorHash": "b97bd7bac78e",
+        "children": {
+          "html-tag:0": {
+            "contentHash": "5720b119152d",
+            "anchorHash": "8414365767ba"
+          },
+          "prose:1": {
+            "contentHash": "02a6d3e4d035",
+            "anchorHash": "e3b0c44298fc"
+          }
+        },
+        "childrenOrder": [
+          "html-tag:0",
+          "prose:1"
+        ]
       },
       "page-wallets-slogan": {
         "contentHash": "9ea7f6da74f2",
@@ -411,5 +425,5 @@
       "additional-reading-how-to-use-a-wallet"
     ]
   },
-  "sourceCommitSha": "693b0e198e79dfa428bd1407a74b016636394d85"
+  "sourceCommitSha": "c1b381c89dc2311d9a64201a8a8501264fc9bca1"
 }

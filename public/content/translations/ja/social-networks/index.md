@@ -86,11 +86,11 @@ Mirrorで公開された投稿は、分散型ストレージプラットフォ�
 
 ### Braveブラウザ {#brave}
 
-- Braveは、デジタル広告とコンテンツクリエイターのサポートに革命を起こすため、イーサリアム上に構築されたERC-20トークンである**[Basic Attention Token (BAT)](https://basicattentiontoken.org/)**をブラウザのエコシステムに統合しました。
+- Braveは、デジタル広告とコンテンツクリエイターのサポートに革命を起こすため、イーサリアム上に構築されたERC-20トークンである<strong>[Basic Attention Token (BAT)](https://basicattentiontoken.org/)</strong>をブラウザのエコシステムに統合しました。
 
 - <strong>[Brave Rewardsプログラム](https://brave.com/brave-rewards/)</strong>により、ユーザーはプライバシーを尊重した広告を閲覧することでBATを獲得し、ユーチューブ、ツイッター、GitHubなどのさまざまなプラットフォームのウェブサイトやコンテンツクリエイターに、注目時間に基づいて自動的に貢献することができます。
 
-- コンテンツクリエイターは**[Brave認証クリエイター](https://creators.brave.com/)**として登録することで、これらの貢献をイーサリアムのウォレットで直接受け取ることができ、従来のウェブプラットフォームとブロックチェーンベースの収益化の間に架け橋を作ることができます。
+- コンテンツクリエイターは<strong>[Brave認証クリエイター](https://creators.brave.com/)</strong>として登録することで、これらの貢献をイーサリアムのウォレットで直接受け取ることができ、従来のウェブプラットフォームとブロックチェーンベースの収益化の間に架け橋を作ることができます。
 
 - BATトークンはイーサリアムブロックチェーン上に独立して存在するため、ユーザーは獲得したトークンを個人のウォレットや取引所に送金することができます。
 
@@ -98,25 +98,25 @@ Mirrorで公開された投稿は、分散型ストレージプラットフォ�
 
 - <strong>[Audius](https://audius.co/)</strong>は、イーサリアムのブロックチェーン技術を使用してアーティストとファンを直接結びつける音楽ストリーミングプラットフォームです。
 
-- このプラットフォームは、コンテンツをIPFSに保存する一方で、所有権と**[AUDIOトークン](https://eth.blockscout.com/token/0x18aaa7115705e8be94bffebde57af9bfc265b998)**にブロックチェーンを活用するハイブリッドな分散型アーキテクチャを特徴としています。
+- このプラットフォームは、コンテンツをIPFSに保存する一方で、所有権と<strong>[AUDIOトークン](https://eth.blockscout.com/token/0x18aaa7115705e8be94bffebde57af9bfc265b998)</strong>にブロックチェーンを活用するハイブリッドな分散型アーキテクチャを特徴としています。
 
-- Audiusは**[TikTokとのパートナーシップ](https://audius.co/tiktok)**を確立し、Web3の機能をメインストリームの視聴者にもたらし、アーティストがブロックチェーン技術を通じてコンテンツを収益化できるようにしています。
+- Audiusは<strong>[TikTokとのパートナーシップ](https://audius.co/tiktok)</strong>を確立し、Web3の機能をメインストリームの視聴者にもたらし、アーティストがブロックチェーン技術を通じてコンテンツを収益化できるようにしています。
 
-- プラットフォームの技術的な詳細は**[ホワイトペーパー](https://whitepaper.audius.co/)**で公開されており、イーサリアムのインフラストラクチャ上にどのように構築されているかが示されています。
+- プラットフォームの技術的な詳細は<strong>[ホワイトペーパー](https://whitepaper.audius.co/)</strong>で公開されており、イーサリアムのインフラストラクチャ上にどのように構築されているかが示されています。
 
 ### Sorareファンタジースポーツ {#sorare}
 
-- <strong>[Sorare](https://sorare.com/)</strong>は、ユーザーが公式のNFT選手カードを収集、取引、プレイできる、**[イーサリアム上に構築されたファンタジースポーツプラットフォーム](https://sorare.com/help/a/4402888626577/what-is-a-sorare-wallet)**です。
+- <strong>[Sorare](https://sorare.com/)</strong>は、ユーザーが公式のNFT選手カードを収集、取引、プレイできる、<strong>[イーサリアム上に構築されたファンタジースポーツプラットフォーム](https://sorare.com/help/a/4402888626577/what-is-a-sorare-wallet)</strong>です。
 
-- 選手カードはイーサリアムブロックチェーン上の検証可能なNFTであり、プラットフォームのスマート・コントラクトは**[Etherscan](https://eth.blockscout.com/address/0x629a673a8242c2ac4b7b8c5d8735fbeac21a6205?tab=contract)**で確認できます。
+- 選手カードはイーサリアムブロックチェーン上の検証可能なNFTであり、プラットフォームのスマート・コントラクトは<strong>[Etherscan](https://eth.blockscout.com/address/0x629a673a8242c2ac4b7b8c5d8735fbeac21a6205?tab=contract)</strong>で確認できます。
 
-- Sorareは、従来のファンタジースポーツのゲームプレイとデジタル資産のブロックチェーン所有権を組み合わせ、メインストリームのスポーツファンに**[イーサリアムの資金調達](https://sorare.com/help/a/10969733392797/what-network-should-i-use-to-fund-my-eth-wallet)**機能をもたらします。
+- Sorareは、従来のファンタジースポーツのゲームプレイとデジタル資産のブロックチェーン所有権を組み合わせ、メインストリームのスポーツファンに<strong>[イーサリアムの資金調達](https://sorare.com/help/a/10969733392797/what-network-should-i-use-to-fund-my-eth-wallet)</strong>機能をもたらします。
 
 ### ツイッター/X (暗号資産のチップ) {#twitter}
 
 **[ツイッター](https://x.com)** (現在のX) は、クリエイターの収益化とデジタルアイデンティティの検証を強化するために、複数の方法でブロックチェーン技術を組み込んでいます。
 
-- **暗号資産のチップ**: プラットフォームは**[イーサリアムのチップ](https://help.x.com/en/using-x/tips)**を統合し、ユーザーがStrikeなどのイーサリアムベースのウォレットを介して支払いを行えるようにしました。
+- **暗号資産のチップ**: プラットフォームは<strong>[イーサリアムのチップ](https://help.x.com/en/using-x/tips)</strong>を統合し、ユーザーがStrikeなどのイーサリアムベースのウォレットを介して支払いを行えるようにしました。
 
 ブロックチェーン機能を統合することで、XはWeb2のソーシャル体験と分散型のデジタル所有権の間のギャップを埋めています。
 

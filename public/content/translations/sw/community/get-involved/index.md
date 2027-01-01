@@ -108,7 +108,6 @@ Ekolojia ya Ethereum ina dhamira ya kufadhili bidhaa za umma na miradi yenye ath
 - [Orodha ya Kazi za Kripto](https://cryptojobslist.com/ethereum-jobs)
 - [Bodi ya kazi ya Bankless](https://www.bankless.com/jobs)
 - [Kazi za Web3](https://web3.career)
-- [Web3 Army](https://web3army.xyz/)
 - [Kazi za Crypto Valley](https://cryptovalley.jobs/)
 - [Kazi za Ethereum](https://startup.jobs/ethereum-jobs)
 

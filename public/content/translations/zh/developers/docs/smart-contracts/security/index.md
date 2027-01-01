@@ -6,7 +6,7 @@ lang: zh
 
 智能合约非常灵活，能够控制大量的价值和数据，同时基于部署在区块链上的代码运行不可变的逻辑。这创造了一个充满活力的无须信任和去中心化应用生态系统，与传统系统相比，它们提供了许多优势。它们也为那些试图通过利用智能合约中的漏洞来获利的攻击者提供了机会。
 
-像[以太坊](/)这样的公共区块链进一步使保护智能合约安全的问题复杂化。部署的合约代码_通常_无法更改以修补安全漏洞，而从智能合约中窃取的资产极难追踪，并且由于不可变性，大部分无法追回。
+像[以太坊](/)这样的公共区块链进一步使保护智能合约安全的问题复杂化。部署的合约代码<em>通常</em>无法更改以修补安全漏洞，而从智能合约中窃取的资产极难追踪，并且由于不可变性，大部分无法追回。
 
 尽管数据各不相同，但据估计，由于智能合约中的安全缺陷而被盗或丢失的价值总额轻而易举地超过了 10 亿美元。这包括一些备受瞩目的事件，例如 [DAO 黑客攻击](https://hackingdistributed.com/2016/06/18/analysis-of-the-dao-exploit/)（被盗 360 万个 ETH，按今天的价格计算价值超过 10 亿美元）、[Parity 多重签名钱包黑客攻击](https://www.coindesk.com/markets/2017/07/19/30-million-ether-reported-stolen-due-to-parity-wallet-breach)（黑客窃取了 3000 万美元）以及 [Parity 冻结钱包问题](https://www.theguardian.com/technology/2017/nov/08/cryptocurrency-300m-dollars-stolen-bug-ether)（价值超过 3 亿美元的 ETH 被永久锁定）。
 
@@ -129,7 +129,7 @@ contract VendingMachine {
 
 虽然以太坊智能合约默认是不可变的，但可以通过使用升级模式来实现某种程度的可变性。在严重缺陷导致旧合约无法使用且部署新逻辑是最可行选择的情况下，升级合约是必要的。
 
-合约升级机制的工作方式各不相同，但“代理模式”是升级智能合约的更流行方法之一。[代理模式](https://www.cyfrin.io/blog/upgradeable-proxy-smart-contract-pattern)将应用程序的状态和逻辑拆分到_两个_合约中。第一个合约（称为“代理合约”）存储状态变量（例如，用户余额），而第二个合约（称为“逻辑合约”）保存用于执行合约函数的代码。
+合约升级机制的工作方式各不相同，但“代理模式”是升级智能合约的更流行方法之一。[代理模式](https://www.cyfrin.io/blog/upgradeable-proxy-smart-contract-pattern)将应用程序的状态和逻辑拆分到<em>两个</em>合约中。第一个合约（称为“代理合约”）存储状态变量（例如，用户余额），而第二个合约（称为“逻辑合约”）保存用于执行合约函数的代码。
 
 账户与代理合约交互，代理合约使用 [`delegatecall()`](https://docs.soliditylang.org/en/v0.8.16/introduction-to-smart-contracts.html?highlight=delegatecall#delegatecall-callcode-and-libraries) 底层调用将所有函数调用分派给逻辑合约。与常规消息调用不同，`delegatecall()` 确保在逻辑合约地址运行的代码在调用合约的上下文中执行。这意味着逻辑合约将始终写入代理的存储（而不是其自己的存储），并且保留了 `msg.sender` 和 `msg.value` 的原始值。
 
@@ -262,7 +262,7 @@ contract Victim {
 2. 将资金发送到调用地址
 3. 将其余额重置为 0，防止用户进行额外的提款
 
-`Victim` 合约中的 `withdraw()` 函数遵循“检查-交互-效果”模式。它_检查_执行所需的条件是否满足（即用户有正的 ETH 余额），并通过将 ETH 发送到调用者的地址来执行_交互_，然后再应用交易的_效果_（即减少用户的余额）。
+`Victim` 合约中的 `withdraw()` 函数遵循“检查-交互-效果”模式。它<em>检查</em>执行所需的条件是否满足（即用户有正的 ETH 余额），并通过将 ETH 发送到调用者的地址来执行<em>交互</em>，然后再应用交易的<em>效果</em>（即减少用户的余额）。
 
 如果从外部拥有账户 (EOA) 调用 `withdraw()`，该函数将按预期执行：`msg.sender.call.value()` 将 ETH 发送给调用者。但是，如果 `msg.sender` 是一个智能合约账户调用 `withdraw()`，使用 `msg.sender.call.value()` 发送资金也将触发存储在该地址的代码运行。
 
@@ -289,7 +289,7 @@ contract Victim {
 2. 将 1 ETH 存入 Victim 合约
 3. 提取存储在智能合约中的 1 ETH
 
-这里没有什么问题，除了 `Attacker` 有另一个函数，如果传入的 `msg.sender.call.value` 剩余的 Gas 超过 40,000，它会再次调用 `Victim` 中的 `withdraw()`。这使得 `Attacker` 能够重入 `Victim` 并在第一次调用 `withdraw` 完成_之前_提取更多资金。循环如下所示：
+这里没有什么问题，除了 `Attacker` 有另一个函数，如果传入的 `msg.sender.call.value` 剩余的 Gas 超过 40,000，它会再次调用 `Victim` 中的 `withdraw()`。这使得 `Attacker` 能够重入 `Victim` 并在第一次调用 `withdraw` 完成<em>之前</em>提取更多资金。循环如下所示：
 
 ```solidity
 - Attacker's EOA calls `Attacker.beginAttack()` with 1 ETH
@@ -323,7 +323,7 @@ contract NoLongerAVictim {
 }
 ```
 
-该合约对用户的余额执行_检查_，应用 `withdraw()` 函数的_效果_（通过将用户的余额重置为 0），然后继续执行_交互_（将 ETH 发送到用户的地址）。这确保了合约在外部调用之前更新其存储，从而消除了促成第一次攻击的重入条件。`Attacker` 合约仍然可以回调 `NoLongerAVictim`，但由于 `balances[msg.sender]` 已设置为 0，额外的提款将抛出错误。
+该合约对用户的余额执行<em>检查</em>，应用 `withdraw()` 函数的<em>效果</em>（通过将用户的余额重置为 0），然后继续执行<em>交互</em>（将 ETH 发送到用户的地址）。这确保了合约在外部调用之前更新其存储，从而消除了促成第一次攻击的重入条件。`Attacker` 合约仍然可以回调 `NoLongerAVictim`，但由于 `balances[msg.sender]` 已设置为 0，额外的提款将抛出错误。
 
 另一个选择是使用互斥锁（通常描述为“mutex”），它锁定合约状态的一部分，直到函数调用完成。这是使用一个布尔变量来实现的，该变量在函数执行之前设置为 `true`，并在调用完成后恢复为 `false`。如下面的示例所示，使用互斥锁可以保护函数在原始调用仍在处理时免受递归调用的影响，从而有效地阻止重入。
 

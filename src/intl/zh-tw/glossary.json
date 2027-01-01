@@ -316,7 +316,7 @@
   "receipt-term": "收據",
   "receipt-definition": "由以太坊客戶端傳回的資料，用於表示特定<a href=\"/glossary/#transaction\">交易</a>的結果，包含交易的<a href=\"/glossary/#hash\">雜湊</a>、其<a href=\"/glossary/#block\">區塊</a>號碼、使用的<a href=\"/glossary/#gas\">燃料</a>數量，以及在部署<a href=\"/glossary/#smart-contract\">智能合約</a>的情況下，該合約的<a href=\"/glossary/#address\">地址</a>。",
   "recovery-phrase-term": "助記詞 / 恢復詞",
-  "recovery-phrase-definition": "在您建立數位錢包時提供給您的一組單字列表。它的作用就像密碼，如果您失去存取權限，它可以幫助您重新進入錢包，確保您不會遺失數位貨幣或代幣。",
+  "recovery-phrase-definition": "一組可以恢復錢包帳戶存取權限的單字列表。任何擁有這組恢復詞的人都可以使用它，因此請務必保密。<a href=\"/security/ethereum/#protect-your-recovery-phrase\">了解如何保護您的恢復詞</a>。",
   "re-entrancy-attack-term": "重入攻擊",
   "re-entrancy-attack-definition": "一種攻擊方式，攻擊者合約以某種方式呼叫受害者合約函式，使得在執行期間受害者再次遞迴地呼叫攻擊者合約。例如，這可能導致跳過受害者合約中更新餘額或計算提款金額的部分，進而造成資金被盜。<a href=\"/developers/docs/smart-contracts/security/#reentrancy\">更多關於重入攻擊的資訊</a>。",
   "reward-term": "獎勵",

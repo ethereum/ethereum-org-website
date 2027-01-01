@@ -187,6 +187,7 @@
   "error-page-description": "<a href='https://github.com/ethereum/ethereum-org-website/issues/new?label%3A%22bug%20%F0%9F%90%9B%22&template=bug_report.yaml'>GitHub 저장소</a>에 이 문제를 보고하여 개선에 도움을 주실 수 있습니다.",
   "error-page-home-link": "홈페이지로 돌아가기",
   "esp": "생태계 지원 프로그램 (ESP)",
+  "eth-convert-to-usd": "ETH를 USD로 변환",
   "eth-current-price": "현재 ETH 가격 (USD)",
   "ethereum": "이더리움",
   "ethereum-brand-assets": "이더리움 브랜드 자산",

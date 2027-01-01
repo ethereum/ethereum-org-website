@@ -108,7 +108,6 @@ L'écosystème Ethereum a pour mission de financer des biens publics et des proj
 - [Crypto Jobs List](https://cryptojobslist.com/ethereum-jobs)
 - [Offres d'emploi Bankless](https://www.bankless.com/jobs)
 - [Web3 Jobs](https://web3.career)
-- [Web3 Army](https://web3army.xyz/)
 - [Crypto Valley Jobs](https://cryptovalley.jobs/)
 - [Ethereum Jobs](https://startup.jobs/ethereum-jobs)
 

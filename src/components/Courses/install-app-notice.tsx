@@ -14,6 +14,7 @@ import {
   type InstallPlatform,
   installPlatform,
   isInstallDismissed,
+  showInstallPrompt,
   subscribeInstallPrompt,
   takeInstallPrompt,
 } from "./install-prompt"
@@ -47,10 +48,8 @@ const InstallAppNotice = () => {
   const install = async () => {
     const event = takeInstallPrompt()
     if (!event) return
-    await event.prompt()
     // Installed or declined, the offer has been made: don't show it again
-    await event.userChoice
-    dismiss()
+    if (await showInstallPrompt(event)) dismiss()
   }
 
   return (

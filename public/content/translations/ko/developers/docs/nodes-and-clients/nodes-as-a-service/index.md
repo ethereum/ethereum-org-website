@@ -290,25 +290,15 @@ sidebarDepth: 2
     - 개인 계정 관리자
     - 공유, 아카이브, 백업 및 전용 노드
 
-- [**Pocket Network**](https://www.pokt.network/)
-  - [문서](https://docs.pokt.network/)
+- [**Pocket Network**](https://pocket.network/)
+  - [문서](https://docs.pocket.network/)
   - 기능
-    - 탈중앙화된 RPC 프로토콜 및 마켓플레이스
-    - 일일 100만 건의 요청 무료 티어(엔드포인트당, 최대 2개)
-    - Pre-Stake+ 프로그램(일일 100만 건 이상의 요청이 필요한 경우)
-    - 15개 이상의 블록체인 지원
-    - 애플리케이션을 서비스하여 POKT를 얻는 6400개 이상의 노드
-    - 아카이브 노드, 트레이싱이 포함된 아카이브 노드 및 테스트넷 노드 지원
-    - 이더리움 메인넷 노드 클라이언트 다양성
-    - 단일 장애점 없음
-    - 제로 다운타임
-    - 비용 효율적인 제로에 가까운 토크노믹스(네트워크 대역폭을 위해 POKT를 한 번 스테이킹)
-    - 월별 매몰 비용 없이 인프라를 자산으로 전환
-    - 프로토콜에 내장된 로드 밸런싱
-    - 사용량에 따라 일일 요청 수와 시간당 노드 수를 무한대로 확장
-    - 가장 프라이버시가 보장되고 검열 저항적인 옵션
-    - 실무 개발자 지원
-    - [Pocket Portal](https://bit.ly/ETHorg_POKTportal) 대시보드 및 분석
+    - 독립적인 공급자가 서비스하는 탈중앙화된 RPC 네트워크
+    - 공개된 속도 제한이 있는 무료 키리스 퍼블릭 엔드포인트
+    - 이더리움 메인넷, Sepolia 및 Arbitrum, Base, Optimism, Linea, Scroll, zkSync Era를 포함한 레이어 2
+    - 아카이브 데이터 지원
+    - 문제를 자동으로 우회하여 요청 라우팅
+    - [퍼블릭 API 포털](https://api.pocket.network/)
 
 - [**QuickNode**](https://www.quicknode.com)
   - [문서](https://www.quicknode.com/docs/)

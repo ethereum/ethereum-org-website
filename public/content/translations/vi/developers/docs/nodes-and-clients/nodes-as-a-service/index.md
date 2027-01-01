@@ -290,25 +290,15 @@ Dưới đây là danh sách một số nhà cung cấp nút Ethereum phổ bi�
     - Người quản lý tài khoản cá nhân
     - Các nút dùng chung, lưu trữ, sao lưu và chuyên dụng
 
-- [**Pocket Network**](https://www.pokt.network/)
-  - [Tài liệu](https://docs.pokt.network/)
+- [**Pocket Network**](https://pocket.network/)
+  - [Tài liệu](https://docs.pocket.network/)
   - Các tính năng
-    - Giao thức RPC phi tập trung và Thị trường
-    - Cấp độ miễn phí 1 triệu yêu cầu mỗi ngày (mỗi điểm cuối, tối đa 2)
-    - Chương trình Pre-Stake+ (nếu bạn cần hơn 1 triệu yêu cầu mỗi ngày)
-    - Hỗ trợ hơn 15 Chuỗi khối
-    - Hơn 6400 nút kiếm POKT để phục vụ các ứng dụng
-    - Hỗ trợ Nút lưu trữ, Nút lưu trữ có Tracing và Nút mạng thử nghiệm
-    - Sự đa dạng máy khách nút Mạng chính Ethereum
-    - Không có điểm lỗi duy nhất
-    - Không có thời gian chết
-    - Tokenomics hiệu quả về chi phí gần như bằng không (đặt cọc POKT một lần cho băng thông mạng lưới)
-    - Không có chi phí chìm hàng tháng, biến cơ sở hạ tầng của bạn thành tài sản
-    - Cân bằng tải được tích hợp vào Giao thức
-    - Mở rộng vô hạn số lượng yêu cầu mỗi ngày và số nút mỗi giờ khi bạn phát triển
-    - Tùy chọn riêng tư nhất, kháng kiểm duyệt
-    - Hỗ trợ nhà phát triển thực tế
-    - Bảng điều khiển và phân tích [Pocket Portal](https://bit.ly/ETHorg_POKTportal)
+    - Mạng lưới RPC phi tập trung được phục vụ bởi các nhà cung cấp độc lập
+    - Các điểm cuối công khai miễn phí, không cần khóa với giới hạn tần suất được công bố
+    - Mạng chính Ethereum, Sepolia và các lớp 2 bao gồm Arbitrum, Base, Optimism, Linea, Scroll và zkSync Era
+    - Hỗ trợ dữ liệu lưu trữ
+    - Các yêu cầu tự động định tuyến để tránh sự cố
+    - [Cổng API công khai](https://api.pocket.network/)
 
 - [**QuickNode**](https://www.quicknode.com)
   - [Tài liệu](https://www.quicknode.com/docs/)

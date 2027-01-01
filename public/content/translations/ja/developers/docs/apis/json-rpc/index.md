@@ -699,7 +699,7 @@ curl -X POST --data '{"jsonrpc":"2.0", "method": "eth_getStorageAt", "params": [
 
 ### eth_getTransactionCount {#eth-gettransactioncount}
 
-あるアドレスから_送信された_トランザクションの数を返します。
+あるアドレスから<em>送信された</em>トランザクションの数を返します。
 
 <ButtonLink size="sm" variant="outline" href="https://ethereum-json-rpc.com/?method=eth_getTransactionCount">
   プレイグラウンドでエンドポイントを試す
@@ -1390,7 +1390,7 @@ params: ["0x85d995eba9763907fdf35cd2034144dd9d53ce32cbec21349d4b12823c6860c5"]
 - `logsBloom`: `DATA`、256バイト - ライト・クライアントが関連するログをすばやく取得するためのブルーム・フィルター。
 - `type`: `QUANTITY` - トランザクション・タイプを示す整数。レガシー・トランザクションの場合は `0x0`、アクセス・リスト・タイプの場合は `0x1`、動的料金の場合は `0x2`。
 
-また、以下の_いずれか_を返します。
+また、以下の<em>いずれか</em>を返します。
 
 - `root` : `DATA` 32バイトのトランザクション後の状態ルート（ビザンチウム以前）
 - `status`: `QUANTITY` `1`（成功）または `0`（失敗）のいずれか
@@ -1658,7 +1658,7 @@ params: [
   - `blockNumber`: `QUANTITY` - このログが含まれていたブロック番号。保留中の場合は `null`。保留中のログの場合は `null`。
   - `address`: `DATA`、20バイト - このログの発生元のアドレス。
   - `data`: `DATA` - 可変長のインデックス化されていないログデータ。（_Solidity_ の場合: 0個以上の32バイトのインデックス化されていないログ引数。）
-  - `topics`: `Array of DATA` - 0〜4個の32バイト `DATA` のインデックス化されたログ引数の配列。（_Solidity_ の場合: イベントを `anonymous` 指定子で宣言した場合を除き、最初のトピックはイベントの署名の_ハッシュ_（例: `Deposit(address,bytes32,uint256)`）になります。）
+  - `topics`: `Array of DATA` - 0〜4個の32バイト `DATA` のインデックス化されたログ引数の配列。（_Solidity_ の場合: イベントを `anonymous` 指定子で宣言した場合を除き、最初のトピックはイベントの署名の<em>ハッシュ</em>（例: `Deposit(address,bytes32,uint256)`）になります。）
 
 - **例**
 

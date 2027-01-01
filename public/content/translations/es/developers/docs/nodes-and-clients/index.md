@@ -270,7 +270,7 @@ La sincronización "snap" también verifica la cadena bloque por bloque. Sin emb
 - La estrategia de sincronización más rápida, actualmente la predeterminada en la red principal de Ethereum.
 - Ahorra mucho uso de disco y ancho de banda de red sin sacrificar la seguridad.
 
-[Más sobre la sincronización snap](https://github.com/ethereum/devp2p/blob/master/caps/snap.md).
+[Más sobre la sincronización snap](https://github.com/ethereum/network-specs/blob/master/execution/snap.md).
 
 #### Sincronización ligera {#light-sync}
 

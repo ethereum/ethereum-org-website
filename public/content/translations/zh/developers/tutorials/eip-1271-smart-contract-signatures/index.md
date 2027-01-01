@@ -35,7 +35,7 @@ published: 2023-01-12
 
 你的以太坊账户（即你的外部拥有账户 (EOA)）关联着一个私钥，当网站或 dapp 要求你提供签名（例如，用于“使用以太坊登录”）时，通常使用的就是这个私钥。
 
-应用程序可以使用像 viem 或 ethers.js 这样的库来[验证你创建的签名](https://viem.sh/docs/actions/public/verifyMessage)，而[无需知道你的私钥](https://en.wikipedia.org/wiki/Public-key_cryptography)，并确信是_你_创建了这个签名。
+应用程序可以使用像 viem 或 ethers.js 这样的库来[验证你创建的签名](https://viem.sh/docs/actions/public/verifyMessage)，而[无需知道你的私钥](https://en.wikipedia.org/wiki/Public-key_cryptography)，并确信是<em>你</em>创建了这个签名。
 
 > 事实上，由于 EOA 数字签名使用公钥密码学，它们可以在**链下**生成和验证！这就是免 Gas 的 DAO 投票的工作原理——无需在链上提交投票，而是可以使用密码学库在链下创建和验证数字签名。
 
@@ -47,7 +47,7 @@ EIP-1271 旨在解决的问题是：如果智能合约没有可以合并到签�
 
 智能合约没有可用于签署消息的私钥。那么我们如何判断签名是否真实呢？
 
-嗯，一个想法是我们可以直接_询问_智能合约某个签名是否真实！
+嗯，一个想法是我们可以直接<em>询问</em>智能合约某个签名是否真实！
 
 EIP-1271 所做的就是将这种“询问”智能合约给定签名是否有效的想法标准化。
 

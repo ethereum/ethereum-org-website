@@ -16,7 +16,7 @@ lang: zh
 
 ### 行为 {#behaviors}
 
-在编写智能合约时，你很可能会发现自己一遍又一遍地编写类似的模式，例如分配一个_管理员 (admin)_地址来执行合约中受保护的操作，或者在发生意外问题时添加一个紧急_暂停 (pause)_按钮。
+在编写智能合约时，你很可能会发现自己一遍又一遍地编写类似的模式，例如分配一个<em>管理员 (admin)</em>地址来执行合约中受保护的操作，或者在发生意外问题时添加一个紧急<em>暂停 (pause)</em>按钮。
 
 智能合约库通常以[库](https://solidity.readthedocs.io/en/v0.7.2/contracts.html#libraries)的形式或通过 Solidity 中的[继承](https://solidity.readthedocs.io/en/v0.7.2/contracts.html#inheritance)来提供这些行为的可重用实现。
 

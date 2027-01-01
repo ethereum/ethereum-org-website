@@ -86,7 +86,7 @@ summaryPoints:
 
 ### Brave 浏览器 {#brave}
 
-- Brave 已将建立在以太坊上的 ERC-20 代币**[基本注意力代币 (BAT)](https://basicattentiontoken.org/)** 整合到其浏览器生态系统中，以彻底改变数字广告和对内容创作者的支持。
+- Brave 已将建立在以太坊上的 ERC-20 代币<strong>[基本注意力代币 (BAT)](https://basicattentiontoken.org/)</strong> 整合到其浏览器生态系统中，以彻底改变数字广告和对内容创作者的支持。
 
 - <strong>[Brave 奖励计划](https://brave.com/brave-rewards/)</strong>允许用户通过观看尊重隐私的广告来赚取 BAT，然后根据注意力时间自动向 YouTube、推特和 GitHub 等各种平台上的网站和内容创作者提供捐助。
 
@@ -102,21 +102,21 @@ summaryPoints:
 
 - Audius 已与 **[TikTok 建立合作伙伴关系](https://audius.co/tiktok)**，将 Web3 功能带给主流受众，并允许艺术家通过区块链技术将其内容变现。
 
-- 该平台的技术细节可在其**[白皮书](https://whitepaper.audius.co/)**中找到，展示了他们是如何在以太坊基础设施之上进行构建的。
+- 该平台的技术细节可在其<strong>[白皮书](https://whitepaper.audius.co/)</strong>中找到，展示了他们是如何在以太坊基础设施之上进行构建的。
 
 ### Sorare 梦幻体育 {#sorare}
 
-- **[Sorare](https://sorare.com/)** 是一个**[建立在以太坊上的梦幻体育平台](https://sorare.com/help/a/4402888626577/what-is-a-sorare-wallet)**，允许用户收集、交易和使用官方 NFT 球员卡进行游戏。
+- **[Sorare](https://sorare.com/)** 是一个<strong>[建立在以太坊上的梦幻体育平台](https://sorare.com/help/a/4402888626577/what-is-a-sorare-wallet)</strong>，允许用户收集、交易和使用官方 NFT 球员卡进行游戏。
 
 - 球员卡是以太坊区块链上可验证的 NFT，该平台的智能合约可以在 **[Etherscan](https://eth.blockscout.com/address/0x629a673a8242c2ac4b7b8c5d8735fbeac21a6205?tab=contract)** 上查看。
 
-- Sorare 将传统的梦幻体育游戏玩法与数字资产的区块链所有权相结合，为体育迷主流群体带来了**[以太坊资金](https://sorare.com/help/a/10969733392797/what-network-should-i-use-to-fund-my-eth-wallet)**功能。
+- Sorare 将传统的梦幻体育游戏玩法与数字资产的区块链所有权相结合，为体育迷主流群体带来了<strong>[以太坊资金](https://sorare.com/help/a/10969733392797/what-network-should-i-use-to-fund-my-eth-wallet)</strong>功能。
 
 ### 推特/X（加密货币打赏） {#twitter}
 
 **[推特](https://x.com)**（现为 X）已通过多种方式整合区块链技术，以增强创作者变现和数字身份验证：
 
-- **加密货币打赏**：该平台整合了**[以太坊打赏](https://help.x.com/en/using-x/tips)**功能，使用户能够通过 Strike 等基于以太坊的钱包发送付款。
+- **加密货币打赏**：该平台整合了<strong>[以太坊打赏](https://help.x.com/en/using-x/tips)</strong>功能，使用户能够通过 Strike 等基于以太坊的钱包发送付款。
 
 通过整合区块链功能，X 正在弥合 Web2 社交体验与去中心化数字所有权之间的差距。
 
