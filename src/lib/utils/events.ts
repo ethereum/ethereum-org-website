@@ -361,6 +361,45 @@ export const isSchemaEvent = (event: EventItem) =>
 export const toSchemaDate = (timestamp: string) =>
   isDateOnly(timestamp) ? timestamp.slice(0, 10) : timestamp
 
+function eventTypeFor(
+  event: EventItem
+): "ConferenceEvent" | "Hackathon" | "Event" {
+  if (event.eventTypes?.includes("conference")) return "ConferenceEvent"
+  if (event.eventTypes?.includes("hackathon")) return "Hackathon"
+  return "Event"
+}
+
+/** The schema.org node for an event that passes `isSchemaEvent`. */
+export function toEventNode(event: EventItem) {
+  return {
+    "@type": eventTypeFor(event),
+    name: event.title,
+    startDate: toSchemaDate(event.startTime),
+    ...(event.endTime && { endDate: toSchemaDate(event.endTime) }),
+    url: event.link,
+    ...((event.bannerImage || event.logoImage) && {
+      image: event.bannerImage || event.logoImage,
+    }),
+    location: event.isOnline
+      ? { "@type": "VirtualLocation", url: event.link }
+      : {
+          "@type": "Place",
+          name: event.location,
+          address: {
+            "@type": "PostalAddress",
+            ...(event.city
+              ? { addressLocality: event.city }
+              : !event.country && { addressLocality: event.location }),
+            ...(event.country && { addressCountry: event.country }),
+          },
+        },
+    eventAttendanceMode: event.isOnline
+      ? "https://schema.org/OnlineEventAttendanceMode"
+      : "https://schema.org/OfflineEventAttendanceMode",
+    eventStatus: "https://schema.org/EventScheduled",
+  }
+}
+
 /** Adds type labels and the localized location to events for rendering. */
 export const mapEventTranslations = (
   events: EventItem[],

@@ -11,6 +11,7 @@ import { SITE_URL } from "@/lib/constants"
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
 import { REFERENCE } from "@/lib/jsonld/references"
+import { getContributorNodes, getWebPageJsonLd } from "@/lib/jsonld/utils"
 
 export default async function Layer2LearnPageJsonLD({
   locale,
@@ -25,11 +26,7 @@ export default async function Layer2LearnPageJsonLD({
 
   const url = normalizeUrlForJsonLd(locale, `/layer-2/learn/`)
 
-  const contributorList = contributors.map((contributor) => ({
-    "@type": "Person",
-    name: contributor.login,
-    url: contributor.html_url,
-  }))
+  const contributorList = getContributorNodes(contributors)
 
   const webPageId = { "@id": url }
   const articleId = { "@id": `${url}#layer-2-learn` }
@@ -38,21 +35,15 @@ export default async function Layer2LearnPageJsonLD({
     "@context": "https://schema.org",
     "@graph": [
       ...BASE_GRAPH_NODES,
-      {
-        "@type": "WebPage",
-        ...webPageId,
+      getWebPageJsonLd({
         name: t("page-layer-2-learn-meta-title"),
         description: t("page-layer-2-learn-description"),
         url,
         inLanguage: locale,
         contributor: contributorList,
-        author: [REFERENCE.ETHEREUM_COMMUNITY],
-        isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
         breadcrumb: await getBreadcrumbListJsonLd(locale, "layer-2/learn"),
-        publisher: REFERENCE.ETHEREUM_FOUNDATION,
-        reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
         mainEntity: articleId,
-      },
+      }),
       {
         "@type": "Article",
         ...articleId,

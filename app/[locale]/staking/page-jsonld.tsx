@@ -11,6 +11,7 @@ import { SITE_URL } from "@/lib/constants"
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
 import { REFERENCE } from "@/lib/jsonld/references"
+import { getContributorNodes, getWebPageJsonLd } from "@/lib/jsonld/utils"
 
 export default async function StakingPageJsonLD({
   locale,
@@ -25,11 +26,7 @@ export default async function StakingPageJsonLD({
 
   const url = normalizeUrlForJsonLd(locale, `/staking/`)
 
-  const contributorList = contributors.map((contributor) => ({
-    "@type": "Person",
-    name: contributor.login,
-    url: contributor.html_url,
-  }))
+  const contributorList = getContributorNodes(contributors)
 
   const webPageId = { "@id": url }
   const articleId = { "@id": `${url}#staking` }
@@ -38,21 +35,15 @@ export default async function StakingPageJsonLD({
     "@context": "https://schema.org",
     "@graph": [
       ...BASE_GRAPH_NODES,
-      {
-        "@type": "WebPage",
-        ...webPageId,
+      getWebPageJsonLd({
         name: t("page-staking-meta-title"),
         description: t("page-staking-meta-description"),
         url,
         inLanguage: locale,
         contributor: contributorList,
-        author: [REFERENCE.ETHEREUM_COMMUNITY],
-        isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
         breadcrumb: await getBreadcrumbListJsonLd(locale, "staking"),
-        publisher: REFERENCE.ETHEREUM_FOUNDATION,
-        reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
         mainEntity: articleId,
-      },
+      }),
       {
         "@type": "Article",
         ...articleId,
@@ -76,85 +67,61 @@ export default async function StakingPageJsonLD({
         "@id": `${url}#staking-faq`,
         mainEntity: [
           {
-            "@type": "Question",
-            name: t("page-staking-faq-4-question"),
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `${t("page-staking-faq-4-answer-p1")} ${t("page-staking-faq-4-answer-p2")} ${t("page-staking-faq-4-answer-p3")}`.replace(
-                /<[^>]*>/g,
-                ""
-              ),
-            },
+            question: t("page-staking-faq-4-question"),
+            answer: [
+              t("page-staking-faq-4-answer-p1"),
+              t("page-staking-faq-4-answer-p2"),
+              t("page-staking-faq-4-answer-p3"),
+            ],
           },
           {
-            "@type": "Question",
-            name: t("page-staking-faq-5-question"),
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `${t("page-staking-faq-5-answer-p1")} ${t("page-staking-faq-5-answer-p2")}`.replace(
-                /<[^>]*>/g,
-                ""
-              ),
-            },
+            question: t("page-staking-faq-5-question"),
+            answer: [
+              t("page-staking-faq-5-answer-p1"),
+              t("page-staking-faq-5-answer-p2"),
+            ],
           },
           {
-            "@type": "Question",
-            name: t("page-staking-faq-6-question"),
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `${t("page-staking-faq-6-answer-p1")} ${t("page-staking-faq-6-answer-p2")}`.replace(
-                /<[^>]*>/g,
-                ""
-              ),
-            },
+            question: t("page-staking-faq-6-question"),
+            answer: [
+              t("page-staking-faq-6-answer-p1"),
+              t("page-staking-faq-6-answer-p2"),
+            ],
           },
           {
-            "@type": "Question",
-            name: t("page-staking-faq-7-question"),
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `${t("page-staking-faq-7-answer-p1")} ${t("page-staking-faq-7-answer-p2")}`.replace(
-                /<[^>]*>/g,
-                ""
-              ),
-            },
+            question: t("page-staking-faq-7-question"),
+            answer: [
+              t("page-staking-faq-7-answer-p1"),
+              t("page-staking-faq-7-answer-p2"),
+            ],
           },
           {
-            "@type": "Question",
-            name: t("page-staking-faq-1-question"),
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: t("page-staking-faq-1-answer").replace(/<[^>]*>/g, ""),
-            },
+            question: t("page-staking-faq-1-question"),
+            answer: [t("page-staking-faq-1-answer")],
           },
           {
-            "@type": "Question",
-            name: t("page-staking-faq-2-question"),
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: t("page-staking-faq-2-answer").replace(/<[^>]*>/g, ""),
-            },
+            question: t("page-staking-faq-2-question"),
+            answer: [t("page-staking-faq-2-answer")],
           },
           {
-            "@type": "Question",
-            name: t("page-staking-faq-3-question"),
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `${t("page-staking-faq-3-answer-p1")} ${t("page-staking-faq-3-answer-p2")}`.replace(
-                /<[^>]*>/g,
-                ""
-              ),
-            },
+            question: t("page-staking-faq-3-question"),
+            answer: [
+              t("page-staking-faq-3-answer-p1"),
+              t("page-staking-faq-3-answer-p2"),
+            ],
           },
           {
-            "@type": "Question",
-            name: t("page-staking-faq-8-question"),
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: t("page-staking-faq-8-answer-p1").replace(/<[^>]*>/g, ""),
-            },
+            question: t("page-staking-faq-8-question"),
+            answer: [t("page-staking-faq-8-answer-p1")],
           },
-        ],
+        ].map(({ question, answer }) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: answer.join(" ").replace(/<[^>]*>/g, ""),
+          },
+        })),
       },
     ],
   }

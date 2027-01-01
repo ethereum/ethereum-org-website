@@ -9,6 +9,7 @@ import { type Course, courseHref } from "@/data/courses"
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
 import { REFERENCE } from "@/lib/jsonld/references"
+import { getWebPageJsonLd } from "@/lib/jsonld/utils"
 
 export default async function CoursePageJsonLD({
   locale,
@@ -28,21 +29,15 @@ export default async function CoursePageJsonLD({
     "@context": "https://schema.org",
     "@graph": [
       ...BASE_GRAPH_NODES,
-      {
-        "@type": "WebPage",
-        "@id": url,
+      getWebPageJsonLd({
         name: t("page-courses-meta-course-title", { course: name }),
         description,
         url,
         inLanguage: locale,
-        author: [REFERENCE.ETHEREUM_COMMUNITY],
-        isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
         // Mirrors the visible breadcrumb on the course page
         breadcrumb: await getBreadcrumbListJsonLd(locale, path, name),
-        publisher: REFERENCE.ETHEREUM_FOUNDATION,
-        reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
         mainEntity: { "@id": `${url}#course` },
-      },
+      }),
       {
         "@type": "Course",
         "@id": `${url}#course`,

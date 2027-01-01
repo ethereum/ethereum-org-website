@@ -9,7 +9,7 @@ import { normalizeUrlForJsonLd } from "@/lib/utils/url"
 
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
-import { REFERENCE } from "@/lib/jsonld/references"
+import { getContributorNodes, getWebPageJsonLd } from "@/lib/jsonld/utils"
 
 export default async function Layer2NetworksPageJsonLD({
   locale,
@@ -27,31 +27,20 @@ export default async function Layer2NetworksPageJsonLD({
 
   const url = normalizeUrlForJsonLd(locale, `/layer-2/networks/`)
 
-  const contributorList = contributors.map((contributor) => ({
-    "@type": "Person",
-    name: contributor.login,
-    url: contributor.html_url,
-  }))
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       ...BASE_GRAPH_NODES,
-      {
+      getWebPageJsonLd({
         "@type": "CollectionPage",
-        "@id": url,
         name: t("page-layer-2-networks-meta-title"),
         description: t("page-layer-2-networks-hero-description"),
         url,
         inLanguage: locale,
-        contributor: contributorList,
-        author: [REFERENCE.ETHEREUM_COMMUNITY],
-        isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
+        contributor: getContributorNodes(contributors),
         breadcrumb: await getBreadcrumbListJsonLd(locale, "layer-2/networks"),
-        publisher: REFERENCE.ETHEREUM_FOUNDATION,
-        reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
         mainEntity: { "@id": `${url}#networks-list` },
-      },
+      }),
       {
         "@type": "ItemList",
         "@id": `${url}#networks-list`,

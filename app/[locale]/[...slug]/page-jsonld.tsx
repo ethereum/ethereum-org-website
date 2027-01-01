@@ -9,7 +9,11 @@ import { SITE_URL } from "@/lib/constants"
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
 import { REFERENCE } from "@/lib/jsonld/references"
-import { resolveAuthorsFromFrontmatter } from "@/lib/jsonld/utils"
+import {
+  getContributorNodes,
+  getWebPageJsonLd,
+  resolveAuthorsFromFrontmatter,
+} from "@/lib/jsonld/utils"
 
 const getUrlBreadcrumbItems = (locale: string, slug: string) => {
   const items = [
@@ -68,11 +72,7 @@ export default async function SlugJsonLD({
         )
 
   // Map contributors to schema.org format
-  const contributorList = contributors.map((contributor) => ({
-    "@type": "Person",
-    name: contributor.login,
-    url: contributor.html_url,
-  }))
+  const contributorList = getContributorNodes(contributors)
 
   const { authorGraphNodes, authorReferences } = resolveAuthorsFromFrontmatter(
     frontmatter.authors ?? frontmatter.author
@@ -86,21 +86,16 @@ export default async function SlugJsonLD({
     "@graph": [
       ...BASE_GRAPH_NODES,
       ...authorGraphNodes,
-      {
-        "@type": "WebPage",
-        ...webPageId,
+      getWebPageJsonLd({
         name: frontmatter.title,
         description: frontmatter.description,
         url,
         inLanguage: locale,
         author: authorReferences,
         contributor: contributorList,
-        isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
         breadcrumb,
-        publisher: REFERENCE.ETHEREUM_FOUNDATION,
-        reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
         mainEntity: articleId,
-      },
+      }),
       {
         "@type": "Article",
         ...articleId,

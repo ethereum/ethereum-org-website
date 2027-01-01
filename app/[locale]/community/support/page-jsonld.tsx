@@ -12,7 +12,7 @@ import { sections } from "./data"
 
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
-import { REFERENCE } from "@/lib/jsonld/references"
+import { getContributorNodes, getWebPageJsonLd } from "@/lib/jsonld/utils"
 
 export default async function SupportJsonLD({
   locale,
@@ -25,20 +25,9 @@ export default async function SupportJsonLD({
 
   const url = normalizeUrlForJsonLd(locale, `/community/support/`)
 
-  const contributorList = contributors.map((contributor) => ({
-    "@type": "Person",
-    name: contributor.login,
-    url: contributor.html_url,
-  }))
-
   // Flatten all card items in page render order, then append the Discord CTA.
   const links = [
-    ...[...sections.getHelp, ...sections.learn].flatMap((section) =>
-      section.items.map(({ labelKey, href }) => ({
-        labelKey,
-        href,
-      }))
-    ),
+    ...[...sections.getHelp, ...sections.learn].flatMap(({ items }) => items),
     // Page-terminating external CTA ("Still need help?" Discord button).
     // Not part of the sections data struct, so appended manually.
     {
@@ -58,21 +47,15 @@ export default async function SupportJsonLD({
     "@context": "https://schema.org",
     "@graph": [
       ...BASE_GRAPH_NODES,
-      {
-        "@type": "WebPage",
-        "@id": url,
+      getWebPageJsonLd({
         name: t("page-community-support-hero-title"),
         description: t("page-community-support-meta-description"),
         url,
         inLanguage: locale,
-        contributor: contributorList,
-        author: [REFERENCE.ETHEREUM_COMMUNITY],
-        isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
+        contributor: getContributorNodes(contributors),
         breadcrumb: await getBreadcrumbListJsonLd(locale, "community/support"),
-        publisher: REFERENCE.ETHEREUM_FOUNDATION,
-        reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
         mainEntity: { "@id": `${url}#support-links` },
-      },
+      }),
       {
         "@type": "ItemList",
         "@id": `${url}#support-links`,

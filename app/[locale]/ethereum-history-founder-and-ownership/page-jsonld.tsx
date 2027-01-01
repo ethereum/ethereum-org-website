@@ -11,6 +11,7 @@ import { SITE_URL } from "@/lib/constants"
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
 import { REFERENCE } from "@/lib/jsonld/references"
+import { getContributorNodes, getWebPageJsonLd } from "@/lib/jsonld/utils"
 
 export default async function EthereumHistoryFounderAndOwnershipPageJsonLD({
   locale,
@@ -28,11 +29,7 @@ export default async function EthereumHistoryFounderAndOwnershipPageJsonLD({
     `/ethereum-history-founder-and-ownership/`
   )
 
-  const contributorList = contributors.map((contributor) => ({
-    "@type": "Person",
-    name: contributor.login,
-    url: contributor.html_url,
-  }))
+  const contributorList = getContributorNodes(contributors)
 
   const webPageId = { "@id": url }
   const articleId = { "@id": `${url}#ethereum-history-founder-and-ownership` }
@@ -41,9 +38,7 @@ export default async function EthereumHistoryFounderAndOwnershipPageJsonLD({
     "@context": "https://schema.org",
     "@graph": [
       ...BASE_GRAPH_NODES,
-      {
-        "@type": "WebPage",
-        ...webPageId,
+      getWebPageJsonLd({
         name: t("page-ethereum-history-founder-and-ownership-meta-title"),
         description: t(
           "page-ethereum-history-founder-and-ownership-meta-description"
@@ -51,16 +46,12 @@ export default async function EthereumHistoryFounderAndOwnershipPageJsonLD({
         url,
         inLanguage: locale,
         contributor: contributorList,
-        author: [REFERENCE.ETHEREUM_COMMUNITY],
-        isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
         breadcrumb: await getBreadcrumbListJsonLd(
           locale,
           "ethereum-history-founder-and-ownership"
         ),
-        publisher: REFERENCE.ETHEREUM_FOUNDATION,
-        reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
         mainEntity: articleId,
-      },
+      }),
       {
         "@type": "Article",
         ...articleId,

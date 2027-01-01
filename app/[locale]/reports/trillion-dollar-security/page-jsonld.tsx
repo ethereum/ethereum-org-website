@@ -12,7 +12,11 @@ import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
 import { KNOWN_PERSONS } from "@/lib/jsonld/persons"
 import { REFERENCE } from "@/lib/jsonld/references"
-import { personReference } from "@/lib/jsonld/utils"
+import {
+  getContributorNodes,
+  getWebPageJsonLd,
+  personReference,
+} from "@/lib/jsonld/utils"
 
 export default async function TrillionDollarSecurityPageJsonLD({
   locale,
@@ -28,11 +32,7 @@ export default async function TrillionDollarSecurityPageJsonLD({
     `/reports/trillion-dollar-security/`
   )
 
-  const contributorList = contributors.map((contributor) => ({
-    "@type": "Person",
-    name: contributor.login,
-    url: contributor.html_url,
-  }))
+  const contributorList = getContributorNodes(contributors)
 
   const webPageId = { "@id": url }
   const articleId = { "@id": `${url}#trillion-dollar-security` }
@@ -43,9 +43,7 @@ export default async function TrillionDollarSecurityPageJsonLD({
       KNOWN_PERSONS["josh-stark"],
       KNOWN_PERSONS["fredrik-svantes"],
       ...BASE_GRAPH_NODES,
-      {
-        "@type": "WebPage",
-        ...webPageId,
+      getWebPageJsonLd({
         name: t("page-trillion-dollar-security-meta-title"),
         description: t("page-trillion-dollar-security-meta-description"),
         url,
@@ -55,15 +53,12 @@ export default async function TrillionDollarSecurityPageJsonLD({
           personReference("josh-stark"),
           personReference("fredrik-svantes"),
         ],
-        isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
         breadcrumb: await getBreadcrumbListJsonLd(
           locale,
           "reports/trillion-dollar-security"
         ),
-        publisher: REFERENCE.ETHEREUM_FOUNDATION,
-        reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
         mainEntity: articleId,
-      },
+      }),
       {
         "@type": "Article",
         ...articleId,

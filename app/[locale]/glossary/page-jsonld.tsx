@@ -10,7 +10,10 @@ import { normalizeUrlForJsonLd } from "@/lib/utils/url"
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
 import { REFERENCE } from "@/lib/jsonld/references"
-import { resolveAuthorsFromFrontmatter } from "@/lib/jsonld/utils"
+import {
+  getContributorNodes,
+  resolveAuthorsFromFrontmatter,
+} from "@/lib/jsonld/utils"
 
 export default async function GlossaryPageJsonLD({
   locale,
@@ -42,11 +45,7 @@ export default async function GlossaryPageJsonLD({
         description: t("page-glossary-description"),
         url,
         inLanguage: locale,
-        contributor: contributors.map((contributor) => ({
-          "@type": "Person",
-          name: contributor.login,
-          url: contributor.html_url,
-        })),
+        contributor: getContributorNodes(contributors),
         author: authorReferences,
         isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
         breadcrumb: await getBreadcrumbListJsonLd(locale, "glossary"),

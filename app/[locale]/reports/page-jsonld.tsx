@@ -12,8 +12,11 @@ import type { Report } from "./data"
 
 import { getBreadcrumbListJsonLd } from "@/lib/jsonld/breadcrumbs"
 import { BASE_GRAPH_NODES } from "@/lib/jsonld/constants"
-import { REFERENCE } from "@/lib/jsonld/references"
-import { resolveKnownEntities } from "@/lib/jsonld/utils"
+import {
+  getContributorNodes,
+  getWebPageJsonLd,
+  resolveKnownEntities,
+} from "@/lib/jsonld/utils"
 
 /**
  * Known entities for a report's publisher(s), resolved through the same
@@ -99,32 +102,21 @@ export default async function ReportsPageJsonLD({
     ).values(),
   ].filter((entity) => !baseGraphIds.has(entity["@id"]))
 
-  const contributorList = contributors.map((contributor) => ({
-    "@type": "Person",
-    name: contributor.login,
-    url: contributor.html_url,
-  }))
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       ...BASE_GRAPH_NODES,
       ...publisherNodes,
-      {
+      getWebPageJsonLd({
         "@type": "CollectionPage",
-        "@id": url,
         name: t("page-reports-title"),
         description: t("page-reports-description"),
         url,
         inLanguage: locale,
-        contributor: contributorList,
-        author: [REFERENCE.ETHEREUM_COMMUNITY],
-        isPartOf: REFERENCE.ETHEREUM_ORG_WEBSITE,
+        contributor: getContributorNodes(contributors),
         breadcrumb: await getBreadcrumbListJsonLd(locale, "reports"),
-        publisher: REFERENCE.ETHEREUM_FOUNDATION,
-        reviewedBy: REFERENCE.ETHEREUM_FOUNDATION,
         mainEntity: { "@id": itemListId },
-      },
+      }),
       {
         "@type": "ItemList",
         "@id": itemListId,
