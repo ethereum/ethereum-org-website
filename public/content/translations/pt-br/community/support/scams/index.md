@@ -45,7 +45,7 @@ Quando você interage com um aplicativo descentralizado (dapp) ou contrato intel
 Use estas ferramentas para verificar e revogar aprovações:
 
 - [Revoke.cash](https://revoke.cash/): conecte sua carteira para ver todas as aprovações ativas e revogá-las
-- [Revokescout](https://revoke.blockscout.com/): verifique e revogue aprovações via Blockscout
+- [Revokescout](https://eth.blockscout.com/essential-dapps/revoke): verifique e revogue aprovações via Blockscout
 - [Etherscan Token Approval Checker](https://etherscan.io/tokenapprovalchecker): verifique e revogue aprovações via Etherscan
 
 <DocLink href="/guides/how-to-revoke-token-access/">
@@ -127,14 +127,10 @@ Denunciar ainda é valioso. As denúncias ajudam as autoridades policiais a rast
 
 Os golpes de recuperação têm como alvo específico pessoas que já perderam fundos. Os golpistas monitoram as redes sociais em busca de pessoas falando sobre terem sido vítimas de golpes e, em seguida, entram em contato se passando por "investigadores de blockchain" ou "especialistas em recuperação de cripto".
 
-Eles prometem rastrear e recuperar suas criptomoedas roubadas mediante uma taxa antecipada. Depois que você paga, eles desaparecem.
+Eles prometem rastrear e recuperar suas criptomoedas roubadas mediante uma taxa antecipada. Depois que você paga, eles desaparecem. Alguns se passam por policiais ou agências governamentais, ou enviam você para sites falsos de denúncia de crimes, portanto, digite você mesmo o endereço de um site oficial de denúncias no seu navegador.
 
 **Nenhum serviço legítimo pode reverter transações na blockchain.** Qualquer pessoa que prometa isso está mentindo. Este é um dos golpes subsequentes mais comuns.
 
 ## Aprenda a identificar outros golpes {#scam-types}
 
-Os golpistas reutilizam os mesmos truques, desde falsos sorteios e imitadores até armadilhas de assinatura. Aprendê-los é a melhor maneira de evitar ser alvo novamente.
-
-<DocLink href="/security/scams/">
-  Como identificar golpes de cripto
-</DocLink>
+Os golpistas reutilizam os mesmos truques, desde falsos sorteios e imitadores até armadilhas de assinatura. Aprendê-los é a melhor maneira de evitar ser alvo novamente: veja [como identificar golpes de cripto](/security/scams/).
