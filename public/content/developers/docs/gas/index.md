@@ -71,7 +71,6 @@ The base fee is calculated by a formula that compares the size of the previous b
 In the table above, an example is demonstrated using 60 million as the gas limit. Following this example, to create a transaction on block number 9, a wallet will let the user know with certainty that the **maximum base fee** to be added to the next block is `current base fee * 112.5%` or `0.2027 gwei * 112.5% = 0.2281 gwei`.
 
 <BaseFeeDiagram />
-
 It's also important to note it is unlikely we will see extended spikes of full blocks because of the speed at which the base fee increases preceding a full block.
 
 | Block Number | Included Gas | Fee Increase | Current Base Fee |
