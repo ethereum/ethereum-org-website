@@ -64,4 +64,4 @@ For a complete list of consolidation tools and detailed conversion instructions,
 
 - [Keys in proof-of-stake Ethereum](/developers/docs/consensus-mechanisms/pos/keys/) - Learn about validator keys and how they relate to withdrawal credentials
 - [MaxEB](/roadmap/pectra/maxeb/) - Detailed guide on the Pectra upgrade and maximum effective balance feature
-- 
+  
