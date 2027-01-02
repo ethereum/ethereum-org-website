@@ -29,7 +29,9 @@ The word 'gwei' is a contraction of 'giga-wei', meaning 'billion wei'. One gwei 
 
 ## How are gas fees calculated? {#how-are-gas-fees-calculated}
 
-You can set the amount of gas you are willing to pay when you submit a transaction. By offering a certain amount of gas, you are bidding for your transaction to be included in the next block. If you offer too little, validators are less likely to choose your transaction for inclusion, meaning your transaction may execute late or not at all. If you offer too much, you might waste some ETH. So, how can you tell how much to pay?
+You can set the maximum amount of gas you are willing to spend when you submit a transaction. This [gas limit](#what-is-gas-limit) is an execution budget: it caps how much gas the transaction may consume, but it does not set the price you pay per unit of gas. Raising it is not a higher bid for inclusion.
+
+What you bid for inclusion is the `priority fee` (tip): the amount per unit of gas you add on top of the `base fee`. If you offer too little, validators are less likely to choose your transaction for inclusion, meaning your transaction may execute late or not at all. If you offer too much, you might waste some ETH. So, how can you tell how much to pay?
 
 The price you pay per unit of gas is divided into two components: the `base fee` and the `priority fee` (tip).
 
@@ -69,7 +71,6 @@ The base fee is calculated by a formula that compares the size of the previous b
 In the table above, an example is demonstrated using 60 million as the gas limit. Following this example, to create a transaction on block number 9, a wallet will let the user know with certainty that the **maximum base fee** to be added to the next block is `current base fee * 112.5%` or `0.2027 gwei * 112.5% = 0.2281 gwei`.
 
 <BaseFeeDiagram />
-
 It's also important to note it is unlikely we will see extended spikes of full blocks because of the speed at which the base fee increases preceding a full block.
 
 | Block Number | Included Gas | Fee Increase | Current Base Fee |
@@ -87,6 +88,7 @@ The priority fee (tip) incentivizes validators to maximize the number of transac
 ### Max fee {#maxfee}
 
 To execute a transaction on the network, users can specify a maximum limit they are willing to pay for their transaction to be executed. This optional parameter is known as the `maxFeePerGas`. For a transaction to be executed, the max fee must be at least the base fee, and the tip paid is capped so that the base fee plus the tip never exceeds the max fee. The transaction sender is refunded the difference between the max fee and the sum of the base fee and tip.
+
 
 ### Block size {#block-size}
 
