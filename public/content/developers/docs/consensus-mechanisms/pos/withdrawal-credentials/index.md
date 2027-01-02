@@ -38,6 +38,7 @@ With `0x02` credentials:
 Both partial withdrawals and consolidations can be performed via the [Launchpad Validator Actions](https://launchpad.ethereum.org/en/validator-actions).
 
 **Why validators should prefer 0x02:** It offers better capital efficiency through compounding, more control over when withdrawals happen, and supports validator consolidation. For solo stakers who accumulate rewards over time, this means their effective balance—and thus their rewards—can grow beyond 32 ETH without manual intervention.
+
 **Important:** Once you convert from `0x01` to `0x02`, you cannot revert back.
 
 For a detailed guide on converting to Type 2 credentials and the MaxEB feature, see the [MaxEB explainer page](/roadmap/pectra/maxeb/).
@@ -63,4 +64,4 @@ For a complete list of consolidation tools and detailed conversion instructions,
 
 - [Keys in proof-of-stake Ethereum](/developers/docs/consensus-mechanisms/pos/keys/) - Learn about validator keys and how they relate to withdrawal credentials
 - [MaxEB](/roadmap/pectra/maxeb/) - Detailed guide on the Pectra upgrade and maximum effective balance feature
-**Heze will stop new `0x00` validators:** Under [EIP-8365](https://eips.ethereum.org/EIPS/eip-8365), scheduled for the Heze upgrade, a deposit that would create a new validator with `0x00` credentials will be skipped when it is processed and the deposited ETH will not be recoverable. This includes deposits submitted before Heze but still waiting in the deposit queue at activation, so new deposits should use `0x01` or `0x02` credentials. Existing `0x00` validators are not changed by Heze: they can keep validating and receiving top-ups, but they should convert before Izar, the following consensus layer fork, where remaining `0x00` validators are expected to be exited with their ETH locked. 
+- 
